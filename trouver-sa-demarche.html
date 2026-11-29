@@ -2422,7 +2422,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   // « Contacts utiles », dans l'ordre : (a) le contact publié pour la démarche (Démarche Numérique ou fiche service-public) ;
   // (b) le guichet de l'Annuaire pour la commune (table des guichets, à défaut le type de guichet de la fiche) ou la
   // préfecture du département ; (c) le lien vers l'Annuaire, seulement si ni (a) ni (b) ne donne rien. Une démarche de
-  // Démarche Numérique qui publie son contact n'a pas de (b) : son service est celui qui la gère.
+  // Démarche Numérique locale qui publie son contact n'a pas de (b) : son service est celui qui la gère.
   async function contactsUtiles() {
     const el = $("contacts"); if (!el) return; const n = ++CONTACTS_N; el.hidden = true; el.innerHTML = ""; LIEUX.contacts = []; majCarte();
     // Toute réponse qui cite une démarche, sauf les titres d'identité (mairie équipée au choix, carte de l'ANTS) et « Vos démarches » sans guichet.
@@ -2445,7 +2445,8 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
         + (lignes.length && sources.length ? `<p class="ou-src">Source${sources.length > 1 ? "s" : ""}&nbsp;: ${sources.join(" · ")}</p>` : "") + `<div class="contacts-carte" id="contacts-carte"></div>`;
       el.hidden = false; majCarte();
     };
-    if (A.dn) return afficher([]);
+    // Démarche locale : son service est celui qui la gère. Démarche nationale : le guichet de la commune s'ajoute.
+    if (A.dn && portee(tete) !== "nat") return afficher([]);
     // Sans API (version avec assistant) : la préfecture d'un département sans commune, lue dans prefectures.json (seulement
     // sans guichet connu ou pour la préfecture : une démarche de la Caf ou du département renvoie à l'Annuaire) ; sinon le
     // service est cherché sur l'Annuaire lui-même, pour le territoire connu (rien n'est écrit à la main).
@@ -2587,7 +2588,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   }
   // ---------- Carte des lieux listés (« Contacts utiles », France services, CCAS), en complément de la liste, à la demande :
   // bouton « Voir sur la carte » à la fin de « Contacts utiles ». Page FORM : dès qu'une commune est connue (sinon, le code
-  // postal est demandé au même endroit). Version avec assistant (aucune API, pas de carte) : le bouton ouvre la page FORM
+  // postal est demandé sous la question, seul endroit où il l'est). Version avec assistant (aucune API, pas de carte) : le bouton ouvre la page FORM
   // dans un nouvel onglet, par un lien profond qui ne porte que le numéro de la démarche et le code de la commune
   // (#d=DN-69348&c=44109), construit au clic ; la page FORM affiche alors la démarche, « Contacts utiles » et la carte.
   const LIEUX = { contacts: [], fs: [], ccas: [] };
@@ -2628,16 +2629,8 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
       }
       return;
     }
-    if (!COMMUNE) {
-      b.hidden = true;
-      if (!$("cp-carte")) {
-        slot.innerHTML = `<label for="cp-carte">Voir sur la carte&nbsp;: votre code postal</label> <input id="cp-carte" class="cp-res" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="code postal">`;
-        const c2 = $("cp-carte");
-        c2.addEventListener("input", () => { cp.value = c2.value.replace(/\D/g, "").slice(0, 5); cp.dispatchEvent(new Event("input"));
-          if (cp.value.length === 5) { OUVRIR_CARTE = true; setTimeout(() => { if (COMMUNE) relancer(); }, 1500); } });
-      }
-      return;
-    }
+    // Sans commune, pas de bouton : le code postal se demande à un seul endroit, sous la question (pastille).
+    if (!COMMUNE) { b.hidden = true; slot.innerHTML = ""; return; }
     const pts = pointsCarte();
     if (!pts.length) { slot.innerHTML = ""; b.hidden = true; return; }
     if (!$("voir-carte")) {
@@ -2683,6 +2676,13 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
 
   // ---------- Pastille de lieu, sous la question. Un lieu reconnu dans la phrase est proposé, jamais imposé comme filtre ;
   // s'il désigne une seule commune, il sert à « Où aller ». Un code postal saisi prime.
+  // Champ « code postal » sous la question : seul endroit où il est demandé (guichet de la commune, carte).
+  const CHAMP_CP = (texte) => `<label class="meta" for="cp-res">${texte}</label> <input id="cp-res" class="cp-res" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="code postal">`;
+  function brancherCp() {
+    const c2 = $("cp-res"); if (!c2) return;
+    c2.addEventListener("input", () => { cp.value = c2.value.replace(/\D/g, "").slice(0, 5); cp.dispatchEvent(new Event("input"));
+      if (cp.value.length === 5) setTimeout(() => { if (COMMUNE) relancer(); }, 1500); });
+  }
   function pastille() {
     const el = $("rep-pastille"); el.className = "pastilles"; el.innerHTML = "";
     if (!reponseAffichee() || !Moteur.lieux) return;
@@ -2747,8 +2747,9 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
       const dq = !$("dep").value && Moteur.departementConnu ? Moteur.departementConnu($("q").value, "") : "";
       const tete = LISTE.slice(0, 3)[0], g = tete && regle(tete);
       if (dq && (!g || (g.types || []).includes("prefecture") || (tete.k === "dn" && tete.dep))) {
-        el.innerHTML = `<span class="meta">Département&nbsp;:</span> <span class="pastille pastille-fixe">${esc(DEPNAME[dq] || dq)} (${esc(dq)})</span>`;
-        return;
+        el.innerHTML = `<span class="meta">Département&nbsp;:</span> <span class="pastille pastille-fixe">${esc(DEPNAME[dq] || dq)} (${esc(dq)})</span>`
+          + (SANS_API ? "" : ` · ${CHAMP_CP("votre commune&nbsp;:")}`);
+        brancherCp(); return;
       }
       // Démarche de la préfecture ou d'un département, sans département connu : c'est le département qui est demandé (liste,
       // ou « Votre département » de l'assistant), jamais la commune.
@@ -2758,14 +2759,11 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
       if (!$("dep").value && SANS_API) {
         el.innerHTML = `<span class="meta">Précisez votre commune pour voir où aller.</span>`;
       } else if (!$("dep").value) {
-        el.innerHTML = `<label class="meta" for="cp-res">Précisez votre commune pour voir où aller&nbsp;:</label> `
-          + `<input id="cp-res" class="cp-res" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="code postal">`;
-        const c2 = $("cp-res");
-        c2.addEventListener("input", () => { cp.value = c2.value.replace(/\D/g, "").slice(0, 5); cp.dispatchEvent(new Event("input"));
-          if (cp.value.length === 5) setTimeout(() => { if (COMMUNE) relancer(); }, 1500); });
+        el.innerHTML = CHAMP_CP("Précisez votre commune pour voir où aller&nbsp;:"); brancherCp();
       } else if (COMMUNE === null) {
-        el.innerHTML = `<span class="meta">Département choisi&nbsp;:</span> <span class="pastille pastille-fixe">${esc($("dep").value)} ${esc(DEPNAME[$("dep").value] || "")}</span>${changer}`;
-        brancherChanger();
+        el.innerHTML = `<span class="meta">Département choisi&nbsp;:</span> <span class="pastille pastille-fixe">${esc($("dep").value)} ${esc(DEPNAME[$("dep").value] || "")}</span>${changer}`
+          + (SANS_API ? "" : ` · ${CHAMP_CP("votre commune&nbsp;:")}`);
+        brancherChanger(); brancherCp();
       }
       return;
     }
