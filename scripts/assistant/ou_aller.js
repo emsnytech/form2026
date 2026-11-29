@@ -380,14 +380,14 @@
   // ---------- Carte des lieux listés (« Contacts utiles », France services, CCAS), en complément de la liste, à la demande.
   // Pas de carte sans API (version avec assistant) ni sans commune ; au moins deux lieux avec coordonnées.
   const LIEUX = { contacts: [], fs: [], ccas: [] };
-  const LEAFLET = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/";
+  const LEAFLET = { js: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", css: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" };
   const SRI = { js: "sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==", css: "sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" };
   const IGN = "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}";
   let CARTE = null;
   const pointsCarte = () => { const vus = new Set(); return [...LIEUX.contacts, ...LIEUX.ccas, ...LIEUX.fs].filter((p) => p.lat && p.lon && !vus.has(p.nom) && vus.add(p.nom)); };
   const chargerLeaflet = () => memo("leaflet", () => new Promise((ok, ko) => {
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = LEAFLET + "leaflet.min.css"; l.integrity = SRI.css; l.crossOrigin = "anonymous"; document.head.appendChild(l);
-    const s = document.createElement("script"); s.src = LEAFLET + "leaflet.min.js"; s.integrity = SRI.js; s.crossOrigin = "anonymous";
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = LEAFLET.css; l.integrity = SRI.css; l.crossOrigin = "anonymous"; document.head.appendChild(l);
+    const s = document.createElement("script"); s.src = LEAFLET.js; s.integrity = SRI.js; s.crossOrigin = "anonymous";
     s.onload = () => ok(window.L); s.onerror = () => ko(new Error("Leaflet")); document.head.appendChild(s);
   }));
   function blocCarte() {
