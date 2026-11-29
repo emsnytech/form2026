@@ -13,7 +13,7 @@
   {"id": "descriptif_dn", "nom": "Descriptif des démarches publiées sur Démarche Numérique (data.gouv.fr)", "frequence": "hebdomadaire", "mode": "local",
    "etapes": ["telecharger_descriptif", "extraire_slim", "extraire_descriptions", "extraire_champs"],
    "date": {"fichier": "donnees/assistant/index_meta.json", "cle": "date_export"},
-   "sorties": ["<carto>/exports/AAAAMMJJ-demarches.json.gz", "<carto>/assistant/slim_AAAAMMJJ.jsonl", "<carto>/assistant/descriptions_publiees.jsonl", "<carto>/assistant/champs_export.jsonl"]},
+   "sorties": ["<carto>/exports/AAAAMMJJ-demarches.json.gz", "<carto>/assistant/slim_AAAAMMJJ.jsonl", "<carto>/assistant/descriptions_publiees.jsonl", "<carto>/assistant/champs_export.jsonl", "<carto>/assistant/details_export.jsonl"]},
   {"id": "dila", "nom": "Fiches pratiques et actualités de service-public.gouv.fr (DILA)", "frequence": "hebdomadaire", "mode": "local",
    "etapes": ["maj_dila", "actualite"],
    "date": {"fichier": "donnees/assistant/index_meta.json", "cle": "date_export_dila"},
@@ -67,6 +67,7 @@
  ],
  "preparation": [
   {"id": "index", "commande": ["scripts/assistant/build_index.py", "--form", ".", "--carto", "<carto>", "--slim", "<slim>", "--out", "donnees/assistant/index.json"]},
+  {"id": "details", "commande": ["scripts/assistant/details_demarches.py", "--carto", "<carto>"], "comptage": {"dossier": "donnees/assistant/details_dn", "cle": "demarches"}},
   {"id": "contacts_fiches", "commande": ["scripts/assistant/contacts_fiches.py", "--carto", "<carto>"], "comptage": {"fichier": "donnees/assistant/contacts_sp.json", "cle": "fiches"}},
   {"id": "selections", "commande": ["scripts/assistant/selections.py", "--observatoire", "<observatoire>"]},
   {"id": "page_comment", "commande": ["scripts/assistant/page_comment.py"]},
