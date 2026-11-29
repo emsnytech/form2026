@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Mise à jour du répertoire « Où faire sa démarche ? » : collecte, préparation, contrôles, dans l'ordre.
+
+    python3 scripts/maj.py                        # les trois étages ; aucune écriture git (ni commit, ni push)
+    python3 scripts/maj.py --etage collecte       # sources dues selon leur fréquence (--toutes pour forcer)
+    python3 scripts/maj.py --etage preparation    # règles et fichiers lus par la page
+    python3 scripts/maj.py --etage controles      # contrôles du dépôt et comparaison avec --ref (rapport Markdown)
+    python3 scripts/maj.py --source justice       # une source, puis préparation et contrôles
+    python3 scripts/maj.py --a-sec                # dit ce qui serait fait, n'exécute rien
+
+Chef d'orchestre seulement : il appelle les scripts existants, dans l'ordre et avec les arguments de
+donnees/assistant/sources.json, sans changer aucune règle. Voir scripts/assistant/MAJ.md.
+
+- Collecte : une source est due quand sa date (lue dans le fichier qu'elle produit) a plus de sa fréquence. Les sources
+  « manuel » (catalogue, Observatoire) et « actions » (compteur) sont signalées, jamais lancées. Une collecte qui échoue
+  est signalée et la suite continue, avec les fichiers précédents.
+- Préparation : toujours en entier ; s'arrête à la première erreur.
+- Contrôles : tous les contrôles de sources.json, puis scripts/compare_maj.py (seuils validés). Sort en erreur (1) si un
+  contrôle échoue ou s'il y a un blocage ; rien n'est publié par ce script.
+
+Chemins hors dépôt (sources volumineuses) : --carto (défaut ~/Documents/cartographie), --gabarit (défaut
+<carto>/assistant/page.html), --observatoire (défaut : le fichier ODS de la dernière édition trouvé dans <carto> ou
+~/Downloads).
+"""
+import argparse, datetime, glob, json, os, re, subprocess, sys, tempfile, time, urllib.request
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RACINE / "scripts"))
+from compare_maj import date_source  # noqa: E402
+
+UA = {"User-Agent": "form2026-repertoire"}
+DESCRIPTIF = "https://www.data.gouv.fr/api/1/datasets/r/666211e9-6226-4fad-8d2f-5a4135f40e47"
+ACTUALITES = "https://lecomarquage.service-public.gouv.fr/actu/3.5/part/zip/actualite-latest.zip"
+
+
+def dire(*x):
+    print(*x, flush=True)
+
+
+def observatoire_recent(carto):
+    l = glob.glob(os.path.join(carto, "observatoire-*-edition-*.ods")) + glob.glob(os.path.expanduser("~/Downloads/observatoire-*-edition-*.ods"))
+    l = [f for f in l if not os.path.basename(f).startswith("~$")]
+    num = lambda f: int((re.search(r"edition-(\d+)", f) or [0, 0])[1])
+    return max(l, key=num) if l else ""
+
+
+def slim_recent(carto):
+    l = sorted(glob.glob(os.path.join(carto, "assistant", "slim_*.jsonl")))
+    return l[-1] if l else ""
+
+
+class Maj:
+    def __init__(self, a):
+        self.a, self.S = a, json.loads((RACINE / "donnees" / "assistant" / "sources.json").read_text(encoding="utf-8"))
+        self.erreurs, self.signalees, self.tmp = [], [], tempfile.mkdtemp(prefix="maj-")
+        self.subst = {"<carto>": a.carto, "<gabarit>": a.gabarit, "<observatoire>": a.observatoire or observatoire_recent(a.carto), "<tmp>": self.tmp}
+
+    def commande(self, c):
+        c = [self.subst.get(x, x) for x in c]
+        c = [x.replace("<tmp>", self.tmp) for x in c]
+        if "<slim>" in c: c[c.index("<slim>")] = slim_recent(self.a.carto)
+        return c if c[0] in ("node", "python3") else ["python3", *c]
+
+    def lancer(self, c, etape):
+        dire(f"  $ {' '.join(c)}")
+        if self.a.a_sec: return True
+        t = time.time(); r = subprocess.run(c, cwd=RACINE, capture_output=True, text=True)
+        fin = (r.stdout.strip().splitlines() or [""])[-1][:160]
+        dire(f"    {'ok' if r.returncode == 0 else 'ÉCHEC'} en {time.time() - t:.0f} s{' — ' + fin if fin else ''}")
+        if r.returncode: dire("    " + (r.stderr.strip() or r.stdout.strip())[-600:].replace("\n", "\n    ")); self.erreurs.append(etape)
+        return r.returncode == 0
+
+    def due(self, s):
+        f = self.S["frequences_jours"].get(s.get("frequence") or "")
+        d = date_source(s["date"])
+        if not f: return False, d, "à la demande"
+        if not d: return True, d, "date introuvable"
+        age = (datetime.date.today() - datetime.date.fromisoformat(d)).days
+        return age >= f, d, f"{age} j / {f} j"
+
+    # ---------- étages
+    def collecte(self):
+        dire("\n## Collecte")
+        for s in self.S["collecte"]:
+            if self.a.source and s["id"] != self.a.source: continue
+            due, d, quoi = self.due(s)
+            if s["mode"] in ("manuel", "actions"):
+                if due: self.signalees.append(f"{s['id']} ({s['mode']}) : dû ({quoi}, dernier relevé {d}) — {s.get('note', '')}")
+                dire(f"- {s['id']} : {s['mode']}, {'DÛ' if due else 'à jour'} ({quoi})"); continue
+            if not (due or self.a.toutes or self.a.source):
+                dire(f"- {s['id']} : à jour ({quoi}, {d})"); continue
+            dire(f"- {s['id']} : collecte ({quoi}, dernier relevé {d})")
+            ok = getattr(self, "etape_" + s["id"])() if s.get("etapes") else self.lancer(self.commande(s["commande"]), s["id"])
+            if not ok: self.signalees.append(f"{s['id']} : collecte en échec, fichiers précédents gardés")
+
+    def etape_descriptif_dn(self):
+        jour = datetime.date.today().strftime("%Y%m%d")
+        dossier = Path(self.a.carto) / "exports"; gz = dossier / f"{jour}-demarches.json.gz"
+        dire(f"  téléchargement du descriptif → {gz}")
+        if not self.a.a_sec:
+            try:
+                dossier.mkdir(exist_ok=True)
+                if not gz.exists():
+                    part = gz.with_suffix(".part")
+                    with urllib.request.urlopen(urllib.request.Request(DESCRIPTIF, headers=UA), timeout=600) as r, open(part, "wb") as o:
+                        while (b := r.read(1 << 20)): o.write(b)
+                    part.rename(gz)
+            except Exception as e:
+                dire(f"    ÉCHEC du téléchargement : {e}"); return False
+        slim = Path(self.a.carto) / "assistant" / f"slim_{jour}.jsonl"
+        return (self.lancer(["python3", "scripts/assistant/extraire_slim.py", str(gz), str(slim)], "descriptif_dn")
+                and self.lancer(["python3", "scripts/assistant/extraire_descriptions.py", str(gz), str(Path(self.a.carto) / "assistant" / "descriptions_publiees.jsonl")], "descriptif_dn"))
+
+    def etape_dila(self):
+        if not self.lancer(["python3", "scripts/assistant/maj_dila.py", "--carto", self.a.carto], "dila"): return False
+        brut = Path(self.a.carto) / "dila" / "raw"; actu = brut / "actualite-latest.zip"
+        dire(f"  téléchargement des actualités → {actu}")
+        if not self.a.a_sec:
+            try:
+                with urllib.request.urlopen(urllib.request.Request(ACTUALITES, headers=UA), timeout=300) as r: actu.write_bytes(r.read())
+            except Exception as e:
+                dire(f"    ÉCHEC : {e} (actualite.py lancé sans les actualités)"); actu = None
+        c = ["python3", "scripts/assistant/actualite.py", "--export", str(brut / "particuliers.zip")] + (["--actualites", str(actu)] if actu else [])
+        return self.lancer(c, "dila")
+
+    def preparation(self):
+        dire("\n## Préparation")
+        if not self.subst["<observatoire>"]: dire("  ARRÊT : fichier de l'Observatoire introuvable (--observatoire)"); self.erreurs.append("preparation"); return False
+        for p in self.S["preparation"]:
+            if not self.lancer(self.commande(p["commande"]), p["id"]):
+                dire("  ARRÊT de la préparation."); return False
+        return True
+
+    def controles(self):
+        dire("\n## Contrôles")
+        for c in self.S["controles"]: self.lancer(self.commande(c), "contrôle " + os.path.basename(c[1]))
+        sortie = self.a.sortie or str(Path(self.a.carto) / "assistant" / "rapports" / f"maj_{datetime.date.today():%Y%m%d}.md")
+        if not self.a.a_sec: Path(sortie).parent.mkdir(parents=True, exist_ok=True)
+        dire(f"\n## Comparaison avec {self.a.ref} (rapport : {sortie})")
+        c = ["python3", "scripts/compare_maj.py", "--ref", self.a.ref, "--sortie", sortie]
+        if self.a.a_sec: dire(f"  $ {' '.join(c)}"); return
+        r = subprocess.run(c, cwd=RACINE, capture_output=True, text=True)
+        dire(r.stdout.rstrip())
+        if r.returncode: self.erreurs.append("comparaison : blocage" if r.returncode == 1 else "comparaison en erreur : " + r.stderr[-300:])
+        if self.signalees: Path(sortie).write_text(Path(sortie).read_text(encoding="utf-8") + "\n**Signalé par la collecte**\n\n" + "\n".join(f"- {x}" for x in self.signalees) + "\n", encoding="utf-8")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--etage", choices=["collecte", "preparation", "controles"])
+    ap.add_argument("--source", help="une source de sources.json (forcée), puis préparation et contrôles")
+    ap.add_argument("--toutes", action="store_true", help="collecter toutes les sources locales, dues ou non")
+    ap.add_argument("--a-sec", action="store_true", help="n'exécute rien, dit ce qui serait fait")
+    ap.add_argument("--carto", default=os.path.expanduser("~/Documents/cartographie"))
+    ap.add_argument("--gabarit", default=None)
+    ap.add_argument("--observatoire", default=None)
+    ap.add_argument("--ref", default="origin/main", help="référence de la comparaison (défaut : origin/main)")
+    ap.add_argument("--sortie", help="rapport Markdown (défaut : <carto>/assistant/rapports/maj_AAAAMMJJ.md)")
+    a = ap.parse_args()
+    a.gabarit = a.gabarit or os.path.join(a.carto, "assistant", "page.html")
+    if a.source and a.source not in {s["id"] for s in json.loads((RACINE / "donnees" / "assistant" / "sources.json").read_text(encoding="utf-8"))["collecte"]}:
+        sys.exit(f"source inconnue : {a.source}")
+    m = Maj(a)
+    dire(f"# Mise à jour du répertoire, {datetime.date.today():%d/%m/%Y}{' (à sec : rien n’est exécuté)' if a.a_sec else ''}")
+    etages = [a.etage] if a.etage else ["collecte", "preparation", "controles"]
+    if "collecte" in etages: m.collecte()
+    if "preparation" in etages and not m.preparation() and "controles" in etages:
+        dire("\nContrôles non lancés : la préparation a échoué."); etages = []
+    if "controles" in etages: m.controles()
+    if m.signalees: dire("\n## Signalé\n" + "\n".join(f"- {x}" for x in m.signalees))
+    dire("\n" + ("ÉCHEC : " + ", ".join(m.erreurs) if m.erreurs else "Terminé sans erreur.") + " Aucun commit, aucun push.")
+    sys.exit(1 if m.erreurs else 0)
+
+
+if __name__ == "__main__":
+    main()

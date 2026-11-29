@@ -88,6 +88,8 @@ Propre à la page FORM (`scripts/assistant/ou_aller.js`, recopié dans la page p
 
 ## Reconstruire
 
+**Une commande** (depuis le 29 novembre 2026) : `python3 scripts/maj.py` enchaîne la collecte des sources dues, la préparation et les contrôles, puis compare le résultat à `origin/main` avec les seuils validés (`--a-sec` pour voir le plan sans rien exécuter ; `--etage`, `--source`, `--toutes`). Sources, fréquences et seuils : `donnees/assistant/sources.json` ; chaîne, inventaire et migration : `scripts/assistant/MAJ.md`. Le détail des étapes, ci-dessous, reste valable : `maj.py` ne fait qu'appeler ces scripts.
+
 Les deux scripts lisent des sources hors du dépôt, l'export complet du descriptif et les fiches DILA. C'est l'exception prévue par la règle du README. Ces deux sources sont ouvertes et téléchargeables. Depuis la racine du dépôt :
 
     python3 scripts/assistant/maj_dila.py      # chaque semaine : fiches DILA (télécharge, décompresse, découpe en dila_*.jsonl)
