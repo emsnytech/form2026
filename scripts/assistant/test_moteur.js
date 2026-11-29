@@ -588,6 +588,12 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   verifie('AV1 « Avant de commencer » nomme au plus deux pièces (libellé complet et court, sigles gardés), compte les autres, garde le préremplissage ; les lignes de fin (accessibilité) ne sont jamais coupées ; démarches récentes : questions et pièces lues dans le descriptif ouvert',
     P==='À joindre : titre de séjour étranger du salarié ou récépissé et 2 autres'&&A.lignes.some(l=>l.texte==='Données récupérées : SIRET')&&A.lignes.slice(-1)[0].cle==='accessibilite'
     &&/^À joindre : PJA - /.test((A2.lignes.find(l=>l.cle==='pieces')||{}).texte||'')&&g.ch>0&&g.pj.length>0&&sans<50, P+' ; sans champs : '+sans); }
+// Lieux de médiation numérique (Cartographie nationale) : à côté des France services, le plus proche, sans filtre de département.
+{ const ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8'), MD=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','mediation_numerique.json'),'utf8'));
+  const K=Object.fromEntries(MD.champs.map((k,i)=>[k,i]));
+  verifie('MD1 lieux d\'accompagnement au numérique (Cartographie nationale des lieux de médiation numérique) : aide aux démarches, hors France services, avec coordonnées ; le plus proche de la commune, sans filtre de département, à côté des France services, dans les deux versions',
+    MD.lieux.length>5000&&MD.lieux.every(l=>typeof l[K.lat]==='number'&&typeof l[K.lon]==='number'&&!/france services/i.test(l[K.nom]))&&/^\d{4}-\d{2}-\d{2}$/.test(MD.date)
+    &&/const med = await blocMed\(c\)/.test(ou)&&!/blocMed[\s\S]{0,400}dep/.test(ou.slice(ou.indexOf('async function blocMed'),ou.indexOf('async function blocMed')+600)), MD.lieux.length+' lieux'); }
 // Cas signalés par l'éditeur (29 novembre) : titre saisi en entier ; territoire du titre, pas l'adresse de l'organisme.
 { const G="Intempéries 30 septembre et 1er octobre 2026 dans le Gard - Demande d'indemnisation des dégâts subis par les collectivités territoriales et leurs groupements";
   const T="Aide pour les petites entreprises les plus affectées par les dommages subis lors des troubles urbains intervenus en marge des manifestations ayant eu lieu entre le 17 octobre et le 19 novembre 2026";

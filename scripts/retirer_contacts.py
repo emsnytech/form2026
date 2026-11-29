@@ -43,6 +43,7 @@ def _fictif(s):
 EXCEPTIONS = {
     "donnees/assistant/france_services.json": "liste des structures labellisées France services (ANCT, licence ouverte) : contacts publics des structures",
     "donnees/assistant/justice.json": "lieux de justice (Annuaire de l'administration, ministère de la Justice, licence ouverte) : téléphones publics des juridictions et CDAD",
+    "donnees/assistant/mediation_numerique.json": "lieux de médiation numérique (Cartographie nationale, data.gouv.fr, licence ouverte) : téléphones publics des lieux",
     "donnees/assistant/contacts_sp.json": "« Où s'adresser » des fiches service-public.gouv.fr (DILA, licence ouverte) : centres de contact publics",
     **{f"donnees/assistant/contacts_dn/{k:02d}.json": "contact du service publié sur la page publique de chaque démarche de Démarche Numérique (licence Etalab 2.0)" for k in range(20)},
 }
