@@ -518,8 +518,8 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   const cons=(page.match(/function consigne\(q\) \{[\s\S]*?\n\}/)||[''])[0];
   verifie('AF1 consigne : l\'assistant ne parle pas de lui (ni « je », ni « n\'existe peut-être pas encore », ni « signalez-la ») ; énumération une ligne par élément au format [[DN-…|nom]] ; aucun contact dans le texte ; la page retire une phrase où il dit « je »',
     /Ne parle jamais de toi/.test(cons)&&/\[\[DN-12345\|Calvados\]\]/.test(cons)&&/Contacts utiles/.test(cons)&&!/Si vous en connaissez une, signalez-la/.test(cons)&&/sansJe\(t\)/.test(page)&&/\(\?:\\\|\(\[\^\\\]\\n\]\{1,60\}\)\)\?/.test(page), cons.length+' caractères');
-  verifie('AF2 « Contacts utiles » à la fin de la réponse : une ligne par service, lus dans l\'Annuaire (DILA) seulement ; préfecture si le département est connu',
-    /id="contacts"/.test(page)&&/Contacts utiles<\/h2>/.test(ou)&&/Source&nbsp;: Annuaire de l'administration \(DILA\)/.test(ou)&&/services\(lieu\.code, types\)/.test(ou)&&!/tel:/.test((ou.match(/function ligneContact[\s\S]*?\n  \}/)||[''])[0]), '');
+  verifie('AF2 « Contacts utiles » à la fin de la réponse : une ligne par service, lus dans des sources ouvertes (Annuaire, ministère de la Justice), avec le téléphone publié ; préfecture si le département est connu',
+    /id="contacts"/.test(page)&&/Contacts utiles<\/h2>/.test(ou)&&/Source&nbsp;: Annuaire de l'administration \(DILA\)/.test(ou)&&/services\(lieu\.code, types\)/.test(ou)&&/tel:/.test(fs.readFileSync(path.join(__dirname,'moteur.js'),'utf8').match(/function ligneContactHtml[\s\S]*?\n  \}/)[0]), '');
   const dq=M.departementConnu("Ma commune veut rénover l'école pour consommer moins d'énergie, Gironde","");
   verifie('AF3 Gironde nommée dans la question : département connu (33), la commune n\'est pas demandée ; pas de « Et si je n\'ai pas Internet ? » pour une commune, une entreprise ou une association',
     dq==='33'&&M.departementConnu('titre de séjour en Seine-et-Marne','')==='77'&&M.departementConnu('un lot de vêtements','')===''&&/if \(dq && /.test(ou)&&/jamais la commune/.test(ou)&&/enLigne\(r\) && !pro/.test(page), dq);
@@ -537,6 +537,20 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   verifie('PF1 « …, Gironde » : « Contacts utiles » donne la préfecture de la Gironde, avec son site et son adresse, sur le site (API de l\'Annuaire) et dans la version avec assistant (prefectures.json, 101 préfectures, date d\'extraction)',
     dep==='33'&&ok(ia)&&ok(site)&&ia===site&&PF.prefectures.length===101&&PF.prefectures.every(x=>x.nom&&x.site&&x.adresse&&x.dep)&&/^\d{4}-\d{2}-\d{2}$/.test(PF.date_extraction)
     &&/chargerPrefectures\(\)/.test(ou)&&/SANS_API && !c && dep/.test(ou), ia); }
+// Carte des lieux (arbitrage du 29 novembre) : lieux de justice compétents (ministère de la Justice), site de la collectivité
+// (présence numérique des territoires), lien RDV Solidarités du département, carte en complément de la liste, jamais sans API.
+{ const ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8'), D=path.join(__dirname,'..','..','donnees','assistant');
+  const J=JSON.parse(fs.readFileSync(path.join(D,'justice.json'),'utf8')), T=JSON.parse(fs.readFileSync(path.join(D,'types_guichets.json'),'utf8')).regles;
+  const C=Object.fromEntries(J.champs.map((k,i)=>[k,i])), g=J.competences.find(x=>x[4].split(' ').includes('44109')), tj=g&&J.lieux[g[0]], cph=g&&J.lieux[g[2]];
+  const S=JSON.parse(fs.readFileSync(path.join(D,'sites_collectivites','44.json'),'utf8')), RV=JSON.parse(fs.readFileSync(path.join(D,'rdv_solidarites.json'),'utf8'));
+  verifie('CL1 justice : Nantes → tribunal judiciaire et conseil de prud\'hommes de Nantes, avec adresse, coordonnées et téléphone ; aucun lieu sans coordonnées dans le fichier ; règles prud\'hommes, tribunal judiciaire, accès au droit',
+    tj&&/Tribunal judiciaire de Nantes/i.test(tj[C.nom])&&tj[C.adresse]&&tj[C.lat]&&tj[C.tel]&&cph&&/prud.hommes de Nantes/i.test(cph[C.nom])&&J.lieux.every(l=>l[C.lat]!==null&&l[C.lon]!==null)
+    &&['Conseil de prud\'hommes','Tribunal judiciaire','Accès au droit'].every(n=>T.find(r=>r.libelle===n&&r.justice)), tj&&tj[C.nom]);
+  verifie('CL2 site de la collectivité (présence numérique des territoires) et RDV Solidarités : fichiers par département, règles « collectivite » et « rdv » ; le nom mène au site déclaré, à défaut à la fiche de l\'Annuaire',
+    /^https:/.test(S.departement)&&Object.keys(S.communes).length>100&&T.find(r=>r.libelle==='Mairie').collectivite==='commune'&&T.find(r=>r.collectivite==='departement'&&r.rdv)&&RV.departements['62']
+    &&/x\.site = sites\[i\] \|\| x\.fiche \|\| x\.site/.test(ou)&&/prendre_rdv\?departement=/.test(RV.url), Object.keys(RV.departements).length+' départements RDV');
+  verifie('CL3 carte : à la demande (details), au moins deux lieux, Leaflet de cdnjs avec SRI, Plan IGN puis OpenStreetMap, pas de carte sans API ; lieux RDV jamais affichés ; points-justice pénitentiaires écartés',
+    /pointsCarte\(\)\.length >= 2/.test(ou)&&/if \(SANS_API \|\| /.test(ou)&&/integrity = SRI\.js/.test(ou)&&/PLANIGNV2/.test(ou)&&/tile\.openstreetmap\.org/.test(ou)&&!/lieux_map_data|rdv_lieux/.test(ou)&&/p\[ée\]nitentiaire/.test(ou), ''); }
 // ---------- Tolérance aux fautes (Moteur.corriger, appliquée par la page à la recherche simple) : mêmes réponses qu'avec
 // l'orthographe correcte, aucune correction sur un lieu, un mot courant ou une question des tests ci-dessus.
 console.log('\n=== Fautes de frappe et d\'orthographe');

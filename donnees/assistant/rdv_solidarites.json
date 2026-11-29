@@ -1,0 +1,354 @@
+{
+ "objet": "Intitulés des services et motifs réservables en ligne sur le parcours public de RDV Solidarités, par département. Produit par scripts/assistant/rdv_solidarites.py.",
+ "source": "RDV Solidarités, parcours public « Prenez rendez-vous en ligne avec votre département »",
+ "url": "https://www.rdv-solidarites.fr/prendre_rdv?departement={departement}",
+ "date_extraction": "2026-11-29",
+ "departements": {
+  "03": [
+   "Accompagnement numérique",
+   "Animation",
+   "France Services",
+   "Je clique, j'apprends",
+   "Accompagnement Individuel - France Travail",
+   "Diagnostic numérique individuel",
+   "Je choisis le lieu de mon accompagnement individuel",
+   "Je choisis un lieu avec un atelier en groupe",
+   "Point d'information – Ateliers numériques & emploi",
+   "Accès et utilisation fablab",
+   "Utilisations du Fablab",
+   "Accompagnement et conseils",
+   "Autre demande administrative (une SEULE demande à préciser dans la prise de RDV)",
+   "Autres demandes administratives (plusieurs demandes à préciser lors de la prise de RDV)",
+   "CAF Allocations familiales",
+   "CAF Autres demandes (à préciser lors de la prise de RDV)",
+   "CAF Création de compte",
+   "CAF Déclarer un changement de situation",
+   "CAF Demande APL",
+   "CAF Informations",
+   "CAF Prime activité",
+   "CARSAT",
+   "CARSAT : demande d'information sur la retraite en ligne",
+   "CARSAT : demande de retraite en ligne",
+   "CARSAT : demande de suivi de retraite en ligne",
+   "CHEQUE ENERGIE",
+   "CPAM : création de compte en ligne",
+   "CPAM : demande C2S (Complémentaire Santé Solidaire)",
+   "CPAM : demande de carte vitale en ligne (perte, vol)",
+   "CPAM : demande de CEAM (carte européenne d'assurance maladie)",
+   "CPAM : Informations liées à l'ouverture du compte en ligne",
+   "CPAM : Informations liées aux remboursements",
+   "CPAM : mise à jour des informations personnelles sur le compe en ligne",
+   "CPAM : prise de RDV en ligne",
+   "CPAM Assurance maladie",
+   "DDGFIP Finances publiques",
+   "Demande administrative HORS BOUQUET Frances Services (une SEULE demande à préciser dans la prise de RDV)",
+   "Demandes administratives HORS BOUQUET Frances Services (PLUSIEURS demandes à préciser dans la prise de RDV)",
+   "France Connect : création d'un compte",
+   "FRANCE RENOV",
+   "FRANCE TITRES",
+   "France Titres/ANTS Demande CNI ou passeport",
+   "France Titres/ANTS Demande de certificat d'immatriculation",
+   "France Titres/ANTS Demande de Permis de conduire (FR/FR)",
+   "France Titres/ANTS Renouvellement de Permis de conduire (FR/FR)",
+   "FRANCE TRAVAIL",
+   "JUSTICE",
+   "LA POSTE",
+   "Ma Prime Adapt' : autres demandes (à préciser dans la prise de RDV)",
+   "Ma Prime Adapt' : création de compte",
+   "Ma Prime Adapt' : dépôt de dossier",
+   "Ma Prime Adapt' : dépôt de pièces pour paiement",
+   "Ma Prime Adapt' : Suivi de dossier",
+   "Ma Prime Rénov' : création de compte",
+   "Ma Prime Rénov' : demande aides CEE",
+   "Ma Prime Rénov' : dépôt de dossier",
+   "Ma Prime Rénov' : dépôt de pièces pour paiement",
+   "Ma Prime Rénov' : Suivi de dossier",
+   "Mail : création d'une adresse mail",
+   "Mon Espace Santé : création de compte",
+   "Mon Espace Santé : dépose de document(s) sur le compte en ligne",
+   "Mon Espace Santé : information sur le compte en ligne",
+   "MSA",
+   "MSA : demande d'information sur l'espace particulier",
+   "MSA : demande d'information sur la retraite en ligne",
+   "MSA : demande d'information sur le compte en ligne",
+   "MSA : demande de création de compte en ligne",
+   "MSA : demande de retraite en ligne",
+   "MSA : demande de suivi de retraite en ligne",
+   "RDV itinérance"
+  ],
+  "04": [
+   "Aide juridictionnelle"
+  ],
+  "13": [
+   "Premier rendez-vous d'entrée en accompagnement France Travail - Marseille Carré Gabriel"
+  ],
+  "14": [
+   "Acupuncture de grossesse",
+   "Contraception",
+   "Dépistage IST",
+   "Examen gynécologique",
+   "Sexologie - Nouvelle patiente"
+  ],
+  "22": [
+   "Consultation Médicale Suivi"
+  ],
+  "26": [
+   "Je souhaite avoir des conseils et / ou peser mon enfant",
+   "Je souhaite être rappelé par une infirmière-puéricultrice",
+   "SF - Je souhaite prendre RDV pour une consultation grossesse avec une sage-femme",
+   "SF - Je souhaite prendre un rendez vous pour préparer la naissance de mon enfant"
+  ],
+  "27": [
+   "Accès au droit",
+   "Information et soutien aux tuteurs familiaux",
+   "Droit des étrangers",
+   "Information juridique généraliste"
+  ],
+  "31": [
+   "Entretien de Suivi IAE du BP"
+  ],
+  "33": [
+   "ADIL (juriste)",
+   "Avocat Généraliste",
+   "CDAD 33 (juriste)"
+  ],
+  "34": [
+   "Entretien d'embauche",
+   "RDV de suivi SIAE",
+   "Rdv Suivi SIAE"
+  ],
+  "44": [
+   "Entretien d'évaluation professionelle"
+  ],
+  "46": [
+   "Commissaire de Justice",
+   "Juriste",
+   "Notaire",
+   "Rendez-vous en distanciel"
+  ],
+  "50": [
+   "Session de recrutement chantier d'insertion"
+  ],
+  "51": [
+   "Entretien d'embauche",
+   "Entretien de recherche d'emploi"
+  ],
+  "54": [
+   "Accès au droit",
+   "Délégué Défenseur des Droits",
+   "Écrivain public",
+   "Avocat - Consultation juridique généraliste",
+   "Avocat - Droit de la famille",
+   "Avocat - Droit du travail",
+   "Avocat - Droits des étrangers",
+   "Avocats - Droit du logement",
+   "MAIRIE D'HEILLECOURT - Juriste - rendez-vous d'orientation généraliste",
+   "MAIRIE DE LUDRES - Juriste - rendez-vous d'orientation généraliste",
+   "MAIRIE DE PULNOY - Juriste - rendez-vous d'orientation généraliste",
+   "MAISON DES ASSOCIATIONS D'ESSEY-LES-NANCY - Juriste - rendez-vous d'orientation généraliste",
+   "Tribunal judiciaire de Nancy - Juriste - rendez-vous d'orientation généraliste",
+   "Délégué du Défenseur des droits",
+   "Ecrivain public"
+  ],
+  "55": [
+   "PMI (Protection Maternelle Infantile)",
+   "Service social",
+   "Atelier massage bébé",
+   "Consultation 0-6 ans",
+   "Consultation 0-6 ans Commercy (45 min)",
+   "Consultation de puériculture",
+   "Besoin d'informations et de conseils (secretariat)",
+   "Besoin d’un RDV dans le cadre de mon accompagnement par la MDS (secretariat)",
+   "Besoins d’aides (administratives, financières, éducatives , autres...) (secretariat)"
+  ],
+  "57": [
+   "1er RDV de contractualisation - convocation"
+  ],
+  "59": [
+   "Audience",
+   "Notaire",
+   "Service Insertion et Emploi",
+   "Audience à juge unique (Mardi, Mercredi, Jeudi, Vendredi)",
+   "Audience de comparution immédiate (Lundi, Mardi, Mercredi, Jeudi, Vendredi)",
+   "Audience de la douzième chambre correctionnelle (Mercredi)",
+   "Audience de la septième chambre correctionnelle (Mardi, Mercredi)",
+   "Audience de la sixième chambre correctionnelle (Mardi, Mercredi)",
+   "Droit du logement",
+   "Accompagnement Professionnel"
+  ],
+  "62": [
+   "CSS (Centre de Santé Sexuelle)",
+   "MDPH - Maison Départementale des Personnes Handicapées",
+   "PMI (Protection Maternelle Infantile)",
+   "Je souhaite prendre un RDV avec une conseillère conjugale et familiale ( vie affective et sexuelle, problèmes de couples ou de familles, information sur la contraception...)",
+   "Je souhaite prendre un RDV médical pour ma contraception, pour un dépistage IST, une vaccination, pour un suivi ou un problème gynécologique.",
+   "Je souhaite prendre un RDV pour une IVG Médicamenteuse",
+   "Besoin d’informations du dossier en cours",
+   "Besoin d’informations sur les droits et aides existantes",
+   "j’ai reçu un courrier car je suis orienté pour la première fois vers un établissement ou un service médico-social adulte, je souhaite participer à une réunion d’information collective en présentiel à la MDPH à ARRAS",
+   "j’ai reçu un courrier car je suis orienté pour la première fois vers un établissement ou un service médico-social adulte, je souhaite participer à une réunion d’information collective en visio conférence",
+   "J’ai reçu un courrier car je suis orienté pour la première fois vers un établissement ou un service médico-social adulte, je souhaite prendre un rendez-vous individuel par téléphone.",
+   "Je suis un aidant et j'ai besoin de soutien",
+   "Atelier - Bien-être avec bébé",
+   "Atelier - Massage bien-être pour le bébé",
+   "Atelier - Sensoriel et moteur bébé",
+   "Atelier autour du jeu",
+   "Atelier Eveil bébé",
+   "Atelier éveil musical",
+   "Atelier portage",
+   "Atelier- lecture 0-3ans",
+   "Atelier- Sport et grossesse",
+   "Bilan école maternelle",
+   "Bilan médical des 2 ans",
+   "BOUGER PENDANT LES 1000 PREMIERS JOURS : SPORT ET PARENTALITE",
+   "Consultation de soutien/accompagnement à l'allaitement (avec une consultante en lactation)",
+   "Consultation médicale (examen, vaccination, examen du 9ème et 24ème mois)",
+   "Consultation puéricultrice (suivi poids/taille, allaitement/alimentation, sommeil/éveil)",
+   "Consultation Sage - Femme",
+   "Consultation Sage - Femme PMI",
+   "Examen du 24ème mois (consultation médicale)",
+   "Examen du 9ème et 24ème mois (consultation médicale)",
+   "Motricité - baby gym",
+   "Vaccination BCG"
+  ],
+  "64": [
+   "Démarches juridiques",
+   "Service social",
+   "RDV notaire",
+   "RDV accueil"
+  ],
+  "71": [
+   "Permanence juridique"
+  ],
+  "74": [
+   "Information collective",
+   "RDV Renouvellement de CE",
+   "RDV Renouvellement de CE - convocation",
+   "Rendez-vous signature de CE",
+   "Rendez-vous signature de CE - Convocation"
+  ],
+  "75": [
+   "Commissaire de Justice",
+   "Juriste",
+   "Médiation familiale",
+   "Notaire",
+   "Point Conseil Budget",
+   "Huissier de justice : Consultation juridique sur la gestion immobilière, expulsion, reconnaissance de dettes...",
+   "Association Olympe - Droit des étrangers",
+   "Surendettement et défense des droits des consommateurs (AGF)",
+   "Information sur la Médiation familiale",
+   "Conseils budgétaires (Crédit municipal de Paris)",
+   "Micro- Crédit (Crédit municipal de Paris)",
+   "Surendettement (Crédit municipal de Paris)"
+  ],
+  "76": [
+   "Accès au droit",
+   "Association tutélaire",
+   "Contentieux RSA",
+   "Droit des étrangers",
+   "Information juridique généraliste",
+   "Information juridique généraliste (Langue des signes française)",
+   "Information et soutien aux tuteurs familiaux"
+  ],
+  "77": [
+   "Pôle Personnes âgées",
+   "Pôle Personnes en situation de handicap",
+   "Service Gestion de l’Allocation RSA",
+   "Paiement - versement de ma prestation PA",
+   "Suivi de dossier PA",
+   "Paiement - versement de ma prestation PH",
+   "Suivi de dossier PH",
+   "Paiement / versement de mon RSA",
+   "Recours (indu, remise de dette, etc.)",
+   "Toute autre demande concernant mon dossier RSA"
+  ],
+  "79": [
+   "IMPACT CCAS de Thouars - Ateliers collectifs",
+   "IMPACT - CCAS de Thouars - Cycle intensif de remobilisation",
+   "IMPACT - CCAS de Thouars - Travail à la journée (TAJ)"
+  ],
+  "80": [
+   "Conseiller Numérique",
+   "MDPH - Maison Départementale des Personnes Handicapées",
+   "PMI - Centre de Santé Sexuelle",
+   "Devenir autonome sur les demarches administratives",
+   "Prendre en main un équipement informatique (smartphone, tablette, ordinateur)",
+   "Utiliser le numérique au quotidien",
+   "J'ai besoin d'information suite aux décisions de la Commission des Droits et de l'Autonomie des Personnes Handicapées (CDAPH)",
+   "J'ai besoin d'informations sur ma demande en cours",
+   "J'ai besoin de connaître mes droits et les aides existantes",
+   "J'ai reçu un Plan Personnalisé de Compensation pour mon enfant et je souhaite avoir un rendez-vous à la MDPH d'Amiens",
+   "J'ai reçu un Plan Personnalisé de Compensation pour mon enfant et je souhaite avoir un rendez-vous par téléphone",
+   "J'envisage de déposer un dossier à la MDPH",
+   "J’ai reçu un Plan Personnalisé de Compensation concernant une demande de sortie d’établissement ou de service et je souhaite avoir un rendez-vous à la MDPH d’Amiens",
+   "J’ai reçu un Plan Personnalisé de Compensation concernant une demande de sortie d’établissement ou de service et je souhaite avoir un rendez-vous par téléphone",
+   "Je souhaite être aidé pour écrire mon projet de vie (partie B du dossier)",
+   "Je souhaite être aidé pour faire une demande en ligne",
+   "Je souhaite être aidé pour une autre demande",
+   "Je suis aidant et je souhaite des informations concernant un proche",
+   "1er rdv avant IVG",
+   "1er RDV avant pose/retrait implant ou sterilet",
+   "Consultation gynécologique",
+   "Consultation médicale",
+   "Consultation puéricultrice",
+   "Consultation sage-femme",
+   "Contraception",
+   "Dépistage IST (consultation, prescription des examens, pas de prélèvement sanguin sur place)",
+   "Entretien prénatal précoce",
+   "Frottis/ prélèvements",
+   "Je ne souhaite pas préciser le motif de ma venue",
+   "RDV pose/retrait sterilet",
+   "RDV pour pose/retrait implant",
+   "Résultat examen/analyse",
+   "Test de grossesse",
+   "Urgence contraception",
+   "Vaccination (santé sexuelle)"
+  ],
+  "83": [
+   "CAF - Rendez-vous téléphonique (ou Visio) MONO",
+   "CAF - Rendez-vous téléphonique (ou Visio) TNS"
+  ],
+  "84": [
+   "Permanence avocat droit du travail",
+   "Permanence avocat généraliste"
+  ],
+  "86": [
+   "J'ai une question sur mes droits - Croix-Rouge Française - Accueil de Jour POITIERS",
+   "J'ai une question sur mes droits - PJ Gençay (Mairie Annexe), 1 place du Champ de Foire",
+   "J'ai une question sur mes droits - Tribunal judiciaire de Poitiers (4 bd du Maréchal de Lattre de Tassigny)"
+  ],
+  "88": [
+   "Entretien de recrutement"
+  ],
+  "90": [
+   "RSA - ORIENTATION"
+  ],
+  "91": [
+   "Avocat",
+   "Notaire",
+   "Droit des mineurs"
+  ],
+  "92": [
+   "CSS (Centre de Santé Sexuelle)",
+   "PMI (Protection Maternelle Infantile)",
+   "Consultation de sexologie",
+   "Consultation médicale avec la sage-femme",
+   "Consultation médicale avec le médecin",
+   "Contraception",
+   "Entretien d'éducation et conseil à la vie affective et sexuelle",
+   "Entretien de conseil conjugal",
+   "Entretien infirmier en centre de santé sexuelle",
+   "Information, conseil sur l'interruption volontaire de grossesse",
+   "Me rappeler pour une demande d'information CSS (Centre de Santé Sexuelle)",
+   "1er RDV de pesée du bébé / conseils, à la sortie de maternité",
+   "Consultation médicale après accouchement",
+   "Entretien postnatal précoce",
+   "Entretien prénatal précoce",
+   "RDV médical suivi de grossesse",
+   "Suivi de pesée et conseils développement de l'enfant (alimentation, sommeil, éveil)"
+  ],
+  "93": [
+   "ACCUEIL CAFE"
+  ]
+ }
+}

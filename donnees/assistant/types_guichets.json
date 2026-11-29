@@ -1,5 +1,5 @@
 {
-  "objet": "Correspondance entre une démarche ou une fiche et le type de service local de l'Annuaire de l'administration (DILA) qui la reçoit. Sans correspondance, pas d'encadré « Où aller ». Les indices sont cherchés, comme mots entiers, sans accents ni casse, dans l'organisme d'une démarche en ligne, et dans le titre et le thème d'une fiche service-public. Les règles s'appliquent dans l'ordre : la première qui correspond l'emporte.",
+  "objet": "Correspondance entre une démarche ou une fiche et le type de service local de l'Annuaire de l'administration (DILA) qui la reçoit. Sans correspondance, pas d'encadré « Où aller ». Les indices sont cherchés, comme mots entiers, sans accents ni casse, dans l'organisme d'une démarche en ligne, et dans le titre et le thème d'une fiche service-public. Les règles s'appliquent dans l'ordre : la première qui correspond l'emporte. Champs facultatifs : « collectivite » (commune, epci, departement) : le nom du service mène au site officiel déclaré de la collectivité (sites_collectivites/) ; « justice » : lieux de justice compétents pour la commune (justice.json) ; « acces_droit » : maisons de justice et points-justice de la commune (Annuaire, en direct) ; « rdv » : mots qui, trouvés dans les intitulés du département (rdv_solidarites.json), font proposer le parcours de prise de rendez-vous de RDV Solidarités.",
   "regles": [
     {
       "libelle": "Préfecture",
@@ -45,7 +45,8 @@
       ],
       "types": [
         "mairie"
-      ]
+      ],
+      "collectivite": "commune"
     },
     {
       "libelle": "Impôts",
@@ -75,6 +76,12 @@
       ],
       "types": [
         "maison_handicapees"
+      ],
+      "rdv": [
+        "mdph",
+        "handicap",
+        "handicapées",
+        "handicapés"
       ]
     },
     {
@@ -88,6 +95,106 @@
         "gendarmerie_departementale",
         "commissariat_police"
       ]
+    },
+    {
+      "libelle": "Conseil départemental",
+      "indices": [
+        "conseil départemental",
+        "département de",
+        "département du",
+        "département des",
+        "allocation personnalisée d'autonomie",
+        "apa",
+        "protection maternelle et infantile",
+        "pmi",
+        "aide sociale à l'enfance"
+      ],
+      "types": [
+        "cg"
+      ],
+      "collectivite": "departement",
+      "rdv": [
+        "pmi",
+        "protection maternelle",
+        "rsa",
+        "insertion",
+        "solidarité",
+        "solidarités",
+        "social",
+        "sociale",
+        "autonomie",
+        "apa",
+        "enfance",
+        "famille",
+        "familles"
+      ]
+    },
+    {
+      "libelle": "Intercommunalité",
+      "indices": [
+        "communauté de communes",
+        "communauté d'agglomération",
+        "communauté urbaine",
+        "métropole"
+      ],
+      "types": [
+        "epci"
+      ],
+      "collectivite": "epci"
+    },
+    {
+      "libelle": "Conseil de prud'hommes",
+      "indices": [
+        "prud'hommes",
+        "prud'homal",
+        "prud'homale",
+        "prudhommes"
+      ],
+      "types": [],
+      "justice": [
+        "prudhommes"
+      ]
+    },
+    {
+      "libelle": "Tribunal judiciaire",
+      "indices": [
+        "tribunal judiciaire",
+        "tribunal de proximité",
+        "juge aux affaires familiales",
+        "juge des contentieux de la protection",
+        "juge des tutelles",
+        "injonction de payer",
+        "aide juridictionnelle",
+        "divorce pour faute",
+        "divorce accepté",
+        "altération définitive du lien conjugal",
+        "séparation de corps"
+      ],
+      "types": [],
+      "justice": [
+        "tribunal_judiciaire",
+        "tribunal_proximite"
+      ]
+    },
+    {
+      "libelle": "Accès au droit",
+      "indices": [
+        "accès au droit",
+        "consultation juridique",
+        "consultations juridiques",
+        "consultation gratuite d'un avocat",
+        "point-justice",
+        "point justice",
+        "maison de justice",
+        "conciliateur de justice",
+        "conciliation de justice",
+        "consulter gratuitement un avocat"
+      ],
+      "types": [],
+      "justice": [
+        "cdad"
+      ],
+      "acces_droit": true
     }
   ]
 }
