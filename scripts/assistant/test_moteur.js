@@ -116,7 +116,7 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   verifie('B1 lien vers le formulaire à vide, en PDF, avec sa précision', /\/commencer\/declaration-prealable-embauche\/dossier_vide$/.test(A1.lignes[0].liens[0].url)&&/pas pour le remplir/.test(A1.lignes[0].liens[0].titre), A1.lignes[0].liens[0].url);
   const sans=ix.recs.find(r=>r.k==='sp'&&/^SP-R/.test(r.id)&&!r.sva&&!r.obs), A2=M.avantDeCommencer(sans);
   verifie('B2 démarche sans aucune donnée : pas de bloc', !A2.lignes.length&&!A2.resume, sans.id+' '+sans.t);
-  const avec=ix.recs.filter(r=>M.avantDeCommencer(r,META).lignes.length), delai=avec.filter(r=>M.avantDeCommencer(r,META).lignes.some(l=>l.cle==='delai'||(l.cle==='delais'&&/\d/.test(l.texte+l.liens.map(x=>x.texte).join(' ')))||(!['vigilance','delais'].includes(l.cle)&&/d[ée]lai/i.test(l.texte))));
+  const avec=ix.recs.filter(r=>M.avantDeCommencer(r,META).lignes.length), delai=avec.filter(r=>M.avantDeCommencer(r,META).lignes.some(l=>l.cle==='delai'||(l.cle==='delais'&&/\d/.test(l.texte+l.liens.map(x=>x.texte).join(' ')))||(!['vigilance','delais','pieces'].includes(l.cle)&&/d[ée]lai/i.test(l.texte))));
   verifie(`B3 aucun délai affiché sans donnée par démarche (${avec.length} blocs)`, !delai.length, delai.slice(0,3).map(r=>r.id).join(' ')||'aucun délai');
   verifie(`B4 au plus ${M.MAX_AVANT} lignes, et l'IBAN n'est pas présenté comme rempli`, avec.every(r=>M.avantDeCommencer(r,META).lignes.length<=M.MAX_AVANT)&&!('IBAN' in M.PRE_COURT));
   const obsPc=ix.recs.find(r=>r.obs&&r.acc&&r.acc[0]!=='TC'), A5=M.avantDeCommencer(obsPc,META), l5=A5.lignes.find(l=>l.cle==='aide');
@@ -245,7 +245,7 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   // Sobriété (consigne du 25/11) : une ligne = un symbole et quelques mots, sans explication ni mention promotionnelle.
   const texteLigne=(l)=>(l.texte||'')+[...(l.liens||[]),...(l.lien?[l.lien]:[])].map(x=>' '+x.texte+(x.apres?' '+x.apres:'')).join('');
   const longues=[], sansIco=[], pub=[], presque=[]; const icones=new Set([...gab.matchAll(/<symbol id="ti-([a-z-]+)"/g)].map(m=>m[1]));
-  const PUB=/impots\.gouv, ameli|La Poste|le propose sur toutes|descriptif du|peut être un peu différent|\b\d{2}\/\d{2}\/\d{4}\b|Légende complète/;
+  const PUB=/impots\.gouv, ameli|La Poste|le propose sur toutes|descriptif du \d|peut être un peu différent|\b\d{2}\/\d{2}\/\d{4}\b|Légende complète/;
   const mots=(t)=>new Set(M.norm(t).split(' ').filter(w=>w.length>2));
   for(const r of ix.recs){ const D=M.detailSymboles(r,META), A=M.avantDeCommencer(r,META).lignes;
     for(const l of [...D,...A]){ const t=texteLigne(l);
@@ -552,9 +552,9 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   verifie('CL3 carte : bouton « Voir sur la carte » à la fin de « Contacts utiles » dès qu\'une commune est connue ; le code postal demandé à un seul endroit, sous la question (aussi quand le département est connu) ; Leaflet de cdnjs avec SRI, Plan IGN puis OpenStreetMap ; lieux RDV jamais affichés ; points-justice pénitentiaires écartés',
     /id="contacts-carte"/.test(ou)&&/>Voir sur la carte<\/button>/.test(ou)&&/aria-expanded="false"/.test(ou)&&!/cp-carte/.test(ou)&&/if \(!COMMUNE\) \{ b\.hidden = true; slot\.innerHTML = ""; return; \}/.test(ou)&&/CHAMP_CP\("votre commune&nbsp;:"\)/.test(ou)&&/integrity = SRI\.js/.test(ou)&&/PLANIGNV2/.test(ou)&&/tile\.openstreetmap\.org/.test(ou)&&!/lieux_map_data|rdv_lieux/.test(ou)&&/p\[ée\]nitentiaire/.test(ou), '');
   const page=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8');
-  verifie('CL4 version avec assistant : pas de carte ; « Voir sur la carte » ouvre la page FORM dans un nouvel onglet, lien profond construit au clic, avec le seul numéro de démarche et le code commune (#d=…&c=…) ; la page FORM le lit une fois l\'index prêt et ouvre la carte',
+  verifie('CL4 version avec assistant : pas de carte ; « Voir sur la carte » ouvre la page FORM dans un nouvel onglet, lien profond construit au clic, avec le seul numéro de démarche et le code commune (#d=…&c=…) ; la page FORM le lit une fois l\'index prêt et ouvre la carte du bloc de la démarche, à défaut celle de « Contacts utiles »',
     /if \(SANS_API\) \{/.test(ou)&&/REPERTOIRE \+ "#d=" \+ encodeURIComponent\(TETE \? TETE\.id : ""\) \+ \(COMMUNE \? "&c=" \+ encodeURIComponent\(COMMUNE\.code\) : ""\)/.test(ou)&&/addEventListener\("click", \(ev\) => \{\s*ev\.currentTarget\.href/.test(ou)
-    &&/\^#d=\(\(\?:DN\|SP\)-\[A-Z\]\?\\d\+\)\(\?:&c=/.test(ou)&&/window\.ouvrirLienProfond\(\)/.test(page)&&/OUVRIR_CARTE = !!m\[2\]/.test(ou), '');
+    &&/\^#d=\(\(\?:DN\|SP\)-\[A-Z\]\?\\d\+\)\(\?:&c=/.test(ou)&&/window\.ouvrirLienProfond\(\)/.test(page)&&/OUVRIR_CARTE = true;/.test(ou)&&/if \(OUVRIR_CARTE && b0\)/.test(ou), '');
   // Contacts utiles : (a) contact publié pour la démarche, (b) guichet de l'Annuaire, (c) lien vers l'Annuaire en dernier recours.
   const SP=JSON.parse(fs.readFileSync(path.join(D,'contacts_sp.json'),'utf8')), dnf=fs.readdirSync(path.join(D,'contacts_dn')).filter(f=>/^\d\d\.json$/.test(f));
   const CD=JSON.parse(fs.readFileSync(path.join(D,'contacts_dn',String(161645%20).padStart(2,'0')+'.json'),'utf8')), tu=CD.demarches['DN-161645'], CK=Object.fromEntries(CD.champs.map((k,i)=>[k,i]));
@@ -564,10 +564,30 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   const agent=tous.filter(v=>[CK.nom,CK.adresse,CK.horaires].some(k=>/(^|[^\w])(M\.|Mr\.?|Mme|Mlle|Madame|Monsieur|Mademoiselle)(?![\w])/i.test(v[k]||'')));
   verifie('CU1 « Contacts utiles » : contact du service publié par Démarche Numérique en premier (aide aux petites entreprises, troubles urbains : la préfecture de région, son adresse, ses horaires, sans le numéro de remplissage (huit zéros)) ; aucun nom d\'agent ; puis le guichet de l\'Annuaire (pour une démarche nationale, même quand elle publie son contact), l\'Annuaire seulement en dernier recours',
     dnf.length===20&&tu&&/Préfecture de région/.test(tu[CK.nom])&&/75008/.test(tu[CK.adresse])&&tu[CK.tel]===''&&tu[CK.horaires]&&!fictif.length&&!sansCp.length&&!agent.length
-    &&ou.indexOf('contactsPublies(tete)')<ou.indexOf('services(lieu.code, types)')&&/if \(A\.dn && portee\(tete\) !== "nat"\) return afficher\(\[\]\)/.test(ou)&&/lignes\.length \? lignes\.join\(""\) : repli/.test(ou), tu&&tu.join(' | '));
+    &&ou.indexOf('contactsPublies(tete)')<ou.indexOf('services(lieu.code, types)')&&/if \(A\.dn && portee\(tete\) !== "nat"\) return afficher\(\[\]\)/.test(ou)&&/lignes\.length \? lignes\.join\(""\) : A\.lignes\.length \? "" : repli/.test(ou), tu&&tu.join(' | '));
   const f2991=(SP.fiches['SP-F2991']||[]).map(i=>SP.lieux[i]);
   verifie('CU2 fiche service-public : « Où s\'adresser » (DILA) lu pour chaque fiche, un lieu à guichet local donne son type de l\'Annuaire (pivot), les autres leur lien ou leurs coordonnées publiées ; un service en ligne prend la fiche la plus précise qui le cite',
     Object.keys(SP.fiches).length>3000&&f2991.some(e=>(e.pivot||[]).includes('sie'))&&f2991.some(e=>/impots\.gouv\.fr/.test(e.url||''))&&/^\d{4}-\d{2}-\d{2}$/.test(SP.date_export)&&/A\.pivots\.length \? A\.pivots/.test(ou), Object.keys(SP.fiches).length+' fiches'); }
+// Contact dans le bloc de chaque démarche, date limite de dépôt, démarches introuvables (consigne du 29 novembre, 2e partie).
+{ const ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8'), page=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8');
+  const LIM=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','limites_dn.json'),'utf8'));
+  const r=[{id:'DN-1'},{id:'DN-2'},{id:'DN-3'},{id:'DN-4'},{id:'SP-F1'}], L={limites:{'DN-1':'2026-11-28T23:59','DN-2':'2026-12-31T23:59'},closes:{'DN-4':'2026-11-24'},introuvables:['DN-3']};
+  const o=M.appliquerLimites(r,L,new Date(2026,10,29,12,0));
+  verifie('LD1 date limite de dépôt (page publique de la démarche) : démarche masquée la date passée, close (page « fermeture ») ou introuvable, « Dépôt jusqu\'au JJ/MM/AAAA » sinon ; appliqué avant la construction de l\'index, dans la page FORM et dans la version avec assistant',
+    o.map(x=>x.id).join()==='DN-2,SP-F1'&&M.ligneLimite(o[0])==="Dépôt jusqu'au 31/12/2026"&&M.ligneLimite({})===''&&M.appliquerLimites(r,null)===r
+    &&/^\d{4}-\d{2}-\d{2}$/.test(LIM.date_extraction)&&Object.values(LIM.limites).every(d=>/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(d))&&Array.isArray(LIM.introuvables)&&typeof (LIM.closes||{})==='object'
+    &&/recs = Moteur\.appliquerLimites\(recs, lim\);\s*IX = Moteur\.build\(recs\);/.test(page), Object.keys(LIM.limites).length+' dates, '+LIM.introuvables.length+' introuvables');
+  verifie('CB1 contact dans le bloc de chaque démarche (« Votre démarche », chaque « Démarche possible ») : service, adresse, téléphone, courriel, horaires, « Voir sur la carte » si l\'adresse est géocodée ; « Contacts utiles » garde le guichet de l\'Annuaire et ne répète pas le contact',
+    (page.match(/blocLimiteContact\(r\)/g)||[]).length>=3&&/class="contact-dem" data-id=/.test(page)&&/contactsUtiles\(\); remplirContactsDemarches\(\);/.test(ou)
+    &&/if \(!b\.length && A\.lignes\.length && !rdv\)/.test(ou)&&/A\.pt\) h \+= `<button type="button" class="voir-carte"/.test(ou)&&/data-carte-id=/.test(ou), ''); }
+// « Avant de commencer » : pièces à joindre nommées (PR 86, retirées par la PR 95, rétablies) ; champs des démarches publiées
+// après la dernière extraction du catalogue FORM, lus dans le descriptif ouvert (extraire_champs.py).
+{ const META=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','index_meta.json'),'utf8')), B=(i)=>{const k=ix.byId.get(i);return k===undefined?null:ix.recs[k];};
+  const A=M.avantDeCommencer(B('DN-13583'),META), P=(A.lignes.find(l=>l.cle==='pieces')||{}).texte||'', A2=M.avantDeCommencer(B('DN-69348'),META);
+  const g=B('DN-160382'), sans=ix.recs.filter(r=>r.k==='dn'&&!r.ch).length;
+  verifie('AV1 « Avant de commencer » nomme au plus deux pièces (libellé complet et court, sigles gardés), compte les autres, garde le préremplissage ; les lignes de fin (accessibilité) ne sont jamais coupées ; démarches récentes : questions et pièces lues dans le descriptif ouvert',
+    P==='À joindre : titre de séjour étranger du salarié ou récépissé et 2 autres'&&A.lignes.some(l=>l.texte==='Données récupérées : SIRET')&&A.lignes.slice(-1)[0].cle==='accessibilite'
+    &&/^À joindre : PJA - /.test((A2.lignes.find(l=>l.cle==='pieces')||{}).texte||'')&&g.ch>0&&g.pj.length>0&&sans<50, P+' ; sans champs : '+sans); }
 // Cas signalés par l'éditeur (29 novembre) : titre saisi en entier ; territoire du titre, pas l'adresse de l'organisme.
 { const G="Intempéries 30 septembre et 1er octobre 2026 dans le Gard - Demande d'indemnisation des dégâts subis par les collectivités territoriales et leurs groupements";
   const T="Aide pour les petites entreprises les plus affectées par les dommages subis lors des troubles urbains intervenus en marge des manifestations ayant eu lieu entre le 17 octobre et le 19 novembre 2026";

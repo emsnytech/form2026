@@ -526,6 +526,16 @@
     const sous = [c.adresse ? echapper(c.adresse) : "", tel, mel, c.horaires ? echapper(c.horaires) : ""].filter(Boolean).join(" · ");
     return `<li>${c.site ? `<a href="${echapper(c.site)}" target="_blank" rel="noopener">${echapper(c.nom)}</a>` : echapper(c.nom)}${sous ? `<span class="adr">${sous}</span>` : ""}</li>`;
   }
+  // Date limite de dépôt et démarches introuvables (limites_dn.json, lu sur la page publique de chaque démarche) : la page
+  // retire de l'index, avant de le construire, une démarche dont la date limite est passée, close ou devenue introuvable
+  // depuis l'export, sans attendre la mise à jour suivante ; les autres gardent leur date (« lim »).
+  function appliquerLimites(recs, L, maintenant) {
+    if (!L) return recs;
+    const lim = L.limites || {}, out = new Set([...(L.introuvables || []), ...Object.keys(L.closes || {})]), t = (maintenant || new Date()).getTime();
+    const passee = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(d || ""); return !!m && new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() < t; };
+    return recs.filter((r) => !out.has(r.id) && !passee(lim[r.id])).map((r) => (lim[r.id] ? { ...r, lim: lim[r.id] } : r));
+  }
+  const ligneLimite = (r) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec((r && r.lim) || ""); return m ? `Dépôt jusqu'au ${m[3]}/${m[2]}/${m[1]}` : ""; };
   // Commune la plus peuplée d'un département (code INSEE), pour interroger l'Annuaire sur la préfecture compétente.
   function communePrincipale(dep) { let m = null; if (COMMUNES) for (const l of COMMUNES.values()) for (const c of l) if (c.dep === dep && (!m || c.pop > m.pop)) m = c; return m; }
   let BESOINS = null;
@@ -1024,6 +1034,14 @@
         liens: [{ texte: "Aperçu des questions", url: base.replace(/\/$/, "") + "/dossier_vide",
                   titre: "Pour lire toutes les questions avant de commencer, pas pour le remplir",
                   apres: pdfNonAccessible(meta) ? "(PDF, non adapté aux lecteurs d'écran)" : "(PDF)" }] });
+      // Pièces à joindre : au plus deux nommées (libellé complet, ni « Autres documents », ni date ni mois), tant que la ligne tient en
+      // 90 caractères ; les autres sont comptées.
+      const lpj = [...new Set(r.pj || [])], cand = lpj.filter((x) => !/…$/.test(x) && !/^autres?\b/i.test(x) && !/\d{1,2}\/\d{1,2}\/\d{2,4}|\b(janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[ûu]t|septembre|octobre|novembre|d[ée]cembre)\b/i.test(x))
+        .map((x) => (/^\p{Lu}\p{Ll}/u.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x));
+      const lignePj = (n) => `À joindre : ${n.join(", ")}${lpj.length > n.length ? ` et ${lpj.length - n.length} autre${lpj.length - n.length > 1 ? "s" : ""}` : ""}`;
+      const noms = [];
+      for (const x of cand) { if (noms.length === 2) break; if (lignePj([...noms, x]).length <= 90) noms.push(x); }
+      if (noms.length) lignes.push({ cle: "pieces", ico: ICO.questions, texte: lignePj(noms), liens: [] });
       // Ce que le formulaire va chercher (signal « Données récupérées pour vous » de la ligne sous le titre), puis ce qui peut être prérempli.
       const pre = [...new Set(r.pre || [])], rec = pre.filter((p) => RECUPERE[p]).map((p) => PRE_COURT[p]), autres = pre.filter((p) => !RECUPERE[p] && PRE_COURT[p]).map((p) => PRE_COURT[p]);
       if (rec.length) lignes.push({ cle: "donnees", ico: ICO.rec, texte: `Données récupérées : ${rec.join(", ")}`, liens: [] });
@@ -1041,7 +1059,7 @@
     if (lignes.length && r.crt) fin.push({ cle: "carte", ico: ICO.carte, texte: "Contient une carte à manipuler", titre: CARTE_PHRASE, liens: [] });
     if (lignes.length && S.delais && lignes.length + fin.length < MAX_AVANT)
       lignes.push({ cle: "delais", ico: ICO.delais, texte: "Délais :", liens: [{ texte: "voir les statistiques", url: S.delais.url, titre: NOUVEL_ONGLET }] });
-    const tout = lignes.concat(fin).slice(0, MAX_AVANT);
+    const tout = lignes.slice(0, MAX_AVANT - fin.length).concat(fin);   // les lignes de fin ne sont jamais coupées
     return { resume: tout.length ? "Avant de commencer" + (resume.length ? " · " + resume.join(", ") : "") : "", lignes: tout };
   }
   // Détail du bouton « ? » : une ligne par symbole de la ligne sous le titre, qui commence par ce symbole (comment faire,
@@ -1077,6 +1095,6 @@
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", regroupements: new Map(), region: null, REGIONS };
+  const api = { appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", regroupements: new Map(), region: null, REGIONS };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);

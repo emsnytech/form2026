@@ -110,7 +110,8 @@ class Maj:
                 dire(f"    ÉCHEC du téléchargement : {e}"); return False
         slim = Path(self.a.carto) / "assistant" / f"slim_{jour}.jsonl"
         return (self.lancer(["python3", "scripts/assistant/extraire_slim.py", str(gz), str(slim)], "descriptif_dn")
-                and self.lancer(["python3", "scripts/assistant/extraire_descriptions.py", str(gz), str(Path(self.a.carto) / "assistant" / "descriptions_publiees.jsonl")], "descriptif_dn"))
+                and self.lancer(["python3", "scripts/assistant/extraire_descriptions.py", str(gz), str(Path(self.a.carto) / "assistant" / "descriptions_publiees.jsonl")], "descriptif_dn")
+                and self.lancer(["python3", "scripts/assistant/extraire_champs.py", str(gz), str(Path(self.a.carto) / "assistant" / "champs_export.jsonl")], "descriptif_dn"))
 
     def etape_dila(self):
         if not self.lancer(["python3", "scripts/assistant/maj_dila.py", "--carto", self.a.carto], "dila"): return False

@@ -35,7 +35,7 @@ Trois étages visés :
 | `justice.py` | Annuaire DILA et deux jeux du ministère de la Justice | une fois (29 nov.) | ~3 min, estimée | `justice.json` | local |
 | `sites_collectivites.py` | Présence numérique des territoires, ANCT (quotidien) | une fois (29 nov.) | ~1 min, estimée | `sites_collectivites/<dép>.json` | local |
 | `rdv_solidarites.py` | pages publiques RDV Solidarités (101) | une fois (29 nov.) | ~2 min (pause de 0,5 s) | `rdv_solidarites.json` | local |
-| `contacts_demarches.py` | pages publiques des 12 606 démarches DN | une fois (29 nov.) | ~1 h 30 (2 fils, pause de 0,5 s) | `contacts_dn/<nn>.json` (cache hors dépôt) | local |
+| `contacts_demarches.py` | pages publiques des 12 606 démarches DN (contact, date limite, introuvables) | deux fois (29 nov.) | ~3 h 30 par défaut (2 fils, pause de 0,5 s) ; ~1 h 15 avec 4 fils | `contacts_dn/<nn>.json` (cache hors dépôt) | local |
 | `accessibilite_plateformes.py` | déclaration d'accessibilité DN | une fois (25 nov.) | < 1 min | `accessibilite_plateformes.json` | local |
 | `organismes_sirene.py` | base Sirene (API) | une fois (25 nov.) | < 1 min | `organismes_sirene.json` | local |
 | `qualite.py` | Observatoire DINUM (ODS, par édition), Services Publics+ (data.gouv.fr) | 23 et 25 nov. | ~2 min, estimée | `qualite.json` | local |
@@ -131,7 +131,7 @@ pages DN (contacts, mensuel, local) ────► contacts (a)
 | France services, présence numérique, communes, préfectures | mensuelle | ~3 min en tout | Actions possible (sources ouvertes, sorties dans le dépôt) |
 | Justice (deux jeux du ministère, Annuaire) | mensuelle | ~3 min | Actions possible |
 | RDV Solidarités | mensuelle | ~2 min | local (pages publiques, débit modéré) |
-| Contacts des pages DN | **mensuelle**, relecture des pages de plus de 25 jours | ~1 h 30 | **local**, 2 fils, pause de 0,5 s |
+| Pages DN (contacts, date limite, introuvables) | **mensuelle**, relecture des pages de plus de 25 jours ; hebdomadaire envisageable pour les dates limites | ~1 h 15 à 3 h 30 | **local**, débit modéré |
 | Observatoire, Services Publics+ (`qualite.py`) | à chaque édition de l'Observatoire ; SPP mensuelle | ~2 min | local |
 | Accessibilité DN, Sirene | à la demande (changement de déclaration, nouvelle portée corrigée) | < 1 min | local |
 
