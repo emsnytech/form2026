@@ -7,7 +7,7 @@ Le dernier contrôle vérifie que les références de exemples.json (à côté d
 import json, glob, re, collections, html, sys, unicodedata
 import argparse, os, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from departements import deduire, affiner_nationale, titre_technique, charger_communes, _dans as dep_dans_texte
+from departements import deduire, affiner_nationale, titre_technique, charger_communes, _dans as dep_dans_texte, _n as _norm_dep, ETABLISSEMENTS
 ap=argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--form', default=os.path.expanduser('~/Documents/form2026-site'), help='clone du dépôt FORM 2026')
 ap.add_argument('--carto', default=os.path.expanduser('~/Documents/cartographie'), help='dossier cartographie (dila/, Bdddemarchesfinoctobre/, assistant/)')
@@ -97,16 +97,21 @@ for num,a in desc.items():
         if tn in PRE: pre.add(PRE[tn])
         if tn=='Carte': carte=True   # carte à manipuler : peut gêner certains usagers (accessibilité)
     slug=(a[2] or '').rsplit('/',1)[-1]
+    dep_adresse=None
     national = torg in ('administration_centrale','operateur_d_etat') and not re.search(r'pr[ée]fecture|d[ée]partement|r[ée]gion|acad[ée]m|rectorat|\bDD|\bDR|DREAL|DRAAF|\bARS\b|\bCAF\b|CPAM|ville|mairie|commune',org or '',re.I)
     if national:
         po,dep,regle=affiner_nationale(org,titre)
         if regle: affines[regle].append({'id':'DN-%d'%num,'portee':po,'dep':dep or '','organisme':org,'titre':titre})
     elif dep:
-        po='dep'
-        # Département déclaré, mais le titre en nomme un autre après « en » ou « dans » : listé, jamais modifié (chantier des
-        # départements déclarés douteux).
+        po='dep'; dep_adresse=None
+        # Le département déclaré est celui de l'adresse de l'organisme déclarant (un ministère à Paris pour une démarche du
+        # Gard). Quand le titre en nomme un autre après « en » ou « dans », le titre prime, sauf pour un établissement local
+        # (lycée, collège…), dont l'adresse est le territoire. Le département déclaré est gardé (« dep_declare ») et listé.
         d2,f2=dep_dans_texte(titre,titre=True)
-        if d2 and f2.startswith('département après') and d2!=dep: declares_divergents.append({'id':'DN-%d'%num,'dep_declare':dep,'dep_titre':d2,'organisme':org,'titre':titre})
+        if d2 and f2.startswith('département après') and d2!=dep:
+            local=bool(ETABLISSEMENTS.search(_norm_dep(org)))
+            declares_divergents.append({'id':'DN-%d'%num,'dep_declare':dep,'dep_titre':d2,'organisme':org,'titre':titre,'retenu':dep if local else d2})
+            if not local: dep_adresse,dep=dep,d2
     else:
         d,forme,source,autre=deduire(org,titre)
         if d:
@@ -124,6 +129,7 @@ for num,a in desc.items():
       'fd':[x.strip() for x in (fr.get('fiches_dila') or '').split(';') if x.strip()],'fe':(a[5] or '')[:10]})
     if carte: recs[-1]['crt']=1
     if corr: recs[-1]['po_declaree']=po_decl; recs[-1]['dep_declare']=dep_decl
+    elif po=='dep' and dep_adresse: recs[-1]['dep_declare']=dep_adresse
     if titre_technique(titre): recs[-1]['tc']=1; techniques.append({'id':'DN-%d'%num,'n':nd or 0,'portee':po,'titre':titre,'code':titre_technique(titre)})
 print('DN',len(recs),dict(skipped))
 print('démarches de recette écartées :',{k:len(v) for k,v in recettes.items()},'; gardées et signalées (plus de 10 dossiers) :',len(recettes_gardees))

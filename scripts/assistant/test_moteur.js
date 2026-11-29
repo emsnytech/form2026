@@ -112,7 +112,7 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   const B=(i)=>{const k=ix.byId.get(i);return k===undefined?null:ix.recs[k];};
   const META=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','index_meta.json'),'utf8'));
   const emb=B('DN-13583'), A1=M.avantDeCommencer(emb,META);
-  verifie('B1 démarche DN avec pièces et pré-remplissage (DN-13583) : titre « 28 questions, 3 pièces », première ligne « Voir le formulaire (PDF…) » sans le décompte, puis « Données récupérées : SIRET » (pas dans le « ? »)', A1.resume==='Avant de commencer · 28\u00a0questions, 3\u00a0pièces'&&A1.lignes[0].cle==='questions'&&A1.lignes[0].texte===''&&A1.lignes.some(l=>l.cle==='donnees'&&l.texte==='Données récupérées : SIRET')&&!M.detailSymboles(B('DN-13583'),META).some(d=>/Données récupérées/.test(d.texte)), A1.lignes.map(l=>l.texte).join(' | '));
+  verifie('B1 démarche DN avec pièces et pré-remplissage (DN-13583) : titre « 28 questions, 3 pièces », première ligne « Aperçu des questions (PDF…) » sans le décompte, puis « Données récupérées : SIRET » (pas dans le « ? »)', A1.resume==='Avant de commencer · 28\u00a0questions, 3\u00a0pièces'&&A1.lignes[0].cle==='questions'&&A1.lignes[0].texte===''&&A1.lignes.some(l=>l.cle==='donnees'&&l.texte==='Données récupérées : SIRET')&&!M.detailSymboles(B('DN-13583'),META).some(d=>/Données récupérées/.test(d.texte)), A1.lignes.map(l=>l.texte).join(' | '));
   verifie('B1 lien vers le formulaire à vide, en PDF, avec sa précision', /\/commencer\/declaration-prealable-embauche\/dossier_vide$/.test(A1.lignes[0].liens[0].url)&&/pas pour le remplir/.test(A1.lignes[0].liens[0].titre), A1.lignes[0].liens[0].url);
   const sans=ix.recs.find(r=>r.k==='sp'&&/^SP-R/.test(r.id)&&!r.sva&&!r.obs), A2=M.avantDeCommencer(sans);
   verifie('B2 démarche sans aucune donnée : pas de bloc', !A2.lignes.length&&!A2.resume, sans.id+' '+sans.t);
@@ -175,8 +175,8 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   verifie('Z4 « Accessibilité non connue » et le taux de la plateforme n\'ouvrent jamais seuls « Avant de commencer » et vient toujours en dernière ligne', !seule.length&&!pasDerniere.length&&!M.avantDeCommencer(B('SP-R11193'),META).lignes.length&&M.avantDeCommencer(B('DN-13583'),META).lignes.slice(-1)[0].cle==='accessibilite', [...seule,...pasDerniere].slice(0,3).map(r=>r.id).join(' ')||'SP-R11193 sans bloc ; DN-13583 : '+M.avantDeCommencer(B('DN-13583'),META).lignes.map(l=>l.cle).join(', '));
   // Signaux de simplicité (FranceConnect, données récupérées) : positifs, seulement quand c'est vrai.
   const SIMP=(r)=>M.symboles(r,META).simp.map(s=>s.cle);
-  const dnSansFc=ix.recs.filter(r=>r.k==='dn'&&!SIMP(r).includes('fc'));
-  verifie(`S1 toute démarche de Démarche Numérique affiche « FranceConnect » (${ix.recs.filter(r=>r.k==='dn').length} démarches)`, !dnSansFc.length&&M.symboles(B('DN-13583'),META).simp[0].texte==='FranceConnect', dnSansFc.slice(0,3).map(r=>r.id).join(' ')||M.symboles(B('DN-13583'),META).simp[0].detail);
+  const pourPart=(r)=>/^(particulier|mixte)$/.test(r.cat||''), dnFcFaux=ix.recs.filter(r=>r.k==='dn'&&SIMP(r).includes('fc')!==pourPart(r));
+  verifie(`S1 « FranceConnect » sur une démarche de Démarche Numérique destinée aux particuliers (particulier, mixte) et seulement là ; rien pour une collectivité, une entreprise ou une association (${ix.recs.filter(r=>r.k==='dn').length} démarches)`, !dnFcFaux.length&&M.symboles(B('DN-69348'),META).simp[0].texte==='FranceConnect'&&!SIMP(B('DN-160382')).includes('fc')&&!SIMP(B('DN-13583')).includes('fc'), dnFcFaux.slice(0,3).map(r=>r.id+' '+r.cat).join(' '));
   const spFc=ix.recs.filter(r=>r.k==='sp'&&SIMP(r).includes('fc')).map(r=>r.id), obsFc=ix.recs.filter(r=>/^FranceConnect/.test(r.fc||'')).map(r=>r.id);
   const papier=ix.recs.filter(r=>r.k==='sp'&&!r.fc&&SIMP(r).length);
   verifie(`S2 une fiche service-public n'a « FranceConnect » que si l'Observatoire le déclare (${spFc.length}), et aucune autre fiche n'a de signal de simplicité`,
@@ -216,7 +216,7 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   verifie('J9 médaille sans territoire : la nationale a des démarches locales de même titre, la carte propose « préciser le vôtre » ; avec le 05, la démarche des Hautes-Alpes est citée',
     M.jumellesDe(ix,B('DN-69348')).map(i=>ix.recs[i].id).includes('DN-118359')&&/Certains départements ont leur propre démarche&nbsp;: <button type="button" class="lien-changer" id="preciser-dep">préciser le vôtre<\/button>/.test(gab)&&/a aussi sa propre démarche/.test(gab));
   const pdf=M.avantDeCommencer(B('DN-69348'),META).lignes[0].liens[0];
-  verifie('J10 « Voir le formulaire (PDF non accessible) », ou « (PDF) » quand la plateforme ne le dit pas, lu dans accessibilite_plateformes.json', META.acc_plateformes.dn.pdf_non_accessible===true&&pdf.apres==='(PDF non accessible)'&&pdf.texte==='Voir le formulaire'&&M.avantDeCommencer(B('DN-69348'),{}).lignes[0].liens[0].apres==='(PDF)', pdf.texte+' '+pdf.apres);
+  verifie('J10 « Aperçu des questions (PDF, non adapté aux lecteurs d\'écran) », ou « (PDF) » quand la plateforme ne le dit pas, lu dans accessibilite_plateformes.json', META.acc_plateformes.dn.pdf_non_accessible===true&&pdf.apres==="(PDF, non adapté aux lecteurs d'écran)"&&pdf.texte==='Aperçu des questions'&&M.avantDeCommencer(B('DN-69348'),{}).lignes[0].liens[0].apres==='(PDF)', pdf.texte+' '+pdf.apres);
   const dnD=B('DN-69348'), spD=ix.recs.find(r=>r.k==='sp'&&M.symboles(r,META).voies.length), SD=M.symboles(dnD,META);
   verifie('D1 délais constatés : le lien vers la page statistiques (adresse de la démarche, « commencer » → « statistiques ») existe pour toute démarche Démarche Numérique (dans « Avant de commencer » ou, sinon, dans le détail « ? »)',
     SD.delais&&SD.delais.url==='https://demarche.numerique.gouv.fr/statistiques/'+dnD.u&&ix.recs.filter(r=>r.k==='dn'&&r.u).every(r=>{const d=M.symboles(r,META).delais;return d&&/\/statistiques\//.test(d.url)&&!/\/commencer\//.test(d.url);})&&/Moteur\.detailSymboles\(r, META \|\| \{\}, \{ site, avant \}\)/.test(gab), SD.delais&&SD.delais.url);
@@ -332,8 +332,8 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
     c&&c.texte==='Formulaire cerfa n° 13974*02'&&c.url==='https://www.formulaires.service-public.gouv.fr/gf/cerfa_13974.do'&&!sansLien.length&&/<a class="mode cerfa" href=/.test(page)&&!R.some(r=>r.k==='dn'&&M.symboles(r,META).cerfa), c&&c.texte);
   const dn=R.find(r=>r.id==='DN-69348'), pos=M.detailSymboles(dn,META,{avant:false}), vd=M.detailSymboles(dn,META);
   const lf=pos.find(d=>d.lien&&/\/dossier_vide$/.test(d.lien.url));
-  verifie('L2 carte « Démarches possibles » (Démarche Numérique) : « Voir le formulaire (PDF) » dans le « ? » ; pas dans le « ? » de « Votre démarche », où « Avant de commencer » le porte',
-    !!lf&&lf.lien.texte==='Voir le formulaire'&&/^\(PDF/.test(lf.lien.apres)&&lf.ico===M.ICO.formulaire&&!vd.some(d=>d.lien&&/dossier_vide/.test(d.lien.url))&&M.avantDeCommencer(dn,META).lignes.some(l=>l.liens.some(x=>/dossier_vide/.test(x.url)))
+  verifie('L2 carte « Démarches possibles » (Démarche Numérique) : « Aperçu des questions (PDF) » dans le « ? » ; pas dans le « ? » de « Votre démarche », où « Avant de commencer » le porte',
+    !!lf&&lf.lien.texte==='Aperçu des questions'&&/^\(PDF/.test(lf.lien.apres)&&lf.ico===M.ICO.formulaire&&!vd.some(d=>d.lien&&/dossier_vide/.test(d.lien.url))&&M.avantDeCommencer(dn,META).lignes.some(l=>l.liens.some(x=>/dossier_vide/.test(x.url)))
     &&/ligneSymboles\(r, nomOrg\(r\) \+ " · Démarche Numérique", nomOrg\(r\), undefined, false\)/.test(page), lf&&lf.lien.url); }
 // Expressions « carte grise » et « liste(s) électorale(s) » ; service en ligne devant le formulaire. R : premier résultat de la
 // recherche ; A : « Votre démarche ».
@@ -519,7 +519,7 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   verifie('AF1 consigne : l\'assistant ne parle pas de lui (ni « je », ni « n\'existe peut-être pas encore », ni « signalez-la ») ; énumération une ligne par élément au format [[DN-…|nom]] ; aucun contact dans le texte ; la page retire une phrase où il dit « je »',
     /Ne parle jamais de toi/.test(cons)&&/\[\[DN-12345\|Calvados\]\]/.test(cons)&&/Contacts utiles/.test(cons)&&!/Si vous en connaissez une, signalez-la/.test(cons)&&/sansJe\(t\)/.test(page)&&/\(\?:\\\|\(\[\^\\\]\\n\]\{1,60\}\)\)\?/.test(page), cons.length+' caractères');
   verifie('AF2 « Contacts utiles » à la fin de la réponse : une ligne par service, lus dans des sources ouvertes (Annuaire, ministère de la Justice), avec le téléphone publié ; préfecture si le département est connu',
-    /id="contacts"/.test(page)&&/Contacts utiles<\/h2>/.test(ou)&&/Source&nbsp;: Annuaire de l'administration \(DILA\)/.test(ou)&&/services\(lieu\.code, types\)/.test(ou)&&/tel:/.test(fs.readFileSync(path.join(__dirname,'moteur.js'),'utf8').match(/function ligneContactHtml[\s\S]*?\n  \}/)[0]), '');
+    /id="contacts"/.test(page)&&/Contacts utiles<\/h2>/.test(ou)&&/AN_SRC = "Annuaire de l'administration \(DILA\)"/.test(ou)&&/services\(lieu\.code, types\)/.test(ou)&&/tel:/.test(fs.readFileSync(path.join(__dirname,'moteur.js'),'utf8').match(/function ligneContactHtml[\s\S]*?\n  \}/)[0]), '');
   const dq=M.departementConnu("Ma commune veut rénover l'école pour consommer moins d'énergie, Gironde","");
   verifie('AF3 Gironde nommée dans la question : département connu (33), la commune n\'est pas demandée ; pas de « Et si je n\'ai pas Internet ? » pour une commune, une entreprise ou une association',
     dq==='33'&&M.departementConnu('titre de séjour en Seine-et-Marne','')==='77'&&M.departementConnu('un lot de vêtements','')===''&&/if \(dq && /.test(ou)&&/jamais la commune/.test(ou)&&/enLigne\(r\) && !pro/.test(page), dq);
@@ -549,8 +549,36 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   verifie('CL2 site de la collectivité (présence numérique des territoires) et RDV Solidarités : fichiers par département, règles « collectivite » et « rdv » ; le nom mène au site déclaré, à défaut à la fiche de l\'Annuaire',
     /^https:/.test(S.departement)&&Object.keys(S.communes).length>100&&T.find(r=>r.libelle==='Mairie').collectivite==='commune'&&T.find(r=>r.collectivite==='departement'&&r.rdv)&&RV.departements['62']
     &&/x\.site = sites\[i\] \|\| x\.fiche \|\| x\.site/.test(ou)&&/prendre_rdv\?departement=/.test(RV.url), Object.keys(RV.departements).length+' départements RDV');
-  verifie('CL3 carte : à la demande (details), au moins deux lieux, Leaflet de cdnjs avec SRI, Plan IGN puis OpenStreetMap, pas de carte sans API ; lieux RDV jamais affichés ; points-justice pénitentiaires écartés',
-    /pointsCarte\(\)\.length >= 2/.test(ou)&&/if \(SANS_API \|\| /.test(ou)&&/integrity = SRI\.js/.test(ou)&&/PLANIGNV2/.test(ou)&&/tile\.openstreetmap\.org/.test(ou)&&!/lieux_map_data|rdv_lieux/.test(ou)&&/p\[ée\]nitentiaire/.test(ou), ''); }
+  verifie('CL3 carte : bouton « Voir sur la carte » à la fin de « Contacts utiles » dès qu\'une commune est connue, sinon le code postal demandé au même endroit ; Leaflet de cdnjs avec SRI, Plan IGN puis OpenStreetMap ; lieux RDV jamais affichés ; points-justice pénitentiaires écartés',
+    /id="contacts-carte"/.test(ou)&&/>Voir sur la carte<\/button>/.test(ou)&&/aria-expanded="false"/.test(ou)&&/Voir sur la carte&nbsp;: votre code postal/.test(ou)&&/if \(!COMMUNE\)/.test(ou)&&/integrity = SRI\.js/.test(ou)&&/PLANIGNV2/.test(ou)&&/tile\.openstreetmap\.org/.test(ou)&&!/lieux_map_data|rdv_lieux/.test(ou)&&/p\[ée\]nitentiaire/.test(ou), '');
+  const page=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8');
+  verifie('CL4 version avec assistant : pas de carte ; « Voir sur la carte » ouvre la page FORM dans un nouvel onglet, lien profond construit au clic, avec le seul numéro de démarche et le code commune (#d=…&c=…) ; la page FORM le lit une fois l\'index prêt et ouvre la carte',
+    /if \(SANS_API\) \{/.test(ou)&&/REPERTOIRE \+ "#d=" \+ encodeURIComponent\(TETE \? TETE\.id : ""\) \+ \(COMMUNE \? "&c=" \+ encodeURIComponent\(COMMUNE\.code\) : ""\)/.test(ou)&&/addEventListener\("click", \(ev\) => \{\s*ev\.currentTarget\.href/.test(ou)
+    &&/\^#d=\(\(\?:DN\|SP\)-\[A-Z\]\?\\d\+\)\(\?:&c=/.test(ou)&&/window\.ouvrirLienProfond\(\)/.test(page)&&/OUVRIR_CARTE = !!m\[2\]/.test(ou), '');
+  // Contacts utiles : (a) contact publié pour la démarche, (b) guichet de l'Annuaire, (c) lien vers l'Annuaire en dernier recours.
+  const SP=JSON.parse(fs.readFileSync(path.join(D,'contacts_sp.json'),'utf8')), dnf=fs.readdirSync(path.join(D,'contacts_dn')).filter(f=>/^\d\d\.json$/.test(f));
+  const CD=JSON.parse(fs.readFileSync(path.join(D,'contacts_dn',String(161645%20).padStart(2,'0')+'.json'),'utf8')), tu=CD.demarches['DN-161645'], CK=Object.fromEntries(CD.champs.map((k,i)=>[k,i]));
+  const tous=dnf.flatMap(f=>Object.values(JSON.parse(fs.readFileSync(path.join(D,'contacts_dn',f),'utf8')).demarches));
+  const fictif=tous.filter(v=>{const d=(v[CK.tel]||'').replace(/\D/g,''); return d.length===10&&new Set(d.slice(2)).size===1;});
+  const sansCp=tous.filter(v=>v[CK.adresse]&&!/(^|\D)\d{5}(\D|$)/.test(v[CK.adresse])&&!(/\d/.test(v[CK.adresse])&&/(^|[^\p{L}])(rue|avenue|av\.|boulevard|bd|place|quai|chemin|all[ée]e|route|impasse|cours|square|esplanade|parvis|rond-point|voie|promenade|passage|cit[ée]|lieu-dit|BP|CS|TSA)(?![\p{L}])/iu.test(v[CK.adresse])));
+  const agent=tous.filter(v=>[CK.nom,CK.adresse,CK.horaires].some(k=>/(^|[^\w])(M\.|Mr\.?|Mme|Mlle|Madame|Monsieur|Mademoiselle)(?![\w])/i.test(v[k]||'')));
+  verifie('CU1 « Contacts utiles » : contact du service publié par Démarche Numérique en premier (aide aux petites entreprises, troubles urbains : la préfecture de région, son adresse, ses horaires, sans le numéro de remplissage (huit zéros)) ; aucun nom d\'agent ; puis le guichet de l\'Annuaire, l\'Annuaire seulement en dernier recours',
+    dnf.length===20&&tu&&/Préfecture de région/.test(tu[CK.nom])&&/75008/.test(tu[CK.adresse])&&tu[CK.tel]===''&&tu[CK.horaires]&&!fictif.length&&!sansCp.length&&!agent.length
+    &&ou.indexOf('contactsPublies(tete)')<ou.indexOf('services(lieu.code, types)')&&/if \(A\.dn\) return afficher\(\[\]\)/.test(ou)&&/lignes\.length \? lignes\.join\(""\) : repli/.test(ou), tu&&tu.join(' | '));
+  const f2991=(SP.fiches['SP-F2991']||[]).map(i=>SP.lieux[i]);
+  verifie('CU2 fiche service-public : « Où s\'adresser » (DILA) lu pour chaque fiche, un lieu à guichet local donne son type de l\'Annuaire (pivot), les autres leur lien ou leurs coordonnées publiées ; un service en ligne prend la fiche la plus précise qui le cite',
+    Object.keys(SP.fiches).length>3000&&f2991.some(e=>(e.pivot||[]).includes('sie'))&&f2991.some(e=>/impots\.gouv\.fr/.test(e.url||''))&&/^\d{4}-\d{2}-\d{2}$/.test(SP.date_export)&&/A\.pivots\.length \? A\.pivots/.test(ou), Object.keys(SP.fiches).length+' fiches'); }
+// Cas signalés par l'éditeur (29 novembre) : titre saisi en entier ; territoire du titre, pas l'adresse de l'organisme.
+{ const G="Intempéries 30 septembre et 1er octobre 2026 dans le Gard - Demande d'indemnisation des dégâts subis par les collectivités territoriales et leurs groupements";
+  const T="Aide pour les petites entreprises les plus affectées par les dommages subis lors des troubles urbains intervenus en marge des manifestations ayant eu lieu entre le 17 octobre et le 19 novembre 2026";
+  const B=(i)=>{const k=ix.byId.get(i);return k===undefined?null:ix.recs[k];}, META=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','index_meta.json'),'utf8'));
+  const CG=M.choisir(ix,G,{k:20}), CT=M.choisir(ix,T,{k:20}), g=B('DN-160382');
+  const U=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','a_la_une.json'),'utf8')).retenues.find(x=>(x.ids||[]).includes('DN-160382'));
+  const RL=U?M.reponseLigne(ix,U,{}):null;
+  verifie('RF1 « Intempéries … dans le Gard … » saisi en entier : « Votre démarche » DN-160382, du Gard (30) et non de Paris (adresse du ministère déclarant, gardée dans dep_declare) ; une seule démarche (pas « Vos démarches ») ; sans question de département depuis « À la une » ; pas de FranceConnect (collectivités)',
+    CG.principal===g&&g.dep==='30'&&g.dep_declare==='75'&&!M.besoins(ix,G,{}).length&&M.titreSaisi(ix,G)===g&&(!RL||(RL.principal===g&&!RL.question))&&!M.symboles(g,META).simp.some(x=>x.cle==='fc'), (CG.principal&&CG.principal.id)+' '+g.dep+' '+(RL&&RL.question));
+  verifie('RF2 « Aide pour les petites entreprises … troubles urbains … » saisi en entier : « Votre démarche » DN-161645, une seule démarche',
+    CT.principal&&CT.principal.id==='DN-161645'&&!M.besoins(ix,T,{}).length, CT.principal&&CT.principal.id); }
 // ---------- Tolérance aux fautes (Moteur.corriger, appliquée par la page à la recherche simple) : mêmes réponses qu'avec
 // l'orthographe correcte, aucune correction sur un lieu, un mot courant ou une question des tests ci-dessus.
 console.log('\n=== Fautes de frappe et d\'orthographe');

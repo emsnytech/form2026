@@ -37,7 +37,8 @@ VERSION_IA = Path.home() / "Documents" / "cartographie" / "assistant" / "artefac
 # noms qu'elle attend (window.FORM_DATA vide). L'éditeur publie depuis ce dossier.
 ARTEFACT = VERSION_IA.parent
 FICHIERS_IA = ["index.json", "index_meta.json", "exemples.json", "plus_demandees.json", "a_la_une.json", "types_guichets.json",
-               "communes.json", "france_services.json", "besoins.json", "titres_identite.json", "sigles.json", "prefectures.json", "rdv_solidarites.json"]
+               "communes.json", "france_services.json", "besoins.json", "titres_identite.json", "sigles.json", "prefectures.json", "rdv_solidarites.json",
+               "contacts_sp.json"] + [f"contacts_dn/{k:02d}.json" for k in range(20)]
 
 CSS_DIALOGUE = """dialog{max-width:36rem;width:calc(100% - 32px);border:1px solid var(--line2);border-radius:14px;padding:20px 22px;background:var(--fond);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
@@ -142,6 +143,7 @@ if "--depuis" in sys.argv:
         VERSION_IA.write_text(avec_moteur(adapter(gabarit, ADAPTATIONS_IA)), encoding="utf-8")
         lignes = [f"version_ia.html\t{(ARTEFACT / 'version_ia.html').stat().st_size}"]
         for f in FICHIERS_IA:
+            (ARTEFACT / f).parent.mkdir(exist_ok=True)
             shutil.copyfile(RACINE / "donnees" / "assistant" / f, ARTEFACT / f)
             lignes.append(f"{f}\t{(ARTEFACT / f).stat().st_size}")
         (ARTEFACT / "LISEZMOI.txt").write_text("Version avec assistant : la page (version_ia.html) et les fichiers qu'elle charge, à placer à côté\n"
