@@ -11,8 +11,11 @@ n'est pas gardé, ni une adresse sans code postal ni numéro de voie (« adresse
 « Contacts utiles » s'en sert en premier, avant le guichet de l'Annuaire. Un fichier par reste du numéro divisé par 20,
 chargé seulement quand il sert.
 
-    python3 scripts/assistant/contacts_demarches.py [--cache <fichier.jsonl>] [--limite N]
-Le cache (hors dépôt) garde ce qui a été lu, pour reprendre une lecture interrompue.
+    python3 scripts/assistant/contacts_demarches.py [--cache <fichier.jsonl>] [--age 25] [--fils 2] [--pause 0.5] [--limite N]
+Relançable : le cache (hors dépôt) garde ce qui a été lu ; une lecture interrompue reprend où elle s'est arrêtée, et une
+page lue il y a plus de --age jours est relue. Débit modéré : --fils lectures en parallèle, --pause secondes après chacune
+(par défaut 2 et 0,5 : environ 4 pages par seconde, une heure pour l'ensemble). La date de relevé (la plus récente) est
+écrite dans chaque fichier et reprise dans la note « Comment ça marche ».
 """
 import argparse, concurrent.futures, datetime, html, json, os, re, sys, threading, time, urllib.request
 from pathlib import Path
@@ -104,14 +107,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--cache", default=os.path.expanduser("~/Documents/cartographie/assistant/contacts_dn_cache.jsonl"))
     ap.add_argument("--limite", type=int, default=0)
+    ap.add_argument("--age", type=int, default=25, help="relire les pages lues il y a plus de N jours")
+    ap.add_argument("--fils", type=int, default=2, help="lectures en parallèle")
+    ap.add_argument("--pause", type=float, default=0.5, help="pause après chaque lecture, en secondes")
     a = ap.parse_args()
     dn = [(x["id"], x["u"]) for x in json.load(open(INDEX, encoding="utf-8")) if x["k"] == "dn" and x.get("u")]
     if a.limite: dn = dn[: a.limite]
     lus = {}
+    limite = (datetime.date.today() - datetime.timedelta(days=a.age)).isoformat()
     if os.path.exists(a.cache):
         for l in open(a.cache, encoding="utf-8"):
             x = json.loads(l)
-            if x.get("v") == VERSION: lus[x["id"]] = x
+            if x.get("v") == VERSION and x.get("date", "") >= limite: lus[x["id"]] = x
     verrou = threading.Lock(); f = open(a.cache, "a", encoding="utf-8")
 
     def une(i, u):
@@ -125,11 +132,11 @@ def main():
                 x = None; time.sleep(5)
         if x:
             with verrou: f.write(json.dumps(x, ensure_ascii=False) + "\n"); f.flush(); lus[i] = x
-        time.sleep(0.3)
+        time.sleep(a.pause)
 
     reste = [(i, u) for i, u in dn if i not in lus]
     print(f"{len(dn)} démarches, {len(reste)} à lire", file=sys.stderr)
-    with concurrent.futures.ThreadPoolExecutor(4) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max(1, a.fils)) as ex:
         for k, _ in enumerate(ex.map(lambda t: une(*t), reste)):
             if k % 500 == 0: print(k, file=sys.stderr)
     f.close()
