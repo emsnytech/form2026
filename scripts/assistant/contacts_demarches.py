@@ -36,7 +36,7 @@ DOSSIER = RACINE / "donnees" / "assistant" / "contacts_dn"
 PAGE = "https://demarche.numerique.gouv.fr/commencer/"
 UA = {"User-Agent": "form2026-repertoire"}
 CHAMPS = ["nom", "adresse", "contact", "courriel", "tel", "horaires", "lat", "lon"]
-VERSION = 5  # version du lecteur : le cache ne garde que les lectures de cette version (5 : date limite, close, introuvable, adresse en plusieurs paragraphes)
+VERSION = 6  # version du lecteur : le cache ne garde que les lectures de cette version (6 : + durée de remplissage, public visé)
 LIMITES = RACINE / "donnees" / "assistant" / "limites_dn.json"
 GEOCODAGE = "https://data.geopf.fr/geocodage/search/csv"
 MOIS = {m: i + 1 for i, m in enumerate("janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split())}
@@ -51,6 +51,19 @@ def date_limite(page):
     h, mi = int(m.group(4) or 23), int(m.group(5) or (59 if not m.group(4) else 0))
     try: return datetime.datetime(an, mo, j, h, mi).strftime("%Y-%m-%dT%H:%M")
     except ValueError: return ""
+
+
+def duree_page(page):
+    """« Temps de remplissage estimé : 20 min (variable…) » → 20 (minutes) ; None si absent."""
+    m = re.search(r"Temps de remplissage estimé[\s\u00a0]*:[\s\u00a0]*(?:(\d+)[\s\u00a0]*h)?[\s\u00a0]*(?:(\d+)[\s\u00a0]*min)?", html.unescape(page))
+    if not m or not (m.group(1) or m.group(2)): return None
+    return int(m.group(1) or 0) * 60 + int(m.group(2) or 0)
+
+
+def cible_page(page):
+    """Texte de l'accordéon « À qui s'adresse la démarche ? » ; « » si absent."""
+    m = re.search(r"À qui s[’']adresse la démarche[\s\u00a0]*\?\s*</button>\s*</h\d>\s*<div[^>]*>(.*?)</div>", page, re.S)
+    return texte(m.group(1))[:600] if m else ""
 
 
 def date_close(page):
@@ -195,7 +208,7 @@ def main():
                 p = r.read().decode("utf-8", "ignore")
                 if "/introuvable/" in r.geturl(): x = {"id": i, "c": None, "introuvable": True}
                 elif "/fermeture/" in r.geturl(): x = {"id": i, "c": None, "close": date_close(p) or True}
-                else: x = {"id": i, "c": lire(p), "lim": date_limite(p)}
+                else: x = {"id": i, "c": lire(p), "lim": date_limite(p), "duree": duree_page(p), "cible": cible_page(p)}
                 x.update({"date": datetime.date.today().isoformat(), "v": VERSION}); break
             except urllib.error.HTTPError as e:
                 x = {"id": i, "c": None, "erreur": e.code, "date": datetime.date.today().isoformat(), "v": VERSION}; break
