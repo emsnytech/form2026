@@ -337,7 +337,8 @@
     const R = 6371, r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2;
     return 2 * R * Math.asin(Math.sqrt(x));
   }
-  // Lieux de médiation numérique qui aident aux démarches (mediation_numerique.json, Cartographie nationale, hors France
+  // Lieux d'accompagnement au numérique (libellé affiché, décision du 29 novembre : tous ne sont pas des lieux de médiation au
+  // sens strict) qui aident aux démarches (mediation_numerique.json, Cartographie nationale, hors France
   // services) : le plus proche de la commune, sans filtre de département, à côté des France services.
   const chargerMed = () => memo("med", () => json(DATA + "mediation_numerique.json"));
   function htmlMed(l, M, d) {
@@ -357,7 +358,7 @@
     const p = D.lieux.reduce((best, l) => { const d = km(c.lat, c.lon, l[M.lat], l[M.lon]); return !best || d < best[0] ? [d, l] : best; }, null);
     if (!p) return "";
     LIEUX.fs = LIEUX.fs.filter((x) => !x.med).concat([{ nom: p[1][M.nom], lat: +p[1][M.lat], lon: +p[1][M.lon], fs: true, med: true }]); majCarte();
-    return `<div class="ou-t">Un lieu de médiation numérique</div>${htmlMed(p[1], M, p[0])}<p class="ou-src">Lieux de médiation numérique (Cartographie nationale, ${esc((D.date || "").split("-").reverse().join("/"))}), hors France services · distance à vol d'oiseau.</p>`;
+    return `<div class="ou-t">Un lieu d'accompagnement au numérique</div>${htmlMed(p[1], M, p[0])}<p class="ou-src">Lieux de médiation numérique (Cartographie nationale, ${esc((D.date || "").split("-").reverse().join("/"))}), hors France services · distance à vol d'oiseau.</p>`;
   }
   function htmlFS(f, C, d) {
     const v = (k) => f[C[k]];

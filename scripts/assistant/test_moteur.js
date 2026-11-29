@@ -591,7 +591,7 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
 // Lieux de médiation numérique (Cartographie nationale) : à côté des France services, le plus proche, sans filtre de département.
 { const ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8'), MD=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','mediation_numerique.json'),'utf8'));
   const K=Object.fromEntries(MD.champs.map((k,i)=>[k,i]));
-  verifie('MD1 lieux de médiation numérique : aide aux démarches, hors France services, avec coordonnées ; le plus proche de la commune, sans filtre de département, à côté des France services, dans les deux versions',
+  verifie('MD1 lieux d\'accompagnement au numérique (Cartographie nationale des lieux de médiation numérique) : aide aux démarches, hors France services, avec coordonnées ; le plus proche de la commune, sans filtre de département, à côté des France services, dans les deux versions',
     MD.lieux.length>5000&&MD.lieux.every(l=>typeof l[K.lat]==='number'&&typeof l[K.lon]==='number'&&!/france services/i.test(l[K.nom]))&&/^\d{4}-\d{2}-\d{2}$/.test(MD.date)
     &&/const med = await blocMed\(c\)/.test(ou)&&!/blocMed[\s\S]{0,400}dep/.test(ou.slice(ou.indexOf('async function blocMed'),ou.indexOf('async function blocMed')+600)), MD.lieux.length+' lieux'); }
 // Cas signalés par l'éditeur (29 novembre) : titre saisi en entier ; territoire du titre, pas l'adresse de l'organisme.
