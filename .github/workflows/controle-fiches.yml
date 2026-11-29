@@ -34,3 +34,5 @@ jobs:
         run: node scripts/assistant/test_moteur.js
       - name: La colonne « Démarches nationales » respecte les choix de l'éditeur (sorties à date, propositions non validées)
         run: python3 scripts/assistant/test_selections.py
+      - name: La chaîne de mise à jour (manifeste des sources, seuils, comparaison) est cohérente
+        run: python3 scripts/test_maj.py

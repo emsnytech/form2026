@@ -1,0 +1,216 @@
+# Chaîne de mise à jour du répertoire « Où faire sa démarche ? » : inventaire et proposition
+
+*Proposition du 29 novembre 2026, en réponse à la consigne « réorganiser la chaîne : mise à jour, préparation, affichage ». Décisions du même jour : seuils validés (§ 2.3), index en GitHub Actions en PR 5. **PR 1 faite** : `scripts/maj.py`, `scripts/compare_maj.py`, `donnees/assistant/sources.json`, `scripts/test_maj.py` (CI), option `--index-avant` de `mesure.js`. Les autres étages restent à migrer (§ 4).*
+
+Trois étages visés :
+
+1. **Collecte** : télécharger ou relire chaque source, avec sa date.
+2. **Préparation** : appliquer toutes les règles, une fois, et produire les fichiers lus par la page.
+3. **Affichage** : la page lit ces fichiers et ne décide plus de rien, sauf de ce qui dépend de la question ou de la commune.
+
+## 1. Inventaire actuel
+
+### 1.1 Scripts, sources, fréquences, durées, sorties
+
+**Fréquence réelle** : constatée dans l'historique git de `main`.
+
+**Durée** :
+- « mesurée » : chronométrée le 29 novembre 2026 sur le poste de l'éditeur ;
+- « estimée » : non chronométrée ;
+- « débit » : réglée par le script lui-même.
+
+**Collecte** (une source → un fichier brut ou un fichier du dépôt)
+
+| Script | Source | Fréquence réelle | Durée | Sorties | Lieu |
+|---|---|---|---|---|---|
+| (téléchargement à la main) | Descriptif des démarches publiées, data.gouv.fr (quotidien) | export du 3 nov., puis 20 et 22 nov. | ~2 min, estimée (160 Mo .gz) | `cartographie/…-demarches.json.gz` | local |
+| `extraire_slim.py` | export ci-dessus | à chaque index | ~1 min, estimée | `cartographie/assistant/slim_AAAAMMJJ.jsonl` | local |
+| `extraire_descriptions.py` | export ci-dessus | à chaque index | ~1 min, estimée | `cartographie/assistant/descriptions_publiees.jsonl` | local |
+| `maj_dila.py` | 3 exports « Fiches pratiques » DILA (~36 Mo) | une fois (23 nov.) ; prévue chaque semaine | ~3 min, estimée | `cartographie/dila/` (raw, jsonl), `export_dila.json` | local |
+| `update_demarches_catalog.py` | export DN | mensuelle prévue ; dernière le 6 oct. | ~5 min, estimée | `app_demarches_0..3.json`, mix de `compteur-roi.html` | local |
+| `update_compteur_parametres.py` | séries d'utilisation DN, data.gouv.fr | mensuelle (Actions, le 1er et le 2) ; dernière le 5 nov. | < 1 min | `compteur-parametres.json` | **GitHub Actions** |
+| `france_services.py` | France services, ANCT | une fois (20 nov.) | < 1 min, estimée | `france_services.json` | local |
+| `communes.py` | API Géo | une fois (20 nov.) | ~1 min, estimée | `communes.json` | local |
+| `prefectures.py` | API Annuaire DILA | une fois (26 nov.) | ~1 min, estimée | `prefectures.json` | local |
+| `justice.py` | Annuaire DILA et deux jeux du ministère de la Justice | une fois (29 nov.) | ~3 min, estimée | `justice.json` | local |
+| `sites_collectivites.py` | Présence numérique des territoires, ANCT (quotidien) | une fois (29 nov.) | ~1 min, estimée | `sites_collectivites/<dép>.json` | local |
+| `rdv_solidarites.py` | pages publiques RDV Solidarités (101) | une fois (29 nov.) | ~2 min (pause de 0,5 s) | `rdv_solidarites.json` | local |
+| `contacts_demarches.py` | pages publiques des 12 606 démarches DN | une fois (29 nov.) | ~1 h 30 (2 fils, pause de 0,5 s) | `contacts_dn/<nn>.json` (cache hors dépôt) | local |
+| `accessibilite_plateformes.py` | déclaration d'accessibilité DN | une fois (25 nov.) | < 1 min | `accessibilite_plateformes.json` | local |
+| `organismes_sirene.py` | base Sirene (API) | une fois (25 nov.) | < 1 min | `organismes_sirene.json` | local |
+| `qualite.py` | Observatoire DINUM (ODS, par édition), Services Publics+ (data.gouv.fr) | 23 et 25 nov. | ~2 min, estimée | `qualite.json` | local |
+| `telechargements_dila.py` | fichier DILA reçu (xlsx) | à la demande | < 1 min | `donnees/gains/telechargements_dila.csv` | local |
+
+**Préparation** (règles appliquées, fichiers lus par la page)
+
+| Script | Entrées | Fréquence réelle | Durée | Sorties |
+|---|---|---|---|---|
+| `build_index.py` (+ `departements.py`, `modes_dila.py`) | slim, descriptions, DILA, `app_demarches`, `qualite.json`, tables relues (`portees_corrigees`, `grands_espaces`, `spp_rattachement`…) | 15 fois du 19 au 29 nov. | **10 s, mesurée** | `index.json`, `index_meta.json` |
+| `contacts_fiches.py` | XML DILA, `index.json` | une fois (29 nov.) | **0,5 s, mesurée** | `contacts_sp.json` |
+| `selections.py` | `index.json`, Observatoire, champs de l'éditeur | 6 fois (20 au 23 nov.) | < 1 min, estimée | `plus_demandees.json`, `a_la_une.json` |
+| `actualite.py` | exports DILA, `echeances.json` | une fois (23 nov.) | < 1 min, estimée | `actualite_nationales.json`, `empreintes_dila.json` |
+| `page_comment.py` | fichiers ci-dessus (dates, volumes) | à chaque PR | **0,2 s, mesurée** | `trouver-sa-demarche-comment.html` |
+| `assembler_page.py` | gabarit `cartographie/assistant/page.html`, `moteur.js`, `ou_aller.js` | à chaque PR | < 1 s | `trouver-sa-demarche.html`, `artefact/` |
+| `chiffres_accueil.py`, `sync_accueil.py`, `sync_cadre.py`, `sync_nav.py` | ressources du site | à la demande | < 1 s | pages du site |
+
+**Contrôles existants**
+
+| Contrôle | Où | Durée |
+|---|---|---|
+| `test_moteur.js` | CI (fiches) | **19 s, mesurée** |
+| `test_selections.py` | CI | < 1 s |
+| `mesure.js --avant origin/main` (202 + 45 questions) | à la main, à chaque PR | ~1 min |
+| `retirer_contacts.py --check` | CI (contacts) | < 1 min |
+| `assembler_page.py --check`, `sync_*.py --check`, `controle_fiches.py`, `classement_cerfa.py --check` | CI | < 1 min |
+| `verifier_liens.py --portee pages` | CI (liens) ; hebdomadaire avec 200 démarches | ~3 min |
+| `verifier_deploiement.py` | Actions, chaque matin | < 1 min |
+| contrôle des références de `exemples.json` | fin de `build_index.py` | inclus |
+
+**Constats**
+- Il n'existe aucune commande unique : l'ordre est décrit dans le skill et dans le LISEZMOI.
+- Les fréquences prévues (index hebdomadaire, DILA hebdomadaire, catalogue mensuel) ne sont pas tenues. Le catalogue `app_demarches` date du 6 octobre.
+- Les collectes du 29 novembre (justice, sites, RDV, contacts) n'ont encore jamais été rejouées.
+- Il n'y a pas de comparaison automatique avec la version précédente : le nombre d'ajouts et de retraits est relevé à la main dans les PR.
+- Les dates de source sont éparpillées dans chaque fichier ; `page_comment.py` les relit une à une.
+
+### 1.2 Règles calculées aujourd'hui dans la page, à déplacer en préparation
+
+**Restent dans la page** :
+- ce qui dépend de la question : recherche, `choisir`, `sure`, `pertinence`, `analyse`, `corriger`, `lieux`, `besoins`, `titreSaisi`, `departementConnu`, `casParticulier(r, q)`, `departementsEnLigne` ;
+- ce qui dépend de la commune : code postal → commune, services de l'Annuaire en direct, France services la plus proche, lieux de justice compétents, site de la collectivité, carte.
+
+Chaque règle ci-dessous ne dépend que de la démarche : elle peut être calculée une fois.
+
+| Règle | Où aujourd'hui | Champ préparé proposé |
+|---|---|---|
+| FranceConnect (particulier ou mixte seulement) | `moteur.js` `simplicite` | `fc` dans l'index, pour DN comme pour les fiches |
+| Public de la démarche (réservée aux professionnels, variante employeur, collectivités) | `moteur.js` `RESERVEE_PROS`, `VARIANTE_EMPLOYEUR`, `TITRE_PUBLIC`, `pourCollectivites` | `pub` (particulier, entreprise, association, collectivité, mixte) |
+| Titre d'identité (mairie équipée au choix) | `moteur.js` `titreIdentite` (`titres_identite.json`) | `ti: 1` |
+| Variantes d'une même démarche (jumelles) | `moteur.js` `build` → `jumelles`, `MODELES` | `jum` : identifiants des variantes |
+| Territoire du titre, hors territoire | `moteur.js` `lieuTitre`, `titreSansTerritoire` (partie démarche) | `tt` : titre sans territoire ; `dep` déjà préparé |
+| Portée et département | `moteur.js` `porteeDe`, `depDe` ; `ou_aller.js` `portee` (repli quand `po` manque) | `po` et `dep` obligatoires, sans repli dans la page |
+| PDF non adapté, lignes « Avant de commencer » (questions, pièces, données récupérées, lien des délais) | `moteur.js` `avantDeCommencer`, `pdfNonAccessible`, `RECUPERE`, `statsUrl` | `av` : lignes déjà composées (clé, texte court, lien) |
+| Libellés des ressources, liens de connexion | `moteur.js` `libellesUniques`, `libelleRessource`, `boutonsConnexion` | `lib`, `lc` et `ls` (en partie déjà préparés) |
+| Type de guichet de la démarche (indices de `types_guichets.json` dans l'organisme, le titre et le thème) | `ou_aller.js` `regle` | `gu` : clé de la règle |
+| Contact publié (a) et types de guichet de la fiche (pivots) ; écart entre guichet et contact | `ou_aller.js` `contactsPublies` | `contacts.json` : par démarche, (a) déjà ordonné et filtré, plus les pivots |
+| Rendez-vous en ligne du département (motif RDV × règle) | `ou_aller.js` `ligneRdv` | `rdv` : par règle, la liste des départements concernés |
+| Démarche locale ou nationale pour l'ordre des contacts | `ou_aller.js` `contactsUtiles` (`portee(tete)`) | lu dans `po` |
+| Réponse d'une ligne de l'accueil (un seul territoire, public de collectivités : pas de question) | `moteur.js` `reponseLigne` | `selections.py` écrit `question` et `principal` dans `a_la_une.json` et `plus_demandees.json` |
+| Libellé du type, territoire affiché, « Et si je n'ai pas Internet ? » (pas pour un professionnel), nom de l'organisme (`on`, `oa`) | gabarit `typeLib`, `territoire`, `enLigne`, `nomOrg`, `ligneSymboles` | `aff` : libellés d'affichage préparés |
+
+## 2. Chaîne proposée
+
+### 2.1 Ordre et dépendances
+
+```
+collecte                                  préparation                              contrôles
+───────────────────────────────           ──────────────────────────────           ─────────────────────────
+DN export ──┬─ slim, descriptions ──────► build_index ──┬─► contacts_fiches     ─► tests, mesure,
+            └─ catalogue (mensuel)        (qualite,     ├─► contacts (a) + gu      comparaison,
+DILA (hebdo) ───────────────────────────► DILA modes)   ├─► selections             contrôles du dépôt
+Observatoire, SPP ─► qualite ───────────►               ├─► actualite
+France services, communes, préfectures,   ──────────────┴─► page_comment, assembler_page
+justice, sites, RDV, accessibilité,
+Sirene ─────────────────────────────────► (lus tels quels par la page)
+pages DN (contacts, mensuel, local) ────► contacts (a)
+```
+
+**Règles d'enchaînement**
+- Une collecte qui échoue garde le fichier précédent et le signale ; la suite tourne quand même.
+- La préparation s'exécute toujours en entier : elle prend 15 s.
+- Rien n'est publié si un contrôle échoue.
+
+### 2.2 Fréquences et modes
+
+| Source | Fréquence | Durée | Mode |
+|---|---|---|---|
+| Descriptif DN → index | **hebdomadaire** (lundi), et à la demande en cas d'actualité | ~5 min | local, puis GitHub Actions quand les entrées hors dépôt seront versées (§ 4) |
+| Fiches DILA | hebdomadaire, avec l'index | ~3 min | local, puis Actions |
+| Catalogue `app_demarches`, mix | mensuelle | ~5 min | local (skill) |
+| Séries d'utilisation DN | mensuelle | < 1 min | Actions (inchangé) |
+| France services, présence numérique, communes, préfectures | mensuelle | ~3 min en tout | Actions possible (sources ouvertes, sorties dans le dépôt) |
+| Justice (deux jeux du ministère, Annuaire) | mensuelle | ~3 min | Actions possible |
+| RDV Solidarités | mensuelle | ~2 min | local (pages publiques, débit modéré) |
+| Contacts des pages DN | **mensuelle**, relecture des pages de plus de 25 jours | ~1 h 30 | **local**, 2 fils, pause de 0,5 s |
+| Observatoire, Services Publics+ (`qualite.py`) | à chaque édition de l'Observatoire ; SPP mensuelle | ~2 min | local |
+| Accessibilité DN, Sirene | à la demande (changement de déclaration, nouvelle portée corrigée) | < 1 min | local |
+
+### 2.3 Contrôles après chaque mise à jour
+
+Seuils validés le 29 novembre 2026, écrits dans `sources.json` (« seuils ») et appliqués par `compare_maj.py` (alerte / blocage) :
+
+| Contrôle | Alerte | Blocage |
+|---|---|---|
+| Démarches retirées (part de l'index précédent) | 1 % | 5 % |
+| Démarches ajoutées | 3 % | 10 % |
+| Dossiers en baisse (compteur cumulé d'une démarche DN) | dès 1 démarche | 1 % des démarches |
+| Contacts perdus (par fichier de contacts ou de lieux) | 2 % | 10 % |
+| Questions de référence | — | toute baisse |
+| Source non rafraîchie | au-delà de sa fréquence | au-delà de 2 fois sa fréquence ; ou date qui recule |
+
+1. **Questions de référence** : `mesure.js --index-avant <référence>`, même moteur (l'actuel), index de la référence puis index actuel, sur les 202 questions (dont le Gard et les troubles urbains) et les 45 de l'Annuaire. Bloquant à toute baisse : une question juste qui ne l'est plus, ou un score « juste » ou « juste ou proche » en baisse.
+2. **Contrôles du dépôt** :
+   - `test_moteur.js`, `test_selections.py` ;
+   - `retirer_contacts.py --check` ;
+   - `assembler_page.py --check`, `page_comment.py --check`, `sync_*.py --check` ;
+   - `controle_fiches.py`, `classement_cerfa.py --check` ;
+   - `verifier_liens.py --portee pages`.
+3. **Comparaison avec la version précédente** (`compare_maj.py`) :
+   - démarches ajoutées, retirées, modifiées (portée, département, titre), avec les 20 ajouts les plus récents ;
+   - volumes par fichier : France services, contacts, lieux de justice, sites, départements RDV.
+   - les écarts anormaux, selon les seuils ci-dessus ; le rapport Markdown va dans `<carto>/assistant/rapports/maj_AAAAMMJJ.md`, à reprendre dans la PR.
+4. Fin de `build_index.py`, inchangée : si une référence de `exemples.json` disparaît, rien n'est publié.
+
+### 2.4 Commandes
+
+```
+python3 scripts/maj.py                         # tout : collecte, préparation, contrôles (sans commit ni push)
+python3 scripts/maj.py --etage collecte        # sources dues selon leur fréquence (--toutes pour forcer)
+python3 scripts/maj.py --etage preparation     # règles et fichiers de la page
+python3 scripts/maj.py --etage controles       # contrôles et comparaison, rapport Markdown pour la PR
+python3 scripts/maj.py --source justice        # une source, puis préparation et contrôles
+python3 scripts/maj.py --a-sec                 # dit ce qui serait fait, n'écrit rien
+```
+
+`maj.py` n'est qu'un chef d'orchestre : il appelle les scripts existants dans l'ordre ci-dessus, avec les arguments du manifeste `donnees/assistant/sources.json` (pour chaque source : script, fréquence, mode, où lire la date du dernier relevé, sorties). Le manifeste ne recopie aucune date : chacune est lue dans le fichier produit par la source (ou, à défaut, dans la date de son dernier commit). Aucun commit, aucun push : la suite (relecture, PR) reste au skill. La note « Comment ça marche » lira ses dates dans ce manifeste en PR 2.
+
+## 3. Lien avec le skill `maj-demarches-form2026`
+
+**Ce qu'il couvre déjà**
+- le catalogue mensuel : `update_demarches_catalog.py`, mix, `update_compteur_parametres.py` ;
+- l'index du répertoire (étape 5) : slim, descriptions, `build_index`, France services, `selections`, `actualite`, communes, assemblage, tests, contrôle des contacts ;
+- les fiches DILA chaque semaine.
+
+**Ce qui manque**
+- les collectes du 26 au 29 novembre : préfectures, justice, sites des collectivités, RDV Solidarités, contacts des pages DN, contacts des fiches ;
+- la mesure sur les questions de référence et la comparaison avec la version précédente ;
+- la carte : vérification des tuiles IGN et de Leaflet (SRI) ;
+- la fiche démarche (maquette hors dépôt, `fiches.py`), à brancher sur le même export quand elle entrera dans le dépôt ;
+- une règle à reprendre du skill : l'artefact ne se publie que sur demande explicite.
+
+**Proposition**
+- L'étape 5 du skill devient une seule commande : `python3 scripts/maj.py`.
+- Le skill garde ce qui demande un jugement : lecture du rapport, validation des sélections de l'accueil, échéances, PR.
+- Le catalogue mensuel reste une étape à part, mais `maj.py --etage collecte` le signale quand il est dû.
+
+## 4. Plan de migration (5 PR, sans rien casser en ligne)
+
+| PR | Contenu | Garde-fou |
+|---|---|---|
+| 1 (faite) | `maj.py` (orchestration des scripts existants), `sources.json`, `compare_maj.py`, `test_maj.py`, ce fichier. Aucun changement de règle ni de page. | Vérifié : la préparation rejouée sur les entrées du 22 novembre redonne les mêmes fichiers, sauf `plus_demandees.json`, déjà en retard sur l'index (voir ci-dessous) ; CI verte. |
+| 2 | Dates des sources lues dans `sources.json` par `page_comment.py`. | Page « Comment ça marche » identique, hors dates. |
+| 3 | Préparation des champs par démarche (`fc`, `pub`, `ti`, `jum`, `tt`, `gu`, `av`, `aff`) dans l'index. La page les lit, avec un repli sur l'ancien calcul pendant une PR. | Test d'égalité ancien et nouveau sur les 19 677 démarches ; `mesure.js` : 0 question ne change. |
+| 4 | Contacts (a) et RDV préparés (`contacts.json`) ; `ou_aller.js` ne garde que la partie qui dépend de la commune. Retrait des replis. | Égalité des « Contacts utiles » sur un échantillon de 500 démarches × 3 communes ; mesure inchangée. |
+| 5 | Skill mis à jour. Collectes courtes en GitHub Actions (mensuelles, une PR automatique par mise à jour, jamais de merge automatique). | Une PR de test sur une branche ; rien ne s'écrit sur `main`. |
+
+**Garde-fous communs**
+- L'artefact n'est republié qu'à la demande de l'éditeur, après la PR 4.
+- Entre deux PR, la page en ligne reste celle de `main`, qui fonctionne seule.
+
+**Entrées encore hors dépôt** : slim, descriptions, XML DILA, `app_demarches` source. Elles empêchent la mise à jour de l'index en GitHub Actions. Deux voies sont possibles, à décider :
+- (a) Actions télécharge l'export et les fiches DILA, puis extrait slim et descriptions dans le runner, comme `maj_dila.py` ;
+- (b) on garde l'index en local.
+
+Décision du 29 novembre 2026 : (a), en PR 5.
+
+**Constat de la PR 1** : `selections.py`, rejoué sur l'index actuel avec l'édition 15 de l'Observatoire, change 12 lignes de `plus_demandees.json` (organisme affiché d'une démarche à variantes, quatre fiches proposées). Le fichier n'a pas été régénéré depuis le 22 novembre, alors que l'index a changé. Ce n'est pas corrigé dans la PR 1 (aucune donnée ne change) : la prochaine mise à jour le régénérera, à valider comme toujours par l'éditeur.

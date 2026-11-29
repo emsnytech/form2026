@@ -7,6 +7,10 @@
 //                                                         puis la liste des questions qui changent
 //   node scripts/assistant/mesure.js --avant-fichier <moteur.js>   idem, avec un moteur.js sur disque
 //   node scripts/assistant/mesure.js --liste              la liste, en Markdown, pour relecture (aucun calcul)
+//   node scripts/assistant/mesure.js --index-avant origin/main   même moteur (l'actuel), index de cette révision git
+//                                                         avant, index actuel après : l'effet d'une mise à jour des données
+//   … --json                                              le résultat en JSON (scores et questions qui changent), pour
+//                                                         scripts/compare_maj.py
 //
 // Juste : « Votre démarche » (Moteur.choisir) fait partie des réponses acceptables.
 // Proche : pas juste, mais une réponse acceptable est dans les 3 premiers résultats (Moteur.search).
@@ -30,18 +34,19 @@ if (args.includes("--liste")) {
   process.exit(0);
 }
 
-function charger(f) {
+function charger(f, recs) {
   delete require.cache[require.resolve(f)];
   const M = require(f);
   if (M.chargerSigles && fs.existsSync(path.join(D, "sigles.json"))) M.chargerSigles(lire("sigles.json"));   // avant l'index
-  const ix = M.build(R);
+  const ix = M.build(recs || R);
   M.chargerCommunes(COMMUNES);
   return [M, ix];
 }
 const CHARGES = new Map();
-function mesurer(f) {
-  if (!CHARGES.has(f)) CHARGES.set(f, charger(f));
-  const [M, ix] = CHARGES.get(f);
+function mesurer(f, recs, cle) {
+  const k = cle || f;
+  if (!CHARGES.has(k)) CHARGES.set(k, charger(f, recs));
+  const [M, ix] = CHARGES.get(k);
   return REF.questions.map((x) => {
     const o = x.options || {}, C = M.choisir(ix, x.q, { ...o, k: 20 }), top = M.search(ix, x.q, { ...o, k: 3 }).map((y) => y.r.id);
     const p = C.principal ? C.principal.id : "";
@@ -54,7 +59,9 @@ const ligneScore = (nom, c) => `| ${nom} | ${c.juste} / ${REF.questions.length} 
 const titre = (id) => (id ? `${id} ${(parId.get(id) || { t: "" }).t.slice(0, 50)}` : "aucune");
 
 let fAvant = opt("--avant-fichier"), tmp = null;
-const rev = opt("--avant");
+const rev = opt("--avant"), revIndex = opt("--index-avant"), JSON_SORTIE = args.includes("--json"), sortie = [];
+const R_AVANT = revIndex ? JSON.parse(execFileSync("git", ["show", `${revIndex}:donnees/assistant/index.json`], { cwd: RACINE, maxBuffer: 1 << 30 }).toString("utf8")) : null;
+const log = (...x) => { if (!JSON_SORTIE) console.log(...x); };
 if (rev) {
   tmp = fs.mkdtempSync(path.join(os.tmpdir(), "mesure-"));
   fAvant = path.join(tmp, "moteur.js");
@@ -62,22 +69,28 @@ if (rev) {
 }
 for (const f of LISTES) {
 REF = lire(f);
-if (LISTES.length > 1) console.log(`\n### ${f}\n`);
-if (REF.statut !== "validée") console.log(`> Liste de référence : statut « ${REF.statut} ».\n`);
+if (LISTES.length > 1) log(`\n### ${f}\n`);
+if (REF.statut !== "validée") log(`> Liste de référence : statut « ${REF.statut} ».\n`);
 const apres = mesurer(path.join(__dirname, "moteur.js"));
-console.log("| Moteur | Juste (« Votre démarche ») | Juste ou proche (3 premiers) |\n|---|---|---|");
-if (!fAvant) {
-  console.log(ligneScore("actuel", compte(apres)));
+log("| Moteur | Juste (« Votre démarche ») | Juste ou proche (3 premiers) |\n|---|---|---|");
+const comparer = !!(fAvant || R_AVANT);
+if (!comparer) {
+  log(ligneScore("actuel", compte(apres)));
   const m = REF.questions.map((x, i) => [x, apres[i]]).filter(([, r]) => r.etat !== "juste");
-  console.log(`\n${m.length} questions pas justes :\n\n| Question | État | Votre démarche | 3 premiers |\n|---|---|---|---|`);
-  for (const [x, r] of m) console.log(`| ${x.q}${libOpt(x.options)} | ${r.etat} | ${titre(r.p)} | ${r.top.join(" ")} |`);
+  log(`\n${m.length} questions pas justes :\n\n| Question | État | Votre démarche | 3 premiers |\n|---|---|---|---|`);
+  for (const [x, r] of m) log(`| ${x.q}${libOpt(x.options)} | ${r.etat} | ${titre(r.p)} | ${r.top.join(" ")} |`);
+  sortie.push({ liste: f, apres: compte(apres), total: REF.questions.length });
 } else {
-  const avant = mesurer(fAvant);
-  console.log(ligneScore(`avant${rev ? ` (${rev})` : ""}`, compte(avant)));
-  console.log(ligneScore("après", compte(apres)));
+  const avant = R_AVANT ? mesurer(path.join(__dirname, "moteur.js"), R_AVANT, "index-avant") : mesurer(fAvant);
+  const nom = R_AVANT ? `avant (index de ${revIndex})` : `avant${rev ? ` (${rev})` : ""}`;
+  log(ligneScore(nom, compte(avant)));
+  log(ligneScore("après", compte(apres)));
   const ch = REF.questions.map((x, i) => [x, avant[i], apres[i]]).filter(([, a, b]) => a.etat !== b.etat || a.p !== b.p);
-  console.log(`\n${ch.length} questions changent :\n\n| Question | Avant | Après |\n|---|---|---|`);
-  for (const [x, a, b] of ch) console.log(`| ${x.q}${libOpt(x.options)} | ${a.etat} · ${titre(a.p)} | ${b.etat} · ${titre(b.p)} |`);
+  log(`\n${ch.length} questions changent :\n\n| Question | Avant | Après |\n|---|---|---|`);
+  for (const [x, a, b] of ch) log(`| ${x.q}${libOpt(x.options)} | ${a.etat} · ${titre(a.p)} | ${b.etat} · ${titre(b.p)} |`);
+  sortie.push({ liste: f, total: REF.questions.length, avant: compte(avant), apres: compte(apres),
+    changent: ch.map(([x, a, b]) => ({ q: x.q, avant: a.etat, apres: b.etat, p_avant: a.p, p_apres: b.p })) });
 }
 }
+if (JSON_SORTIE) console.log(JSON.stringify(sortie));
 if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
