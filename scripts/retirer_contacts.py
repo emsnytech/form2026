@@ -10,7 +10,8 @@ N'imprime jamais une adresse ni un numéro : seulement des fichiers et des compt
 pour ne rien changer d'autre au fichier. Tout générateur qui écrit des données publiées appelle masquer_donnees().
 
 Exception : les fichiers d'EXCEPTIONS portent les points de contact publics officiels de services, publiés en données
-ouvertes (Annuaire de l'administration de la DILA, liste France services de l'ANCT, structures du ministère de la Justice),
+ouvertes (Annuaire de l'administration de la DILA, liste France services de l'ANCT, structures du ministère de la Justice,
+« Où s'adresser » des fiches service-public, contact du service de chaque démarche de Démarche Numérique),
 affichés comme tels par « Où aller ». Ils ne sont ni contrôlés ni modifiés ;
 la liste est explicite, chemin par chemin, et tout le reste du dépôt reste contrôlé.
 """
@@ -42,6 +43,8 @@ def _fictif(s):
 EXCEPTIONS = {
     "donnees/assistant/france_services.json": "liste des structures labellisées France services (ANCT, licence ouverte) : contacts publics des structures",
     "donnees/assistant/justice.json": "lieux de justice (Annuaire de l'administration, ministère de la Justice, licence ouverte) : téléphones publics des juridictions et CDAD",
+    "donnees/assistant/contacts_sp.json": "« Où s'adresser » des fiches service-public.gouv.fr (DILA, licence ouverte) : centres de contact publics",
+    **{f"donnees/assistant/contacts_dn/{k:02d}.json": "contact du service publié sur la page publique de chaque démarche de Démarche Numérique (licence Etalab 2.0)" for k in range(20)},
 }
 SUFFIXES_BINAIRES = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".webp", ".woff", ".woff2", ".pdf", ".xlsx", ".docx", ".gz", ".zip", ".pptx"}
 

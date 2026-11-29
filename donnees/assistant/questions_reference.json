@@ -1,9 +1,10 @@
 {
- "objet": "Questions de référence pour mesurer le classement du moteur (scripts/assistant/mesure.js). Une à quatre mots, formulées comme un usager les taperait, tirées des démarches les plus demandées ; pour chacune, les réponses acceptables (identifiants de l'index). Une réponse est juste quand « Votre démarche » en fait partie ; proche quand l'une d'elles est dans les 3 premiers résultats sans être « Votre démarche ».",
+ "objet": "Questions de référence pour mesurer le classement du moteur (scripts/assistant/mesure.js). Une à quatre mots, formulées comme un usager les taperait, tirées des démarches les plus demandées, et quelques titres saisis en entier, signalés par l'éditeur ; pour chacune, les réponses acceptables (identifiants de l'index). Une réponse est juste quand « Votre démarche » en fait partie ; proche quand l'une d'elles est dans les 3 premiers résultats sans être « Votre démarche ».",
  "statut": "validée",
  "sources": {
   "Observatoire": "Observatoire de la qualité des démarches en ligne (DINUM), édition 15 : démarches classées par volume",
-  "Démarche Numérique": "Démarche Numérique : démarches classées par nombre de dossiers (descriptif repris dans l'index)"
+  "Démarche Numérique": "Démarche Numérique : démarches classées par nombre de dossiers (descriptif repris dans l'index)",
+  "Éditeur": "Cas signalés par l'éditeur (29 novembre 2026) : titre d'une démarche saisi en entier"
  },
  "questions": [
   {
@@ -1782,6 +1783,22 @@
     "pub": "collectivite"
    },
    "origine": "Démarche Numérique"
+  },
+  {
+   "theme": "collectivité",
+   "q": "Intempéries 30 septembre et 1er octobre 2026 dans le Gard - Demande d'indemnisation des dégâts subis par les collectivités territoriales et leurs groupements",
+   "ok": [
+    "DN-160382"
+   ],
+   "origine": "Éditeur"
+  },
+  {
+   "theme": "entreprise",
+   "q": "Aide pour les petites entreprises les plus affectées par les dommages subis lors des troubles urbains intervenus en marge des manifestations ayant eu lieu entre le 17 octobre et le 19 novembre 2026",
+   "ok": [
+    "DN-161645"
+   ],
+   "origine": "Éditeur"
   }
  ]
 }

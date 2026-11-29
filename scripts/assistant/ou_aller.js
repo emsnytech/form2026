@@ -149,9 +149,8 @@
   // ---------- 2 bis. Service local : la première des cartes en tête de réponse (votre démarche, aussi pour vous,
   // comprendre ; window.CARTES_TETE, donné par le gabarit) qui a un guichet dans la table. Une démarche en ligne n'en a que si elle relève du département de l'usager.
   // ---------- « Contacts utiles », à la fin de la réponse : les services à contacter, une ligne par service (nom, lien vers son
-  // site ou, à défaut, vers sa fiche de l'Annuaire, adresse). Source unique : l'Annuaire de l'administration (DILA) ; aucun
-  // contact écrit à la main. Selon le territoire connu : département (choisi ou nommé dans la question) → sa préfecture ;
-  // commune → les services compétents pour elle (table des guichets) ; rien → une ligne vers l'Annuaire.
+  // site ou sa page de contact, adresse, téléphone, courriel, horaires publiés). Aucun contact écrit à la main ; ordre des
+  // sources dans contactsUtiles.
   const ANNUAIRE = "https://lannuaire.service-public.gouv.fr/";
   const dateFrCourte = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? `${m[3]}/${m[2]}/${m[1]}` : (d || ""); };
   function ligneContact(s) {
@@ -216,38 +215,76 @@
     return Moteur.ligneContactHtml(x);
   }
   function coordonnees(s) { const a = (lit(s.adresse) || []).find((x) => x && x.latitude) || {}; return a.latitude ? { lat: +a.latitude, lon: +a.longitude } : {}; }
+  // Contact publié pour la démarche elle-même : Démarche Numérique (contacts_dn/<nn>.json, page publique de la démarche) ;
+  // fiche service-public (contacts_sp.json, « Où s'adresser » : lieux nationaux, centres de contact, lien vers l'outil
+  // officiel de recherche ; un lieu à guichet local donne son type de l'Annuaire, « pivot »).
+  const chargerContactsDn = (k) => memo("cdn|" + k, () => json(DATA + "contacts_dn/" + k + ".json"));
+  const chargerContactsSp = () => memo("csp", () => json(DATA + "contacts_sp.json"));
+  async function contactsPublies(r) {
+    const vide = { lignes: [], pivots: [], src: "" };
+    try {
+      if (r.k === "dn" && /^DN-\d+$/.test(r.id)) {
+        const D = await chargerContactsDn(String(+r.id.slice(3) % 20).padStart(2, "0")), v = D.demarches[r.id];
+        if (!v) return vide;
+        const x = Object.fromEntries(D.champs.map((k, i) => [k, v[i]]));
+        if (x.contact) ajouterLien(x.nom || "Contact du service", x.contact, "Démarche Numérique");
+        return { lignes: [Moteur.ligneContactHtml({ nom: x.nom || r.o || "Service gestionnaire", site: x.contact, adresse: x.adresse, tel: x.tel, courriel: x.courriel, horaires: x.horaires })],
+          pivots: [], src: `Démarche Numérique, page de la démarche (${dateFrCourte(D.date_extraction)})`, dn: true };
+      }
+      if (r.k !== "sp") return vide;
+      const S = await chargerContactsSp(), l = (S.fiches[r.id] || []).map((i) => S.lieux[i]);
+      // Un guichet local (type de l'Annuaire, lien vers l'Annuaire, ou même intitulé qu'un lieu à type) relève de (b), pas de (a).
+      const guichets = new Set(l.filter((e) => e.pivot).map((e) => norm(e.t)));
+      const lignes = l.filter((e) => !e.pivot && !guichets.has(norm(e.t)) && !/^https?:\/\/lannuaire\.service-public\.gouv\.fr\//.test(e.url || "")).map((e) => {
+        if (e.url) ajouterLien(e.t, e.url, "service-public.gouv.fr");
+        const ch = (e.ch || []).map((c) => `<span class="adr">${c[0] ? esc(c[0]) + "&nbsp;: " : ""}${esc(c[1])}${c[2] ? ` <a href="${esc(c[2])}" target="_blank" rel="noopener">${esc(c[2].replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : ""}</span>`).join("");
+        return `<li>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.t)}</a>` : esc(e.t)}${ch}</li>`;
+      });
+      return { lignes, pivots: [...new Set(l.flatMap((e) => e.pivot || []))], guichet: (l.find((e) => e.pivot) || {}).t || "", src: lignes.length ? `service-public.gouv.fr (DILA), «&nbsp;Où s'adresser&nbsp;» (${dateFrCourte(S.date_export)})` : "" };
+    } catch (e) { return vide; }
+  }
   let CONTACTS_N = 0;
+  // « Contacts utiles », dans l'ordre : (a) le contact publié pour la démarche (Démarche Numérique ou fiche service-public) ;
+  // (b) le guichet de l'Annuaire pour la commune (table des guichets, à défaut le type de guichet de la fiche) ou la
+  // préfecture du département ; (c) le lien vers l'Annuaire, seulement si ni (a) ni (b) ne donne rien. Une démarche de
+  // Démarche Numérique qui publie son contact n'a pas de (b) : son service est celui qui la gère.
   async function contactsUtiles() {
     const el = $("contacts"); if (!el) return; const n = ++CONTACTS_N; el.hidden = true; el.innerHTML = ""; LIEUX.contacts = []; majCarte();
     // Toute réponse qui cite une démarche, sauf les titres d'identité (mairie équipée au choix, carte de l'ANTS) et « Vos démarches » sans guichet.
     const tete = ((window.CARTES_TETE && window.CARTES_TETE.length ? window.CARTES_TETE : null) || LISTE.slice(0, 3)).find(Boolean);
     if (!tete || window.BESOINS_SANS_LIEU || (regle(tete) && regle(tete).identite)) return;
-    const titre = `<h2 id="h-contacts">Contacts utiles</h2>`, src = `<p class="ou-src">Source&nbsp;: Annuaire de l'administration (DILA)</p>`;
+    TETE = tete;
+    const titre = `<h2 id="h-contacts">Contacts utiles</h2>`, ANNUAIRE_DILA = "Annuaire de l'administration (DILA)";
     const c = COMMUNE && !COMMUNE.devine ? COMMUNE : null;
     const dep = $("dep").value || (Moteur.departementConnu ? Moteur.departementConnu($("q").value, "") : "") || (c ? c.dep : "");
-    let types = null, lieu = null; const g = regle(tete);
-    if (c) { types = g && g.types ? g.types : ["prefecture"]; lieu = c; }
+    const g = regle(tete), A = await contactsPublies(tete); if (n !== CONTACTS_N) return;
+    let types = null, lieu = null;
+    if (c) { types = g && g.types ? g.types : A.pivots.length ? A.pivots : ["prefecture"]; lieu = c; }
     else if (dep && Moteur.communePrincipale) { types = ["prefecture"]; if (g && g.collectivite === "departement") types = g.types; lieu = Moteur.communePrincipale(dep); }
     const rdv = await ligneRdv(g, dep); if (n !== CONTACTS_N) return;
-    // Sans API (version avec assistant) : le service est cherché sur l'Annuaire lui-même, pour le territoire connu ; l'adresse
-    // n'est alors pas affichée (rien n'est écrit à la main).
-    // Sans API, département connu et pas de commune : la préfecture, lue dans prefectures.json (nom, site, adresse).
-    // (seulement sans guichet connu ou pour la préfecture : une démarche de la Caf ou du département renvoie à l'Annuaire.)
+    const sources = A.src ? [A.src] : [];
+    const afficher = (b, srcB, repli) => {
+      const lignes = A.lignes.concat(b);
+      if (srcB && b.length) sources.push(srcB);
+      el.innerHTML = titre + `<ul>${lignes.length ? lignes.join("") : repli || `<li><a href="${esc(ANNUAIRE)}" target="_blank" rel="noopener">Annuaire de l'administration</a></li>`}${rdv}</ul>`
+        + (lignes.length && sources.length ? `<p class="ou-src">Source${sources.length > 1 ? "s" : ""}&nbsp;: ${sources.join(" · ")}</p>` : "") + `<div class="contacts-carte" id="contacts-carte"></div>`;
+      el.hidden = false; majCarte();
+    };
+    if (A.dn) return afficher([]);
+    // Sans API (version avec assistant) : la préfecture d'un département sans commune, lue dans prefectures.json (seulement
+    // sans guichet connu ou pour la préfecture : une démarche de la Caf ou du département renvoie à l'Annuaire) ; sinon le
+    // service est cherché sur l'Annuaire lui-même, pour le territoire connu (rien n'est écrit à la main).
     if (SANS_API && !c && dep && (!g || (g.types || []).includes("prefecture"))) {
       let P = null; try { P = await chargerPrefectures(); } catch (e) { P = null; }
       if (n !== CONTACTS_N) return;
       const p = P && (P.prefectures || []).find((x) => x.dep === dep);
-      if (p) { el.innerHTML = titre + `<ul>${ligneContact(p)}${rdv}</ul><p class="ou-src">Source&nbsp;: Annuaire de l'administration (DILA), extrait du ${esc(dateFrCourte(P.date_extraction))}</p>`; el.hidden = false; return; }
+      if (p) return afficher([ligneContact(p)], `${ANNUAIRE_DILA}, extrait du ${esc(dateFrCourte(P.date_extraction))}`);
     }
     if (SANS_API && lieu) {
-      const quoi = types && types.includes("prefecture") && !c ? "Préfecture" : (regle(tete) || {}).libelle || "Préfecture";
-      el.innerHTML = titre + `<ul><li><a href="${esc(lienAnnuaireUrl(lieu, quoi))}" target="_blank" rel="noopener">${esc(quoi)}</a><span class="adr">${esc(c ? c.nom + " (" + c.dep + ")" : (DEPNAME[dep] || dep) + " (" + dep + ")")} · adresse sur l'Annuaire de l'administration</span></li>${rdv}</ul>`;
-      el.hidden = false; return;
+      const quoi = !c && types.includes("prefecture") ? "Préfecture" : g ? g.libelle : (c && A.guichet) || "Préfecture";
+      return afficher([`<li><a href="${esc(lienAnnuaireUrl(lieu, quoi))}" target="_blank" rel="noopener">${esc(quoi)}</a><span class="adr">${esc(c ? c.nom + " (" + c.dep + ")" : (DEPNAME[dep] || dep) + " (" + dep + ")")} · adresse sur l'Annuaire de l'administration</span></li>`]);
     }
-    if (!types || !lieu || SANS_API) {
-      el.innerHTML = titre + `<ul><li><a href="${esc(c || lieu ? lienAnnuaireUrl(c || lieu, "") : ANNUAIRE)}" target="_blank" rel="noopener">Annuaire de l'administration</a></li>${rdv}</ul>`;
-      el.hidden = false; return;
-    }
+    if (!types || !lieu || SANS_API) return afficher([], "", `<li><a href="${esc(c || lieu ? lienAnnuaireUrl(c || lieu, "") : ANNUAIRE)}" target="_blank" rel="noopener">Annuaire de l'administration</a></li>`);
     // Lieux de justice (règle « justice ») : compétents pour la commune ; maisons de justice et points-justice de la commune.
     if (g && g.justice) {
       let l = [], ad = [];
@@ -255,20 +292,16 @@
       if (g.acces_droit && c) { try { ad = await accesDroit(c); } catch (e) { ad = []; } }
       if (n !== CONTACTS_N) return;
       LIEUX.contacts = [];
-      const lignes = l.map(ligneLieu).join("") + ad.map(ligneContact).join("");
-      el.innerHTML = titre + (lignes ? `<ul>${lignes}${rdv}</ul><p class="ou-src">Sources&nbsp;: Annuaire de l'administration (DILA) · ministère de la Justice</p>`
-        : `<ul><li><a href="${esc(lienAnnuaireUrl(lieu, g.libelle))}" target="_blank" rel="noopener">${esc(g.libelle)}</a><span class="adr">adresse sur l'Annuaire de l'administration</span></li>${rdv}</ul>`);
-      el.hidden = false; majCarte(); return;
+      return afficher(l.map(ligneLieu).concat(ad.map(ligneContact)), `${ANNUAIRE_DILA} · ministère de la Justice`,
+        `<li><a href="${esc(lienAnnuaireUrl(lieu, g.libelle))}" target="_blank" rel="noopener">${esc(g.libelle)}</a><span class="adr">adresse sur l'Annuaire de l'administration</span></li>`);
     }
     let l; try { l = await services(lieu.code, types); } catch (e) { l = []; }
     // Démarche d'une collectivité : le nom mène à son site officiel déclaré, à défaut à sa fiche de l'Annuaire.
     const sites = g && g.collectivite ? await Promise.all(l.map((s) => siteCollectivite(g, c, dep || lieu.dep, s))) : [];
     if (n !== CONTACTS_N) return;
     LIEUX.contacts = l.map((s) => ({ nom: s.nom, ...coordonnees(s) })).filter((x) => x.lat);
-    const lignes = l.map((s, i) => { if (!g || !g.collectivite) return ligneContact(s); const x = Moteur.contactAnnuaire(s); x.site = sites[i] || x.fiche || x.site; if (x.fiche) ajouterLien(x.nom, x.fiche, "Annuaire de l'administration (DILA)"); return Moteur.ligneContactHtml(x); }).join("");
-    const src2 = g && g.collectivite && sites.some(Boolean) ? `<p class="ou-src">Sources&nbsp;: Annuaire de l'administration (DILA) · présence numérique des territoires (ANCT)</p>` : src;
-    el.innerHTML = titre + (l.length ? `<ul>${lignes}${rdv}</ul>${src2}` : `<ul><li><a href="${esc(ANNUAIRE)}" target="_blank" rel="noopener">Annuaire de l'administration</a></li>${rdv}</ul>`);
-    el.hidden = false; majCarte();
+    const lignes = l.map((s, i) => { if (!g || !g.collectivite) return ligneContact(s); const x = Moteur.contactAnnuaire(s); x.site = sites[i] || x.fiche || x.site; if (x.fiche) ajouterLien(x.nom, x.fiche, ANNUAIRE_DILA); return Moteur.ligneContactHtml(x); });
+    afficher(lignes, g && g.collectivite && sites.some(Boolean) ? `${ANNUAIRE_DILA} · présence numérique des territoires (ANCT)` : ANNUAIRE_DILA);
   }
   async function serviceLocal(el, c) {
     el.innerHTML = "";
@@ -377,13 +410,17 @@
     $("ou-pour").textContent = COMMUNE ? `Pour ${COMMUNE.nom} (${COMMUNE.dep})` : "";
     return el;
   }
-  // ---------- Carte des lieux listés (« Contacts utiles », France services, CCAS), en complément de la liste, à la demande.
-  // Pas de carte sans API (version avec assistant) ni sans commune ; au moins deux lieux avec coordonnées.
+  // ---------- Carte des lieux listés (« Contacts utiles », France services, CCAS), en complément de la liste, à la demande :
+  // bouton « Voir sur la carte » à la fin de « Contacts utiles ». Page FORM : dès qu'une commune est connue (sinon, le code
+  // postal est demandé au même endroit). Version avec assistant (aucune API, pas de carte) : le bouton ouvre la page FORM
+  // dans un nouvel onglet, par un lien profond qui ne porte que le numéro de la démarche et le code de la commune
+  // (#d=DN-69348&c=44109), construit au clic ; la page FORM affiche alors la démarche, « Contacts utiles » et la carte.
   const LIEUX = { contacts: [], fs: [], ccas: [] };
   const LEAFLET = { js: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", css: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" };
   const SRI = { js: "sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==", css: "sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" };
   const IGN = "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}";
-  let CARTE = null;
+  const REPERTOIRE = window.FORM_REPERTOIRE_URL || "https://emsnytech.github.io/form2026/trouver-sa-demarche.html";
+  let CARTE = null, TETE = null, OUVRIR_CARTE = false;
   const pointsCarte = () => { const vus = new Set(); return [...LIEUX.contacts, ...LIEUX.ccas, ...LIEUX.fs].filter((p) => p.lat && p.lon && !vus.has(p.nom) && vus.add(p.nom)); };
   const chargerLeaflet = () => memo("leaflet", () => new Promise((ok, ko) => {
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = LEAFLET.css; l.integrity = SRI.css; l.crossOrigin = "anonymous"; document.head.appendChild(l);
@@ -393,23 +430,68 @@
   function blocCarte() {
     let b = $("carte-lieux");
     if (!b) {
-      b = document.createElement("details"); b.id = "carte-lieux"; b.className = "carte-lieux"; b.hidden = true;
-      b.innerHTML = `<summary>Voir ces lieux sur une carte</summary><div id="carte-lieux-map" role="img" aria-label="Carte des lieux listés ci-dessus"></div>`
-        + `<p class="ou-src" id="carte-lieux-src"></p>`;
-      b.addEventListener("toggle", () => { if (b.open) dessinerCarte(); });
-      const ancre = $("contacts") || $("carte-ou"); ancre.after(b);
+      b = document.createElement("div"); b.id = "carte-lieux"; b.className = "carte-lieux"; b.hidden = true;
+      b.innerHTML = `<div id="carte-lieux-map" role="img" aria-label="Carte des lieux listés dans « Contacts utiles »"></div><p class="ou-src" id="carte-lieux-src"></p>`;
+      $("contacts").after(b);
     }
     return b;
   }
+  function ouvrirCarte(ouvrir) {
+    const b = blocCarte(), bt = $("voir-carte"); b.hidden = !ouvrir;
+    if (bt) { bt.setAttribute("aria-expanded", String(ouvrir)); bt.textContent = ouvrir ? "Masquer la carte" : "Voir sur la carte"; }
+    if (ouvrir) { dessinerCarte(); b.scrollIntoView({ block: "nearest" }); }
+  }
   function majCarte() {
-    if (SANS_API || typeof document === "undefined" || !$("carte-ou")) return;
-    const b = blocCarte(), ok = !!COMMUNE && pointsCarte().length >= 2 && reponseAffichee();
-    b.hidden = !ok; if (!ok) { b.open = false; return; }
+    if (typeof document === "undefined" || !$("contacts")) return;
+    const slot = $("contacts-carte"), b = SANS_API ? null : blocCarte();
+    if (!slot || $("contacts").hidden || !reponseAffichee()) { if (b) b.hidden = true; return; }
+    if (SANS_API) {
+      if (!slot.innerHTML) {
+        slot.innerHTML = `<a class="voir-carte" id="voir-carte" href="${esc(REPERTOIRE)}" target="_blank" rel="noopener">Voir sur la carte<span class="sr-only"> (nouvel onglet)</span></a>`;
+        $("voir-carte").addEventListener("click", (ev) => {
+          ev.currentTarget.href = REPERTOIRE + "#d=" + encodeURIComponent(TETE ? TETE.id : "") + (COMMUNE ? "&c=" + encodeURIComponent(COMMUNE.code) : ""); });
+      }
+      return;
+    }
+    if (!COMMUNE) {
+      b.hidden = true;
+      if (!$("cp-carte")) {
+        slot.innerHTML = `<label for="cp-carte">Voir sur la carte&nbsp;: votre code postal</label> <input id="cp-carte" class="cp-res" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="code postal">`;
+        const c2 = $("cp-carte");
+        c2.addEventListener("input", () => { cp.value = c2.value.replace(/\D/g, "").slice(0, 5); cp.dispatchEvent(new Event("input"));
+          if (cp.value.length === 5) { OUVRIR_CARTE = true; setTimeout(() => { if (COMMUNE) relancer(); }, 1500); } });
+      }
+      return;
+    }
+    const pts = pointsCarte();
+    if (!pts.length) { slot.innerHTML = ""; b.hidden = true; return; }
+    if (!$("voir-carte")) {
+      slot.innerHTML = `<button type="button" class="voir-carte" id="voir-carte" aria-controls="carte-lieux" aria-expanded="false">Voir sur la carte</button>`;
+      $("voir-carte").addEventListener("click", () => ouvrirCarte(blocCarte().hidden));
+    }
     const date = FS && FS.date ? " " + FS.date.split("-").reverse().join("/") : "";
     $("carte-lieux-src").innerHTML = `Fond&nbsp;: Plan IGN (Géoplateforme) · lieux&nbsp;: Annuaire de l'administration (DILA), France services (ANCT${esc(date)})`
       + (LIEUX.contacts.some((p) => p.justice) ? ", ministère de la Justice" : "") + ` · <a href="${esc((window.FORM_COMMENT_URL || "trouver-sa-demarche-comment.html") + "#lieux")}">Notes</a>`;
-    if (b.open) dessinerCarte();
+    if (OUVRIR_CARTE) { OUVRIR_CARTE = false; ouvrirCarte(true); }
+    else if (CARTE_OUVERTE()) ouvrirCarte(true);
   }
+  const CARTE_OUVERTE = () => $("carte-lieux") && !$("carte-lieux").hidden;
+  // Lien profond (page FORM) : #d=<démarche>&c=<code commune>. Appelé par le gabarit une fois l'index prêt.
+  window.ouvrirLienProfond = async function () {
+    const m = /^#d=((?:DN|SP)-[A-Z]?\d+)(?:&c=([0-9][0-9AB][0-9]{3}))?$/.exec(location.hash || "");
+    if (!m || SANS_API || typeof IX === "undefined" || !IX) return;
+    const i = IX.byId.get(m[1]), r = i === undefined ? null : IX.recs[i]; if (!r) return;
+    OUVRIR_CARTE = !!m[2];
+    if (m[2]) {
+      try { const g = await json(`${GEO}/${encodeURIComponent(m[2])}?fields=nom,code,codeDepartement,codeEpci,centre&format=json`);
+        COMMUNE = { nom: g.nom, code: g.code, dep: g.codeDepartement, epci: g.codeEpci || "", lon: g.centre.coordinates[0], lat: g.centre.coordinates[1] };
+        $("dep").value = COMMUNE.dep; etat.textContent = `${COMMUNE.nom} (${COMMUNE.dep})`; window.LIEU_CONNU = etat.textContent;
+      } catch (e) { OUVRIR_CARTE = false; }
+    }
+    if (typeof poserQuestion === "function") poserQuestion(r.t);
+    afficherResultats([r], r.t, "citee", r);
+    const el = $("contacts"); if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 300);
+  };
   async function dessinerCarte() {
     let L; try { L = await chargerLeaflet(); } catch (e) { $("carte-lieux-map").textContent = "Carte indisponible."; return; }
     const pts = pointsCarte(), c = COMMUNE; if (pts.length < 2 || !c) return;

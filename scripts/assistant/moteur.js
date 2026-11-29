@@ -522,15 +522,26 @@
   function ligneContactHtml(c) {
     if (!c) return "";
     const tel = c.tel && /\d/.test(c.tel) ? `<a href="tel:${echapper(c.tel.replace(/[^\d+]/g, ""))}">${echapper(c.tel)}</a>` : "";
-    const sous = [c.adresse ? echapper(c.adresse) : "", tel].filter(Boolean).join(" · ");
+    const mel = c.courriel ? `<a href="mailto:${echapper(c.courriel)}">${echapper(c.courriel)}</a>` : "";
+    const sous = [c.adresse ? echapper(c.adresse) : "", tel, mel, c.horaires ? echapper(c.horaires) : ""].filter(Boolean).join(" · ");
     return `<li>${c.site ? `<a href="${echapper(c.site)}" target="_blank" rel="noopener">${echapper(c.nom)}</a>` : echapper(c.nom)}${sous ? `<span class="adr">${sous}</span>` : ""}</li>`;
   }
   // Commune la plus peuplée d'un département (code INSEE), pour interroger l'Annuaire sur la préfecture compétente.
   function communePrincipale(dep) { let m = null; if (COMMUNES) for (const l of COMMUNES.values()) for (const c of l) if (c.dep === dep && (!m || c.pop > m.pop)) m = c; return m; }
   let BESOINS = null;
   function chargerBesoins(d) { BESOINS = d; }
+  // Titre d'une démarche saisi en entier (« Intempéries … dans le Gard - Demande d'indemnisation … et leurs groupements ») :
+  // une seule démarche, jamais plusieurs besoins. Titres de l'index sans les points de suspension d'un titre coupé.
+  function titreSaisi(ix, q) {
+    if (!ix || !q) return null;
+    if (!ix.parTitre) { ix.parTitre = new Map(); ix.recs.forEach((r, i) => { const t = norm((r.t || "").replace(/…$/, "")).trim(); if (t.length >= 20 && !ix.parTitre.has(t)) ix.parTitre.set(t, i); }); }
+    const n = norm(q).trim(); if (n.length < 20) return null;
+    if (ix.parTitre.has(n)) return ix.recs[ix.parTitre.get(n)];
+    for (const [t, i] of ix.parTitre) if (ix.recs[i].t.endsWith("…") && n.startsWith(t)) return ix.recs[i];
+    return null;
+  }
   function besoins(ix, q, opt = {}) {
-    if (!BESOINS || !ix) return [];
+    if (!BESOINS || !ix || titreSaisi(ix, q)) return [];
     const n = " " + norm(q) + " ", mot = (w) => n.includes(" " + w + " ");
     const ctx = (BESOINS.contexte.vol || []).some(mot) ? "vol" : "perte", motsCtx = ctx === "vol" ? "vol" : "perte";
     const morceaux = (q || "").split(/[,;:\n]|\s+et\s+|\s+puis\s+/i).map((x) => x.trim()).filter(Boolean);
@@ -870,6 +881,7 @@
   // Réponse d'une ligne de l'accueil (« Les plus demandées », « À la une ») : construite à partir de ses ids, jamais par
   // une recherche sur un texte. Une démarche nationale (ou une fiche) est la réponse ; des variantes locales demandent
   // d'abord le département, puis donnent celle du département, ou disent qu'il n'y en a pas.
+  const pourCollectivites = (r) => r.cat === "collectivite" || TITRE_PUBLIC.collectivite.test(" " + norm(r.t) + " ");
   function reponseLigne(ix, item, opt = {}) {
     const { dep = "" } = opt, rec = (id) => { const i = ix.byId.get(id); return i === undefined ? null : ix.recs[i]; };
     const recs = (item.ids || []).map(rec).filter(Boolean);
@@ -877,6 +889,11 @@
     const fiche = (item.fiche && rec(item.fiche)) || fd[0] || null;
     const nat = recs.filter((r) => porteeDe(r) === "nat"), locales = recs.filter((r) => porteeDe(r) !== "nat");
     if (nat.length) return { principal: nat[0], possibles: nat.slice(1, 3), fiche, question: "", message: "", recs };
+    // Pas de question de lieu quand la démarche n'a qu'un territoire, ou quand elle s'adresse aux collectivités (le lieu
+    // de l'usager n'y change rien).
+    const territoires = new Set(locales.map((r) => r.dep || "?"));
+    if (locales.length && !territoires.has("?") && territoires.size === 1) return { principal: locales[0], possibles: locales.slice(1, 3), fiche, question: "", message: "", recs };
+    if (!dep && locales.length && locales.every(pourCollectivites)) return { principal: null, possibles: locales.slice(0, 3), fiche, question: "", message: "", recs };
     if (!dep) return { principal: null, possibles: locales, fiche, question: item.question_lieu || "Dans quel département habitez-vous ?", message: "", recs };
     const v = locales.find((r) => r.dep === dep);
     if (v) return { principal: v, possibles: [], fiche, question: "", message: "", recs };
@@ -907,7 +924,7 @@
   const MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(" ");
   const CARTE_PHRASE = "Cette démarche contient une carte à manipuler, ce qui peut gêner certains usagers.";
   // Signaux de simplicité, positifs, seulement quand c'est vrai (étude : scripts/assistant/etude_simplicite.py).
-  // FranceConnect : toutes les démarches DN (la plateforme le propose partout) ; une fiche SP seulement si l'Observatoire le
+  // FranceConnect : les démarches DN destinées aux particuliers (la plateforme le propose partout) ; une fiche SP seulement si l'Observatoire le
   // déclare pour la démarche rattachée (clé « fc »). Données récupérées : DN dont le formulaire a un champ qui va chercher la
   // donnée. Jamais : IBAN (format vérifié, rien n'est récupéré), lien prérempli, score DLNUF, habilitation DataPass seule.
   const RECUPERE = {
@@ -920,7 +937,9 @@
     const out = [];
     if (!r) return out;
     const obs = meta.observatoire ? `Observatoire de la qualité des démarches en ligne, ${meta.observatoire}` : "Observatoire de la qualité des démarches en ligne";
-    if (r.k === "dn") out.push({ cle: "fc", texte: "FranceConnect", surete: "déployé",
+    // FranceConnect identifie des particuliers : pas pour une démarche réservée aux collectivités, entreprises ou associations
+    // (ProConnect n'est pas établi, PR 89 : rien n'est affiché à la place).
+    if (r.k === "dn" && /^(particulier|mixte)$/.test(r.cat || "")) out.push({ cle: "fc", texte: "FranceConnect", surete: "déployé",
       detail: `connexion possible avec un compte FranceConnect (impots.gouv, ameli, La Poste…) : Démarche Numérique le propose sur toutes ses démarches${meta.date_export ? ` (descriptif du ${dateCourte(meta.date_export)})` : ""}` });
     else if (r.fc && /^FranceConnect/.test(r.fc)) out.push({ cle: "fc", texte: /\+/.test(r.fc) ? "FranceConnect+" : "FranceConnect", surete: "déclaré",
       detail: `connexion possible avec ${/\+/.test(r.fc) ? "FranceConnect+, la version de FranceConnect à sécurité renforcée" : "un compte FranceConnect (impots.gouv, ameli, La Poste…)"}, déclarée pour cette démarche (${obs})` });
@@ -1002,9 +1021,9 @@
       const base = /^https?:/.test(r.u) ? r.u : "https://demarche.numerique.gouv.fr/commencer/" + encodeURIComponent(r.u);
       // Le nombre de questions et de pièces est dans le titre replié : la ligne ne porte que le lien.
       lignes.push({ cle: "questions", ico: ICO.questions, texte: "",
-        liens: [{ texte: "Voir le formulaire", url: base.replace(/\/$/, "") + "/dossier_vide",
+        liens: [{ texte: "Aperçu des questions", url: base.replace(/\/$/, "") + "/dossier_vide",
                   titre: "Pour lire toutes les questions avant de commencer, pas pour le remplir",
-                  apres: pdfNonAccessible(meta) ? "(PDF non accessible)" : "(PDF)" }] });
+                  apres: pdfNonAccessible(meta) ? "(PDF, non adapté aux lecteurs d'écran)" : "(PDF)" }] });
       // Ce que le formulaire va chercher (signal « Données récupérées pour vous » de la ligne sous le titre), puis ce qui peut être prérempli.
       const pre = [...new Set(r.pre || [])], rec = pre.filter((p) => RECUPERE[p]).map((p) => PRE_COURT[p]), autres = pre.filter((p) => !RECUPERE[p] && PRE_COURT[p]).map((p) => PRE_COURT[p]);
       if (rec.length) lignes.push({ cle: "donnees", ico: ICO.rec, texte: `Données récupérées : ${rec.join(", ")}`, liens: [] });
@@ -1042,8 +1061,8 @@
         + (!S.sur && i === S.voies.length - 1 ? " (à vérifier sur la fiche)" : "") }));
     if (opt.avant === false && r.k === "dn" && r.u) {
       const base = /^https?:/.test(r.u) ? r.u : "https://demarche.numerique.gouv.fr/commencer/" + encodeURIComponent(r.u);
-      det.push({ ico: ICO.formulaire, texte: "", lien: { texte: "Voir le formulaire", url: base.replace(/\/$/, "") + "/dossier_vide",
-        titre: "Pour lire toutes les questions avant de commencer, pas pour le remplir", apres: pdfNonAccessible(meta) ? "(PDF non accessible)" : "(PDF)" } });
+      det.push({ ico: ICO.formulaire, texte: "", lien: { texte: "Aperçu des questions", url: base.replace(/\/$/, "") + "/dossier_vide",
+        titre: "Pour lire toutes les questions avant de commencer, pas pour le remplir", apres: pdfNonAccessible(meta) ? "(PDF, non adapté aux lecteurs d'écran)" : "(PDF)" } });
     }
     for (const x of S.simp) {
       if (x.cle === "fc") det.push({ ico: ICO.fc, texte: `Connexion avec ${x.texte}` });
@@ -1058,6 +1077,6 @@
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", regroupements: new Map(), region: null, REGIONS };
+  const api = { titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", regroupements: new Map(), region: null, REGIONS };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);
