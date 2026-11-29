@@ -229,7 +229,8 @@
         const x = Object.fromEntries(D.champs.map((k, i) => [k, v[i]]));
         if (x.contact) ajouterLien(x.nom || "Contact du service", x.contact, "Démarche Numérique");
         return { lignes: [Moteur.ligneContactHtml({ nom: x.nom || r.o || "Service gestionnaire", site: x.contact, adresse: x.adresse, tel: x.tel, courriel: x.courriel, horaires: x.horaires })],
-          pivots: [], src: `Démarche Numérique, page de la démarche (${dateFrCourte(D.date_extraction)})`, dn: true };
+          pivots: [], src: `Démarche Numérique, page de la démarche (${dateFrCourte(D.date_extraction)})`, dn: true,
+          pt: x.lat !== undefined && x.lat !== "" ? { nom: x.nom || r.o || "Service gestionnaire", lat: +x.lat, lon: +x.lon } : null };
       }
       if (r.k !== "sp") return vide;
       const S = await chargerContactsSp(), l = (S.fiches[r.id] || []).map((i) => S.lieux[i]);
@@ -263,10 +264,13 @@
     else if (dep && Moteur.communePrincipale) { types = ["prefecture"]; if (g && g.collectivite === "departement") types = g.types; lieu = Moteur.communePrincipale(dep); }
     const rdv = await ligneRdv(g, dep); if (n !== CONTACTS_N) return;
     const sources = A.src ? [A.src] : [];
+    // (a) est affiché dans le bloc de la démarche (remplirContactsDemarches) : ici, (b) et, en dernier recours, (c). Si (a)
+    // existe et que (b) ne donne rien, « Contacts utiles » ne s'affiche pas.
     const afficher = (b, srcB, repli) => {
-      const lignes = A.lignes.concat(b);
+      if (!b.length && A.lignes.length && !rdv) { el.hidden = true; el.innerHTML = ""; majCarte(); return; }
+      const lignes = b; sources.length = 0;
       if (srcB && b.length) sources.push(srcB);
-      el.innerHTML = titre + `<ul>${lignes.length ? lignes.join("") : repli || `<li><a href="${esc(ANNUAIRE)}" target="_blank" rel="noopener">Annuaire de l'administration</a></li>`}${rdv}</ul>`
+      el.innerHTML = titre + `<ul>${lignes.length ? lignes.join("") : A.lignes.length ? "" : repli || `<li><a href="${esc(ANNUAIRE)}" target="_blank" rel="noopener">Annuaire de l'administration</a></li>`}${rdv}</ul>`
         + (lignes.length && sources.length ? `<p class="ou-src">Source${sources.length > 1 ? "s" : ""}&nbsp;: ${sources.join(" · ")}</p>` : "") + `<div class="contacts-carte" id="contacts-carte"></div>`;
       el.hidden = false; majCarte();
     };
@@ -421,7 +425,7 @@
   const SRI = { js: "sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==", css: "sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" };
   const IGN = "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}";
   const REPERTOIRE = window.FORM_REPERTOIRE_URL || "https://emsnytech.github.io/form2026/trouver-sa-demarche.html";
-  let CARTE = null, TETE = null, OUVRIR_CARTE = false;
+  let CARTE = null, TETE = null, OUVRIR_CARTE = false, BLOCS_PRETS = false;
   const pointsCarte = () => { const vus = new Set(); return [...LIEUX.contacts, ...LIEUX.ccas, ...LIEUX.fs].filter((p) => p.lat && p.lon && !vus.has(p.nom) && vus.add(p.nom)); };
   const chargerLeaflet = () => memo("leaflet", () => new Promise((ok, ko) => {
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = LEAFLET.css; l.integrity = SRI.css; l.crossOrigin = "anonymous"; document.head.appendChild(l);
@@ -465,7 +469,7 @@
     const date = FS && FS.date ? " " + FS.date.split("-").reverse().join("/") : "";
     $("carte-lieux-src").innerHTML = `Fond&nbsp;: Plan IGN (Géoplateforme) · lieux&nbsp;: Annuaire de l'administration (DILA), France services (ANCT${esc(date)})`
       + (LIEUX.contacts.some((p) => p.justice) ? ", ministère de la Justice" : "") + ` · <a href="${esc((window.FORM_COMMENT_URL || "trouver-sa-demarche-comment.html") + "#lieux")}">Notes</a>`;
-    if (OUVRIR_CARTE) { OUVRIR_CARTE = false; ouvrirCarte(true); }
+    if (OUVRIR_CARTE && BLOCS_PRETS) { OUVRIR_CARTE = false; ouvrirCarte(true); }
     else if (CARTE_OUVERTE()) ouvrirCarte(true);
   }
   const CARTE_OUVERTE = () => $("carte-lieux") && !$("carte-lieux").hidden;
@@ -474,12 +478,12 @@
     const m = /^#d=((?:DN|SP)-[A-Z]?\d+)(?:&c=([0-9][0-9AB][0-9]{3}))?$/.exec(location.hash || "");
     if (!m || SANS_API || typeof IX === "undefined" || !IX) return;
     const i = IX.byId.get(m[1]), r = i === undefined ? null : IX.recs[i]; if (!r) return;
-    OUVRIR_CARTE = !!m[2];
+    OUVRIR_CARTE = true;
     if (m[2]) {
       try { const g = await json(`${GEO}/${encodeURIComponent(m[2])}?fields=nom,code,codeDepartement,codeEpci,centre&format=json`);
         COMMUNE = { nom: g.nom, code: g.code, dep: g.codeDepartement, epci: g.codeEpci || "", lon: g.centre.coordinates[0], lat: g.centre.coordinates[1] };
         $("dep").value = COMMUNE.dep; etat.textContent = `${COMMUNE.nom} (${COMMUNE.dep})`; window.LIEU_CONNU = etat.textContent;
-      } catch (e) { OUVRIR_CARTE = false; }
+      } catch (e) { /* commune introuvable : la carte du bloc reste possible */ }
     }
     if (typeof poserQuestion === "function") poserQuestion(r.t);
     afficherResultats([r], r.t, "citee", r);
@@ -487,7 +491,7 @@
   };
   async function dessinerCarte() {
     let L; try { L = await chargerLeaflet(); } catch (e) { $("carte-lieux-map").textContent = "Carte indisponible."; return; }
-    const pts = pointsCarte(), c = COMMUNE; if (pts.length < 2 || !c) return;
+    const pts = pointsCarte(), c = COMMUNE; if (!pts.length || !c) return;
     if (CARTE) { CARTE.remove(); CARTE = null; }
     CARTE = L.map("carte-lieux-map", { scrollWheelZoom: false });
     const ign = L.tileLayer(IGN, { maxZoom: 19, attribution: "Plan IGN (Géoplateforme)" }); let erreurs = 0;
@@ -496,6 +500,49 @@
     L.circleMarker([c.lat, c.lon], { radius: 5, color: "#555a60", weight: 2, fillOpacity: 0.2 }).bindTooltip(c.nom).addTo(CARTE);
     for (const p of pts) L.circleMarker([p.lat, p.lon], { radius: 8, color: p.fs ? "#1f4d7a" : "#0b5d52", weight: 2, fillOpacity: 0.85 }).bindTooltip(p.nom).addTo(CARTE);
     CARTE.fitBounds(L.latLngBounds([[c.lat, c.lon], ...pts.map((p) => [p.lat, p.lon])]), { padding: [24, 24], maxZoom: 15 });
+  }
+  // ---------- Contact dans le bloc de chaque démarche (« Votre démarche », « Démarches possibles ») : le contact publié pour la
+  // démarche (a), et « Voir sur la carte » quand son adresse est géocodée. Page FORM : carte dans le bloc (le service, et,
+  // si la commune est connue, la commune et ses France services). Version avec assistant : lien profond vers la page FORM.
+  const CARTES_DEM = new Map();
+  async function dessinerDans(div, pts, c) {
+    let L; try { L = await chargerLeaflet(); } catch (e) { div.textContent = "Carte indisponible."; return; }
+    if (CARTES_DEM.has(div)) { CARTES_DEM.get(div).remove(); }
+    const m = L.map(div, { scrollWheelZoom: false }); CARTES_DEM.set(div, m);
+    const ign = L.tileLayer(IGN, { maxZoom: 19, attribution: "Plan IGN (Géoplateforme)" }); let erreurs = 0;
+    ign.on("tileerror", () => { if (++erreurs === 3) { m.removeLayer(ign); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(m); } });
+    ign.addTo(m);
+    if (c) L.circleMarker([c.lat, c.lon], { radius: 5, color: "#555a60", weight: 2, fillOpacity: 0.2 }).bindTooltip(c.nom).addTo(m);
+    for (const p of pts) L.circleMarker([p.lat, p.lon], { radius: 8, color: p.fs ? "#1f4d7a" : "#0b5d52", weight: 2, fillOpacity: 0.85 }).bindTooltip(p.nom).addTo(m);
+    const b = [...(c ? [[c.lat, c.lon]] : []), ...pts.map((p) => [p.lat, p.lon])];
+    if (b.length === 1) m.setView(b[0], 15); else m.fitBounds(L.latLngBounds(b), { padding: [24, 24], maxZoom: 15 });
+  }
+  let BLOCS_N = 0;
+  async function remplirContactsDemarches() {
+    const n = ++BLOCS_N; BLOCS_PRETS = false;
+    const blocs = [...document.querySelectorAll(".contact-dem[data-id]")];
+    for (const el of blocs) {
+      const i = IX.byId.get(el.dataset.id), r = i === undefined ? null : IX.recs[i]; if (!r) continue;
+      const A = await contactsPublies(r); if (n !== BLOCS_N) return;
+      if (!A.lignes.length) { el.innerHTML = ""; continue; }
+      let h = `<ul>${A.lignes.join("")}</ul>`;
+      if (SANS_API && (A.pt || COMMUNE)) h += `<a class="voir-carte" href="${esc(REPERTOIRE)}" target="_blank" rel="noopener" data-carte-id="${esc(r.id)}">Voir sur la carte<span class="sr-only"> (nouvel onglet)</span></a>`;
+      else if (!SANS_API && A.pt) h += `<button type="button" class="voir-carte" aria-expanded="false">Voir sur la carte</button><div class="carte-dem" hidden><div class="carte-map" role="img" aria-label="${esc("Carte : " + A.pt.nom)}"></div>`
+        + `<p class="ou-src">Fond&nbsp;: Plan IGN (Géoplateforme) · adresse publiée sur Démarche Numérique, géocodée par la Géoplateforme · <a href="${esc((window.FORM_COMMENT_URL || "trouver-sa-demarche-comment.html") + "#lieux")}">Notes</a></p></div>`;
+      el.innerHTML = h;
+      const bt = el.querySelector("button.voir-carte"), lien = el.querySelector("a.voir-carte");
+      if (bt) bt.addEventListener("click", () => {
+        const bloc = el.querySelector(".carte-dem"), ouvrir = bloc.hidden; bloc.hidden = !ouvrir;
+        bt.setAttribute("aria-expanded", String(ouvrir)); bt.textContent = ouvrir ? "Masquer la carte" : "Voir sur la carte";
+        if (ouvrir) { dessinerDans(bloc.querySelector(".carte-map"), [A.pt, ...(COMMUNE ? LIEUX.fs : [])], COMMUNE); bloc.scrollIntoView({ block: "nearest" }); }
+      });
+      if (lien) lien.addEventListener("click", (ev) => {
+        ev.currentTarget.href = REPERTOIRE + "#d=" + encodeURIComponent(r.id) + (COMMUNE ? "&c=" + encodeURIComponent(COMMUNE.code) : ""); });
+    }
+    // Lien profond : la carte du bloc de « Votre démarche » si son service a un point, sinon celle de « Contacts utiles ».
+    BLOCS_PRETS = true;
+    const b0 = document.querySelector("#carte-demarche .contact-dem button.voir-carte");
+    if (OUVRIR_CARTE && b0) { OUVRIR_CARTE = false; b0.click(); } else if (OUVRIR_CARTE) majCarte();
   }
   function majOu() { const el = $("carte-ou"); el.hidden = !["ou-service", "ccas-ou", "fs-aide"].some((id) => $(id) && $(id).innerHTML.trim()); }
 
@@ -618,7 +665,7 @@
   function decorer() {
     if (typeof IX === "undefined" || !IX || !reponseAffichee()) return;
     pastille(); carteOu();
-    serviceLocal($("ou-service"), COMMUNE); ccas($("ccas-ou")); franceServices($("fs-aide")); majOu(); contactsUtiles();
+    serviceLocal($("ou-service"), COMMUNE); ccas($("ccas-ou")); franceServices($("fs-aide")); majOu(); contactsUtiles(); remplirContactsDemarches();
     if (window.majCherche) window.majCherche();
   }
   const afficher = afficherResultats;

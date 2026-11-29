@@ -15,6 +15,7 @@ ap.add_argument('--slim', default=None, help='fichier slim des démarches (défa
 ap.add_argument('--out', default=None, help='index produit (défaut : <carto>/assistant/index.json)')
 ap.add_argument('--date-export', default=None, help="date de l'export du descriptif (AAAA-MM-JJ) ; défaut : lue dans le nom du slim (slim_AAAAMMJJ.jsonl)")
 ap.add_argument('--rapport', default=None, help='écrit ici (JSON) le détail des départements déduits, pour relecture')
+ap.add_argument('--champs', default=None, help="champs des démarches extraits de l'export (extraire_champs.py) ; défaut : <carto>/assistant/champs_export.jsonl s'il existe")
 A=ap.parse_args()
 FORM=A.form; UP=A.carto
 SLIM=A.slim or UP+'/Bdddemarchesfinoctobre/slim_nov.jsonl'
@@ -47,6 +48,14 @@ ev={e['demarche']:e['evenement'] for e in embedded('data-evenements')}
 man=embedded('data-champs-manifest'); types=man['types']
 shards={}
 for f in glob.glob(FORM+'/champs_shards/*.json'): shards.update(json.load(open(f)))
+# Démarches que les champs du catalogue FORM ne couvrent pas encore (publiées depuis sa dernière extraction) : champs lus
+# dans l'export ouvert du descriptif (extraire_champs.py), types par leur nom.
+CHAMPS_EXPORT={}
+_ce=A.champs or os.path.join(UP,'assistant','champs_export.jsonl')
+if os.path.exists(_ce):
+    for l in open(_ce,encoding='utf-8'):
+        n_,c_=json.loads(l); CHAMPS_EXPORT[str(n_)]=c_
+n_champs_export=0
 PRE={'Siret':'SIRET (API Entreprise)','RNA':'RNA (associations)','Iban':'IBAN','QuotientFamilial':'Quotient familial (CAF)','EtudiantBoursier':'Statut boursier','AnnuaireEducation':'Annuaire Éducation','PreRempli':'Données préremplies','RNF':'RNF (fondations)'}
 # --- DN (3 nov.) : titres, organismes, descriptions des démarches publiées
 slim={}
@@ -89,10 +98,12 @@ for num,a in desc.items():
         k=norm_marqueur((m.group(1) or m.group(2)) if m else pp.group(0))
         if (nd or 0)>10: recettes_gardees.append({'id':'DN-%d'%num,'marqueur':k,'dossiers':nd,'titre':titre})
         else: skipped['recette']+=1; recettes[k].append({'id':'DN-%d'%num,'dossiers':nd or 0,'titre':titre}); continue
-    ch=shards.get(str(num),[])
+    ch=shards.get(str(num),[]); depuis_export=False
+    if not ch and str(num) in CHAMPS_EXPORT:
+        ch=[(t,lib,obl,None) for t,lib,obl in CHAMPS_EXPORT[str(num)]]; depuis_export=True; n_champs_export+=1
     pj=[]; pre=set(); carte=False
     for t,lib,obl,api in ch:
-        tn=types[t]
+        tn=t if depuis_export else types[t]
         if tn=='PieceJustificative' and lib and len(pj)<8 and clean(lib,70) not in pj: pj.append(clean(lib,70))
         if tn in PRE: pre.add(PRE[tn])
         if tn=='Carte': carte=True   # carte à manipuler : peut gêner certains usagers (accessibilité)
@@ -125,13 +136,13 @@ for num,a in desc.items():
         po,dep=corr['portee'],corr.get('departement') or ''
     portee[po]+=1
     recs.append({'k':'dn','id':'DN-%d'%num,'t':clean(titre,220),'d':clean(a[1],300),'o':clean(org,250),'dep':dep,'po':po,'dp':(datepub or '')[:10],
-      'n':nd or 0,'cat':cat,'ev':ev.get(num,''),'u':slug,'ch':fr.get('nb_champs') or len(ch),'pj':pj,'pre':sorted(pre),
+      'n':nd or 0,'cat':cat,'ev':ev.get(num,''),'u':slug,'ch':fr.get('nb_champs') or (sum(1 for x in ch if x[0] not in ('HeaderSection','Explication')) if depuis_export else len(ch)),'pj':pj,'pre':sorted(pre),
       'fd':[x.strip() for x in (fr.get('fiches_dila') or '').split(';') if x.strip()],'fe':(a[5] or '')[:10]})
     if carte: recs[-1]['crt']=1
     if corr: recs[-1]['po_declaree']=po_decl; recs[-1]['dep_declare']=dep_decl
     elif po=='dep' and dep_adresse: recs[-1]['dep_declare']=dep_adresse
     if titre_technique(titre): recs[-1]['tc']=1; techniques.append({'id':'DN-%d'%num,'n':nd or 0,'portee':po,'titre':titre,'code':titre_technique(titre)})
-print('DN',len(recs),dict(skipped))
+print('DN',len(recs),dict(skipped),'; champs lus dans l\'export pour',n_champs_export,'démarches absentes du catalogue FORM')
 print('démarches de recette écartées :',{k:len(v) for k,v in recettes.items()},'; gardées et signalées (plus de 10 dossiers) :',len(recettes_gardees))
 print('portée des démarches en ligne :',dict(portee),'; départements déduits :',len(deduits),dict(formes),'; organisme et titre divergents :',len(ecarts))
 print('portées corrigées par l\'éditeur :',len(corr_appliquees),corr_appliquees)
