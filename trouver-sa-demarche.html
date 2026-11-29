@@ -2429,7 +2429,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     const tete = ((window.CARTES_TETE && window.CARTES_TETE.length ? window.CARTES_TETE : null) || LISTE.slice(0, 3)).find(Boolean);
     if (!tete || window.BESOINS_SANS_LIEU || (regle(tete) && regle(tete).identite)) return;
     TETE = tete;
-    const titre = `<h2 id="h-contacts">Contacts utiles</h2>`, AN_SRC = "Annuaire de l'administration (DILA)";
+    const titre = `<h2 id="h-contacts">Contacts utiles</h2>`, ANNUAIRE_DILA = "Annuaire de l'administration (DILA)";
     const c = COMMUNE && !COMMUNE.devine ? COMMUNE : null;
     const dep = $("dep").value || (Moteur.departementConnu ? Moteur.departementConnu($("q").value, "") : "") || (c ? c.dep : "");
     const g = regle(tete), A = await contactsPublies(tete); if (n !== CONTACTS_N) return;
@@ -2453,7 +2453,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
       let P = null; try { P = await chargerPrefectures(); } catch (e) { P = null; }
       if (n !== CONTACTS_N) return;
       const p = P && (P.prefectures || []).find((x) => x.dep === dep);
-      if (p) return afficher([ligneContact(p)], `${AN_SRC}, extrait du ${esc(dateFrCourte(P.date_extraction))}`);
+      if (p) return afficher([ligneContact(p)], `${ANNUAIRE_DILA}, extrait du ${esc(dateFrCourte(P.date_extraction))}`);
     }
     if (SANS_API && lieu) {
       const quoi = !c && types.includes("prefecture") ? "Préfecture" : g ? g.libelle : (c && A.guichet) || "Préfecture";
@@ -2467,7 +2467,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
       if (g.acces_droit && c) { try { ad = await accesDroit(c); } catch (e) { ad = []; } }
       if (n !== CONTACTS_N) return;
       LIEUX.contacts = [];
-      return afficher(l.map(ligneLieu).concat(ad.map(ligneContact)), `${AN_SRC} · ministère de la Justice`,
+      return afficher(l.map(ligneLieu).concat(ad.map(ligneContact)), `${ANNUAIRE_DILA} · ministère de la Justice`,
         `<li><a href="${esc(lienAnnuaireUrl(lieu, g.libelle))}" target="_blank" rel="noopener">${esc(g.libelle)}</a><span class="adr">adresse sur l'Annuaire de l'administration</span></li>`);
     }
     let l; try { l = await services(lieu.code, types); } catch (e) { l = []; }
@@ -2475,8 +2475,8 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     const sites = g && g.collectivite ? await Promise.all(l.map((s) => siteCollectivite(g, c, dep || lieu.dep, s))) : [];
     if (n !== CONTACTS_N) return;
     LIEUX.contacts = l.map((s) => ({ nom: s.nom, ...coordonnees(s) })).filter((x) => x.lat);
-    const lignes = l.map((s, i) => { if (!g || !g.collectivite) return ligneContact(s); const x = Moteur.contactAnnuaire(s); x.site = sites[i] || x.fiche || x.site; if (x.fiche) ajouterLien(x.nom, x.fiche, AN_SRC); return Moteur.ligneContactHtml(x); });
-    afficher(lignes, g && g.collectivite && sites.some(Boolean) ? `${AN_SRC} · présence numérique des territoires (ANCT)` : AN_SRC);
+    const lignes = l.map((s, i) => { if (!g || !g.collectivite) return ligneContact(s); const x = Moteur.contactAnnuaire(s); x.site = sites[i] || x.fiche || x.site; if (x.fiche) ajouterLien(x.nom, x.fiche, ANNUAIRE_DILA); return Moteur.ligneContactHtml(x); });
+    afficher(lignes, g && g.collectivite && sites.some(Boolean) ? `${ANNUAIRE_DILA} · présence numérique des territoires (ANCT)` : ANNUAIRE_DILA);
   }
   async function serviceLocal(el, c) {
     el.innerHTML = "";
