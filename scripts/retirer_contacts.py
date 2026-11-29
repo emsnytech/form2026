@@ -9,8 +9,9 @@ Ce site analyse ce que les démarches demandent. Il n'est pas un annuaire de con
 N'imprime jamais une adresse ni un numéro : seulement des fichiers et des comptes. Le remplacement se fait dans le texte brut,
 pour ne rien changer d'autre au fichier. Tout générateur qui écrit des données publiées appelle masquer_donnees().
 
-Exception : les fichiers d'EXCEPTIONS portent les points de contact publics officiels de services (Annuaire de
-l'administration de la DILA, liste France services de l'ANCT), affichés comme tels. Ils ne sont ni contrôlés ni modifiés ;
+Exception : les fichiers d'EXCEPTIONS portent les points de contact publics officiels de services, publiés en données
+ouvertes (Annuaire de l'administration de la DILA, liste France services de l'ANCT, structures du ministère de la Justice),
+affichés comme tels par « Où aller ». Ils ne sont ni contrôlés ni modifiés ;
 la liste est explicite, chemin par chemin, et tout le reste du dépôt reste contrôlé.
 """
 import json
@@ -40,6 +41,7 @@ def _fictif(s):
 # Chemin → raison. Ajouter un chemin ici est une décision de l'auteur, documentée dans le README (« Données de contact »).
 EXCEPTIONS = {
     "donnees/assistant/france_services.json": "liste des structures labellisées France services (ANCT, licence ouverte) : contacts publics des structures",
+    "donnees/assistant/justice.json": "lieux de justice (Annuaire de l'administration, ministère de la Justice, licence ouverte) : téléphones publics des juridictions et CDAD",
 }
 SUFFIXES_BINAIRES = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".webp", ".woff", ".woff2", ".pdf", ".xlsx", ".docx", ".gz", ".zip", ".pptx"}
 

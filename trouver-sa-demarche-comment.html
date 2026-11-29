@@ -115,6 +115,8 @@ ul{padding-left:1.2em}li{margin:.35em 0}
       <span class="sc-tag">Les lieux</span>
       <div class="sc-box usa"><b>Annuaire de l'administration (DILA)</b><span>guichets, horaires, contacts officiels · en direct</span></div>
       <div class="sc-box usa"><b>France services (ANCT) · API Géo</b><span>3 081 structures d'accompagnement · communes</span></div>
+      <div class="sc-box usa"><b>Structures de la Justice (ministère de la Justice)</b><span>855 lieux de justice · juridiction compétente par commune · 16/04/2026</span></div>
+      <div class="sc-box usa"><b>Présence numérique des territoires (ANCT)</b><span>site officiel des collectivités · 29/11/2026</span></div>
     </div>
     <div class="sc-group">
       <span class="sc-tag">Les financeurs</span>
@@ -140,7 +142,7 @@ ul{padding-left:1.2em}li{margin:.35em 0}
     <div class="sc-box out"><b>Ce qui simplifie</b><span>FranceConnect, données récupérées pour vous</span></div>
     <div class="sc-box out"><b>Points d'attention</b><span>accessibilité connue, vigilances signalées</span></div>
     <div class="sc-box out"><b>La fiche officielle</b><span>pour comprendre ses droits</span></div>
-    <div class="sc-box out"><b>Où aller</b><span>guichet compétent, France services la plus proche</span></div>
+    <div class="sc-box out"><b>Où aller</b><span>guichet compétent, France services la plus proche, carte</span></div>
     <div class="sc-box out"><b>Les démarches d'actualité</b><span>sur l'accueil, avec leur date de sortie</span></div>
     <div class="sc-box out"><b>Délais constatés</b><span>lien vers les statistiques de la démarche</span></div>
   </div>
@@ -186,6 +188,16 @@ ul{padding-left:1.2em}li{margin:.35em 0}
     <li><strong>Où aller&nbsp;:</strong> votre code postal donne votre commune (API Géo de l'État). Le service local compétent pour votre commune vient de l'Annuaire de l'administration (DILA), interrogé avec le seul code de la commune&nbsp;; la France services la plus proche, de la liste des structures labellisées (ANCT). Les téléphones et adresses électroniques affichés sont ceux que ces deux sources publient pour chaque service.</li>
     <li><strong>Données&nbsp;:</strong> descriptif des démarches publiées sur demarche.numerique.gouv.fr (data.gouv.fr, extraction du 22&nbsp;novembre&nbsp;2026), base FORM&nbsp;2026 (champs et pièces justificatives, codification des publics et moments de vie), fiches de service-public.gouv.fr (DILA, licence ouverte, export du 23&nbsp;novembre&nbsp;2026). Les adresses électroniques et numéros de téléphone sont retirés de l'index.</li>
     <li><strong>Accueil&nbsp;:</strong> «&nbsp;Les plus demandées&nbsp;» croise l'Observatoire de la qualité des démarches en ligne (DINUM) et les volumes de dossiers du descriptif, variantes départementales regroupées&nbsp;; «&nbsp;À la une&nbsp;» réunit les démarches publiées depuis moins de 30&nbsp;jours et celles de saison, classées par urgence, dossiers déposés et échéance. Les deux listes sont proposées par la mise à jour, puis validées par l'éditeur.</li>
+  </ul>
+
+  <h2 id="lieux">Où aller, contacts utiles et carte</h2>
+  <ul>
+    <li><strong>Service compétent&nbsp;:</strong> celui que l'Annuaire de l'administration (DILA) donne pour votre commune, selon le type de guichet de la démarche (table <a href="https://github.com/emsnytech/form2026/blob/main/donnees/assistant/types_guichets.json">types_guichets.json</a>). Une démarche de la préfecture, de la Caf, de la CPAM ou du département n'est jamais envoyée vers le département voisin, même plus proche&nbsp;: la compétence vient de l'Annuaire, pas de la distance. Les France services, elles, sont les plus proches à vol d'oiseau, sans limite de département.</li>
+    <li><strong>Lieux de justice&nbsp;:</strong> tribunal judiciaire, tribunal de proximité et conseil de prud'hommes compétents pour votre commune selon la liste du ministère de la Justice (35 029 communes, 28/07/2026)&nbsp;; adresse, coordonnées et téléphone des données géocodées des structures de la Justice (855 lieux, 16/04/2026)&nbsp;; lien vers la fiche de l'Annuaire. Les maisons de justice et du droit et les points-justice de votre commune viennent de l'Annuaire, qui ne publie pas leur adresse&nbsp;: ils sont listés, sans point sur la carte. Les points-justice des établissements pénitentiaires ne sont pas proposés.</li>
+    <li><strong>Site de la collectivité&nbsp;:</strong> pour une démarche de la commune, de l'intercommunalité ou du département, le nom du service mène au site officiel déclaré dans les données de la présence numérique des territoires (ANCT, 29/11/2026)&nbsp;; sans site déclaré, à la fiche de l'Annuaire.</li>
+    <li><strong>Rendez-vous en ligne&nbsp;:</strong> pour une démarche du département, un lien vers le parcours public de RDV Solidarités, quand le département y propose un motif qui s'y rapporte (35 départements, relevé du 29/11/2026). Les lieux de RDV Service Public et de RDV Solidarités ne sont pas affichés&nbsp;: la plateforme ne publie pas les motifs reçus par chaque lieu.</li>
+    <li><strong>Carte&nbsp;:</strong> elle reprend les lieux listés, quand au moins deux ont des coordonnées, avec votre commune comme repère. Fond&nbsp;: Plan IGN de la Géoplateforme (IGN), OpenStreetMap si le Plan IGN ne répond pas&nbsp;; bibliothèque Leaflet, chargée à l'ouverture de la carte. La liste reste la référence&nbsp;; la version avec assistant n'a pas de carte.</li>
+    <li><strong>Téléphones et adresses électroniques&nbsp;:</strong> ceux que ces sources publient en données ouvertes pour chaque service, jamais écrits à la main.</li>
   </ul>
 
   <h2 id="ia">La version avec assistant</h2>
