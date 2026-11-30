@@ -18,6 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Réserve, adresses, titres sensibles, intitulés
         run: python3 scripts/controle_fiches.py
       - name: L'index et les listes correspondent à ce que le script produit
@@ -38,3 +41,5 @@ jobs:
         run: python3 scripts/test_maj.py
       - name: "Version avec assistant (artefact claude.ai) : les liens vers le site FORM s'ouvrent dans un nouvel onglet"
         run: python3 scripts/assistant/test_version_ia.py
+      - name: "Parcours assistant ↔ recherche simple (assistant simulé, Chrome sans interface)"
+        run: node scripts/assistant/test_parcours_ia.js
