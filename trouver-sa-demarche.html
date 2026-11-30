@@ -1669,7 +1669,7 @@ function blocAvant(r) {
   if (!aide) lig.push(`<li class="aide-dem"></li>`);
   if (!liens) lig.push(`<li class="liens-dem" data-id="${id}"></li>`);
   return `<details class="avant"${vide ? ` data-vide="1" hidden` : ""}><summary>${esc(A.resume || "Avant de commencer")}</summary><ul>` + lig.join("") + `</ul>`
-    + (src ? `<p class="avant-fin"><a class="avant-src" href="${esc(src)}">Sources</a></p>` : "") + `</details>`;
+    + (src ? `<p class="avant-fin"><a class="avant-src" href="${esc(src)}"${CIBLE_SITE}>Sources</a></p>` : "") + `</details>`;
 }
 // Symboles d'une démarche, dans la ligne grise sous le titre : chaque façon de faire avec son libellé court, « ou » entre
 // les voies, les signaux de simplicité (FranceConnect, données récupérées, en gris), la source ; après un filet, l'accessibilité si elle est connue et les vigilances ; puis un bouton « ? » qui
@@ -1678,6 +1678,8 @@ const ICO_SIMP = { fc: "key", rec: "database-import" };
 const ICO_MODE = { en_ligne: "device-laptop", formulaire: "file-type-pdf", courriel: "at", courrier: "mailbox", guichet: "building", rendez_vous: "calendar-event" };
 const ICO_MOTIF = { delai: "hourglass", joignable: "phone-off", explication: "help-circle" };
 const ico = (id) => `<svg class="ico" aria-hidden="true" focusable="false"><use href="#ti-${id}"/></svg>`;
+// Version avec assistant (bac à sable de claude.ai) : un lien vers le site FORM s'ouvre dans un nouvel onglet.
+const CIBLE_SITE = window.FORM_SANS_API ? ' target="_blank" rel="noopener"' : "";
 const urlComment = (ancre) => { const b = ((document.querySelector("a.lien-comment") || {}).href || "").split("#")[0]; return b ? b + "#" + ancre : ""; };
 let NUM_SYMB = 0;
 // source : texte après les façons de faire (« service-public.gouv.fr », « Préfecture … · Démarche Numérique ») ;
@@ -1730,7 +1732,7 @@ function ligneSymboles(r, source, sans, site, avant = true) {
       units[units.length - 1] = units[units.length - 1].replace(/<\/span>$/, ` ${q}</span>`);
       return `<span class="sr-only">Comment faire : </span>` + units.join(" ");
     })(),
-    detail: `<div class="symb-det" id="${id}" hidden><ul>${det.join("")}</ul>${aide ? `<a class="symb-fin" href="${esc(aide)}">Légende</a>` : ""}</div>` };
+    detail: `<div class="symb-det" id="${id}" hidden><ul>${det.join("")}</ul>${aide ? `<a class="symb-fin" href="${esc(aide)}"${CIBLE_SITE}>Légende</a>` : ""}</div>` };
 }
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest(".symb-q"); if (!b) return;
