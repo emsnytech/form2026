@@ -98,6 +98,16 @@ ADAPTATIONS_IA = COMMUNES + [
 ]
 
 
+# Version avec assistant : dans le bac à sable de claude.ai, un lien vers le site FORM ouvert dans le cadre de l'artefact est
+# bloqué (constat du 30 novembre 2026). Tout lien écrit vers emsnytech.github.io s'ouvre donc dans un nouvel onglet. La page
+# FORM, servie par le site lui-même, ne change pas.
+SITE_FORM = re.compile(r'<a\b(?![^>]*\btarget=)([^>]*\bhref="https://emsnytech\.github\.io[^"]*"[^>]*)>')
+
+
+def liens_nouvel_onglet(t):
+    return SITE_FORM.sub(lambda m: f'<a{m[1]} target="_blank" rel="noopener">', t)
+
+
 def nom_repertoire(texte):
     """Titre, sous-titre et nom court du répertoire : bloc JSON « nom-repertoire » du gabarit (ou de la page assemblée)."""
     m = re.search(r'<script type="application/json" id="nom-repertoire">(.*?)</script>', texte, re.S)
@@ -129,36 +139,37 @@ def avec_moteur(t):
     return t
 
 
-if "--depuis" in sys.argv:
-    source = Path(sys.argv[sys.argv.index("--depuis") + 1]).expanduser()
-    gabarit = source.read_text(encoding="utf-8")
-    PAGE.write_text(avec_moteur(adapter(gabarit)), encoding="utf-8")
-    subprocess.run([sys.executable, str(Path(__file__).with_name("page_comment.py"))], cwd=RACINE, check=True, capture_output=True)
-    for script in ("sync_nav.py", "sync_cadre.py"):
-        subprocess.run([sys.executable, str(RACINE / "scripts" / script)], cwd=RACINE, check=True, capture_output=True)
-    print(f"écrit : {PAGE.name} et trouver-sa-demarche-comment.html, depuis {source}")
-    # Version avec assistant : même gabarit, hors du dépôt, republiée à la main sur claude.ai par l'éditeur.
-    if ARTEFACT.parent.is_dir():
-        import shutil
-        ARTEFACT.mkdir(exist_ok=True)
-        VERSION_IA.write_text(avec_moteur(adapter(gabarit, ADAPTATIONS_IA)), encoding="utf-8")
-        lignes = [f"version_ia.html\t{(ARTEFACT / 'version_ia.html').stat().st_size}"]
-        for f in FICHIERS_IA:
-            (ARTEFACT / f).parent.mkdir(exist_ok=True)
-            shutil.copyfile(RACINE / "donnees" / "assistant" / f, ARTEFACT / f)
-            lignes.append(f"{f}\t{(ARTEFACT / f).stat().st_size}")
-        (ARTEFACT / "LISEZMOI.txt").write_text("Version avec assistant : la page (version_ia.html) et les fichiers qu'elle charge, à placer à côté\n"
-            "d'elle sous ces noms. Produit par scripts/assistant/assembler_page.py --depuis. Taille en octets :\n\n" + "\n".join(lignes) + "\n", encoding="utf-8")
-        print(f"écrit : {ARTEFACT}/ ({len(FICHIERS_IA) + 1} fichiers)")
-    sys.exit(0)
+if __name__ == "__main__":
+    if "--depuis" in sys.argv:
+        source = Path(sys.argv[sys.argv.index("--depuis") + 1]).expanduser()
+        gabarit = source.read_text(encoding="utf-8")
+        PAGE.write_text(avec_moteur(adapter(gabarit)), encoding="utf-8")
+        subprocess.run([sys.executable, str(Path(__file__).with_name("page_comment.py"))], cwd=RACINE, check=True, capture_output=True)
+        for script in ("sync_nav.py", "sync_cadre.py"):
+            subprocess.run([sys.executable, str(RACINE / "scripts" / script)], cwd=RACINE, check=True, capture_output=True)
+        print(f"écrit : {PAGE.name} et trouver-sa-demarche-comment.html, depuis {source}")
+        # Version avec assistant : même gabarit, hors du dépôt, republiée à la main sur claude.ai par l'éditeur.
+        if ARTEFACT.parent.is_dir():
+            import shutil
+            ARTEFACT.mkdir(exist_ok=True)
+            VERSION_IA.write_text(liens_nouvel_onglet(avec_moteur(adapter(gabarit, ADAPTATIONS_IA))), encoding="utf-8")
+            lignes = [f"version_ia.html\t{(ARTEFACT / 'version_ia.html').stat().st_size}"]
+            for f in FICHIERS_IA:
+                (ARTEFACT / f).parent.mkdir(exist_ok=True)
+                shutil.copyfile(RACINE / "donnees" / "assistant" / f, ARTEFACT / f)
+                lignes.append(f"{f}\t{(ARTEFACT / f).stat().st_size}")
+            (ARTEFACT / "LISEZMOI.txt").write_text("Version avec assistant : la page (version_ia.html) et les fichiers qu'elle charge, à placer à côté\n"
+                "d'elle sous ces noms. Produit par scripts/assistant/assembler_page.py --depuis. Taille en octets :\n\n" + "\n".join(lignes) + "\n", encoding="utf-8")
+            print(f"écrit : {ARTEFACT}/ ({len(FICHIERS_IA) + 1} fichiers)")
+        sys.exit(0)
 
-t = PAGE.read_text(encoding="utf-8")
-n = avec_moteur(t)
-if "--check" in sys.argv and subprocess.run([sys.executable, str(Path(__file__).with_name("page_comment.py")), "--check"], cwd=RACINE).returncode:
-    sys.exit(1)
-if n == t:
-    print("Moteur et « Où aller » de la page : à jour.")
-elif "--check" in sys.argv:
-    print(f"{PAGE.name} : le moteur ou « Où aller » diffère de scripts/assistant/ (lancer scripts/assistant/assembler_page.py)"); sys.exit(1)
-else:
-    PAGE.write_text(n, encoding="utf-8"); print(f"écrit : {PAGE.name}")
+    t = PAGE.read_text(encoding="utf-8")
+    n = avec_moteur(t)
+    if "--check" in sys.argv and subprocess.run([sys.executable, str(Path(__file__).with_name("page_comment.py")), "--check"], cwd=RACINE).returncode:
+        sys.exit(1)
+    if n == t:
+        print("Moteur et « Où aller » de la page : à jour.")
+    elif "--check" in sys.argv:
+        print(f"{PAGE.name} : le moteur ou « Où aller » diffère de scripts/assistant/ (lancer scripts/assistant/assembler_page.py)"); sys.exit(1)
+    else:
+        PAGE.write_text(n, encoding="utf-8"); print(f"écrit : {PAGE.name}")
