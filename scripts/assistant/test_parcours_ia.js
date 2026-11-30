@@ -1,0 +1,97 @@
+#!/usr/bin/env node
+// Parcours entre la réponse de l'assistant et la recherche simple, sur la même question (consigne du 30 novembre).
+//
+//   node scripts/assistant/test_parcours_ia.js
+//
+// Sans assistant, ce parcours n'est jamais exercé : le test simule l'assistant (window.claude.use renvoie une fonction
+// « sample » factice, qui cite une démarche), dans Chrome sans interface (protocole DevTools), sur la page du dépôt servie
+// par un petit serveur local. Vérifie :
+//   P1 réponse de l'assistant (origine « citee ») : « Voir la recherche simple, sans IA » est affiché ;
+//   P2 un clic donne la recherche simple de la question initiale, sans repasser par l'accueil ;
+//   P3 sous la recherche simple, « Demander à l'assistant » ; un clic redemande à l'assistant la même question ;
+//   P4 sans assistant, aucun de ces liens ;
+//   P5 aucune exception JavaScript.
+// Chrome : variable CHROME, sinon l'emplacement habituel (macOS) ou google-chrome / chromium dans le PATH. Node 22 ou plus
+// (WebSocket intégré).
+"use strict";
+const { spawn, execFileSync } = require("child_process");
+const fs = require("fs"), path = require("path"), http = require("http"), os = require("os");
+const RACINE = path.join(__dirname, "..", "..");
+const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png" };
+const att = (ms) => new Promise((r) => setTimeout(r, ms));
+let echecs = 0;
+const verifie = (nom, ok, detail = "") => { console.log((ok ? "OK      " : "ÉCHEC   ") + nom + (!ok && detail ? " — " + detail : "")); if (!ok) echecs++; };
+
+function chrome() {
+  if (process.env.CHROME) return process.env.CHROME;
+  const mac = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+  if (fs.existsSync(mac)) return mac;
+  for (const n of ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser"]) {
+    try { return execFileSync("which", [n]).toString().trim(); } catch (e) { /* suivant */ }
+  }
+  return null;
+}
+
+// Assistant simulé : cite la démarche des troubles urbains ; compte ses appels.
+const STUB = `window.__appels = 0; window.claude = { use: async () => async (history, opts) => { window.__appels++;
+  const t = "Pour cette aide, faites la démarche [[DN-161645|Aide pour les petites entreprises]].";
+  if (opts && opts.onText) opts.onText({ text: t }); return { text: t }; } };`;
+
+async function session(port, url, avecAssistant) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "parcours-ia-"));
+  const cport = 9500 + Math.floor(Math.random() * 400);
+  const ch = spawn(chrome(), ["--headless=new", "--disable-gpu", "--no-sandbox", "--remote-debugging-port=" + cport, "--user-data-dir=" + dir, "about:blank"], { stdio: "ignore" });
+  let cible; for (let i = 0; i < 80 && !cible; i++) { await att(250); try { cible = (await (await fetch(`http://127.0.0.1:${cport}/json`)).json()).find((t) => t.type === "page"); } catch (e) { /* attente */ } }
+  const ws = new WebSocket(cible.webSocketDebuggerUrl); let id = 0; const A = new Map(), exceptions = [];
+  ws.onmessage = (m) => { const d = JSON.parse(m.data);
+    if (d.method === "Runtime.exceptionThrown") exceptions.push(((d.params.exceptionDetails.exception || {}).description || d.params.exceptionDetails.text || "").split("\n")[0]);
+    if (d.id && A.has(d.id)) { A.get(d.id)(d.result); A.delete(d.id); } };
+  await new Promise((r) => (ws.onopen = r));
+  const cmd = (method, params = {}) => new Promise((r) => { const i = ++id; A.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+  const ev = async (e) => ((await cmd("Runtime.evaluate", { expression: e, awaitPromise: true, returnByValue: true })).result || {}).value;
+  await cmd("Runtime.enable"); await cmd("Page.enable");
+  if (avecAssistant) await cmd("Page.addScriptToEvaluateOnNewDocument", { source: STUB });
+  await cmd("Page.navigate", { url });
+  for (let i = 0; i < 80 && !(await ev(`!!document.getElementById("chercher") && !document.getElementById("chercher").disabled`)); i++) await att(250);
+  const fin = () => { ws.close(); ch.kill(); try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { /* rien */ } };
+  return { ev, exceptions, fin };
+}
+const ETAT = `JSON.stringify({ origine: window.ORIGINE_RESULTATS, reponse: !document.getElementById("vue-reponse").hidden,
+  accueil: !document.getElementById("vue-accueil").hidden, autre: document.getElementById("autre-mode").hidden ? "" : document.getElementById("autre-mode").innerText.trim(),
+  q: document.getElementById("q").value, ia: !!document.querySelector("#rep-texte .texte-ia"), appels: window.__appels || 0 })`;
+
+(async () => {
+  if (!chrome()) { console.log("Chrome introuvable (variable CHROME) : parcours non testé."); process.exit(1); }
+  if (typeof WebSocket === "undefined") { console.log("Node 22 ou plus requis (WebSocket intégré)."); process.exit(1); }
+  const serveur = http.createServer((req, res) => {
+    const f = path.join(RACINE, decodeURIComponent(req.url.split("?")[0]));
+    if (!f.startsWith(RACINE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
+  }).listen(0, "127.0.0.1");
+  await new Promise((r) => serveur.on("listening", r));
+  const url = `http://127.0.0.1:${serveur.address().port}/trouver-sa-demarche.html`, Q = "aide pour les commerces après les troubles urbains";
+  setTimeout(() => { console.log("DÉLAI dépassé"); process.exit(3); }, 150000);
+
+  const S = await session(serveur.address().port, url, true);
+  await S.ev(`(()=>{ const q=document.getElementById("q"); q.value=${JSON.stringify(Q)}; document.getElementById("f").requestSubmit(); })()`); await att(4000);
+  let e = JSON.parse(await S.ev(ETAT));
+  verifie("P1 réponse de l'assistant (origine « citee ») : « Voir la recherche simple, sans IA » affiché", e.origine === "citee" && e.ia && e.autre === "Voir la recherche simple, sans IA" && e.appels === 1, JSON.stringify(e));
+  await S.ev(`document.getElementById("vers-simple").click()`); await att(3000);
+  e = JSON.parse(await S.ev(ETAT));
+  verifie("P2 un clic donne la recherche simple de la même question, sans repasser par l'accueil", e.origine === "simple" && e.reponse && !e.accueil && e.q === Q && !e.ia && e.appels === 1, JSON.stringify(e));
+  verifie("P3a sous la recherche simple, « Demander à l'assistant »", e.autre === "Demander à l'assistant", JSON.stringify(e));
+  await S.ev(`document.getElementById("vers-ia").click()`); await att(4000);
+  e = JSON.parse(await S.ev(ETAT));
+  verifie("P3b un clic redemande à l'assistant la même question", e.origine === "citee" && e.ia && e.appels === 2 && e.autre === "Voir la recherche simple, sans IA", JSON.stringify(e));
+  const exA = S.exceptions.slice(); S.fin();
+
+  const N = await session(serveur.address().port, url, false);
+  await N.ev(`(()=>{ const q=document.getElementById("q"); q.value=${JSON.stringify(Q)}; document.getElementById("f").requestSubmit(); })()`); await att(3000);
+  e = JSON.parse(await N.ev(ETAT));
+  verifie("P4 sans assistant : recherche simple, aucun lien vers l'assistant", e.origine === "simple" && e.reponse && e.autre === "", JSON.stringify(e));
+  const exN = N.exceptions.slice(); N.fin();
+  verifie("P5 aucune exception JavaScript", !exA.length && !exN.length, [...exA, ...exN].join(" | "));
+  serveur.close();
+  console.log(echecs ? `${echecs} échec(s).` : "Parcours assistant ↔ recherche simple : tous les tests passent.");
+  process.exit(echecs ? 1 : 0);
+})();
