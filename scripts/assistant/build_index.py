@@ -11,14 +11,17 @@ from departements import deduire, affiner_nationale, titre_technique, charger_co
 ap=argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--form', default=os.path.expanduser('~/Documents/form2026-site'), help='clone du dépôt FORM 2026')
 ap.add_argument('--carto', default=os.path.expanduser('~/Documents/cartographie'), help='dossier cartographie (dila/, Bdddemarchesfinoctobre/, assistant/)')
-ap.add_argument('--slim', default=None, help='fichier slim des démarches (défaut : <carto>/Bdddemarchesfinoctobre/slim_nov.jsonl)')
+ap.add_argument('--slim', default=None, help='fichier slim des démarches (défaut : le plus récent de <carto>/assistant/slim_AAAAMMJJ.jsonl, comme maj.py)')
 ap.add_argument('--out', default=None, help='index produit (défaut : <carto>/assistant/index.json)')
 ap.add_argument('--date-export', default=None, help="date de l'export du descriptif (AAAA-MM-JJ) ; défaut : lue dans le nom du slim (slim_AAAAMMJJ.jsonl)")
 ap.add_argument('--rapport', default=None, help='écrit ici (JSON) le détail des départements déduits, pour relecture')
 ap.add_argument('--champs', default=None, help="champs des démarches extraits de l'export (extraire_champs.py) ; défaut : <carto>/assistant/champs_export.jsonl s'il existe")
 A=ap.parse_args()
 FORM=A.form; UP=A.carto
-SLIM=A.slim or UP+'/Bdddemarchesfinoctobre/slim_nov.jsonl'
+# Slim par défaut : le plus récent de <carto>/assistant/ (même règle que scripts/maj.py) ; jamais celui du 3 novembre
+# (Bdddemarchesfinoctobre/slim_nov.jsonl), qui ne sert plus.
+_slims=sorted(glob.glob(UP+'/assistant/slim_*.jsonl'))
+SLIM=A.slim or (_slims[-1] if _slims else sys.exit('aucun slim dans '+UP+'/assistant/ : passer --slim'))
 OUT=A.out or UP+'/assistant/index.json'
 # Référentiels embarqués dans explorer.html (manifeste des champs, moments de vie, fiches DILA codifiées)
 _ex=open(FORM+'/explorer.html',encoding='utf8').read()
@@ -139,6 +142,10 @@ for num,a in desc.items():
       'n':nd or 0,'cat':cat,'ev':ev.get(num,''),'u':slug,'ch':fr.get('nb_champs') or (sum(1 for x in ch if x[0] not in ('HeaderSection','Explication')) if depuis_export else len(ch)),'pj':pj,'pre':sorted(pre),
       'fd':[x.strip() for x in (fr.get('fiches_dila') or '').split(';') if x.strip()],'fe':(a[5] or '')[:10]})
     if carte: recs[-1]['crt']=1
+    # Ministères déclarés par la démarche (« zones » du descriptif, 5e élément de descriptions_publiees.jsonl) : gardés quand il
+    # y en a plusieurs (« z ») ; un seul, c'est le cas ordinaire, déjà porté par l'organisme.
+    _z=desc.get(num,[None]*5)[4] if len(desc.get(num,[]))>4 else None
+    if isinstance(_z,list) and len(_z)>=2: recs[-1]['z']=[clean(x,120) for x in _z]
     if corr: recs[-1]['po_declaree']=po_decl; recs[-1]['dep_declare']=dep_decl
     elif po=='dep' and dep_adresse: recs[-1]['dep_declare']=dep_adresse
     if titre_technique(titre): recs[-1]['tc']=1; techniques.append({'id':'DN-%d'%num,'n':nd or 0,'portee':po,'titre':titre,'code':titre_technique(titre)})

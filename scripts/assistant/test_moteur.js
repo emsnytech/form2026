@@ -154,7 +154,7 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   const accP=META.acc_plateformes.dn, moisP="janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(" ")[+accP.mise_a_jour.slice(5,7)-1];
   verifie('Y7 démarche Démarche Numérique : taux de la plateforme (déclaration publiée), pour une démarche type ; vigilance par organisme',
     accDn.niveau==='plateforme'&&accDn.ligne.startsWith(`Plateforme Démarche Numérique : accessibilité partielle (${accP.taux}, déclaration d'${moisP} ${accP.mise_a_jour.slice(0,4)}), pour une démarche type. Le taux peut être un peu différent selon la démarche, par exemple si elle contient une carte.`)
-    &&!ix.recs.some(r=>r.k==='dn'&&!r.obs&&M.symboles(r,META).acc.niveau!=='plateforme')&&M.avantDeCommencer(B('DN-13583'),META).lignes.some(l=>l.cle==='accessibilite'&&l.texte===`Accessibilité : ${accP.taux} (plateforme)`&&/pour une démarche type/.test(l.titre)&&!l.liens.length)
+    &&!ix.recs.some(r=>r.k==='dn'&&!r.obs&&M.symboles(r,META).acc.niveau!=='plateforme')&&accDn.court===`Accessibilité : ${accP.taux} (plateforme)`&&/pour une démarche type/.test(accDn.titre)
     &&!M.avantDeCommencer(B('DN-13583'),META).lignes.some(l=>/France services/.test(l.texte))&&vigDn.every(v=>v.organisme==="Préfecture de l'Isère"), accDn.ligne);
   const table=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','observatoire_rattachement.json'),'utf8')).rattachements, tid=new Set(table.map(t=>t.id));
   const horsTable=ix.recs.filter(r=>(r.obs||r.acc)&&!tid.has(r.id));
@@ -169,10 +169,11 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   const gab=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8');
   verifie('Z1 chaque mode a un libellé court', Object.keys(M.MODES_LIB).every(m=>M.MODES_COURT[m]), JSON.stringify(M.MODES_COURT));
   verifie('Z2 symboles dans la ligne sous le titre, bouton « ? » avec son aria-label, plus de lien « détail » ni de lien sous le bouton',
-    /class="org ligne-symb"/.test(gab)&&/aria-label="Que signifient ces symboles \?"/.test(gab)&&!/symb-plus|lienSymboles|symbolesHtml/.test(gab)&&/<p class="titre">\$\{esc\(r\.t\)\}<\/p>`;/.test(gab));
+    /class="org ligne-symb"/.test(gab)&&/aria-label="Que signifient ces symboles \?"/.test(gab)&&!/symb-plus|lienSymboles|symbolesHtml/.test(gab)&&/<p class="titre">\$\{esc\(r\.t\)\}<\/p>\$\{descDem\(r\)\}`;/.test(gab));
   const seule=ix.recs.filter(r=>{const L=M.avantDeCommencer(r,META).lignes;return L.length&&L.every(l=>l.cle==='accessibilite'&&/^(Accessibilité non connue|Plateforme )/.test(l.texte));});
   const pasDerniere=ix.recs.filter(r=>{const L=M.avantDeCommencer(r,META).lignes,i=L.findIndex(l=>/^(Accessibilité non connue|Plateforme )/.test(l.texte));return i>=0&&i!==L.length-1;});
-  verifie('Z4 « Accessibilité non connue » et le taux de la plateforme n\'ouvrent jamais seuls « Avant de commencer » et vient toujours en dernière ligne', !seule.length&&!pasDerniere.length&&!M.avantDeCommencer(B('SP-R11193'),META).lignes.length&&M.avantDeCommencer(B('DN-13583'),META).lignes.slice(-1)[0].cle==='accessibilite', [...seule,...pasDerniere].slice(0,3).map(r=>r.id).join(' ')||'SP-R11193 sans bloc ; DN-13583 : '+M.avantDeCommencer(B('DN-13583'),META).lignes.map(l=>l.cle).join(', '));
+  const avecAcc=ix.recs.filter(r=>M.avantDeCommencer(r,META).lignes.some(l=>l.cle==='accessibilite'));
+  verifie('Z4 l\'accessibilité (de la démarche ou de la plateforme) est sur la ligne sous le titre, niveau 1 (décision du 29 novembre) : jamais dans « Avant de commencer »', !seule.length&&!pasDerniere.length&&!avecAcc.length&&!M.avantDeCommencer(B('SP-R11193'),META).lignes.length, [...seule,...pasDerniere].slice(0,3).map(r=>r.id).join(' ')||'SP-R11193 sans bloc ; DN-13583 : '+M.avantDeCommencer(B('DN-13583'),META).lignes.map(l=>l.cle).join(', '));
   // Signaux de simplicité (FranceConnect, données récupérées) : positifs, seulement quand c'est vrai.
   const SIMP=(r)=>M.symboles(r,META).simp.map(s=>s.cle);
   const pourPart=(r)=>/^(particulier|mixte)$/.test(r.cat||''), dnFcFaux=ix.recs.filter(r=>r.k==='dn'&&SIMP(r).includes('fc')!==pourPart(r));
@@ -192,12 +193,12 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   const siret=ix.recs.find(r=>r.k==='dn'&&r.pre.includes('SIRET (API Entreprise)')), dRec=M.symboles(siret,META).simp.find(s=>s.cle==='rec');
   verifie('S5 le détail nomme la source : « informations sur l\'entreprise récupérées à partir du SIRET (API Entreprise) »', /informations sur l'entreprise récupérées à partir du SIRET \(API Entreprise\)/.test(dRec.detail), siret.id+' : '+dRec.detail);
   verifie('S6 icônes neutres en gris (clé « key » pour FranceConnect, database-import), plus de « personne cochée », pas de logo FranceConnect, signaux juste après les modes',
-    /id="ti-key"/.test(gab)&&!/ti-user-check/.test(gab)&&/fc: "key"/.test(gab)&&/id="ti-database-import"/.test(gab)&&/class="mode simp"/.test(gab)&&/\[\.\.\.modes, \.\.\.simp, \.\.\.srcUnits/.test(gab)&&!/franceconnect[^"' ]*\.(svg|png)|logo[-_ ]?franceconnect/i.test(gab), '');
+    /id="ti-key"/.test(gab)&&!/ti-user-check/.test(gab)&&/fc: "key"/.test(gab)&&/id="ti-database-import"/.test(gab)&&/class="mode simp/.test(gab)&&/\[\.\.\.modes, \.\.\.simp, \.\.\.srcUnits/.test(gab)&&!/franceconnect[^"' ]*\.(svg|png)|logo[-_ ]?franceconnect/i.test(gab), '');
   // Ajustements du 24 novembre : carte à manipuler, pastille, médaille du travail, nom d'organisme.
   const avecCarte=ix.recs.filter(r=>r.crt), sansCarte=B('DN-13583');
   verifie(`J1 démarche avec une carte à manipuler : la phrase s'ajoute au détail (${avecCarte.length} démarches, type de champ « Carte ») ; pas sans carte`,
     avecCarte.length&&avecCarte.every(r=>r.k==='dn'&&M.symboles(r,META).acc.ligne.endsWith(M.CARTE_PHRASE))&&!sansCarte.crt&&!M.symboles(sansCarte,META).acc.ligne.includes(M.CARTE_PHRASE), avecCarte[0]&&avecCarte[0].id);
-  verifie('J2 pas de pastille d\'accessibilité sur la carte pour une démarche de Démarche Numérique (ni « non connue », ni le taux de la plateforme)', /!\["inconnue", "plateforme"\]\.includes\(S\.acc\.niveau\)/.test(gab));
+  verifie('J2 accessibilité sur la ligne sous le titre : celle de la démarche, à défaut celle de la plateforme (décision du 29 novembre), jamais « non connue »', /S\.acc\.niveau === "inconnue" \? \[\]/.test(gab)&&/acc-pl/.test(gab));
   const med=(o)=>top("médaille d'honneur du travail",o,12), med0=med({}), med05=med({dep:'05'});
   const i0=med0.findIndex(r=>r.id==='DN-69348'), i05=ids(med05);
   verifie('J3 médaille d\'honneur du travail : la démarche du ministère de l\'Intérieur est nationale ; sans département, pas de démarche des Hautes-Alpes ; avec le 05, la nationale passe devant',
@@ -234,14 +235,14 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
     if(D.some(d=>d.lien)) nDelaisDet++; if(D.some(d=>/^Plateforme /.test(d.texte))) nAccDet++; }
   verifie(`U1 une information, un seul endroit : aucune phrase ni aucun lien à la fois dans le « ? » et dans « Avant de commencer » (${nDet} démarches ; délais dans le « ? » faute de place : ${nDelaisDet} ; accessibilité de la plateforme dans le « ? » : ${nAccDet})`, !doublons.length, doublons.slice(0,3).join(' | '));
   const D69=M.detailSymboles(B('DN-69348'),META).map(d=>d.texte).join(' ');
-  verifie('U2 médaille (bloc « Avant de commencer » présent) : le « ? » garde comment faire et FranceConnect, sans délais ni accessibilité de la plateforme', /^En ligne, sur Démarche Numérique/.test(D69)&&/Connexion avec FranceConnect/.test(D69)&&!/Délais|Accessibilité/.test(D69), D69);
+  verifie('U2 médaille (bloc « Avant de commencer » présent) : le « ? » garde comment faire, FranceConnect et le détail de l\'accessibilité affichée sous le titre, sans les délais', /^En ligne, sur Démarche Numérique/.test(D69)&&/Connexion avec FranceConnect/.test(D69)&&!/Délais/.test(D69), D69);
   const rep=ix.recs.filter(r=>{const S=M.symboles(r,META),c=new Set(M.avantDeCommencer(r,META).lignes.map(l=>l.cle));
     return (S.vig.length&&c.has('vigilance'))||(M.avantDeCommencer(r,META).lignes.some(l=>l.cle==='donnees')&&M.detailSymboles(r,META).some(d=>/Données récupérées/.test(d.texte)));});
   verifie('U3 même information, autre formulation : ni vigilance dans « Avant de commencer », ni données récupérées aux deux endroits', !rep.length, rep.slice(0,3).map(r=>r.id).join(' '));
   const m69=B('DN-69348'), d69=M.detailSymboles(m69,META).map(d=>d.texte).join(' ');
   verifie('O1 médaille passée en nationale : « Ministère de l\'Intérieur » (Sirene, SIRET 11001401600015) affiché, l\'organisme déclaré dans le « ? » ; aucune autre démarche n\'a ce nom de remplacement',
-    m69.on==="Ministère de l'Intérieur"&&/nomOrg = \(r\) => r\.on \|\| r\.oa \|\| r\.o/.test(gab)&&/Déclarée par : Préfecture, sous-préfecture, DDETSPP, DRIEETS/.test(d69)&&ix.recs.filter(r=>r.on).every(r=>r.po==='nat'), ix.recs.filter(r=>r.on).map(r=>r.id).join(' '));
-  verifie('Z3 « Accessibilité non connue » n\'est pas dans la ligne de la carte (seulement dans le détail et « Avant de commencer »)', /!\["inconnue", "plateforme"\]\.includes\(S\.acc\.niveau\)/.test(gab));
+    m69.on==="Ministère de l'Intérieur"&&/nomOrg = \(r\) => \(\(r\.z \|\| \[\]\)\.length >= 2 \? `\$\{r\.z\.length\} ministères` : r\.on \|\| r\.oa \|\| r\.o/.test(gab)&&/Déclarée par : Préfecture, sous-préfecture, DDETSPP, DRIEETS/.test(d69)&&ix.recs.filter(r=>r.on).every(r=>r.po==='nat'), ix.recs.filter(r=>r.on).map(r=>r.id).join(' '));
+  verifie('Z3 « Accessibilité non connue » n\'est pas dans la ligne de la carte (seulement dans le détail)', /S\.acc\.niveau === "inconnue" \? \[\]/.test(gab));
   // Sobriété (consigne du 25/11) : une ligne = un symbole et quelques mots, sans explication ni mention promotionnelle.
   const texteLigne=(l)=>(l.texte||'')+[...(l.liens||[]),...(l.lien?[l.lien]:[])].map(x=>' '+x.texte+(x.apres?' '+x.apres:'')).join('');
   const longues=[], sansIco=[], pub=[], presque=[]; const icones=new Set([...gab.matchAll(/<symbol id="ti-([a-z-]+)"/g)].map(m=>m[1]));
@@ -585,15 +586,33 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
 { const META=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','index_meta.json'),'utf8')), B=(i)=>{const k=ix.byId.get(i);return k===undefined?null:ix.recs[k];};
   const A=M.avantDeCommencer(B('DN-13583'),META), P=(A.lignes.find(l=>l.cle==='pieces')||{}).texte||'', A2=M.avantDeCommencer(B('DN-69348'),META);
   const g=B('DN-160382'), sans=ix.recs.filter(r=>r.k==='dn'&&!r.ch).length;
-  verifie('AV1 « Avant de commencer » nomme au plus deux pièces (libellé complet et court, sigles gardés), compte les autres, garde le préremplissage ; les lignes de fin (accessibilité) ne sont jamais coupées ; démarches récentes : questions et pièces lues dans le descriptif ouvert',
-    P==='À joindre : titre de séjour étranger du salarié ou récépissé et 2 autres'&&A.lignes.some(l=>l.texte==='Données récupérées : SIRET')&&A.lignes.slice(-1)[0].cle==='accessibilite'
-    &&/^À joindre : PJA - /.test((A2.lignes.find(l=>l.cle==='pieces')||{}).texte||'')&&g.ch>0&&g.pj.length>0&&sans<50, P+' ; sans champs : '+sans); }
+  verifie('AV1 « Avant de commencer » : nombre de pièces à joindre, liste dépliable (index ; la page la remplace par celle du descriptif) ; préremplissage gardé ; démarches récentes : questions et pièces lues dans le descriptif ouvert',
+    P==='3 pièces à joindre'&&(A.lignes.find(l=>l.cle==='pieces')||{}).liste.length===3&&A.lignes.some(l=>l.texte==='Données récupérées : SIRET')
+    &&/^\d+ pièces? à joindre$/.test((A2.lignes.find(l=>l.cle==='pieces')||{}).texte||'')&&g.ch>0&&g.pj.length>0&&sans<50, P+' ; sans champs : '+sans); }
 // Lieux de médiation numérique (Cartographie nationale) : à côté des France services, le plus proche, sans filtre de département.
 { const ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8'), MD=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','mediation_numerique.json'),'utf8'));
   const K=Object.fromEntries(MD.champs.map((k,i)=>[k,i]));
   verifie('MD1 lieux d\'accompagnement au numérique (Cartographie nationale des lieux de médiation numérique) : aide aux démarches, hors France services, avec coordonnées ; le plus proche de la commune, sans filtre de département, à côté des France services, dans les deux versions',
     MD.lieux.length>5000&&MD.lieux.every(l=>typeof l[K.lat]==='number'&&typeof l[K.lon]==='number'&&!/france services/i.test(l[K.nom]))&&/^\d{4}-\d{2}-\d{2}$/.test(MD.date)
     &&/const med = await blocMed\(c\)/.test(ou)&&!/blocMed[\s\S]{0,400}dep/.test(ou.slice(ou.indexOf('async function blocMed'),ou.indexOf('async function blocMed')+600)), MD.lieux.length+' lieux'); }
+// Niveaux 1 et 2 (décisions du 29 novembre) : ligne sous le titre, « Avant de commencer », contact en une ligne, liens déclarés.
+{ const ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8'), page=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8');
+  const DD=path.join(__dirname,'..','..','donnees','assistant','details_dn'), fich=fs.readdirSync(DD).filter(f=>/^\d\d\.json$/.test(f));
+  const tous=fich.flatMap(f=>{const d=JSON.parse(fs.readFileSync(path.join(DD,f),'utf8')),K=Object.fromEntries(d.champs.map((k,i)=>[k,i]));return Object.entries(d.demarches).map(([id,v])=>({id,...Object.fromEntries(Object.entries(K).map(([k,i])=>[k,v[i]]))}));});
+  const siteDN=tous.filter(x=>/^https?:\/\/(www\.)?(demarche\.numerique\.gouv\.fr|demarches-simplifiees\.fr)(\/|$)/i.test(x.site)), dpoNu=tous.filter(x=>x.dpo&&!/^(mailto:|https?:)/.test(x.dpo));
+  verifie('NV1 niveaux 1-2 : date limite et accessibilité (plateforme comprise) sur la ligne sous le titre, sans « Données récupérées » ni vigilances ; « Avant de commencer » : durée, public, pièces dépliables, « Se faire aider », liens déclarés (cadre juridique, DPO, guide, site hors Démarche Numérique) ; contact en une ligne ; France services une seule fois',
+    fich.length===100&&tous.length>12000&&!siteDN.length&&!dpoNu.length&&tous.every(x=>x.duree_min===null||Number.isInteger(x.duree_min))
+    &&/filter\(\(s\) => s\.cle !== "rec"\)/.test(page)&&/const sig = acc$/m.test(page)&&/li class="duree-dem"/.test(page)&&/li class="pieces-dem"/.test(page)&&/li class="liens-dem"/.test(page)&&/descDem\(r\)/.test(page)
+    &&/ti-scale/.test(page)&&/ti-lock/.test(page)&&/ti-world/.test(page)&&/ti-paperclip/.test(page)&&/compact:/.test(ou)&&/const aides = document\.querySelectorAll\("li\.aide-dem"\)/.test(ou), tous.length+' démarches ; sites DN : '+siteDN.length+' ; DPO sans lien : '+dpoNu.length); }
+// Démarche déclarée pour plusieurs ministères (« zones » du descriptif) : le nombre sur la ligne, la liste dans le « ? » (consigne du 30 novembre).
+{ const META=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','index_meta.json'),'utf8')), B=(i)=>{const k=ix.byId.get(i);return k===undefined?null:ix.recs[k];};
+  const t=B('DN-161645'), D=M.detailSymboles(t,META).map(d=>d.texte).join(' | '), un=ix.recs.filter(r=>r.k==='dn'&&!r.z).length;
+  verifie('OM1 « Aide pour les petites entreprises… » (DN-161645) : deux ministères déclarés (Économie, Intérieur), nommés dans le « ? » ; une démarche à un seul ministère reste inchangée',
+    (t.z||[]).length===2&&/Économie/.test(t.z[0])&&/Intérieur/.test(t.z[1])&&/Ministères : Ministère de l’Économie[^|]*; Ministère de l’Intérieur/.test(D)&&un>11000&&ix.recs.every(r=>!r.z||r.z.length>=2), D); }
+// Repli de la description : il se referme (titre « Réduire » une fois ouvert, clic sur le texte) — consigne du 30 novembre.
+{ const page=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8'), ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8');
+  verifie('DS1 description dépliée : le titre reste visible (« Réduire ») et un clic sur le texte la referme',
+    !/details\.desc\[open\]>summary\{display:none\}/.test(page)&&/class="desc-r">Réduire</.test(page)&&/details\.desc\[open\] \.desc-r\{display:inline/.test(page)&&/querySelector\("\.desc-txt"\)\.addEventListener\("click", \(\) => \{ dd\.open = false; \}\)/.test(ou), ''); }
 // Cas signalés par l'éditeur (29 novembre) : titre saisi en entier ; territoire du titre, pas l'adresse de l'organisme.
 { const G="Intempéries 30 septembre et 1er octobre 2026 dans le Gard - Demande d'indemnisation des dégâts subis par les collectivités territoriales et leurs groupements";
   const T="Aide pour les petites entreprises les plus affectées par les dommages subis lors des troubles urbains intervenus en marge des manifestations ayant eu lieu entre le 17 octobre et le 19 novembre 2026";

@@ -197,7 +197,15 @@ input#cp,input#p-cp,.cp-res{font:inherit;font-size:15px;min-height:44px;padding:
 .pied-mob,.txt-court{display:none}
 .contacts h2{font-size:17px;margin:0 0 6px}.contacts ul{list-style:none;margin:0;padding:0}.contacts li{padding:8px 0;border-top:1px solid var(--line)}.contacts li:first-child{border-top:0}
 .contacts .adr{display:block;color:var(--muted);font-size:15px}
-.limite{margin:0;font-size:15px;font-weight:600}
+.limite-l1{font-weight:600;color:var(--ink)}.acc-pl{color:var(--sym)}
+details.desc{font-size:15px;color:var(--muted);margin:0}details.desc>summary{cursor:pointer;list-style-position:inside}details.desc .desc-r{display:none}details.desc[open] .desc-1{display:none}details.desc[open] .desc-r{display:inline;text-decoration:underline}
+details.desc .desc-txt{white-space:pre-line;color:var(--ink)}p.desc{font-size:15px;color:var(--muted);margin:0}
+.avant li.duree-dem:empty,.avant li.cible-dem:empty,.avant li.aide-dem:empty,.avant li.liens-dem:empty{display:none}
+.avant li.pieces-dem{display:block;margin:6px 0}.avant li.pieces-dem details{margin:0}.avant li.pieces-dem summary{display:flex;gap:6px;align-items:flex-start;cursor:pointer;list-style:none}
+.avant li.pieces-dem summary::-webkit-details-marker{display:none}.avant li.pieces-dem summary span{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.avant li.pieces-dem ul{list-style:disc;margin:4px 0 0 46px;padding:0}.avant li.pieces-dem li{display:list-item;margin:2px 0}
+.liens-l{display:inline-flex;gap:4px 14px;flex-wrap:wrap}.liens-l a{display:inline-flex;gap:4px;align-items:center}
+.contact-l{display:flex;gap:6px;align-items:flex-start;font-size:15px}.contact-dem .voir-carte{min-height:36px;padding:4px 12px;font-size:14px;margin-top:4px}
 .contact-dem:empty{display:none}.contact-dem{margin:4px 0 0;font-size:15px}.contact-dem ul{list-style:none;margin:0;padding:0}.contact-dem li{padding:2px 0}
 .contact-dem .adr{display:block;color:var(--muted);font-size:15px}.contact-dem .voir-carte{margin-top:6px}.contact-dem .carte-dem{margin-top:8px}
 .carte-dem .carte-map{height:320px;border:1px solid var(--line2);border-radius:10px}
@@ -234,7 +242,7 @@ dialog ul{margin:6px 0 0 1.1rem;padding:0;font-size:15px}dialog li{margin:4px 0}
 </style>
 </head>
 <body>
-<svg id="icones" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none"><!-- Tabler Icons 3.24.0 (MIT, © 2020-2024 Paweł Kuna, tabler.io/icons) --><symbol id="ti-credit-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/> <path d="M3 10l18 0"/> <path d="M7 15l.01 0"/> <path d="M11 15l2 0"/></symbol><symbol id="ti-cash-banknote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/> <path d="M3 6m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/> <path d="M18 12l.01 0"/> <path d="M6 12l.01 0"/></symbol><symbol id="ti-id" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/> <path d="M9 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/> <path d="M15 8l2 0"/> <path d="M15 12l2 0"/> <path d="M7 16l10 0"/></symbol><symbol id="ti-id-badge-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12h3v4h-3z"/> <path d="M10 6h-6a1 1 0 0 0 -1 1v12a1 1 0 0 0 1 1h16a1 1 0 0 0 1 -1v-12a1 1 0 0 0 -1 -1h-6"/> <path d="M10 3m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/> <path d="M14 16h2"/> <path d="M14 12h4"/></symbol><symbol id="ti-license" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21h-9a3 3 0 0 1 -3 -3v-1h10v2a2 2 0 0 0 4 0v-14a2 2 0 1 1 2 2h-2m2 -4h-11a3 3 0 0 0 -3 3v11"/> <path d="M9 7l4 0"/> <path d="M9 11l4 0"/></symbol><symbol id="ti-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/> <path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/> <path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></symbol><symbol id="ti-file-certificate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/> <path d="M5 8v-3a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-5"/> <path d="M6 14m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/> <path d="M4.5 17l-1.5 5l3 -1.5l3 1.5l-1.5 -5"/></symbol><symbol id="ti-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z"/> <path d="M15 9h.01"/></symbol><symbol id="ti-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/> <path d="M9 9l1 0"/> <path d="M9 13l6 0"/> <path d="M9 17l6 0"/></symbol><symbol id="ti-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/> <path d="M12 7v5l3 3"/></symbol><symbol id="ti-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13"/> <path d="M9 4v13"/> <path d="M15 7v13"/></symbol><symbol id="ti-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/> <path d="M9 12l2 2l4 -4"/></symbol><symbol id="ti-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/> <path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/></symbol><symbol id="ti-database-import" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3"/> <path d="M4 6v6c0 1.657 3.582 3 8 3c.856 0 1.68 -.05 2.454 -.144m5.546 -2.856v-6"/> <path d="M4 12v6c0 1.657 3.582 3 8 3c.171 0 .341 -.002 .51 -.006"/> <path d="M19 22v-6"/> <path d="M22 19l-3 -3l-3 3"/></symbol><symbol id="ti-device-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l18 0"/> <path d="M5 6m0 1a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1z"/></symbol><symbol id="ti-file-type-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/> <path d="M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4"/> <path d="M5 18h1.5a1.5 1.5 0 0 0 0 -3h-1.5v6"/> <path d="M17 18h2"/> <path d="M20 15h-3v6"/> <path d="M11 15v6h1a2 2 0 0 0 2 -2v-2a2 2 0 0 0 -2 -2h-1z"/></symbol><symbol id="ti-at" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/> <path d="M16 12v1.5a2.5 2.5 0 0 0 5 0v-1.5a9 9 0 1 0 -5.5 8.28"/></symbol><symbol id="ti-mailbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21v-6.5a3.5 3.5 0 0 0 -7 0v6.5h18v-6a4 4 0 0 0 -4 -4h-10.5"/> <path d="M12 11v-8h4l2 2l-2 2h-4"/> <path d="M6 15h1"/></symbol><symbol id="ti-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l18 0"/> <path d="M9 8l1 0"/> <path d="M9 12l1 0"/> <path d="M9 16l1 0"/> <path d="M14 8l1 0"/> <path d="M14 12l1 0"/> <path d="M14 16l1 0"/> <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16"/></symbol><symbol id="ti-calendar-event" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/> <path d="M16 3l0 4"/> <path d="M8 3l0 4"/> <path d="M4 11l16 0"/> <path d="M8 15h2v2h-2z"/></symbol><symbol id="ti-accessible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/> <path d="M10 16.5l2 -3l2 3m-2 -3v-2l3 -1m-6 0l3 1"/> <circle cx="12" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="ti-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7h11"/> <path d="M6.5 17h11"/> <path d="M6 20v-2a6 6 0 1 1 12 0v2a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1z"/> <path d="M6 4v2a6 6 0 1 0 12 0v-2a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1z"/></symbol><symbol id="ti-help-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/> <path d="M12 16v.01"/> <path d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"/></symbol><symbol id="ti-phone-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l18 -18"/> <path d="M5.831 14.161a15.946 15.946 0 0 1 -2.831 -8.161a2 2 0 0 1 2 -2h4l2 5l-2.5 1.5c.108 .22 .223 .435 .345 .645m1.751 2.277c.843 .84 1.822 1.544 2.904 2.078l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a15.963 15.963 0 0 1 -10.344 -4.657"/></symbol></svg>
+<svg id="icones" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none"><!-- Tabler Icons 3.24.0 (MIT, © 2020-2024 Paweł Kuna, tabler.io/icons) --><symbol id="ti-credit-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/> <path d="M3 10l18 0"/> <path d="M7 15l.01 0"/> <path d="M11 15l2 0"/></symbol><symbol id="ti-cash-banknote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/> <path d="M3 6m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/> <path d="M18 12l.01 0"/> <path d="M6 12l.01 0"/></symbol><symbol id="ti-id" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/> <path d="M9 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/> <path d="M15 8l2 0"/> <path d="M15 12l2 0"/> <path d="M7 16l10 0"/></symbol><symbol id="ti-id-badge-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12h3v4h-3z"/> <path d="M10 6h-6a1 1 0 0 0 -1 1v12a1 1 0 0 0 1 1h16a1 1 0 0 0 1 -1v-12a1 1 0 0 0 -1 -1h-6"/> <path d="M10 3m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/> <path d="M14 16h2"/> <path d="M14 12h4"/></symbol><symbol id="ti-license" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21h-9a3 3 0 0 1 -3 -3v-1h10v2a2 2 0 0 0 4 0v-14a2 2 0 1 1 2 2h-2m2 -4h-11a3 3 0 0 0 -3 3v11"/> <path d="M9 7l4 0"/> <path d="M9 11l4 0"/></symbol><symbol id="ti-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/> <path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/> <path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></symbol><symbol id="ti-file-certificate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/> <path d="M5 8v-3a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-5"/> <path d="M6 14m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/> <path d="M4.5 17l-1.5 5l3 -1.5l3 1.5l-1.5 -5"/></symbol><symbol id="ti-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z"/> <path d="M15 9h.01"/></symbol><symbol id="ti-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/> <path d="M9 9l1 0"/> <path d="M9 13l6 0"/> <path d="M9 17l6 0"/></symbol><symbol id="ti-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/> <path d="M12 7v5l3 3"/></symbol><symbol id="ti-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13"/> <path d="M9 4v13"/> <path d="M15 7v13"/></symbol><symbol id="ti-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/> <path d="M9 12l2 2l4 -4"/></symbol><symbol id="ti-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/> <path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/></symbol><symbol id="ti-database-import" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3"/> <path d="M4 6v6c0 1.657 3.582 3 8 3c.856 0 1.68 -.05 2.454 -.144m5.546 -2.856v-6"/> <path d="M4 12v6c0 1.657 3.582 3 8 3c.171 0 .341 -.002 .51 -.006"/> <path d="M19 22v-6"/> <path d="M22 19l-3 -3l-3 3"/></symbol><symbol id="ti-device-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l18 0"/> <path d="M5 6m0 1a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1z"/></symbol><symbol id="ti-file-type-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/> <path d="M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4"/> <path d="M5 18h1.5a1.5 1.5 0 0 0 0 -3h-1.5v6"/> <path d="M17 18h2"/> <path d="M20 15h-3v6"/> <path d="M11 15v6h1a2 2 0 0 0 2 -2v-2a2 2 0 0 0 -2 -2h-1z"/></symbol><symbol id="ti-at" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/> <path d="M16 12v1.5a2.5 2.5 0 0 0 5 0v-1.5a9 9 0 1 0 -5.5 8.28"/></symbol><symbol id="ti-mailbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21v-6.5a3.5 3.5 0 0 0 -7 0v6.5h18v-6a4 4 0 0 0 -4 -4h-10.5"/> <path d="M12 11v-8h4l2 2l-2 2h-4"/> <path d="M6 15h1"/></symbol><symbol id="ti-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l18 0"/> <path d="M9 8l1 0"/> <path d="M9 12l1 0"/> <path d="M9 16l1 0"/> <path d="M14 8l1 0"/> <path d="M14 12l1 0"/> <path d="M14 16l1 0"/> <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16"/></symbol><symbol id="ti-calendar-event" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/> <path d="M16 3l0 4"/> <path d="M8 3l0 4"/> <path d="M4 11l16 0"/> <path d="M8 15h2v2h-2z"/></symbol><symbol id="ti-accessible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/> <path d="M10 16.5l2 -3l2 3m-2 -3v-2l3 -1m-6 0l3 1"/> <circle cx="12" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="ti-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7h11"/> <path d="M6.5 17h11"/> <path d="M6 20v-2a6 6 0 1 1 12 0v2a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1z"/> <path d="M6 4v2a6 6 0 1 0 12 0v-2a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1z"/></symbol><symbol id="ti-help-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/> <path d="M12 16v.01"/> <path d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"/></symbol><symbol id="ti-phone-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l18 -18"/> <path d="M5.831 14.161a15.946 15.946 0 0 1 -2.831 -8.161a2 2 0 0 1 2 -2h4l2 5l-2.5 1.5c.108 .22 .223 .435 .345 .645m1.751 2.277c.843 .84 1.822 1.544 2.904 2.078l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a15.963 15.963 0 0 1 -10.344 -4.657"/></symbol><symbol id="ti-paperclip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7l-6.5 6.5a1.5 1.5 0 0 0 3 3l6.5 -6.5a3 3 0 0 0 -6 -6l-6.5 6.5a4.5 4.5 0 0 0 9 9l6.5 -6.5"/></symbol><symbol id="ti-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20l10 0"/> <path d="M6 6l6 -1l6 1"/> <path d="M12 3l0 17"/> <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0"/> <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0"/></symbol><symbol id="ti-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/> <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/> <path d="M8 11v-4a4 4 0 1 1 8 0v4"/></symbol><symbol id="ti-world" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/> <path d="M3.6 9h16.8"/> <path d="M3.6 15h16.8"/> <path d="M11.5 3a17 17 0 0 0 0 18"/> <path d="M12.5 3a17 17 0 0 1 0 18"/></symbol><symbol id="ti-stopwatch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a7 7 0 1 0 14 0a7 7 0 0 0 -14 0z"/> <path d="M14.5 10.5l-2.5 2.5"/> <path d="M17 8l1 -1"/> <path d="M14 3h-4"/></symbol><symbol id="ti-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/> <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/> <path d="M16 3.13a4 4 0 0 1 0 7.75"/> <path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></symbol><symbol id="ti-file-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/> <path d="M11 14h1v4h1"/> <path d="M12 11h.01"/></symbol></svg>
 <header class="tete"><div class="l">
   <div class="marque">
     <a class="nom" href="#" id="lien-accueil">Où faire sa démarche ?</a>
@@ -1378,7 +1386,8 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
   // Icônes (Tabler) de chaque ligne : la même que dans la ligne sous le titre quand la ligne explique un symbole.
   const ICO = { en_ligne: "device-laptop", formulaire: "file-type-pdf", courriel: "at", courrier: "mailbox", guichet: "building",
     rendez_vous: "calendar-event", fc: "key", rec: "database-import", acc: "accessible", delai: "hourglass", joignable: "phone-off",
-    explication: "help-circle", organisme: "building", questions: "file-text", delais: "clock", carte: "map", aide: "map-pin", rien: "circle-check" };
+    explication: "help-circle", organisme: "building", questions: "file-text", delais: "clock", carte: "map", aide: "map-pin", rien: "circle-check",
+    pieces: "paperclip", duree: "stopwatch", cible: "users", cadre: "scale", dpo: "lock", site: "world", notice: "file-info" };
   const NOUVEL_ONGLET = "S'ouvre dans un nouvel onglet";
   function avantDeCommencer(r, meta = {}) {
     const lignes = [], resume = [];
@@ -1394,19 +1403,17 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
         liens: [{ texte: "Aperçu des questions", url: base.replace(/\/$/, "") + "/dossier_vide",
                   titre: "Pour lire toutes les questions avant de commencer, pas pour le remplir",
                   apres: pdfNonAccessible(meta) ? "(PDF, non adapté aux lecteurs d'écran)" : "(PDF)" }] });
-      // Pièces à joindre : au plus deux nommées (libellé complet, ni « Autres documents », ni date ni mois), tant que la ligne tient en
-      // 90 caractères ; les autres sont comptées.
-      const lpj = [...new Set(r.pj || [])], cand = lpj.filter((x) => !/…$/.test(x) && !/^autres?\b/i.test(x) && !/\d{1,2}\/\d{1,2}\/\d{2,4}|\b(janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[ûu]t|septembre|octobre|novembre|d[ée]cembre)\b/i.test(x))
-        .map((x) => (/^\p{Lu}\p{Ll}/u.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x));
-      const lignePj = (n) => `À joindre : ${n.join(", ")}${lpj.length > n.length ? ` et ${lpj.length - n.length} autre${lpj.length - n.length > 1 ? "s" : ""}` : ""}`;
-      const noms = [];
-      for (const x of cand) { if (noms.length === 2) break; if (lignePj([...noms, x]).length <= 90) noms.push(x); }
-      if (noms.length) lignes.push({ cle: "pieces", ico: ICO.questions, texte: lignePj(noms), liens: [] });
+      // Pièces à joindre : leur nombre, la liste exacte se déplie (liste de l'index ici ; la page la remplace par celle du
+      // descriptif, details_dn).
+      const lpj = [...new Set(r.pj || [])];
+      if (lpj.length) lignes.push({ cle: "pieces", ico: ICO.pieces, texte: `${lpj.length} pièce${lpj.length > 1 ? "s" : ""} à joindre`, liste: lpj, liens: [] });
       // Ce que le formulaire va chercher (signal « Données récupérées pour vous » de la ligne sous le titre), puis ce qui peut être prérempli.
       const pre = [...new Set(r.pre || [])], rec = pre.filter((p) => RECUPERE[p]).map((p) => PRE_COURT[p]), autres = pre.filter((p) => !RECUPERE[p] && PRE_COURT[p]).map((p) => PRE_COURT[p]);
       if (rec.length) lignes.push({ cle: "donnees", ico: ICO.rec, texte: `Données récupérées : ${rec.join(", ")}`, liens: [] });
       if (autres.length) lignes.push({ cle: "prerempli", ico: ICO.rec, texte: `Peut être rempli pour vous : ${autres.join(", ")}`, liens: [] });
     }
+    // Fiche service-public : documents à préparer (« À préparer » de la fiche), même ligne que les pièces d'une démarche en ligne.
+    if (r.k === "sp" && (r.docs || []).length) lignes.push({ cle: "pieces", ico: ICO.pieces, texte: `${r.docs.length} document${r.docs.length > 1 ? "s" : ""} à préparer`, liste: r.docs, liens: [] });
     // Accessibilité partielle ou non conforme (Observatoire) : le niveau est dans le « ? » ; ici, seulement le renvoi vers une France services.
     const S = symboles(r, meta);
     if (S.acc && (S.acc.niveau === "pc" || S.acc.niveau === "nc"))
@@ -1414,8 +1421,8 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     // Jamais seules : l'accessibilité de la plateforme (ou non connue) et la carte à manipuler, en dernières lignes, et les délais
     // constatés, juste avant, s'il reste de la place. Ce qui ne trouve pas sa place ici va dans le « ? ».
     const fin = [];
-    if (lignes.length && S.acc && (S.acc.niveau === "plateforme" || S.acc.niveau === "inconnue"))
-      fin.push({ cle: "accessibilite", ico: ICO.acc, texte: S.acc.court, titre: S.acc.titre || S.acc.detail, liens: [] });
+    // L'accessibilité (de la démarche ou de la plateforme) est sur la ligne sous le titre (niveau 1, décision du 29 novembre) :
+    // pas ici.
     if (lignes.length && r.crt) fin.push({ cle: "carte", ico: ICO.carte, texte: "Contient une carte à manipuler", titre: CARTE_PHRASE, liens: [] });
     if (lignes.length && S.delais && lignes.length + fin.length < MAX_AVANT)
       lignes.push({ cle: "delais", ico: ICO.delais, texte: "Délais :", liens: [{ texte: "voir les statistiques", url: S.delais.url, titre: NOUVEL_ONGLET }] });
@@ -1451,6 +1458,8 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     for (const v of S.vig) det.push({ ico: ICO[v.motif], texte: `${v.texte} (${v.k} retours)`, titre: v.detail });
     if (S.delais && !dansAvant("delais")) det.push({ ico: ICO.delais, texte: "Délais :", lien: { texte: "voir les statistiques", url: S.delais.url, titre: NOUVEL_ONGLET } });
     // Démarche passée en nationale : la ligne affiche l'entité qui la publie (Sirene) ; l'organisme déclaré est rappelé ici.
+    // Démarche déclarée pour plusieurs ministères (« zones » du descriptif) : tous sont nommés.
+    if (r.k === "dn" && (r.z || []).length >= 2) det.push({ ico: ICO.organisme, texte: `Ministères : ${r.z.join(" ; ")}`, organisme: true });
     if (r.k === "dn" && r.on) det.push({ ico: ICO.organisme, texte: `Déclarée par : ${r.oa || r.o}`, titre: `Publiée par ${/^Ministère /.test(r.on) ? "le " + min(r.on) : r.on} (base Sirene), pour toute la France`, organisme: true });
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
@@ -1644,9 +1653,22 @@ const resDe = (f) => (f.res || []).map(rec).filter(Boolean);
 const lienCourt = (x) => `<a href="${esc(x.url)}"${/^#/.test(x.url) ? "" : ` target="_blank" rel="noopener"`}${x.titre ? ` title="${esc(x.titre)}"` : ""}>${esc(x.texte)}${/^#/.test(x.url) ? "" : `<span class="sr-only"> (nouvel onglet)</span>`}</a>${x.apres ? " " + esc(x.apres) : ""}`;
 const ligneCourte = (l, liens) => `<li>${ico(l.ico)}<span${l.titre ? ` title="${esc(l.titre)}"` : ""}>${esc(l.texte)}${liens.length ? (l.texte ? (/:$/.test(l.texte) ? " " : " · ") : "") + liens.map(lienCourt).join(" · ") : ""}</span></li>`;
 function blocAvant(r) {
-  const A = Moteur.avantDeCommencer(r, META || {}); if (!A.lignes.length) return "";
+  // Sans ligne du moteur, le bloc est créé masqué : ou_aller.js l'affiche s'il remplit une ligne (public, cadre juridique…).
+  const A = Moteur.avantDeCommencer(r, META || {}), vide = !A.lignes.length;
   const src = urlComment("sources");
-  return `<details class="avant"><summary>${esc(A.resume)}</summary><ul>` + A.lignes.map((l) => ligneCourte(l, l.liens)).join("") + `</ul>`
+  // Niveau 2 : durée de remplissage et public visé en tête, puis les lignes du moteur ; « Se faire aider » avant les délais ;
+  // les liens déclarés (cadre juridique, DPO, notice, site) en une ligne, avant la carte à manipuler. ou_aller.js remplit les
+  // lignes « …-dem » ; vides, elles ne s'affichent pas.
+  const id = esc(r.id), lig = [`<li class="duree-dem" data-id="${id}"></li><li class="cible-dem" data-id="${id}"></li>`];
+  let aide = false, liens = false;
+  for (const l of A.lignes) {
+    if (l.cle === "delais" && !aide) { lig.push(`<li class="aide-dem"></li>`); aide = true; }
+    if (l.cle === "carte" && !liens) { lig.push(`<li class="liens-dem" data-id="${id}"></li>`); liens = true; }
+    lig.push(l.cle === "pieces" ? `<li class="pieces-dem" data-id="${id}"><details><summary>${ico(l.ico)}<span>${esc(l.texte)}</span></summary><ul>${(l.liste || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details></li>` : ligneCourte(l, l.liens));
+  }
+  if (!aide) lig.push(`<li class="aide-dem"></li>`);
+  if (!liens) lig.push(`<li class="liens-dem" data-id="${id}"></li>`);
+  return `<details class="avant"${vide ? ` data-vide="1" hidden` : ""}><summary>${esc(A.resume || "Avant de commencer")}</summary><ul>` + lig.join("") + `</ul>`
     + (src ? `<p class="avant-fin"><a class="avant-src" href="${esc(src)}">Sources</a></p>` : "") + `</details>`;
 }
 // Symboles d'une démarche, dans la ligne grise sous le titre : chaque façon de faire avec son libellé court, « ou » entre
@@ -1661,7 +1683,9 @@ let NUM_SYMB = 0;
 // source : texte après les façons de faire (« service-public.gouv.fr », « Préfecture … · Démarche Numérique ») ;
 // sans façon de faire connue, repli : la ligne d'avant (texte « sans »).
 // Nom d'organisme affiché : en casse normale s'il est écrit tout en capitales dans l'export (clé « oa » de l'index).
-const nomOrg = (r) => r.on || r.oa || r.o || "";  // on : entité qui publie une démarche passée en nationale (Sirene)
+// on : entité qui publie une démarche passée en nationale (Sirene) ; z : ministères déclarés, quand il y en a plusieurs
+// (le nombre sur la ligne, la liste en infobulle et dans le « ? »).
+const nomOrg = (r) => ((r.z || []).length >= 2 ? `${r.z.length} ministères` : r.on || r.oa || r.o || "");
 function ligneSymboles(r, source, sans, site, avant = true) {
   const S = Moteur.symboles(r, META || {});
   if (!S.voies.length) return { ligne: esc(sans), detail: "" };
@@ -1676,10 +1700,17 @@ function ligneSymboles(r, source, sans, site, avant = true) {
   }));
   // Signaux de simplicité : en gris comme les modes, juste après eux (ce sont des faits, pas des alertes).
   // Un « · » les sépare des modes : côte à côte, des symboles se suivent dans une même voie.
-  const simp = S.simp.map((s, i) => u(`${i ? "" : `<span class="sep" aria-hidden="true">·</span> `}<span class="mode simp">${ico(ICO_SIMP[s.cle])}${esc(s.texte)}</span>`));
-  // Sur la carte : seulement l'accessibilité de la démarche elle-même (ni « non connue », ni le taux de la plateforme).
-  const acc = S.acc && !["inconnue", "plateforme"].includes(S.acc.niveau) ? [`<span class="acc acc-${S.acc.niveau}">${ico("accessible")}${esc(S.acc.texte)}</span>`] : [];
-  const sig = acc.concat(S.vig.map((v) => `<span class="vig">${ico(ICO_MOTIF[v.motif])}${esc(v.texte)}</span>`))
+  // Niveau 1 (décision du 29 novembre) : canal, connexion, date limite, accessibilité. « Données récupérées » est au niveau 2
+  // (Avant de commencer), les vigilances au niveau 3 (ici, le « ? »).
+  const lim = Moteur.ligneLimite(r).replace("Dépôt jusqu'au", "Jusqu'au");
+  const simp = S.simp.filter((s) => s.cle !== "rec").map((s) => ({ h: `${ico(ICO_SIMP[s.cle])}${esc(s.texte)}` }))
+    .concat(lim ? [{ h: `${ico("calendar-event")}${esc(lim)}`, cl: " limite-l1" }] : [])
+    .map((s) => u(`<span class="sep" aria-hidden="true">·</span> <span class="mode simp${s.cl || ""}">${s.h}</span>`));
+  // Accessibilité : celle de la démarche, à défaut celle de la plateforme (décision du 29 novembre) ; jamais « non connue ».
+  const acc = !S.acc || S.acc.niveau === "inconnue" ? [] : S.acc.niveau === "plateforme"
+    ? [`<span class="acc acc-pl" title="${esc(S.acc.titre || S.acc.detail)}">${ico("accessible")}${esc(S.acc.court.replace(" : ", " "))}</span>`]
+    : [`<span class="acc acc-${S.acc.niveau}">${ico("accessible")}${esc(S.acc.texte)}</span>`];
+  const sig = acc
     .map((h, i) => u(`${i ? "" : `<span class="filet" aria-hidden="true"></span> `}${h}`));
   // Détail du « ? » (Moteur.detailSymboles) : sans ce que « Avant de commencer » porte déjà (une information, un seul endroit).
   const det = Moteur.detailSymboles(r, META || {}, { site, avant }).map((d) => ligneCourte(d, d.lien ? [d.lien] : []));
@@ -1692,7 +1723,7 @@ function ligneSymboles(r, source, sans, site, avant = true) {
       const pieces = source.split(" · "), dernier = pieces.length > 1 ? pieces.pop() : "", sepH = `<span class="sep" aria-hidden="true">·</span> `;
       const srcUnits = pieces.map((x, i) => {
         const fin = i === pieces.length - 1 && dernier ? ` <span class="src-fin">${sepH}${esc(dernier)}</span>` : "";
-        return x && x === org ? `<span class="u u-org">${sepH}<span class="org-nom" title="${esc(x)}">${esc(x)}</span>${fin}</span>` : u(`${sepH}${esc(x)}${fin}`);
+        return x && x === org ? `<span class="u u-org">${sepH}<span class="org-nom" title="${esc((r.z || []).length >= 2 ? r.z.join(" ; ") : x)}">${esc(x)}</span>${fin}</span>` : u(`${sepH}${esc(x)}${fin}`);
       });
       const units = [...modes, ...simp, ...srcUnits, ...sig];
       const q = `<button type="button" class="symb-q" aria-label="Que signifient ces symboles ?" aria-expanded="false" aria-controls="${id}">?</button>`;
@@ -1715,12 +1746,22 @@ function rienAFaire(r) {
 // Dans le bloc de chaque démarche : la date limite de dépôt (Moteur.ligneLimite), puis la place du contact du service, que
 // ou_aller.js remplit (service, adresse, téléphone, courriel, horaires, « Voir sur la carte »).
 function blocLimiteContact(r) {
-  const l = Moteur.ligneLimite(r);
-  return (l ? `<p class="limite">${esc(l)}</p>` : "") + `<div class="contact-dem" data-id="${esc(r.id)}"></div>`;
+  // La date limite est sur la ligne sous le titre (niveau 1) ; ici, le contact du service en une ligne, que ou_aller.js remplit.
+  return `<div class="contact-dem" data-id="${esc(r.id)}"></div>`;
+}
+// Description : la première phrase sous le titre ; le texte entier une fois déplié (Démarche Numérique : details_dn, chargé
+// par ou_aller.js à l'ouverture).
+function descDem(r) {
+  const d = (r.d || "").trim(), n = (x) => Moteur.norm(x);
+  // Pas de description qui ne fait que reprendre le titre (« Déclarer vos revenus en ligne - Service en ligne »).
+  if (!d || n(d).startsWith(n(r.t))) return "";
+  const m = /^([\s\S]{20,220}?[.!?])(\s|$)/.exec(d), premiere = m ? m[1] : d.length > 200 ? d.slice(0, 200).replace(/\s+\S*$/, "") + "…" : d;
+  return d.length > premiere.length + 1 || r.k === "dn"
+    ? `<details class="desc" data-id="${esc(r.id)}"><summary><span class="desc-1">${esc(premiere)}</span><span class="desc-r">Réduire</span></summary><div class="desc-txt">${esc(d)}</div></details>` : `<p class="desc">${esc(premiere)}</p>`;
 }
 function carteDemarche(r) {
   const el = $("carte-demarche"); if (!r) { el.hidden = true; return; }
-  let h = `<h2 id="h-demarche">Votre démarche</h2>${rienAFaire(r)}<p class="titre">${esc(r.t)}</p>`;
+  let h = `<h2 id="h-demarche">Votre démarche</h2>${rienAFaire(r)}<p class="titre">${esc(r.t)}</p>${descDem(r)}`;
   if (r.k === "dn") {
     const lieu = r.dep ? r.dep + " " + (DEPNAME[r.dep] || "") : r.po === "nat" ? "nationale" : "";
     const L = ligneSymboles(r, `${nomOrg(r)}${lieu ? " · " + lieu : ""} · Démarche Numérique`, `${nomOrg(r)}${lieu ? " · " + lieu : ""} · en ligne sur Démarche Numérique`);
@@ -1745,7 +1786,6 @@ function carteDemarche(r) {
     const cible = ts ? lienSp(ts) : r.l || r.u;
     const L = ligneSymboles(r, "service-public.gouv.fr", `${typeLib(r)} · service-public.gouv.fr`, ts ? (ts.ls || ts.l) : (r.ls || r.l));
     h += `<p class="org ligne-symb">${L.ligne}</p>${L.detail}`;
-    if ((r.docs || []).length) h += `<p class="prep2">À préparer&nbsp;: ${esc(r.docs.slice(0, 5).join(" ; "))}${r.docs.length > 5 ? "…" : "."}</p>`;
     const cx = Moteur.boutonsConnexion(ts || r);   // lien d'origine vers une page de connexion : un bouton, un lien discret à côté
     h += cx ? `<p class="boutons-cx"><a class="btn-lien" href="${esc(cx.bouton.url)}" target="_blank" rel="noopener">${esc(cx.bouton.texte)}</a>`
         + ` <a class="lien-cx" href="${esc(cx.lien.url)}" target="_blank" rel="noopener">${esc(cx.lien.texte)}<span class="sr-only"> (nouvel onglet)</span></a></p>`
@@ -1854,7 +1894,7 @@ function cartePossibles(l) {
     + l.map((r) => { const u = r.k === "dn" ? dnUrl(r) : lienSp(r); ajouterLien(r.t, u, r.k === "dn" ? "Démarche Numérique" : "service-public.gouv.fr");
       // Pas de « Avant de commencer » sur ces cartes : le « ? » porte aussi le formulaire à vide (Démarche Numérique).
       const L = r.k === "dn" ? ligneSymboles(r, nomOrg(r) + " · Démarche Numérique", nomOrg(r), undefined, false) : ligneSymboles(r, "service-public.gouv.fr", typeLib(r) + " · service-public.gouv.fr", undefined, false);
-      return `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(r.t)}</a><span class="meta ligne-symb"><span class="terr">${esc(territoire(r))}</span> <span class="sep" aria-hidden="true">·</span> ${L.ligne}</span>${L.detail}${blocLimiteContact(r)}</li>`; }).join("") + `</ul>`;
+      return `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(r.t)}</a>${descDem(r)}<span class="meta ligne-symb"><span class="terr">${esc(territoire(r))}</span> <span class="sep" aria-hidden="true">·</span> ${L.ligne}</span>${L.detail}${blocLimiteContact(r)}</li>`; }).join("") + `</ul>`;
   el.hidden = false;
 }
 // extra : { possibles, fiche } — recherche simple (Moteur.choisir) ou ligne de l'accueil (Moteur.reponseLigne).
@@ -2437,7 +2477,10 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
         if (x.contact) ajouterLien(x.nom || "Contact du service", x.contact, "Démarche Numérique");
         return { lignes: [Moteur.ligneContactHtml({ nom: x.nom || r.o || "Service gestionnaire", site: x.contact, adresse: x.adresse, tel: x.tel, courriel: x.courriel, horaires: x.horaires })],
           pivots: [], src: `Démarche Numérique, page de la démarche (${dateFrCourte(D.date_extraction)})`, dn: true,
-          pt: x.lat !== undefined && x.lat !== "" ? { nom: x.nom || r.o || "Service gestionnaire", lat: +x.lat, lon: +x.lon } : null };
+          pt: x.lat !== undefined && x.lat !== "" ? { nom: x.nom || r.o || "Service gestionnaire", lat: +x.lat, lon: +x.lon } : null,
+          // Une ligne (décision du 29 novembre) : service, téléphone, courriel ; l'adresse et les horaires vont au niveau 3.
+          compact: [x.contact ? `<a href="${esc(x.contact)}" target="_blank" rel="noopener">${esc(x.nom || r.o || "Service gestionnaire")}</a>` : esc(x.nom || r.o || "Service gestionnaire"),
+            x.tel ? `<a href="tel:${esc(x.tel.replace(/[^\d+]/g, ""))}">${esc(x.tel)}</a>` : "", x.courriel ? `<a href="mailto:${esc(x.courriel)}">${esc(x.courriel)}</a>` : ""].filter(Boolean).join(" · ") };
       }
       if (r.k !== "sp") return vide;
       const S = await chargerContactsSp(), l = (S.fiches[r.id] || []).map((i) => S.lieux[i]);
@@ -2448,7 +2491,9 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
         const ch = (e.ch || []).map((c) => `<span class="adr">${c[0] ? esc(c[0]) + "&nbsp;: " : ""}${esc(c[1])}${c[2] ? ` <a href="${esc(c[2])}" target="_blank" rel="noopener">${esc(c[2].replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : ""}</span>`).join("");
         return `<li>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.t)}</a>` : esc(e.t)}${ch}</li>`;
       });
-      return { lignes, pivots: [...new Set(l.flatMap((e) => e.pivot || []))], guichet: (l.find((e) => e.pivot) || {}).t || "", src: lignes.length ? `service-public.gouv.fr (DILA), «&nbsp;Où s'adresser&nbsp;» (${dateFrCourte(S.date_export)})` : "" };
+      const compact = l.filter((e) => !e.pivot && !guichets.has(norm(e.t)) && !/^https?:\/\/lannuaire\.service-public\.gouv\.fr\//.test(e.url || ""))
+        .map((e) => (e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.t)}</a>` : esc(e.t))).join(" · ");
+      return { lignes, compact, pivots: [...new Set(l.flatMap((e) => e.pivot || []))], guichet: (l.find((e) => e.pivot) || {}).t || "", src: lignes.length ? `service-public.gouv.fr (DILA), «&nbsp;Où s'adresser&nbsp;» (${dateFrCourte(S.date_export)})` : "" };
     } catch (e) { return vide; }
   }
   let CONTACTS_N = 0;
@@ -2612,6 +2657,13 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     const [d, f] = proches[0], premiere = htmlFS(f, C, d);
     const suivantes = proches.slice(1).map(([d2, f2]) => htmlFS(f2, C, d2)).join("");
     const med = await blocMed(c); if (COMMUNE !== c) return;
+    // « Se faire aider » (Avant de commencer) porte la France services la plus proche ; « Où aller » ne la répète pas
+    // (décision du 29 novembre). Sans cette ligne (pas de bloc « Avant de commencer »), « Où aller » la garde.
+    const aides = document.querySelectorAll("li.aide-dem");
+    if (aides.length) {
+      aides.forEach((li) => { li.innerHTML = `${ICO_HTML("map-pin")}<span>Se faire aider&nbsp;: <a href="${esc(f[C.fiche] || carte(f[C.lat], f[C.lon]))}" target="_blank" rel="noopener">${esc(f[C.nom])}</a> (${d.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}&nbsp;km)</span>`; });
+      el.className = ""; el.innerHTML = med; majOu(); return;
+    }
     if (enLigne) {
       el.innerHTML = `<details><summary><b>Besoin d'aide pour faire la démarche&nbsp;?</b> La France services la plus proche&nbsp;: ${esc(f[C.nom])}, à ${d.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km.</summary>${premiere}${suivantes}${src}${med}</details>`;
     } else {
@@ -2736,6 +2788,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   // démarche (a), et « Voir sur la carte » quand son adresse est géocodée. Page FORM : carte dans le bloc (le service, et,
   // si la commune est connue, la commune et ses France services). Version avec assistant : lien profond vers la page FORM.
   const CARTES_DEM = new Map();
+  const ICO_HTML = (id) => `<svg class="ico" aria-hidden="true" focusable="false"><use href="#ti-${id}"/></svg>`;
   async function dessinerDans(div, pts, c) {
     let L; try { L = await chargerLeaflet(); } catch (e) { div.textContent = "Carte indisponible."; return; }
     if (CARTES_DEM.has(div)) { CARTES_DEM.get(div).remove(); }
@@ -2748,6 +2801,56 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     const b = [...(c ? [[c.lat, c.lon]] : []), ...pts.map((p) => [p.lat, p.lon])];
     if (b.length === 1) m.setView(b[0], 15); else m.fitBounds(L.latLngBounds(b), { padding: [24, 24], maxZoom: 15 });
   }
+  // ---------- Niveau 2 (« Avant de commencer ») : durée de remplissage, public visé, liens déclarés (cadre juridique, DPO,
+  // notice, site), liste exacte des pièces, description complète. details_dn/<nn>.json (Démarche Numérique) et
+  // details_sp.json (références juridiques des fiches) ; rien d'affiché quand la donnée manque (règle des niveaux).
+  const chargerDetailsDn = (k) => memo("ddn|" + k, () => json(DATA + "details_dn/" + k + ".json"));
+  const chargerDetailsSp = () => memo("dsp", () => json(DATA + "details_sp.json"));
+  const PUBLIC_CAT = { particulier: "particuliers", entreprise: "entreprises", collectivite: "collectivités", association: "associations", mixte: "particuliers et personnes morales", personne_morale: "personnes morales" };
+  async function detailsDe(r) {
+    try {
+      if (r.k === "dn" && /^DN-\d+$/.test(r.id)) {
+        const D = await chargerDetailsDn(String(+r.id.slice(3) % 100).padStart(2, "0")), v = D.demarches[r.id];
+        return v ? Object.fromEntries(D.champs.map((k, i) => [k, v[i]])) : null;
+      }
+      if (r.k === "sp") { const S = await chargerDetailsSp(); return { cadre: (S.cadre[r.id] || [])[0] || "" }; }
+    } catch (e) { /* rien */ }
+    return null;
+  }
+  const premierePhrase = (t) => { const m = /^([\s\S]{10,160}?[.!?])(\s|$)/.exec((t || "").trim()); const x = m ? m[1] : (t || "").trim(); return x.length > 160 ? x.slice(0, 160).replace(/\s+\S*$/, "") + "…" : x; };
+  const lienL = (ic, texte, url, titre) => `<a href="${esc(url)}"${/^mailto:/.test(url) ? "" : ` target="_blank" rel="noopener"`}${titre ? ` title="${esc(titre)}"` : ""}>${ICO_HTML(ic)}${esc(texte)}</a>`;
+  async function remplirDetails() {
+    for (const li of document.querySelectorAll("li.duree-dem[data-id]")) {
+      const i = IX.byId.get(li.dataset.id), r = i === undefined ? null : IX.recs[i]; if (!r) continue;
+      const d = await detailsDe(r) || {}, bloc = li.closest("ul");
+      li.innerHTML = d.duree_min ? `${ICO_HTML("stopwatch")}<span title="${d.duree_source === "page" ? "Durée affichée par la page de la démarche" : "Durée calculée selon la règle de la plateforme"}">Remplissage&nbsp;: environ ${esc(String(d.duree_min))}&nbsp;min</span>` : "";
+      const cible = premierePhrase(d.cible) || (r.k === "dn" ? PUBLIC_CAT[r.cat] || "" : (r.aud || "").toLowerCase());
+      const lc = bloc.querySelector("li.cible-dem"); if (lc) lc.innerHTML = cible ? `${ICO_HTML("users")}<span>Pour&nbsp;: ${esc(cible)}</span>` : "";
+      const liens = [d.cadre ? lienL("scale", "Cadre juridique", d.cadre) : "", d.dpo ? lienL("lock", "DPO", d.dpo, /^mailto:/.test(d.dpo) ? d.dpo.slice(7) : "") : "",
+        d.notice ? lienL("file-info", "Guide de la démarche", d.notice) : "", d.site ? lienL("world", (d.site.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]), d.site) : ""].filter(Boolean);
+      const ll = bloc.querySelector("li.liens-dem"); if (ll) ll.innerHTML = liens.length ? `<span class="liens-l">${liens.join("")}</span>` : "";
+      // Liste exacte des pièces (descriptif) à la place de celle de l'index.
+      const lp = bloc.querySelector("li.pieces-dem");
+      if (lp && (d.pieces || []).length) { lp.querySelector("details ul").innerHTML = d.pieces.map((x) => `<li>${esc(x)}</li>`).join("");
+        lp.querySelector("summary span").textContent = `${d.pieces.length} pièce${d.pieces.length > 1 ? "s" : ""} à joindre`;
+        // Le titre du bloc (nombre de l'index, limité à 8) prend le nombre exact.
+        const su = li.closest("details.avant") && li.closest("details.avant").querySelector(":scope > summary");
+        if (su) su.textContent = su.textContent.replace(/\d+\u00a0pièces?/, `${d.pieces.length}\u00a0pièce${d.pieces.length > 1 ? "s" : ""}`); }
+    }
+    // Bloc créé masqué faute de ligne du moteur : affiché s'il a reçu au moins une ligne.
+    document.querySelectorAll("details.avant[data-vide]").forEach((d) => { d.hidden = ![...d.querySelectorAll(":scope > ul > li")].some((li) => li.innerHTML.trim()); });
+    // Description complète de la démarche, à l'ouverture (Démarche Numérique).
+    document.querySelectorAll("details.desc[data-id]").forEach((dd) => {
+      if (dd.dataset.branche) return; dd.dataset.branche = "1";
+      // Repli : le titre reste cliquable (« Réduire » une fois ouvert) ; un clic sur le texte déplié le referme aussi.
+      dd.querySelector(".desc-txt").addEventListener("click", () => { dd.open = false; });
+      dd.addEventListener("toggle", async () => {
+        if (!dd.open || dd.dataset.plein) return;
+        const i = IX.byId.get(dd.dataset.id), r = i === undefined ? null : IX.recs[i]; if (!r || r.k !== "dn") return;
+        const d = await detailsDe(r); if (d && d.description) { dd.querySelector(".desc-txt").textContent = d.description; dd.dataset.plein = "1"; }
+      });
+    });
+  }
   let BLOCS_N = 0;
   async function remplirContactsDemarches() {
     const n = ++BLOCS_N; BLOCS_PRETS = false;
@@ -2756,7 +2859,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
       const i = IX.byId.get(el.dataset.id), r = i === undefined ? null : IX.recs[i]; if (!r) continue;
       const A = await contactsPublies(r); if (n !== BLOCS_N) return;
       if (!A.lignes.length) { el.innerHTML = ""; continue; }
-      let h = `<ul>${A.lignes.join("")}</ul>`;
+      let h = `<p class="contact-l">${ICO_HTML("building")}<span>${A.compact || A.lignes.join("")}</span></p>`;
       if (SANS_API && (A.pt || COMMUNE)) h += `<a class="voir-carte" href="${esc(REPERTOIRE)}" target="_blank" rel="noopener" data-carte-id="${esc(r.id)}">Voir sur la carte<span class="sr-only"> (nouvel onglet)</span></a>`;
       else if (!SANS_API && A.pt) h += `<button type="button" class="voir-carte" aria-expanded="false">Voir sur la carte</button><div class="carte-dem" hidden><div class="carte-map" role="img" aria-label="${esc("Carte : " + A.pt.nom)}"></div>`
         + `<p class="ou-src">Fond&nbsp;: Plan IGN (Géoplateforme) · adresse publiée sur Démarche Numérique, géocodée par la Géoplateforme · <a href="${esc((window.FORM_COMMENT_URL || "trouver-sa-demarche-comment.html") + "#lieux")}">Notes</a></p></div>`;
@@ -2896,7 +2999,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   function decorer() {
     if (typeof IX === "undefined" || !IX || !reponseAffichee()) return;
     pastille(); carteOu();
-    serviceLocal($("ou-service"), COMMUNE); ccas($("ccas-ou")); franceServices($("fs-aide")); majOu(); contactsUtiles(); remplirContactsDemarches();
+    serviceLocal($("ou-service"), COMMUNE); ccas($("ccas-ou")); franceServices($("fs-aide")); majOu(); contactsUtiles(); remplirContactsDemarches(); remplirDetails();
     if (window.majCherche) window.majCherche();
   }
   const afficher = afficherResultats;

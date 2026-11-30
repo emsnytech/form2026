@@ -1018,7 +1018,8 @@
   // Icônes (Tabler) de chaque ligne : la même que dans la ligne sous le titre quand la ligne explique un symbole.
   const ICO = { en_ligne: "device-laptop", formulaire: "file-type-pdf", courriel: "at", courrier: "mailbox", guichet: "building",
     rendez_vous: "calendar-event", fc: "key", rec: "database-import", acc: "accessible", delai: "hourglass", joignable: "phone-off",
-    explication: "help-circle", organisme: "building", questions: "file-text", delais: "clock", carte: "map", aide: "map-pin", rien: "circle-check" };
+    explication: "help-circle", organisme: "building", questions: "file-text", delais: "clock", carte: "map", aide: "map-pin", rien: "circle-check",
+    pieces: "paperclip", duree: "stopwatch", cible: "users", cadre: "scale", dpo: "lock", site: "world", notice: "file-info" };
   const NOUVEL_ONGLET = "S'ouvre dans un nouvel onglet";
   function avantDeCommencer(r, meta = {}) {
     const lignes = [], resume = [];
@@ -1034,19 +1035,17 @@
         liens: [{ texte: "Aperçu des questions", url: base.replace(/\/$/, "") + "/dossier_vide",
                   titre: "Pour lire toutes les questions avant de commencer, pas pour le remplir",
                   apres: pdfNonAccessible(meta) ? "(PDF, non adapté aux lecteurs d'écran)" : "(PDF)" }] });
-      // Pièces à joindre : au plus deux nommées (libellé complet, ni « Autres documents », ni date ni mois), tant que la ligne tient en
-      // 90 caractères ; les autres sont comptées.
-      const lpj = [...new Set(r.pj || [])], cand = lpj.filter((x) => !/…$/.test(x) && !/^autres?\b/i.test(x) && !/\d{1,2}\/\d{1,2}\/\d{2,4}|\b(janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[ûu]t|septembre|octobre|novembre|d[ée]cembre)\b/i.test(x))
-        .map((x) => (/^\p{Lu}\p{Ll}/u.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x));
-      const lignePj = (n) => `À joindre : ${n.join(", ")}${lpj.length > n.length ? ` et ${lpj.length - n.length} autre${lpj.length - n.length > 1 ? "s" : ""}` : ""}`;
-      const noms = [];
-      for (const x of cand) { if (noms.length === 2) break; if (lignePj([...noms, x]).length <= 90) noms.push(x); }
-      if (noms.length) lignes.push({ cle: "pieces", ico: ICO.questions, texte: lignePj(noms), liens: [] });
+      // Pièces à joindre : leur nombre, la liste exacte se déplie (liste de l'index ici ; la page la remplace par celle du
+      // descriptif, details_dn).
+      const lpj = [...new Set(r.pj || [])];
+      if (lpj.length) lignes.push({ cle: "pieces", ico: ICO.pieces, texte: `${lpj.length} pièce${lpj.length > 1 ? "s" : ""} à joindre`, liste: lpj, liens: [] });
       // Ce que le formulaire va chercher (signal « Données récupérées pour vous » de la ligne sous le titre), puis ce qui peut être prérempli.
       const pre = [...new Set(r.pre || [])], rec = pre.filter((p) => RECUPERE[p]).map((p) => PRE_COURT[p]), autres = pre.filter((p) => !RECUPERE[p] && PRE_COURT[p]).map((p) => PRE_COURT[p]);
       if (rec.length) lignes.push({ cle: "donnees", ico: ICO.rec, texte: `Données récupérées : ${rec.join(", ")}`, liens: [] });
       if (autres.length) lignes.push({ cle: "prerempli", ico: ICO.rec, texte: `Peut être rempli pour vous : ${autres.join(", ")}`, liens: [] });
     }
+    // Fiche service-public : documents à préparer (« À préparer » de la fiche), même ligne que les pièces d'une démarche en ligne.
+    if (r.k === "sp" && (r.docs || []).length) lignes.push({ cle: "pieces", ico: ICO.pieces, texte: `${r.docs.length} document${r.docs.length > 1 ? "s" : ""} à préparer`, liste: r.docs, liens: [] });
     // Accessibilité partielle ou non conforme (Observatoire) : le niveau est dans le « ? » ; ici, seulement le renvoi vers une France services.
     const S = symboles(r, meta);
     if (S.acc && (S.acc.niveau === "pc" || S.acc.niveau === "nc"))
@@ -1054,8 +1053,8 @@
     // Jamais seules : l'accessibilité de la plateforme (ou non connue) et la carte à manipuler, en dernières lignes, et les délais
     // constatés, juste avant, s'il reste de la place. Ce qui ne trouve pas sa place ici va dans le « ? ».
     const fin = [];
-    if (lignes.length && S.acc && (S.acc.niveau === "plateforme" || S.acc.niveau === "inconnue"))
-      fin.push({ cle: "accessibilite", ico: ICO.acc, texte: S.acc.court, titre: S.acc.titre || S.acc.detail, liens: [] });
+    // L'accessibilité (de la démarche ou de la plateforme) est sur la ligne sous le titre (niveau 1, décision du 29 novembre) :
+    // pas ici.
     if (lignes.length && r.crt) fin.push({ cle: "carte", ico: ICO.carte, texte: "Contient une carte à manipuler", titre: CARTE_PHRASE, liens: [] });
     if (lignes.length && S.delais && lignes.length + fin.length < MAX_AVANT)
       lignes.push({ cle: "delais", ico: ICO.delais, texte: "Délais :", liens: [{ texte: "voir les statistiques", url: S.delais.url, titre: NOUVEL_ONGLET }] });
@@ -1091,6 +1090,8 @@
     for (const v of S.vig) det.push({ ico: ICO[v.motif], texte: `${v.texte} (${v.k} retours)`, titre: v.detail });
     if (S.delais && !dansAvant("delais")) det.push({ ico: ICO.delais, texte: "Délais :", lien: { texte: "voir les statistiques", url: S.delais.url, titre: NOUVEL_ONGLET } });
     // Démarche passée en nationale : la ligne affiche l'entité qui la publie (Sirene) ; l'organisme déclaré est rappelé ici.
+    // Démarche déclarée pour plusieurs ministères (« zones » du descriptif) : tous sont nommés.
+    if (r.k === "dn" && (r.z || []).length >= 2) det.push({ ico: ICO.organisme, texte: `Ministères : ${r.z.join(" ; ")}`, organisme: true });
     if (r.k === "dn" && r.on) det.push({ ico: ICO.organisme, texte: `Déclarée par : ${r.oa || r.o}`, titre: `Publiée par ${/^Ministère /.test(r.on) ? "le " + min(r.on) : r.on} (base Sirene), pour toute la France`, organisme: true });
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;

@@ -230,7 +230,10 @@
         if (x.contact) ajouterLien(x.nom || "Contact du service", x.contact, "Démarche Numérique");
         return { lignes: [Moteur.ligneContactHtml({ nom: x.nom || r.o || "Service gestionnaire", site: x.contact, adresse: x.adresse, tel: x.tel, courriel: x.courriel, horaires: x.horaires })],
           pivots: [], src: `Démarche Numérique, page de la démarche (${dateFrCourte(D.date_extraction)})`, dn: true,
-          pt: x.lat !== undefined && x.lat !== "" ? { nom: x.nom || r.o || "Service gestionnaire", lat: +x.lat, lon: +x.lon } : null };
+          pt: x.lat !== undefined && x.lat !== "" ? { nom: x.nom || r.o || "Service gestionnaire", lat: +x.lat, lon: +x.lon } : null,
+          // Une ligne (décision du 29 novembre) : service, téléphone, courriel ; l'adresse et les horaires vont au niveau 3.
+          compact: [x.contact ? `<a href="${esc(x.contact)}" target="_blank" rel="noopener">${esc(x.nom || r.o || "Service gestionnaire")}</a>` : esc(x.nom || r.o || "Service gestionnaire"),
+            x.tel ? `<a href="tel:${esc(x.tel.replace(/[^\d+]/g, ""))}">${esc(x.tel)}</a>` : "", x.courriel ? `<a href="mailto:${esc(x.courriel)}">${esc(x.courriel)}</a>` : ""].filter(Boolean).join(" · ") };
       }
       if (r.k !== "sp") return vide;
       const S = await chargerContactsSp(), l = (S.fiches[r.id] || []).map((i) => S.lieux[i]);
@@ -241,7 +244,9 @@
         const ch = (e.ch || []).map((c) => `<span class="adr">${c[0] ? esc(c[0]) + "&nbsp;: " : ""}${esc(c[1])}${c[2] ? ` <a href="${esc(c[2])}" target="_blank" rel="noopener">${esc(c[2].replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : ""}</span>`).join("");
         return `<li>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.t)}</a>` : esc(e.t)}${ch}</li>`;
       });
-      return { lignes, pivots: [...new Set(l.flatMap((e) => e.pivot || []))], guichet: (l.find((e) => e.pivot) || {}).t || "", src: lignes.length ? `service-public.gouv.fr (DILA), «&nbsp;Où s'adresser&nbsp;» (${dateFrCourte(S.date_export)})` : "" };
+      const compact = l.filter((e) => !e.pivot && !guichets.has(norm(e.t)) && !/^https?:\/\/lannuaire\.service-public\.gouv\.fr\//.test(e.url || ""))
+        .map((e) => (e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.t)}</a>` : esc(e.t))).join(" · ");
+      return { lignes, compact, pivots: [...new Set(l.flatMap((e) => e.pivot || []))], guichet: (l.find((e) => e.pivot) || {}).t || "", src: lignes.length ? `service-public.gouv.fr (DILA), «&nbsp;Où s'adresser&nbsp;» (${dateFrCourte(S.date_export)})` : "" };
     } catch (e) { return vide; }
   }
   let CONTACTS_N = 0;
@@ -405,6 +410,13 @@
     const [d, f] = proches[0], premiere = htmlFS(f, C, d);
     const suivantes = proches.slice(1).map(([d2, f2]) => htmlFS(f2, C, d2)).join("");
     const med = await blocMed(c); if (COMMUNE !== c) return;
+    // « Se faire aider » (Avant de commencer) porte la France services la plus proche ; « Où aller » ne la répète pas
+    // (décision du 29 novembre). Sans cette ligne (pas de bloc « Avant de commencer »), « Où aller » la garde.
+    const aides = document.querySelectorAll("li.aide-dem");
+    if (aides.length) {
+      aides.forEach((li) => { li.innerHTML = `${ICO_HTML("map-pin")}<span>Se faire aider&nbsp;: <a href="${esc(f[C.fiche] || carte(f[C.lat], f[C.lon]))}" target="_blank" rel="noopener">${esc(f[C.nom])}</a> (${d.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}&nbsp;km)</span>`; });
+      el.className = ""; el.innerHTML = med; majOu(); return;
+    }
     if (enLigne) {
       el.innerHTML = `<details><summary><b>Besoin d'aide pour faire la démarche&nbsp;?</b> La France services la plus proche&nbsp;: ${esc(f[C.nom])}, à ${d.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km.</summary>${premiere}${suivantes}${src}${med}</details>`;
     } else {
@@ -529,6 +541,7 @@
   // démarche (a), et « Voir sur la carte » quand son adresse est géocodée. Page FORM : carte dans le bloc (le service, et,
   // si la commune est connue, la commune et ses France services). Version avec assistant : lien profond vers la page FORM.
   const CARTES_DEM = new Map();
+  const ICO_HTML = (id) => `<svg class="ico" aria-hidden="true" focusable="false"><use href="#ti-${id}"/></svg>`;
   async function dessinerDans(div, pts, c) {
     let L; try { L = await chargerLeaflet(); } catch (e) { div.textContent = "Carte indisponible."; return; }
     if (CARTES_DEM.has(div)) { CARTES_DEM.get(div).remove(); }
@@ -541,6 +554,56 @@
     const b = [...(c ? [[c.lat, c.lon]] : []), ...pts.map((p) => [p.lat, p.lon])];
     if (b.length === 1) m.setView(b[0], 15); else m.fitBounds(L.latLngBounds(b), { padding: [24, 24], maxZoom: 15 });
   }
+  // ---------- Niveau 2 (« Avant de commencer ») : durée de remplissage, public visé, liens déclarés (cadre juridique, DPO,
+  // notice, site), liste exacte des pièces, description complète. details_dn/<nn>.json (Démarche Numérique) et
+  // details_sp.json (références juridiques des fiches) ; rien d'affiché quand la donnée manque (règle des niveaux).
+  const chargerDetailsDn = (k) => memo("ddn|" + k, () => json(DATA + "details_dn/" + k + ".json"));
+  const chargerDetailsSp = () => memo("dsp", () => json(DATA + "details_sp.json"));
+  const PUBLIC_CAT = { particulier: "particuliers", entreprise: "entreprises", collectivite: "collectivités", association: "associations", mixte: "particuliers et personnes morales", personne_morale: "personnes morales" };
+  async function detailsDe(r) {
+    try {
+      if (r.k === "dn" && /^DN-\d+$/.test(r.id)) {
+        const D = await chargerDetailsDn(String(+r.id.slice(3) % 100).padStart(2, "0")), v = D.demarches[r.id];
+        return v ? Object.fromEntries(D.champs.map((k, i) => [k, v[i]])) : null;
+      }
+      if (r.k === "sp") { const S = await chargerDetailsSp(); return { cadre: (S.cadre[r.id] || [])[0] || "" }; }
+    } catch (e) { /* rien */ }
+    return null;
+  }
+  const premierePhrase = (t) => { const m = /^([\s\S]{10,160}?[.!?])(\s|$)/.exec((t || "").trim()); const x = m ? m[1] : (t || "").trim(); return x.length > 160 ? x.slice(0, 160).replace(/\s+\S*$/, "") + "…" : x; };
+  const lienL = (ic, texte, url, titre) => `<a href="${esc(url)}"${/^mailto:/.test(url) ? "" : ` target="_blank" rel="noopener"`}${titre ? ` title="${esc(titre)}"` : ""}>${ICO_HTML(ic)}${esc(texte)}</a>`;
+  async function remplirDetails() {
+    for (const li of document.querySelectorAll("li.duree-dem[data-id]")) {
+      const i = IX.byId.get(li.dataset.id), r = i === undefined ? null : IX.recs[i]; if (!r) continue;
+      const d = await detailsDe(r) || {}, bloc = li.closest("ul");
+      li.innerHTML = d.duree_min ? `${ICO_HTML("stopwatch")}<span title="${d.duree_source === "page" ? "Durée affichée par la page de la démarche" : "Durée calculée selon la règle de la plateforme"}">Remplissage&nbsp;: environ ${esc(String(d.duree_min))}&nbsp;min</span>` : "";
+      const cible = premierePhrase(d.cible) || (r.k === "dn" ? PUBLIC_CAT[r.cat] || "" : (r.aud || "").toLowerCase());
+      const lc = bloc.querySelector("li.cible-dem"); if (lc) lc.innerHTML = cible ? `${ICO_HTML("users")}<span>Pour&nbsp;: ${esc(cible)}</span>` : "";
+      const liens = [d.cadre ? lienL("scale", "Cadre juridique", d.cadre) : "", d.dpo ? lienL("lock", "DPO", d.dpo, /^mailto:/.test(d.dpo) ? d.dpo.slice(7) : "") : "",
+        d.notice ? lienL("file-info", "Guide de la démarche", d.notice) : "", d.site ? lienL("world", (d.site.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]), d.site) : ""].filter(Boolean);
+      const ll = bloc.querySelector("li.liens-dem"); if (ll) ll.innerHTML = liens.length ? `<span class="liens-l">${liens.join("")}</span>` : "";
+      // Liste exacte des pièces (descriptif) à la place de celle de l'index.
+      const lp = bloc.querySelector("li.pieces-dem");
+      if (lp && (d.pieces || []).length) { lp.querySelector("details ul").innerHTML = d.pieces.map((x) => `<li>${esc(x)}</li>`).join("");
+        lp.querySelector("summary span").textContent = `${d.pieces.length} pièce${d.pieces.length > 1 ? "s" : ""} à joindre`;
+        // Le titre du bloc (nombre de l'index, limité à 8) prend le nombre exact.
+        const su = li.closest("details.avant") && li.closest("details.avant").querySelector(":scope > summary");
+        if (su) su.textContent = su.textContent.replace(/\d+\u00a0pièces?/, `${d.pieces.length}\u00a0pièce${d.pieces.length > 1 ? "s" : ""}`); }
+    }
+    // Bloc créé masqué faute de ligne du moteur : affiché s'il a reçu au moins une ligne.
+    document.querySelectorAll("details.avant[data-vide]").forEach((d) => { d.hidden = ![...d.querySelectorAll(":scope > ul > li")].some((li) => li.innerHTML.trim()); });
+    // Description complète de la démarche, à l'ouverture (Démarche Numérique).
+    document.querySelectorAll("details.desc[data-id]").forEach((dd) => {
+      if (dd.dataset.branche) return; dd.dataset.branche = "1";
+      // Repli : le titre reste cliquable (« Réduire » une fois ouvert) ; un clic sur le texte déplié le referme aussi.
+      dd.querySelector(".desc-txt").addEventListener("click", () => { dd.open = false; });
+      dd.addEventListener("toggle", async () => {
+        if (!dd.open || dd.dataset.plein) return;
+        const i = IX.byId.get(dd.dataset.id), r = i === undefined ? null : IX.recs[i]; if (!r || r.k !== "dn") return;
+        const d = await detailsDe(r); if (d && d.description) { dd.querySelector(".desc-txt").textContent = d.description; dd.dataset.plein = "1"; }
+      });
+    });
+  }
   let BLOCS_N = 0;
   async function remplirContactsDemarches() {
     const n = ++BLOCS_N; BLOCS_PRETS = false;
@@ -549,7 +612,7 @@
       const i = IX.byId.get(el.dataset.id), r = i === undefined ? null : IX.recs[i]; if (!r) continue;
       const A = await contactsPublies(r); if (n !== BLOCS_N) return;
       if (!A.lignes.length) { el.innerHTML = ""; continue; }
-      let h = `<ul>${A.lignes.join("")}</ul>`;
+      let h = `<p class="contact-l">${ICO_HTML("building")}<span>${A.compact || A.lignes.join("")}</span></p>`;
       if (SANS_API && (A.pt || COMMUNE)) h += `<a class="voir-carte" href="${esc(REPERTOIRE)}" target="_blank" rel="noopener" data-carte-id="${esc(r.id)}">Voir sur la carte<span class="sr-only"> (nouvel onglet)</span></a>`;
       else if (!SANS_API && A.pt) h += `<button type="button" class="voir-carte" aria-expanded="false">Voir sur la carte</button><div class="carte-dem" hidden><div class="carte-map" role="img" aria-label="${esc("Carte : " + A.pt.nom)}"></div>`
         + `<p class="ou-src">Fond&nbsp;: Plan IGN (Géoplateforme) · adresse publiée sur Démarche Numérique, géocodée par la Géoplateforme · <a href="${esc((window.FORM_COMMENT_URL || "trouver-sa-demarche-comment.html") + "#lieux")}">Notes</a></p></div>`;
@@ -689,7 +752,7 @@
   function decorer() {
     if (typeof IX === "undefined" || !IX || !reponseAffichee()) return;
     pastille(); carteOu();
-    serviceLocal($("ou-service"), COMMUNE); ccas($("ccas-ou")); franceServices($("fs-aide")); majOu(); contactsUtiles(); remplirContactsDemarches();
+    serviceLocal($("ou-service"), COMMUNE); ccas($("ccas-ou")); franceServices($("fs-aide")); majOu(); contactsUtiles(); remplirContactsDemarches(); remplirDetails();
     if (window.majCherche) window.majCherche();
   }
   const afficher = afficherResultats;
