@@ -1090,6 +1090,8 @@
     for (const v of S.vig) det.push({ ico: ICO[v.motif], texte: `${v.texte} (${v.k} retours)`, titre: v.detail });
     if (S.delais && !dansAvant("delais")) det.push({ ico: ICO.delais, texte: "Délais :", lien: { texte: "voir les statistiques", url: S.delais.url, titre: NOUVEL_ONGLET } });
     // Démarche passée en nationale : la ligne affiche l'entité qui la publie (Sirene) ; l'organisme déclaré est rappelé ici.
+    // Démarche déclarée pour plusieurs ministères (« zones » du descriptif) : tous sont nommés.
+    if (r.k === "dn" && (r.z || []).length >= 2) det.push({ ico: ICO.organisme, texte: `Ministères : ${r.z.join(" ; ")}`, organisme: true });
     if (r.k === "dn" && r.on) det.push({ ico: ICO.organisme, texte: `Déclarée par : ${r.oa || r.o}`, titre: `Publiée par ${/^Ministère /.test(r.on) ? "le " + min(r.on) : r.on} (base Sirene), pour toute la France`, organisme: true });
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;

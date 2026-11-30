@@ -595,6 +595,8 @@
     // Description complète de la démarche, à l'ouverture (Démarche Numérique).
     document.querySelectorAll("details.desc[data-id]").forEach((dd) => {
       if (dd.dataset.branche) return; dd.dataset.branche = "1";
+      // Repli : le titre reste cliquable (« Réduire » une fois ouvert) ; un clic sur le texte déplié le referme aussi.
+      dd.querySelector(".desc-txt").addEventListener("click", () => { dd.open = false; });
       dd.addEventListener("toggle", async () => {
         if (!dd.open || dd.dataset.plein) return;
         const i = IX.byId.get(dd.dataset.id), r = i === undefined ? null : IX.recs[i]; if (!r || r.k !== "dn") return;

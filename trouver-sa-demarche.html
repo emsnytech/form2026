@@ -198,7 +198,7 @@ input#cp,input#p-cp,.cp-res{font:inherit;font-size:15px;min-height:44px;padding:
 .contacts h2{font-size:17px;margin:0 0 6px}.contacts ul{list-style:none;margin:0;padding:0}.contacts li{padding:8px 0;border-top:1px solid var(--line)}.contacts li:first-child{border-top:0}
 .contacts .adr{display:block;color:var(--muted);font-size:15px}
 .limite-l1{font-weight:600;color:var(--ink)}.acc-pl{color:var(--sym)}
-details.desc{font-size:15px;color:var(--muted);margin:0}details.desc>summary{cursor:pointer;list-style-position:inside}details.desc[open]>summary{display:none}
+details.desc{font-size:15px;color:var(--muted);margin:0}details.desc>summary{cursor:pointer;list-style-position:inside}details.desc .desc-r{display:none}details.desc[open] .desc-1{display:none}details.desc[open] .desc-r{display:inline;text-decoration:underline}
 details.desc .desc-txt{white-space:pre-line;color:var(--ink)}p.desc{font-size:15px;color:var(--muted);margin:0}
 .avant li.duree-dem:empty,.avant li.cible-dem:empty,.avant li.aide-dem:empty,.avant li.liens-dem:empty{display:none}
 .avant li.pieces-dem{display:block;margin:6px 0}.avant li.pieces-dem details{margin:0}.avant li.pieces-dem summary{display:flex;gap:6px;align-items:flex-start;cursor:pointer;list-style:none}
@@ -1458,6 +1458,8 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     for (const v of S.vig) det.push({ ico: ICO[v.motif], texte: `${v.texte} (${v.k} retours)`, titre: v.detail });
     if (S.delais && !dansAvant("delais")) det.push({ ico: ICO.delais, texte: "Délais :", lien: { texte: "voir les statistiques", url: S.delais.url, titre: NOUVEL_ONGLET } });
     // Démarche passée en nationale : la ligne affiche l'entité qui la publie (Sirene) ; l'organisme déclaré est rappelé ici.
+    // Démarche déclarée pour plusieurs ministères (« zones » du descriptif) : tous sont nommés.
+    if (r.k === "dn" && (r.z || []).length >= 2) det.push({ ico: ICO.organisme, texte: `Ministères : ${r.z.join(" ; ")}`, organisme: true });
     if (r.k === "dn" && r.on) det.push({ ico: ICO.organisme, texte: `Déclarée par : ${r.oa || r.o}`, titre: `Publiée par ${/^Ministère /.test(r.on) ? "le " + min(r.on) : r.on} (base Sirene), pour toute la France`, organisme: true });
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
@@ -1681,7 +1683,9 @@ let NUM_SYMB = 0;
 // source : texte après les façons de faire (« service-public.gouv.fr », « Préfecture … · Démarche Numérique ») ;
 // sans façon de faire connue, repli : la ligne d'avant (texte « sans »).
 // Nom d'organisme affiché : en casse normale s'il est écrit tout en capitales dans l'export (clé « oa » de l'index).
-const nomOrg = (r) => r.on || r.oa || r.o || "";  // on : entité qui publie une démarche passée en nationale (Sirene)
+// on : entité qui publie une démarche passée en nationale (Sirene) ; z : ministères déclarés, quand il y en a plusieurs
+// (le nombre sur la ligne, la liste en infobulle et dans le « ? »).
+const nomOrg = (r) => ((r.z || []).length >= 2 ? `${r.z.length} ministères` : r.on || r.oa || r.o || "");
 function ligneSymboles(r, source, sans, site, avant = true) {
   const S = Moteur.symboles(r, META || {});
   if (!S.voies.length) return { ligne: esc(sans), detail: "" };
@@ -1719,7 +1723,7 @@ function ligneSymboles(r, source, sans, site, avant = true) {
       const pieces = source.split(" · "), dernier = pieces.length > 1 ? pieces.pop() : "", sepH = `<span class="sep" aria-hidden="true">·</span> `;
       const srcUnits = pieces.map((x, i) => {
         const fin = i === pieces.length - 1 && dernier ? ` <span class="src-fin">${sepH}${esc(dernier)}</span>` : "";
-        return x && x === org ? `<span class="u u-org">${sepH}<span class="org-nom" title="${esc(x)}">${esc(x)}</span>${fin}</span>` : u(`${sepH}${esc(x)}${fin}`);
+        return x && x === org ? `<span class="u u-org">${sepH}<span class="org-nom" title="${esc((r.z || []).length >= 2 ? r.z.join(" ; ") : x)}">${esc(x)}</span>${fin}</span>` : u(`${sepH}${esc(x)}${fin}`);
       });
       const units = [...modes, ...simp, ...srcUnits, ...sig];
       const q = `<button type="button" class="symb-q" aria-label="Que signifient ces symboles ?" aria-expanded="false" aria-controls="${id}">?</button>`;
@@ -1753,7 +1757,7 @@ function descDem(r) {
   if (!d || n(d).startsWith(n(r.t))) return "";
   const m = /^([\s\S]{20,220}?[.!?])(\s|$)/.exec(d), premiere = m ? m[1] : d.length > 200 ? d.slice(0, 200).replace(/\s+\S*$/, "") + "…" : d;
   return d.length > premiere.length + 1 || r.k === "dn"
-    ? `<details class="desc" data-id="${esc(r.id)}"><summary>${esc(premiere)}</summary><div class="desc-txt">${esc(d)}</div></details>` : `<p class="desc">${esc(premiere)}</p>`;
+    ? `<details class="desc" data-id="${esc(r.id)}"><summary><span class="desc-1">${esc(premiere)}</span><span class="desc-r">Réduire</span></summary><div class="desc-txt">${esc(d)}</div></details>` : `<p class="desc">${esc(premiere)}</p>`;
 }
 function carteDemarche(r) {
   const el = $("carte-demarche"); if (!r) { el.hidden = true; return; }
@@ -2838,6 +2842,8 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     // Description complète de la démarche, à l'ouverture (Démarche Numérique).
     document.querySelectorAll("details.desc[data-id]").forEach((dd) => {
       if (dd.dataset.branche) return; dd.dataset.branche = "1";
+      // Repli : le titre reste cliquable (« Réduire » une fois ouvert) ; un clic sur le texte déplié le referme aussi.
+      dd.querySelector(".desc-txt").addEventListener("click", () => { dd.open = false; });
       dd.addEventListener("toggle", async () => {
         if (!dd.open || dd.dataset.plein) return;
         const i = IX.byId.get(dd.dataset.id), r = i === undefined ? null : IX.recs[i]; if (!r || r.k !== "dn") return;

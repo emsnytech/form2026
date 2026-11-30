@@ -241,7 +241,7 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   verifie('U3 même information, autre formulation : ni vigilance dans « Avant de commencer », ni données récupérées aux deux endroits', !rep.length, rep.slice(0,3).map(r=>r.id).join(' '));
   const m69=B('DN-69348'), d69=M.detailSymboles(m69,META).map(d=>d.texte).join(' ');
   verifie('O1 médaille passée en nationale : « Ministère de l\'Intérieur » (Sirene, SIRET 11001401600015) affiché, l\'organisme déclaré dans le « ? » ; aucune autre démarche n\'a ce nom de remplacement',
-    m69.on==="Ministère de l'Intérieur"&&/nomOrg = \(r\) => r\.on \|\| r\.oa \|\| r\.o/.test(gab)&&/Déclarée par : Préfecture, sous-préfecture, DDETSPP, DRIEETS/.test(d69)&&ix.recs.filter(r=>r.on).every(r=>r.po==='nat'), ix.recs.filter(r=>r.on).map(r=>r.id).join(' '));
+    m69.on==="Ministère de l'Intérieur"&&/nomOrg = \(r\) => \(\(r\.z \|\| \[\]\)\.length >= 2 \? `\$\{r\.z\.length\} ministères` : r\.on \|\| r\.oa \|\| r\.o/.test(gab)&&/Déclarée par : Préfecture, sous-préfecture, DDETSPP, DRIEETS/.test(d69)&&ix.recs.filter(r=>r.on).every(r=>r.po==='nat'), ix.recs.filter(r=>r.on).map(r=>r.id).join(' '));
   verifie('Z3 « Accessibilité non connue » n\'est pas dans la ligne de la carte (seulement dans le détail)', /S\.acc\.niveau === "inconnue" \? \[\]/.test(gab));
   // Sobriété (consigne du 25/11) : une ligne = un symbole et quelques mots, sans explication ni mention promotionnelle.
   const texteLigne=(l)=>(l.texte||'')+[...(l.liens||[]),...(l.lien?[l.lien]:[])].map(x=>' '+x.texte+(x.apres?' '+x.apres:'')).join('');
@@ -604,6 +604,15 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
     fich.length===100&&tous.length>12000&&!siteDN.length&&!dpoNu.length&&tous.every(x=>x.duree_min===null||Number.isInteger(x.duree_min))
     &&/filter\(\(s\) => s\.cle !== "rec"\)/.test(page)&&/const sig = acc$/m.test(page)&&/li class="duree-dem"/.test(page)&&/li class="pieces-dem"/.test(page)&&/li class="liens-dem"/.test(page)&&/descDem\(r\)/.test(page)
     &&/ti-scale/.test(page)&&/ti-lock/.test(page)&&/ti-world/.test(page)&&/ti-paperclip/.test(page)&&/compact:/.test(ou)&&/const aides = document\.querySelectorAll\("li\.aide-dem"\)/.test(ou), tous.length+' démarches ; sites DN : '+siteDN.length+' ; DPO sans lien : '+dpoNu.length); }
+// Démarche déclarée pour plusieurs ministères (« zones » du descriptif) : le nombre sur la ligne, la liste dans le « ? » (consigne du 30 novembre).
+{ const META=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','index_meta.json'),'utf8')), B=(i)=>{const k=ix.byId.get(i);return k===undefined?null:ix.recs[k];};
+  const t=B('DN-161645'), D=M.detailSymboles(t,META).map(d=>d.texte).join(' | '), un=ix.recs.filter(r=>r.k==='dn'&&!r.z).length;
+  verifie('OM1 « Aide pour les petites entreprises… » (DN-161645) : deux ministères déclarés (Économie, Intérieur), nommés dans le « ? » ; une démarche à un seul ministère reste inchangée',
+    (t.z||[]).length===2&&/Économie/.test(t.z[0])&&/Intérieur/.test(t.z[1])&&/Ministères : Ministère de l’Économie[^|]*; Ministère de l’Intérieur/.test(D)&&un>11000&&ix.recs.every(r=>!r.z||r.z.length>=2), D); }
+// Repli de la description : il se referme (titre « Réduire » une fois ouvert, clic sur le texte) — consigne du 30 novembre.
+{ const page=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8'), ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8');
+  verifie('DS1 description dépliée : le titre reste visible (« Réduire ») et un clic sur le texte la referme',
+    !/details\.desc\[open\]>summary\{display:none\}/.test(page)&&/class="desc-r">Réduire</.test(page)&&/details\.desc\[open\] \.desc-r\{display:inline/.test(page)&&/querySelector\("\.desc-txt"\)\.addEventListener\("click", \(\) => \{ dd\.open = false; \}\)/.test(ou), ''); }
 // Cas signalés par l'éditeur (29 novembre) : titre saisi en entier ; territoire du titre, pas l'adresse de l'organisme.
 { const G="Intempéries 30 septembre et 1er octobre 2026 dans le Gard - Demande d'indemnisation des dégâts subis par les collectivités territoriales et leurs groupements";
   const T="Aide pour les petites entreprises les plus affectées par les dommages subis lors des troubles urbains intervenus en marge des manifestations ayant eu lieu entre le 17 octobre et le 19 novembre 2026";
