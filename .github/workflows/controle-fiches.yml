@@ -36,5 +36,5 @@ jobs:
         run: python3 scripts/assistant/test_selections.py
       - name: La chaîne de mise à jour (manifeste des sources, seuils, comparaison) est cohérente
         run: python3 scripts/test_maj.py
-      - name: Version avec assistant (artefact claude.ai) : les liens vers le site FORM s'ouvrent dans un nouvel onglet
+      - name: "Version avec assistant (artefact claude.ai) : les liens vers le site FORM s'ouvrent dans un nouvel onglet"
         run: python3 scripts/assistant/test_version_ia.py
