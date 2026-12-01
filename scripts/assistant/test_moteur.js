@@ -458,7 +458,7 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
     !part.length&&!M.casParticulierTitre(R.find(r=>r.id==='SP-R56736'),'carte grise véhicule agricole')&&M.casParticulierTitre(R.find(r=>r.id==='SP-R56736'),'carte grise'), part.map(x=>x[0]).join(' | ')||'aucune');
   const page=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8'), ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8');
   verifie('Q4 « Aussi pour vous » écarte une fiche mineur (ou majeur) inadaptée ; « Vos démarches » ne demande le code postal que si une ligne a besoin d\'un lieu',
-    /&& !Moteur\.ageInadapte\(f, q\);/.test(page)&&/window\.BESOINS_SANS_LIEU = !window\.CARTES_TETE\.length;/.test(page)&&/if \(!L && window\.BESOINS_SANS_LIEU\) return;/.test(ou)&&/\|\| window\.BESOINS_SANS_LIEU\) \{ majOu\(\); return; \}/.test(ou)
+    /&& !Moteur\.ageInadapte\(f, q\);/.test(page)&&/window\.BESOINS_SANS_LIEU = !window\.CARTES_TETE\.length;/.test(page)&&/if \(!L && window\.BESOINS_SANS_LIEU\) return;/.test(ou)&&/sansLieu: !!window\.BESOINS_SANS_LIEU \}\)\) \{ majOu\(\); return; \}/.test(ou)
     &&M.ageInadapte(R.find(r=>r.id==='SP-F1153'),"carte d'identité perdue")); }
 // Suite du classement : organisme ou régime, métier, situation d'exception, démarche locale après la fiche nationale ;
 // racines ambiguës ; « procuration » et « décès » seuls.
@@ -553,13 +553,45 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   verifie('CL3 carte : bouton « Voir sur la carte » à la fin de « Contacts utiles » dès qu\'une commune est connue ; le code postal demandé à un seul endroit, sous la question (aussi quand le département est connu) ; Leaflet de cdnjs avec SRI, Plan IGN puis OpenStreetMap ; lieux RDV jamais affichés ; points-justice pénitentiaires écartés',
     /id="contacts-carte"/.test(ou)&&/>Voir sur la carte<\/button>/.test(ou)&&/aria-expanded="false"/.test(ou)&&!/cp-carte/.test(ou)&&/if \(!COMMUNE\) \{ b\.hidden = true; slot\.innerHTML = ""; return; \}/.test(ou)&&/CHAMP_CP\("votre commune&nbsp;:"\)/.test(ou)&&/integrity = SRI\.js/.test(ou)&&/PLANIGNV2/.test(ou)&&/tile\.openstreetmap\.org/.test(ou)&&!/lieux_map_data|rdv_lieux/.test(ou)&&/p\[ée\]nitentiaire/.test(ou), '');
   const page=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8');
-  verifie('CL4 version avec assistant : pas de carte ; « Voir sur la carte » ouvre la page FORM dans un nouvel onglet, lien profond écrit en entier dans href dès l\'affichage (pas au clic : l\'hôte peut lire href avant l\'écouteur), réécrit à chaque changement d\'état et juste avant le clic, avec le seul numéro de démarche et le code commune (#d=…&c=…), jamais « #d= » vide ni bouton sans démarche ; la page FORM le lit une fois l\'index prêt et ouvre la carte du bloc de la démarche, à défaut celle de « Contacts utiles »',
-    /if \(SANS_API\) \{/.test(ou)&&/const lienCarte = \(id\) => !id \? REPERTOIRE : REPERTOIRE \+ "#d=" \+ encodeURIComponent\(id\) \+ \(COMMUNE && COMMUNE\.code \? "&c=" \+ encodeURIComponent\(COMMUNE\.code\) : ""\)/.test(ou)
+  verifie('CL4 version avec assistant : pas de carte ; « Voir sur la carte » ouvre la page FORM dans un nouvel onglet, lien profond écrit en entier dans href dès l\'affichage (pas au clic : l\'hôte peut lire href avant l\'écouteur), réécrit à chaque changement d\'état et juste avant le clic, avec le seul numéro de démarche, le code commune et, s\'il est connu, le code postal saisi (#d=…&c=…&cp=…), jamais « #d= » vide ni bouton sans démarche ; la page FORM le lit une fois l\'index prêt et ouvre la carte du bloc de la démarche, à défaut celle de « Contacts utiles »',
+    /if \(SANS_API\) \{/.test(ou)&&/const lienCarte = \(id\) => !id \? REPERTOIRE : REPERTOIRE \+ "#d=" \+ encodeURIComponent\(id\) \+ \(COMMUNE && COMMUNE\.code \? "&c=" \+ encodeURIComponent\(COMMUNE\.code\) \+ \(\/\^\\d\{5\}\$\/\.test\(CP\) \? "&cp=" \+ CP : ""\) : ""\)/.test(ou)
     &&/id="voir-carte" href="\$\{esc\(lienCarte\(TETE\.id\)\)\}"/.test(ou)&&/if \(!TETE\) \{ slot\.innerHTML = ""; return; \}/.test(ou)&&/\["pointerdown", "focus", "mouseover", "click"\]/.test(ou)
     &&/majLiensCarte\(\);\s*return;/.test(ou)&&/window\.LIEU_CONNU = c \? `\$\{c\.nom\} \(\$\{c\.dep\}\)` : ""; majLiensCarte\(\);/.test(ou)&&!/href="\$\{esc\(REPERTOIRE\)\}"/.test(ou)
-    &&(()=>{ const vm=require('vm'), cx={REPERTOIRE:'https://x/p.html',encodeURIComponent,COMMUNE:null}; const f=vm.runInNewContext(ou.match(/const lienCarte = (\(id\) => [^;]+);/)[1],cx);
-       const a=f('SP-F2882'); cx.COMMUNE={code:'44109'}; const b=f('DN-161645'); return a==='https://x/p.html#d=SP-F2882'&&b==='https://x/p.html#d=DN-161645&c=44109'&&f('')==='https://x/p.html'&&f(undefined)==='https://x/p.html'; })()
+    &&(()=>{ const vm=require('vm'), cx={REPERTOIRE:'https://x/p.html',encodeURIComponent,COMMUNE:null,CP:''}; const f=vm.runInNewContext(ou.match(/const lienCarte = (\(id\) => [^;]+);/)[1],cx);
+       const a=f('SP-F2882'); cx.COMMUNE={code:'44109'}; const b=f('DN-161645'); cx.CP='44000'; const c=f('DN-161645'); cx.COMMUNE=null; const d=f('DN-161645');
+       // Cohérence avec ouvrirLienProfond : le motif de la page FORM relit chaque adresse produite.
+       const mo=new RegExp(ou.match(/const m = \/(\^#d=.+?\$)\/\.exec\(location\.hash/)[1]);
+       return a==='https://x/p.html#d=SP-F2882'&&b==='https://x/p.html#d=DN-161645&c=44109'&&c==='https://x/p.html#d=DN-161645&c=44109&cp=44000'&&d==='https://x/p.html#d=DN-161645'
+         &&f('')==='https://x/p.html'&&f(undefined)==='https://x/p.html'&&[a,b,c,d].every(u=>mo.test(u.slice(u.indexOf('#'))))&&mo.exec('#d=DN-1&c=44109&cp=44000')[3]==='44000'&&!mo.test('#d=DN-1&cp=44000'); })()
     &&/\^#d=\(\(\?:DN\|SP\)-\[A-Z\]\?\\d\+\)\(\?:&c=/.test(ou)&&/window\.ouvrirLienProfond\(\)/.test(page)&&/OUVRIR_CARTE = true;/.test(ou)&&/if \(OUVRIR_CARTE && b0\)/.test(ou), '');
+  // France services (consigne du 1er décembre 2026) : choisirFS, plafonner, inviterFS, évalués sur les vraies données.
+  { const vm=require('vm'), src=ou.slice(ou.indexOf('const LISTE_FS'), ou.indexOf('\n', ou.indexOf('const inviterFS')));
+    const cx={}; vm.runInNewContext(src+'\n;this.F={choisirFS,plafonner,inviterFS,LISTE_FS,CARTE_FS,CARTE_POINTS};', cx); const F=cx.F;
+    const FSD=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','france_services.json'),'utf8')), C=Object.fromEntries(FSD.champs.map((k,i)=>[k,i]));
+    const km=(a,b,c,d)=>{ const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2; return 2*R*Math.asin(Math.sqrt(x)); };
+    const NICE={nom:'Nice',code:'06088',lat:43.7031,lon:7.2661}, nom=(x)=>x[1][C.nom];
+    const sans=F.choisirFS(FSD.structures,C,NICE,'',km), avec=F.choisirFS(FSD.structures,C,NICE,'06000',km);
+    const de06000=FSD.structures.filter(f=>f[C.code_postal]==='06000');
+    verifie('FS1 code postal saisi (Nice, 06000) : ses 3 France services en tête de la liste, les fixes avant le bus', avec.liste.length===3&&avec.liste.every(x=>x[1][C.code_postal]==='06000')
+      &&!/itin|bus/i.test(avec.liste[0][1][C.format])&&/bus/i.test(avec.liste[2][1][C.format]), avec.liste.map(nom).join(' | '));
+    verifie('FS2 sans code postal : les 3 plus proches du centre (comportement d\'avant)', sans.liste.length===3&&sans.liste.every((x,i,l)=>!i||l[i-1][0]<=x[0])
+      &&sans.liste.map(nom).join('|')!==avec.liste.map(nom).join('|'), sans.liste.map(nom).join(' | '));
+    verifie('FS3 carte : jusqu\'à 5 France services, celles de la liste d\'abord, sans doublon', avec.carte.length===5&&avec.carte.slice(0,3).every((x,i)=>x===avec.liste[i])&&new Set(avec.carte.map(nom)).size===5);
+    verifie(`FS4 commune bien dotée : ${avec.commune.length} France services à Nice (≥ 4 : « N France services dans votre commune », liste complète à déplier, au plus 8)`, avec.commune.length===8
+      &&/\$\{nc\} France services dans votre commune · voir toutes/.test(ou)&&/choix\.commune\.slice\(0, TOUTES_FS\)/.test(ou)&&/TOUTES_FS = 8/.test(ou));
+    const pts=[{nom:'service',lat:1,lon:1},{nom:'ccas',lat:1,lon:1},...avec.carte.map(([d,f],i)=>({nom:f[C.nom],lat:1,lon:1,fs:true,liste:i<3,d}))];
+    const pl=F.plafonner(pts);
+    verifie('FS5 plus de 6 points : les France services hors liste les plus éloignées partent d\'abord ; la liste reste', pl.length===6&&pl.filter(p=>p.liste).length===3&&!pl.includes(pts[pts.length-1]), pl.map(p=>p.nom).join(' | '));
+    verifie('FS6 invitation à préciser la commune : particulier et entreprise oui ; collectivité, association, titre d\'identité, besoins sans lieu non',
+      F.inviterFS({pub:''})&&F.inviterFS({pub:'entreprise'})&&!F.inviterFS({pub:'collectivite'})&&!F.inviterFS({pub:'association'})&&!F.inviterFS({pub:'',identite:true})&&!F.inviterFS({pub:'',sansLieu:true}));
+    verifie('FS7 invitation sans commune : discrète pour une démarche en ligne (fs-pied), encadrée sinon ; page FORM : le champ code postal existant (un seul), version avec assistant : la commune dans la question',
+      /el\.innerHTML = enLigne \? `<p class="fs-invite">\$\{invite\}<\/p>`/.test(ou)&&/\$\("cp-res"\) \? ` <button type="button" class="lien" id="fs-vers-cp">Saisir mon code postal<\/button>` : ` \$\{CHAMP_CP\("code postal&nbsp;:"\)\}`/.test(ou)
+      &&/Indiquez votre commune dans votre question \(par exemple «&nbsp;… à Tours&nbsp;»\) pour voir les France services les plus proches\./.test(ou));
+    verifie('FS8 carte : légende (service, France services, itinérante, médiation) en texte, mêmes couleurs que les marqueurs ; itinérante en pointillés et dite dans l\'info-bulle ; distance à vol d\'oiseau',
+      /function legende\(pts\)/.test(ou)&&/aria-label="Légende de la carte"/.test(ou)&&/\$\("carte-lieux-src"\)\.innerHTML = legende\(pts\) \+ `Distance à vol d'oiseau/.test(ou)&&/dashArray: p\.itin \? "3 3" : null/.test(ou)
+      &&/ — structure itinérante/.test(ou)&&(ou.match(/styleMarqueur\(p\)\)\.bindTooltip\(bulle\(p\)\)/g)||[]).length===2&&/\.legende \.pt-itin\{border-style:dashed/.test(page));
+    verifie('FS9 code postal saisi gardé en mémoire (jamais dans l\'adresse de la page), effacé quand la commune vient d\'ailleurs',
+      /COMMUNE = c; CP = c \? cpSaisi : "";/.test(ou)&&/poser\(l\[0\], false, v\)/.test(ou)&&/COMMUNE = null; CP = "";/.test(ou)&&!/history\.(push|replace)State[^;]*CP/.test(ou)); }
   // Contacts utiles : (a) contact publié pour la démarche, (b) guichet de l'Annuaire, (c) lien vers l'Annuaire en dernier recours.
   const SP=JSON.parse(fs.readFileSync(path.join(D,'contacts_sp.json'),'utf8')), dnf=fs.readdirSync(path.join(D,'contacts_dn')).filter(f=>/^\d\d\.json$/.test(f));
   const CD=JSON.parse(fs.readFileSync(path.join(D,'contacts_dn',String(161645%20).padStart(2,'0')+'.json'),'utf8')), tu=CD.demarches['DN-161645'], CK=Object.fromEntries(CD.champs.map((k,i)=>[k,i]));

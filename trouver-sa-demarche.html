@@ -214,6 +214,12 @@ details.desc .desc-txt{white-space:pre-line;color:var(--ink)}p.desc{font-size:15
 .voir-carte{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--accent);border-radius:10px;color:var(--accent);background:transparent;font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
 .voir-carte:hover{color:var(--accent-fonce);border-color:var(--accent-fonce)}
 .carte-lieux{margin:4px 0 12px}
+.legende{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 4px;padding:0;font-size:13px;color:var(--muted)}
+.legende li{display:inline-flex;align-items:center;gap:6px}
+.legende .pt{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #0b5d52;background:#0b5d52}
+.legende .pt-fs{border-color:#1f4d7a;background:#1f4d7a}.legende .pt-itin{border-style:dashed;background:transparent}
+.legende .pt-med{border-color:#6b3fa0;background:#6b3fa0}
+.fs-invite{margin:4px 0}.fs-pied .fs-invite{font-size:14px;color:var(--muted)}.fs-toutes summary{cursor:pointer;min-height:44px;padding:10px 0}
 #carte-lieux-map{height:400px;border:1px solid var(--line2);border-radius:10px;margin:4px 0}
 @media (max-width:599px){#carte-lieux-map{height:320px}}
 .deps-en-ligne{list-style:none;margin:6px 0 0;padding:0}.deps-en-ligne li{padding:6px 0;border-top:1px solid var(--line)}.deps-en-ligne li:first-child{border-top:0}
@@ -2281,6 +2287,9 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   const SEMAINE = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
   const PLM = new Set(["75056", "69123", "13055"]); // Paris, Lyon, Marseille : l'arrondissement est retenu
   let COMMUNE = null, TABLE = null, FS = null, LISTE = [];
+  // Code postal saisi (champ « code postal », ou lien profond &cp=) : en mémoire seulement, jamais envoyé ; il classe les France
+  // services (celles de ce code d'abord). Vide quand la commune vient d'ailleurs (question, pastille, liste).
+  let CP = "";
   // Origine de la liste affichée, donnée par le gabarit : « simple » (recherche simple, classement brut du moteur) ou
   // « citee » (réponse préparée ou conversation : démarches déjà retenues par l'assistant).
   const origine = () => window.ORIGINE_RESULTATS || "simple";
@@ -2319,8 +2328,8 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   // Un département ou un code postal choisi remplace une région choisie.
   $("dep").addEventListener("change", () => { if ($("dep").value) Moteur.region = null; });
   // Lieu retenu pour « Où aller » : la commune posée ; « Comment j'ai cherché » le cite.
-  function poser(c, sansFiltre) {
-    COMMUNE = c; window.LIEU_CONNU = c ? `${c.nom} (${c.dep})` : ""; majLiensCarte(); if (c && !sansFiltre) { Moteur.region = null; ouvrirFiltres(); }
+  function poser(c, sansFiltre, cpSaisi = "") {
+    COMMUNE = c; CP = c ? cpSaisi : ""; window.LIEU_CONNU = c ? `${c.nom} (${c.dep})` : ""; majLiensCarte(); if (c && !sansFiltre) { Moteur.region = null; ouvrirFiltres(); }
     if (c && sansFiltre) { decorer(); return; }
     if (c) { $("dep").value = c.dep; etat.textContent = `${c.nom} (${c.dep})`; } else etat.textContent = "";
     decorer();
@@ -2337,10 +2346,10 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     if (l.some((c) => !PLM.has(c.code) && /arrondissement/i.test(c.nom))) l = l.filter((c) => !PLM.has(c.code));
     l = l.map((c) => ({ nom: c.nom, code: c.code, dep: c.codeDepartement, epci: c.codeEpci || "", lon: c.centre.coordinates[0], lat: c.centre.coordinates[1] }));
     if (!l.length) { etat.textContent = "Aucune commune pour ce code postal."; poser(null); return; }
-    if (l.length === 1) { poser(l[0]); return; }
+    if (l.length === 1) { poser(l[0], false, v); return; }
     choix.innerHTML = `<option value="">— choisissez votre commune —</option>` + l.map((c, i) => `<option value="${i}">${esc(c.nom)}</option>`).join("");
-    choix.onchange = () => poser(choix.value === "" ? null : l[+choix.value]);
-    choix.hidden = false; etat.textContent = ""; COMMUNE = null;
+    choix.onchange = () => poser(choix.value === "" ? null : l[+choix.value], false, v);
+    choix.hidden = false; etat.textContent = ""; COMMUNE = null; CP = "";
     if (new Set(l.map((c) => c.dep)).size === 1) $("dep").value = l[0].dep;
   });
   $("dep").addEventListener("change", () => { if (COMMUNE && $("dep").value !== COMMUNE.dep) { cp.value = ""; choix.hidden = true; poser(null); } });
@@ -2608,6 +2617,29 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     const R = 6371, r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2;
     return 2 * R * Math.asin(Math.sqrt(x));
   }
+  // France services à montrer (consigne du 1er décembre 2026) : la liste en garde 3, la carte jusqu'à 5. Code postal saisi :
+  // d'abord celles de ce code (au plus 3 ; les structures fixes avant les itinérantes — bus, structure itinérante, dont le point
+  // est la base —, puis par distance au centre de la commune), complétées par les plus proches, sans doublon ; sans code
+  // postal, les plus proches. La carte ajoute les suivantes par distance. « commune » : celles de la commune (code INSEE).
+  const LISTE_FS = 3, CARTE_FS = 5, CARTE_POINTS = 6, COMMUNE_FS = 4, TOUTES_FS = 8;
+  const itinerante = (f, C) => /itin|bus/i.test(f[C.format] || "");
+  function choisirFS(S, C, c, cp, dist) {
+    const tous = S.filter((f) => f[C.lat] !== "" && f[C.lon] !== "" && f[C.lat] != null).map((f) => [dist(c.lat, c.lon, +f[C.lat], +f[C.lon]), f]).sort((a, b) => a[0] - b[0]);
+    const liste = cp ? tous.filter(([, f]) => f[C.code_postal] === cp).sort((a, b) => (itinerante(a[1], C) - itinerante(b[1], C)) || a[0] - b[0]).slice(0, LISTE_FS) : [];
+    for (const x of tous) { if (liste.length >= LISTE_FS) break; if (!liste.includes(x)) liste.push(x); }
+    const carte = liste.slice();
+    for (const x of tous) { if (carte.length >= CARTE_FS) break; if (!carte.includes(x)) carte.push(x); }
+    return { liste, carte, commune: tous.filter(([, f]) => f[C.insee] === c.code) };
+  }
+  // Points de la carte : au-delà de CARTE_POINTS lieux (service, CCAS, France services, médiation ; la commune en plus), les
+  // France services hors de la liste partent d'abord, les plus éloignées en premier.
+  function plafonner(pts) {
+    const l = pts.slice(), extra = l.filter((p) => p.fs && !p.med && !p.liste).sort((a, b) => b.d - a.d);
+    while (l.length > CARTE_POINTS && extra.length) l.splice(l.indexOf(extra.shift()), 1);
+    return l;
+  }
+  // Invitation à préciser la commune (France services), sauf collectivité, association, titre d'identité, besoins sans lieu.
+  const inviterFS = ({ pub, identite, sansLieu }) => !(pub === "collectivite" || pub === "association" || identite || sansLieu);
   // Lieux d'accompagnement au numérique (libellé affiché, décision du 29 novembre : tous ne sont pas des lieux de médiation au
   // sens strict) qui aident aux démarches (mediation_numerique.json, Cartographie nationale, hors France
   // services) : le plus proche de la commune, sans filtre de département, à côté des France services.
@@ -2662,16 +2694,28 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     if (!c) {
       // Carte d'identité, passeport en tête : on ne demande pas la commune (titres_identite.json).
       const tete = (window.CARTES_TETE || [])[0];
-      if ((tete && Moteur.titreIdentite && Moteur.titreIdentite(tete)) || window.BESOINS_SANS_LIEU) { majOu(); return; }
-      if (!enLigne) el.innerHTML = `<div class="ou-t">Une France services peut vous aider à faire cette démarche</div><p>Indiquez votre code postal pour trouver la plus proche, ou consultez la <a href="https://www.france-services.gouv.fr/" target="_blank" rel="noopener">carte des France services</a>.</p>`;
+      if (!inviterFS({ pub, identite: !!(tete && Moteur.titreIdentite && Moteur.titreIdentite(tete)), sansLieu: !!window.BESOINS_SANS_LIEU })) { majOu(); return; }
+      // Invitation à préciser la commune (aussi quand seul le département est connu) ; discrète pour une démarche en ligne.
+      // Page FORM : le champ code postal existant (une seule saisie sur la page) ; version avec assistant : la commune se dit
+      // dans la question.
+      const champ = SANS_API ? "" : $("cp-res") ? ` <button type="button" class="lien" id="fs-vers-cp">Saisir mon code postal</button>` : ` ${CHAMP_CP("code postal&nbsp;:")}`;
+      const invite = SANS_API ? `Indiquez votre commune dans votre question (par exemple «&nbsp;… à Tours&nbsp;») pour voir les France services les plus proches.`
+        : `Indiquez votre code postal pour voir les France services les plus proches, sur la carte et dans la liste.${champ}`;
+      el.innerHTML = enLigne ? `<p class="fs-invite">${invite}</p>`
+        : `<div class="ou-t">Une France services peut vous aider à faire cette démarche</div><p class="fs-invite">${invite}</p><p>Ou consultez la <a href="https://www.france-services.gouv.fr/" target="_blank" rel="noopener">carte des France services</a>.</p>`;
+      const b = $("fs-vers-cp"); if (b) b.addEventListener("click", () => { const f = $("cp-res"); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); } });
+      if (!SANS_API && !$("fs-vers-cp")) brancherCp();
       majOu(); return;
     }
     try { FS = await chargerFS(); } catch (e) { return; }
     if (COMMUNE !== c) return;
     const C = Object.fromEntries(FS.champs.map((k, i) => [k, i]));
-    const proches = FS.structures.map((f) => [km(c.lat, c.lon, f[C.lat], f[C.lon]), f]).sort((a, b) => a[0] - b[0]).slice(0, 3);
+    const choix = choisirFS(FS.structures, C, c, CP, km), proches = choix.liste;
     if (!proches.length) return;
-    LIEUX.fs = proches.map(([, f]) => ({ nom: f[C.nom], lat: +f[C.lat], lon: +f[C.lon], fs: true })); majCarte();
+    LIEUX.fs = choix.carte.map(([d, f], i) => ({ nom: f[C.nom], lat: +f[C.lat], lon: +f[C.lon], fs: true, liste: i < LISTE_FS, itin: itinerante(f, C), d })); majCarte();
+    // Commune bien dotée (4 France services ou plus) : le nombre, et la liste complète à déplier (au plus 8).
+    const nc = choix.commune.length;
+    const toutes = nc >= COMMUNE_FS ? `<details class="fs-toutes"><summary>${nc} France services dans votre commune · voir toutes</summary>${choix.commune.slice(0, TOUTES_FS).map(([d2, f2]) => htmlFS(f2, C, d2)).join("")}</details>` : "";
     const src = `<p class="ou-src" title="Liste des structures labellisées France services (ANCT, data.gouv.fr${FS.date ? ", " + esc(FS.date.split("-").reverse().join("/")) : ""}), depuis le centre de ${esc(c.nom)}">Distance à vol d'oiseau.</p>`;
     const [d, f] = proches[0], premiere = htmlFS(f, C, d);
     const suivantes = proches.slice(1).map(([d2, f2]) => htmlFS(f2, C, d2)).join("");
@@ -2681,12 +2725,12 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     const aides = document.querySelectorAll("li.aide-dem");
     if (aides.length) {
       aides.forEach((li) => { li.innerHTML = `${ICO_HTML("map-pin")}<span>Se faire aider&nbsp;: <a href="${esc(f[C.fiche] || carte(f[C.lat], f[C.lon]))}" target="_blank" rel="noopener">${esc(f[C.nom])}</a> (${d.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}&nbsp;km)</span>`; });
-      el.className = ""; el.innerHTML = med; majOu(); return;
+      el.className = ""; el.innerHTML = toutes + med; majOu(); return;
     }
     if (enLigne) {
-      el.innerHTML = `<details><summary><b>Besoin d'aide pour faire la démarche&nbsp;?</b> La France services la plus proche&nbsp;: ${esc(f[C.nom])}, à ${d.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km.</summary>${premiere}${suivantes}${src}${med}</details>`;
+      el.innerHTML = `<details><summary><b>Besoin d'aide pour faire la démarche&nbsp;?</b> La France services la plus proche&nbsp;: ${esc(f[C.nom])}, à ${d.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km.</summary>${premiere}${suivantes}${toutes}${src}${med}</details>`;
     } else {
-      el.innerHTML = `<div class="ou-t">Une France services peut vous aider à faire cette démarche</div>${premiere}<details><summary>Les deux suivantes</summary>${suivantes}</details>${src}${med}`;
+      el.innerHTML = `<div class="ou-t">Une France services peut vous aider à faire cette démarche</div>${premiere}<details><summary>Les deux suivantes</summary>${suivantes}</details>${toutes}${src}${med}`;
     }
     majOu();
   }
@@ -2731,7 +2775,8 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   // Version avec assistant : lien profond vers la page FORM (#d=<démarche>&c=<code commune>), écrit en entier dans href dès
   // l'affichage et réécrit à chaque changement d'état (l'hôte de l'artefact peut lire href avant l'écouteur « click » du lien,
   // constat du 1er décembre 2026). Sans démarche connue : l'adresse de la page, jamais « #d= » vide.
-  const lienCarte = (id) => !id ? REPERTOIRE : REPERTOIRE + "#d=" + encodeURIComponent(id) + (COMMUNE && COMMUNE.code ? "&c=" + encodeURIComponent(COMMUNE.code) : "");
+  // &cp=<5 chiffres> seulement si le code postal saisi est connu (même motif que ouvrirLienProfond).
+  const lienCarte = (id) => !id ? REPERTOIRE : REPERTOIRE + "#d=" + encodeURIComponent(id) + (COMMUNE && COMMUNE.code ? "&c=" + encodeURIComponent(COMMUNE.code) + (/^\d{5}$/.test(CP) ? "&cp=" + CP : "") : "");
   const idLienCarte = (a) => (a.id === "voir-carte" ? (TETE ? TETE.id : "") : a.dataset.carteId);
   function majLiensCarte() {
     if (!SANS_API || typeof document === "undefined") return;
@@ -2739,7 +2784,15 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   }
   // Rafraîchi encore juste avant le clic (pointeur, clavier, survol), et au clic en dernier filet.
   function armerLienCarte(a) { const f = () => { a.href = lienCarte(idLienCarte(a)); }; ["pointerdown", "focus", "mouseover", "click"].forEach((e) => a.addEventListener(e, f)); }
-  const pointsCarte = () => { const vus = new Set(); return [...LIEUX.contacts, ...LIEUX.ccas, ...LIEUX.fs].filter((p) => p.lat && p.lon && !vus.has(p.nom) && vus.add(p.nom)); };
+  const pointsCarte = () => { const vus = new Set(); return plafonner([...LIEUX.contacts, ...LIEUX.ccas, ...LIEUX.fs].filter((p) => p.lat && p.lon && !vus.has(p.nom) && vus.add(p.nom))); };
+  // Marqueurs : mêmes couleurs que la légende ; structure itinérante en pointillés, dite dans l'info-bulle.
+  const styleMarqueur = (p) => ({ radius: 8, color: p.med ? "#6b3fa0" : p.fs ? "#1f4d7a" : "#0b5d52", weight: 2, fillOpacity: p.itin ? 0.25 : 0.85, dashArray: p.itin ? "3 3" : null });
+  const bulle = (p) => p.nom + (p.itin ? " — structure itinérante" : "");
+  function legende(pts) {
+    const e = [[!pts.some((p) => p.fs) || pts.some((p) => !p.fs), "pt-service", "Service (lieu de traitement)"], [pts.some((p) => p.fs && !p.med && !p.itin), "pt-fs", "France services"],
+      [pts.some((p) => p.itin), "pt-fs pt-itin", "France services itinérante"], [pts.some((p) => p.med), "pt-med", "Médiation numérique"]].filter((x) => x[0]);
+    return `<ul class="legende" aria-label="Légende de la carte">${e.map(([, k, t]) => `<li><span class="pt ${k}" aria-hidden="true"></span>${t}</li>`).join("")}</ul>`;
+  }
   const chargerLeaflet = () => memo("leaflet", () => new Promise((ok, ko) => {
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = LEAFLET.css; l.integrity = SRI.css; l.crossOrigin = "anonymous"; document.head.appendChild(l);
     const s = document.createElement("script"); s.src = LEAFLET.js; s.integrity = SRI.js; s.crossOrigin = "anonymous";
@@ -2781,7 +2834,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
       $("voir-carte").addEventListener("click", () => ouvrirCarte(blocCarte().hidden));
     }
     const date = FS && FS.date ? " " + FS.date.split("-").reverse().join("/") : "";
-    $("carte-lieux-src").innerHTML = `Fond&nbsp;: Plan IGN (Géoplateforme) · lieux&nbsp;: Annuaire de l'administration (DILA), France services (ANCT${esc(date)})`
+    $("carte-lieux-src").innerHTML = legende(pts) + `Distance à vol d'oiseau · fond&nbsp;: Plan IGN (Géoplateforme) · lieux&nbsp;: Annuaire de l'administration (DILA), France services (ANCT${esc(date)})`
       + (LIEUX.contacts.some((p) => p.justice) ? ", ministère de la Justice" : "") + (LIEUX.fs.some((p) => p.med) ? ", lieux de médiation numérique (Cartographie nationale)" : "") + ` · <a href="${esc((window.FORM_COMMENT_URL || "trouver-sa-demarche-comment.html") + "#lieux")}">Notes</a>`;
     if (OUVRIR_CARTE && BLOCS_PRETS) { OUVRIR_CARTE = false; ouvrirCarte(true); }
     else if (CARTE_OUVERTE()) ouvrirCarte(true);
@@ -2789,13 +2842,13 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   const CARTE_OUVERTE = () => $("carte-lieux") && !$("carte-lieux").hidden;
   // Lien profond (page FORM) : #d=<démarche>&c=<code commune>. Appelé par le gabarit une fois l'index prêt.
   window.ouvrirLienProfond = async function () {
-    const m = /^#d=((?:DN|SP)-[A-Z]?\d+)(?:&c=([0-9][0-9AB][0-9]{3}))?$/.exec(location.hash || "");
+    const m = /^#d=((?:DN|SP)-[A-Z]?\d+)(?:&c=([0-9][0-9AB][0-9]{3})(?:&cp=(\d{5}))?)?$/.exec(location.hash || "");
     if (!m || SANS_API || typeof IX === "undefined" || !IX) return;
     const i = IX.byId.get(m[1]), r = i === undefined ? null : IX.recs[i]; if (!r) return;
     OUVRIR_CARTE = true;
     if (m[2]) {
       try { const g = await json(`${GEO}/${encodeURIComponent(m[2])}?fields=nom,code,codeDepartement,codeEpci,centre&format=json`);
-        COMMUNE = { nom: g.nom, code: g.code, dep: g.codeDepartement, epci: g.codeEpci || "", lon: g.centre.coordinates[0], lat: g.centre.coordinates[1] };
+        COMMUNE = { nom: g.nom, code: g.code, dep: g.codeDepartement, epci: g.codeEpci || "", lon: g.centre.coordinates[0], lat: g.centre.coordinates[1] }; CP = m[3] || "";
         $("dep").value = COMMUNE.dep; etat.textContent = `${COMMUNE.nom} (${COMMUNE.dep})`; window.LIEU_CONNU = etat.textContent;
       } catch (e) { /* commune introuvable : la carte du bloc reste possible */ }
     }
@@ -2812,7 +2865,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     ign.on("tileerror", () => { if (++erreurs === 3 && CARTE) { CARTE.removeLayer(ign); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(CARTE); } });
     ign.addTo(CARTE);
     L.circleMarker([c.lat, c.lon], { radius: 5, color: "#555a60", weight: 2, fillOpacity: 0.2 }).bindTooltip(c.nom).addTo(CARTE);
-    for (const p of pts) L.circleMarker([p.lat, p.lon], { radius: 8, color: p.med ? "#6b3fa0" : p.fs ? "#1f4d7a" : "#0b5d52", weight: 2, fillOpacity: 0.85 }).bindTooltip(p.nom).addTo(CARTE);
+    for (const p of pts) L.circleMarker([p.lat, p.lon], styleMarqueur(p)).bindTooltip(bulle(p)).addTo(CARTE);
     CARTE.fitBounds(L.latLngBounds([[c.lat, c.lon], ...pts.map((p) => [p.lat, p.lon])]), { padding: [24, 24], maxZoom: 15 });
   }
   // ---------- Contact dans le bloc de chaque démarche (« Votre démarche », « Démarches possibles ») : le contact publié pour la
@@ -2828,7 +2881,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     ign.on("tileerror", () => { if (++erreurs === 3) { m.removeLayer(ign); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(m); } });
     ign.addTo(m);
     if (c) L.circleMarker([c.lat, c.lon], { radius: 5, color: "#555a60", weight: 2, fillOpacity: 0.2 }).bindTooltip(c.nom).addTo(m);
-    for (const p of pts) L.circleMarker([p.lat, p.lon], { radius: 8, color: p.med ? "#6b3fa0" : p.fs ? "#1f4d7a" : "#0b5d52", weight: 2, fillOpacity: 0.85 }).bindTooltip(p.nom).addTo(m);
+    for (const p of pts) L.circleMarker([p.lat, p.lon], styleMarqueur(p)).bindTooltip(bulle(p)).addTo(m);
     const b = [...(c ? [[c.lat, c.lon]] : []), ...pts.map((p) => [p.lat, p.lon])];
     if (b.length === 1) m.setView(b[0], 15); else m.fitBounds(L.latLngBounds(b), { padding: [24, 24], maxZoom: 15 });
   }
