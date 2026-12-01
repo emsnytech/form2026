@@ -14,7 +14,7 @@ Données de la page `trouver-sa-demarche.html`. Production de l'auteur à partir
 
 ## Sources et dates
 
-- **Descriptif des démarches publiées** de demarche.numerique.gouv.fr (data.gouv.fr), export du 22 novembre 2026 (`20261122041004-demarches.json.gz`). Il fournit les titres, organismes, départements, descriptions, adresses de dépôt et dates de fermeture.
+- **Descriptif des démarches publiées** de demarche.numerique.gouv.fr (data.gouv.fr), export du 1er décembre 2026 (`20261201-demarches.json.gz` ; 45 128 démarches, dont 13 646 publiées ; 12 589 dans l'index). Il fournit les titres, organismes, départements, descriptions, adresses de dépôt et dates de fermeture.
 - **Base FORM 2026**, dans ce dépôt : `app_demarches_*.json`, `champs_shards/` et les référentiels embarqués dans `explorer.html` (manifeste des types de champs, moments de vie, codification des fiches service-public). Elle fournit le public, les champs, les pièces justificatives, les données préremplies et les liens vers les fiches.
 - **Fiches de service-public.gouv.fr** (DILA, licence ouverte) : exports « particuliers », « professionnels » et « associations » (format 3.5), rafraîchis chaque semaine par `scripts/assistant/maj_dila.py` : exports du 23 novembre 2026 pour les particuliers et les professionnels ; celui des associations n'est plus mis à jour par la DILA depuis le 20 mai 2026. Avec les formulaires CERFA et les liens vers les démarches en ligne. La date de l'export « particuliers » est dans `index_meta.json` (`date_export_dila`).
 

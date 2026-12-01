@@ -1,6 +1,6 @@
 {
  "objet": "Accueil, « Les plus demandées ». Corrigeable à la main, et gardé d'une mise à jour à l'autre : editeur.epingle (colonne Démarche Numérique : mots du titre, dans l'ordre voulu) ; editeur.exclu (clés Démarche Numérique, ou titre ou id d'une ligne nationale, à écarter) ; editeur.ajout (lignes nationales imposées, même absentes des candidates de l'Observatoire : titre, organisme, ids, fiche, requete, precision, position 1, 2 ou 3, jusqua = date de sortie AAAA-MM-JJ, raison = une phrase, remplace = titre ou id d'une ligne du socle écartée tant que l'ajout est actif, et qui revient quand il sort ; une fois jusqua passée, la ligne quitte la colonne à la mise à jour suivante, et le journal l'indique) ; les propositions d'actualité sont dans actualite_nationales.json, et n'entrent dans la colonne que recopiées ici ; pour chaque ligne, ids (ses démarches), fiche (fiche service-public) et question_lieu (question posée quand ses démarches sont locales).",
- "date": "2026-11-22",
+ "date": "2026-12-01",
  "nationales": [
   {
    "titre": "S'inscrire sur les listes électorales",
@@ -36,8 +36,8 @@
   {
    "cle": "medaille honneur travail",
    "titre": "Demander la médaille d'honneur du travail",
-   "organisme": "2 démarches départementales",
-   "dossiers": 810982,
+   "organisme": "Préfecture, sous-préfecture, DDETSPP, DRIEETS",
+   "dossiers": 813341,
    "dossiers_arrondis": "800 000",
    "variantes": 2,
    "ids": [
@@ -51,7 +51,7 @@
    "cle": "verification prealable embauche",
    "titre": "Vérifier le titre de séjour d'un futur salarié",
    "organisme": "5 démarches départementales",
-   "dossiers": 530461,
+   "dossiers": 533049,
    "dossiers_arrondis": "500 000",
    "variantes": 5,
    "ids": [
@@ -68,7 +68,7 @@
    "cle": "pass culture",
    "titre": "Demander le crédit du pass Culture",
    "organisme": "Ministère de la Culture",
-   "dossiers": 301099,
+   "dossiers": 302059,
    "dossiers_arrondis": "300 000",
    "variantes": 7,
    "ids": [
@@ -113,8 +113,8 @@
    "volume": 60759228,
    "volume_arrondi": "60 000 000",
    "usagers": "Particulier",
-   "fiche_proposee": "SP-F10662",
-   "fiche_titre": "Comment obtenir une attestation de droits (attestation Vitale) ?"
+   "fiche_proposee": "SP-R49811",
+   "fiche_titre": "Obtenir une attestation de droits (régime général)"
   },
   {
    "nom": "Attestation de paiement d'indemnités journalières",
@@ -133,8 +133,8 @@
    "volume": 37000000,
    "volume_arrondi": "30 000 000",
    "usagers": "Particulier",
-   "fiche_proposee": "SP-F11863",
-   "fiche_titre": "Permis de conduire : peut-on perdre tous les points en une seule fois ?"
+   "fiche_proposee": "SP-R17121",
+   "fiche_titre": "Consulter et télécharger les informations du permis de conduire : solde de points, relevé intégral, attestation de droit à conduire sécurisée..."
   },
   {
    "nom": "Renouvellement mensuel de la situation de demandeur d’emploi (France Travail)",
@@ -153,8 +153,8 @@
    "volume": 27000000,
    "volume_arrondi": "20 000 000",
    "usagers": "Particulier",
-   "fiche_proposee": "SP-F18683",
-   "fiche_titre": "Échec à l'examen du permis de conduire : peut-on contester les résultats ?"
+   "fiche_proposee": "SP-R39502",
+   "fiche_titre": "Télécharger le résultat de l'examen du permis de conduire et le CEPC en cas de résultat favorable"
   },
   {
    "nom": "Mon estimation retraite",
@@ -173,8 +173,8 @@
    "volume": 23120000,
    "volume_arrondi": "20 000 000",
    "usagers": "Particulier",
-   "fiche_proposee": "SP-R64410",
-   "fiche_titre": "Info retraite - Corriger ma carrière"
+   "fiche_proposee": "SP-F17904",
+   "fiche_titre": "Je prépare ma retraite"
   },
   {
    "nom": "Ma carrière (Je consulte mon relevé de carrière)",
@@ -191,71 +191,71 @@
   {
    "cle": "medaille honneur travail",
    "titre": "Demander la médaille d'honneur du travail",
-   "organisme": "2 démarches départementales",
-   "dossiers": 810982,
+   "organisme": "Préfecture, sous-préfecture, DDETSPP, DRIEETS",
+   "dossiers": 813341,
    "variantes": 2
   },
   {
    "cle": "verification prealable embauche",
    "titre": "Vérifier le titre de séjour d'un futur salarié",
    "organisme": "5 démarches départementales",
-   "dossiers": 530461,
+   "dossiers": 533049,
    "variantes": 5
   },
   {
    "cle": "consultation domaine version mai",
    "titre": "Consultation du Domaine (version de mai 2020)",
    "organisme": "Direction de l'immobilier de l'État",
-   "dossiers": 528620,
+   "dossiers": 530472,
    "variantes": 2
   },
   {
    "cle": "caf prestations familiales cmg attestation mensuelle micro creche",
    "titre": "CAF - PRESTATIONS FAMILIALES - CMG : ATTESTATION MENSUELLE MICRO-CRECHE",
    "organisme": "61 démarches départementales",
-   "dossiers": 482473,
+   "dossiers": 484372,
    "variantes": 61
   },
   {
    "cle": "pass culture",
    "titre": "Demander le crédit du pass Culture",
    "organisme": "Ministère de la Culture",
-   "dossiers": 301099,
+   "dossiers": 302059,
    "variantes": 7
   },
   {
    "cle": "medaille honneur ou communale collectivites",
    "titre": "Médaille d'honneur Régionale, Départementale ou Communale - Collectivités",
    "organisme": "Préfecture de département",
-   "dossiers": 295461,
+   "dossiers": 295705,
    "variantes": 1
   },
   {
    "cle": "communication reactivation neph national dossierpermisdeconduire",
    "titre": "Communication/réactivation du NEPH national (dossierpermisdeconduire)",
    "organisme": "Ministère de l'Intérieur",
-   "dossiers": 291369,
+   "dossiers": 295008,
    "variantes": 1
   },
   {
    "cle": "cd92 renouvellement titre amethyste v1",
    "titre": "CD92 - Demande de renouvellement de titre améthyste (v1.5)",
    "organisme": "Conseil Départemental des Hauts-de-Seine",
-   "dossiers": 216123,
+   "dossiers": 216909,
    "variantes": 1
   },
   {
    "cle": "caf prestations familiales cmg attestation mensuelle garde domicile",
    "titre": "CAF - PRESTATIONS FAMILIALES - CMG : ATTESTATION MENSUELLE GARDE A DOMICILE",
    "organisme": "62 démarches départementales",
-   "dossiers": 153174,
+   "dossiers": 153349,
    "variantes": 62
   },
   {
-   "cle": "pref33 authentification titres sejour cartes identite europeennes",
-   "titre": "PREF33 - Authentification des titres de séjour et cartes d'identité européennes",
-   "organisme": "Préfecture de la Gironde",
-   "dossiers": 141021,
+   "cle": "centre national jeunesse",
+   "titre": "Centre du Service National Jeunesse",
+   "organisme": "Direction du Service National et de la Jeunesse",
+   "dossiers": 145261,
    "variantes": 1
   }
  ],

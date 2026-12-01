@@ -59,12 +59,11 @@
 "bourse sur critères sociaux dossier social étudiant",
 "bourse enseignement supérieur demande (démarches en ligne)"
 ],
-"texte": "Vous pouvez demander la bourse sur critères sociaux par le dossier social étudiant (DSE) : la fiche [[SP-F12216]] liste les documents à préparer, et un simulateur estime votre droit [[SP-R18296]]. Certains départements versent en plus leur propre bourse, par exemple le Conseil départemental de l'Aube [[DN-138339]]. Indiquez votre département pour que je cherche une bourse locale ; le montant et l'éligibilité sont à vérifier dans les fiches [[SP-F12214]].",
+"texte": "Vous pouvez demander la bourse sur critères sociaux par le dossier social étudiant (DSE) : la fiche [[SP-F12216]] liste les documents à préparer, et un simulateur estime votre droit [[SP-R18296]]. Indiquez votre département pour que je cherche une bourse locale ; le montant et l'éligibilité sont à vérifier dans les fiches [[SP-F12214]].",
 "refs": [
 "SP-F12216",
 "SP-F12214",
-"SP-R18296",
-"DN-138339"
+"SP-R18296"
 ]
 },
 {
