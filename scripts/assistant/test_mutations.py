@@ -61,6 +61,18 @@ with tempfile.TemporaryDirectory() as tmp:
         vu = next((l for l in out.splitlines() if l.startswith(niveau) and l[8:].startswith(regle)), None)
         print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({niveau})" + (f" — {vu[8:150]}" if vu else " : la règle ne protège plus rien"))
         rates += not vu
+# National avant local (moteur.js) : règle coupée, NL1 de test_moteur.js (même calcul) voit la démarche du Maine-et-Loire repasser devant.
+MOTEUR = Path(__file__).with_name("moteur.js").read_text(encoding="utf-8")
+with tempfile.TemporaryDirectory() as tmp:
+    m = Path(tmp) / "moteur.js"; m.write_text(MOTEUR.replace("NATIONAL_AVANT_LOCAL: true", "NATIONAL_AVANT_LOCAL: false", 1), encoding="utf-8")
+    code = """const M=require(process.argv[1]),fs=require('fs'),D=process.argv[2];M.chargerSigles(JSON.parse(fs.readFileSync(D+'/sigles.json')));
+const ix=M.build(JSON.parse(fs.readFileSync(D+'/index.json')));M.chargerCommunes(JSON.parse(fs.readFileSync(D+'/communes.json')));
+const l=M.choisir(ix,"je souhaite déclarer un feu d'artifice",{k:20}).liste,a=l.findIndex(r=>r.id==='DN-116841'),b=l.findIndex(r=>r.id==='DN-88142');console.log(a>=0&&a<b?'nationale avant':'locale avant');"""
+    p = subprocess.run(["node", "-e", code, str(m), str(D)], capture_output=True, text=True).stdout.strip()
+    vu = "NATIONAL_AVANT_LOCAL: true" in MOTEUR and p == "locale avant"
+    print(("OK      " if vu else "RATÉ    ") + f"NL1 voit son cas faux (règle « national avant local » coupée : {p})")
+    rates += not vu; CAS.append(None)
+
 # France services (ou_aller.js) : chaque règle de FS1, FS5 et FS6 (test_moteur.js, même calcul) voit son cas faux.
 OU = Path(__file__).with_name("ou_aller.js").read_text(encoding="utf-8")
 FS_JS = """const vm=require('vm'),fs=require('fs'),ou=fs.readFileSync(process.argv[1],'utf8'),D=process.argv[2];

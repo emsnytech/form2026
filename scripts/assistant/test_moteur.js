@@ -708,6 +708,23 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   verifie(`VF2 ${QR.length} questions du noyau en « demande de / demander » × 5 verbes d'obtention : même « Votre démarche », hors ${Object.keys(CONNUS).length} écarts connus`,
     !nouveaux.length, nouveaux.join(' | '));
   for (const c of connus) console.log('        écart connu : '+c); }
+// National avant local (consigne du 1er décembre 2026) : sans territoire connu, une démarche locale des 5 premières qui est
+// la variante d'une démarche nationale (son titre contient tout le titre de la nationale) passe après celle-ci.
+{ const rang=(q,id,o={})=>M.choisir(ix,q,{...o,k:20}).liste.findIndex(r=>r.id===id);
+  const q="je souhaite déclarer un feu d'artifice", a=rang(q,'DN-116841'), b=rang(q,'DN-88142');
+  verifie('NL1 « je souhaite déclarer un feu d\'artifice », sans département : la nationale DN-116841 passe avant la démarche du Maine-et-Loire DN-88142', a>=0&&b>=0&&a<b, `rangs ${a+1} et ${b+1}`);
+  const c=M.choisir(ix,q,{dep:'11',k:20});
+  verifie('NL2 avec le département 11 : aucune démarche d\'un autre département, la règle ne s\'applique pas (DN-63347 inchangée)', !c.liste.some(r=>r.k==='dn'&&r.dep&&r.dep!=='11')&&c.liste.findIndex(r=>r.id==='DN-63347')===rang(q,'DN-63347',{dep:'11'}));
+  // Propriété, sur toutes les questions du noyau sans département : aucune démarche locale des 5 premières avant une démarche
+  // nationale dont elle est la variante (Moteur.varianteDe : titre national couvrant au moins la moitié du titre local hors territoire).
+  const NAT=R.filter(r=>r.k==='dn'?(r.po?r.po==='nat':!r.dep):/Téléservice|selNG|^Formulaire|formulaireNG/.test(r.ty||'')).map(r=>[r,new Set(M.toks(r.t))]).filter(([,t])=>t.size>=2);
+  const QR=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','questions_reference.json'),'utf8')).questions.filter(x=>(x.famille||'noyau')==='noyau'&&!(x.options||{}).dep&&!M.departementConnu(x.q,''));
+  const ecarts=[];
+  for (const x of QR) { const l=M.choisir(ix,x.q,{...(x.options||{}),k:20}).liste;
+    l.slice(0,5).forEach((L,i)=>{ if(L.k!=='dn'||(L.po?L.po==='nat':!L.dep)) return;
+      const ns=NAT.filter(([r,t])=>r!==L&&M.varianteDe(t,L)); if(!ns.length) return;
+      if(!ns.some(([r])=>{ const j=l.indexOf(r); return j>=0&&j<i; })) ecarts.push(`« ${x.q} » : ${L.id} « ${L.t.slice(0,50)} » (local, rang ${i+1}) sans sa démarche nationale avant elle (${ns.slice(0,2).map(([r])=>r.id).join(', ')})`); }); }
+  verifie(`NL3 ${QR.length} questions du noyau sans département (ni choisi ni dans la question) : aucune démarche locale avant la démarche nationale dont elle est la variante`, !ecarts.length, ecarts.slice(0,8).join(' | ')); }
 const enTete=M.search(ix,'inscription liste électorale',{k:5}).map(x=>x.r.id);
 console.log(`        (classement, hors fautes : « inscription liste électorale » → ${enTete.join(' ')} ; SP-R16396 en ${enTete.indexOf('SP-R16396')+1}e position)`);
 console.log(`\n${echecs?echecs+' échec(s)':'Toutes les situations de référence passent'}${attente?', '+attente+' en attente':''}.`);

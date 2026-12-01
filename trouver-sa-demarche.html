@@ -1222,6 +1222,21 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
   // premières démarches en ligne de ce département (au moins la moitié du meilleur score), puis les 3 premières fiches
   // service-public. Rend la liste, « Votre démarche » (seulement si elle est sûre), sinon les « Démarches possibles »,
   // et s'il faut demander le lieu d'abord (meilleurs résultats locaux, aucun territoire connu).
+  // Démarches nationales candidates à la règle « national avant local » : titre en mots significatifs (au moins deux).
+  // Variante locale : le titre de la nationale couvre au moins la moitié des mots du titre local, une fois retirés les noms de
+  // territoire (départements, préfecture, numéros) ; une simple inclusion de mots rapprochait des démarches sans rapport
+  // (« Demande de titre de séjour » dans « Authentification des titres de séjour … »).
+  let TERR_TOKS = null;
+  const motsSansTerritoire = (t) => { if (!TERR_TOKS) TERR_TOKS = new Set(toks([...NOMS_DEPARTEMENTS].join(" ") + " prefecture sous departement departemental departementale"));
+    return new Set(toks(t).filter((w) => !TERR_TOKS.has(w) && !/^\d/.test(w))); };
+  // tl : mots du titre local hors territoire (calculés une fois par démarche locale).
+  const varianteDe = (tN, L, tl = motsSansTerritoire(L.t)) => { if (tN.size > tl.size || tN.size * 2 < tl.size) return false; for (const w of tN) if (!tl.has(w)) return false; return tN.size >= 2; };
+  const NATIONALES = new WeakMap();
+  function nationales(ix) {
+    if (!NATIONALES.has(ix)) NATIONALES.set(ix, ix.recs.filter((r) => (r.k === "dn" ? porteeDe(r) === "nat" : /Téléservice|selNG|^Formulaire|formulaireNG/.test(r.ty || "")))
+      .map((r) => [r, new Set(toks(r.t))]).filter(([, t]) => t.size >= 2));
+    return NATIONALES.get(ix);
+  }
   function choisir(ix, q, opt = {}) {
     const { pub = "", dep = "", k = 20 } = opt, base = { pub, dep };
     const res = search(ix, q, { ...base, k }), liste = res.map((x) => x.r), reg = api.regroupements;
@@ -1234,6 +1249,25 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     // Démarche en ligne sans département connu (portée « inc ») : gardée seulement si son titre correspond à la question.
     for (let j = liste.length - 1; j >= 0; j--) if (liste[j].k === "dn" && liste[j].po === "inc" && !titreSur(ix, q, liste[j])) liste.splice(j, 1);
     api.regroupements = reg;   // les regroupements par organisme sont ceux de la première recherche
+    // National avant local (consigne du 1er décembre 2026) : sans territoire connu (ni département choisi ou dans la question,
+    // ni région), une démarche locale des 5 premières dont le titre contient tout le titre d'une démarche nationale (démarche
+    // en ligne nationale, service en ligne ou formulaire service-public, au moins deux mots significatifs) est une variante de
+    // celle-ci : la nationale passe juste avant elle, même si la recherche l'avait laissée plus bas (« Déclaration de
+    // spectacle pyrotechnique … dans le Maine-et-Loire » fait remonter « Déclaration de spectacle pyrotechnique »).
+    if (api.NATIONAL_AVANT_LOCAL && !d && !api.region) {
+      const N = nationales(ix);
+      for (const L of liste.slice(0, 5)) {
+        if (L.k !== "dn" || porteeDe(L) === "nat") continue;
+        const tl = motsSansTerritoire(L.t);
+        const n = N.filter(([r, t]) => r !== L && varianteDe(t, L, tl))
+          .sort((a, b) => b[1].size - a[1].size || (b[0].n || 0) - (a[0].n || 0))[0];
+        if (!n) continue;
+        const iN = liste.indexOf(n[0]), iL = liste.indexOf(L);
+        if (iN >= 0 && iN < iL) continue;
+        if (iN >= 0) liste.splice(iN, 1);
+        liste.splice(liste.indexOf(L), 0, n[0]);
+      }
+    }
     // Ordre de préférence de principalDe : ni autre département, ni département inconnu quand le territoire est connu,
     // ni démarche réservée aux professionnels ; parmi les 5 premiers, la première sûre.
     const ailleurs = (r) => !!d && r.k === "dn" && !!r.dep && r.dep !== d;
@@ -1475,7 +1509,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", regroupements: new Map(), region: null, REGIONS };
+  const api = { appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, regroupements: new Map(), region: null, REGIONS, varianteDe };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);
 /*moteur:fin*/</script>
