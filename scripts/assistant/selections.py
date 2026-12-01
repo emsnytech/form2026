@@ -149,6 +149,7 @@ def lire_editeur(chemin):
         e = {}
     ed = {"epingle": e.get("epingle", []), "exclu": e.get("exclu", []), "etiquette": e.get("etiquette", {})}
     if "ajout" in e: ed["ajout"] = e["ajout"]   # plus_demandees.json seulement : lignes nationales imposées par l'éditeur
+    if "fiche_imposee" in e: ed["fiche_imposee"] = e["fiche_imposee"]   # plus_demandees.json : {nom de la démarche : {fiche, raison}}
     return ed
 
 
@@ -221,11 +222,15 @@ process.stdin.on('data',d=>s+=d).on('end',()=>{ const out={}; for (const q of JS
         # Anti-doublon (1er décembre 2026 : « Mes Points Permis » et « Ma carrière » recevaient la même fiche) : une fiche déjà
         # proposée plus haut dans la liste ne l'est pas une seconde fois ; on prend le résultat suivant du moteur (5 premiers),
         # à défaut aucune fiche.
-        deja = set()
+        # editeur.fiche_imposee (décision de l'éditeur du 1er décembre 2026) : {nom de la démarche de l'Observatoire : {"fiche",
+        # "raison"}} ; elle l'emporte sur le moteur et est réservée d'avance (le moteur ne la propose à aucune autre ligne).
+        imp = ed.get("fiche_imposee", {}); titres = {r["id"]: r["t"] for r in recs}
+        deja = {v["fiche"] for v in imp.values()}
         for o in sorted(lire_observatoire(A.observatoire), key=lambda o: -o["volume"]):
             if o.get("Categories Usagers", "").strip() == "Entreprise": continue
             if de_saison(o["Nom Démarche"], saisons): continue
-            f = next((x for x in fiche.get(o["Nom Démarche"]) or [] if x["id"] not in deja), None)
+            i = imp.get(o["Nom Démarche"])
+            f = {"id": i["fiche"], "t": titres.get(i["fiche"])} if i else next((x for x in fiche.get(o["Nom Démarche"]) or [] if x["id"] not in deja), None)
             if f: deja.add(f["id"])
             cand_nat.append({"nom": o["Nom Démarche"], "ministere": o.get("Ministère politique", ""), "administration": o.get("Réf Administration", ""),
                              "volume": o["volume"], "volume_arrondi": arrondi(o["volume"]), "usagers": o.get("Categories Usagers", ""),
@@ -249,7 +254,7 @@ process.stdin.on('data',d=>s+=d).on('end',()=>{ const out={}; for (const q of JS
     for mot in (ed["epingle"] or dn_defaut):
         c = next((c for c in cand_dn if all(w in c["cle"] for w in n_(mot).split()) and c["cle"] not in ed["exclu"]), None)
         if c and c not in choisis_dn: choisis_dn.append(c)
-    pd = {"objet": "Accueil, « Les plus demandées ». Corrigeable à la main, et gardé d'une mise à jour à l'autre : editeur.epingle (colonne Démarche Numérique : mots du titre, dans l'ordre voulu) ; editeur.exclu (clés Démarche Numérique, ou titre ou id d'une ligne nationale, à écarter) ; editeur.ajout (lignes nationales imposées, même absentes des candidates de l'Observatoire : titre, organisme, ids, fiche, requete, precision, position 1, 2 ou 3, jusqua = date de sortie AAAA-MM-JJ, raison = une phrase, remplace = titre ou id d'une ligne du socle écartée tant que l'ajout est actif, et qui revient quand il sort ; une fois jusqua passée, la ligne quitte la colonne à la mise à jour suivante, et le journal l'indique) ; les propositions d'actualité sont dans actualite_nationales.json, et n'entrent dans la colonne que recopiées ici ; pour chaque ligne, ids (ses démarches), fiche (fiche service-public) et question_lieu (question posée quand ses démarches sont locales).",
+    pd = {"objet": "Accueil, « Les plus demandées ». Corrigeable à la main, et gardé d'une mise à jour à l'autre : editeur.epingle (colonne Démarche Numérique : mots du titre, dans l'ordre voulu) ; editeur.exclu (clés Démarche Numérique, ou titre ou id d'une ligne nationale, à écarter) ; editeur.fiche_imposee ({nom de la démarche de l'Observatoire : {fiche : id SP, raison : une phrase}}, fiche proposée imposée aux candidates nationales, réservée à cette ligne) ; editeur.ajout (lignes nationales imposées, même absentes des candidates de l'Observatoire : titre, organisme, ids, fiche, requete, precision, position 1, 2 ou 3, jusqua = date de sortie AAAA-MM-JJ, raison = une phrase, remplace = titre ou id d'une ligne du socle écartée tant que l'ajout est actif, et qui revient quand il sort ; une fois jusqua passée, la ligne quitte la colonne à la mise à jour suivante, et le journal l'indique) ; les propositions d'actualité sont dans actualite_nationales.json, et n'entrent dans la colonne que recopiées ici ; pour chaque ligne, ids (ses démarches), fiche (fiche service-public) et question_lieu (question posée quand ses démarches sont locales).",
           "date": meta["date_export"], "nationales": nat_defaut,
           "demarche_numerique": [{**{k: v for k, v in c.items() if k != "pro"}, "question_lieu": avant.get(c["cle"], {}).get("question_lieu") or QUESTIONS_LIEU.get(c["cle"], "Dans quel département habitez-vous ?")} for c in choisis_dn[:3]],
           "source": "Observatoire de la qualité des démarches en ligne (DINUM) ; volumes du descriptif de Démarche Numérique",

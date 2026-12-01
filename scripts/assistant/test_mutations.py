@@ -46,6 +46,9 @@ CAS = [  # (règle attendue, niveau attendu, script, mutation)
     ("P3", "ÉCHEC", "test_selections.py", lambda d: epure(d, 4, 0)),
     ("P3", "ALERTE", "test_selections.py", lambda d: epure(d, 1, 3)),
     ("P4", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["editeur"]["epingle"].append("demarche inexistante")),
+    ("P5", "ÉCHEC", "test_selections.py", lambda d: next(iter(d["plus_demandees.json"]["editeur"]["fiche_imposee"].values())).update(fiche="SP-R0")),
+    ("P5", "ÉCHEC", "test_selections.py", lambda d: next(iter(d["plus_demandees.json"]["editeur"]["fiche_imposee"].values())).update(raison="")),
+    ("P5", "ÉCHEC", "test_selections.py", lambda d: [v.update(fiche="SP-R46083") for v in d["plus_demandees.json"]["editeur"]["fiche_imposee"].values()]),
 ]
 
 rates = 0

@@ -13,7 +13,9 @@ Contrôles de propriété (consigne du 1er décembre 2026), une phrase par ligne
 - P3 une ligne affichée dont les dossiers baissent de plus de 30 % d'une mise à jour à l'autre : échec si ses variantes sont
   les mêmes (baisse inexpliquée), alerte sinon, avec les variantes sorties et la raison (sortie de l'index, ou publiée
   depuis plus de 30 jours) ;
-- P4 chaque épinglage de l'éditeur retrouve encore une ligne.
+- P4 chaque épinglage de l'éditeur retrouve encore une ligne ;
+- P5 chaque fiche imposée par l'éditeur (editeur.fiche_imposee) vise une démarche candidate, existe dans l'index, porte sa
+  raison et n'est imposée qu'une fois.
 """
 import argparse, json, sys
 from datetime import date
@@ -128,6 +130,15 @@ for fichier, d, lignes, champ in (("plus_demandees.json", pd, pd.get("candidates
     for m in d["editeur"].get("epingle", []):
         ok = any(all(w in x[champ] for w in n_(m).split()) for x in lignes)
         verifie(f"P4 {fichier} : l'épinglage « {m} » de l'éditeur retrouve une ligne", ok, "" if ok else "aucune ligne ne contient ces mots : démarche close ou renommée ?")
+
+# P5 : fiches imposées par l'éditeur (editeur.fiche_imposee).
+noms_cand = {x["nom"] for x in pd.get("candidates_nationales", [])}
+imp = pd["editeur"].get("fiche_imposee", {})
+for nom, v in imp.items():
+    pb = ([] if nom in noms_cand else ["démarche absente des candidates de l'Observatoire (nom changé ?)"]) \
+        + ([] if v.get("fiche") in ix else [f"fiche {v.get('fiche')} absente de l'index"]) + ([] if (v.get("raison") or "").strip() else ["raison manquante"]) \
+        + ([f"fiche {v.get('fiche')} imposée aussi à une autre démarche"] if [w.get("fiche") for w in imp.values()].count(v.get("fiche")) > 1 else [])
+    verifie(f"P5 fiche imposée à « {nom[:50]} » : {titre(v.get('fiche', '?'))}, en ligne, avec sa raison, sans doublon", not pb, "; ".join(pb))
 
 print("\nSélections de l'accueil : " + ("tous les tests passent." if not echecs else f"{echecs} échec(s)."))
 sys.exit(1 if echecs else 0)
