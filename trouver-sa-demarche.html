@@ -1144,7 +1144,10 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
   // pour vous »). Comparés aux mots de la question : un terme est écarté si tous les mots de la question qui le donnent
   // sont de la liste (« informatique » n'est pas écarté par « information », qui a la même racine).
   // … et les mots qui disent pour qui est la démarche (« passeport enfant ») plutôt que laquelle : non exigés dans le titre.
-  const GENERAUX = new Set("aide aides demande demander dossier formulaire declaration droit droits service information enfant enfants fils fille".split(" "));
+  // Verbes d'obtention d'une prestation (consigne du 1er décembre 2026, « comment obtenir la prime d'activité ») : ils disent
+  // la même chose que « demander », que la liste écartait déjà ; aucun titre ne les porte (« Demander… », « Demande de… »).
+  const GENERAUX = new Set(("aide aides demande demander dossier formulaire declaration droit droits service information enfant enfants fils fille "
+    + "obtenir toucher percevoir recevoir beneficier").split(" "));
   // Termes significatifs de la question (groupes de synonymes et expressions, Moteur.analyse) présents dans un titre.
   function termesAuTitre(q, r) {
     const titre = new Set(toks(r.t)), n = " " + norm(r.t) + " ";
