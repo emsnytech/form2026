@@ -2013,6 +2013,26 @@
    ],
    "origine": "Signalement 2026-12-01",
    "famille": "noyau"
+  },
+  {
+   "theme": "famille",
+   "q": "comment toucher le RSA",
+   "ok": [
+    "SP-R50282",
+    "SP-F19778"
+   ],
+   "origine": "Variante de formulation 2026-12-01 (verbe d'obtention)",
+   "famille": "noyau"
+  },
+  {
+   "theme": "santé",
+   "q": "comment obtenir une carte vitale",
+   "ok": [
+    "SP-R49813",
+    "SP-F265"
+   ],
+   "origine": "Variante de formulation 2026-12-01 (verbe d'obtention)",
+   "famille": "noyau"
   }
  ],
  "echantillon_examen": [

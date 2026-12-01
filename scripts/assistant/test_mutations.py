@@ -80,5 +80,16 @@ with tempfile.TemporaryDirectory() as tmp:
         vu = avant in OU and r.get(regle) is False
         print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi})")
         rates += not vu; CAS.append(None)
+# Moteur : « obtenir » retiré de GENERAUX, la règle VF1 de test_moteur.js (même calcul) doit voir « Votre démarche » disparaître.
+MOTEUR = Path(__file__).with_name("moteur.js").read_text(encoding="utf-8")
+with tempfile.TemporaryDirectory() as tmp:
+    m = Path(tmp) / "moteur.js"; m.write_text(MOTEUR.replace('+ "obtenir toucher', '+ "toucher', 1), encoding="utf-8")
+    code = """const M=require(process.argv[1]),fs=require('fs'),D=process.argv[2];M.chargerSigles(JSON.parse(fs.readFileSync(D+'/sigles.json')));
+const ix=M.build(JSON.parse(fs.readFileSync(D+'/index.json')));M.chargerCommunes(JSON.parse(fs.readFileSync(D+'/communes.json')));
+const C=M.choisir(ix,"comment obtenir la prime d'activité",{k:20});console.log(C.principal?C.principal.id:'aucune');"""
+    p = subprocess.run(["node", "-e", code, str(m), str(D)], capture_output=True, text=True).stdout.strip()
+    vu = m.read_text(encoding="utf-8") != MOTEUR and p != "SP-R42726"
+    print(("OK      " if vu else "RATÉ    ") + f"VF1 voit son cas faux (« obtenir » retiré de GENERAUX : « comment obtenir la prime d'activité » → {p}, SP-R42726 attendu)")
+    rates += not vu; CAS.append(None)
 print(f"\nCas faux : {len(CAS) - rates} vus sur {len(CAS)}.")
 sys.exit(1 if rates else 0)

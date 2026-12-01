@@ -679,6 +679,35 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   verifie('F4 aucune correction sur un lieu, une terminaison ou un mot courant absent de l\'index', !sur.length, sur.map(q=>q+' → '+M.corriger(q).texte).join(' | ')||'aucune');
   const t0=Date.now(); for(const [a] of cas) M.corriger(a); const t2=(Date.now()-t0)/cas.length;
   verifie(`F5 temps : vocabulaire construit à la première correction (${t1} ms), puis ${t2.toFixed(1)} ms par question`, t1<1500&&t2<50); }
+// Verbes d'obtention (consigne du 1er décembre 2026) : « obtenir », « toucher »… disent « demander » ; ils sont dans GENERAUX,
+// sinon la question garde un terme qu'aucun titre ne porte et « Votre démarche » est refusée (règle « d » de titreSur).
+{ const P=(q,o={})=>{ const C=M.choisir(ix,q,{...o,k:20}); return C.principal?C.principal.id:null; };
+  const SIX=[["comment obtenir la prime d'activité","SP-R42726"],["obtenir la prime d'activité","SP-R42726"],["comment toucher la prime d'activité","SP-R42726"],
+             ["demander la prime d'activité","SP-R42726"],["comment avoir la prime d'activité","SP-R42726"],["comment faire une demande de prime d'activité","SP-R42726"]];
+  for (const [q,id] of SIX) verifie(`VF1 « ${q} » → Votre démarche ${id} (Demander la prime d'activité)`, P(q)===id, P(q)===id?'':`obtenu : ${P(q)}`);
+  // Propriété : une question du noyau qui commence par « demande de » ou « demander », reformulée avec chaque verbe d'obtention,
+  // garde la même « Votre démarche » (ou aucune des deux côtés). Écarts connus, avec leur raison : le verbe compte encore dans
+  // le classement (BM25), hors du périmètre de GENERAUX (qui ne joue que sur la condition du titre) ; ils ne font pas échouer
+  // le test, un écart nouveau si.
+  const CONNUS={
+    "demande de rsa|percevoir":"classement : « percevoir » ne porte pas le « demande » des titres de service en ligne ; la fiche « RSA : demandeur de 25 ans et plus » passe devant « Demande de RSA (Caf) »",
+    "demande de rsa|bénéficier de":"classement : même cause que « percevoir » (fiche RSA devant le service en ligne)",
+    "demande de logement social|obtenir":"classement : « Faire une demande de logement social (HLM) » (fiche) devant le service en ligne ; même démarche, autre support",
+    "demande de retraite|obtenir":"classement : « Obtenir la liste des justificatifs… demande de retraite » porte le verbe dans son titre",
+    "demande de retraite|toucher":"classement : « Retraite progressive du salarié » devant « Ma demande de retraite, mode d'emploi »",
+    "demande de retraite|percevoir":"classement : la question-réponse « … pour percevoir une retraite ? » porte le verbe dans son titre",
+    "demande de retraite|recevoir":"classement : « Envoyer et recevoir de l'argent avec Wero » en tête ; défaut de classement à corriger",
+    "demande de retraite|bénéficier de":"classement : la question-réponse « … pour bénéficier d'une retraite à taux plein » porte le verbe" };
+  const QR=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','questions_reference.json'),'utf8')).questions
+    .filter(x=>(x.famille||'noyau')==='noyau'&&/^(demande de |demander )/i.test(x.q));
+  const nouveaux=[], connus=[];
+  for (const x of QR) { const reste=x.q.replace(/^(demande de |demander )/i,''), base=P(x.q,x.options||{});
+    for (const v of ['obtenir','toucher','percevoir','recevoir','bénéficier de']) { const p=P(`${v} ${reste}`,x.options||{});
+      if (p===base) continue; const k=`${x.q}|${v}`;
+      (CONNUS[k]?connus:nouveaux).push(`« ${x.q} » → ${base} ; « ${v} ${reste} » → ${p}`+(CONNUS[k]?` (${CONNUS[k]})`:'')); } }
+  verifie(`VF2 ${QR.length} questions du noyau en « demande de / demander » × 5 verbes d'obtention : même « Votre démarche », hors ${Object.keys(CONNUS).length} écarts connus`,
+    !nouveaux.length, nouveaux.join(' | '));
+  for (const c of connus) console.log('        écart connu : '+c); }
 const enTete=M.search(ix,'inscription liste électorale',{k:5}).map(x=>x.r.id);
 console.log(`        (classement, hors fautes : « inscription liste électorale » → ${enTete.join(' ')} ; SP-R16396 en ${enTete.indexOf('SP-R16396')+1}e position)`);
 console.log(`\n${echecs?echecs+' échec(s)':'Toutes les situations de référence passent'}${attente?', '+attente+' en attente':''}.`);
