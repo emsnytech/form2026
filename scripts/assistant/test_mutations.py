@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Cas faux : chaque règle de test_donnees.py et des contrôles de propriété de test_selections.py doit les voir.
+
+    python3 scripts/assistant/test_mutations.py
+
+Pour chaque règle, une copie des données du dépôt est faussée exprès (entrée dupliquée, titre vidé, démarche close
+réintroduite, fiche proposée deux fois…) dans un dossier temporaire, puis le test est relancé dessus. La règle doit répondre
+ÉCHEC (ALERTE pour une baisse expliquée par des variantes sorties). Une règle qui ne voit pas son cas faux fait échouer ce
+script : elle ne protège plus rien. À compléter à chaque règle ajoutée (consigne du 1er décembre 2026, « jeux de test fiables »).
+"""
+import copy, json, subprocess, sys, tempfile
+from pathlib import Path
+
+R = Path(__file__).resolve().parents[2]; D = R / "donnees" / "assistant"
+BASE = {f: json.loads((D / f).read_text(encoding="utf-8")) for f in ("index.json", "plus_demandees.json", "a_la_une.json", "actualite_nationales.json")}
+TEMOINS = {c["id"] for c in json.loads((D / "cas_temoins.json").read_text(encoding="utf-8"))["cas"]}
+ix = lambda d: d["index.json"]
+
+
+def baisse(d):   # 6 % d'entrées en moins, cas témoins gardés
+    d["index.json"] = ix(d)[:int(len(ix(d)) * 0.94)] + [r for r in ix(d)[int(len(ix(d)) * 0.94):] if r["id"] in TEMOINS]
+
+
+def hausse(pct):   # pct % d'entrées en plus (copies renumérotées)
+    return lambda d: ix(d).extend({**r, "id": f"DN-{9000000 + i}"} for i, r in enumerate([r for r in ix(d) if r["k"] == "dn"][:int(len(ix(d)) * pct / 100)]))
+
+
+def epure(d, champ, ids):  # retire des variantes d'une ligne et divise ses dossiers par 3
+    r = d["a_la_une.json"]["retenues"][champ]; r["ids"] = r["ids"][:ids] if ids else r["ids"]; r["dossiers"] //= 3
+
+
+CAS = [  # (règle attendue, niveau attendu, script, mutation)
+    ("I1", "ÉCHEC", "test_donnees.py", lambda d: ix(d).append(dict(ix(d)[0]))),
+    ("I2", "ÉCHEC", "test_donnees.py", lambda d: ix(d)[0].update(id="DN-12a")),
+    ("I3", "ÉCHEC", "test_donnees.py", lambda d: ix(d)[5].update(t="")),
+    ("I4", "ÉCHEC", "test_donnees.py", lambda d: next(r for r in ix(d) if r["k"] == "sp").update(u="")),
+    ("I5", "ÉCHEC", "test_donnees.py", lambda d: ix(d).append({**next(r for r in ix(d) if r["k"] == "dn"), "id": "DN-9999999", "o": "", "on": "", "oa": ""})),
+    ("I7", "ÉCHEC", "test_donnees.py", baisse),
+    ("I7", "ÉCHEC", "test_donnees.py", hausse(11)),
+    ("I7", "ALERTE", "test_donnees.py", hausse(7)),   # seuil asymétrique : une hausse de 7 % alerte sans bloquer
+    ("T DN-161645", "ÉCHEC", "test_donnees.py", lambda d: d.update({"index.json": [r for r in ix(d) if r["id"] != "DN-161645"]})),
+    ("T DN-138339", "ÉCHEC", "test_donnees.py", lambda d: ix(d).append({"k": "dn", "id": "DN-138339", "t": "Bourse départementale d'études 2026-2027", "o": "CD Aube", "u": "bourse", "dep": "10", "po": "dep"})),
+    ("P1", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["suivantes"].append(copy.deepcopy(d["a_la_une.json"]["retenues"][1]))),
+    ("P1", "ÉCHEC", "test_selections.py", lambda d: d["plus_demandees.json"]["candidates_nationales"][9].update(fiche_proposee=d["plus_demandees.json"]["candidates_nationales"][4]["fiche_proposee"])),
+    ("P2", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["retenues"][2]["ids"].append("DN-138339")),
+    ("P3", "ÉCHEC", "test_selections.py", lambda d: epure(d, 4, 0)),
+    ("P3", "ALERTE", "test_selections.py", lambda d: epure(d, 1, 3)),
+    ("P4", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["editeur"]["epingle"].append("demarche inexistante")),
+]
+
+rates = 0
+with tempfile.TemporaryDirectory() as tmp:
+    for n, (regle, niveau, script, muter) in enumerate(CAS):
+        d = Path(tmp) / str(n); d.mkdir(); data = copy.deepcopy(BASE); muter(data)
+        for f, v in data.items(): (d / f).write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8")
+        opt = ["--index", str(d / "index.json")] if script == "test_donnees.py" else ["--donnees", str(d)]
+        out = subprocess.run([sys.executable, str(Path(__file__).with_name(script)), *opt, "--avant", str(D)], cwd=R, capture_output=True, text=True).stdout
+        vu = next((l for l in out.splitlines() if l.startswith(niveau) and l[8:].startswith(regle)), None)
+        print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({niveau})" + (f" — {vu[8:150]}" if vu else " : la règle ne protège plus rien"))
+        rates += not vu
+print(f"\nCas faux : {len(CAS) - rates} vus sur {len(CAS)}.")
+sys.exit(1 if rates else 0)

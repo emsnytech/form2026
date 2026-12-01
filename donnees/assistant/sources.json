@@ -8,7 +8,8 @@
   "contacts_perdus_pct": {"alerte": 2, "blocage": 10},
   "variation_totale_index_pct": {
    "alerte": 2,
-   "blocage": 5
+   "blocage_baisse": 5,
+   "blocage_hausse": 10
   },
   "questions_reference": "bloquant à toute baisse (une question juste qui ne l'est plus, ou un score juste ou proche en baisse)",
   "source_non_rafraichie": {"alerte_fois_frequence": 1, "blocage_fois_frequence": 2}

@@ -11,8 +11,9 @@ Règles vraies quelles que soient les données du jour, une phrase par ligne :
   de la démarche en ligne) ;
 - organisme : aucune démarche Démarche Numérique nouvelle (absente de la version précédente) sans organisme ; le stock
   ancien sans organisme (champ vide dans le descriptif de la plateforme) est signalé en alerte, avec son nombre ;
-- variation du nombre total d'entrées entre deux mises à jour : seuils de sources.json (« variation_totale_index_pct »).
-  compare_maj.py borne séparément les retraits et les ajouts ; ce contrôle borne le solde ;
+- variation du nombre total d'entrées entre deux mises à jour : seuils de sources.json (« variation_totale_index_pct »),
+  asymétriques (décision de l'éditeur du 1er décembre 2026) : alerte à 2 % dans les deux sens, blocage à 5 % pour une baisse
+  nette et à 10 % pour une hausse nette (comme les ajouts de compare_maj.py, qui borne séparément retraits et ajouts) ;
 - cas témoins (donnees/assistant/cas_temoins.json) : champs clés de chaque cas, avec la raison du choix.
 
 Sortie : « OK », « ALERTE » (n'échoue pas) ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. Lancé par maj.py
@@ -99,8 +100,10 @@ def main():
         dit("ALERTE", f"I6 {len(sans_o)} démarches anciennes sans organisme (champ vide dans le descriptif de la plateforme), ex. {nom_dem(sans_o[0])}")
     if avant:
         v = 100 * (len(ix) - len(avant)) / len(avant)
-        n = "ÉCHEC" if abs(v) > seuils["blocage"] else "ALERTE" if abs(v) > seuils["alerte"] else "OK"
-        dit(n, f"I7 variation du nombre total d'entrées : {len(avant)} → {len(ix)} ({v:+.2f} % ; alerte au-delà de {seuils['alerte']} %, blocage au-delà de {seuils['blocage']} %)")
+        bloc = seuils["blocage_baisse"] if v < 0 else seuils["blocage_hausse"]
+        n = "ÉCHEC" if abs(v) > bloc else "ALERTE" if abs(v) > seuils["alerte"] else "OK"
+        dit(n, f"I7 variation du nombre total d'entrées : {len(avant)} → {len(ix)} ({v:+.2f} % ; alerte au-delà de {seuils['alerte']} % dans les deux sens, "
+               f"blocage au-delà de {seuils['blocage_baisse']} % en baisse et de {seuils['blocage_hausse']} % en hausse)")
 
     # ---------- Cas témoins
     cas = json.loads((D / "cas_temoins.json").read_text(encoding="utf-8"))["cas"]
