@@ -1,16 +1,34 @@
 #!/usr/bin/env python3
-"""Tests de la colonne « Démarches nationales » (selections.colonne_nationale) et des fichiers de l'accueil.
+"""Tests de la colonne « Démarches nationales » (selections.colonne_nationale) et contrôles de propriété des fichiers de
+l'accueil (plus_demandees.json, a_la_une.json).
 
-    python3 scripts/assistant/test_selections.py
+    python3 scripts/assistant/test_selections.py                    # fichiers du dépôt, comparés à origin/main
+    python3 scripts/assistant/test_selections.py --avant <dossier>   # comparés aux fichiers d'un dossier (rejeu)
+    python3 scripts/assistant/test_selections.py --donnees <dossier> # contrôler d'autres fichiers (rejeu, mutation)
+
+Contrôles de propriété (consigne du 1er décembre 2026), une phrase par ligne avec l'identifiant et le titre en cause :
+- P1 aucune démarche ni fiche n'apparaît deux fois dans une même liste (colonne nationale, colonne Démarche Numérique, chaque
+  liste de candidates, « À la une » retenues et suivantes ensemble) ;
+- P2 tout identifiant cité existe dans l'index (l'index ne garde que les démarches en ligne : une démarche close en est sortie) ;
+- P3 une ligne affichée dont les dossiers baissent de plus de 30 % d'une mise à jour à l'autre : échec si ses variantes sont
+  les mêmes (baisse inexpliquée), alerte sinon, avec les variantes sorties et la raison (sortie de l'index, ou publiée
+  depuis plus de 30 jours) ;
+- P4 chaque épinglage de l'éditeur retrouve encore une ligne.
 """
-import json, sys
+import argparse, json, sys
+from datetime import date
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).parent))
-from selections import colonne_nationale, SOCLE_NATIONAL  # noqa: E402
+from selections import colonne_nationale, SOCLE_NATIONAL, n_  # noqa: E402
+from test_donnees import lire_avant  # noqa: E402
 
 D = Path(__file__).resolve().parents[2] / "donnees" / "assistant"
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+ap.add_argument("--ref", default="origin/main"); ap.add_argument("--avant"); ap.add_argument("--donnees", default=str(D))
+A = ap.parse_args()
+DS = Path(A.donnees).expanduser()
 echecs = 0
 
 
@@ -18,6 +36,10 @@ def verifie(nom, ok, detail=""):
     global echecs
     print(("OK      " if ok else "ÉCHEC   ") + nom + (f" — {detail}" if detail else ""))
     echecs += 0 if ok else 1
+
+
+def alerte(nom, detail=""):
+    print("ALERTE  " + nom + (f" — {detail}" if detail else ""))
 
 
 socle = [{"titre": "A", "ids": ["SP-R1"]}, {"titre": "B", "ids": ["SP-R2"]}, {"titre": "C", "ids": ["SP-R3"]}, {"titre": "D", "ids": ["SP-R4"]}]
@@ -39,7 +61,7 @@ verifie("S7 « remplace » écarte la ligne tant que l'ajout est actif", [x["tit
 verifie("S8 l'ajout sorti, la ligne remplacée revient d'elle-même", [x["titre"] for x in colonne_nationale(socle, ed2, "2027-03-14")[0]] == ["A", "B", "C"])
 
 # Le vrai socle et les vrais choix de l'éditeur
-pd = json.loads((D / "plus_demandees.json").read_text(encoding="utf-8"))
+pd = json.loads((DS / "plus_demandees.json").read_text(encoding="utf-8"))
 verifie("S9 le socle national garde au moins 2 lignes de réserve", len(SOCLE_NATIONAL) >= 5, f"{len(SOCLE_NATIONAL)} lignes")
 l, s = colonne_nationale(SOCLE_NATIONAL, pd["editeur"], "2026-11-23")
 verifie("S10 au 23 novembre 2026 : listes électorales en tête, sans l'attestation de droits",
@@ -49,7 +71,7 @@ verifie("S11 au 14 mars 2027 : 3 lignes, dont l'attestation de droits", len(l) =
         " | ".join(x["titre"] for x in l))
 
 # Fichiers publiés : une proposition d'actualité n'entre dans la colonne que validée (editeur.ajout ou editeur.epingle).
-an = json.loads((D / "actualite_nationales.json").read_text(encoding="utf-8"))
+an = json.loads((DS / "actualite_nationales.json").read_text(encoding="utf-8")) if (DS / "actualite_nationales.json").exists() else json.loads((D / "actualite_nationales.json").read_text(encoding="utf-8"))
 valides = {i for a in pd["editeur"].get("ajout", []) for i in a["ids"]}
 colonne = {i for x in pd["nationales"] for i in x["ids"]}
 non_valides = [p for p in an["propositions"] if set(p["ids"]) & colonne and not set(p["ids"]) <= valides]
@@ -59,5 +81,53 @@ for a in pd["editeur"].get("ajout", []):
     verifie(f"S6 editeur.ajout « {a['titre']} » porte position, jusqua et raison",
             a.get("position") in (1, 2, 3) and len(a.get("jusqua", "")) == 10 and bool(a.get("raison")), json.dumps({k: a.get(k) for k in ("position", "jusqua")}))
 
-print("\nColonne nationale : " + ("tous les tests passent." if not echecs else f"{echecs} échec(s)."))
+# ---------- Contrôles de propriété des fichiers de l'accueil
+ix = {r["id"]: r for r in json.loads((DS / "index.json" if (DS / "index.json").exists() else D / "index.json").read_text(encoding="utf-8"))}
+au = json.loads((DS / "a_la_une.json").read_text(encoding="utf-8"))
+titre = lambda i: f"{i} « {(ix[i]['t'] if i in ix else '?')[:60]} »"
+
+listes = {"colonne nationale (plus_demandees.json)": [i for x in pd["nationales"] for i in x["ids"]],
+          "colonne Démarche Numérique (plus_demandees.json)": [i for x in pd["demarche_numerique"] for i in x["ids"]],
+          "fiches proposées des candidates nationales (plus_demandees.json)": [x["fiche_proposee"] for x in pd.get("candidates_nationales", []) if x.get("fiche_proposee")],
+          "« À la une », retenues et suivantes (a_la_une.json)": [i for x in au["retenues"] + au["suivantes"] for i in x["ids"]]}
+for nom, l in listes.items():
+    doubles = sorted({i for i in l if l.count(i) > 1})
+    verifie(f"P1 aucun identifiant deux fois dans la liste {nom}", not doubles, " ; ".join(f"{titre(i)} ({l.count(i)} fois)" for i in doubles))
+
+cites = {i for l in listes.values() for i in l} | {x["fiche"] for x in pd["nationales"] if x.get("fiche")} \
+    | {i for a in pd["editeur"].get("ajout", []) for i in a["ids"] + ([a["fiche"]] if a.get("fiche") else [])}
+absents = sorted(i for i in cites if i not in ix)
+verifie(f"P2 les {len(cites)} identifiants cités par l'accueil existent dans l'index (en ligne)", not absents, " ; ".join(absents[:10]))
+
+# P3 : baisse des dossiers d'une ligne affichée.
+fen = 30
+for fichier, cle_l, cur, prev in (("plus_demandees.json", "demarche_numerique", pd, lire_avant("plus_demandees.json", A.avant, A.ref)),
+                                   ("a_la_une.json", "retenues", au, lire_avant("a_la_une.json", A.avant, A.ref))):
+    if not prev:
+        print(f"        P3 {fichier} : pas de version précédente lisible, comparaison sautée"); continue
+    avant = {x["cle"]: x for x in prev.get(cle_l, [])}
+    for x in cur[cle_l]:
+        p = avant.get(x["cle"])
+        if not p or not p.get("dossiers") or x.get("dossiers", 0) >= 0.7 * p["dossiers"]:
+            verifie(f"P3 {fichier} « {x['titre'][:60]} » : dossiers sans baisse de plus de 30 %", True); continue
+        b = 100 * (p["dossiers"] - x["dossiers"]) / p["dossiers"]
+        sorties = [i for i in p["ids"] if i not in x["ids"]]
+        if not sorties:
+            verifie(f"P3 {fichier} « {x['titre'][:60]} » : dossiers sans baisse de plus de 30 %", False,
+                    f"{p['dossiers']} → {x['dossiers']} (−{b:.0f} %) avec les mêmes variantes : baisse inexpliquée"); continue
+        d_ref = date.fromisoformat(cur.get("date", date.today().isoformat()))
+        raison = lambda i: ("sortie de l'index (close ou dépubliée)" if i not in ix else
+                            f"publiée le {ix[i].get('dp')}, plus de {fen} jours avant le {d_ref.isoformat()}" if ix[i].get("dp") and (d_ref - date.fromisoformat(ix[i]["dp"])).days > fen
+                            else "toujours en ligne et récente : regroupement ou classement à vérifier")
+        alerte(f"P3 {fichier} « {x['titre'][:60]} » : {p['dossiers']} → {x['dossiers']} dossiers (−{b:.0f} %), {len(p['ids'])} → {len(x['ids'])} variantes",
+               "variantes sorties : " + " ; ".join(f"{titre(i) if i in ix else i} : {raison(i)}" for i in sorties)
+               + (f" ; entrées : {', '.join(i for i in x['ids'] if i not in p['ids'])}" if any(i not in p["ids"] for i in x["ids"]) else ""))
+
+for fichier, d, lignes, champ in (("plus_demandees.json", pd, pd.get("candidates_demarche_numerique", []) + pd["demarche_numerique"], "cle"),
+                                  ("a_la_une.json", au, au["retenues"] + au["suivantes"], "cle")):
+    for m in d["editeur"].get("epingle", []):
+        ok = any(all(w in x[champ] for w in n_(m).split()) for x in lignes)
+        verifie(f"P4 {fichier} : l'épinglage « {m} » de l'éditeur retrouve une ligne", ok, "" if ok else "aucune ligne ne contient ces mots : démarche close ou renommée ?")
+
+print("\nSélections de l'accueil : " + ("tous les tests passent." if not echecs else f"{echecs} échec(s)."))
 sys.exit(1 if echecs else 0)

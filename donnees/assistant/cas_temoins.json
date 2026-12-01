@@ -1,0 +1,47 @@
+{
+ "objet": "Cas témoins de l'index du répertoire « Où faire sa démarche ? » : des démarches choisies pour leurs particularités, dont les champs clés sont vérifiés après chaque mise à jour par scripts/assistant/test_donnees.py. Un cas qui disparaît ou change fait échouer le test : on ne le retire pas en silence, on le remplace par un cas de même particularité et on le dit dans le rapport. Choisis le 1er décembre 2026 (consigne « jeux de test fiables »).",
+ "cas": [
+  {
+   "id": "DN-161645",
+   "particularite": "déclarée par deux ministères, portée corrigée à la main en nationale",
+   "attendu": {"present": true, "z_min": 2, "po": "nat", "po_declaree": "dep", "dep_declare": "75", "on": "Ministère de l'Intérieur"},
+   "pourquoi": "Elle porte à la fois la liste des ministères déclarés (PR 120) et une portée corrigée de portees_corrigees.json : la perte de l'un ou de l'autre change ce que la page affiche sous le titre."
+  },
+  {
+   "id": "DN-23969",
+   "particularite": "démarche d'une collectivité, de portée départementale",
+   "attendu": {"present": true, "po": "dep", "dep": "92", "o_contient": "Hauts-de-Seine"},
+   "pourquoi": "Démarche du conseil départemental des Hauts-de-Seine, publiée depuis 2020 : elle ne doit être proposée qu'aux usagers du 92, et son organisme doit rester celui de la collectivité."
+  },
+  {
+   "id": "DN-138339",
+   "particularite": "démarche close récemment (export du 1er décembre 2026)",
+   "attendu": {"present": false},
+   "pourquoi": "Bourse départementale d'études de l'Aube, close au 1er décembre 2026 : une démarche close sort de l'index ; si elle revenait, le filtre des démarches closes serait cassé."
+  },
+  {
+   "id": "SP-F1341",
+   "particularite": "titre d'identité (règle « identité » de titres_identite.json)",
+   "attendu": {"present": true, "titre_identite": true},
+   "pourquoi": "Carte d'identité d'un majeur : la page ne demande pas la commune et ne propose pas la mairie de l'usager (n'importe quelle mairie équipée) ; la règle repose sur le thème et le titre de la fiche."
+  },
+  {
+   "id": "DN-118359",
+   "particularite": "variante départementale d'une démarche nationale (ligne regroupée de « Les plus demandées »)",
+   "attendu": {"present": true, "po": "dep", "dep": "05", "variante_de": "DN-69348"},
+   "pourquoi": "Médaille d'honneur du travail des Hautes-Alpes : regroupée avec la démarche nationale DN-69348 sur une seule ligne de l'accueil ; si le regroupement casse, la ligne se dédouble ou perd des dossiers."
+  },
+  {
+   "id": "SP-R11637",
+   "particularite": "service en ligne service-public avec pièces justificatives",
+   "attendu": {"present": true, "docs_min": 3},
+   "pourquoi": "Permis de construire pour une maison individuelle : « Avant de commencer » liste les pièces à joindre lues dans l'export DILA ; une liste vide signale une lecture cassée."
+  },
+  {
+   "id": "DN-69348",
+   "particularite": "démarche nationale sans contact publié",
+   "attendu": {"present": true, "po": "nat", "sans_contact_dn": true},
+   "pourquoi": "Médaille d'honneur du travail (plus de 800 000 dossiers) : sa page ne publie pas de contact ; « Contacts utiles » doit passer au guichet de l'Annuaire, sans inventer de contact pour la démarche."
+  }
+ ]
+}

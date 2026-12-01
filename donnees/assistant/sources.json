@@ -6,6 +6,11 @@
   "demarches_ajoutees_pct": {"alerte": 3, "blocage": 10},
   "dossiers_en_baisse": {"alerte_demarches": 1, "blocage_pct": 1},
   "contacts_perdus_pct": {"alerte": 2, "blocage": 10},
+  "variation_totale_index_pct": {
+   "alerte": 2,
+   "blocage_baisse": 5,
+   "blocage_hausse": 10
+  },
   "questions_reference": "bloquant à toute baisse (une question juste qui ne l'est plus, ou un score juste ou proche en baisse)",
   "source_non_rafraichie": {"alerte_fois_frequence": 1, "blocage_fois_frequence": 2}
  },
@@ -75,7 +80,7 @@
  ],
  "controles": [
   ["node", "scripts/assistant/test_moteur.js"],
-  ["python3", "scripts/assistant/test_selections.py"],
+  ["python3", "scripts/assistant/test_selections.py"], ["python3", "scripts/assistant/test_donnees.py"],
   ["python3", "scripts/retirer_contacts.py", "--check"],
   ["python3", "scripts/assistant/assembler_page.py", "--check"],
   ["python3", "scripts/assistant/page_comment.py", "--check"],

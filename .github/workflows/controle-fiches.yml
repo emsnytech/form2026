@@ -35,8 +35,14 @@ jobs:
         run: python3 scripts/assistant/assembler_page.py --check
       - name: Le moteur du répertoire « Où faire sa démarche ? » passe les situations de référence
         run: node scripts/assistant/test_moteur.js
-      - name: La colonne « Démarches nationales » respecte les choix de l'éditeur (sorties à date, propositions non validées)
+      - name: "Version précédente des données : main (comparaisons des contrôles de propriété)"
+        run: git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
+      - name: "Accueil : colonne nationale, et propriétés des sélections (doublons, identifiants en ligne, baisses, épinglages)"
         run: python3 scripts/assistant/test_selections.py
+      - name: "Index : propriétés (identifiants, titres, liens, organismes, variation totale) et cas témoins"
+        run: python3 scripts/assistant/test_donnees.py
+      - name: "Cas faux : chaque contrôle de propriété voit le défaut construit pour lui"
+        run: python3 scripts/assistant/test_mutations.py
       - name: La chaîne de mise à jour (manifeste des sources, seuils, comparaison) est cohérente
         run: python3 scripts/test_maj.py
       - name: "Version avec assistant (artefact claude.ai) : les liens vers le site FORM s'ouvrent dans un nouvel onglet"

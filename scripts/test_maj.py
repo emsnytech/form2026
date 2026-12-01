@@ -30,10 +30,11 @@ verifie("M1 chaque script du manifeste existe", not absents, " ".join(absents))
 sans_date = [s["id"] for s in S["collecte"] if not date_source(s["date"])]
 verifie("M2 la date de chaque source se lit dans le fichier qu'elle produit (ou dans git)", not sans_date, " ".join(sans_date))
 SE = S["seuils"]
-verifie("M3 seuils validés le 29 novembre 2026 : retirées 1/5 %, ajoutées 3/10 %, dossiers en baisse 1 démarche/1 %, contacts perdus 2/10 %, source 1/2 fois sa fréquence",
+verifie("M3 seuils validés le 29 novembre 2026 : retirées 1/5 %, ajoutées 3/10 %, dossiers en baisse 1 démarche/1 %, contacts perdus 2/10 %, source 1/2 fois sa fréquence ; total de l’index (1er décembre) : alerte 2 %, blocage 5 % en baisse, 10 % en hausse",
         SE["demarches_retirees_pct"] == {"alerte": 1, "blocage": 5} and SE["demarches_ajoutees_pct"] == {"alerte": 3, "blocage": 10}
         and SE["dossiers_en_baisse"] == {"alerte_demarches": 1, "blocage_pct": 1} and SE["contacts_perdus_pct"] == {"alerte": 2, "blocage": 10}
-        and SE["source_non_rafraichie"] == {"alerte_fois_frequence": 1, "blocage_fois_frequence": 2})
+        and SE["source_non_rafraichie"] == {"alerte_fois_frequence": 1, "blocage_fois_frequence": 2}
+        and SE["variation_totale_index_pct"] == {"alerte": 2, "blocage_baisse": 5, "blocage_hausse": 10})
 verifie("M4 chaque source a une fréquence connue (ou « à la demande ») et un mode", all((s["frequence"] is None or s["frequence"] in S["frequences_jours"]) and s["mode"] in ("local", "manuel", "actions") for s in S["collecte"]))
 
 r = subprocess.run(["python3", "scripts/compare_maj.py", "--ref", "HEAD", "--sans-mesure", "--json"], cwd=RACINE, capture_output=True, text=True)
