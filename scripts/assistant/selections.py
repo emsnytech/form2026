@@ -214,14 +214,19 @@ def main():
     if A.observatoire:
         node = subprocess.run(["node", "-e", """
 const M=require(process.argv[1]); const ix=M.build(require(process.argv[2])); let s='';
-process.stdin.on('data',d=>s+=d).on('end',()=>{ const out={}; for (const q of JSON.parse(s)) { const r=M.search(ix,q,{source:'sp',k:1})[0]; out[q]=r?{id:r.r.id,t:r.r.t}:null; } console.log(JSON.stringify(out)); });""",
+process.stdin.on('data',d=>s+=d).on('end',()=>{ const out={}; for (const q of JSON.parse(s)) out[q]=M.search(ix,q,{source:'sp',k:5}).map(r=>({id:r.r.id,t:r.r.t})); console.log(JSON.stringify(out)); });""",
                                str(Path(__file__).with_name("moteur.js")), str(D / "index.json")], capture_output=True, text=True,
                               input=json.dumps([o["Nom Démarche"] for o in lire_observatoire(A.observatoire)]))
         fiche = json.loads(node.stdout or "{}")
+        # Anti-doublon (1er décembre 2026 : « Mes Points Permis » et « Ma carrière » recevaient la même fiche) : une fiche déjà
+        # proposée plus haut dans la liste ne l'est pas une seconde fois ; on prend le résultat suivant du moteur (5 premiers),
+        # à défaut aucune fiche.
+        deja = set()
         for o in sorted(lire_observatoire(A.observatoire), key=lambda o: -o["volume"]):
             if o.get("Categories Usagers", "").strip() == "Entreprise": continue
             if de_saison(o["Nom Démarche"], saisons): continue
-            f = fiche.get(o["Nom Démarche"])
+            f = next((x for x in fiche.get(o["Nom Démarche"]) or [] if x["id"] not in deja), None)
+            if f: deja.add(f["id"])
             cand_nat.append({"nom": o["Nom Démarche"], "ministere": o.get("Ministère politique", ""), "administration": o.get("Réf Administration", ""),
                              "volume": o["volume"], "volume_arrondi": arrondi(o["volume"]), "usagers": o.get("Categories Usagers", ""),
                              "fiche_proposee": f["id"] if f else None, "fiche_titre": f["t"] if f else None})
