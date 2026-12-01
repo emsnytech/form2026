@@ -76,7 +76,8 @@
   {"id": "contacts_fiches", "commande": ["scripts/assistant/contacts_fiches.py", "--carto", "<carto>"], "comptage": {"fichier": "donnees/assistant/contacts_sp.json", "cle": "fiches"}},
   {"id": "selections", "commande": ["scripts/assistant/selections.py", "--observatoire", "<observatoire>"]},
   {"id": "page_comment", "commande": ["scripts/assistant/page_comment.py"]},
-  {"id": "assemblage", "commande": ["scripts/assistant/assembler_page.py", "--depuis", "<gabarit>"]}
+  {"id": "assemblage", "commande": ["scripts/assistant/assembler_page.py", "--depuis", "<gabarit>"]},
+  {"id": "historique_mesure", "commande": ["node", "scripts/assistant/mesure.js", "--historique"]}
  ],
  "controles": [
   ["node", "scripts/assistant/test_moteur.js"],

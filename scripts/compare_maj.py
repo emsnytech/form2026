@@ -144,15 +144,31 @@ def main():
             res.append(("questions de référence", "blocage", "mesure.js en erreur : " + r.stderr.strip()[-300:]))
         else:
             for x in json.loads(r.stdout):
-                va, vb = x["avant"], x["apres"]
-                pertes = [c for c in x["changent"] if c["avant"] == "juste" and c["apres"] != "juste"]
-                baisse = vb["juste"] < va["juste"] or vb["juste"] + vb["proche"] < va["juste"] + va["proche"] or pertes
-                res.append((f"questions de référence ({x['liste']})", "blocage" if baisse else "ok",
-                            f"juste {va['juste']}→{vb['juste']}, juste ou proche {va['juste'] + va['proche']}→{vb['juste'] + vb['proche']} sur {x['total']}"
-                            + "".join(f" ; perdue : « {c['q']} »" for c in pertes[:10])))
+                # Par famille (consigne du 1er décembre 2026) : une baisse du noyau bloque, une baisse de la saison alerte.
+                # Les questions « à revoir » (aucune réponse acceptable dans l'index) sont hors du score et listées en tête.
+                if x.get("a_revoir"):
+                    res.append((f"questions à revoir ({x['liste']})", "alerte", f"{len(x['a_revoir'])} : " + " ; ".join(
+                        f"« {q['q']} » ({', '.join(q['ok'])} absente(s) de l'index)" for q in x["a_revoir"][:10])))
+                for fam, niveau_baisse in (("noyau", "blocage"), ("saison", "alerte")):
+                    va, vb = x["familles"]["avant"][fam], x["familles"]["apres"][fam]
+                    if not vb["total"] and not va["total"]: continue
+                    pertes = [c for c in x["changent"] if c.get("famille", "noyau") == fam and c["avant"] == "juste" and c["apres"] != "juste"]
+                    baisse = vb["juste"] < va["juste"] or vb["juste"] + vb["proche"] < va["juste"] + va["proche"] or pertes
+                    res.append((f"questions de référence, {fam} ({x['liste']})", niveau_baisse if baisse else "ok",
+                                f"juste {va['juste']}→{vb['juste']}, juste ou proche {va['juste'] + va['proche']}→{vb['juste'] + vb['proche']} sur {vb['total']}"
+                                + "".join(f" ; perdue : « {c['q']} »" for c in pertes[:10])))
                 if x["changent"]:
                     lignes.append(f"\n**Questions qui changent ({x['liste']})**\n\n" + "\n".join(
                         f"- « {c['q']} » : {c['avant']} {c['p_avant'] or '—'} → {c['apres']} {c['p_apres'] or '—'}" for c in x["changent"]))
+
+        # Historique des scores (6 dernières valeurs) et échantillon d'examen humain (liste fixe de 12 questions du noyau).
+        h = lire("donnees/assistant/historique_mesure.json")
+        if h and h.get("mesures"):
+            for liste in sorted({m["liste"] for m in h["mesures"]}):
+                lignes.append(f"\n**Historique des scores ({liste}, 6 dernières mesures)**\n\n| Date | Juste | Juste ou proche | Total | À revoir |\n|---|---|---|---|---|\n"
+                              + "\n".join(f"| {m['date']} | {m['juste']} | {m['juste_ou_proche']} | {m['total']} | {m['a_revoir']} |" for m in [m for m in h["mesures"] if m["liste"] == liste][-6:]))
+        r = subprocess.run(["node", "scripts/assistant/mesure.js", "--examen"], cwd=RACINE, capture_output=True, text=True)
+        if not r.returncode and r.stdout.strip(): lignes.append("\n" + r.stdout.strip())
 
     # 5. Fraîcheur des sources
     auj = datetime.date.today()
