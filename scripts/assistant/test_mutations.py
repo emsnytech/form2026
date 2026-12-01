@@ -61,6 +61,25 @@ with tempfile.TemporaryDirectory() as tmp:
         vu = next((l for l in out.splitlines() if l.startswith(niveau) and l[8:].startswith(regle)), None)
         print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({niveau})" + (f" — {vu[8:150]}" if vu else " : la règle ne protège plus rien"))
         rates += not vu
+# France services (ou_aller.js) : chaque règle de FS1, FS5 et FS6 (test_moteur.js, même calcul) voit son cas faux.
+OU = Path(__file__).with_name("ou_aller.js").read_text(encoding="utf-8")
+FS_JS = """const vm=require('vm'),fs=require('fs'),ou=fs.readFileSync(process.argv[1],'utf8'),D=process.argv[2];
+const src=ou.slice(ou.indexOf('const LISTE_FS'),ou.indexOf('\\n',ou.indexOf('const inviterFS')));const cx={};vm.runInNewContext(src+';this.F={choisirFS,plafonner,inviterFS};',cx);const F=cx.F;
+const S=JSON.parse(fs.readFileSync(D+'/france_services.json')),C=Object.fromEntries(S.champs.map((k,i)=>[k,i]));
+const km=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x));};
+const ch=F.choisirFS(S.structures,C,{code:'06088',lat:43.7031,lon:7.2661},'06000',km);
+const pts=[{nom:'s',lat:1,lon:1},{nom:'c',lat:1,lon:1},...ch.carte.map(([d,f],i)=>({nom:f[C.nom],lat:1,lon:1,fs:true,liste:i<3,d}))];
+console.log(JSON.stringify({FS1:ch.liste.every(x=>x[1][C.code_postal]==='06000'),FS5:F.plafonner(pts).length===6,FS6:!F.inviterFS({pub:'association'})}));"""
+MUT_FS = [("FS5", "plafond de la carte porté à 7 points", "CARTE_POINTS = 6", "CARTE_POINTS = 7"),
+          ("FS1", "code postal ignoré dans l'ordre de la liste", "const liste = cp ? tous", "const liste = false ? tous"),
+          ("FS6", "invitation affichée pour une association", 'pub === "association" || identite', 'pub === "associationX" || identite')]
+with tempfile.TemporaryDirectory() as tmp:
+    for regle, quoi, avant, apres in MUT_FS:
+        m = Path(tmp) / "ou_aller.js"; m.write_text(OU.replace(avant, apres, 1), encoding="utf-8")
+        r = json.loads(subprocess.run(["node", "-e", FS_JS, str(m), str(D)], capture_output=True, text=True).stdout or "{}")
+        vu = avant in OU and r.get(regle) is False
+        print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi})")
+        rates += not vu; CAS.append(None)
 # Moteur : « obtenir » retiré de GENERAUX, la règle VF1 de test_moteur.js (même calcul) doit voir « Votre démarche » disparaître.
 MOTEUR = Path(__file__).with_name("moteur.js").read_text(encoding="utf-8")
 with tempfile.TemporaryDirectory() as tmp:

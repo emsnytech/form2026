@@ -14,6 +14,7 @@ Règles vraies quelles que soient les données du jour, une phrase par ligne :
 - variation du nombre total d'entrées entre deux mises à jour : seuils de sources.json (« variation_totale_index_pct »),
   asymétriques (décision de l'éditeur du 1er décembre 2026) : alerte à 2 % dans les deux sens, blocage à 5 % pour une baisse
   nette et à 10 % pour une hausse nette (comme les ajouts de compare_maj.py, qui borne séparément retraits et ajouts) ;
+- France services (france_services.json) : lat, lon, code postal à 5 chiffres, code INSEE ; sinon alerte ;
 - cas témoins (donnees/assistant/cas_temoins.json) : champs clés de chaque cas, avec la raison du choix.
 
 Sortie : « OK », « ALERTE » (n'échoue pas) ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. Lancé par maj.py
@@ -104,6 +105,15 @@ def main():
         n = "ÉCHEC" if abs(v) > bloc else "ALERTE" if abs(v) > seuils["alerte"] else "OK"
         dit(n, f"I7 variation du nombre total d'entrées : {len(avant)} → {len(ix)} ({v:+.2f} % ; alerte au-delà de {seuils['alerte']} % dans les deux sens, "
                f"blocage au-delà de {seuils['blocage_baisse']} % en baisse et de {seuils['blocage_hausse']} % en hausse)")
+
+    # ---------- France services (france_services.json, ANCT) : point, code postal et commune de chaque structure (classement
+    # par code postal saisi, carte). Un manque est une alerte : la structure reste dans la liste, sans carte ni tri par code.
+    FS = json.loads((D / "france_services.json").read_text(encoding="utf-8")); CF = {k: i for i, k in enumerate(FS["champs"])}
+    nombre = lambda v: isinstance(v, (int, float)) or (isinstance(v, str) and re.fullmatch(r"-?\d+(\.\d+)?", v or "") is not None)
+    manques = [f for f in FS["structures"] if not (nombre(f[CF["lat"]]) and nombre(f[CF["lon"]]) and re.fullmatch(r"\d{5}", f[CF["code_postal"]] or "")
+                                                 and re.fullmatch(r"\d[\dAB]\d{3}", f[CF["insee"]] or ""))]
+    dit("ALERTE" if manques else "OK", f"I8 France services : chaque structure a lat, lon, code postal à 5 chiffres et code INSEE ({len(FS['structures'])} structures)"
+        + (f" — {len(manques)} incomplète(s), ex. « {manques[0][CF['nom']]} » ({manques[0][CF['commune']]})" if manques else ""))
 
     # ---------- Cas témoins
     cas = json.loads((D / "cas_temoins.json").read_text(encoding="utf-8"))["cas"]

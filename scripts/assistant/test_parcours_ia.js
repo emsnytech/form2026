@@ -12,7 +12,10 @@
 //   P4 sans assistant, aucun de ces liens ;
 //   P5 aucune exception JavaScript ;
 //   P6 version avec assistant (FORM_SANS_API) : « Voir sur la carte » porte son lien profond complet dans href dès le rendu,
-//      sans clic (#d=<démarche>) ; P7 avec une commune (code postal 44000, API Géo), il porte aussi &c=<code commune>.
+//      sans clic (#d=<démarche>) ; P7 avec une commune (code postal 44000, API Géo), il porte aussi &c=<code commune>&cp=44000 ;
+//   P8 à P11 France services (consigne du 1er décembre 2026) : version avec assistant, département seul → invitation à dire sa
+//      commune dans la question ; commune dans la question (démarche locale en ligne, démarche nationale) → France services dans
+//      « Où aller » et liens « Voir sur la carte » en #d=…&c=… ; page FORM sans commune → invitation, un seul champ code postal.
 // Chrome : variable CHROME, sinon l'emplacement habituel (macOS) ou google-chrome / chromium dans le PATH. Node 22 ou plus
 // (WebSocket intégré).
 "use strict";
@@ -100,9 +103,34 @@ const ETAT = `JSON.stringify({ origine: window.ORIGINE_RESULTATS, reponse: !docu
   await V.ev(`(()=>{ const c=document.getElementById("cp"); c.value="44000"; c.dispatchEvent(new Event("input")); })()`);
   let l2 = []; for (let i = 0; i < 20 && !(l2.length && l2.every((h) => /&c=/.test(h))); i++) { await att(500); l2 = JSON.parse(await V.ev(LIENS) || "[]"); }
   if (/Nantes/.test(await V.ev(`document.getElementById("cp-etat").textContent`)))
-    verifie("P7 avec une commune (44000), sans clic : href porte aussi &c=44109", l2.length >= 1 && l2.every((h) => /#d=(DN|SP)-[A-Z]?\d+&c=44109$/.test(h)), JSON.stringify(l2));
+    verifie("P7 avec une commune (44000), sans clic : href porte aussi &c=44109&cp=44000 (code postal saisi)", l2.length >= 1 && l2.every((h) => /#d=(DN|SP)-[A-Z]?\d+&c=44109&cp=44000$/.test(h)), JSON.stringify(l2));
   else console.log("        P7 API Géo injoignable : commune non posée, non vérifié");
   const exV = V.exceptions.slice(); V.fin();
+
+  // France services, version avec assistant (FORM_SANS_API) : département seul, puis commune dans la question.
+  const W = await session(serveur.address().port, url, false, true);
+  const poserQ = (S, q, dep) => S.ev(`(()=>{ document.getElementById("dep").value=${JSON.stringify(dep)}; const q=document.getElementById("q"); q.value=${JSON.stringify(q)}; document.getElementById("f").requestSubmit(); })()`);
+  const FSA = `JSON.stringify({ texte: (document.getElementById("fs-aide")||{}).innerText||"", classe: (document.getElementById("fs-aide")||{}).className||"",
+    liens: [...document.querySelectorAll("a.voir-carte")].map((a) => a.getAttribute("href")), cp: document.querySelectorAll("input.cp-res").length })`;
+  await poserQ(W, "déclaration de spectacle pyrotechnique", "11"); await att(3500);
+  let f = JSON.parse(await W.ev(FSA));
+  verifie("P8 version avec assistant, département seul (11), démarche en ligne : invitation discrète à dire sa commune dans la question",
+    /Indiquez votre commune dans votre question/.test(f.texte) && f.classe === "fs-pied", JSON.stringify(f).slice(0, 300));
+  await poserQ(W, "déclaration de spectacle pyrotechnique à Narbonne", ""); await att(4000);
+  f = JSON.parse(await W.ev(FSA));
+  verifie("P9 commune dans la question (« … à Narbonne », démarche locale en ligne) : France services dans « Où aller », liens en #d=…&c=11262",
+    /France services/.test(f.texte) && !/Indiquez votre commune/.test(f.texte) && f.liens.length >= 1 && f.liens.every((h) => /#d=(DN|SP)-[A-Z]?\d+&c=11262$/.test(h)), JSON.stringify(f).slice(0, 400));
+  await poserQ(W, "prime d'activité à Narbonne", ""); await att(4000);
+  f = JSON.parse(await W.ev(FSA));
+  verifie("P10 commune dans la question (« prime d'activité à Narbonne », démarche nationale) : France services, liens en #d=…&c=11262",
+    /France services/.test(f.texte) && f.liens.length >= 1 && f.liens.every((h) => /#d=(DN|SP)-[A-Z]?\d+&c=11262$/.test(h)), JSON.stringify(f).slice(0, 400));
+  const exW = W.exceptions.slice(); W.fin();
+  const X = await session(serveur.address().port, url, false, false);
+  await poserQ(X, "prime d'activité", ""); await att(3500);
+  f = JSON.parse(await X.ev(FSA));
+  verifie("P11 page FORM sans commune : invitation à saisir son code postal (France services sur la carte et dans la liste), un seul champ code postal sur la page",
+    /Indiquez votre code postal pour voir les France services les plus proches/.test(f.texte) && f.cp === 1, JSON.stringify(f).slice(0, 300));
+  const exX = X.exceptions.slice(); X.fin(); exV.push(...exW, ...exX);
   verifie("P5 aucune exception JavaScript", !exA.length && !exN.length && !exV.length, [...exA, ...exN, ...exV].join(" | "));
   serveur.close();
   console.log(echecs ? `${echecs} échec(s).` : "Parcours assistant ↔ recherche simple : tous les tests passent.");
