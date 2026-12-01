@@ -2033,6 +2033,18 @@
    ],
    "origine": "Variante de formulation 2026-12-01 (verbe d'obtention)",
    "famille": "noyau"
+  },
+  {
+   "theme": "sécurité",
+   "q": "je souhaite déclarer un feu d'artifice",
+   "ok": [
+    "DN-116841",
+    "SP-R14323"
+   ],
+   "origine": "Signalement 2026-12-01",
+   "famille": "noyau",
+   "statut": "en attente",
+   "attente": "écart de vocabulaire (« feu d'artifice » / « spectacle pyrotechnique ») : reformulations d'usager, partie 3 de la consigne du 1er décembre 2026"
   }
  ],
  "echantillon_examen": [

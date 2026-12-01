@@ -20,6 +20,8 @@
 // actuel est « à revoir » : ni juste ni manquée, hors du score (avant comme après) tant qu'elle n'est pas corrigée, et listée
 // en tête. Famille (« famille » de chaque question) : « noyau » (démarches pérennes) ou « saison » (aides ponctuelles,
 // événements) ; scores donnés par famille dans --json (compare_maj.py bloque sur une baisse du noyau, alerte sur la saison).
+// Statut « en attente » : défaut connu dont la correction est prévue (champ « attente » : laquelle) ; mesurée et listée, hors du
+// score tant que le statut reste.
 //
 // Juste : « Votre démarche » (Moteur.choisir) fait partie des réponses acceptables.
 // Proche : pas juste, mais une réponse acceptable est dans les 3 premiers résultats (Moteur.search).
@@ -58,6 +60,8 @@ function mesurer(f, recs, cle) {
   const [M, ix] = CHARGES.get(k);
   return REF.questions.map((x) => {
     if (aRevoir(x)) return { etat: "à revoir", p: "", top: [] };
+    if (enAttente(x)) { const o = x.options || {}, C = M.choisir(ix, x.q, { ...o, k: 20 }), top = M.search(ix, x.q, { ...o, k: 3 }).map((y) => y.r.id);
+      const p = C.principal ? C.principal.id : ""; return { etat: "en attente", vrai: x.ok.includes(p) ? "juste" : top.some((id) => x.ok.includes(id)) ? "proche" : "manqué", p, top }; }
     const o = x.options || {}, C = M.choisir(ix, x.q, { ...o, k: 20 }), top = M.search(ix, x.q, { ...o, k: 3 }).map((y) => y.r.id);
     const p = C.principal ? C.principal.id : "";
     const etat = x.ok.includes(p) ? "juste" : top.some((id) => x.ok.includes(id)) ? "proche" : "manqué";
@@ -66,8 +70,10 @@ function mesurer(f, recs, cle) {
 }
 // Oracle : à revoir si aucune réponse acceptable n'existe dans l'index actuel.
 const aRevoir = (x) => !x.ok.some((id) => parId.has(id));
+// Question « en attente » (statut) : un défaut connu, dont la correction est prévue ; mesurée et listée, hors du score.
+const enAttente = (x) => x.statut === "en attente";
 const famille = (x) => x.famille || "noyau";
-const compte = (res, fam) => { const l = res.filter((r, i) => r.etat !== "à revoir" && (!fam || famille(REF.questions[i]) === fam));
+const compte = (res, fam) => { const l = res.filter((r, i) => r.etat !== "à revoir" && r.etat !== "en attente" && (!fam || famille(REF.questions[i]) === fam));
   return { juste: l.filter((r) => r.etat === "juste").length, proche: l.filter((r) => r.etat === "proche").length, total: l.length }; };
 const parFamille = (res) => ({ noyau: compte(res, "noyau"), saison: compte(res, "saison") });
 const ligneScore = (nom, c) => `| ${nom} | ${c.juste} / ${c.total} | ${c.juste + c.proche} / ${c.total} |`;
@@ -121,6 +127,12 @@ if (revoir.length) {
   for (const x of revoir) log(`- « ${x.q} » : ${x.ok.join(", ")} absente(s) de l'index`);
   log("");
 }
+const attente = REF.questions.map((x, i) => [x, apres[i]]).filter(([x]) => enAttente(x));
+if (attente.length) {
+  log(`**${attente.length} question(s) en attente** (défaut connu, correction prévue ; hors du score) :\n`);
+  for (const [x, r] of attente) log(`- « ${x.q} » : ${r.vrai} · ${titre(r.p)} · 3 premiers ${r.top.join(" ")}${x.attente ? " — " + x.attente : ""}`);
+  log("");
+}
 log("| Moteur | Juste (« Votre démarche ») | Juste ou proche (3 premiers) |\n|---|---|---|");
 const comparer = !!(fAvant || R_AVANT);
 if (!comparer) {
@@ -134,7 +146,7 @@ if (!comparer) {
   const nom = R_AVANT ? `avant (index de ${revIndex})` : `avant${rev ? ` (${rev})` : ""}`;
   log(ligneScore(nom, compte(avant)));
   log(ligneScore("après", compte(apres)));
-  const ch = REF.questions.map((x, i) => [x, avant[i], apres[i]]).filter(([x, a, b]) => !aRevoir(x) && (a.etat !== b.etat || a.p !== b.p));
+  const ch = REF.questions.map((x, i) => [x, avant[i], apres[i]]).filter(([x, a, b]) => !aRevoir(x) && !enAttente(x) && (a.etat !== b.etat || a.p !== b.p));
   log(`\n${ch.length} questions changent :\n\n| Question | Avant | Après |\n|---|---|---|`);
   for (const [x, a, b] of ch) log(`| ${x.q}${libOpt(x.options)} | ${a.etat} · ${titre(a.p)} | ${b.etat} · ${titre(b.p)} |`);
   sortie.push({ liste: f, total: compte(apres).total, avant: compte(avant), apres: compte(apres),
