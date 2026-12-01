@@ -2320,7 +2320,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   $("dep").addEventListener("change", () => { if ($("dep").value) Moteur.region = null; });
   // Lieu retenu pour « Où aller » : la commune posée ; « Comment j'ai cherché » le cite.
   function poser(c, sansFiltre) {
-    COMMUNE = c; window.LIEU_CONNU = c ? `${c.nom} (${c.dep})` : ""; if (c && !sansFiltre) { Moteur.region = null; ouvrirFiltres(); }
+    COMMUNE = c; window.LIEU_CONNU = c ? `${c.nom} (${c.dep})` : ""; majLiensCarte(); if (c && !sansFiltre) { Moteur.region = null; ouvrirFiltres(); }
     if (c && sansFiltre) { decorer(); return; }
     if (c) { $("dep").value = c.dep; etat.textContent = `${c.nom} (${c.dep})`; } else etat.textContent = "";
     decorer();
@@ -2521,7 +2521,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   // préfecture du département ; (c) le lien vers l'Annuaire, seulement si ni (a) ni (b) ne donne rien. Une démarche de
   // Démarche Numérique locale qui publie son contact n'a pas de (b) : son service est celui qui la gère.
   async function contactsUtiles() {
-    const el = $("contacts"); if (!el) return; const n = ++CONTACTS_N; el.hidden = true; el.innerHTML = ""; LIEUX.contacts = []; majCarte();
+    const el = $("contacts"); if (!el) return; const n = ++CONTACTS_N; el.hidden = true; el.innerHTML = ""; LIEUX.contacts = []; TETE = null; majCarte();
     // Toute réponse qui cite une démarche, sauf les titres d'identité (mairie équipée au choix, carte de l'ANTS) et « Vos démarches » sans guichet.
     const tete = ((window.CARTES_TETE && window.CARTES_TETE.length ? window.CARTES_TETE : null) || LISTE.slice(0, 3)).find(Boolean);
     if (!tete || window.BESOINS_SANS_LIEU || (regle(tete) && regle(tete).identite)) return;
@@ -2728,6 +2728,17 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   const IGN = "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}";
   const REPERTOIRE = window.FORM_REPERTOIRE_URL || "https://emsnytech.github.io/form2026/trouver-sa-demarche.html";
   let CARTE = null, TETE = null, OUVRIR_CARTE = false, BLOCS_PRETS = false;
+  // Version avec assistant : lien profond vers la page FORM (#d=<démarche>&c=<code commune>), écrit en entier dans href dès
+  // l'affichage et réécrit à chaque changement d'état (l'hôte de l'artefact peut lire href avant l'écouteur « click » du lien,
+  // constat du 1er décembre 2026). Sans démarche connue : l'adresse de la page, jamais « #d= » vide.
+  const lienCarte = (id) => !id ? REPERTOIRE : REPERTOIRE + "#d=" + encodeURIComponent(id) + (COMMUNE && COMMUNE.code ? "&c=" + encodeURIComponent(COMMUNE.code) : "");
+  const idLienCarte = (a) => (a.id === "voir-carte" ? (TETE ? TETE.id : "") : a.dataset.carteId);
+  function majLiensCarte() {
+    if (!SANS_API || typeof document === "undefined") return;
+    document.querySelectorAll("a.voir-carte").forEach((a) => { a.href = lienCarte(idLienCarte(a)); });
+  }
+  // Rafraîchi encore juste avant le clic (pointeur, clavier, survol), et au clic en dernier filet.
+  function armerLienCarte(a) { const f = () => { a.href = lienCarte(idLienCarte(a)); }; ["pointerdown", "focus", "mouseover", "click"].forEach((e) => a.addEventListener(e, f)); }
   const pointsCarte = () => { const vus = new Set(); return [...LIEUX.contacts, ...LIEUX.ccas, ...LIEUX.fs].filter((p) => p.lat && p.lon && !vus.has(p.nom) && vus.add(p.nom)); };
   const chargerLeaflet = () => memo("leaflet", () => new Promise((ok, ko) => {
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = LEAFLET.css; l.integrity = SRI.css; l.crossOrigin = "anonymous"; document.head.appendChild(l);
@@ -2753,11 +2764,12 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     const slot = $("contacts-carte"), b = SANS_API ? null : blocCarte();
     if (!slot || $("contacts").hidden || !reponseAffichee()) { if (b) b.hidden = true; return; }
     if (SANS_API) {
+      if (!TETE) { slot.innerHTML = ""; return; }   // démarche inconnue : pas de bouton
       if (!slot.innerHTML) {
-        slot.innerHTML = `<a class="voir-carte" id="voir-carte" href="${esc(REPERTOIRE)}" target="_blank" rel="noopener">Voir sur la carte<span class="sr-only"> (nouvel onglet)</span></a>`;
-        $("voir-carte").addEventListener("click", (ev) => {
-          ev.currentTarget.href = REPERTOIRE + "#d=" + encodeURIComponent(TETE ? TETE.id : "") + (COMMUNE ? "&c=" + encodeURIComponent(COMMUNE.code) : ""); });
+        slot.innerHTML = `<a class="voir-carte" id="voir-carte" href="${esc(lienCarte(TETE.id))}" target="_blank" rel="noopener">Voir sur la carte<span class="sr-only"> (nouvel onglet)</span></a>`;
+        armerLienCarte($("voir-carte"));
       }
+      majLiensCarte();
       return;
     }
     // Sans commune, pas de bouton : le code postal se demande à un seul endroit, sous la question (pastille).
@@ -2879,7 +2891,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
       const A = await contactsPublies(r); if (n !== BLOCS_N) return;
       if (!A.lignes.length) { el.innerHTML = ""; continue; }
       let h = `<p class="contact-l">${ICO_HTML("building")}<span>${A.compact || A.lignes.join("")}</span></p>`;
-      if (SANS_API && (A.pt || COMMUNE)) h += `<a class="voir-carte" href="${esc(REPERTOIRE)}" target="_blank" rel="noopener" data-carte-id="${esc(r.id)}">Voir sur la carte<span class="sr-only"> (nouvel onglet)</span></a>`;
+      if (SANS_API && (A.pt || COMMUNE)) h += `<a class="voir-carte" href="${esc(lienCarte(r.id))}" target="_blank" rel="noopener" data-carte-id="${esc(r.id)}">Voir sur la carte<span class="sr-only"> (nouvel onglet)</span></a>`;
       else if (!SANS_API && A.pt) h += `<button type="button" class="voir-carte" aria-expanded="false">Voir sur la carte</button><div class="carte-dem" hidden><div class="carte-map" role="img" aria-label="${esc("Carte : " + A.pt.nom)}"></div>`
         + `<p class="ou-src">Fond&nbsp;: Plan IGN (Géoplateforme) · adresse publiée sur Démarche Numérique, géocodée par la Géoplateforme · <a href="${esc((window.FORM_COMMENT_URL || "trouver-sa-demarche-comment.html") + "#lieux")}">Notes</a></p></div>`;
       el.innerHTML = h;
@@ -2889,8 +2901,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
         bt.setAttribute("aria-expanded", String(ouvrir)); bt.textContent = ouvrir ? "Masquer la carte" : "Voir sur la carte";
         if (ouvrir) { dessinerDans(bloc.querySelector(".carte-map"), [A.pt, ...(COMMUNE ? LIEUX.fs : [])], COMMUNE); bloc.scrollIntoView({ block: "nearest" }); }
       });
-      if (lien) lien.addEventListener("click", (ev) => {
-        ev.currentTarget.href = REPERTOIRE + "#d=" + encodeURIComponent(r.id) + (COMMUNE ? "&c=" + encodeURIComponent(COMMUNE.code) : ""); });
+      if (lien) armerLienCarte(lien);
     }
     // Lien profond : la carte du bloc de « Votre démarche » si son service a un point, sinon celle de « Contacts utiles ».
     BLOCS_PRETS = true;

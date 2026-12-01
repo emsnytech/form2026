@@ -10,7 +10,9 @@
 //   P2 un clic donne la recherche simple de la question initiale, sans repasser par l'accueil ;
 //   P3 sous la recherche simple, « Demander à l'assistant » ; un clic redemande à l'assistant la même question ;
 //   P4 sans assistant, aucun de ces liens ;
-//   P5 aucune exception JavaScript.
+//   P5 aucune exception JavaScript ;
+//   P6 version avec assistant (FORM_SANS_API) : « Voir sur la carte » porte son lien profond complet dans href dès le rendu,
+//      sans clic (#d=<démarche>) ; P7 avec une commune (code postal 44000, API Géo), il porte aussi &c=<code commune>.
 // Chrome : variable CHROME, sinon l'emplacement habituel (macOS) ou google-chrome / chromium dans le PATH. Node 22 ou plus
 // (WebSocket intégré).
 "use strict";
@@ -37,7 +39,7 @@ const STUB = `window.__appels = 0; window.claude = { use: async () => async (his
   const t = "Pour cette aide, faites la démarche [[DN-161645|Aide pour les petites entreprises]].";
   if (opts && opts.onText) opts.onText({ text: t }); return { text: t }; } };`;
 
-async function session(port, url, avecAssistant) {
+async function session(port, url, avecAssistant, sansApi) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "parcours-ia-"));
   const cport = 9500 + Math.floor(Math.random() * 400);
   const ch = spawn(chrome(), ["--headless=new", "--disable-gpu", "--no-sandbox", "--remote-debugging-port=" + cport, "--user-data-dir=" + dir, "about:blank"], { stdio: "ignore" });
@@ -51,6 +53,7 @@ async function session(port, url, avecAssistant) {
   const ev = async (e) => ((await cmd("Runtime.evaluate", { expression: e, awaitPromise: true, returnByValue: true })).result || {}).value;
   await cmd("Runtime.enable"); await cmd("Page.enable");
   if (avecAssistant) await cmd("Page.addScriptToEvaluateOnNewDocument", { source: STUB });
+  if (sansApi) await cmd("Page.addScriptToEvaluateOnNewDocument", { source: "window.FORM_SANS_API = true;" });
   await cmd("Page.navigate", { url });
   for (let i = 0; i < 80 && !(await ev(`!!document.getElementById("chercher") && !document.getElementById("chercher").disabled`)); i++) await att(250);
   const fin = () => { ws.close(); ch.kill(); try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { /* rien */ } };
@@ -90,7 +93,17 @@ const ETAT = `JSON.stringify({ origine: window.ORIGINE_RESULTATS, reponse: !docu
   e = JSON.parse(await N.ev(ETAT));
   verifie("P4 sans assistant : recherche simple, aucun lien vers l'assistant", e.origine === "simple" && e.reponse && e.autre === "", JSON.stringify(e));
   const exN = N.exceptions.slice(); N.fin();
-  verifie("P5 aucune exception JavaScript", !exA.length && !exN.length, [...exA, ...exN].join(" | "));
+  const V = await session(serveur.address().port, url, false, true), LIENS = `JSON.stringify([...document.querySelectorAll("a.voir-carte")].map((a) => a.getAttribute("href")))`;
+  await V.ev(`(()=>{ const q=document.getElementById("q"); q.value="comment obtenir la prime d'activité"; document.getElementById("f").requestSubmit(); })()`); await att(3500);
+  const l1 = JSON.parse(await V.ev(LIENS) || "[]");
+  verifie("P6 version avec assistant, sans clic : « Voir sur la carte » porte #d=<démarche> dans href dès le rendu", l1.length >= 1 && l1.every((h) => /trouver-sa-demarche\.html#d=(DN|SP)-[A-Z]?\d+$/.test(h)), JSON.stringify(l1));
+  await V.ev(`(()=>{ const c=document.getElementById("cp"); c.value="44000"; c.dispatchEvent(new Event("input")); })()`);
+  let l2 = []; for (let i = 0; i < 20 && !(l2.length && l2.every((h) => /&c=/.test(h))); i++) { await att(500); l2 = JSON.parse(await V.ev(LIENS) || "[]"); }
+  if (/Nantes/.test(await V.ev(`document.getElementById("cp-etat").textContent`)))
+    verifie("P7 avec une commune (44000), sans clic : href porte aussi &c=44109", l2.length >= 1 && l2.every((h) => /#d=(DN|SP)-[A-Z]?\d+&c=44109$/.test(h)), JSON.stringify(l2));
+  else console.log("        P7 API Géo injoignable : commune non posée, non vérifié");
+  const exV = V.exceptions.slice(); V.fin();
+  verifie("P5 aucune exception JavaScript", !exA.length && !exN.length && !exV.length, [...exA, ...exN, ...exV].join(" | "));
   serveur.close();
   console.log(echecs ? `${echecs} échec(s).` : "Parcours assistant ↔ recherche simple : tous les tests passent.");
   process.exit(echecs ? 1 : 0);
