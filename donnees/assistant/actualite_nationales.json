@@ -1,11 +1,11 @@
 {
  "objet": "Propositions d'actualité pour la colonne « Démarches nationales », régénérées à chaque mise à jour par scripts/assistant/actualite.py. Ne changent pas l'affichage : l'éditeur recopie la proposition qu'il valide dans plus_demandees.json (editeur.ajout, avec position, jusqua et raison). Note : personnes touchées, urgence, échéance et obligation, de 0 à 2 chacun, plus 1 si une actualité de service-public.gouv.fr des 15 derniers jours cite la fiche. Poids provisoires, en tête du script.",
- "date": "2026-11-23",
+ "date": "2026-12-01",
  "signaux": {
-  "export_precedent": "fourni",
-  "nouvelles": 16,
-  "modifiees": 498,
-  "actualites_citees": 8,
+  "export_precedent": "empreintes_dila.json",
+  "nouvelles": 1,
+  "modifiees": 136,
+  "actualites_citees": 20,
   "echeances_actives": 2,
   "echeances_sans_date": [
    "declaration-revenus-2027",
@@ -16,21 +16,135 @@
  "propositions": [
   {
    "ids": [
+    "SP-R3120",
     "SP-R1280",
-    "SP-R3120"
+    "SP-R2771"
    ],
-   "fiche": "SP-F359",
-   "titre": "Quelle est la date limite pour faire sa déclaration de revenus pour les impôts ?",
+   "fiche": "SP-F31130",
+   "titre": "Qui doit payer la contribution exceptionnelle sur les hauts revenus ?",
    "note": 4,
+   "detail": {
+    "personnes": 2,
+    "urgence": 1,
+    "echeance": 0,
+    "obligation": 0,
+    "actualite": 1
+   },
+   "raison": "citée dans l'actualité du 27 novembre 2026 (« Impôts : consultez les échéances de fin d’année »)",
+   "date_sortie_proposee": "2026-12-27",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
+    "SP-R64882",
+    "SP-R79875"
+   ],
+   "fiche": "SP-F1314",
+   "titre": "En quoi consiste l'encadrement des loyers à respecter en zone tendue ?",
+   "note": 3,
    "detail": {
     "personnes": 2,
     "urgence": 0,
     "echeance": 0,
-    "obligation": 2,
-    "actualite": 0
+    "obligation": 0,
+    "actualite": 1
    },
-   "raison": "fiche modifiée le 20 novembre 2026 (mène à un service en ligne)",
-   "date_sortie_proposee": "2026-12-20",
+   "raison": "fiche modifiée le 24 novembre 2026 (mène à un service en ligne) ; citée dans l'actualité du 30 novembre 2026 (« Encadrement du niveau des loyers : le dispositif est prolongé pour 2 ans »)",
+   "date_sortie_proposee": "2026-12-30",
+   "dans_l_index": false
+  },
+  {
+   "ids": [
+    "SP-R3120"
+   ],
+   "fiche": "SP-F42",
+   "titre": "Taxe d'habitation sur les résidences secondaires (THRS)",
+   "note": 3,
+   "detail": {
+    "personnes": 2,
+    "urgence": 0,
+    "echeance": 0,
+    "obligation": 0,
+    "actualite": 1
+   },
+   "raison": "citée dans l'actualité du 27 novembre 2026 (« Impôts : consultez les échéances de fin d’année »)",
+   "date_sortie_proposee": "2026-12-27",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
+    "SP-R3120"
+   ],
+   "fiche": "SP-F17293",
+   "titre": "Taxe annuelle sur les logements vacants (TLV) et taxe d'habitation sur les logements vacants (THLV)",
+   "note": 3,
+   "detail": {
+    "personnes": 2,
+    "urgence": 0,
+    "echeance": 0,
+    "obligation": 0,
+    "actualite": 1
+   },
+   "raison": "citée dans l'actualité du 27 novembre 2026 (« Impôts : consultez les échéances de fin d’année »)",
+   "date_sortie_proposee": "2026-12-27",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
+    "SP-R1292",
+    "SP-R73976",
+    "SP-R1274"
+   ],
+   "fiche": "SP-F12006",
+   "titre": "Aide personnalisée au logement (APL)",
+   "note": 3,
+   "detail": {
+    "personnes": 2,
+    "urgence": 0,
+    "echeance": 0,
+    "obligation": 0,
+    "actualite": 1
+   },
+   "raison": "citée dans l'actualité du 27 novembre 2026 (« CAF : le calendrier 2027 des versements de prestations est paru »)",
+   "date_sortie_proposee": "2026-12-27",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
+    "SP-R3120",
+    "SP-R18364",
+    "SP-R2358"
+   ],
+   "fiche": "SP-F35936",
+   "titre": "Comment les réductions et crédits d'impôt sont-ils versés ?",
+   "note": 3,
+   "detail": {
+    "personnes": 2,
+    "urgence": 0,
+    "echeance": 0,
+    "obligation": 0,
+    "actualite": 1
+   },
+   "raison": "citée dans l'actualité du 25 novembre 2026 (« Réductions et crédits d'impôt : vous avez jusqu’au 10 décembre pour modifier votre avance »)",
+   "date_sortie_proposee": "2026-12-25",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
+    "SP-R71995"
+   ],
+   "fiche": null,
+   "titre": "Faire une demande en ligne d'apostille ou de légalisation",
+   "note": 3,
+   "detail": {
+    "personnes": 2,
+    "urgence": 0,
+    "echeance": 0,
+    "obligation": 0,
+    "actualite": 1
+   },
+   "raison": "citée dans l'actualité du 24 novembre 2026 (« Légalisation ou apostille d’un document établi à l’étranger : un nouveau simulateur vous renseigne »)",
+   "date_sortie_proposee": "2026-12-24",
    "dans_l_index": true
   },
   {
@@ -73,28 +187,10 @@
   },
   {
    "ids": [
-    "SP-R75685"
+    "SP-R69012"
    ],
-   "fiche": "SP-F1260",
-   "titre": "Famille d'accueil (assistant familial)",
-   "note": 3,
-   "detail": {
-    "personnes": 2,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 0,
-    "actualite": 1
-   },
-   "raison": "citée dans l'actualité du 9 novembre 2026 (« Les agents publics peuvent désormais cumuler leur emploi avec une activité d'assistant familial »)",
-   "date_sortie_proposee": "2026-12-09",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R59398"
-   ],
-   "fiche": "SP-F16003",
-   "titre": "Carte de séjour d'un citoyen UE/EEE/Suisse travaillant en France",
+   "fiche": "SP-F31301",
+   "titre": "Que faire en cas de litige lié à la location d'un logement ?",
    "note": 3,
    "detail": {
     "personnes": 2,
@@ -103,99 +199,8 @@
     "obligation": 1,
     "actualite": 0
    },
-   "raison": "fiche modifiée le 6 novembre 2026 (mène à un service en ligne)",
-   "date_sortie_proposee": "2026-12-06",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R17121"
-   ],
-   "fiche": "SP-F628",
-   "titre": "Ceinture de sécurité et siège auto : règles pour circuler en voiture",
-   "note": 3,
-   "detail": {
-    "personnes": 2,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 1,
-    "actualite": 0
-   },
-   "raison": "fiche modifiée le 2 novembre 2026 (mène à un service en ligne)",
-   "date_sortie_proposee": "2026-12-02",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R66079"
-   ],
-   "fiche": null,
-   "titre": "Déclaration unifiée pour les ouvrages souterrains (DUPLOS)",
-   "note": 3,
-   "detail": {
-    "personnes": 2,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 1,
-    "actualite": 0
-   },
-   "raison": "fiche modifiée le 27 octobre 2026",
-   "date_sortie_proposee": "2026-11-26",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R46083"
-   ],
-   "fiche": null,
-   "titre": "Info Retraite - Mon compte retraite",
-   "note": 2,
-   "detail": {
-    "personnes": 1,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 0,
-    "actualite": 1
-   },
-   "raison": "citée dans l'actualité du 16 novembre 2026 (« Des rendez-vous d’information gratuits dédiés à votre future retraite »)",
-   "date_sortie_proposee": "2026-12-16",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R53739"
-   ],
-   "fiche": null,
-   "titre": "Contacter la gendarmerie par messagerie instantanée",
-   "note": 2,
-   "detail": {
-    "personnes": 2,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 0,
-    "actualite": 0
-   },
-   "raison": "fiche modifiée le 23 novembre 2026",
-   "date_sortie_proposee": "2026-12-23",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R3120",
-    "SP-R1280"
-   ],
-   "fiche": "SP-F358",
-   "titre": "Impôt sur le revenu - Déclaration de revenus annuelle",
-   "note": 2,
-   "detail": {
-    "personnes": 2,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 0,
-    "actualite": 0
-   },
-   "raison": "fiche modifiée le 20 novembre 2026 (mène à un service en ligne)",
-   "date_sortie_proposee": "2026-12-20",
+   "raison": "fiche modifiée le 24 novembre 2026 (mène à un service en ligne)",
+   "date_sortie_proposee": "2026-12-24",
    "dans_l_index": true
   }
  ]

@@ -1,6 +1,6 @@
 {
  "objet": "Accueil, « À la une » : proposé par la mise à jour, validé par l'éditeur. editeur.epingle (mots du titre), editeur.exclu (clés), editeur.etiquette ({clé: étiquette}).",
- "date": "2026-11-22",
+ "date": "2026-12-01",
  "retenues": [
   {
    "cle": "aide petites entreprises plus affectees dommages subis lors troubles urbains intervenus marge manifestations ayant eu lieu entre octobre novembre",
@@ -8,7 +8,7 @@
    "organisme": "Préfecture de région",
    "portee": "nationale",
    "etiquette": "Urgent",
-   "dossiers": 14,
+   "dossiers": 193,
    "publiee": "2026-11-20",
    "echeance": null,
    "variantes": 1,
@@ -21,31 +21,22 @@
   {
    "cle": "secheresse 2026",
    "titre": "Sécheresse 2026 : aides et dérogations pour les agriculteurs",
-   "organisme": "20 démarches ouvertes",
-   "portee": "16 départements",
-   "etiquette": "Urgent",
-   "dossiers": 3679,
-   "publiee": "2026-11-19",
+   "organisme": "11 démarches ouvertes",
+   "portee": "9 départements",
+   "etiquette": "Crise",
+   "dossiers": 1195,
+   "publiee": "2026-11-27",
    "echeance": null,
-   "variantes": 20,
+   "variantes": 11,
    "ids": [
-    "DN-161112",
-    "DN-161748",
-    "DN-161446",
     "DN-159473",
-    "DN-161484",
-    "DN-161236",
-    "DN-161296",
     "DN-160768",
-    "DN-161922",
-    "DN-161081",
-    "DN-160095",
-    "DN-160424",
+    "DN-162283",
     "DN-161597",
-    "DN-161451",
-    "DN-160087",
-    "DN-161656",
+    "DN-162802",
+    "DN-162246",
     "DN-160611",
+    "DN-163226",
     "DN-158136",
     "DN-159642",
     "DN-159453"
@@ -59,7 +50,7 @@
    "organisme": "SEA, DDT, Préfecture de Lot-et-Garonne, ministère en charge de l'agriculture",
    "portee": "Lot-et-Garonne (47)",
    "etiquette": "Crise",
-   "dossiers": 220,
+   "dossiers": 226,
    "publiee": "2026-11-01",
    "echeance": null,
    "variantes": 1,
@@ -70,28 +61,12 @@
    "question_lieu": "Dans quel département habitez-vous ?"
   },
   {
-   "cle": "intemperies septembre 1er octobre indemnisation degats subis collectivites territoriales leurs groupements",
-   "titre": "Intempéries 30 septembre et 1er octobre 2026 dans le Gard - Demande d'indemnisation des dégâts subis par les collectivités territoriales et leurs groupements",
-   "organisme": "MINISTERE DE L'INTERIEUR",
-   "portee": "Gard (30)",
-   "etiquette": "Crise",
-   "dossiers": 1,
-   "publiee": "2026-10-29",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-160382"
-   ],
-   "requete": "Intempéries 30 septembre et 1er octobre 2026 dans le Gard - Demande d'indemnisation des dégâts subis par les collectivités territoriales et leurs groupements",
-   "question_lieu": "Dans quel département habitez-vous ?"
-  },
-  {
    "cle": "aide paiement impaye energie menages",
    "titre": "Aide au paiement d'un impayé d'énergie (ménages)",
    "organisme": "Nantes Métropole",
    "portee": "Loire-Atlantique (44)",
    "etiquette": "De saison",
-   "dossiers": 1150,
+   "dossiers": 1158,
    "publiee": "2022-01-28",
    "echeance": null,
    "variantes": 1,
@@ -107,7 +82,7 @@
    "organisme": "Ministère de l'Europe et des affaires étrangères",
    "portee": "nationale",
    "etiquette": "Nouveau",
-   "dossiers": 9315,
+   "dossiers": 9447,
    "publiee": "2026-11-13",
    "echeance": null,
    "variantes": 1,
@@ -116,40 +91,6 @@
    ],
    "requete": "Demande de copie d’acte d’état civil consulaire",
    "question_lieu": "Dans quel département habitez-vous ?"
-  }
- ],
- "suivantes": [
-  {
-   "cle": "aide entreprises btp utilisant gazole non routier gnr btp periode octobre",
-   "titre": "Aide aux entreprises du BTP utilisant du Gazole Non Routier (GNR-BTP) - période d'octobre 2026",
-   "organisme": ".",
-   "portee": "Paris (75)",
-   "etiquette": "Nouveau",
-   "dossiers": 1952,
-   "publiee": "2026-11-02",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-160135"
-   ],
-   "requete": "Aide aux entreprises du BTP utilisant du Gazole Non Routier (GNR-BTP) - période d'octobre 2026",
-   "question_lieu": "Dans quel département habitez-vous ?"
-  },
-  {
-   "cle": "help aide entreprises difficultes alpes",
-   "titre": "HELP « aide aux entreprises en difficultés » Rhône-Alpes",
-   "organisme": "Urssaf Rhône-Alpes",
-   "portee": "Rhône (69)",
-   "etiquette": "Nouveau",
-   "dossiers": 1239,
-   "publiee": "2026-10-26",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-60985"
-   ],
-   "requete": "HELP « aide aux entreprises en difficultés » Rhône-Alpes",
-   "question_lieu": "Dans quel département habitez-vous ?"
   },
   {
    "cle": "procedure declaration autorisation renouvellement modification demandes videoprotection",
@@ -157,7 +98,7 @@
    "organisme": "Ministere de l'Intérieur",
    "portee": "nationale",
    "etiquette": "Nouveau",
-   "dossiers": 885,
+   "dossiers": 1707,
    "publiee": "2026-11-06",
    "echeance": null,
    "variantes": 1,
@@ -166,37 +107,55 @@
    ],
    "requete": "Procédure de déclaration d'autorisation, de renouvellement et de modification des demandes de vidéoprotection",
    "question_lieu": "Dans quel département habitez-vous ?"
-  },
+  }
+ ],
+ "suivantes": [
   {
-   "cle": "dossier candidature reconnaissance valorisation engagement etudiant lyon universite",
-   "titre": "Dossier de candidature : Reconnaissance et Valorisation de l'Engagement Etudiant - Lyon 1 Université",
-   "organisme": "d'un excellent organisme",
-   "portee": "Rhône (69)",
+   "cle": "controle scolarisation 2nd degre prive academie nantes",
+   "titre": "Contrôle de scolarisation 2026/2027 - 2nd degré privé académie de Nantes",
+   "organisme": "Rectorat de l'académie de Nantes, Ministère de l'Éducation nationale et de la jeunesse",
+   "portee": "Loire-Atlantique (44)",
    "etiquette": "Nouveau",
-   "dossiers": 461,
-   "publiee": "2026-10-23",
+   "dossiers": 1183,
+   "publiee": "2026-11-19",
    "echeance": null,
    "variantes": 1,
    "ids": [
-    "DN-144170"
+    "DN-162152"
    ],
-   "requete": "Dossier de candidature : Reconnaissance et Valorisation de l'Engagement Etudiant - Lyon 1 Université",
+   "requete": "Contrôle de scolarisation 2026/2027 - 2nd degré privé académie de Nantes",
    "question_lieu": "Dans quel département habitez-vous ?"
   },
   {
-   "cle": "mini stage lycee armand guillaumin orly",
-   "titre": "Mini-stage au lycée Armand Guillaumin d'Orly",
-   "organisme": "LYCEE ARMAND GUILLAUMIN",
-   "portee": "Val-de-Marne (94)",
+   "cle": "lycee louis bascan reinscription restauration annee scolaire",
+   "titre": "Lycée Louis Bascan-Réinscription au service de restauration-Année scolaire 2026-2027",
+   "organisme": "Lycée Louis Bascan de Rambouillet",
+   "portee": "Yvelines (78)",
    "etiquette": "Nouveau",
-   "dossiers": 438,
-   "publiee": "2026-11-20",
+   "dossiers": 880,
+   "publiee": "2026-11-23",
    "echeance": null,
    "variantes": 1,
    "ids": [
-    "DN-132647"
+    "DN-147915"
    ],
-   "requete": "Mini-stage au lycée Armand Guillaumin d'Orly",
+   "requete": "Lycée Louis Bascan-Réinscription au service de restauration-Année scolaire 2026-2027",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
+   "cle": "forfait mobilite durable fmd",
+   "titre": "Forfait Mobilité Durable (FMD) 2026",
+   "organisme": "CENTRE HOSPITALIER LA ROCHELLE-ROCHEFORT-OCEAN",
+   "portee": "Charente-Maritime (17)",
+   "etiquette": "Nouveau",
+   "dossiers": 793,
+   "publiee": "2026-11-17",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-160017"
+   ],
+   "requete": "Forfait Mobilité Durable (FMD) 2026",
    "question_lieu": "Dans quel département habitez-vous ?"
   },
   {
@@ -205,7 +164,7 @@
    "organisme": "Ministère de la Transition Écologique et de la Cohésion des Territoires",
    "portee": "Somme (80)",
    "etiquette": "Nouveau",
-   "dossiers": 434,
+   "dossiers": 566,
    "publiee": "2026-11-02",
    "echeance": null,
    "variantes": 1,
@@ -213,6 +172,38 @@
     "DN-159589"
    ],
    "requete": "Formulaire 3 - Relevé de fin d'année 2026",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
+   "cle": "g2027 s1 depot fir concours externe recrutement greffiers judiciaires titre annee 1ere session",
+   "titre": "G2027 S1 - Dépôt de la FIR - Concours externe pour le recrutement des greffiers des services judiciaires au titre de l'année 2027 (1ère session)",
+   "organisme": "Direction des services judiciaires - Sous-direction des ressources humaines des greffes - Bureau des recrutements et de la formation",
+   "portee": "nationale",
+   "etiquette": "Nouveau",
+   "dossiers": 551,
+   "publiee": "2026-11-13",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-161613"
+   ],
+   "requete": "G2027 S1 - Dépôt de la FIR - Concours externe pour le recrutement des greffiers des services judiciaires au titre de l'année 2027 (1ère session)",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
+   "cle": "g2027 s1 dossier prise charge concours externe recrutement greffiers judiciaires titre lannee 1ere session",
+   "titre": "G2027 S1 - Dossier de prise en charge - Concours externe pour le recrutement des greffiers des services judiciaires au titre de l’année 2027 (1ère session)",
+   "organisme": "Direction des services judiciaires - Sous-direction des ressources humaines des greffes - Bureau des recrutements et de la formation",
+   "portee": "nationale",
+   "etiquette": "Nouveau",
+   "dossiers": 482,
+   "publiee": "2026-11-13",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-161619"
+   ],
+   "requete": "G2027 S1 - Dossier de prise en charge - Concours externe pour le recrutement des greffiers des services judiciaires au titre de l’année 2027 (1ère session)",
    "question_lieu": "Dans quel département habitez-vous ?"
   }
  ],
