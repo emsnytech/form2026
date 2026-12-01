@@ -11,6 +11,15 @@
 //                                                         avant, index actuel après : l'effet d'une mise à jour des données
 //   … --json                                              le résultat en JSON (scores et questions qui changent), pour
 //                                                         scripts/compare_maj.py
+//   node scripts/assistant/mesure.js --examen             échantillon d'examen humain (echantillon_examen de
+//                                                         questions_reference.json) : réponse complète de chaque question
+//   node scripts/assistant/mesure.js --historique         ajoute (ou remplace) le score du jour dans historique_mesure.json
+//                                                         (date de l'export de l'index), puis affiche les 6 dernières valeurs
+//
+// Contrôle d'oracle (consigne du 1er décembre 2026) : une question dont aucune réponse acceptable n'existe plus dans l'index
+// actuel est « à revoir » : ni juste ni manquée, hors du score (avant comme après) tant qu'elle n'est pas corrigée, et listée
+// en tête. Famille (« famille » de chaque question) : « noyau » (démarches pérennes) ou « saison » (aides ponctuelles,
+// événements) ; scores donnés par famille dans --json (compare_maj.py bloque sur une baisse du noyau, alerte sur la saison).
 //
 // Juste : « Votre démarche » (Moteur.choisir) fait partie des réponses acceptables.
 // Proche : pas juste, mais une réponse acceptable est dans les 3 premiers résultats (Moteur.search).
@@ -48,16 +57,50 @@ function mesurer(f, recs, cle) {
   if (!CHARGES.has(k)) CHARGES.set(k, charger(f, recs));
   const [M, ix] = CHARGES.get(k);
   return REF.questions.map((x) => {
+    if (aRevoir(x)) return { etat: "à revoir", p: "", top: [] };
     const o = x.options || {}, C = M.choisir(ix, x.q, { ...o, k: 20 }), top = M.search(ix, x.q, { ...o, k: 3 }).map((y) => y.r.id);
     const p = C.principal ? C.principal.id : "";
     const etat = x.ok.includes(p) ? "juste" : top.some((id) => x.ok.includes(id)) ? "proche" : "manqué";
     return { etat, p, top };
   });
 }
-const compte = (res) => ({ juste: res.filter((r) => r.etat === "juste").length, proche: res.filter((r) => r.etat === "proche").length });
-const ligneScore = (nom, c) => `| ${nom} | ${c.juste} / ${REF.questions.length} | ${c.juste + c.proche} / ${REF.questions.length} |`;
+// Oracle : à revoir si aucune réponse acceptable n'existe dans l'index actuel.
+const aRevoir = (x) => !x.ok.some((id) => parId.has(id));
+const famille = (x) => x.famille || "noyau";
+const compte = (res, fam) => { const l = res.filter((r, i) => r.etat !== "à revoir" && (!fam || famille(REF.questions[i]) === fam));
+  return { juste: l.filter((r) => r.etat === "juste").length, proche: l.filter((r) => r.etat === "proche").length, total: l.length }; };
+const parFamille = (res) => ({ noyau: compte(res, "noyau"), saison: compte(res, "saison") });
+const ligneScore = (nom, c) => `| ${nom} | ${c.juste} / ${c.total} | ${c.juste + c.proche} / ${c.total} |`;
 const titre = (id) => (id ? `${id} ${(parId.get(id) || { t: "" }).t.slice(0, 50)}` : "aucune");
 
+if (args.includes("--examen")) {
+  REF = lire(LISTES[0]);
+  const ech = REF.echantillon_examen || [], res = mesurer(path.join(__dirname, "moteur.js"));
+  console.log(`### Échantillon d'examen (${ech.length} questions du noyau, liste fixe)\n\n| Question | État | Votre démarche | 3 premiers |\n|---|---|---|---|`);
+  for (const q of ech) {
+    const i = REF.questions.findIndex((x) => x.q === q), r = i < 0 ? null : res[i];
+    console.log(r ? `| ${q} | ${r.etat} | ${titre(r.p)} | ${r.top.map(titre).join(" ; ")} |` : `| ${q} | absente de la liste | | |`);
+  }
+  process.exit(0);
+}
+if (args.includes("--historique")) {
+  const fh = path.join(D, "historique_mesure.json"), H = fs.existsSync(fh) ? JSON.parse(fs.readFileSync(fh, "utf8")) : { objet: "", mesures: [] };
+  H.objet = "Historique des scores des questions de référence (scripts/assistant/mesure.js --historique, lancé à chaque mise à jour par maj.py) : une ligne par liste et par date de l'export de l'index ; juste, juste ou proche, total mesuré (hors questions à revoir), à revoir. Pour voir une dérive lente.";
+  const date = lire("index_meta.json").date_export;
+  for (const f of LISTES) {
+    REF = lire(f); const res = mesurer(path.join(__dirname, "moteur.js")), c = compte(res);
+    H.mesures = H.mesures.filter((m) => !(m.date === date && m.liste === f));
+    H.mesures.push({ date, liste: f, juste: c.juste, juste_ou_proche: c.juste + c.proche, total: c.total, a_revoir: res.filter((r) => r.etat === "à revoir").length });
+  }
+  H.mesures.sort((a, b) => (a.date + a.liste).localeCompare(b.date + b.liste));
+  fs.writeFileSync(fh, JSON.stringify(H, null, 1) + "\n");
+  console.log(`historique_mesure.json : mesure du ${date} enregistrée.`);
+  for (const f of LISTES) {
+    console.log(`\n${f}\n\n| Date | Juste | Juste ou proche | Total | À revoir |\n|---|---|---|---|---|`);
+    for (const m of H.mesures.filter((m) => m.liste === f).slice(-6)) console.log(`| ${m.date} | ${m.juste} | ${m.juste_ou_proche} | ${m.total} | ${m.a_revoir} |`);
+  }
+  process.exit(0);
+}
 let fAvant = opt("--avant-fichier"), tmp = null;
 const rev = opt("--avant"), revIndex = opt("--index-avant"), JSON_SORTIE = args.includes("--json"), sortie = [];
 const R_AVANT = revIndex ? JSON.parse(execFileSync("git", ["show", `${revIndex}:donnees/assistant/index.json`], { cwd: RACINE, maxBuffer: 1 << 30 }).toString("utf8")) : null;
@@ -72,6 +115,12 @@ REF = lire(f);
 if (LISTES.length > 1) log(`\n### ${f}\n`);
 if (REF.statut !== "validée") log(`> Liste de référence : statut « ${REF.statut} ».\n`);
 const apres = mesurer(path.join(__dirname, "moteur.js"));
+const revoir = REF.questions.filter(aRevoir);
+if (revoir.length) {
+  log(`**${revoir.length} question(s) à revoir** (aucune réponse acceptable dans l'index actuel ; hors du score) :\n`);
+  for (const x of revoir) log(`- « ${x.q} » : ${x.ok.join(", ")} absente(s) de l'index`);
+  log("");
+}
 log("| Moteur | Juste (« Votre démarche ») | Juste ou proche (3 premiers) |\n|---|---|---|");
 const comparer = !!(fAvant || R_AVANT);
 if (!comparer) {
@@ -79,17 +128,18 @@ if (!comparer) {
   const m = REF.questions.map((x, i) => [x, apres[i]]).filter(([, r]) => r.etat !== "juste");
   log(`\n${m.length} questions pas justes :\n\n| Question | État | Votre démarche | 3 premiers |\n|---|---|---|---|`);
   for (const [x, r] of m) log(`| ${x.q}${libOpt(x.options)} | ${r.etat} | ${titre(r.p)} | ${r.top.join(" ")} |`);
-  sortie.push({ liste: f, apres: compte(apres), total: REF.questions.length });
+  sortie.push({ liste: f, apres: compte(apres), total: compte(apres).total, familles: { apres: parFamille(apres) }, a_revoir: revoir.map((x) => ({ q: x.q, ok: x.ok })) });
 } else {
   const avant = R_AVANT ? mesurer(path.join(__dirname, "moteur.js"), R_AVANT, "index-avant") : mesurer(fAvant);
   const nom = R_AVANT ? `avant (index de ${revIndex})` : `avant${rev ? ` (${rev})` : ""}`;
   log(ligneScore(nom, compte(avant)));
   log(ligneScore("après", compte(apres)));
-  const ch = REF.questions.map((x, i) => [x, avant[i], apres[i]]).filter(([, a, b]) => a.etat !== b.etat || a.p !== b.p);
+  const ch = REF.questions.map((x, i) => [x, avant[i], apres[i]]).filter(([x, a, b]) => !aRevoir(x) && (a.etat !== b.etat || a.p !== b.p));
   log(`\n${ch.length} questions changent :\n\n| Question | Avant | Après |\n|---|---|---|`);
   for (const [x, a, b] of ch) log(`| ${x.q}${libOpt(x.options)} | ${a.etat} · ${titre(a.p)} | ${b.etat} · ${titre(b.p)} |`);
-  sortie.push({ liste: f, total: REF.questions.length, avant: compte(avant), apres: compte(apres),
-    changent: ch.map(([x, a, b]) => ({ q: x.q, avant: a.etat, apres: b.etat, p_avant: a.p, p_apres: b.p })) });
+  sortie.push({ liste: f, total: compte(apres).total, avant: compte(avant), apres: compte(apres),
+    familles: { avant: parFamille(avant), apres: parFamille(apres) }, a_revoir: revoir.map((x) => ({ q: x.q, ok: x.ok })),
+    changent: ch.map(([x, a, b]) => ({ q: x.q, famille: famille(x), avant: a.etat, apres: b.etat, p_avant: a.p, p_apres: b.p })) });
 }
 }
 if (JSON_SORTIE) console.log(JSON.stringify(sortie));

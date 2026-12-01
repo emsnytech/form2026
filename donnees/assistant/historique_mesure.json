@@ -1,0 +1,21 @@
+{
+ "objet": "Historique des scores des questions de référence (scripts/assistant/mesure.js --historique, lancé à chaque mise à jour par maj.py) : une ligne par liste et par date de l'export de l'index ; juste, juste ou proche, total mesuré (hors questions à revoir), à revoir. Pour voir une dérive lente.",
+ "mesures": [
+  {
+   "date": "2026-12-01",
+   "liste": "questions_reference_annuaire.json",
+   "juste": 26,
+   "juste_ou_proche": 38,
+   "total": 45,
+   "a_revoir": 0
+  },
+  {
+   "date": "2026-12-01",
+   "liste": "questions_reference.json",
+   "juste": 176,
+   "juste_ou_proche": 186,
+   "total": 203,
+   "a_revoir": 0
+  }
+ ]
+}

@@ -1,10 +1,11 @@
 {
- "objet": "Questions de référence pour mesurer le classement du moteur (scripts/assistant/mesure.js). Une à quatre mots, formulées comme un usager les taperait, tirées des démarches les plus demandées, et quelques titres saisis en entier, signalés par l'éditeur ; pour chacune, les réponses acceptables (identifiants de l'index). Une réponse est juste quand « Votre démarche » en fait partie ; proche quand l'une d'elles est dans les 3 premiers résultats sans être « Votre démarche ».",
+ "objet": "Questions de référence pour mesurer le classement du moteur (scripts/assistant/mesure.js). Une à quatre mots, formulées comme un usager les taperait, tirées des démarches les plus demandées, et quelques titres saisis en entier, signalés par l'éditeur ; pour chacune, les réponses acceptables (identifiants de l'index). Une réponse est juste quand « Votre démarche » en fait partie ; proche quand l'une d'elles est dans les 3 premiers résultats sans être « Votre démarche ». Famille : « noyau » ou « saison » (champ famille). echantillon_examen : 12 questions du noyau dont mesure.js --examen imprime la réponse complète pour relecture ; liste fixe, à ne pas changer d'une mise à jour à l'autre.",
  "statut": "validée",
  "sources": {
   "Observatoire": "Observatoire de la qualité des démarches en ligne (DINUM), édition 15 : démarches classées par volume",
   "Démarche Numérique": "Démarche Numérique : démarches classées par nombre de dossiers (descriptif repris dans l'index)",
-  "Éditeur": "Cas signalés par l'éditeur (29 novembre 2026) : titre d'une démarche saisi en entier"
+  "Éditeur": "Cas signalés par l'éditeur (29 novembre 2026) : titre d'une démarche saisi en entier",
+  "Signalement": "Défaut signalé par un usager, l'éditeur ou Philippe Vrignaud : une question par défaut de recherche, avec sa date (« Signalement AAAA-MM-JJ »)"
  },
  "questions": [
   {
@@ -13,7 +14,8 @@
    "ok": [
     "SP-R60692"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -22,7 +24,8 @@
     "SP-R49811",
     "SP-F10662"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -31,7 +34,8 @@
     "SP-R49811",
     "SP-F10662"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -40,7 +44,8 @@
     "SP-R49811",
     "SP-F10662"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -48,7 +53,8 @@
    "ok": [
     "SP-R49830"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -57,7 +63,8 @@
     "SP-R49813",
     "SP-F265"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -65,7 +72,8 @@
    "ok": [
     "SP-R49814"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -74,7 +82,8 @@
     "SP-R49815",
     "SP-F34441"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -83,7 +92,8 @@
     "SP-R49815",
     "SP-F34441"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -91,7 +101,8 @@
    "ok": [
     "SP-R52880"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -99,7 +110,8 @@
    "ok": [
     "SP-R52880"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -107,7 +119,8 @@
    "ok": [
     "SP-R52880"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -115,7 +128,8 @@
    "ok": [
     "SP-R49829"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -124,7 +138,8 @@
     "SP-R1261",
     "SP-F672"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -133,7 +148,8 @@
     "SP-F3053",
     "SP-F303"
    ],
-   "origine": "questions de référence des PR 104 à 106"
+   "origine": "questions de référence des PR 104 à 106",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -141,7 +157,8 @@
    "ok": [
     "SP-F2265"
    ],
-   "origine": "questions de référence des PR 104 à 106"
+   "origine": "questions de référence des PR 104 à 106",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -149,7 +166,8 @@
    "ok": [
     "SP-R62328"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -158,7 +176,8 @@
     "SP-R18929",
     "SP-R76828"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -166,7 +185,8 @@
    "ok": [
     "SP-R31528"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -174,7 +194,8 @@
    "ok": [
     "SP-R31528"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -183,7 +204,8 @@
     "SP-R49998",
     "SP-F1636"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -192,7 +214,8 @@
     "SP-R49998",
     "SP-F1636"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -200,7 +223,8 @@
    "ok": [
     "SP-R55515"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -208,7 +232,8 @@
    "ok": [
     "SP-F1637"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -216,7 +241,8 @@
    "ok": [
     "SP-R51814"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -224,7 +250,8 @@
    "ok": [
     "SP-R46472"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -232,7 +259,8 @@
    "ok": [
     "SP-R46472"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -240,7 +268,8 @@
    "ok": [
     "SP-F14860"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -250,7 +279,8 @@
     "SP-F14860",
     "SP-R49998"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -258,7 +288,8 @@
    "ok": [
     "SP-F12484"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -267,7 +298,8 @@
     "SP-F19030",
     "SP-R19136"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -275,7 +307,8 @@
    "ok": [
     "SP-R32720"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -284,7 +317,8 @@
     "SP-R57308",
     "SP-F987"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -292,7 +326,8 @@
    "ok": [
     "SP-F2867"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -300,7 +335,8 @@
    "ok": [
     "SP-F1814"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "emploi",
@@ -308,7 +344,8 @@
    "ok": [
     "SP-R68302"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "retraite",
@@ -316,7 +353,8 @@
    "ok": [
     "SP-R64411"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "retraite",
@@ -324,7 +362,8 @@
    "ok": [
     "SP-R64411"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "retraite",
@@ -332,7 +371,8 @@
    "ok": [
     "SP-R64410"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "retraite",
@@ -340,7 +380,8 @@
    "ok": [
     "SP-R58202"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "retraite",
@@ -348,7 +389,8 @@
    "ok": [
     "SP-R58202"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "retraite",
@@ -357,7 +399,8 @@
     "SP-R43961",
     "SP-F15396"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "retraite",
@@ -366,7 +409,8 @@
     "SP-F12842",
     "SP-R1399"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "retraite",
@@ -375,7 +419,8 @@
     "SP-F13845",
     "SP-R36296"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "impôts",
@@ -384,7 +429,8 @@
     "SP-R1280",
     "SP-F358"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "impôts",
@@ -393,7 +439,8 @@
     "SP-R1280",
     "SP-F358"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "impôts",
@@ -403,7 +450,8 @@
     "SP-R1280",
     "SP-F34328"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "impôts",
@@ -411,7 +459,8 @@
    "ok": [
     "SP-R2771"
    ],
-   "origine": "questions de référence des PR 104 à 106"
+   "origine": "questions de référence des PR 104 à 106",
+   "famille": "noyau"
   },
   {
    "theme": "impôts",
@@ -419,7 +468,8 @@
    "ok": [
     "SP-F34009"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "impôts",
@@ -428,7 +478,8 @@
     "SP-F35894",
     "SP-R66343"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "impôts",
@@ -436,7 +487,8 @@
    "ok": [
     "SP-F59"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "impôts",
@@ -444,7 +496,8 @@
    "ok": [
     "SP-F42"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "impôts",
@@ -452,7 +505,8 @@
    "ok": [
     "SP-F12"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "impôts",
@@ -460,7 +514,8 @@
    "ok": [
     "SP-F34392"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "impôts",
@@ -468,7 +523,8 @@
    "ok": [
     "SP-F3124"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "impôts",
@@ -476,7 +532,8 @@
    "ok": [
     "SP-R34630"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "impôts",
@@ -485,7 +542,8 @@
     "SP-R39812",
     "SP-F21258"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "impôts",
@@ -494,7 +552,8 @@
     "SP-R47754",
     "SP-F33805"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "impôts",
@@ -503,7 +562,8 @@
     "SP-R48628",
     "SP-F34118"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "impôts",
@@ -513,7 +573,8 @@
     "SP-R42969",
     "SP-R57169"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -524,7 +585,8 @@
     "SP-F1050",
     "SP-R13567"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -533,7 +595,8 @@
     "SP-R48603",
     "SP-F1050"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -542,7 +605,8 @@
     "SP-R47917",
     "SP-F1726"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -552,7 +616,8 @@
     "SP-R49279",
     "SP-R48607"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -561,7 +626,8 @@
     "SP-R41137",
     "SP-F1707"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -570,7 +636,8 @@
     "SP-R41137",
     "SP-F1707"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -579,7 +646,8 @@
     "SP-F1360",
     "SP-R52957"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -588,7 +656,8 @@
     "SP-R52957",
     "SP-R68264"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -597,7 +666,8 @@
     "SP-R59473",
     "SP-R44284"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -606,7 +676,8 @@
     "SP-R59473",
     "SP-R44284"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -614,7 +685,8 @@
    "ok": [
     "SP-R68776"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -623,7 +695,8 @@
     "SP-R17121",
     "SP-F17970"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -631,7 +704,8 @@
    "ok": [
     "SP-R39502"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -639,7 +713,8 @@
    "ok": [
     "SP-R49186"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -647,7 +722,8 @@
    "ok": [
     "SP-R59785"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -655,7 +731,8 @@
    "ok": [
     "SP-R42947"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -666,7 +743,8 @@
     "SP-R67336",
     "SP-F31133"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -674,7 +752,8 @@
    "ok": [
     "SP-R45443"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -682,7 +761,8 @@
    "ok": [
     "SP-R11026"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -691,7 +771,8 @@
     "SP-R11026",
     "SP-R42185"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -699,7 +780,8 @@
    "ok": [
     "SP-R42185"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -707,7 +789,8 @@
    "ok": [
     "SP-R42185"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -715,7 +798,8 @@
    "ok": [
     "SP-R39689"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -725,7 +809,8 @@
     "SP-R79213",
     "SP-R49631"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -733,7 +818,8 @@
    "ok": [
     "SP-R49929"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "véhicule",
@@ -742,7 +828,8 @@
     "SP-R77468",
     "SP-F39280"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "saison"
   },
   {
    "theme": "papiers",
@@ -752,7 +839,8 @@
     "SP-R62483",
     "SP-F1341"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -760,7 +848,8 @@
    "ok": [
     "SP-R62483"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -768,7 +857,8 @@
    "ok": [
     "SP-F1344"
    ],
-   "origine": "questions de référence des PR 104 à 106"
+   "origine": "questions de référence des PR 104 à 106",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -778,7 +868,8 @@
     "SP-R62484",
     "SP-F14929"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -786,7 +877,8 @@
    "ok": [
     "SP-R62484"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -794,7 +886,8 @@
    "ok": [
     "SP-F21246"
    ],
-   "origine": "questions de référence des PR 104 à 106"
+   "origine": "questions de référence des PR 104 à 106",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -803,7 +896,8 @@
     "SP-R42946",
     "SP-F14930"
    ],
-   "origine": "questions de référence des PR 104 à 106"
+   "origine": "questions de référence des PR 104 à 106",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -812,7 +906,8 @@
     "SP-R1406",
     "SP-F1427"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -821,7 +916,8 @@
     "SP-R42837",
     "SP-F1432"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -830,7 +926,8 @@
     "SP-R42838",
     "SP-F1444"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -838,7 +935,8 @@
    "ok": [
     "SP-F11994"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -847,7 +945,8 @@
     "SP-R1264",
     "SP-F1420"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -856,7 +955,8 @@
     "SP-R1264",
     "SP-F1420"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -864,7 +964,8 @@
    "ok": [
     "SP-R46162"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -874,7 +975,8 @@
     "SP-F1656",
     "SP-R62576"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -883,7 +985,8 @@
     "SP-F885",
     "SP-R63177"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -892,7 +995,8 @@
     "SP-R2054",
     "SP-F870"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -901,7 +1005,8 @@
     "SP-R51719",
     "SP-F871"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -910,7 +1015,8 @@
     "SP-R46121",
     "SP-F1359"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -918,7 +1024,8 @@
    "ok": [
     "SP-R16396"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -928,7 +1035,8 @@
     "SP-R58939",
     "SP-R12675"
    ],
-   "origine": "questions de référence des PR 104 à 106"
+   "origine": "questions de référence des PR 104 à 106",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -937,7 +1045,8 @@
     "SP-F909",
     "SP-F16507"
    ],
-   "origine": "questions de référence des PR 104 à 106"
+   "origine": "questions de référence des PR 104 à 106",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -945,7 +1054,8 @@
    "ok": [
     "SP-F961"
    ],
-   "origine": "questions de référence des PR 104 à 106"
+   "origine": "questions de référence des PR 104 à 106",
+   "famille": "noyau"
   },
   {
    "theme": "étrangers",
@@ -953,7 +1063,8 @@
    "ok": [
     "SP-R50559"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "étrangers",
@@ -962,7 +1073,8 @@
     "SP-R62504",
     "SP-R59398"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "étrangers",
@@ -971,7 +1083,8 @@
     "SP-R59398",
     "SP-R62504"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "étrangers",
@@ -981,7 +1094,8 @@
     "SP-R59398",
     "SP-R62504"
    ],
-   "origine": "Démarche Numérique"
+   "origine": "Démarche Numérique",
+   "famille": "noyau"
   },
   {
    "theme": "étrangers",
@@ -989,7 +1103,8 @@
    "ok": [
     "SP-R68987"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "étrangers",
@@ -997,7 +1112,8 @@
    "ok": [
     "SP-F2213"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "étrangers",
@@ -1006,7 +1122,8 @@
     "SP-F2191",
     "SP-R10751"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1016,7 +1133,8 @@
     "SP-R42726",
     "SP-F2882"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1024,7 +1142,8 @@
    "ok": [
     "SP-R42725"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1033,7 +1152,8 @@
     "SP-R50282",
     "SP-F19778"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1041,7 +1161,8 @@
    "ok": [
     "SP-R50282"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1049,7 +1170,8 @@
    "ok": [
     "SP-R50217"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1058,7 +1180,8 @@
     "SP-R1292",
     "SP-R41448"
    ],
-   "origine": "questions de référence des PR 104 à 106"
+   "origine": "questions de référence des PR 104 à 106",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1068,7 +1191,8 @@
     "SP-R41448",
     "SP-F12006"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1077,7 +1201,8 @@
     "SP-R1292",
     "SP-R41448"
    ],
-   "origine": "questions de référence des PR 104 à 106"
+   "origine": "questions de référence des PR 104 à 106",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1085,7 +1210,8 @@
    "ok": [
     "SP-R1332"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1094,7 +1220,8 @@
     "SP-R50656",
     "SP-F13213"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1102,7 +1229,8 @@
    "ok": [
     "SP-R1165"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1111,7 +1239,8 @@
     "SP-R1361",
     "SP-F827"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1119,7 +1248,8 @@
    "ok": [
     "SP-R50504"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1129,7 +1259,8 @@
     "SP-R67285",
     "SP-R48844"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1137,7 +1268,8 @@
    "ok": [
     "SP-R14412"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1146,7 +1278,8 @@
     "SP-R50387",
     "SP-F2550"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1156,7 +1289,8 @@
     "SP-F39152",
     "SP-F345"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1164,7 +1298,8 @@
    "ok": [
     "SP-R72513"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1173,7 +1308,8 @@
     "SP-R1448",
     "SP-R57339"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1182,7 +1318,8 @@
     "SP-R57339",
     "SP-F1249"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1192,7 +1329,8 @@
     "SP-F32485",
     "SP-R32169"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1200,7 +1338,8 @@
    "ok": [
     "SP-F15292"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1209,7 +1348,8 @@
     "SP-R2358",
     "SP-R18364"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1217,7 +1357,8 @@
    "ok": [
     "SP-R54933"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1225,7 +1366,8 @@
    "ok": [
     "SP-R1257"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "logement",
@@ -1233,7 +1375,8 @@
    "ok": [
     "SP-R34754"
    ],
-   "origine": "questions de référence des PR 104 à 106"
+   "origine": "questions de référence des PR 104 à 106",
+   "famille": "noyau"
   },
   {
    "theme": "logement",
@@ -1241,7 +1384,8 @@
    "ok": [
     "SP-R34754"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "logement",
@@ -1250,7 +1394,8 @@
     "SP-R34754",
     "SP-F10007"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "logement",
@@ -1258,7 +1403,8 @@
    "ok": [
     "SP-R51424"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "logement",
@@ -1266,7 +1412,8 @@
    "ok": [
     "SP-R55191"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "logement",
@@ -1274,7 +1421,8 @@
    "ok": [
     "SP-R67121"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "logement",
@@ -1284,7 +1432,8 @@
     "SP-R51461",
     "SP-R2033"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "logement",
@@ -1293,7 +1442,8 @@
     "SP-R69012",
     "SP-R68865"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "logement",
@@ -1302,7 +1452,8 @@
     "SP-R52221",
     "SP-F1986"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "logement",
@@ -1311,7 +1462,8 @@
     "SP-R2028",
     "SP-R52221"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "logement",
@@ -1320,7 +1472,8 @@
     "SP-F33667",
     "SP-R74067"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "logement",
@@ -1329,7 +1482,8 @@
     "SP-R66317",
     "SP-R64469"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "logement",
@@ -1337,7 +1491,8 @@
    "ok": [
     "SP-F10009"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "handicap",
@@ -1346,7 +1501,8 @@
     "SP-R67285",
     "SP-R48844"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "handicap",
@@ -1355,7 +1511,8 @@
     "SP-F34049",
     "SP-R49549"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "handicap",
@@ -1364,7 +1521,8 @@
     "SP-F14202",
     "SP-R48844"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "éducation",
@@ -1373,7 +1531,8 @@
     "SP-R60054",
     "SP-R11499"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "éducation",
@@ -1381,7 +1540,8 @@
    "ok": [
     "SP-R60034"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "éducation",
@@ -1389,7 +1549,8 @@
    "ok": [
     "SP-F12214"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "éducation",
@@ -1398,7 +1559,8 @@
     "SP-R75873",
     "SP-F12216"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "éducation",
@@ -1406,7 +1568,8 @@
    "ok": [
     "SP-R53765"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "éducation",
@@ -1415,7 +1578,8 @@
     "SP-R65004",
     "SP-F2323"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "éducation",
@@ -1423,7 +1587,8 @@
    "ok": [
     "SP-F2322"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "éducation",
@@ -1431,7 +1596,8 @@
    "ok": [
     "SP-R60303"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "éducation",
@@ -1440,7 +1606,8 @@
     "SP-R42572",
     "SP-F23476"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "éducation",
@@ -1449,7 +1616,8 @@
     "SP-F34959",
     "DN-47480"
    ],
-   "origine": "Démarche Numérique"
+   "origine": "Démarche Numérique",
+   "famille": "noyau"
   },
   {
    "theme": "justice",
@@ -1459,7 +1627,8 @@
     "SP-F18074",
     "SP-R66463"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "justice",
@@ -1467,7 +1636,8 @@
    "ok": [
     "SP-F1435"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "justice",
@@ -1477,7 +1647,8 @@
     "SP-R77529",
     "SP-R19620"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "justice",
@@ -1488,7 +1659,8 @@
     "SP-R47816",
     "SP-R48112"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "justice",
@@ -1497,7 +1669,8 @@
     "SP-F31324",
     "SP-R46526"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "justice",
@@ -1505,7 +1678,8 @@
    "ok": [
     "SP-R20689"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "justice",
@@ -1514,7 +1688,8 @@
     "SP-R58969",
     "SP-R67053"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "entreprise",
@@ -1526,7 +1701,8 @@
    "options": {
     "pub": "entreprise"
    },
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "entreprise",
@@ -1535,7 +1711,8 @@
     "SP-R19133",
     "SP-R46804"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "entreprise",
@@ -1547,7 +1724,8 @@
    "options": {
     "pub": "entreprise"
    },
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "entreprise",
@@ -1559,7 +1737,8 @@
    "options": {
     "pub": "entreprise"
    },
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "entreprise",
@@ -1570,7 +1749,8 @@
    "options": {
     "pub": "entreprise"
    },
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "entreprise",
@@ -1579,7 +1759,8 @@
     "SP-F21000",
     "SP-R19859"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "entreprise",
@@ -1590,7 +1771,8 @@
    "options": {
     "pub": "entreprise"
    },
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "entreprise",
@@ -1598,7 +1780,8 @@
    "ok": [
     "DN-69348"
    ],
-   "origine": "Démarche Numérique"
+   "origine": "Démarche Numérique",
+   "famille": "noyau"
   },
   {
    "theme": "association",
@@ -1610,7 +1793,8 @@
    "options": {
     "pub": "association"
    },
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "association",
@@ -1622,7 +1806,8 @@
    "options": {
     "pub": "association"
    },
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "association",
@@ -1634,7 +1819,8 @@
    "options": {
     "pub": "association"
    },
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "association",
@@ -1643,7 +1829,8 @@
     "SP-R14534",
     "SP-F766"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "retraite",
@@ -1652,7 +1839,8 @@
     "SP-R42866",
     "SP-F13941"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "retraite",
@@ -1662,7 +1850,8 @@
     "SP-R42866",
     "SP-F13941"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -1670,7 +1859,8 @@
    "ok": [
     "SP-R11193"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "papiers",
@@ -1678,7 +1868,8 @@
    "ok": [
     "SP-F930"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "éducation",
@@ -1687,7 +1878,8 @@
     "SP-F1864",
     "SP-F1881"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "famille",
@@ -1696,7 +1888,8 @@
     "SP-F1878",
     "SP-R21206"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -1705,7 +1898,8 @@
     "SP-F171",
     "SP-F175"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "santé",
@@ -1714,7 +1908,8 @@
     "SP-F163",
     "SP-R10884"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "entreprise",
@@ -1723,7 +1918,8 @@
     "SP-R68227",
     "SP-R14267"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "logement",
@@ -1732,7 +1928,8 @@
     "SP-F33667",
     "SP-R74067"
    ],
-   "origine": "Observatoire"
+   "origine": "Observatoire",
+   "famille": "noyau"
   },
   {
    "theme": "collectivité",
@@ -1743,7 +1940,8 @@
    "options": {
     "pub": "collectivite"
    },
-   "origine": "Démarche Numérique"
+   "origine": "Démarche Numérique",
+   "famille": "noyau"
   },
   {
    "theme": "collectivité",
@@ -1754,7 +1952,8 @@
    "options": {
     "pub": "collectivite"
    },
-   "origine": "Démarche Numérique"
+   "origine": "Démarche Numérique",
+   "famille": "noyau"
   },
   {
    "theme": "collectivité",
@@ -1771,7 +1970,8 @@
    "options": {
     "pub": "collectivite"
    },
-   "origine": "Démarche Numérique"
+   "origine": "Démarche Numérique",
+   "famille": "noyau"
   },
   {
    "theme": "collectivité",
@@ -1782,7 +1982,8 @@
    "options": {
     "pub": "collectivite"
    },
-   "origine": "Démarche Numérique"
+   "origine": "Démarche Numérique",
+   "famille": "noyau"
   },
   {
    "theme": "collectivité",
@@ -1790,7 +1991,8 @@
    "ok": [
     "DN-160382"
    ],
-   "origine": "Éditeur"
+   "origine": "Éditeur",
+   "famille": "saison"
   },
   {
    "theme": "entreprise",
@@ -1798,7 +2000,37 @@
    "ok": [
     "DN-161645"
    ],
-   "origine": "Éditeur"
+   "origine": "Éditeur",
+   "famille": "saison"
+  },
+  {
+   "theme": "famille",
+   "q": "comment obtenir la prime d'activité",
+   "ok": [
+    "SP-R42724",
+    "SP-R42726",
+    "SP-F2882"
+   ],
+   "origine": "Signalement 2026-12-01",
+   "famille": "noyau"
   }
- ]
+ ],
+ "echantillon_examen": [
+  "carte vitale perdue",
+  "actualisation france travail",
+  "corriger ma carrière",
+  "déclaration de revenus",
+  "carte grise",
+  "passeport",
+  "titre de séjour",
+  "prime d'activité",
+  "demande de logement social",
+  "bourse collège",
+  "aide juridictionnelle",
+  "detr"
+ ],
+ "familles": {
+  "noyau": "démarche pérenne : une baisse bloque la mise à jour (compare_maj.py)",
+  "saison": "aide ponctuelle, campagne datée ou événement : une baisse alerte seulement"
+ }
 }

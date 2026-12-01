@@ -24,7 +24,7 @@ def verifie(nom, ok, detail=""):
     if not ok: echecs.append(nom)
 
 
-scripts = [c[0] for c in [s.get("commande") for s in S["collecte"] + S["preparation"]] if c] + [c[1] for c in S["controles"]]
+scripts = [c[1] if c[0] in ("node", "python3") else c[0] for c in [s.get("commande") for s in S["collecte"] + S["preparation"]] if c] + [c[1] for c in S["controles"]]
 absents = [x for x in scripts if not (RACINE / x).exists()]
 verifie("M1 chaque script du manifeste existe", not absents, " ".join(absents))
 sans_date = [s["id"] for s in S["collecte"] if not date_source(s["date"])]
