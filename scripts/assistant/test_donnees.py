@@ -15,13 +15,18 @@ Règles vraies quelles que soient les données du jour, une phrase par ligne :
   asymétriques (décision de l'éditeur du 1er décembre 2026) : alerte à 2 % dans les deux sens, blocage à 5 % pour une baisse
   nette et à 10 % pour une hausse nette (comme les ajouts de compare_maj.py, qui borne séparément retraits et ajouts) ;
 - France services (france_services.json) : lat, lon, code postal à 5 chiffres, code INSEE ; sinon alerte ;
-- cas témoins (donnees/assistant/cas_temoins.json) : champs clés de chaque cas, avec la raison du choix.
+- cas témoins (donnees/assistant/cas_temoins.json) : champs clés de chaque cas, avec la raison du choix ;
+- reformulations d'usager (reformulations.json, pilote du 3 décembre 2026) : chaque entrée existe dans l'index, chaque phrase
+  respecte les règles de scripts/assistant/reformulations.py (10 au plus, 2 mots au moins, pas de mots génériques seuls, pas de
+  reprise du titre, pas de sigle ni de nom propre absents de la fiche, pas de donnée personnelle) ; en alerte : les entrées dont
+  le titre ou la description ont changé depuis la génération, et les entrées du périmètre sans reformulation (maj.py les
+  rapporte à chaque mise à jour).
 
 Sortie : « OK », « ALERTE » (n'échoue pas) ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. Lancé par maj.py
 (étage contrôles) et en CI (controle-fiches.yml). Les sélections de l'accueil sont contrôlées par test_selections.py, qui
 réutilise lire_avant().
 """
-import argparse, glob, json, re, subprocess, sys
+import argparse, glob, importlib.util, json, re, subprocess, sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -72,9 +77,33 @@ def contacts_dn():
     return ids
 
 
+def reformulations(a, ix, par_id):
+    """Reformulations d'usager : règles de génération (échec), fraîcheur et couverture du périmètre (alertes)."""
+    p = Path(a.reformulations)
+    if not p.exists(): dit("ALERTE", "F0 reformulations.json absent : le moteur fonctionne sans reformulations d'usager"); return
+    spec = importlib.util.spec_from_file_location("reformulations_teste", Path(__file__).with_name("reformulations.py"))
+    RF = importlib.util.module_from_spec(spec); spec.loader.exec_module(RF)
+    E = json.loads(p.read_text(encoding="utf-8")).get("entrees", {})
+    inconnues = [i for i in E if i not in par_id]
+    verifie(f"F1 chaque entrée de reformulations.json existe dans l'index ({len(E)} entrées)", not inconnues, ", ".join(inconnues[:10]))
+    mauvaises = [f"{i} : « {ph[:60]} » ({m})" for i, e in E.items() if i in par_id
+                 for ph, m in [(ph, RF.motif_ecart(ph, par_id[i])) for ph in e.get("p", [])] + ([("", "plus de 10 phrases")] if len(e.get("p", [])) > RF.MAX_PHRASES else []) if m]
+    verifie("F2 chaque phrase respecte les règles de génération (10 au plus par entrée, 2 mots au moins, pas de mots génériques seuls, pas de "
+            "reprise du titre, pas de sigle ni de nom propre absents de la fiche, pas de donnée personnelle)", not mauvaises, " ; ".join(mauvaises[:5]))
+    perimees = [i for i, e in E.items() if i in par_id and e.get("sig") != RF.signature(par_id[i])]
+    if perimees: dit("ALERTE", f"F3 {len(perimees)} entrée(s) dont le titre ou la description ont changé depuis la génération : à régénérer "
+                              f"(reformulations.py lots), ex. {nom_dem(par_id[perimees[0]])}")
+    else: dit("OK", "F3 reformulations à jour du titre et de la description de chaque entrée")
+    manque = [i for i in RF.perimetre(ix) if i not in E]
+    if manque: dit("ALERTE", f"F4 {len(manque)} entrée(s) du périmètre du pilote sans reformulation (nouvelles, ou phrases toutes écartées), "
+                            f"ex. {nom_dem(par_id[manque[0]])}")
+    else: dit("OK", "F4 chaque entrée du périmètre du pilote a des reformulations")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ref", default="origin/main"); ap.add_argument("--avant"); ap.add_argument("--index", default=str(D / "index.json"))
+    ap.add_argument("--reformulations", default=str(D / "reformulations.json"))
     a = ap.parse_args()
     ix = json.loads(Path(a.index).read_text(encoding="utf-8")); par_id = {r["id"]: r for r in ix}
     avant = lire_avant("index.json", a.avant, a.ref)
@@ -139,6 +168,8 @@ def main():
                 if lignes and not any(c["id"] in x.get("ids", []) for x in lignes): ecarts.append(f"n'est plus regroupée avec {at['variante_de']}")
         titre = nom_dem(r) if r else c["id"]
         verifie(f"T {titre} ({c['particularite']})", not ecarts, "; ".join(ecarts) + f". Pourquoi ce cas : {c['pourquoi']}")
+
+    reformulations(a, ix, par_id)
 
     print(f"\nDonnées de l'index : {compte['OK']} règle(s) passée(s), {compte['ALERTE']} alerte(s), {compte['ÉCHEC']} échec(s).")
     sys.exit(1 if compte["ÉCHEC"] else 0)

@@ -686,6 +686,13 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     });
     return { texte, corrections };
   }
+  // Reformulations d'usager (reformulations.json, chargé par chargerReformulations avant l'index ; pilote du 3 décembre 2026) :
+  // façons de demander une démarche en langage courant, jamais affichées. Chaque mot (ou expression) d'une entrée compte une
+  // seule fois, quel que soit le nombre de phrases qui le portent, avec un poids nettement sous celui du titre (3) et sous
+  // celui de la description (1).
+  const POIDS_REFORMULATION = 0.8;
+  let REFORMULATIONS = null;
+  function chargerReformulations(d) { REFORMULATIONS = (d && d.entrees) || null; }
   function build(recs) {
     RECS_VOCAB = recs; VOCAB = null;   // vocabulaire construit à la première correction (pas au chargement)
     const inv = new Map(); const len = new Float32Array(recs.length); let tot = 0;
@@ -696,6 +703,15 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
         if (s) { const n = " " + norm(s) + " "; for (const [e, j] of JETONS_EXPRESSION.concat(SENS_JETONS)) if (n.includes(" " + e + " ")) tf.set(j, (tf.get(j) || 0) + w); }
       };
       add(r.t, 3); add(r.d, 1); add(EV_LABEL(r.ev), 1.5);
+      const rf = REFORMULATIONS && REFORMULATIONS[r.id];
+      if (rf && rf.p) {
+        const u = new Set();
+        for (const ph of rf.p) {
+          for (const t of toks(ph)) u.add(t);
+          const n = " " + norm(ph) + " "; for (const [e, j] of JETONS_EXPRESSION.concat(SENS_JETONS)) if (n.includes(" " + e + " ")) u.add(j);
+        }
+        for (const t of u) tf.set(t, (tf.get(t) || 0) + POIDS_REFORMULATION);
+      }
       if (r.k === "dn") { add(r.o, 0.6); add((r.pj || []).join(" "), 0.4); }
       else { add(r.th, 0.8); add((r.docs || []).join(" "), 0.3); }
       let L = 0; for (const [t, v] of tf) { L += v; if (!inv.has(t)) inv.set(t, []); inv.get(t).push(i, v); }
@@ -1509,7 +1525,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, regroupements: new Map(), region: null, REGIONS, varianteDe };
+  const api = { chargerReformulations, POIDS_REFORMULATION, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, regroupements: new Map(), region: null, REGIONS, varianteDe };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);
 /*moteur:fin*/</script>

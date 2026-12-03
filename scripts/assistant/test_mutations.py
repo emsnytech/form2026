@@ -12,7 +12,7 @@ import copy, json, subprocess, sys, tempfile
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[2]; D = R / "donnees" / "assistant"
-BASE = {f: json.loads((D / f).read_text(encoding="utf-8")) for f in ("index.json", "plus_demandees.json", "a_la_une.json", "actualite_nationales.json")}
+BASE = {f: json.loads((D / f).read_text(encoding="utf-8")) for f in ("index.json", "plus_demandees.json", "a_la_une.json", "actualite_nationales.json", "reformulations.json")}
 TEMOINS = {c["id"] for c in json.loads((D / "cas_temoins.json").read_text(encoding="utf-8"))["cas"]}
 ix = lambda d: d["index.json"]
 
@@ -29,6 +29,10 @@ def epure(d, champ, ids):  # retire des variantes d'une ligne et divise ses doss
     r = d["a_la_une.json"]["retenues"][champ]; r["ids"] = r["ids"][:ids] if ids else r["ids"]; r["dossiers"] //= 3
 
 
+def reform(d):
+    return d["reformulations.json"]["entrees"]
+
+
 CAS = [  # (règle attendue, niveau attendu, script, mutation)
     ("I1", "ÉCHEC", "test_donnees.py", lambda d: ix(d).append(dict(ix(d)[0]))),
     ("I2", "ÉCHEC", "test_donnees.py", lambda d: ix(d)[0].update(id="DN-12a")),
@@ -40,6 +44,11 @@ CAS = [  # (règle attendue, niveau attendu, script, mutation)
     ("I7", "ALERTE", "test_donnees.py", hausse(7)),   # seuil asymétrique : une hausse de 7 % alerte sans bloquer
     ("T DN-161645", "ÉCHEC", "test_donnees.py", lambda d: d.update({"index.json": [r for r in ix(d) if r["id"] != "DN-161645"]})),
     ("T DN-138339", "ÉCHEC", "test_donnees.py", lambda d: ix(d).append({"k": "dn", "id": "DN-138339", "t": "Bourse départementale d'études 2026-2027", "o": "CD Aube", "u": "bourse", "dep": "10", "po": "dep"})),
+    # Reformulations d'usager : entrée inconnue, mots génériques seuls, onze phrases, titre ou description changés depuis.
+    ("F1", "ÉCHEC", "test_donnees.py", lambda d: reform(d).update({"DN-9999999": {"sig": "x", "p": ["une phrase quelconque"]}})),
+    ("F2", "ÉCHEC", "test_donnees.py", lambda d: next(iter(reform(d).values()))["p"].append("demande aide")),
+    ("F2", "ÉCHEC", "test_donnees.py", lambda d: next(iter(reform(d).values())).update(p=[f"phrase numéro {c} pour tester" for c in "abcdefghijk"])),
+    ("F3", "ALERTE", "test_donnees.py", lambda d: next(iter(reform(d).values())).update(sig="000000000000")),
     ("P1", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["suivantes"].append(copy.deepcopy(d["a_la_une.json"]["retenues"][1]))),
     ("P1", "ÉCHEC", "test_selections.py", lambda d: d["plus_demandees.json"]["candidates_nationales"][9].update(fiche_proposee=d["plus_demandees.json"]["candidates_nationales"][4]["fiche_proposee"])),
     ("P2", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["retenues"][2]["ids"].append("DN-138339")),
@@ -56,7 +65,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for n, (regle, niveau, script, muter) in enumerate(CAS):
         d = Path(tmp) / str(n); d.mkdir(); data = copy.deepcopy(BASE); muter(data)
         for f, v in data.items(): (d / f).write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8")
-        opt = ["--index", str(d / "index.json")] if script == "test_donnees.py" else ["--donnees", str(d)]
+        opt = ["--index", str(d / "index.json"), "--reformulations", str(d / "reformulations.json")] if script == "test_donnees.py" else ["--donnees", str(d)]
         out = subprocess.run([sys.executable, str(Path(__file__).with_name(script)), *opt, "--avant", str(D)], cwd=R, capture_output=True, text=True).stdout
         vu = next((l for l in out.splitlines() if l.startswith(niveau) and l[8:].startswith(regle)), None)
         print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({niveau})" + (f" — {vu[8:150]}" if vu else " : la règle ne protège plus rien"))
@@ -103,5 +112,19 @@ const C=M.choisir(ix,"comment obtenir la prime d'activité",{k:20});console.log(
     vu = m.read_text(encoding="utf-8") != MOTEUR and p != "SP-R42726"
     print(("OK      " if vu else "RATÉ    ") + f"VF1 voit son cas faux (« obtenir » retiré de GENERAUX : « comment obtenir la prime d'activité » → {p}, SP-R42726 attendu)")
     rates += not vu; CAS.append(None)
+# Moteur : poids des reformulations porté à celui du titre (RW1), mot répété compté à chaque phrase (RW2).
+MOTEUR = Path(__file__).with_name("moteur.js").read_text(encoding="utf-8")
+MUT_RF = [("RW1", "poids des reformulations porté à 3", "const POIDS_REFORMULATION = 0.8;", "const POIDS_REFORMULATION = 3;"),
+          ("RW2", "mots comptés à chaque phrase", "for (const t of toks(ph)) u.add(t);", "for (const t of toks(ph)) tf.set(t, (tf.get(t) || 0) + POIDS_REFORMULATION);")]
+RF_JS = """const M=require(process.argv[1]);const P=M.POIDS_REFORMULATION;M.chargerReformulations({entrees:{'SP-X1':{p:Array(10).fill('zorglub quintessence')}}});
+const ix=M.build([{id:'SP-X1',k:'sp',t:'Titre sans rapport',d:'',ty:'Téléservice'}]);const tf=(ix.inv.get('zorglub')||[])[1];
+console.log(JSON.stringify({RW1:P>0&&P<1,RW2:Math.abs((tf||0)-P)<1e-9}));"""
+with tempfile.TemporaryDirectory() as tmp:
+    for regle, quoi, avant, apres in MUT_RF:
+        m = Path(tmp) / "moteur.js"; m.write_text(MOTEUR.replace(avant, apres, 1), encoding="utf-8")
+        r = json.loads(subprocess.run(["node", "-e", RF_JS, str(m)], capture_output=True, text=True).stdout or "{}")
+        vu = avant in MOTEUR and r.get(regle) is False
+        print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi})")
+        rates += not vu; CAS.append(None)
 print(f"\nCas faux : {len(CAS) - rates} vus sur {len(CAS)}.")
 sys.exit(1 if rates else 0)

@@ -4,6 +4,7 @@ const M=require(path.join(__dirname,'moteur.js'));
 const R=JSON.parse(require('fs').readFileSync(path.join(__dirname,'..','..','donnees','assistant','index.json'),'utf8'));
 // Sigles (sigles.json) chargés avant l'index : leurs sens y sont indexés comme des expressions.
 { const FSG=path.join(__dirname,'..','..','donnees','assistant','sigles.json'); if (M.chargerSigles && require('fs').existsSync(FSG)) M.chargerSigles(JSON.parse(require('fs').readFileSync(FSG,'utf8'))); }
+{ const FRF=path.join(__dirname,'..','..','donnees','assistant','reformulations.json'); if (M.chargerReformulations && require('fs').existsSync(FRF)) M.chargerReformulations(JSON.parse(require('fs').readFileSync(FRF,'utf8'))); }
 let t=Date.now(); const ix=M.build(R); console.log('build ms',Date.now()-t);
 const Q=[["je veux demander une subvention pour mon association sportive",{pub:'association'}],
 ["organiser une brocante dans ma commune",{}],
@@ -725,6 +726,15 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
       const ns=NAT.filter(([r,t])=>r!==L&&M.varianteDe(t,L)); if(!ns.length) return;
       if(!ns.some(([r])=>{ const j=l.indexOf(r); return j>=0&&j<i; })) ecarts.push(`« ${x.q} » : ${L.id} « ${L.t.slice(0,50)} » (local, rang ${i+1}) sans sa démarche nationale avant elle (${ns.slice(0,2).map(([r])=>r.id).join(', ')})`); }); }
   verifie(`NL3 ${QR.length} questions du noyau sans département (ni choisi ni dans la question) : aucune démarche locale avant la démarche nationale dont elle est la variante`, !ecarts.length, ecarts.slice(0,8).join(' | ')); }
+// Reformulations d'usager (pilote du 3 décembre 2026) : poids sous celui de la description, chaque mot compté une fois par entrée.
+{ const P=M.POIDS_REFORMULATION;
+  verifie(`RW1 poids des reformulations (${P}) sous celui de la description (1) et du titre (3)`, typeof P==='number'&&P>0&&P<1);
+  const fx={id:'SP-X1',k:'sp',t:'Titre sans rapport',d:'',ty:'Téléservice',md:[['en_ligne']]};
+  M.chargerReformulations({entrees:{'SP-X1':{p:Array(10).fill('zorglub quintessence')}}}); const ix1=M.build([fx]);
+  const tf=(ix1.inv.get('zorglub')||[])[1];
+  verifie('RW2 un mot répété dans dix phrases ne compte qu\'une fois (poids d\'une seule reformulation)', Math.abs((tf||0)-P)<1e-9, `poids ${tf}`);
+  const FRF=path.join(__dirname,'..','..','donnees','assistant','reformulations.json');
+  M.chargerReformulations(fs.existsSync(FRF)?JSON.parse(fs.readFileSync(FRF,'utf8')):null); }
 const enTete=M.search(ix,'inscription liste électorale',{k:5}).map(x=>x.r.id);
 console.log(`        (classement, hors fautes : « inscription liste électorale » → ${enTete.join(' ')} ; SP-R16396 en ${enTete.indexOf('SP-R16396')+1}e position)`);
 console.log(`\n${echecs?echecs+' échec(s)':'Toutes les situations de référence passent'}${attente?', '+attente+' en attente':''}.`);

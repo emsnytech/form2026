@@ -49,6 +49,8 @@ function charger(f, recs) {
   delete require.cache[require.resolve(f)];
   const M = require(f);
   if (M.chargerSigles && fs.existsSync(path.join(D, "sigles.json"))) M.chargerSigles(lire("sigles.json"));   // avant l'index
+  // Reformulations d'usager, avant l'index ; « --sans-reformulations » mesure le même moteur sans elles (part de leur effet).
+  if (M.chargerReformulations) M.chargerReformulations(!args.includes("--sans-reformulations") && fs.existsSync(path.join(D, "reformulations.json")) ? lire("reformulations.json") : null);
   const ix = M.build(recs || R);
   M.chargerCommunes(COMMUNES);
   return [M, ix];
