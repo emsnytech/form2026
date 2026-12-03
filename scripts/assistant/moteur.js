@@ -1057,6 +1057,27 @@
     const cerfa = r.k === "sp" && r.cerfa && r.l && voies.some((v) => v.includes("formulaire")) ? { texte: `Formulaire cerfa n°\u00a0${r.cerfa}`, url: r.l } : null;
     return { voies, cerfa, sur: r.k === "dn" ? true : r.md_sur !== false, simp: simplicite(r, meta), acc, vig, delais: su ? { texte: DELAIS_TEXTE, url: su } : null, rien: r.raf ? { phrase: r.raf[0], fiche: r.raf[1] } : null };
   }
+  // Extraits de retours Services Publics+ (retours_spp.json, chargé par chargerRetours ; consigne du 3 décembre 2026) : repli
+  // sous les vigilances du « ? ». Rien sans vigilance affichée ; rien si la cible n'a aucun extrait (aucun texte n'a passé le
+  // filtre texte_publiable de qualite.py). La portée est la phrase écrite par qualite.py (structure, démarche nommée, domaine).
+  let RETOURS = null;
+  function chargerRetours(d) { RETOURS = d; }
+  const CRITERES_COURT = { delai: "Délais", explication: "Explications", joignable: "Joignabilité" };
+  const RETOURS_LIB = ["", "Voir un retour récent", "Voir deux retours récents", "Voir trois retours récents"];
+  // « Signaler un extrait » : même mécanisme que « Signaler une erreur » (formulaire d'issue du dépôt, pré-rempli sans le texte :
+  // portée, mois des extraits, démarche). Retrait à la mise à jour suivante au plus tard (verdict C dans retours_spp_revue.json).
+  const SIGNALER_EXTRAIT_URL = "https://github.com/emsnytech/form2026/issues/new?template=signaler-extrait.yml";
+  function retoursDe(r, meta = {}) {
+    if (!RETOURS || !r || !symboles(r, meta).vig.length) return null;
+    const c = (RETOURS.cibles || {})[(RETOURS.fiches || {})[r.id]], ex = ((c && c.extraits) || []).slice(0, 3);
+    if (!ex.length) return null;
+    const extraits = ex.map((e) => { const [a, m] = (e.date || "").split("-");
+      return { date: MOIS[+m - 1] ? `${MOIS[+m - 1]} ${a}` : "", criteres: (e.criteres || []).map((k) => CRITERES_COURT[k]).filter(Boolean), texte: e.texte }; });
+    const signaler = SIGNALER_EXTRAIT_URL + "&title=" + encodeURIComponent("Extrait à retirer : " + r.id) + "&cible=" + encodeURIComponent(c.portee)
+      + "&extraits=" + encodeURIComponent(extraits.map((e, i) => `${i + 1}. ${e.date}`).join(" ; ")) + "&fiche=" + encodeURIComponent(r.id);
+    return { libelle: RETOURS_LIB[ex.length], portee: c.portee, source: `${RETOURS.mention}.`, jeu: (RETOURS.source || {}).jeu || "", extraits, signaler,
+      engagement: "retrait à la mise à jour suivante au plus tard" };
+  }
   const voiesTexte = (v) => v.map((voie) => voie.map((m) => MODES_LIB[m].toLowerCase()).join(", ")).join(" ou ");
   // La déclaration d'accessibilité de Démarche Numérique dit que le PDF de la démarche n'est pas accessible
   // (accessibilite_plateformes.json, clé « pdf_non_accessible », relue sur la page).
@@ -1149,6 +1170,6 @@
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { chargerReformulations, POIDS_REFORMULATION, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, regroupements: new Map(), region: null, REGIONS, varianteDe };
+  const api = { chargerReformulations, POIDS_REFORMULATION, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, regroupements: new Map(), region: null, REGIONS, varianteDe };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);

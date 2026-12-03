@@ -74,6 +74,23 @@ a.mode.cerfa{color:var(--accent);text-decoration:underline;text-underline-offset
 .symb-q[aria-expanded="true"]{background:var(--doux);color:var(--ink)}
 .symb-det{margin:0;padding:8px 12px;border-left:3px solid var(--line2);font-size:14px;color:var(--ink)}
 .symb-det a{font-size:13px}
+/* Extraits Services Publics+ sous les vigilances (Moteur.retoursDe) : repli fermé, après les lignes et avant « Légende ». */
+.retours-spp{margin:6px 0 4px;border-top:1px solid var(--line)}
+.retours-spp summary{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--accent);font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}
+.retours-spp summary::-webkit-details-marker{display:none}
+.retours-spp summary::before{content:"";flex:none;border-left:6px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+.retours-spp[open] summary::before{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.retours-spp summary::before{transition:none}}
+.retours-portee{margin:0 0 4px;font-size:13px;color:var(--muted)}
+.retours-liste{list-style:none;margin:0;padding:0}
+.symb-det .retours-liste li{display:block;margin:0;padding:10px 0;border-top:1px solid var(--line)}
+.symb-det .retours-liste li:first-child{border-top:0}
+.retours-meta{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.retours-date{font-size:12.5px;color:var(--muted)}
+.retours-crit{font-size:12.5px;color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:0 8px}
+.retours-spp blockquote{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink)}
+.retours-src{margin:4px 0 6px;font-size:12.5px;color:var(--muted)}.retours-src+.retours-src{margin-top:0}
+.symb-det .retours-src a{font-size:12.5px}
 .rien{display:flex;gap:8px;align-items:flex-start;margin:0;padding:10px 14px;border-left:4px solid var(--accent);background:var(--doux);border-radius:0 8px 8px 0;font-weight:500}
 .promesse{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.promesse .ligne-stats{flex:1 1 22rem}.ligne-ia{margin:0}
 /* Boutons : style commun du site (commun.css), dans la couleur du répertoire. */
@@ -1433,6 +1450,27 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     const cerfa = r.k === "sp" && r.cerfa && r.l && voies.some((v) => v.includes("formulaire")) ? { texte: `Formulaire cerfa n°\u00a0${r.cerfa}`, url: r.l } : null;
     return { voies, cerfa, sur: r.k === "dn" ? true : r.md_sur !== false, simp: simplicite(r, meta), acc, vig, delais: su ? { texte: DELAIS_TEXTE, url: su } : null, rien: r.raf ? { phrase: r.raf[0], fiche: r.raf[1] } : null };
   }
+  // Extraits de retours Services Publics+ (retours_spp.json, chargé par chargerRetours ; consigne du 3 décembre 2026) : repli
+  // sous les vigilances du « ? ». Rien sans vigilance affichée ; rien si la cible n'a aucun extrait (aucun texte n'a passé le
+  // filtre texte_publiable de qualite.py). La portée est la phrase écrite par qualite.py (structure, démarche nommée, domaine).
+  let RETOURS = null;
+  function chargerRetours(d) { RETOURS = d; }
+  const CRITERES_COURT = { delai: "Délais", explication: "Explications", joignable: "Joignabilité" };
+  const RETOURS_LIB = ["", "Voir un retour récent", "Voir deux retours récents", "Voir trois retours récents"];
+  // « Signaler un extrait » : même mécanisme que « Signaler une erreur » (formulaire d'issue du dépôt, pré-rempli sans le texte :
+  // portée, mois des extraits, démarche). Retrait à la mise à jour suivante au plus tard (verdict C dans retours_spp_revue.json).
+  const SIGNALER_EXTRAIT_URL = "https://github.com/emsnytech/form2026/issues/new?template=signaler-extrait.yml";
+  function retoursDe(r, meta = {}) {
+    if (!RETOURS || !r || !symboles(r, meta).vig.length) return null;
+    const c = (RETOURS.cibles || {})[(RETOURS.fiches || {})[r.id]], ex = ((c && c.extraits) || []).slice(0, 3);
+    if (!ex.length) return null;
+    const extraits = ex.map((e) => { const [a, m] = (e.date || "").split("-");
+      return { date: MOIS[+m - 1] ? `${MOIS[+m - 1]} ${a}` : "", criteres: (e.criteres || []).map((k) => CRITERES_COURT[k]).filter(Boolean), texte: e.texte }; });
+    const signaler = SIGNALER_EXTRAIT_URL + "&title=" + encodeURIComponent("Extrait à retirer : " + r.id) + "&cible=" + encodeURIComponent(c.portee)
+      + "&extraits=" + encodeURIComponent(extraits.map((e, i) => `${i + 1}. ${e.date}`).join(" ; ")) + "&fiche=" + encodeURIComponent(r.id);
+    return { libelle: RETOURS_LIB[ex.length], portee: c.portee, source: `${RETOURS.mention}.`, jeu: (RETOURS.source || {}).jeu || "", extraits, signaler,
+      engagement: "retrait à la mise à jour suivante au plus tard" };
+  }
   const voiesTexte = (v) => v.map((voie) => voie.map((m) => MODES_LIB[m].toLowerCase()).join(", ")).join(" ou ");
   // La déclaration d'accessibilité de Démarche Numérique dit que le PDF de la démarche n'est pas accessible
   // (accessibilite_plateformes.json, clé « pdf_non_accessible », relue sur la page).
@@ -1525,7 +1563,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { chargerReformulations, POIDS_REFORMULATION, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, regroupements: new Map(), region: null, REGIONS, varianteDe };
+  const api = { chargerReformulations, POIDS_REFORMULATION, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, regroupements: new Map(), region: null, REGIONS, varianteDe };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);
 /*moteur:fin*/</script>
@@ -1612,7 +1650,13 @@ const SIGLES_PRETS = fetch(DATA + "sigles.json").then((r) => r.json()).then((d) 
 // Dates limites de dépôt et démarches introuvables (limites_dn.json) : une démarche close entre deux mises à jour est retirée
 // avant la construction de l'index (Moteur.appliquerLimites) ; sans ce fichier, l'index est pris tel quel.
 const LIMITES_PRETES = fetch(DATA + "limites_dn.json").then((r) => r.json()).catch(() => null);
-Promise.all([fetch(DATA + "index.json").then((r) => r.json()), SIGLES_PRETS, LIMITES_PRETES]).then(([recs, , lim]) => {
+// Extraits de retours Services Publics+ sous les vigilances (retours_spp.json) : chargés avant le premier affichage ; sans ce
+// fichier, pas de repli.
+const RETOURS_PRETS = fetch(DATA + "retours_spp.json").then((r) => r.json()).then((d) => Moteur.chargerRetours && Moteur.chargerRetours(d)).catch(() => {});
+// Reformulations d'usager (reformulations.json, jamais affichées) : chargées avant la construction de l'index ; sans ce fichier,
+// l'index est construit sans elles.
+const REFORMULATIONS_PRETES = fetch(DATA + "reformulations.json").then((r) => r.json()).then((d) => Moteur.chargerReformulations && Moteur.chargerReformulations(d)).catch(() => {});
+Promise.all([fetch(DATA + "index.json").then((r) => r.json()), SIGLES_PRETS, LIMITES_PRETES, REFORMULATIONS_PRETES, RETOURS_PRETS]).then(([recs, , lim]) => {
   $("st").textContent = MESSAGES.attente;
   setTimeout(() => {
     recs = Moteur.appliquerLimites(recs, lim);
@@ -1793,7 +1837,17 @@ function ligneSymboles(r, source, sans, site, avant = true) {
       units[units.length - 1] = units[units.length - 1].replace(/<\/span>$/, ` ${q}</span>`);
       return `<span class="sr-only">Comment faire : </span>` + units.join(" ");
     })(),
-    detail: `<div class="symb-det" id="${id}" hidden><ul>${det.join("")}</ul>${aide ? `<a class="symb-fin" href="${esc(aide)}"${CIBLE_SITE}>Légende</a>` : ""}</div>` };
+    detail: `<div class="symb-det" id="${id}" hidden><ul>${det.join("")}</ul>${blocRetours(r)}${aide ? `<a class="symb-fin" href="${esc(aide)}"${CIBLE_SITE}>Légende</a>` : ""}</div>` };
+}
+// Extraits de retours Services Publics+ (Moteur.retoursDe) : « Voir trois retours récents », replié ; portée, extraits (mois,
+// critères cochés, texte), source et lien vers le jeu. Ni pseudonyme ni note : le texte seul, tronqué par qualite.py.
+function blocRetours(r) {
+  const R = Moteur.retoursDe && Moteur.retoursDe(r, META || {}); if (!R) return "";
+  const ex = R.extraits.map((e) => `<li><p class="retours-meta">${e.date ? `<span class="retours-date">${esc(e.date)}</span>` : ""}`
+    + e.criteres.map((c) => `<span class="retours-crit">${esc(c)}</span>`).join("") + `</p><blockquote>${esc(e.texte)}</blockquote></li>`).join("");
+  return `<details class="retours-spp"><summary>${esc(R.libelle)}</summary><p class="retours-portee">${esc(R.portee)}</p><ol class="retours-liste">${ex}</ol>`
+    + `<p class="retours-src">${esc(R.source)}${R.jeu ? ` <a href="${esc(R.jeu)}" target="_blank" rel="noopener">Jeu de données ↗<span class="sr-only"> (nouvel onglet)</span></a>` : ""}</p>`
+    + `<p class="retours-src"><a class="retours-signaler" href="${esc(R.signaler)}" target="_blank" rel="noopener">Signaler un extrait<span class="sr-only"> (nouvel onglet)</span></a> : ${esc(R.engagement)}.</p></details>`;
 }
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest(".symb-q"); if (!b) return;

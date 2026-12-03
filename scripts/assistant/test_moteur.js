@@ -726,6 +726,31 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
       const ns=NAT.filter(([r,t])=>r!==L&&M.varianteDe(t,L)); if(!ns.length) return;
       if(!ns.some(([r])=>{ const j=l.indexOf(r); return j>=0&&j<i; })) ecarts.push(`« ${x.q} » : ${L.id} « ${L.t.slice(0,50)} » (local, rang ${i+1}) sans sa démarche nationale avant elle (${ns.slice(0,2).map(([r])=>r.id).join(', ')})`); }); }
   verifie(`NL3 ${QR.length} questions du noyau sans département (ni choisi ni dans la question) : aucune démarche locale avant la démarche nationale dont elle est la variante`, !ecarts.length, ecarts.slice(0,8).join(' | ')); }
+// Extraits de retours Services Publics+ (retours_spp.json, consigne du 3 décembre 2026) : repli sous une vigilance, avec la
+// portée de sa cible ; rien sans vigilance ; rien si aucun texte n'a passé le filtre ; repli fermé par défaut (page assemblée).
+{ const FR=path.join(__dirname,'..','..','donnees','assistant','retours_spp.json');
+  if (!fs.existsSync(FR)) verifie('RS0 retours_spp.json présent', false, 'fichier absent');
+  else { const RT=JSON.parse(fs.readFileSync(FR,'utf8')), META=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','index_meta.json'),'utf8'));
+    M.chargerRetours(RT); const par=(id)=>ix.recs[ix.byId.get(id)], fiche=(pre)=>Object.keys(RT.fiches).find(i=>RT.fiches[i].startsWith(pre));
+    const s=M.retoursDe(par('DN-112653'),META);
+    verifie('RS1 structure : DN-112653 (Raincy) a son repli, portée « préfecture de la Seine-Saint-Denis, toutes démarches confondues »',
+      !!s&&/^Retours sur la préfecture de la Seine-Saint-Denis, toutes démarches confondues\. /.test(s.portee)&&s.extraits.length>=1&&s.extraits.length<=3&&/^Voir (un|deux|trois) retours? récents?$/.test(s.libelle), s?s.libelle+' — '+s.portee:'aucun repli');
+    const d=fiche('d:'), dd=d&&M.retoursDe(par(d),META);
+    verifie(`RS2 démarche nommée : ${d} a son repli, portée « Retours sur « … » »`, !!dd&&/^Retours sur « .+ »\. /.test(dd.portee), dd?dd.portee:'aucun repli');
+    const o=fiche('ants:')||fiche('anef'), od=o&&M.retoursDe(par(o),META);
+    verifie(`RS3 domaine : ${o} a son repli, portée « Retours sur le domaine … »`, !!od&&/^Retours sur le domaine (ANTS \(|titres de séjour \(ANEF\))/.test(od.portee), od?od.portee:'aucun repli');
+    const sans={...par('DN-112653')}; delete sans.spp;
+    verifie('RS4 pas de repli sans vigilance affichée (même fiche, vigilance retirée)', M.retoursDe(sans,META)===null);
+    const vide=JSON.parse(JSON.stringify(RT)); vide.cibles[RT.fiches['DN-112653']].extraits=[]; M.chargerRetours(vide);
+    verifie('RS5 pas de repli si aucun texte de la cible n\'a passé le filtre', M.retoursDe(par('DN-112653'),META)===null); M.chargerRetours(RT);
+    const page=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8'), i=page.indexOf('function blocRetours(r)');
+    let h='';
+    if (i>=0) { const src=page.slice(i, page.indexOf('\n}\n',i)+2), esc=(x)=>String(x??'').replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      h=new Function('Moteur','META','esc',src+';return blocRetours;')(M,META,esc)(par('DN-112653')); }
+    verifie('RS6 repli de la page fermé par défaut (<details> sans « open »), libellé et lien vers le jeu', /^<details class="retours-spp"><summary>Voir/.test(h)&&!/<details[^>]*\bopen/.test(h)&&h.includes(RT.source.jeu), h.slice(0,90)||'blocRetours absent de trouver-sa-demarche.html');
+    const sg=/<a class="retours-signaler" href="([^"]+)"[^>]*>Signaler un extrait/.exec(h);
+    verifie('RS7 lien « Signaler un extrait » présent dès le rendu, adresse renseignée (formulaire du dépôt, démarche et portée pré-remplies, sans le texte)',
+      !!sg&&/issues\/new\?template=signaler-extrait\.yml/.test(sg[1])&&/fiche=DN-112653/.test(sg[1])&&/cible=/.test(sg[1])&&!s.extraits.some(e=>sg[1].includes(encodeURIComponent(e.texte.slice(0,30)).replace(/&/g,'&amp;'))), sg?sg[1].slice(0,120):'lien absent'); } }
 // Reformulations d'usager (pilote du 3 décembre 2026) : poids sous celui de la description, chaque mot compté une fois par entrée.
 { const P=M.POIDS_REFORMULATION;
   verifie(`RW1 poids des reformulations (${P}) sous celui de la description (1) et du titre (3)`, typeof P==='number'&&P>0&&P<1);

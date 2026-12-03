@@ -266,7 +266,7 @@ qual=json.load(open(QUAL)) if os.path.exists(QUAL) else None
 if qual:
     par_id={r['id']:r for r in recs}; obs={o['id']:o for o in qual['observatoire']}
     table=json.load(open(os.path.join(os.path.dirname(OUT),'observatoire_rattachement.json')))['rattachements']
-    n_q=collections.Counter(); spp=qual['spp']
+    n_q=collections.Counter(); spp=qual['spp']; cible={}   # fiche → cible Services Publics + (clé de retours_spp.json)
     for t in table:
         r,o=par_id.get(t['id']),obs.get(str(t['observatoire']))
         if not r or not o: n_q['rattachement sans démarche ou sans ligne Observatoire']+=1; print('ATTENTION rattachement Observatoire introuvable :',t); continue
@@ -275,23 +275,23 @@ if qual:
         # FranceConnect déclaré par l'Observatoire (« FranceConnect » ou « FranceConnect + ») ; « Non », « À venir »… : rien
         if (o.get('fc') or '').startswith('FranceConnect'): r['fc']=o['fc']; n_q['FranceConnect (Observatoire)']+=1
         v=spp['demarche'].get(' '.join(o['nom'].replace('’',"'").split()).casefold())
-        if v: r['spp']=[v['n'],v['neg'],v['motifs'],'']; n_q['vigilance par démarche']+=1
+        if v: r['spp']=[v['n'],v['neg'],v['motifs'],'']; cible[r['id']]='d:'+' '.join(o['nom'].replace('’',"'").split()).casefold(); n_q['vigilance par démarche']+=1
     # Rattachements Services Publics + validés (spp_rattachement.json) : démarche nommée → fiche de l'index.
     for t in json.load(open(os.path.join(os.path.dirname(OUT),'spp_rattachement.json')))['rattachements']:
         r,v=par_id.get(t['id']),spp['demarche'].get(' '.join(t['spp'].replace('’',"'").split()).casefold())
         if not r or not v: print('ATTENTION rattachement Services Publics + introuvable :',t); continue
-        if 'spp' not in r: r['spp']=[v['n'],v['neg'],v['motifs'],'']; n_q['vigilance par démarche (table SPP)']+=1
+        if 'spp' not in r: r['spp']=[v['n'],v['neg'],v['motifs'],'']; cible[r['id']]='d:'+' '.join(t['spp'].replace('’',"'").split()).casefold(); n_q['vigilance par démarche (table SPP)']+=1
     # Fiches service-public dont le service en ligne est un domaine retenu (ANTS par domaine, ANEF), sauf si la démarche a sa
     # propre vigilance : « portée » en 5e élément, pour l'infobulle.
     cib=qual.get('spp_cibles') or {}
     dom=lambda u:re.sub(r'^www\.','',(re.match(r'^https?://([^/?#:]+)',u or '') or [None,''])[1].lower())
     lib={'immatriculation':"l'immatriculation",'permis de conduire':'le permis de conduire',"passeport et carte d'identité":"les passeports et cartes d'identité"}
-    par_dom={a['adresse']:(a,f"retours sur {lib.get(a['domaine'],a['domaine'])} (ANTS)") for a in cib.get('ants',[])}
-    if cib.get('anef'): par_dom[cib['anef']['adresse']]=(cib['anef'],'retours sur les titres de séjour (ANEF)')
+    par_dom={a['adresse']:(a,f"retours sur {lib.get(a['domaine'],a['domaine'])} (ANTS)",'ants:'+a['domaine']) for a in cib.get('ants',[])}
+    if cib.get('anef'): par_dom[cib['anef']['adresse']]=(cib['anef'],'retours sur les titres de séjour (ANEF)','anef')
     for r in recs:
         if r['k']!='sp' or 'spp' in r: continue
-        a,portee=par_dom.get(dom(r.get('lc') or r.get('l')),(None,''))   # lien d'origine, même s'il menait à une connexion
-        if a and a['n']>=20 and a['motifs']: r['spp']=[a['n'],a['neg'],a['motifs'],'',portee]; n_q['vigilance par domaine : '+portee]+=1
+        a,portee,kc=par_dom.get(dom(r.get('lc') or r.get('l')),(None,'',''))   # lien d'origine, même s'il menait à une connexion
+        if a and a['n']>=20 and a['motifs']: r['spp']=[a['n'],a['neg'],a['motifs'],'',portee]; cible[r['id']]=kc; n_q['vigilance par domaine : '+portee]+=1
     # Démarche Numérique : par l'organisme. Préfecture : sans les retours sur les étrangers pour les démarches qui ne les concernent pas.
     pref,etr=cib.get('prefectures_sans_etrangers',{}),re.compile(cib.get('titres_etrangers') or r'(?!x)x',re.I)
     for r in recs:
@@ -301,11 +301,53 @@ if qual:
             if not (v and v['motifs']): continue
             if k in pref and not etr.search(r['t']):
                 w=pref[k]
-                if w['n']>=20 and w['motifs']: r['spp']=[w['n'],w['neg'],w['motifs'],v['nom'],'hors retours sur les étrangers']; n_q['vigilance préfecture sans étrangers (DN)']+=1
+                if w['n']>=20 and w['motifs']: r['spp']=[w['n'],w['neg'],w['motifs'],v['nom'],'hors retours sur les étrangers']; cible[r['id']]='p:'+k; n_q['vigilance préfecture sans étrangers (DN)']+=1
                 else: n_q['préfecture : vigilance retirée sans les étrangers (DN)']+=1
                 continue
-            r['spp']=[v['n'],v['neg'],v['motifs'],v['nom']]; n_q['vigilance par organisme (DN)']+=1
+            r['spp']=[v['n'],v['neg'],v['motifs'],v['nom']]; cible[r['id']]='s:'+k; n_q['vigilance par organisme (DN)']+=1
     print('accessibilité et vigilance :',dict(n_q))
+    # Extraits sous les vigilances (consigne du 3 décembre 2026, revue d'identifiabilité). Candidats : réservoir écrit HORS DÉPÔT par
+    # qualite.py (<carto>/qualite_spp/<export>/candidats_spp.json, régénéré à chaque export : purge à la source). Verdicts :
+    # retours_spp_revue.json (empreinte → A, B ou C ; ni texte ni fragment). Par cible affichée : les 15 candidats les plus récents,
+    # 30 s'il y a moins de trois A ; A d'abord (du plus récent au plus ancien), puis B ; jamais C ni un texte non revu. Sans fichier
+    # de candidats (autre poste), le choix déjà publié est gardé, réduit aux cibles affichées. L'index n'en porte rien.
+    f_ret=os.path.join(os.path.dirname(OUT),'retours_spp.json'); f_rev=os.path.join(os.path.dirname(OUT),'retours_spp_revue.json')
+    cands=sorted(glob.glob(os.path.join(UP,'qualite_spp','*','candidats_spp.json')))
+    affiche=lambda i: par_id[i]['spp'][0]>=20 and par_id[i]['spp'][2]
+    if cands:
+        C=json.load(open(cands[-1],encoding='utf-8')); V=(json.load(open(f_rev,encoding='utf-8')) if os.path.exists(f_rev) else {}).get('verdicts',{})
+        fiches={i:k for i,k in sorted(cible.items()) if k in C['cibles'] and affiche(i)}
+        ret={'objet':"Extraits de retours Services Publics+ affichés sous les points de vigilance (consignes du 3 décembre 2026) : par cible "
+                     "affichée, trois candidats au plus du réservoir (les 15 plus récents qui passent le filtre texte_publiable de qualite.py, "
+                     "30 s'il y a moins de trois A), A d'abord puis B selon retours_spp_revue.json, jamais C ni un texte non revu. Ni pseudonyme "
+                     "ni identifiant. Écrit par build_index.py ; « reservoir » : empreintes revues ou à revoir, dans l'ordre (contrôles de "
+                     "test_donnees.py).",'source':C['source'],'mention':C['mention'],'cibles':{},'fiches':fiches}
+        a_revoir=set(); n_ab=collections.Counter()
+        for k in sorted(set(fiches.values())):
+            c=C['cibles'][k]; L=c['reservoir']; R=L[:15]
+            if sum(V.get(x['empreinte'],{}).get('v')=='A' for x in R)<3: R=L[:30]
+            a=0
+            for x in R:   # à revoir : non revus avant le troisième A (les plus anciens ne changeraient pas le choix)
+                if a>=3: break
+                v=V.get(x['empreinte'],{}).get('v')
+                if v=='A': a+=1
+                elif v is None: a_revoir.add(x['empreinte'])
+            A_=[x for x in R if V.get(x['empreinte'],{}).get('v')=='A']; B_=[x for x in R if V.get(x['empreinte'],{}).get('v')=='B']
+            pris=set(x['empreinte'] for x in (A_+B_)[:3]); ex=[dict(x,v=V[x['empreinte']]['v']) for x in R if x['empreinte'] in pris]
+            n_ab.update(x['v'] for x in ex); n_ab[f'{len(ex)} extrait(s)']+=1
+            ret['cibles'][k]={'portee':c['portee'],'reservoir':[x['empreinte'] for x in R],'extraits':ex}
+        ret['cibles_affichees']=sorted(set(fiches.values()))   # toutes les cibles d'une vigilance affichée, même sans extrait revu
+        ret['cibles']={k:v for k,v in ret['cibles'].items() if v['extraits']}
+        ret['fiches']={i:k for i,k in fiches.items() if k in ret['cibles']}
+        open(f_ret,'w',encoding='utf-8').write(json.dumps(ret,ensure_ascii=False,indent=0)+'\n')
+        print(f"extraits Services Publics + ({os.path.relpath(cands[-1],UP)}) : {len(ret['cibles'])} cibles avec extraits sur {len(set(fiches.values()))} affichées, "
+              f"{len(ret['fiches'])} fiches ; {dict(n_ab)} ; {len(a_revoir)} candidats à revoir (revue_spp.py lots){' : ils ne s’affichent pas tant qu’ils ne sont pas revus' if a_revoir else ''}")
+    elif os.path.exists(f_ret):
+        ret=json.load(open(f_ret,encoding='utf-8'))
+        ret['fiches']={i:k for i,k in sorted(cible.items()) if k in ret['cibles'] and affiche(i)}
+        ret['cibles']={k:v for k,v in ret['cibles'].items() if k in set(ret['fiches'].values())}
+        open(f_ret,'w',encoding='utf-8').write(json.dumps(ret,ensure_ascii=False,indent=0)+'\n')
+        print(f"extraits Services Publics + : pas de candidats dans {UP}/qualite_spp/ ; choix publié gardé ({len(ret['cibles'])} cibles)")
 # Nom d'organisme écrit entièrement en capitales (« DIRECTION DEPARTEMENTALE DE L'EMPLOI… ») : forme en casse normale pour
 # l'affichage, clé « oa ». Rien n'est inventé : l'orthographe (accents, majuscules des noms propres) et les sigles sont lus
 # dans les noms d'organismes et les titres en casse mixte de l'index. Un mot est gardé en capitales s'il y apparaît surtout en

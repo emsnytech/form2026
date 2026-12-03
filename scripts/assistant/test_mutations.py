@@ -12,7 +12,7 @@ import copy, json, subprocess, sys, tempfile
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[2]; D = R / "donnees" / "assistant"
-BASE = {f: json.loads((D / f).read_text(encoding="utf-8")) for f in ("index.json", "plus_demandees.json", "a_la_une.json", "actualite_nationales.json", "reformulations.json")}
+BASE = {f: json.loads((D / f).read_text(encoding="utf-8")) for f in ("index.json", "plus_demandees.json", "a_la_une.json", "actualite_nationales.json", "retours_spp.json", "retours_spp_revue.json", "reformulations.json")}
 TEMOINS = {c["id"] for c in json.loads((D / "cas_temoins.json").read_text(encoding="utf-8"))["cas"]}
 ix = lambda d: d["index.json"]
 
@@ -33,6 +33,18 @@ def reform(d):
     return d["reformulations.json"]["entrees"]
 
 
+def premier_extrait(d):
+    c = next(v for v in d["retours_spp.json"]["cibles"].values() if v["extraits"]); return c, c["extraits"][0]
+
+
+def b_avec_trois_a(d):   # un B choisi alors que la cible a trois A : le premier extrait remplacé par un B revu du même réservoir
+    V = d["retours_spp_revue.json"]["verdicts"]
+    for c in d["retours_spp.json"]["cibles"].values():
+        res = c["reservoir"]; b = [x for x in res if V.get(x, {}).get("v") == "B"]
+        if sum(V.get(x, {}).get("v") == "A" for x in res) >= 3 and b: c["extraits"][0]["empreinte"] = b[0]; return
+    raise SystemExit("aucune cible avec trois A et un B : cas faux R12 impossible")
+
+
 CAS = [  # (règle attendue, niveau attendu, script, mutation)
     ("I1", "ÉCHEC", "test_donnees.py", lambda d: ix(d).append(dict(ix(d)[0]))),
     ("I2", "ÉCHEC", "test_donnees.py", lambda d: ix(d)[0].update(id="DN-12a")),
@@ -49,6 +61,18 @@ CAS = [  # (règle attendue, niveau attendu, script, mutation)
     ("F2", "ÉCHEC", "test_donnees.py", lambda d: next(iter(reform(d).values()))["p"].append("demande aide")),
     ("F2", "ÉCHEC", "test_donnees.py", lambda d: next(iter(reform(d).values())).update(p=[f"phrase numéro {c} pour tester" for c in "abcdefghijk"])),
     ("F3", "ALERTE", "test_donnees.py", lambda d: next(iter(reform(d).values())).update(sig="000000000000")),
+    # Extraits Services Publics+ (retours_spp.json) : un courriel dans un extrait, quatre extraits pour une cible, une fiche qui
+    # n'affiche plus de vigilance mais garde son repli.
+    ("R3", "ÉCHEC", "test_donnees.py", lambda d: next(iter(d["retours_spp.json"]["cibles"].values()))["extraits"][0].update(texte="Écrivez-moi à usager.test" + "@" + "exemple.fr pour la suite du dossier, merci.")),
+    ("R4", "ÉCHEC", "test_donnees.py", lambda d: (lambda c: c["extraits"].extend([dict(c["extraits"][0])] * (4 - len(c["extraits"]))))(next(iter(d["retours_spp.json"]["cibles"].values())))),
+    ("R7", "ÉCHEC", "test_donnees.py", lambda d: next(r for r in ix(d) if r["id"] == next(iter(d["retours_spp.json"]["fiches"]))).pop("spp")),
+    # Revue d'identifiabilité : un texte non revu, un texte jugé C, un retour absent de l'export (hors du réservoir), un B
+    # choisi alors que la cible a trois A.
+    ("R9", "ÉCHEC", "test_donnees.py", lambda d: d["retours_spp_revue.json"]["verdicts"].pop(premier_extrait(d)[1]["empreinte"])),
+    ("R9", "ÉCHEC", "test_donnees.py", lambda d: d["retours_spp_revue.json"]["verdicts"][premier_extrait(d)[1]["empreinte"]].update(v="C")),
+    ("R11", "ÉCHEC", "test_donnees.py", lambda d: (lambda c, e: c["reservoir"].remove(e["empreinte"]))(*premier_extrait(d))),
+    ("R12", "ÉCHEC", "test_donnees.py", b_avec_trois_a),
+    ("R10", "ÉCHEC", "test_donnees.py", lambda d: d["retours_spp_revue.json"]["verdicts"][premier_extrait(d)[1]["empreinte"]].update(texte=premier_extrait(d)[1]["texte"])),
     ("P1", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["suivantes"].append(copy.deepcopy(d["a_la_une.json"]["retenues"][1]))),
     ("P1", "ÉCHEC", "test_selections.py", lambda d: d["plus_demandees.json"]["candidates_nationales"][9].update(fiche_proposee=d["plus_demandees.json"]["candidates_nationales"][4]["fiche_proposee"])),
     ("P2", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["retenues"][2]["ids"].append("DN-138339")),
@@ -65,7 +89,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for n, (regle, niveau, script, muter) in enumerate(CAS):
         d = Path(tmp) / str(n); d.mkdir(); data = copy.deepcopy(BASE); muter(data)
         for f, v in data.items(): (d / f).write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8")
-        opt = ["--index", str(d / "index.json"), "--reformulations", str(d / "reformulations.json")] if script == "test_donnees.py" else ["--donnees", str(d)]
+        opt = ["--index", str(d / "index.json"), "--retours", str(d / "retours_spp.json"), "--revue", str(d / "retours_spp_revue.json"), "--reformulations", str(d / "reformulations.json")] if script == "test_donnees.py" else ["--donnees", str(d)]
         out = subprocess.run([sys.executable, str(Path(__file__).with_name(script)), *opt, "--avant", str(D)], cwd=R, capture_output=True, text=True).stdout
         vu = next((l for l in out.splitlines() if l.startswith(niveau) and l[8:].startswith(regle)), None)
         print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({niveau})" + (f" — {vu[8:150]}" if vu else " : la règle ne protège plus rien"))
@@ -112,6 +136,21 @@ const C=M.choisir(ix,"comment obtenir la prime d'activité",{k:20});console.log(
     vu = m.read_text(encoding="utf-8") != MOTEUR and p != "SP-R42726"
     print(("OK      " if vu else "RATÉ    ") + f"VF1 voit son cas faux (« obtenir » retiré de GENERAUX : « comment obtenir la prime d'activité » → {p}, SP-R42726 attendu)")
     rates += not vu; CAS.append(None)
+# Filtre des extraits (qualite.py, texte_publiable) : chaque règle coupée, R1 de test_donnees.py voit le texte faux gardé ;
+# la limite de 600 caractères réintroduite, R2 (volume) voit le texte long propre écarté.
+QUAL = Path(__file__).with_name("qualite.py").read_text(encoding="utf-8")
+MUT_Q = [("R1", "règle du courriel coupée", r'("courriel", re.compile(r"[\w.+-]+@', r'("courriel", re.compile(r"(?!x)x[\w.+-]+@'),
+         ("R1", "règle des 6 chiffres coupée", r're.compile(r"\d(?:[ .-]?\d){5,}")', r're.compile(r"\d(?:[ .-]?\d){50,}")'),
+         ("R1", "règle des deux mots capitalisés coupée", 'return "deux mots capitalisés (nom de personne possible)"', 'pass'),
+         ("R1", "liste santé sans « maladie »", '"santé": r"maladies?|', '"santé": r"'),
+         ("R2", "limite de 600 caractères réintroduite", '    if len(t) > TEXTE_BORNE:', '    if len(t) > 600: return "plus de 600 caractères"\n    if len(t) > TEXTE_BORNE:')]
+with tempfile.TemporaryDirectory() as tmp:
+    for regle, quoi, avant, apres in MUT_Q:
+        m = Path(tmp) / "qualite.py"; m.write_text(QUAL.replace(avant, apres, 1), encoding="utf-8")
+        out = subprocess.run([sys.executable, str(Path(__file__).with_name("test_donnees.py")), "--qualite", str(m)], cwd=R, capture_output=True, text=True).stdout
+        vu = avant in QUAL and any(l.startswith("ÉCHEC") and l[8:].startswith(regle) for l in out.splitlines())
+        print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi})")
+        rates += not vu; CAS.append(None)
 # Moteur : poids des reformulations porté à celui du titre (RW1), mot répété compté à chaque phrase (RW2).
 MOTEUR = Path(__file__).with_name("moteur.js").read_text(encoding="utf-8")
 MUT_RF = [("RW1", "poids des reformulations porté à 3", "const POIDS_REFORMULATION = 0.8;", "const POIDS_REFORMULATION = 3;"),
