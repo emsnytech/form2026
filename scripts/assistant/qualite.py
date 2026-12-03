@@ -46,6 +46,7 @@ def lire_spp(chemin, date_fichier):
     with open(chemin, encoding="utf-8-sig", newline="") as f:
         r = csv.reader(f, delimiter=";")
         h = [x.strip() for x in next(r)]
+        verifier_colonnes(h, chemin)
         col = {k: i for i, k in enumerate(h)}
         i_struct = [i for i, k in enumerate(h) if k.startswith("Intitulé structure")]
         for row in r:
@@ -323,12 +324,25 @@ ANEF = "administration-etrangers-en-france.interieur.gouv.fr"
 PART_FORTE = 0.5                           # part des retours d'une préfecture sur les étrangers jugée forte
 
 
+COLONNES_SPP = ["ID expérience", "Écrit le", "Date de publication", "Description", "Ressenti usager", "Démarches modérées", "Tags Métiers",
+                *CRITERES, "Intitulé structure 1", "Intitulé Typologie 1"]
+
+
+def verifier_colonnes(h, chemin):
+    """Arrêt si l'export de la DITP a changé de colonnes ou de jeu : rien n'est écrit, la raison est dite."""
+    manque = [c for c in COLONNES_SPP if c not in h]
+    if manque:
+        sys.exit(f"ARRÊT : {chemin} n'a pas les colonnes attendues de « Liste des expériences partagées par les usagers » (DITP) : "
+                 f"{', '.join(manque)}. L'export a changé de colonnes ou de jeu : rien n'est écrit, vérifier la source avant de continuer.")
+
+
 def lire_lignes_spp(chemin, debut="", texte=False):
     """Une ligne par retour : date, ressenti, critères cochés, démarches nommées, structures, typologies, tags. Aucun texte, sauf
     texte=True (extraits) : la description, avec la date d'écriture et le rang de l'expérience pour l'ordre, gardés en mémoire."""
     csv.field_size_limit(10 ** 9)
     with open(chemin, encoding="utf-8-sig", newline="") as f:
         r = csv.reader(f, delimiter=";"); h = [x.strip() for x in next(r)]; col = {k: i for i, k in enumerate(h)}
+        verifier_colonnes(h, chemin)
         i_st = [i for i, k in enumerate(h) if k.startswith("Intitulé structure")]
         i_ty = [i for i, k in enumerate(h) if k.startswith("Intitulé Typologie")]
         for row in r:
@@ -410,6 +424,7 @@ def cibles_spp(chemin, obs_par_nom, debut):
 # est déjà anonymisé et modéré par la DITP, ce filtre est une deuxième couche, sans prétention d'exhaustivité. Échec par défaut :
 # un texte douteux est écarté, jamais corrigé. build_index.py garde ensuite les seules cibles affichées et la fiche → cible.
 EXTRAITS_MAX, TEXTE_MIN, TEXTE_BORNE, TEXTE_COUPE = 3, 40, 3000, 280
+RESERVOIR, RESERVOIR_MAX = 15, 30   # candidats revus par cible ; étendus à 30 si moins de trois A (consigne du 3/12, revue)
 JEU_SPP = "https://www.data.gouv.fr/datasets/64c062e02590f67d0f9f7201"
 LICENCE_SPP = "Licence Ouverte / Open Licence 2.0 (Etalab)"
 MENTION_SPP = "Extraits de retours publiés sur Services Publics+ (DITP), échantillon spontané, non représentatif"
@@ -500,10 +515,21 @@ def motif_ecart(texte):
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]")
 
 
+def nettoyer(texte):
+    """Texte nettoyé : émoticônes retirées, espaces ramenés à un seul. Base de l'empreinte et de l'affichage."""
+    return " ".join(EMOJI.sub("", texte or "").split())
+
+
+def empreinte(texte):
+    """SHA-256 du texte nettoyé, 16 premiers caractères : clé des verdicts de revue (retours_spp_revue.json), sans texte."""
+    import hashlib
+    return hashlib.sha256(nettoyer(texte).encode("utf-8")).hexdigest()[:16]
+
+
 def texte_publiable(texte):
     """Texte nettoyé (espaces) et tronqué à 280 caractères au mot près, avec « … », ou None si une règle l'écarte."""
     if motif_ecart(texte): return None
-    t = " ".join(EMOJI.sub("", texte).split())   # émoticônes retirées : le texte seul
+    t = nettoyer(texte)   # émoticônes retirées : le texte seul
     if len(t) <= TEXTE_COUPE: return t
     coupe = t[:TEXTE_COUPE - 1]; coupe = coupe[:coupe.rfind(" ")] if " " in coupe else coupe
     return coupe.rstrip(" ,;:.-–—(«\"'") + "…"
@@ -534,8 +560,9 @@ def portee_phrase(sur, perimetre=""):
 
 
 def retours_spp(chemin, obs_par_nom, debut, spp, cibles):
-    """Cibles qui ont une vigilance → portée en toutes lettres, extraits (trois au plus), comptes par règle. Rien d'autre du retour
-    n'est gardé : ni pseudonyme, ni identifiant, ni jour."""
+    """Cibles qui ont une vigilance → portée en toutes lettres, réservoir de candidats (les RESERVOIR_MAX plus récents qui passent le
+    filtre automatique), comptes par règle. Chaque candidat : empreinte, mois, critères cochés, texte tel qu'il serait affiché.
+    Ni pseudonyme, ni identifiant, ni jour. Le choix des trois extraits (revue d'identifiabilité) est fait par build_index.py."""
     L = list(lire_lignes_spp(chemin, debut, texte=True))
     par_dm, par_st = collections.defaultdict(list), collections.defaultdict(list)
     for x in L:
@@ -561,30 +588,28 @@ def retours_spp(chemin, obs_par_nom, debut, spp, cibles):
     for k, (portee, xs, motifs) in sorted(groupes.items()):
         ordre = [m for m, _ in motifs]
         cand = sorted((x for x in xs if x["neg"] and set(x["crit"]) & set(ordre)), key=lambda x: x["ordre"], reverse=True)
-        ecartes, extraits = collections.Counter(), []
+        ecartes, reservoir, vus = collections.Counter(), [], set()
         for x in cand:
             m = motif_ecart(x["texte"])
             if m: ecartes[m] += 1; continue
-            if len(extraits) < EXTRAITS_MAX:
-                extraits.append({"date": x["date"][:7], "criteres": [m for m in ordre if m in x["crit"]], "texte": texte_publiable(x["texte"])})
+            e = empreinte(x["texte"])
+            if len(reservoir) < RESERVOIR_MAX and e not in vus:
+                vus.add(e)
+                reservoir.append({"empreinte": e, "date": x["date"][:7], "criteres": [m for m in ordre if m in x["crit"]], "texte": texte_publiable(x["texte"])})
         total.update(ecartes); total["candidats"] += len(cand); total["passent"] += len(cand) - sum(ecartes.values())
-        out[k] = {"portee": portee, "candidats": len(cand), "passent": len(cand) - sum(ecartes.values()), "ecartes": dict(ecartes), "extraits": extraits}
+        out[k] = {"portee": portee, "candidats": len(cand), "passent": len(cand) - sum(ecartes.values()), "ecartes": dict(ecartes), "reservoir": reservoir}
     return out, total
 
 
-def ecrire_retours(cibles_retours, date_spp, debut):
-    doc = {"objet": "Extraits de retours Services Publics+ affichés sous les points de vigilance (consigne du 3 décembre 2026) : pour chaque "
-                    "cible affichée, les trois retours négatifs les plus récents qui cochent un critère affiché et passent le filtre "
-                    "texte_publiable() de scripts/assistant/qualite.py. Ni pseudonyme ni identifiant. Écrit par qualite.py, réduit aux "
-                    "cibles affichées par build_index.py (clé « fiches » : fiche → cible).",
+def ecrire_candidats(chemin, cibles_retours, date_spp, debut):
+    """Réservoir de candidats, HORS DÉPÔT (textes non revus) : à côté de l'export, dans ~/Documents/cartographie/qualite_spp/.
+    Régénéré entièrement à chaque export : un retour retiré de l'export n'y reste pas (purge à la source)."""
+    doc = {"objet": "Candidats aux extraits Services Publics+ (filtre automatique passé, revue d'identifiabilité à faire) : hors dépôt, "
+                    "lus par build_index.py et revue_spp.py. Régénéré par qualite.py à chaque export.",
            "source": {"jeu": JEU_SPP, "producteur": "DITP", "fichier": "export-experiences.csv", "date": date_spp, "debut": debut, "licence": LICENCE_SPP},
-           "mention": MENTION_SPP,
-           "regles": {"longueur": [TEXTE_MIN, TEXTE_BORNE], "troncature": TEXTE_COUPE, "extraits_max": EXTRAITS_MAX,
-                      "ecartes": [n for n, _ in REGLES_TEXTE] + ["deux mots capitalisés (nom de personne possible)"] + [f"terme : {k}" for k in TERMES]},
-           "cibles": {k: v for k, v in cibles_retours.items() if v["extraits"]}, "fiches": {}}
-    (D / "assistant" / "retours_spp.json").write_text(json.dumps(doc, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+           "mention": MENTION_SPP, "cibles": cibles_retours}
+    Path(chemin).write_text(json.dumps(doc, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     return doc
-
 
 def etude_spp_suite(A, recs, obs_par_nom, debut):
     sp = [r for r in recs if r["k"] == "sp"]
@@ -712,6 +737,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--observatoire", required=True); ap.add_argument("--edition", required=True)
     ap.add_argument("--spp", required=True); ap.add_argument("--date-spp", required=True, help="date du fichier export-experiences.csv (AAAA-MM-JJ)")
+    ap.add_argument("--candidats", help="réservoir des extraits, hors dépôt (défaut : candidats_spp.json à côté de l'export)")
     ap.add_argument("--proposer", action="store_true", help="liste les rattachements univoques Observatoire → index absents de observatoire_rattachement.json")
     ap.add_argument("--proposer-spp", action="store_true", help="étude : propositions de rattachement Services Publics + (démarches nommées, structures), "
                     "écrites dans spp_rattachement_propositions.json et spp_structures_propositions.json ; rapport Markdown sur la sortie ; rien n'est appliqué")
@@ -738,8 +764,9 @@ def main():
     print(f"Observatoire : {len(obs)} démarches ; Services Publics + depuis {debut} : {len(spp['demarche'])} démarches et "
           f"{len(spp['structure'])} structures d'au moins {SEUIL_RETOURS} retours")
     cr, total = retours_spp(A.spp, obs_par_nom, debut, spp, out["spp_cibles"])
-    doc = ecrire_retours(cr, A.date_spp, debut)
-    print(f"Extraits : {len(doc['cibles'])} cibles avec au moins un extrait sur {len(cr)} ; {total['candidats']} retours candidats, "
+    fc = Path(A.candidats).expanduser() if A.candidats else Path(A.spp).expanduser().resolve().parent / "candidats_spp.json"
+    ecrire_candidats(fc, cr, A.date_spp, debut)
+    print(f"Candidats (hors dépôt) : {fc} ; {sum(1 for v in cr.values() if v['reservoir'])} cibles sur {len(cr)} ; {total['candidats']} retours candidats, "
           f"{total['passent']} passent le filtre ; écartés par règle : " + ", ".join(f"{k} {v}" for k, v in total.most_common() if k not in ("candidats", "passent")))
 
 

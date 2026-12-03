@@ -306,16 +306,48 @@ if qual:
                 continue
             r['spp']=[v['n'],v['neg'],v['motifs'],v['nom']]; cible[r['id']]='s:'+k; n_q['vigilance par organisme (DN)']+=1
     print('accessibilité et vigilance :',dict(n_q))
-    # Extraits sous les vigilances (retours_spp.json, écrit par qualite.py) : on ne garde que les cibles d'une vigilance affichée
-    # (au moins 20 retours et un motif), avec la fiche → cible ; l'index n'en porte rien (fichier chargé à part par la page).
-    f_ret=os.path.join(os.path.dirname(OUT),'retours_spp.json')
-    if os.path.exists(f_ret):
-        ret=json.load(open(f_ret,encoding='utf-8'))
-        fiches={i:k for i,k in sorted(cible.items()) if k in ret['cibles'] and par_id[i]['spp'][0]>=20 and par_id[i]['spp'][2]}
-        ret['cibles']={k:v for k,v in ret['cibles'].items() if k in set(fiches.values())}; ret['fiches']=fiches
+    # Extraits sous les vigilances (consigne du 3 décembre 2026, revue d'identifiabilité). Candidats : réservoir écrit HORS DÉPÔT par
+    # qualite.py (<carto>/qualite_spp/<export>/candidats_spp.json, régénéré à chaque export : purge à la source). Verdicts :
+    # retours_spp_revue.json (empreinte → A, B ou C ; ni texte ni fragment). Par cible affichée : les 15 candidats les plus récents,
+    # 30 s'il y a moins de trois A ; A d'abord (du plus récent au plus ancien), puis B ; jamais C ni un texte non revu. Sans fichier
+    # de candidats (autre poste), le choix déjà publié est gardé, réduit aux cibles affichées. L'index n'en porte rien.
+    f_ret=os.path.join(os.path.dirname(OUT),'retours_spp.json'); f_rev=os.path.join(os.path.dirname(OUT),'retours_spp_revue.json')
+    cands=sorted(glob.glob(os.path.join(UP,'qualite_spp','*','candidats_spp.json')))
+    affiche=lambda i: par_id[i]['spp'][0]>=20 and par_id[i]['spp'][2]
+    if cands:
+        C=json.load(open(cands[-1],encoding='utf-8')); V=(json.load(open(f_rev,encoding='utf-8')) if os.path.exists(f_rev) else {}).get('verdicts',{})
+        fiches={i:k for i,k in sorted(cible.items()) if k in C['cibles'] and affiche(i)}
+        ret={'objet':"Extraits de retours Services Publics+ affichés sous les points de vigilance (consignes du 3 décembre 2026) : par cible "
+                     "affichée, trois candidats au plus du réservoir (les 15 plus récents qui passent le filtre texte_publiable de qualite.py, "
+                     "30 s'il y a moins de trois A), A d'abord puis B selon retours_spp_revue.json, jamais C ni un texte non revu. Ni pseudonyme "
+                     "ni identifiant. Écrit par build_index.py ; « reservoir » : empreintes revues ou à revoir, dans l'ordre (contrôles de "
+                     "test_donnees.py).",'source':C['source'],'mention':C['mention'],'cibles':{},'fiches':fiches}
+        a_revoir=set(); n_ab=collections.Counter()
+        for k in sorted(set(fiches.values())):
+            c=C['cibles'][k]; L=c['reservoir']; R=L[:15]
+            if sum(V.get(x['empreinte'],{}).get('v')=='A' for x in R)<3: R=L[:30]
+            a=0
+            for x in R:   # à revoir : non revus avant le troisième A (les plus anciens ne changeraient pas le choix)
+                if a>=3: break
+                v=V.get(x['empreinte'],{}).get('v')
+                if v=='A': a+=1
+                elif v is None: a_revoir.add(x['empreinte'])
+            A_=[x for x in R if V.get(x['empreinte'],{}).get('v')=='A']; B_=[x for x in R if V.get(x['empreinte'],{}).get('v')=='B']
+            pris=set(x['empreinte'] for x in (A_+B_)[:3]); ex=[dict(x,v=V[x['empreinte']]['v']) for x in R if x['empreinte'] in pris]
+            n_ab.update(x['v'] for x in ex); n_ab[f'{len(ex)} extrait(s)']+=1
+            ret['cibles'][k]={'portee':c['portee'],'reservoir':[x['empreinte'] for x in R],'extraits':ex}
+        ret['cibles_affichees']=sorted(set(fiches.values()))   # toutes les cibles d'une vigilance affichée, même sans extrait revu
+        ret['cibles']={k:v for k,v in ret['cibles'].items() if v['extraits']}
+        ret['fiches']={i:k for i,k in fiches.items() if k in ret['cibles']}
         open(f_ret,'w',encoding='utf-8').write(json.dumps(ret,ensure_ascii=False,indent=0)+'\n')
-        print(f"extraits Services Publics + : {len(ret['cibles'])} cibles affichées, {len(fiches)} fiches ; sans extrait : "
-              f"{len({i for i,k in cible.items() if k not in ret['cibles'] and par_id[i]['spp'][0]>=20 and par_id[i]['spp'][2]})} fiches")
+        print(f"extraits Services Publics + ({os.path.relpath(cands[-1],UP)}) : {len(ret['cibles'])} cibles avec extraits sur {len(set(fiches.values()))} affichées, "
+              f"{len(ret['fiches'])} fiches ; {dict(n_ab)} ; {len(a_revoir)} candidats à revoir (revue_spp.py lots){' : ils ne s’affichent pas tant qu’ils ne sont pas revus' if a_revoir else ''}")
+    elif os.path.exists(f_ret):
+        ret=json.load(open(f_ret,encoding='utf-8'))
+        ret['fiches']={i:k for i,k in sorted(cible.items()) if k in ret['cibles'] and affiche(i)}
+        ret['cibles']={k:v for k,v in ret['cibles'].items() if k in set(ret['fiches'].values())}
+        open(f_ret,'w',encoding='utf-8').write(json.dumps(ret,ensure_ascii=False,indent=0)+'\n')
+        print(f"extraits Services Publics + : pas de candidats dans {UP}/qualite_spp/ ; choix publié gardé ({len(ret['cibles'])} cibles)")
 # Nom d'organisme écrit entièrement en capitales (« DIRECTION DEPARTEMENTALE DE L'EMPLOI… ») : forme en casse normale pour
 # l'affichage, clé « oa ». Rien n'est inventé : l'orthographe (accents, majuscules des noms propres) et les sigles sont lus
 # dans les noms d'organismes et les titres en casse mixte de l'index. Un mot est gardé en capitales s'il y apparaît surtout en

@@ -12,7 +12,7 @@ import copy, json, subprocess, sys, tempfile
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[2]; D = R / "donnees" / "assistant"
-BASE = {f: json.loads((D / f).read_text(encoding="utf-8")) for f in ("index.json", "plus_demandees.json", "a_la_une.json", "actualite_nationales.json", "retours_spp.json")}
+BASE = {f: json.loads((D / f).read_text(encoding="utf-8")) for f in ("index.json", "plus_demandees.json", "a_la_une.json", "actualite_nationales.json", "retours_spp.json", "retours_spp_revue.json")}
 TEMOINS = {c["id"] for c in json.loads((D / "cas_temoins.json").read_text(encoding="utf-8"))["cas"]}
 ix = lambda d: d["index.json"]
 
@@ -27,6 +27,18 @@ def hausse(pct):   # pct % d'entrées en plus (copies renumérotées)
 
 def epure(d, champ, ids):  # retire des variantes d'une ligne et divise ses dossiers par 3
     r = d["a_la_une.json"]["retenues"][champ]; r["ids"] = r["ids"][:ids] if ids else r["ids"]; r["dossiers"] //= 3
+
+
+def premier_extrait(d):
+    c = next(v for v in d["retours_spp.json"]["cibles"].values() if v["extraits"]); return c, c["extraits"][0]
+
+
+def b_avec_trois_a(d):   # un B choisi alors que la cible a trois A : le premier extrait remplacé par un B revu du même réservoir
+    V = d["retours_spp_revue.json"]["verdicts"]
+    for c in d["retours_spp.json"]["cibles"].values():
+        res = c["reservoir"]; b = [x for x in res if V.get(x, {}).get("v") == "B"]
+        if sum(V.get(x, {}).get("v") == "A" for x in res) >= 3 and b: c["extraits"][0]["empreinte"] = b[0]; return
+    raise SystemExit("aucune cible avec trois A et un B : cas faux R12 impossible")
 
 
 CAS = [  # (règle attendue, niveau attendu, script, mutation)
@@ -45,6 +57,13 @@ CAS = [  # (règle attendue, niveau attendu, script, mutation)
     ("R3", "ÉCHEC", "test_donnees.py", lambda d: next(iter(d["retours_spp.json"]["cibles"].values()))["extraits"][0].update(texte="Écrivez-moi à usager.test" + "@" + "exemple.fr pour la suite du dossier, merci.")),
     ("R4", "ÉCHEC", "test_donnees.py", lambda d: (lambda c: c["extraits"].extend([dict(c["extraits"][0])] * (4 - len(c["extraits"]))))(next(iter(d["retours_spp.json"]["cibles"].values())))),
     ("R7", "ÉCHEC", "test_donnees.py", lambda d: next(r for r in ix(d) if r["id"] == next(iter(d["retours_spp.json"]["fiches"]))).pop("spp")),
+    # Revue d'identifiabilité : un texte non revu, un texte jugé C, un retour absent de l'export (hors du réservoir), un B
+    # choisi alors que la cible a trois A.
+    ("R9", "ÉCHEC", "test_donnees.py", lambda d: d["retours_spp_revue.json"]["verdicts"].pop(premier_extrait(d)[1]["empreinte"])),
+    ("R9", "ÉCHEC", "test_donnees.py", lambda d: d["retours_spp_revue.json"]["verdicts"][premier_extrait(d)[1]["empreinte"]].update(v="C")),
+    ("R11", "ÉCHEC", "test_donnees.py", lambda d: (lambda c, e: c["reservoir"].remove(e["empreinte"]))(*premier_extrait(d))),
+    ("R12", "ÉCHEC", "test_donnees.py", b_avec_trois_a),
+    ("R10", "ÉCHEC", "test_donnees.py", lambda d: d["retours_spp_revue.json"]["verdicts"][premier_extrait(d)[1]["empreinte"]].update(texte=premier_extrait(d)[1]["texte"])),
     ("P1", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["suivantes"].append(copy.deepcopy(d["a_la_une.json"]["retenues"][1]))),
     ("P1", "ÉCHEC", "test_selections.py", lambda d: d["plus_demandees.json"]["candidates_nationales"][9].update(fiche_proposee=d["plus_demandees.json"]["candidates_nationales"][4]["fiche_proposee"])),
     ("P2", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["retenues"][2]["ids"].append("DN-138339")),
@@ -61,7 +80,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for n, (regle, niveau, script, muter) in enumerate(CAS):
         d = Path(tmp) / str(n); d.mkdir(); data = copy.deepcopy(BASE); muter(data)
         for f, v in data.items(): (d / f).write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8")
-        opt = ["--index", str(d / "index.json"), "--retours", str(d / "retours_spp.json")] if script == "test_donnees.py" else ["--donnees", str(d)]
+        opt = ["--index", str(d / "index.json"), "--retours", str(d / "retours_spp.json"), "--revue", str(d / "retours_spp_revue.json")] if script == "test_donnees.py" else ["--donnees", str(d)]
         out = subprocess.run([sys.executable, str(Path(__file__).with_name(script)), *opt, "--avant", str(D)], cwd=R, capture_output=True, text=True).stdout
         vu = next((l for l in out.splitlines() if l.startswith(niveau) and l[8:].startswith(regle)), None)
         print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({niveau})" + (f" — {vu[8:150]}" if vu else " : la règle ne protège plus rien"))

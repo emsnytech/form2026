@@ -61,7 +61,7 @@
   {"id": "compteur", "nom": "Séries d'utilisation de Démarche Numérique", "frequence": "mensuelle", "mode": "actions",
    "note": "workflow maj-compteur.yml", "date": {"fichier": "compteur-parametres.json", "cle": "data_updated"}, "sorties": ["compteur-parametres.json"]},
   {"id": "qualite", "nom": "Observatoire de la qualité des démarches en ligne et Services Publics+ (DINUM, DITP)", "frequence": "edition", "mode": "manuel",
-   "note": "qualite.py demande le fichier de l'édition et celui de Services Publics+ : maj.py signale qu'il est dû",
+   "note": "qualite.py demande le fichier de l'édition et celui de Services Publics+ : maj.py signale qu'il est dû ; extraits : revue d'identifiabilité (revue_spp.py, MAJ.md section 2.5) avant publication",
    "date": {"fichier": "donnees/assistant/index_meta.json", "cle": "spp.date"}, "sorties": ["donnees/assistant/qualite.json", "donnees/assistant/retours_spp.json"]},
   {"id": "accessibilite", "nom": "Déclaration d'accessibilité de Démarche Numérique", "frequence": null, "mode": "local",
    "commande": ["scripts/assistant/accessibilite_plateformes.py"],

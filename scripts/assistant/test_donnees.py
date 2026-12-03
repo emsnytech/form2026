@@ -116,6 +116,24 @@ def extraits_spp(a, par_id):
     verifie("R7 chaque cible sert au moins une fiche de l'index qui affiche une vigilance", not (sans_vig or orph or manque),
             "; ".join(x for x in (f"fiches sans vigilance : {', '.join(sans_vig[:5])}" if sans_vig else "",
                                   f"cibles sans fiche : {', '.join(orph[:5])}" if orph else "", f"fiches sans cible : {', '.join(manque[:5])}" if manque else "") if x))
+    # Revue d'identifiabilité (consigne du 3 décembre 2026, PR 132) : verdicts A, B, C par empreinte, sans texte.
+    pr = Path(a.revue); RV = json.loads(pr.read_text(encoding="utf-8")) if pr.exists() else {}; V = RV.get("verdicts", {})
+    nonA = [f"{k} : {e.get('empreinte', '?')} ({V.get(e.get('empreinte'), {}).get('v', 'non revu')})" for k, v in C.items() for e in v.get("extraits", [])
+            if V.get(e.get("empreinte"), {}).get("v") not in ("A", "B")]
+    verifie("R9 chaque extrait affiché a un verdict A ou B (jamais C, jamais un texte non revu)", not nonA, " ; ".join(nonA[:5]))
+    extr = [e["texte"].lower() for v in C.values() for e in v.get("extraits", [])]
+    def reprend(r):
+        m = re.findall(r"\w+", r.lower()); return any(" ".join(m[i:i + 4]) in t for i in range(len(m) - 3) for t in extr)
+    sales = [e for e, d in V.items() if set(d) - {"v", "raison"} or len(d.get("raison", "")) >= 160 or re.search(r"[«»\"“”]", d.get("raison", "")) or reprend(d.get("raison", ""))]
+    verifie("R10 retours_spp_revue.json ne contient ni texte ni fragment (niveau et raison générale de moins de 160 caractères, sans guillemets)",
+            pr.exists() and not sales, (f"{len(sales)} verdict(s), ex. {sales[0]}" if sales else f"{pr.name} absent"))
+    hors = [f"{k} : {e.get('empreinte')}" for k, v in C.items() for e in v.get("extraits", []) if e.get("empreinte") not in v.get("reservoir", [])]
+    verifie("R11 purge : chaque extrait vient du réservoir de l'export courant (un retour retiré de l'export ne reste pas affiché)", not hors, " ; ".join(hors[:5]))
+    mauvais = []
+    for k, v in C.items():
+        As = [x for x in v.get("reservoir", []) if V.get(x, {}).get("v") == "A"]
+        if len(As) >= 3 and [e["empreinte"] for e in v.get("extraits", [])] != As[:3]: mauvais.append(k)
+    verifie("R12 sélection : trois A disponibles → les trois A les plus récents, sans B", not mauvais, ", ".join(mauvais[:5]))
     suivis = subprocess.run(["git", "ls-files"], cwd=RACINE, capture_output=True, text=True).stdout.splitlines()
     exp = [f for f in suivis if "qualite_spp/" in f or re.search(r"export-experiences", f)]
     verifie("R8 l'export de Services Publics+ (pseudonymes, textes complets) n'est pas suivi par git", not exp, ", ".join(exp[:5]))
@@ -125,6 +143,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ref", default="origin/main"); ap.add_argument("--avant"); ap.add_argument("--index", default=str(D / "index.json"))
     ap.add_argument("--retours", default=str(D / "retours_spp.json")); ap.add_argument("--qualite", default=str(Path(__file__).with_name("qualite.py")))
+    ap.add_argument("--revue", default=str(D / "retours_spp_revue.json"))
     a = ap.parse_args()
     ix = json.loads(Path(a.index).read_text(encoding="utf-8")); par_id = {r["id"]: r for r in ix}
     avant = lire_avant("index.json", a.avant, a.ref)

@@ -746,7 +746,10 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
     let h='';
     if (i>=0) { const src=page.slice(i, page.indexOf('\n}\n',i)+2), esc=(x)=>String(x??'').replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
       h=new Function('Moteur','META','esc',src+';return blocRetours;')(M,META,esc)(par('DN-112653')); }
-    verifie('RS6 repli de la page fermé par défaut (<details> sans « open »), libellé et lien vers le jeu', /^<details class="retours-spp"><summary>Voir/.test(h)&&!/<details[^>]*\bopen/.test(h)&&h.includes(RT.source.jeu), h.slice(0,90)||'blocRetours absent de trouver-sa-demarche.html'); } }
+    verifie('RS6 repli de la page fermé par défaut (<details> sans « open »), libellé et lien vers le jeu', /^<details class="retours-spp"><summary>Voir/.test(h)&&!/<details[^>]*\bopen/.test(h)&&h.includes(RT.source.jeu), h.slice(0,90)||'blocRetours absent de trouver-sa-demarche.html');
+    const sg=/<a class="retours-signaler" href="([^"]+)"[^>]*>Signaler un extrait/.exec(h);
+    verifie('RS7 lien « Signaler un extrait » présent dès le rendu, adresse renseignée (formulaire du dépôt, démarche et portée pré-remplies, sans le texte)',
+      !!sg&&/issues\/new\?template=signaler-extrait\.yml/.test(sg[1])&&/fiche=DN-112653/.test(sg[1])&&/cible=/.test(sg[1])&&!s.extraits.some(e=>sg[1].includes(encodeURIComponent(e.texte.slice(0,30)).replace(/&/g,'&amp;'))), sg?sg[1].slice(0,120):'lien absent'); } }
 const enTete=M.search(ix,'inscription liste électorale',{k:5}).map(x=>x.r.id);
 console.log(`        (classement, hors fautes : « inscription liste électorale » → ${enTete.join(' ')} ; SP-R16396 en ${enTete.indexOf('SP-R16396')+1}e position)`);
 console.log(`\n${echecs?echecs+' échec(s)':'Toutes les situations de référence passent'}${attente?', '+attente+' en attente':''}.`);

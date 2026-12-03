@@ -140,13 +140,14 @@ const ETAT = `JSON.stringify({ origine: window.ORIGINE_RESULTATS, reponse: !docu
     if (!q) return JSON.stringify({ repli: false }); if (q.getAttribute("aria-expanded")!=="true") q.click();
     const d=document.getElementById(q.getAttribute("aria-controls")).querySelector(".retours-spp"), p=d.querySelector(".retours-portee");
     return JSON.stringify({ repli: true, ouvert: d.open, libelle: d.querySelector("summary").innerText.trim(), portee: p.textContent.trim(), visible: p.checkVisibility(),
-      extraits: d.querySelectorAll("blockquote").length, hauteur: Math.round(d.querySelector("summary").getBoundingClientRect().height) }); })()`;
+      extraits: d.querySelectorAll("blockquote").length, hauteur: Math.round(d.querySelector("summary").getBoundingClientRect().height),
+      signaler: (d.querySelector("a.retours-signaler") || {}).href || "" }); })()`;
   let y = {}; for (let i = 0; i < 20 && !y.repli; i++) { await att(500); y = JSON.parse(await Y.ev(RS)); }
   verifie("P12a fiche DN-112653 (Raincy) : repli « Voir … retours récents » sous la vigilance, fermé, portée « préfecture de la Seine-Saint-Denis », 44 px au moins",
     y.repli && !y.ouvert && /^Voir (un|deux|trois) retours? récents?$/.test(y.libelle) && /préfecture de la Seine-Saint-Denis/.test(y.portee) && !y.visible && y.hauteur >= 44, JSON.stringify(y));
   await Y.ev(`document.querySelector(".symb-det:not([hidden]) .retours-spp summary").click()`); await att(300);
   y = JSON.parse(await Y.ev(RS));
-  verifie("P12b un clic ouvre le repli : portée visible et 1 à 3 extraits", y.ouvert && y.visible && y.extraits >= 1 && y.extraits <= 3, JSON.stringify(y));
+  verifie("P12b un clic ouvre le repli : portée visible, trois extraits et le lien « Signaler un extrait »", y.ouvert && y.visible && y.extraits === 3 && /signaler-extrait\.yml/.test(y.signaler), JSON.stringify(y));
   const exY = Y.exceptions.slice(); Y.fin(); exV.push(...exW, ...exX, ...exY);
   verifie("P5 aucune exception JavaScript", !exA.length && !exN.length && !exV.length, [...exA, ...exN, ...exV].join(" | "));
   serveur.close();

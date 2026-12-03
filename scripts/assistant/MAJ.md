@@ -38,7 +38,7 @@ Trois étages visés :
 | `contacts_demarches.py` | pages publiques des 12 606 démarches DN (contact, date limite, introuvables) | deux fois (29 nov.) | ~3 h 30 par défaut (2 fils, pause de 0,5 s) ; ~1 h 15 avec 4 fils | `contacts_dn/<nn>.json` (cache hors dépôt) | local |
 | `accessibilite_plateformes.py` | déclaration d'accessibilité DN | une fois (25 nov.) | < 1 min | `accessibilite_plateformes.json` | local |
 | `organismes_sirene.py` | base Sirene (API) | une fois (25 nov.) | < 1 min | `organismes_sirene.json` | local |
-| `qualite.py` | Observatoire DINUM (ODS, par édition), Services Publics+ (`export-experiences.csv` de data.gouv.fr, gardé hors dépôt dans `~/Documents/cartographie/qualite_spp/` : pseudonymes et textes complets) | 23 et 25 nov., 3 déc. | 20 s, mesurée | `qualite.json`, `retours_spp.json` (extraits sous les vigilances, filtrés par `texte_publiable` ; `build_index.py` les réduit aux cibles affichées) | local |
+| `qualite.py` | Observatoire DINUM (ODS, par édition), Services Publics+ (`export-experiences.csv` de data.gouv.fr, gardé hors dépôt dans `~/Documents/cartographie/qualite_spp/` : pseudonymes et textes complets) | 23 et 25 nov., 3 déc. | 20 s, mesurée | `qualite.json` ; réservoir des extraits hors dépôt (`candidats_spp.json`), d'où `build_index.py` tire `retours_spp.json` selon les verdicts de `retours_spp_revue.json` (section 2.5) | local |
 | `telechargements_dila.py` | fichier DILA reçu (xlsx) | à la demande | < 1 min | `donnees/gains/telechargements_dila.csv` | local |
 
 **Préparation** (règles appliquées, fichiers lus par la page)
@@ -173,6 +173,27 @@ python3 scripts/maj.py --a-sec                 # dit ce qui serait fait, n'écri
 ```
 
 `maj.py` n'est qu'un chef d'orchestre : il appelle les scripts existants dans l'ordre ci-dessus, avec les arguments du manifeste `donnees/assistant/sources.json` (pour chaque source : script, fréquence, mode, où lire la date du dernier relevé, sorties). Le manifeste ne recopie aucune date : chacune est lue dans le fichier produit par la source (ou, à défaut, dans la date de son dernier commit). Aucun commit, aucun push : la suite (relecture, PR) reste au skill. La note « Comment ça marche » lira ses dates dans ce manifeste en PR 2.
+
+### 2.5 Extraits de Services Publics+ sous les vigilances (mensuel, consigne du 3 décembre 2026)
+
+Deux couches : un filtre automatique (listes fermées de `qualite.py`, `texte_publiable`) constitue le réservoir ; une revue
+d'identifiabilité, faite par Claude Code dans la session de mise à jour, décide de ce qui s'affiche. Un texte non revu ne
+s'affiche jamais. Les verdicts (`donnees/assistant/retours_spp_revue.json`) sont les seules données qui dépendent du jugement.
+
+1. **Export** : télécharger « Liste des expériences partagées par les usagers » (DITP, data.gouv.fr) dans
+   `~/Documents/cartographie/qualite_spp/export_AAAAMMJJ/` (jamais dans le dépôt : pseudonymes et textes complets ; `.gitignore`,
+   contrôle R8). Si les colonnes ont changé, `qualite.py` s'arrête et le dit.
+2. **Régénération** : `qualite.py … --spp <export> --date-spp AAAA-MM-JJ` écrit `qualite.json` et le réservoir hors dépôt
+   (`candidats_spp.json`, à côté de l'export : les 30 plus récents qui passent le filtre, par cible). Puis `build_index.py`
+   réécrit entièrement `retours_spp.json` à partir de ce réservoir : **purge à la source**, un retour retiré de l'export n'y reste
+   pas, même s'il a un verdict (contrôle R11).
+3. **Revue** : `revue_spp.py lots` prépare les lots des seuls nouveaux candidats (hors dépôt) ; Claude Code les lit et rend un
+   verdict A, B ou C par texte avec une raison générale ; `revue_spp.py verdicts <fichier>` les verse (refus si une raison cite le
+   texte) ; relancer `build_index.py`, puis `lots`, jusqu'à « Rien à revoir ». Un texte déjà jugé n'est jamais rejugé. Charge
+   mesurée au 3 décembre 2026 (première revue, rien en cache) : 931 textes, 16 tours, 30 lots de 50 au plus.
+4. **Contrôle par l'éditeur** : 10 extraits affichés tirés au hasard (graine notée), relus avant le merge.
+5. **Signalement** : un extrait signalé (formulaire « Signaler un extrait », étiquette `signalement-extrait`) reçoit le verdict C
+   (`revue_spp.py verdicts`, avec `"remplace": true`) et sort à la mise à jour suivante au plus tard.
 
 ## 3. Lien avec le skill `maj-demarches-form2026`
 
