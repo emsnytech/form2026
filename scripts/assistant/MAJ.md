@@ -38,7 +38,7 @@ Trois étages visés :
 | `contacts_demarches.py` | pages publiques des 12 606 démarches DN (contact, date limite, introuvables) | deux fois (29 nov.) | ~3 h 30 par défaut (2 fils, pause de 0,5 s) ; ~1 h 15 avec 4 fils | `contacts_dn/<nn>.json` (cache hors dépôt) | local |
 | `accessibilite_plateformes.py` | déclaration d'accessibilité DN | une fois (25 nov.) | < 1 min | `accessibilite_plateformes.json` | local |
 | `organismes_sirene.py` | base Sirene (API) | une fois (25 nov.) | < 1 min | `organismes_sirene.json` | local |
-| `qualite.py` | Observatoire DINUM (ODS, par édition), Services Publics+ (data.gouv.fr) | 23 et 25 nov. | ~2 min, estimée | `qualite.json` | local |
+| `qualite.py` | Observatoire DINUM (ODS, par édition), Services Publics+ (`export-experiences.csv` de data.gouv.fr, gardé hors dépôt dans `~/Documents/cartographie/qualite_spp/` : pseudonymes et textes complets) | 23 et 25 nov., 3 déc. | 20 s, mesurée | `qualite.json`, `retours_spp.json` (extraits sous les vigilances, filtrés par `texte_publiable` ; `build_index.py` les réduit aux cibles affichées) | local |
 | `telechargements_dila.py` | fichier DILA reçu (xlsx) | à la demande | < 1 min | `donnees/gains/telechargements_dila.csv` | local |
 
 **Préparation** (règles appliquées, fichiers lus par la page)

@@ -1,0 +1,4793 @@
+{
+"objet": "Extraits de retours Services Publics+ affichés sous les points de vigilance (consigne du 3 décembre 2026) : pour chaque cible affichée, les trois retours négatifs les plus récents qui cochent un critère affiché et passent le filtre texte_publiable() de scripts/assistant/qualite.py. Ni pseudonyme ni identifiant. Écrit par qualite.py, réduit aux cibles affichées par build_index.py (clé « fiches » : fiche → cible).",
+"source": {
+"jeu": "https://www.data.gouv.fr/datasets/64c062e02590f67d0f9f7201",
+"producteur": "DITP",
+"fichier": "export-experiences.csv",
+"date": "2026-12-03",
+"debut": "2024-12-03",
+"licence": "Licence Ouverte / Open Licence 2.0 (Etalab)"
+},
+"mention": "Extraits de retours publiés sur Services Publics+ (DITP), échantillon spontané, non représentatif",
+"regles": {
+"longueur": [
+40,
+3000
+],
+"troncature": 280,
+"extraits_max": 3,
+"ecartes": [
+"courriel",
+"adresse web",
+"téléphone",
+"IBAN",
+"suite de 6 chiffres ou plus",
+"civilité suivie d'un nom",
+"deux mots capitalisés (nom de personne possible)",
+"terme : santé",
+"terme : religion",
+"terme : origine",
+"terme : orientation",
+"terme : séjour (condition détaillée)",
+"terme : justice",
+"terme : injure ou menace"
+]
+},
+"cibles": {
+"anef": {
+"portee": "Retours sur le domaine titres de séjour (ANEF). Retours négatifs des deux dernières années.",
+"candidats": 4020,
+"passent": 1018,
+"ecartes": {
+"terme : origine": 104,
+"terme : séjour (condition détaillée)": 1690,
+"terme : santé": 265,
+"deux mots capitalisés (nom de personne possible)": 528,
+"courriel": 124,
+"suite de 6 chiffres ou plus": 72,
+"téléphone": 14,
+"adresse web": 66,
+"terme : justice": 118,
+"civilité suivie d'un nom": 9,
+"terme : injure ou menace": 8,
+"terme : religion": 4
+},
+"extraits": [
+{
+"date": "2026-12",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour, Jai besoin de faire renouveler le titre de sejour de mon Père, je contacte l'Anef qui me dit que le titre etant périmé depuis plus de 9 mois, il faut voir avec la préfecture. Je ne sais pas comment mais jai reussi a avoir la préfecture qui me dit qu'il faut voir avec…"
+},
+{
+"date": "2026-12",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J’ai demandé un renouvellement de mon titre de séjour en janvier de cette année. Mon titre actuel est maintenant expiré depuis avril. D’abord, ce n’était pas clair si je devais passer les examens de français et civique, mais j’ai compris qu’il le fallait lorsque la préfecture a…"
+},
+{
+"date": "2026-12",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'ai déposé un dossier de demande d'attestation de prolongation d'instruction sur Démarche numérique avant l'expiration de mon API actuelle, en prévision du délai de traitement. Après près de deux mois, mon dossier a été accepté avec le message suivant :\"Veuillez consulter…"
+}
+]
+},
+"ants:immatriculation": {
+"portee": "Retours sur le domaine ANTS (immatriculation). Retours négatifs des deux dernières années.",
+"candidats": 429,
+"passent": 341,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 41,
+"suite de 6 chiffres ou plus": 3,
+"terme : origine": 3,
+"terme : séjour (condition détaillée)": 3,
+"terme : justice": 15,
+"courriel": 1,
+"terme : injure ou menace": 2,
+"adresse web": 13,
+"plus de 3 000 caractères (borne de sécurité)": 1,
+"civilité suivie d'un nom": 1,
+"terme : santé": 5
+},
+"extraits": [
+{
+"date": "2026-12",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "J’ai effectué une demande de certificat d’immatriculation auprès de l’ANTS et réglé la somme de 95 €. Mon certificat a bien été fabriqué et expédié, mais je ne l’ai jamais reçu. Le suivi postal indique que le courrier a été retourné à l’expéditeur à la suite d’une…"
+},
+{
+"date": "2026-12",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, L'ANTS... Quel horrible service ! J'ai une demande de changement de propriétaire bloqué en instructions depuis 15 jours... Impossible de les avoir par mail... Très difficile de les avoir au téléphone et quand on les a ils ne peuvent rien faire... Ma demande est en…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Toute une après-midi pour essayer de faire un simple changement de carte grise beaucoup trop de bug c’est usant et découragent"
+}
+]
+},
+"ants:passeport et carte d'identité": {
+"portee": "Retours sur le domaine ANTS (passeports et cartes d'identité). Retours négatifs des deux dernières années.",
+"candidats": 218,
+"passent": 162,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 23,
+"adresse web": 10,
+"terme : santé": 8,
+"terme : injure ou menace": 2,
+"terme : justice": 7,
+"terme : origine": 2,
+"suite de 6 chiffres ou plus": 4
+},
+"extraits": [
+{
+"date": "2026-12",
+"criteres": [
+"explication"
+],
+"texte": "Après l’identification numérique je pensais être en sécurité pourtant j ai payé 38€ pour une première carte d identité de mon enfant de 4 mois . Très déçu."
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Madame, Monsieur, Je vous contacte concernant ma pré-demande de passeport effectuée sur le site France Titres (ANTS). Lorsque j'essaie de prendre un rendez-vous auprès de la mairie de Paris, en renseignant mon numéro de pré-demande, le site affiche le message d'erreur suivant…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Je rencontre actuellement de sérieux dysfonctionnements sur le site de France Titres. Je souhaite effectuer des démarches de renouvellement de passeports pour ma famille. Or, après connexion, les démarches de pré-demande sont régulièrement bloquées par des erreurs serveur HTTP…"
+}
+]
+},
+"ants:permis de conduire": {
+"portee": "Retours sur le domaine ANTS (permis de conduire). Retours négatifs des deux dernières années.",
+"candidats": 315,
+"passent": 205,
+"ecartes": {
+"terme : justice": 28,
+"terme : origine": 8,
+"adresse web": 4,
+"terme : santé": 32,
+"deux mots capitalisés (nom de personne possible)": 25,
+"terme : séjour (condition détaillée)": 5,
+"suite de 6 chiffres ou plus": 5,
+"terme : injure ou menace": 2,
+"civilité suivie d'un nom": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Difficile de trouver le site adéquat. Il faut posséder un scanner et une imprimante sinon on est totalement bloqué."
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "J'ai constitué en ligne un dossier de demande de permis de conduire, qui est constitué de nombreuses pièces à fournir. L'ANTS m'a répondu qu'une seule pièce ne pouvait pas être validée, en l'occurrence la photo, qui n'était pas assez récente. Quand j'ai voulu reprendre le…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Déçu par le service ANTS. Vous demandez la création d'un permis international en urgence (mission) avec attestation de l'employeur. Vous recevez le permis international accompagné d'une lettre mentionnant que ce dernier ne sera pas valable avec votre permis rose... Forcément la…"
+}
+]
+},
+"d:attestation de paiement d'indemnités journalières": {
+"portee": "Retours sur « Attestation de paiement d'indemnités journalières ». Retours négatifs des deux dernières années.",
+"candidats": 75,
+"passent": 25,
+"ecartes": {
+"terme : santé": 37,
+"deux mots capitalisés (nom de personne possible)": 9,
+"terme : séjour (condition détaillée)": 4
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "J'aimerai vous informer sur le fait que La CPAM ne verse pas les indemnités journalières régulièrement, malgré des dossiers complets, et cela pendant plusieurs mois sans aucune explication, elle fabrique de la précarité. Elle créé de ce fait des situations très compliquées…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour, Je me permets de signaler un blocage administratif qui dure depuis près de trois mois concernant le versement de mes indemnités du congé supplémentaire de naissance. Voici la chronologie de ma situation : • Juillet 2026 : J'ai bien perçu mes indemnités journalières…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J’ai mon conjoint qui est décédé le 20 juillet 2026, il avait les ASS il a le droit à ses 20 jours d’ASS, n’étant pas marié, ils m’ont répondu au bout de trois mois qu’ils ne pouvaient pas me verser les ASS. Donc j’ai demandé d’envoyer un courrier Pour que je puisse faire les…"
+}
+]
+},
+"d:demande d'allocation de soutien familial - aripa": {
+"portee": "Retours sur « Demande d'allocation de soutien familial - ARIPA ». Retours négatifs des deux dernières années.",
+"candidats": 16,
+"passent": 8,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 3,
+"terme : santé": 3,
+"terme : justice": 2
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour , Je suis papa séparé et depuis juillet 2024 ( date du jugement JAF) Je verse une pension qui est prélevé tout les mois sur mon compte par la caf . J'ai reçu hier , un courrier ARIPA m'informant qu'aucune pensions n'a été versé depuis cette date auprès de la mère de mon…"
+},
+{
+"date": "2026-06",
+"criteres": [
+"explication"
+],
+"texte": "Vous les appelez aux heures d'ouverture, mais vous devez les contacter à 3 reprises pour espérer avoir quelqu'un qui décroche. Ils vous demandent un document, vous le leur fournissez, mais en fait, ils n'en ont pas besoin, ou alors ils se sont trompés. Le délai de traitement…"
+},
+{
+"date": "2026-05",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour, Depuis deux et demi, le père de mon enfant ne verse plus aucun pension alimentaire. Il est salarié, est le gérant de plusieurs sociétés et dispose d'un patrimoine immobilier. Après un an et demi de démarches , j'ai enfin perçu l'allocation pour famille isolée mais son…"
+}
+]
+},
+"d:demande de permis de conduire après réussite à l'examen": {
+"portee": "Retours sur « Demande de permis de conduire après réussite à l'examen ». Retours négatifs des deux dernières années.",
+"candidats": 91,
+"passent": 72,
+"ecartes": {
+"terme : origine": 1,
+"deux mots capitalisés (nom de personne possible)": 10,
+"terme : justice": 6,
+"terme : injure ou menace": 1,
+"civilité suivie d'un nom": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Mon permis de conduire ne m'a pas été délivré car l'adresse était a priori non complète. Cela fait 3 semaines que j'essaye de contacter le service ANTS afin qu'il me soit renvoyé à la bonne adresse. Je ne reçois que des réponses automatiques comme quoi ma requête va être…"
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Mon dossier de passerelle moto A2 vers A a été déposé par l'auto-école le 07 septembre 2026, nous sommes le 26 octobre 2026 : cela fait 7 semaines que mon dossier est totalement figé. Par ailleurs, je ne comprends pas comment d'autres personnes ayant réalisé la même passerelle…"
+},
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "On me demande de restuer mon permis de conduire à la préfecture de Grenoble mais la préfecture ne veut pas le prendre ? C'est le monde à l' envers !!"
+}
+]
+},
+"d:demande de prime d'activité": {
+"portee": "Retours sur « Demande de prime d'activité ». Retours négatifs des deux dernières années.",
+"candidats": 20,
+"passent": 13,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 2,
+"terme : santé": 2,
+"terme : justice": 3
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Je ne suis plus étudiant mais salarié, comme déclaré sur mon profil CAF. Cependant, le site me refuse ma demande de prime d'activité car je suis étudiant et que je ne gagne pas assez ? Cela ne fait aucun sens, réglez ce problème !"
+},
+{
+"date": "2026-10",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Qualité de service à revoir ! Traitement des dossiers et remboursements des dettes à revoir !"
+},
+{
+"date": "2026-07",
+"criteres": [
+"delai"
+],
+"texte": "La MSA d’Alsace de Colmar traite les dossiers, mais avec une lenteur absolue. Mon mari, agriculteur, se retrouve sans ressources depuis des mois, et ils ne font qu’enfoncer davantage dans la précarité des personnes déjà en situation précaire."
+}
+]
+},
+"d:demander l'ouverture des droits à l'assurance maladie": {
+"portee": "Retours sur « Demander l'ouverture des droits à l'assurance maladie ». Retours négatifs des deux dernières années.",
+"candidats": 22,
+"passent": 12,
+"ecartes": {
+"terme : santé": 5,
+"adresse web": 2,
+"deux mots capitalisés (nom de personne possible)": 2,
+"terme : séjour (condition détaillée)": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "J'ai fait la demande d'ouverture des droits à l'assurance maladie de mon mari, ai tout envoyé en recommandé avec AR, bien reçu il y a DEUX mois. Aucune nouvelle, aucune communication, nous attendons toujours sa carte vitale. Pire encore, sans numéro de sécurité sociale, nous ne…"
+},
+{
+"date": "2026-08",
+"criteres": [
+"explication"
+],
+"texte": "Service très chronophage et manuel, sans aucune possibilité de suivi de l'état de la démarche une fois le document déposé à la CPAM. J'ai rempli, imprimé et signé les documents, j'ai dû aller les déposer dans la boite aux lettres de la CPAM: aucun moyen de le faire en ligne…"
+},
+{
+"date": "2026-06",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Lors de l'ouverture des mes droits en tant qu'européen vivant en France, la procédure avec la CPAM à été un enfer. On m'avais dis que la France était une bureaucratie sourde au bon sens mais j'ai pu y goûté moi-même : quel délice ! Ces champions ont l'art de demander plusieurs…"
+}
+]
+},
+"d:demander une carte vitale": {
+"portee": "Retours sur « Demander une carte vitale ». Retours négatifs des deux dernières années.",
+"candidats": 43,
+"passent": 24,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 7,
+"terme : séjour (condition détaillée)": 4,
+"terme : santé": 5,
+"adresse web": 1,
+"terme : origine": 1,
+"terme : justice": 1
+},
+"extraits": [
+{
+"date": "2026-10",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, Je me suis connecté à mon espace Ameli le 8 août afin de déclarer la perte de ma carte Vitale et d’en demander le renouvellement. J’ai reçu un e-mail m’indiquant : « Vous recevrez votre carte Vitale dans votre boîte aux lettres dans moins de trois semaines. » Nous…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'essaie d'obtenir une Carte Vitale de remplacement depuis plus d'un an car la mienne ne fonctionne pas. J'ai appelé, envoyé des emails, écrit une lettre, envoyé une lettre de réclamation et eu un rendez-vous. Tout le monde dit qu'ils vont envoyer un formulaire - aucun…"
+},
+{
+"date": "2026-07",
+"criteres": [
+"explication"
+],
+"texte": "9 mois de démarche administratives et au bout du compte nous n'avons toujours pas la carte vitale. Contacte par tous les moyens imaginables avec la CPAM de l'Ardèche"
+}
+]
+},
+"d:etablissement d'une procuration de vote (maprocuration)": {
+"portee": "Retours sur « Etablissement d'une procuration de vote (Maprocuration) ». Retours négatifs des deux dernières années.",
+"candidats": 27,
+"passent": 23,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 2,
+"adresse web": 1,
+"terme : justice": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"joignable"
+],
+"texte": "J’avais pris rendez-vous à la suite d’échanges avec le consul honoraire,, basé à Winnipeg. Je me suis présentée à la tournée consulaire en suivant les consignes qui m’avaient été communiquées afin de faire valider une procuration en vue des élections présidentielles de 2027…"
+},
+{
+"date": "2026-03",
+"criteres": [
+"explication"
+],
+"texte": "Je me suis rendue dans une commissariat pour déposer ma procuration. La prise en compte de ma procuration s'est faite sur le trottoir, via l'interphone. Les conditions étaient déplorables, je n'entendais rien, mon interlocuteur non plus. J'ai dû sonner 2 fois pour enfin me…"
+},
+{
+"date": "2026-03",
+"criteres": [
+"explication"
+],
+"texte": "J'ai choisi l'option en ligne mais il faut se déplacer en mairie, c'est vraiment n'importe quoi. On l'attend toujours le choc de simplification..."
+}
+]
+},
+"d:inscription en ligne à l'examen du permis de conduire": {
+"portee": "Retours sur « Inscription en ligne à l'examen du permis de conduire ». Retours négatifs des deux dernières années.",
+"candidats": 50,
+"passent": 40,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 6,
+"terme : justice": 1,
+"adresse web": 1,
+"terme : santé": 2
+},
+"extraits": [
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "J’ai utilisé le site de l’ANTS pour m’inscrire à l’examen du permis de conduire et j’ai constaté une erreur concernant mon pays de naissance sur mon attestation NEPH. J’ai donc effectué une demande pour signaler cette erreur sur mon dossier d’inscription. Ma demande a été…"
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai"
+],
+"texte": "J’ai fait ma démarche sur l’ANTS et j’ai attendu un mois pour avoir une réponse. J’étais confiante parce que j’avais bien rempli toute la demande et que mes documents étaient corrects. Pourtant, mon dossier a été rejeté pour plusieurs raisons qui ne correspondaient pas à ce que…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "a) Le 21 septembre 2026, il m'a été demandé de compléter ma demande, car il manquait la pièce d'identité de l'hébergeant ; il serait bien de ne pas pouvoir valider sa demande s'il manque une pièce. b) Le 22 septembre, en rajoutant le fichier manquant, j'aurai voulu aussi…"
+}
+]
+},
+"d:mon espace santé": {
+"portee": "Retours sur « Mon espace santé ». Retours négatifs des deux dernières années.",
+"candidats": 8,
+"passent": 3,
+"ecartes": {
+"terme : santé": 5
+},
+"extraits": [
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "J'essaye depuis 4 jours de me connecter sur mon espace sante et ça m'écrit qu'un problème technique est survenu."
+},
+{
+"date": "2025-12",
+"criteres": [
+"explication"
+],
+"texte": "Suite à des problèmes lors de la création du compte mon espace santé, j’ai décidé d’appeler le service en ligne en espérant une aide bienveillante. Lorsque j’ai expliqué mon problème, la seule réponse de l’agent fut: faites une recherche sur internet ! Je pensais naïvement…"
+},
+{
+"date": "2025-08",
+"criteres": [
+"explication"
+],
+"texte": "Ça fait plus d’une année que ça dure. C’est exaspérant. Je rencontre en permanence d’énormes difficultés pour le connecter à mon espace santé. Rien n’est fait. C’est dommage de ne pas corriger ce souci. Parfois je reste bloqué plusieurs jours. J’ai l’application bien à jour sur…"
+}
+]
+},
+"d:rechercher des offres d'emploi (france travail)": {
+"portee": "Retours sur « Rechercher des offres d’emploi (France Travail) ». Retours négatifs des deux dernières années.",
+"candidats": 21,
+"passent": 14,
+"ecartes": {
+"terme : santé": 3,
+"deux mots capitalisés (nom de personne possible)": 4
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "J'ai été convoquée à l'agence France Travail d'Argenteuil. A mon arrivée, pas de chaises pour s'asseoir et patienter. Tout le monde attend debout dans un coin. A la fin, je pose une question liée à mon dossier au conseiller, il ne peut pas me répondre car le service pour…"
+},
+{
+"date": "2026-08",
+"criteres": [
+"explication"
+],
+"texte": "Je cherche des offres d'emploi dans mon secteur et on me donne toute la France alors que j'ai bien précisé ma ville et mon rayon de déplacement."
+},
+{
+"date": "2026-08",
+"criteres": [
+"joignable"
+],
+"texte": "Je suis très déçue du nouvel accompagnement proposé par France Travail. Au-delà de l’intonation peu aimable, voire méprisante, de la conseillère censée m’aiguiller dans ma recherche, ses propositions ont été en total décalage avec mes objectifs et ma situation actuelle. Des…"
+}
+]
+},
+"d:signalconso": {
+"portee": "Retours sur « SignalConso ». Retours négatifs des deux dernières années.",
+"candidats": 11,
+"passent": 5,
+"ecartes": {
+"suite de 6 chiffres ou plus": 1,
+"terme : justice": 2,
+"deux mots capitalisés (nom de personne possible)": 2,
+"adresse web": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Depuis plusieurs mois je raconte, à qui veut l'entendre mes problèmes avec un site d'achat en ligne...Qui va prendre en compte mes doléances?"
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai"
+],
+"texte": "J'ai contacté service conso afin que la loi sur la garantie légale de conformité soit respectée. Cela fait suite au renvoi de ma machine à café tombée en panne après à peine 3 mois d'usage. L'entreprise a répondu qu'il avaient simplement réparé la machine avec une promesse de…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour à vous, Je voulais remonter un petit problème sur signal conso , On nous demande d'expliquer le problème et de mettre une pièce jointe on peut aussi choisir de rester anonyme. Jusque là tout vas bien mais on nous dit de ne pas laisser d'éléments permettant de nous…"
+}
+]
+},
+"p:préfecture de l'essonne": {
+"portee": "Retours sur la préfecture de l'Essonne, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 43,
+"passent": 17,
+"ecartes": {
+"terme : séjour (condition détaillée)": 15,
+"courriel": 1,
+"terme : santé": 2,
+"terme : origine": 2,
+"deux mots capitalisés (nom de personne possible)": 4,
+"civilité suivie d'un nom": 1,
+"terme : justice": 1
+},
+"extraits": [
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, J'ai fait ma demande en ligne en suivant la liste de documents indiquée sur votre site. Une fois sur place, on m'a dit que mon dossier n'était pas complet, car les pièces demandées n'étaient pas celles de la liste en ligne. On m'a demandé de reprendre un nouveau…"
+},
+{
+"date": "2026-08",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour, La gestion de mon dossier a été catastrophique. Un dossier complet déposé le 8 juin 2026, des relances par tel, messagerie 'mails non lus\", plusieurs relances par mails. Enfin une énième relance a porté ses fruits puisque le dossier a enfin été traité ce jour, le 25…"
+},
+{
+"date": "2026-08",
+"criteres": [
+"explication"
+],
+"texte": "Ce jour, j'ai contacté le standard de la Préfecture à Evry aux fins d'être orientée vers le service adapté pour des renseignements concernant la modification de l'habitat de mon père, en perte d’autonomie. Le standardiste en poste, très joyeux visiblement avec ses éclats de…"
+}
+]
+},
+"p:préfecture de l'hérault": {
+"portee": "Retours sur la préfecture de l'Hérault, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 8,
+"passent": 3,
+"ecartes": {
+"courriel": 2,
+"terme : séjour (condition détaillée)": 1,
+"terme : santé": 2
+},
+"extraits": [
+{
+"date": "2025-08",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Bonjour, j’ai effectué deux demandes de passeport et de pièces d’identité pour mes deux garçons une en renouvellement et une en première demande depuis juin. Cela fait huit semaines que le statut est le même en instruction. J’appelle la préfecture, ils me disent d’appeler la…"
+},
+{
+"date": "2025-07",
+"criteres": [
+"explication"
+],
+"texte": "J'ai payé 55€ et je n'ai plus eu de nouvelle, j'ai contacté la préfecture qui me confirme que ce site est frauduleux."
+},
+{
+"date": "2025-06",
+"criteres": [
+"delai"
+],
+"texte": "Les délais des traitements indiqués sur le site sont très longs et personne ne répond aux messages sur le site."
+}
+]
+},
+"p:préfecture de l'ille-et-vilaine": {
+"portee": "Retours sur la préfecture de l'Ille-et-Vilaine, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 13,
+"passent": 8,
+"ecartes": {
+"terme : justice": 2,
+"terme : séjour (condition détaillée)": 1,
+"terme : santé": 2
+},
+"extraits": [
+{
+"date": "2026-10",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Si vous voulez vivre une expérience de non sens, vous pouvez contacter ce service pour ne pas trouver de solution... Les motifs de rejet se succèdent les uns après les autres sans aucune logique... Le dernier du jour : faire signer la modification de statuts par tous les…"
+},
+{
+"date": "2025-11",
+"criteres": [
+"explication"
+],
+"texte": "Après avoir rempli les différents champs concernant ces modifications, je suis arrivée sur la page \"récapitulatif\". Les renseignements concernant la présidente et la trésorière sont apparus alors qu'il n'y avait pas eu de modification les concernant. Par contre, je n'ai pas eu…"
+},
+{
+"date": "2025-11",
+"criteres": [
+"explication"
+],
+"texte": "Je cherche à déposer les comptes d'un FDD... impossible à trouver. Je cherche à modifier l'adresse du siège d'un FDD... impossible à trouver. Et pourtant, j'ai bien mon RNF."
+}
+]
+},
+"p:préfecture de l'isère": {
+"portee": "Retours sur la préfecture de l'Isère, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 30,
+"passent": 20,
+"ecartes": {
+"terme : séjour (condition détaillée)": 6,
+"terme : injure ou menace": 1,
+"terme : santé": 1,
+"deux mots capitalisés (nom de personne possible)": 2
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Je suis à la troisième année de tir sportif et j’ai effectué ma demande d’acquisition et de détention catégorie B en fin de deuxième année . J’ai eu rendez-vous pour l’enquête avec les forces de l’ordre un peu plus de deux mois après avoir posé là demande sur le SIA et cela…"
+},
+{
+"date": "2026-07",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "J'ai déposé mon dossier de demande de médaille du travail en Octobre 24. je n'ai pas remarqué d'erreur de remplissage ni d'attente de pièces complémentaires. Comme je travaille toujours, je ne suis pas inquiétée des délais. Ce n'est qu'il y a quelques jours ou semaines que je…"
+},
+{
+"date": "2026-06",
+"criteres": [
+"delai"
+],
+"texte": "Demande déposé le 26 Mai 2026, avec tous les documents fournis en temps. Aujourdhui, le 21 Juin toujours en production!!! Bravo la lenteur des services. Je viens de rater un important voyage professionnel en Corée du Sud pour la présentation de résulats. La préfecture incapable…"
+}
+]
+},
+"p:préfecture de la gironde": {
+"portee": "Retours sur la préfecture de la Gironde, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 26,
+"passent": 9,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 2,
+"terme : santé": 9,
+"terme : séjour (condition détaillée)": 2,
+"terme : justice": 4
+},
+"extraits": [
+{
+"date": "2026-07",
+"criteres": [
+"explication"
+],
+"texte": "J'ai voulu déclarer le bureau, et changer l'adresse qui était obsolète depuis longtemps. Trop compliqué. deux échecs. Je fais donc juste le changement des membres du bureau (suite à la démission du bureau précédent). et je reçois un refus motivé par : ''Ce dossier est géré au…"
+},
+{
+"date": "2026-07",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, Cela fait trois jours que j'essaie de me connecter pour modifier mon association mais ça ne fonctionne pas. Que puis-je faire ? Merci beaucoup"
+},
+{
+"date": "2026-06",
+"criteres": [
+"delai"
+],
+"texte": "Le 08/06/2026 je me connecte à 8h00 et toute le minutes je me reconnecte en pensant que il y’aura des créneaux mais seulement à 8h 23 je reconnecte le site marque que des créneaux en été mise en ligne le 08/06/2026 à 8h 23 mais c’est vraiment un état qui ce moque des citoyens…"
+}
+]
+},
+"p:préfecture de la haute-garonne": {
+"portee": "Retours sur la préfecture de la Haute-Garonne, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 14,
+"passent": 4,
+"ecartes": {
+"terme : santé": 2,
+"deux mots capitalisés (nom de personne possible)": 3,
+"adresse web": 3,
+"terme : séjour (condition détaillée)": 1,
+"terme : justice": 1
+},
+"extraits": [
+{
+"date": "2026-08",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, impossible de rentrer dans mon SIA... Renvoie sur création d'un compte et rien n'avance sinon que j'ai bien un compte et impossible d'y accéder... Heureusement que j'avais imprimé la totalité des documents en Décembre 2025 pouvant justifier l'utilisation de l'arme en…"
+},
+{
+"date": "2025-07",
+"criteres": [
+"explication"
+],
+"texte": "Malgré une identité certifiée et ma CNI intégrée sur l’appli, je n’ai pu importer que mon certificat d’immatriculation ! Pour le permis de conduire, j’obtiens un écran : numéro de dossier inconnu ! Et pour la carte Vitale, j’obtiens : oups ! Nous avons rencontré une difficulté…"
+},
+{
+"date": "2025-04",
+"criteres": [
+"delai"
+],
+"texte": "Dans mon entreprise, je m'occupe des télédéclarations de vidéosurveillance pour nos clients. À ce titre, j'ai parfois des questions à poser à la Préfecture. J'ai un numéro de téléphone, mais soit il sonne indéfiniment et personne ne répond, soit il y a un répondeur qui donne…"
+}
+]
+},
+"p:préfecture de la haute-savoie": {
+"portee": "Retours sur la préfecture de la Haute-Savoie, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 12,
+"passent": 9,
+"ecartes": {
+"adresse web": 1,
+"terme : justice": 1,
+"terme : santé": 1
+},
+"extraits": [
+{
+"date": "2026-09",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Cela fait 3 mois dans 5 jours que ma demande d'agrément a été déposée. J'ai contacté ce dernier mois par mail, par téléphone et par messagerie instantanée pour savoir si des pièces complémentaires étaient nécessaires, mais aucune réponse, ni par le numéro de téléphone qui tombe…"
+},
+{
+"date": "2026-06",
+"criteres": [
+"delai"
+],
+"texte": "D'après ce que vous m'avez dit, mes données ont été piratées depuis le 15 avril, et depuis 2023 vous avez fait disparaître mon permis de conduire passé à Lyon le 05 septembre 1978 depuis la dématérialisation de 2023. Depuis compte bloqué et pas de suite donnée. La…"
+},
+{
+"date": "2026-02",
+"criteres": [
+"explication"
+],
+"texte": "6 tentatives de modification des dirigeants et de l'adresse de l'association, toutes rejetées, sans jamais d'explications claires sur les éléments attendus. Impossibilité de joindre le service par téléphone. Rdv uniquement le jeudi en journée. Au secours. Honteux. Décourageant…"
+}
+]
+},
+"p:préfecture de la loire": {
+"portee": "Retours sur la préfecture de la Loire, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 8,
+"passent": 5,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 1,
+"terme : origine": 1,
+"suite de 6 chiffres ou plus": 1
+},
+"extraits": [
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "J'ai fait ma demande de médaille d'honneur du travail en mai 2026, nous sommes fin octobre, je n'ai aucune information : je ne sais pas où en est ma demande. C'est inacceptable"
+},
+{
+"date": "2026-02",
+"criteres": [
+"explication"
+],
+"texte": "Les préfectures déclarent qu'elles n'ont aucun contrôle sur la procédure numérique des modifications d'une Association. Elles refusent donc toute intervention sur le suivi d'un dossier. J'ai signalé dans l'enquête précédentes les nombreux disfonctionnements du portail d'accès…"
+},
+{
+"date": "2025-11",
+"criteres": [
+"explication"
+],
+"texte": "Voulant déposer un dossier association en préfecture (et en ligne) au nom d'un club service de bénévoles , on a vu le dossier rejeté plusieurs fois ; dans certains cas de rejets , c'était notre \"faute\" et nous avons corrigé ; mais le dossier revenait avec une nouvelle erreur…"
+}
+]
+},
+"p:préfecture de la loire-atlantique": {
+"portee": "Retours sur la préfecture de la Loire-Atlantique, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 16,
+"passent": 8,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 2,
+"terme : séjour (condition détaillée)": 1,
+"terme : santé": 2,
+"adresse web": 2,
+"terme : origine": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Je peux me connecter sur mon compte association sans problème mais pour faire des mises à jour sur info services c'est toujours refusé. Merci de votre support"
+},
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, J'ai fais 2 démarches afin d'avoir une attestation préfectorale pour l'aptitude à la conduite d'une ambulance, auprès de la préfecture de Nantes. j'ai eu un premier refus car il a fallu que je refasse mon permis (Pourquoi ? Allez savoir car les personnes de ma…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "J'ai déposé une demande le 10 juin 2026 pour obtenir une médaille du travail or. Courant août j'ai adressé un message au service, qui préalablement avait accusé réception et instruction du dossier, pour connaître le suivi. Une réponse m'a été donnée, m'indiquant qu'on ne…"
+}
+]
+},
+"p:préfecture de la manche": {
+"portee": "Retours sur la préfecture de la Manche, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 9,
+"passent": 6,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 2,
+"terme : santé": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Aucune réponse à mes relances concernant ma demande de médaille du travail que se soit en ligne ou par mail. Dossier en instruction depuis 4 mois sans demande de pièces complémentaires. Comment faire maintenant pour avoir un retour, qui puis-je contacter ?"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Cela fait plusieurs fois que j'essaie de faire le changement du siège social pour notre association. Je reçois un refus par mail, mais aucun document dans mon espace association, donc je ne sais pas pourquoi. Pourtant, j'ai fourni les documents : procès-verbal signé par la…"
+},
+{
+"date": "2026-07",
+"criteres": [
+"explication"
+],
+"texte": "La Préfecture de la Manche m'indique que c'est au ministère d'envoyer la lettre 44 et non la Préfecture. Permis déposé en Préfecture il y a 4 mois et enregistré que ce jour au ministère."
+}
+]
+},
+"p:préfecture de la seine-saint-denis": {
+"portee": "Retours sur la préfecture de la Seine-Saint-Denis, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 62,
+"passent": 26,
+"ecartes": {
+"courriel": 1,
+"deux mots capitalisés (nom de personne possible)": 8,
+"terme : séjour (condition détaillée)": 15,
+"terme : justice": 3,
+"terme : santé": 6,
+"terme : origine": 1,
+"adresse web": 1,
+"civilité suivie d'un nom": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "La demande de prolongation d'attestation d'instruction ne figure pas sur l'espace en ligne. Pourtant présent dans les démarches en lignes de certaines autres préfectures."
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Déçu du classement sans suite pour un justificatif de domicile, l’agent devrait me contacter pour le modifier. J’ai refait la demande mais je ne sais pas quand elle sera traité."
+},
+{
+"date": "2026-06",
+"criteres": [
+"explication"
+],
+"texte": "J'ai fait la demande du courrier de référence 44, mon dossier a été accepté, je vous contacte pour connaître la marches à suivre. Rien de votre part, aucune nouvelle. Aucune communication, rien."
+}
+]
+},
+"p:préfecture des alpes-maritimes": {
+"portee": "Retours sur la préfecture des Alpes-Maritimes, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 26,
+"passent": 18,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 1,
+"courriel": 1,
+"terme : séjour (condition détaillée)": 3,
+"terme : justice": 2,
+"terme : santé": 1
+},
+"extraits": [
+{
+"date": "2026-12",
+"criteres": [
+"delai"
+],
+"texte": "Indisponibilité du service de création en ligne d'association loi 1901. Je souhaite finaliser la déclaration en ligne d'une association. J'ai commencé il y a quelques jours. Je ne peux pas continuer car le service e-creation est indisponible depuis le 01/12. Merci de préciser…"
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'ai fait une demande de médaille du travail le 30 octobre 2025. Elle a été enregistrée sous un numéro de dossier. Depuis, je n'ai reçu aucune nouvelle, ni information. Je cherche sur le site comment savoir où en est mon dossier. Impossible de trouver quoi que ce soit."
+},
+{
+"date": "2026-07",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, Je n'ai toujours pas de réponse à ma demande de duplicata de mon permis de chasse. J'ai bien envoyé le dossier et payé. Merci de me répondre. Cordialement"
+}
+]
+},
+"p:préfecture des bouches-du-rhône": {
+"portee": "Retours sur la préfecture des Bouches-du-Rhône, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 37,
+"passent": 17,
+"ecartes": {
+"terme : séjour (condition détaillée)": 6,
+"deux mots capitalisés (nom de personne possible)": 5,
+"terme : justice": 3,
+"terme : santé": 1,
+"adresse web": 2,
+"suite de 6 chiffres ou plus": 3
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "J’ai déposé une demande d’autorisation d’acquisition et de détention d’armes de catégorie B sur le SIA le 24 mars 2026, auprès de la préfecture des Bouches-du-Rhône. À ce jour, plus de sept mois et demi après le dépôt de ma demande, mon dossier est toujours indiqué « En cours…"
+},
+{
+"date": "2026-08",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, je suis extrêmement déçu avec la préfecture de Marseille. Ça fait depuis mars que j’attends mon attestation de prolongation et enfin sur “démarches simplifiées” ils ont accepté ma nouvelle attestation, mais ça fait un mois maintenant et elle n’a toujours pas été…"
+},
+{
+"date": "2026-07",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Ca fait bientôt quatre mois que j'ai déposé une demande de transcription d'un acte de mariage avec certificat de capacité à mariage CCAM. A ce jour je n'ai toujours pas reçu de réponse. Mon dossier est ouvert depuis mi avril et malgré un dossier complet qui ne devrait pas…"
+}
+]
+},
+"p:préfecture des hauts-de-seine": {
+"portee": "Retours sur la préfecture des Hauts-de-Seine, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 35,
+"passent": 20,
+"ecartes": {
+"terme : santé": 2,
+"terme : séjour (condition détaillée)": 5,
+"courriel": 2,
+"deux mots capitalisés (nom de personne possible)": 4,
+"terme : justice": 1,
+"adresse web": 1
+},
+"extraits": [
+{
+"date": "2026-10",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Cela fait 2 mois que je tente d'obtenir mon titre de séjour dans le but de pouvoir terminer mes démarches administratives. Aucune réponse. Un téléchargement de l'attestation impossible. Un site de la préfécture en maintenance. Un service téléphonique déplorable qui me dit…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "J’ai fait ma demande de titre de séjour le 25/03/2025, soit il y a 545 jours. Ma carte est en cours de fabrication depuis le 24/02/2026, soit depuis 210 jours, et toujours pas de SMS. Le site ne permet plus de prendre de rendez-vous en ligne, car je n’ai pas reçu de SMS, et…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Bonjour, J'ai déposé mon dossier pour mon titre de voyage en Novembre 2025, nous sommes aujourd'hui en Septembre 2025, je n'ai toujours pas de nouvelle de cette demande. Je ne comprends pas pourquoi cela prend autant de temps. Je suis en France de très longtemps, ca n'a jamais…"
+}
+]
+},
+"p:préfecture des pyrénées-orientales": {
+"portee": "Retours sur la préfecture des Pyrénées-Orientales, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 7,
+"passent": 1,
+"ecartes": {
+"terme : santé": 5,
+"deux mots capitalisés (nom de personne possible)": 1
+},
+"extraits": [
+{
+"date": "2026-05",
+"criteres": [
+"delai"
+],
+"texte": "Chère équipe, cela fait presque un an que nous avons fait une demande de titre de voyage pour notre enfant. Nous avons fourni tous les documents requis. Par la suite, la préfecture nous a demandé de joindre un certificat de mariage de l'Ofpra. Nous avons contacté l'Ofpra, qui…"
+}
+]
+},
+"p:préfecture des yvelines": {
+"portee": "Retours sur la préfecture des Yvelines, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 30,
+"passent": 16,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 3,
+"terme : séjour (condition détaillée)": 4,
+"terme : origine": 6,
+"adresse web": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "J'ai déposé une demande pour la médaille du travail le 23 octobre et n'ai aucune confirmation de dépôt de dossier ni de possibilité de suivre ma demande en ligne . Que puis-je faire ? recommencer une demande en ligne ?"
+},
+{
+"date": "2026-10",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Très déçu par le manque de suivi et de communication. Malgré l'aboutissement favorable de ma demande, l'attente pour la remise du document reste anormalement longue sans qu'aucune explication ne soit fournie. Les usagers se retrouvent dans une situation difficile lorsqu'ils…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "j'ai réalisé une demande de médaille d'argent du travail en 2025 ainsi que la médaille vermeil, ceci dans le même dossier. A réception de mon diplôme je n'avais que le diplôme \"Argent\". J'ai refait une demande en 2026 pour la médaille d'or, et j'en ai profité pour refaire la…"
+}
+]
+},
+"p:préfecture du bas-rhin": {
+"portee": "Retours sur la préfecture du Bas-Rhin, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 13,
+"passent": 12,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, Mon dossier de médaille d'honneur du travail a été validé pour la promotion du 14 juillet 2026 et mon nom figure dans l'arrêté n°xxx du 22 septembre 2026. Le courriel de validation indiquait que le diplôme serait envoyé à l'employeur dans le mois suivant l'arrêté…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Mon compte particulier SIA est affiché comme désactivé depuis 9 mois.Mes relances régulières auprès de la sous-préfecture du Bas Rhin n'aboutissent pas ,on me répond que c'est en cours . je suis un citoyen et tireur en règle ,totalement bloqué par l'administration sans aucune…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Le 28 septembre, réponse de la préfecture : mon dossier est refusé parce que ce n'est pas le bon formulaire. J'ai rempli celui des salariés et non celui des salariés agricoles. Il a fallu 6 mois pour me dire ça. Je recommence donc le dossier... qui est le même... Depuis.. pas…"
+}
+]
+},
+"p:préfecture du nord": {
+"portee": "Retours sur la préfecture du Nord, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 17,
+"passent": 11,
+"ecartes": {
+"terme : justice": 1,
+"terme : séjour (condition détaillée)": 2,
+"terme : santé": 1,
+"deux mots capitalisés (nom de personne possible)": 1,
+"terme : origine": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'ai fait une e-modification d'association en date du 19 octobre 2026. Depuis le dossier reste bloqué \"transmis au service instructeur\" et aucune nouvelle. Ayant besoin rapidement de l'avis de notification, j'ai tenté à deux reprises d'envoyer un mail au service concerné qui…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Voilà maintenant plusieurs semaines que je cherche à déclarer le changement de statuts de l'association dont je suis secrétaire afin de pouvoir réaliser les appels à projet qui nous concernent en cette fin d'année où les questions budgétaires sont essentielles pour aborder…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Que vous dire sur la création d'une association digne d'un parcours du combattant. Malgré le suivi des conseils, refus plusieurs fois pour différentes raisons..! La création d'une association sans but lucratif loi 1901 est-elle encore faisable avec la démarche en ligne ? Je…"
+}
+]
+},
+"p:préfecture du puy-de-dôme": {
+"portee": "Retours sur la préfecture du Puy-de-Dôme, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 24,
+"passent": 4,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 2,
+"terme : séjour (condition détaillée)": 7,
+"terme : justice": 2,
+"terme : santé": 9
+},
+"extraits": [
+{
+"date": "2026-02",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Impossible d'avoir du personnelle pour répondre au question toujours pas de rappel malgré plusieurs message sur la boite vocale toujours pas de réponse au multiple mail et même avec lettre recommandé a la préfecture Je suis bloqué n'ayant pas reçu le courrier ref44 est aucune…"
+},
+{
+"date": "2025-10",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour, j'ai été le 22/09 en mairie à Pont du château faire la demande de nouvelles CNI suite à mon mariage. Aujourd'hui le 21 octobre toujours rien alors que sur le suivi elle est notée en cours de fabrication depuis le 24/09/2025. J'ai téléphoné à la mairie qui me dit qu'ils…"
+},
+{
+"date": "2025-09",
+"criteres": [
+"explication"
+],
+"texte": "Démarche de modification des dirigeants d'une association via le site Service Public. En tant que secrétaire (nouvellement nommée), j'ai rempli la demande en ligne. Il n'est mentionné nulle part que la liste des dirigeants doit être remplie de façon exhaustive. Rajouter cette…"
+}
+]
+},
+"p:préfecture du rhône": {
+"portee": "Retours sur la préfecture du Rhône, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 28,
+"passent": 13,
+"ecartes": {
+"suite de 6 chiffres ou plus": 1,
+"terme : séjour (condition détaillée)": 7,
+"terme : justice": 2,
+"deux mots capitalisés (nom de personne possible)": 3,
+"terme : santé": 2
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour, Méthode papier ou méthode courrier jamais personne au téléphone. Et le village voisin crée une association en une journée fait des ventes et on ne leur demande pas d’assurance. Aidez-moi cela devient urgent. Merci d’avance, dans l’attente, cordialement"
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'ai créé mon association le 2 septembre 2026. Depuis lors, mon dossier est \"en cours de traitement\". J'ai contacté le Bureau des réglementations, des élections et des associations à la Direction des affaires juridiques et de l'administration locale de la Préfecture du Rhône…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, J'ai reçu un courriel de la préfecture du Rhône le 09/09/2026 m'informant que mon titre de séjour est prêt et disponible pour le retrait. Cependant, depuis cette date, il m'est absolument impossible de réserver un créneau de rendez-vous sur le site officiel de la…"
+}
+]
+},
+"p:préfecture du val-d'oise": {
+"portee": "Retours sur la préfecture du Val-d'Oise, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 11,
+"passent": 5,
+"ecartes": {
+"terme : séjour (condition détaillée)": 4,
+"deux mots capitalisés (nom de personne possible)": 1,
+"terme : origine": 1
+},
+"extraits": [
+{
+"date": "2026-03",
+"criteres": [
+"explication"
+],
+"texte": "la secrétaire qui vérifie le dossier en mairie, refuse SYSTEMATIQUEMENT les phots du photomaton (pourtant agréé ci) et donne le dépliant du photographe professionnel (qui vous prendra en urgence si on vient de sa part)! Pendant l'attente de mon tour , j'ai vu le même scenario…"
+},
+{
+"date": "2026-02",
+"criteres": [
+"explication"
+],
+"texte": "3 dépôts de modification d'adresse et à chaque fois un refus avec des motifs différents. Doc non reçus puis la fois suivante d'autres demandes incompréhensibles. Pas de contact humain ou d'explications claires. A vous dégoûter d'essayer de faire les choses bien."
+},
+{
+"date": "2025-08",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Bonjour, J’ai récemment écrit au préfet du val d’Oise pour dénoncer des habitations indignes au 11 et au 13 bis rue de l’indépendance 95140 Garges-les-Gonesse, sans aucune réponse. Cordialement"
+}
+]
+},
+"p:préfecture du val-de-marne": {
+"portee": "Retours sur la préfecture du Val-de-Marne, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 31,
+"passent": 14,
+"ecartes": {
+"terme : justice": 5,
+"terme : santé": 2,
+"terme : séjour (condition détaillée)": 9,
+"courriel": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "La préfecture de Créteil me bloque depuis 6 mois juste pour un changement d'adresse et toujours aucune nouvelle, c'est triste. Prefacture ma même pense service de adresse"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, Pour commencer, je voudrais remercier le bureau pour le courrier reçu m'invitant à récupérer l'objet trouvé. Ceci dit, la démarche à faire sur le site lui-même s'est trouvée être bien peu pratique. En effet, le courrier reçu indique \"Connectez-vous en utilisant votre…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour, J’ai déposé une demande de carte professionnelle VTC le 21/07/2026. Mon dossier est passé en instruction le 13/08/2026 et, à ce jour (14/11/2026), je n'ai toujours reçu aucune décision. J’ai envoyé plusieurs messages via la messagerie de la plateforme, qui apparaissent…"
+}
+]
+},
+"p:préfecture du var": {
+"portee": "Retours sur la préfecture du Var, toutes démarches confondues sauf celles des étrangers. Retours négatifs des deux dernières années.",
+"candidats": 23,
+"passent": 13,
+"ecartes": {
+"terme : santé": 7,
+"terme : justice": 1,
+"suite de 6 chiffres ou plus": 1,
+"adresse web": 1
+},
+"extraits": [
+{
+"date": "2026-06",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, Je souhaite comprendre les raisons pour lesquelles les délais d'instruction sont si longs. Ma fille a soumis une demande de CNI et de passeport le 22 avril 2026 à Marseille, au Bureau municipal de proximité Chartreux. En appelant la mairie, on m'a dit que cela allait…"
+},
+{
+"date": "2026-02",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Voilà plus de 3 ans que j'ai vendu 2 armes de chasse. La première un fusil juxtaposé calibre 12 vendu sur un Site aux enchères. La deuxième une carabine a verrou en calibre 30)06, vendu à un particulier,vente faite chez un armurier certifié. Après plusieurs rappels sur la…"
+},
+{
+"date": "2026-01",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Plusieurs demande, toujours la même réponse, résultat je perds mon travail...., situation précaire, un enfant à entretenir, un loyer à payer."
+}
+]
+},
+"s:ambassade de france au japon": {
+"portee": "Retours sur l'ambassade de France au Japon, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 12,
+"passent": 9,
+"ecartes": {
+"terme : séjour (condition détaillée)": 1,
+"terme : santé": 1,
+"adresse web": 1
+},
+"extraits": [
+{
+"date": "2026-06",
+"criteres": [
+"joignable"
+],
+"texte": "Je suis venu renouveler mon passeport depuis Kyoto et ai effectué un long déplacement pour cette démarche. L’accueil du personnel japonais a été irréprochable. Cependant, dès que mon nom a été appelé pour mon rendez-vous, l’employé consulaire s’est montré irrespectueux…"
+},
+{
+"date": "2026-06",
+"criteres": [
+"joignable"
+],
+"texte": "L'agent administratif est froid comme un robot, un simple échange verbal au strict minimum, avec une froideur palpable, alors qu'il est peut-être notre seul contact avec un Français depuis plusieurs années."
+},
+{
+"date": "2026-06",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, Je vous écris pour vous faire part de quelques remarques concernant le site en ligne permettant la prise de rendez-vous et le renouvellement de passeport. J’ai récemment réglé en ligne mon timbre fiscal de 90 euros pour un délai court. Cependant, lors de mon premier…"
+}
+]
+},
+"s:anct": {
+"portee": "Retours sur l'ANCT, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 27,
+"passent": 14,
+"ecartes": {
+"terme : justice": 4,
+"deux mots capitalisés (nom de personne possible)": 6,
+"adresse web": 2,
+"terme : santé": 1
+},
+"extraits": [
+{
+"date": "2026-07",
+"criteres": [
+"joignable"
+],
+"texte": "Pour m'aider à m'inscrire à L'INPI je suis allé à France Services du Grand Lemps (38) la personne qui m'a reçu m'a simplement dit :\"je ne le fais pas c'est trop compliqué, mon chef m'a dit de ne plus le faire\" voilà fin de la discussion !!"
+},
+{
+"date": "2026-06",
+"criteres": [
+"explication"
+],
+"texte": "Ma fille a fait une erreur d'une lettre dans la création de son compte pour récuperer son résultat au permis de conduire. Depuis, impossible de créer un nouveau compte, la page \"contactez-nous\" débouche sur une page où il est simplement écrit Forbidden. Nous avons teléphoné au…"
+},
+{
+"date": "2026-05",
+"criteres": [
+"explication"
+],
+"texte": "Ne cherchez pas ailleurs, même si vous êtes européen marié à un français, que vous décidez de venir vivre en France et de demander une pièce d'identité française, vous devez faire la même démarche qu'un non-européen. C'est même plus compliqué puisque vous n'avez pas de demande…"
+}
+]
+},
+"s:caf d'ille-et-vilaine": {
+"portee": "Retours sur la CAF d'ILLE-ET-VILAINE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 41,
+"passent": 24,
+"ecartes": {
+"terme : séjour (condition détaillée)": 1,
+"deux mots capitalisés (nom de personne possible)": 3,
+"terme : justice": 2,
+"terme : santé": 10,
+"terme : injure ou menace": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Cela fait 9 mois que j'attends que mon dossier de demande d'allocations familiales soit traité !!! Une honte, vraiment !!! Que font les responsables ? J'ai pris le parti, tout récemment, d'appeler chaque semaine pour vérifier l'avancée de mon dossier. Ce n'est pas normal de…"
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai"
+],
+"texte": "Impossible de s'inscrire directement par internet car le service reconnait son n° d'assuré social comme étant inscrit dans le 44 alors que mon fils demeure à présent dans le 35 (depuis 4 ans). Quand on appelle la CAF du 35 (le numéro 3230) on nous demande que la CAF du 44…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "1er Contact (juillet) : Pour savoir comment effectuer un signalement de changement de situation familiale, une modification du choix de garde alternée et de département de résidence. Environ une demi matinée au téléphone pour finalement obtenir le conseil de télécharger des…"
+}
+]
+},
+"s:caf de l'ardeche": {
+"portee": "Retours sur la CAF de l'ARDECHE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 6,
+"passent": 5,
+"ecartes": {
+"terme : justice": 1
+},
+"extraits": [
+{
+"date": "2026-10",
+"criteres": [
+"delai"
+],
+"texte": "Contact téléphonique ou prise de rendez-vous impossible ! J'ai fait la demande Apl correctement et plus d’un mois après, toujours aucun retour. Je vois s'afficher la demande et j'essaye d'appeler.. ou de les contacter ou même de prendre rdv, rien n’y fait! Je vais devoir payer…"
+},
+{
+"date": "2026-05",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, depuis le 30 mars, date a laquelle j'ai envoyé des documents pour le changement de situation professionnelle de mon mari, à ce jour, 25 mai, je n'ai toujours pas eu de retour, et donc 3ème mois sans prime...j'ai appelé 2 fois pour que l'on me dise que je dois encore…"
+},
+{
+"date": "2026-01",
+"criteres": [
+"delai"
+],
+"texte": "Madame, monsieur, Mes droits sociaux n'ont pas les bon montants de la CPAM, de la CAF, de France travail... Tout le monde se renvoie la balle. Contact sur mes droits sociaux ne fonctionne pas. Pas possible de modifier ou de leur partager les attestations de paiement !!! C'est…"
+}
+]
+},
+"s:caf de l'aude": {
+"portee": "Retours sur la CAF de l'AUDE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 5,
+"passent": 4,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 1
+},
+"extraits": [
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "Le \"simulateur de droits sociaux\" ne retourne aucun résultat. Il affiche \"résultats\" et c'est tout. Je comprendrais qu'il affiche que je n'ai droit à aucune aide, mais non, il n'affiche rien."
+},
+{
+"date": "2025-10",
+"criteres": [
+"explication"
+],
+"texte": "Depuis le mois d’avril 2025, j’ai signalé deux erreurs commises par la Carsat sur mon attestation de paiement d’août 2024 et de février 2025, concernant le montant net social et le prélèvement à la source. J’ai reçu une première fois ma retraite le 9 du mois, chose normale…"
+},
+{
+"date": "2024-12",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, Je payais ma pension alimentaire directement à mon ex compagne depuis 1 an tous les 2 de chaque mois sans un seul retard. Suite à notre passage de le TAF ( où nous étions d'accord sur tout) je recois un courrier me demandant de verser la pension à vos services. Je crée…"
+}
+]
+},
+"s:caf de l'aveyron": {
+"portee": "Retours sur la CAF de l'AVEYRON, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 17,
+"passent": 11,
+"ecartes": {
+"adresse web": 1,
+"terme : santé": 4,
+"terme : injure ou menace": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Aucune réponse m'a été donnée. Je ne sais toujours pas alors que mon dossier est complet, si j'ai droit ou non à l'allocation logement. Je ne retrouve pas la trace de ma demande, sur mon compte. Le site est particulièrement mal fait."
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "J'ai demandé à être contactée car suite à une séparation je souhaite être aidée dans mes démarches et savoir ce à quoi je peux prétendre avec mon salaire et ma situation. La dame m'envoie sur les roses en disant que je ne peux pas prouver que je fais une recherche \"active\" de…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Je suis tombé au téléphone sur une personne qui a fait une erreur. Suite à ça, on est le 3 septembre et toujours rien !"
+}
+]
+},
+"s:caf de l'eure": {
+"portee": "Retours sur la CAF de l'EURE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 10,
+"passent": 5,
+"ecartes": {
+"terme : séjour (condition détaillée)": 2,
+"terme : justice": 2,
+"terme : santé": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, Fin septembre : création de compte sur la CAF via remplissage automatique grâce à FranceConnect. Les informations sont erronées : Prénom + Nom marié au lieu de Prénom + Nom. Le nom marié étant le nom de famille de mon conjoint. Donc fin septembre, tentative d'appel…"
+},
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour J'ai un enfant de 1 an chez une nourrisse et depuis un mois nous ne touchons plus la CMG et nous devons payer les cotisations salariales de la nourrisse soit 623.15 par mois. J'ai contacté la Caf qui nous a renvoyé à la msa, contacté la msa qui nous a renvoyé a la…"
+},
+{
+"date": "2026-02",
+"criteres": [
+"explication"
+],
+"texte": "La pension alimentaire a arrêté de m'être versée en octobre 2025 et en février 2026 toujours rien. Les coordonnées de l'employeur de mon ex mari ont été communiquées courant octobre et les coordonnées postales de mon ex mari debut décembre. Une demande auprès d'un tiers…"
+}
+]
+},
+"s:caf de l'herault": {
+"portee": "Retours sur la CAF de l'HERAULT, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 40,
+"passent": 26,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 4,
+"terme : santé": 3,
+"suite de 6 chiffres ou plus": 3,
+"terme : justice": 2,
+"terme : séjour (condition détaillée)": 1,
+"terme : injure ou menace": 1
+},
+"extraits": [
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "Après une simulation pour les APL, trouvant mon estimation un peu élevée au vu de mes ressources, j'ai fait plusieurs simulations avec des caractéristiques différentes et je trouve le même résultat à chaque fois : 308 €. Je suis revenu plusieurs jours plus tard et j'ai obtenu…"
+},
+{
+"date": "2026-08",
+"criteres": [
+"explication"
+],
+"texte": "Bailleur d'un appartement, je perçois pour mon locataire les aides au logement auxquelles il peut prétendre. À ce titre, j'ai reçu, après plusieurs mois sans versement, un rappel de 2 100 € pour une période dite allant de juillet 2025 à juillet 2026. Sans autre décompte, je me…"
+},
+{
+"date": "2026-07",
+"criteres": [
+"delai"
+],
+"texte": "Ce mois-ci, le père a payé la pension le 1er du mois et je n'ai rien reçu le 4 du mois et ma banque ne m'annonce aucun crédit à venir. Combien de temps l'ARIPA met pour reverser son dû à la mère ? ils ont mon RIB depuis un bail... C'était plus simple quand le père me faisait un…"
+}
+]
+},
+"s:caf de l'oise": {
+"portee": "Retours sur la CAF de l'OISE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 19,
+"passent": 12,
+"ecartes": {
+"terme : santé": 4,
+"terme : justice": 2,
+"deux mots capitalisés (nom de personne possible)": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "J'ai fait une simulation via la CAF pour moi (travailleuse à mi-temps) et mon mari (au chômage, en création d'entreprise) afin de savoir si nous avons droit à la prime d'activité. On nous a simulé une aide d'environ 206 euros. Ce qui nous aurait permis de respirer un peu. Nous…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Aucune réponse à mes démarches et difficulté pour avoir une personne au téléphone car très long l'attente, pas d'interlocuteur avec adresse mail pour le suivi du dossier site non claire et pas facile à gérer comme réclamation et suivi du dossier"
+},
+{
+"date": "2026-06",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Bonjour, je viens vers vous car la mère de mes enfants ne me verse pas la pension alimentaire pour nos trois enfants depuis le mois de janvier. Nous sommes en juin, après plusieurs appels au service aripa pour l'intermédiation des pensions ça ne bouge pas. Ils savent juste me…"
+}
+]
+},
+"s:caf de l'yonne": {
+"portee": "Retours sur la CAF de l'YONNE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 5,
+"passent": 4,
+"ecartes": {
+"terme : injure ou menace": 1
+},
+"extraits": [
+{
+"date": "2026-02",
+"criteres": [
+"explication"
+],
+"texte": "Le site de la CAF m'indique : \"Vous pouvez remplir votre demande en ligne et la transmettre avec les documents justificatifs directement via Mes démarches > transmettre un document.\" Je ne trouve aucun menu \"Mes démarches\". Sur la page \"aides et démarches\", il n'y a pas…"
+},
+{
+"date": "2026-01",
+"criteres": [
+"explication"
+],
+"texte": "J’ai déposé un dossier complet pour déclarer mes revenus 2024 dans la boîte aux lettres de la CAF, le 6 décembre 2025, afin de m’y prendre à l’avance. Le 10 janvier 2026, je reçois un mail mentionnant que mon avis d’impôt 2025 n’a pas été fourni. Mon dossier a-t-il été égaré ?"
+},
+{
+"date": "2025-10",
+"criteres": [
+"explication"
+],
+"texte": "Je tourne en rond sur le site de la CAF dans la rubrique \"Professionnels\" pour créer son espace bailleur. On tourne en rond jusqu'a ce qu'on nous demande nos identifiants bailleurs pour se connecter. Ces identifiants sont envoyés par Courier en par mail, mais il est impossible…"
+}
+]
+},
+"s:caf de la drome": {
+"portee": "Retours sur la CAF de la DROME, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 16,
+"passent": 9,
+"ecartes": {
+"terme : séjour (condition détaillée)": 2,
+"terme : justice": 3,
+"deux mots capitalisés (nom de personne possible)": 2
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "tentative de ma connecter, via mon compte tuteur, à mon compte majeur protégé CAF"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, Je suis propriétaire de logements en nom propre et via une SCI. J'ai donc 2 identifiants CAF. Il se trouve qu'un de mes locataires de la SCI a été déclaré par erreur sur mon compte en nom propre. Ce locataire a perçu un seul virement de la CAF et ne perçoit…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"delai"
+],
+"texte": "Pourquoi quand l'interlocuteur décroche le minuteur du répondeur ne s'annule pas automatiquement pour qu'on puisse échanger. Où la moindre des choses c'est qu'ils puissent avoir sur son écran le temps de validité interrompu mais qui puisse continuer l'entretien. Pourquoi ça…"
+}
+]
+},
+"s:caf de la gironde": {
+"portee": "Retours sur la CAF de la GIRONDE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 44,
+"passent": 26,
+"ecartes": {
+"terme : santé": 5,
+"terme : justice": 5,
+"terme : injure ou menace": 1,
+"deux mots capitalisés (nom de personne possible)": 5,
+"civilité suivie d'un nom": 1,
+"adresse web": 1
+},
+"extraits": [
+{
+"date": "2026-10",
+"criteres": [
+"delai"
+],
+"texte": "Ne rappelle pas, alors qu'il y a un rendez-vous prévu. Mise en situation complexe des allocataires. Traitement hyper-long, Multitude d'interlocuteur. Un technicien conseil devrait être affecté à un certains nombres de dossiers."
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Je ne sais pas si mon locataire perçoit la CAF. Il ne paie pas son loyer et ne reverse pas de CAF. Je n'ai pas d'infos de la CAF, par contre je me dois de déclarer son loyer !"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Impossible de me connecter à mon compte CAF depuis le 02/09/2026 pour faire ma déclaration de prime d'activité."
+}
+]
+},
+"s:caf de la guadeloupe": {
+"portee": "Retours sur la CAF de la GUADELOUPE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 18,
+"passent": 6,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 4,
+"terme : justice": 2,
+"terme : santé": 5,
+"terme : séjour (condition détaillée)": 1
+},
+"extraits": [
+{
+"date": "2026-07",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, je viens d'être au téléphone avec une conseillère de la C.A.F. haussant le ton et qui finit par me raccrocher dessus! Quel professionnalisme ! Sans m'apporter aucune solution ."
+},
+{
+"date": "2026-04",
+"criteres": [
+"explication"
+],
+"texte": "Vos services m'ont supprimé mes droits au RSA sans aucun préavis depuis le mois d'octobre 2025 ! Aucune raison valable n'a été donnée et j'attends toujours la restitution de mes droits ainsi que le rappel pour les 6 mois sans aucun revenu et la prime de Noël de ma fille. Vous…"
+},
+{
+"date": "2026-02",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour. Mon droit au CMG est ouvert à la CAF mais lors de ma déclaration en ligne à l'URSSAF Paje j'ai la surprise de devoir payer le montant total de mon assistante maternelle. L'URSSAF m'envoie un message automatique comme quoi mes droits sont fermés alors que la CAF…"
+}
+]
+},
+"s:caf de la haute-garonne": {
+"portee": "Retours sur la CAF de la HAUTE-GARONNE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 60,
+"passent": 33,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 8,
+"terme : santé": 11,
+"terme : justice": 4,
+"terme : séjour (condition détaillée)": 1,
+"adresse web": 1,
+"terme : origine": 1,
+"suite de 6 chiffres ou plus": 1
+},
+"extraits": [
+{
+"date": "2026-09",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Après simulation positive, dossier de demande du RSA réglementaire fournit totalement, tous documents exigés ont été envoyés ou déposés dans un bureau de la CAF. Aucune réponse. Malgré que ma situation financière est critique, mon dossier a pris trop de temps, plus d'un mois et…"
+},
+{
+"date": "2026-08",
+"criteres": [
+"explication"
+],
+"texte": "Quand j'ai déclaré mon mariage, la CAF de la Haute Garonne a arbitrairement remplacé mon nom par le nom de mon mari, sans aucune demande de ma part en ce sens. C'était le mois dernier Bien sûr, j'ai fait une réclamation et mon nom a été rétabli - après que la personne m'a…"
+},
+{
+"date": "2026-08",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, J'ai fait une simulation pour savoir si j'avais un droit à la prime d'activité ; quand celle-ci m'informe d'un droit à 115€ par mois et que je tente de télécharger le formulaire, une page s'ouvre comme quoi le document est introuvable et ce malgré plusieurs tentatives."
+}
+]
+},
+"s:caf de la loire": {
+"portee": "Retours sur la CAF de la LOIRE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 19,
+"passent": 6,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 3,
+"terme : santé": 5,
+"terme : séjour (condition détaillée)": 2,
+"terme : justice": 3
+},
+"extraits": [
+{
+"date": "2026-09",
+"criteres": [
+"delai"
+],
+"texte": "Trois mois que mon appartement est loué... Malgré mes démarches par téléphone et par mail, aucune réponse utile. Ma locataire a transmis le dossier de son côté, mais impossible de recevoir les éléments pour créer l'espace bailleur. 3 mois, pour l'instant, où il manque 2/3 de…"
+},
+{
+"date": "2026-03",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, suite à une demande d'une locataire pour ses APL, la CAF de la Loire me demande une copie de l'acte notarié ce que je ne veux pas fournir alors qu'une simple attestation de vente suffit pour justifier du rachat récent de l'immeuble, impossible de trouver un mail ou un…"
+},
+{
+"date": "2025-12",
+"criteres": [
+"explication"
+],
+"texte": "impossible d'avoir une personne au téléphone , temps d'attente annoncé moins de 15 mn , 3o mn après toujours rien le matin entre 9h30 et 10 h ; ceci 2 fois par semaine pendant 4 semaine . Essais changement de mail : impossible. Comment fait on pour avoir des nouvelles d'un…"
+}
+]
+},
+"s:caf de la manche": {
+"portee": "Retours sur la CAF de la MANCHE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 7,
+"passent": 6,
+"ecartes": {
+"terme : justice": 1
+},
+"extraits": [
+{
+"date": "2026-02",
+"criteres": [
+"delai"
+],
+"texte": "Depuis un jugement provisoire en juin 2024 où ma fille et moi-même devions percevoir une pension, je n'ai rien vu du tout ! Depuis janvier 2025 où le jugement est passé définitif, toujours rien alors que la copie du jugement est dans les services de la CAF depuis mars 2025…"
+},
+{
+"date": "2026-01",
+"criteres": [
+"delai"
+],
+"texte": "Déclaré depuis 2 ans, tentative de saisie que depuis 1 mois car j'ai moi-même donné le nom de l'employeur, et toujours rien...le service est d'une lenteur incroyable et inefficace."
+},
+{
+"date": "2025-02",
+"criteres": [
+"delai"
+],
+"texte": "Demande d'allocation de soutien familial faite le 28/12/2024, appel ce jour au 3230 et on m'annonce un délai de 6 mois de traitement ..., seul avec deux enfants ...Et les personnes dans ce cas-là sont très nombreuses ! Comptez-vous faire quelque chose pour toutes ces familles…"
+}
+]
+},
+"s:caf de la marne": {
+"portee": "Retours sur la CAF de la MARNE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 15,
+"passent": 5,
+"ecartes": {
+"terme : justice": 3,
+"deux mots capitalisés (nom de personne possible)": 1,
+"terme : santé": 4,
+"terme : séjour (condition détaillée)": 1,
+"adresse web": 1
+},
+"extraits": [
+{
+"date": "2026-01",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "J'ai environ 8 employeurs et tous les trimestres je constate des erreurs avec le montant à déclarer pré_calculé par vos services. La plupart du temps le montant est inférieur à mes ressources et je dois envoyer pour me justifier environ 25 documents !!! et ensuite je reçois un…"
+},
+{
+"date": "2025-09",
+"criteres": [
+"explication"
+],
+"texte": "Changement de la CAF à la MSA au mois de mars 2025. La MSA a fait mon changement de dossier pour la sécurité sociale en 48h. Demande d'apl au mois de mai suite à déménagement. Demande de la MSA à la CAF d'un certificat de mutation au mois de mai puis relance au mois de juillet…"
+},
+{
+"date": "2025-08",
+"criteres": [
+"explication"
+],
+"texte": "J'ai déjà reçu des coups de fil de la CAF, de divers départements de métropole. Quand un intervenant de la CAF m'appelle, je demande comme préalable à tout échange de pouvoir moi aussi l'appeler sur un numéro bien précis et direct. Cette possibilité que je demande serait une…"
+}
+]
+},
+"s:caf de la moselle": {
+"portee": "Retours sur la CAF de la MOSELLE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 19,
+"passent": 8,
+"ecartes": {
+"terme : santé": 5,
+"deux mots capitalisés (nom de personne possible)": 2,
+"terme : séjour (condition détaillée)": 1,
+"suite de 6 chiffres ou plus": 1,
+"terme : justice": 2
+},
+"extraits": [
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Étant étudiante, ma simulation estimait mon aide au logement à environ 200 € par mois, mais je ne perçois finalement que 53 €. Je comprends qu’une simulation soit indicative, mais une différence de près de 150 €, soit une aide divisée par 4, mérite tout de même une explication…"
+},
+{
+"date": "2026-08",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Suite à un déménagement en début d'année, je contacte la caf pour avoir le droit à une aide pour le centre aéré. J'ai réussis a trouver très vite un nouvel emploi et là on m'annonce que je n'avais qu'à déménager à un autre moment et que je n'ai qu'a voir avec ma caf précédente…"
+},
+{
+"date": "2026-07",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Je passe de la MSA à la CAF. Je fais mes demandes d'aides à la CAF. Il y a un problème avec la MSA tout ça en 2025. La CAF fait une demande janvier 2026 à la MSA. J'essaie de contacter la CAF la MSA il y a un problème avec mon dossier je viens de tout perdre mon emploi m'a…"
+}
+]
+},
+"s:caf de la sarthe": {
+"portee": "Retours sur la CAF de la SARTHE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 8,
+"passent": 7,
+"ecartes": {
+"terme : santé": 1
+},
+"extraits": [
+{
+"date": "2026-04",
+"criteres": [
+"explication"
+],
+"texte": "Après avoir relancé les deux services (CAF et Pajemploi), je suis fatiguée de leur non-réponse. Donc, depuis le mois de janvier 26, j'ai un droit ouvert au CMG, mais la télétransmission ne passe pas, résultat : pas de prise en charge lors de la déclaration des salaires de…"
+},
+{
+"date": "2026-02",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'ai fait une demande de CMG le 5 février 2026 validée par la Caf le 9 février avec comme information \"votre demande de CMG a été validée par la Caf.\" J'ai bien le lien sur mon espace qui me permet d'aller directement sur Pajemploi. La garde avec l'assistante maternelle…"
+},
+{
+"date": "2025-12",
+"criteres": [
+"delai"
+],
+"texte": "Depuis plus d'une semaine en appelant tous les jours impossible de joindre quelqu'un . Au bout de plus de 15 minutes on nous demande de rappeler ultérieurement. Nous avons tenté tous les numéros (CAF ° N0 ETUDIANT). La MSA relance également la CAF pour obtenir une attestation…"
+}
+]
+},
+"s:caf de la savoie": {
+"portee": "Retours sur la CAF de la SAVOIE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 15,
+"passent": 11,
+"ecartes": {
+"terme : santé": 2,
+"deux mots capitalisés (nom de personne possible)": 2
+},
+"extraits": [
+{
+"date": "2026-08",
+"criteres": [
+"explication"
+],
+"texte": "Dysfonctionnement dans l’information des parents de familles recomposées concernant les allocations familiales, attribution à un allocataire unique pour le foyer, risques d’indu CAF, transfert de responsabilité par la CAF. Difficulté de fonctionnement susceptible de concerner…"
+},
+{
+"date": "2026-08",
+"criteres": [
+"delai"
+],
+"texte": "J'ai fait le changement d'adresse des Vosges pour la Savoie depuis le 2 juin 2026 le 6 juillet n'ayant rien reçu je vais voir un conseiller qui fait un mail d' urgence parce que je suis seule avec un bébé de 2 ans jusqu'au 13 août 2026 toujours rien reçu même réponse il faut…"
+},
+{
+"date": "2026-05",
+"criteres": [
+"delai"
+],
+"texte": "Demande de connexion pour créer un espace personnel, difficulté pour obtenir de l'aide, impossible de réinitialiser mot de passe. pratiquement plus d'un an pour arriver à me connecter..."
+}
+]
+},
+"s:caf de la somme": {
+"portee": "Retours sur la CAF de la SOMME, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 11,
+"passent": 8,
+"ecartes": {
+"terme : santé": 1,
+"terme : justice": 1,
+"adresse web": 1
+},
+"extraits": [
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Je n'arrive pas à changer mon adresse et je suis en attente d'une réponse de ma demande d'APL me mettant dans une situation financière critique en temps qu'étudiant"
+},
+{
+"date": "2026-06",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "L'ARIPA me demande des arriérés de pension alimentaire. Tout est fait par virement donc j'ai les preuves des paiements. J'ai reçu une assignation sur laquelle apparaît le montant de 180 € de pension alimentaire et je paie 210 €, donc l'ARIPA me doit de l'argent, mais bien sûr…"
+},
+{
+"date": "2026-06",
+"criteres": [
+"explication"
+],
+"texte": "Je n'ai pas reçu la pension alimentaire Cela fait 1 semaine que j'essaie de joindre l'aripa c'est impossible ils vous font attendre puis au bout de 20mn ils raccrochent c'est honteux le service est vraiment pourri et à ce jour je n'ai toujours pas de réponses !!!!"
+}
+]
+},
+"s:caf de maine-et-loire": {
+"portee": "Retours sur la CAF de MAINE-ET-LOIRE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 11,
+"passent": 9,
+"ecartes": {
+"terme : santé": 1,
+"terme : séjour (condition détaillée)": 1
+},
+"extraits": [
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "J'ai fait une simulation d'aide au logement actuellement je suis a 49 euros et en simulation il me dise que j ai le droit a 369 euros"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "J'ai emménagé le 3 juillet, j'ai fait ma demande d'allocation logements tout de suite, leur ai fourni tous les documents. Je les contacte par téléphone, on me dit qu'ils ont tout et que j'aurai une réponse mi-août. N'ayant toujours rien, je les appelle aujourd'hui 7 septembre…"
+},
+{
+"date": "2026-04",
+"criteres": [
+"explication"
+],
+"texte": "Voilà deux mois que le père de mon enfant fait des virements le 2 à la caf pour les impayés de la pension, virements que je n’ai toujours pas reçus; j’ai mis moi-même en place des virements pour mes dettes que du coup je ne peux pas honorer; j’ai téléphoné à l’ARIPA: aucune…"
+}
+]
+},
+"s:caf de meurthe et moselle": {
+"portee": "Retours sur la CAF de MEURTHE ET MOSELLE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 8,
+"passent": 5,
+"ecartes": {
+"terme : santé": 3
+},
+"extraits": [
+{
+"date": "2026-07",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour je viens à vous étant sous curatelle et sachant que la curatelle à envoyer tout les documents la caf continue de bloquer mon argent aujourd’hui je n’ai aucune facture qui sont passeées et la caf refuse catégoriquement de comprendre la situation"
+},
+{
+"date": "2025-12",
+"criteres": [
+"delai"
+],
+"texte": "Depuis le mois d'aout, les versements de la pension alimentaire n'ont pas été effectués, soit plus de six mois. Quand j'appelle la caf, on me dit que la procédure est en court, qu'ils relancent mais 6 mois plus tard toujours rien. Ça me met en situation financière plus que…"
+},
+{
+"date": "2025-12",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Je déménage sur Nancy, je demande l'apl, la CAF de la Meuse me dit qu'elle transfère mon dossier à la CAF du 54 mais je constate ensuite que mon dossier est clos et aucune nouvelle de la Caf 54. J'appelle la plateforme on me dit de refaire une demande d'apl dans un 1er temps…"
+}
+]
+},
+"s:caf de paris": {
+"portee": "Retours sur la CAF de PARIS, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 79,
+"passent": 46,
+"ecartes": {
+"terme : justice": 6,
+"terme : santé": 12,
+"terme : séjour (condition détaillée)": 5,
+"terme : origine": 1,
+"deux mots capitalisés (nom de personne possible)": 7,
+"courriel": 1,
+"suite de 6 chiffres ou plus": 1
+},
+"extraits": [
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "L'agressivité flagrante chez la plupart des conseillers qui raccrochent au nez !"
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai"
+],
+"texte": "Je n'ai toujours pas reçu mon versement de l'allocation à ce jour ... Ma demande de versement qui a été effectuée apparemment comme indiqué le 24/09. On est le lundi 12 octobre je n'ai toujours pas perçu mon aide."
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "La façon dont mon dossier a été traité était absolument catastrophique, les délais de réponses étaient aléatoire, et personne ne suivait mon dossier personnellement. J'ai du me retrouver face à une vingtaine d'interlocuteurs. De plus, la communication étant rompue suite à des…"
+}
+]
+},
+"s:caf de saone-et-loire": {
+"portee": "Retours sur la CAF de SAONE-ET-LOIRE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 7,
+"passent": 3,
+"ecartes": {
+"terme : santé": 3,
+"terme : origine": 1
+},
+"extraits": [
+{
+"date": "2026-08",
+"criteres": [
+"explication"
+],
+"texte": "Le simulateur de prime d'activité en panne, comme la moitié du temps où j'essaye de faire une demande avec la Caf, clairement le pire service public !"
+},
+{
+"date": "2026-07",
+"criteres": [
+"explication"
+],
+"texte": "À chaque connexion, il est demandé mon adresse mail, qui est systématiquement refusée, car c'est la même que celle de mon fils, dont je suis le tuteur. Face à ce problème, l'administration m'a donné une réponse qui ne m'a rien apporté. Je ne sais plus que faire et je redoute le…"
+},
+{
+"date": "2025-07",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, Cela fait maintenant plus de cinq jours que j’essaie de faire une demande d’aide au logement, mais il m’est impossible d’accéder à la rubrique \"Mon compte\". Le site affiche à chaque tentative : \"Un incident technique s'est produit. Merci de réessayer plus tard.\" J’ai…"
+}
+]
+},
+"s:caf de seine-maritime": {
+"portee": "Retours sur la CAF de SEINE-MARITIME, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 33,
+"passent": 23,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 4,
+"terme : santé": 3,
+"adresse web": 2,
+"terme : justice": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Malgré la reconnaissance de son erreur par l'ARIPA concernant une retenue sur salaire indue, le remboursement attendu n'a toujours pas été effectué après plusieurs mois. Cette situation entraîne des difficultés financières importantes (découvert bancaire, frais d'agios…"
+},
+{
+"date": "2026-07",
+"criteres": [
+"delai"
+],
+"texte": "J’ai effectué ma demande d’APL en mars. Ils ont mis 3 mois pour me demander une pièce supplémentaire. Que j’ai transmise dès que je l’ai eue. Depuis aucune nouvelle. Rien. Je pense que je serai morte de vieillesse avant de toucher les aides auxquelles j’ai droit..."
+},
+{
+"date": "2026-04",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'ai commencé un dossier ajpa le 05/01/2025. Après que mon dossier ait été refusé a plusieurs reprises et avoir parlementer, j'ai enfin reçu les attestations a remplir le 01/10/2025 et les ai envoyés aussitôt. A ce jour, je n'ai toujours pas eu de réponses. J'ai contacté la CAF…"
+}
+]
+},
+"s:caf des alpes-maritimes": {
+"portee": "Retours sur la CAF des ALPES-MARITIMES, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 27,
+"passent": 15,
+"ecartes": {
+"terme : séjour (condition détaillée)": 1,
+"deux mots capitalisés (nom de personne possible)": 3,
+"terme : santé": 5,
+"terme : justice": 2,
+"terme : injure ou menace": 1
+},
+"extraits": [
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "Site très peu clair. Contexte : ma locataire est en impayé depuis novembre 2025 On me demande la \"Déclaration de loyer de juillet 2026\" : dois-je indiquer le loyer théorique ou le montant de loyer reçu soit 0 ??? Ce n'est pas indiqué => PAS CLAIR => Je déclare donc le montant…"
+},
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "Mon cas est particulier je n'ai pas droit au chômage et je suis réserviste malgré le retrait des soldes la CAF me bloque en disant que mes revenus sont supérieurs hors ce n'est pas fiscalisés. Les agents ne lisent pas mon dossier alors qu'une personne à pris soin de le…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Bonjour, dans le cadre d’un renouvellement du congé de présence parentale, la demande a été effectuée le 22 juin 2026. Après une demande de pièces complémentaires fin juillet 2026, les pièces demandées ont été renvoyées le 8 août 2026. Nous sommes le 20 septembre 2026, toujours…"
+}
+]
+},
+"s:caf des cotes d'armor": {
+"portee": "Retours sur la CAF des COTES D'ARMOR, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 12,
+"passent": 8,
+"ecartes": {
+"adresse web": 1,
+"deux mots capitalisés (nom de personne possible)": 1,
+"terme : santé": 1,
+"terme : justice": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, ma demande aide au logement est classée sans suite favorable. J'ai été salariée en cdi, puis rupture conventionnelle de contrat, inscription france travail puis are à compter du 31/07/2026. indéfinisée depuis le 06/09/2026. J'ai créé ma micro entreprise en micro bic…"
+},
+{
+"date": "2026-08",
+"criteres": [
+"delai"
+],
+"texte": "Pour la 3e année de suite, je n'arrive pas à déclarer le loyer de 2 locataires à la CAF. Malgré de multiples échanges par téléphone, e-mail et courrier, chaque année, le même problème se produit et mon 2e locataire en subit les conséquences. On dirait que les services de la CAF…"
+},
+{
+"date": "2026-01",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour. Maman de jumeaux, je perçois l’AJPP pour l’un de mes enfants. Plus les mois passent et le versement se fait de plus en plus tard. Nous sommes le 2 janvier, j’attends toujours mon versement de décembre. C’est inadmissible de laisser les gens dans cette situation. Ça…"
+}
+]
+},
+"s:caf des landes": {
+"portee": "Retours sur la CAF des LANDES, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 10,
+"passent": 7,
+"ecartes": {
+"terme : séjour (condition détaillée)": 1,
+"deux mots capitalisés (nom de personne possible)": 2
+},
+"extraits": [
+{
+"date": "2026-04",
+"criteres": [
+"explication"
+],
+"texte": "J'ai reçu une somme de la part de la CAF des Landes mais impossible de les avoir au téléphone pour savoir de quoi il s'agit..."
+},
+{
+"date": "2026-01",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Demande faite le 31 octobre 2025 en allant dans un bureau de la CAF les documents sont scannés par le conseiller On me télephone quelques semaines plus tard : on me laisse un message, limite je me fais engueuler : les papiers sont illisibles et on ne comprend pas si je…"
+},
+{
+"date": "2025-12",
+"criteres": [
+"explication"
+],
+"texte": "J’ai un compte Caf en commun avec mon compagnon et à ma grande surprise j’ai été limité à l’accès sans même le savoir donc plus de possibilité de faire de démarches. Peut-on appeler ça une usurpation d’identité ? Sachant que mes coordonnées y figures ?"
+}
+]
+},
+"s:caf des vosges": {
+"portee": "Retours sur la CAF des VOSGES, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 5,
+"passent": 4,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 1
+},
+"extraits": [
+{
+"date": "2026-04",
+"criteres": [
+"explication"
+],
+"texte": "Mon fils n'apparaît pas sur mon relevé de carrière. J'ai déjà rempli une déclaration, mais à ce jour, il n'est toujours pas apparu sur le relevé. J'essaie de joindre la Carsat pour expliquer le problème, mais je n'y arrive pas. J'ai renvoyé les papiers que l'on m'avait demandé…"
+},
+{
+"date": "2025-06",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, on nous avait dit de faire une demande caf pour l'allocation maternité(prepare) a la fin du congé maternité. Or le délai de traitement des dossiers retourner par la caf est de plus de 4 mois pendant lesquels nous n'avons pas de rentré d'argent. Je ne comprends pas ce…"
+},
+{
+"date": "2025-03",
+"criteres": [
+"explication"
+],
+"texte": "J'ai 3 enfants que j'ai eu avec un homme dont je suis séparée depuis 2008. Il a toujours payé le minimum de pension, entre 80 et 120€ par enfant sans les recevoir chez lui comme il aurait dû suivant le jugement. Il m'a emmené plusieurs fois devant le JAF pour baisser la pension…"
+}
+]
+},
+"s:caf des yvelines": {
+"portee": "Retours sur la CAF des YVELINES, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 37,
+"passent": 19,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 3,
+"terme : santé": 8,
+"adresse web": 2,
+"suite de 6 chiffres ou plus": 2,
+"terme : justice": 1,
+"terme : séjour (condition détaillée)": 1,
+"civilité suivie d'un nom": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Délai de traitement long. J’ai déposé une demande au mois d’août. Pas de retour jusqu’au mois de novembre et j’ai dû venir sur place pour me renseigner. Le retour sur expérience est proche de zéro. Aucune empathie par rapport à mon dossier et la personne qui m’a reçue était…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"delai"
+],
+"texte": "Devenant étudiante à Toulouse, mais habitant à Montesson (78), je fais la démarche de demander les APL. 3 mois après, on m'informe que le dossier est bloqué, car le bailleur à Toulouse (une résidence étudiante) n'est pas connu dans la base informatique de la Caf de l'IDF... En…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, Demande faite le 29 juin 2026. À ce jour, 01/09/2026, toujours pas de réponse. Loin des 2 semaines de délai de la CAF notées sur leur site."
+}
+]
+},
+"s:caf du bas-rhin": {
+"portee": "Retours sur la CAF du BAS-RHIN, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 35,
+"passent": 20,
+"ecartes": {
+"terme : justice": 2,
+"suite de 6 chiffres ou plus": 1,
+"adresse web": 2,
+"terme : santé": 7,
+"terme : séjour (condition détaillée)": 1,
+"deux mots capitalisés (nom de personne possible)": 2
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "N'étant plus allocataire de la CAF depuis plusieurs années, j'ai besoin d'une attestation officielle de non-versement de pension pour mes démarches administratives. J'ai d'abord tenté à plusieurs reprises de joindre la CAF du Bas-Rhin par téléphone, mais il m'a été impossible…"
+},
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "J'ai perdu environ 100 € de prime d'activité par mois pendant 1 trimestre suite à un retard de paiement ou de déclaration de paiement de mon salaire par mon employeur. Malgré mes explications par mail, l'humain ou l'humaine employée par la CAF (à moins qu'il ne s'agisse d'un…"
+},
+{
+"date": "2026-08",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, J'ai appelé la CAF de Strasbourg aujourd'hui en fin de matinée. Déjà le message en attente me disait qu'il y avait beaucoup d'appels, et que si ça coupait au bout de 20 minutes c'était normal (...)(no comment). Donc j'ai réitéré mon appel en début d'après-midi, où j'ai…"
+}
+]
+},
+"s:caf du calvados": {
+"portee": "Retours sur la CAF du CALVADOS, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 15,
+"passent": 11,
+"ecartes": {
+"terme : justice": 2,
+"terme : santé": 1,
+"adresse web": 1
+},
+"extraits": [
+{
+"date": "2026-10",
+"criteres": [
+"delai"
+],
+"texte": "5 ans de procédures judiciaires dans un contexte de maltraitance, une pension alimentaire passée de 450 € à 150 € par mois, alors même que le père ne prend aujourd’hui plus du tout sa fille à sa charge. À ce jour, 2 800 € de pension restent impayés et l’ARIPA a mis en place un…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"delai"
+],
+"texte": "Après plusieurs demandes en déclarant que je n’ai pas de pension alimentaire pour ma fille, aucune réaction de la CAF et de l’Aripa, qui notent que j’ai une pension pour ma fille alors que monsieur refuse de payer. Par contre, vous fournissez trois fois le document prouvant que…"
+},
+{
+"date": "2026-06",
+"criteres": [
+"explication"
+],
+"texte": "je ne peut faire une demande de prime d'activité pour un changement de revenus professionnels, apparemment j'aurais deja droit a la prime d’activité, cependant, il est indiqué : Prime d'activité due aux +25ans Ressources trimestrielles non fournies Tout d'abord, ou fournir ces…"
+}
+]
+},
+"s:caf du cher": {
+"portee": "Retours sur la CAF du CHER, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 6,
+"passent": 5,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 1
+},
+"extraits": [
+{
+"date": "2026-07",
+"criteres": [
+"delai"
+],
+"texte": "J'ai le même souci mes déclarations d'impôts ne correspondent pas avec la caf cela fait 6 mois que je me bat avec la caf pour régler ce litige je leur ai adressé tous les justificatifs bulletins de salaires ,feuille d'imposition . Je n'arrête pas de contacter les organismes…"
+},
+{
+"date": "2026-02",
+"criteres": [
+"delai"
+],
+"texte": "Nouvellement soumis à une pension alimentaire, je reçois à domicile des courriers de mise en place de la procédure puis, immédiatement derrière, une mise en demeure, puis deux durant mon absence. Je prends contact avec le service (minimum 30 minutes d’attente à chaque appel !…"
+},
+{
+"date": "2025-12",
+"criteres": [
+"delai"
+],
+"texte": "Je travaille en tant que saisonnière mais à l'année j'ai un petit garçon et un conjoint qui s'occupe de notre fils car habitants en fin fond de la campagne nous n'avons pas de nounou du coup j'ai besoin d'un peu d'aide donc tu verrai ça avec une prime d'activité je fais ma…"
+}
+]
+},
+"s:caf du doubs": {
+"portee": "Retours sur la CAF du DOUBS, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 10,
+"passent": 8,
+"ecartes": {
+"terme : origine": 1,
+"deux mots capitalisés (nom de personne possible)": 1
+},
+"extraits": [
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Le passage au numérique empêche une bonne communication avec les ayant droits. Je rencontre des difficultés avec les outils en place et cela n'est pas dû à de la méconnaissance. Les sites administratifs sont souvent en dérangement et en parallèle nous devons être dans les temps…"
+},
+{
+"date": "2026-05",
+"criteres": [
+"explication"
+],
+"texte": "Il est très facile de réaliser sa déclaration concernant les salaires. En revanche, c'est plus compliqué pour déclarer un revenu non salarié. Dans le récapitulatif, il donne l'impression que le montant non salarié est pris en compte deux fois, à tort. Il était plus simple…"
+},
+{
+"date": "2026-01",
+"criteres": [
+"explication"
+],
+"texte": "Un de mes locataires a fait la demande d'APL pour qu'elles me soient directement versées. Il m'a bien donné le Cerfa 11362*04. Cela m'était déjà arrivé en 2023 où j'avais créé une adresse mail car elle devait être différente de celle de la CAF des particuliers. J'ai eu à…"
+}
+]
+},
+"s:caf du finistere": {
+"portee": "Retours sur la CAF du FINISTERE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 18,
+"passent": 10,
+"ecartes": {
+"terme : santé": 7,
+"adresse web": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Impossible d'effectuer des démarches sur mon compte tuteur pour ma fille. On m'envoie par mail les explications pour en créer un autre mais ça ne le fait pas tant que leur service informatique n'aura pas supprimé mon compte actuel ! Donc résultat, déclaration prime activité et…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "La personne du DEIL que j'ai eu au téléphone n'as pas connaissance de mes démarches dans la section \"mon parcours\", et ne l'as pas pris en compte lors de notre échange. J'ai réalisé de nombreuses démarches mais ça n'a servi a rien. Ils faut que les services se parlent entre eux…"
+},
+{
+"date": "2026-05",
+"criteres": [
+"explication"
+],
+"texte": "Après moultes tentatives que ce soit sur le site de la CAF ou le site aripa, dysfonctionnement total de ces sites, impossible d'envoyer ne serait-ce qu'un mail à la Caf, encore moins possible de créer un dossier aripa..."
+}
+]
+},
+"s:caf du gard": {
+"portee": "Retours sur la CAF du GARD, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 37,
+"passent": 22,
+"ecartes": {
+"terme : santé": 7,
+"terme : séjour (condition détaillée)": 2,
+"terme : justice": 3,
+"suite de 6 chiffres ou plus": 1,
+"deux mots capitalisés (nom de personne possible)": 2
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Déjà exprimé sur le site de la CAF… En résumé : a/ Difficultés pour contacter le service APL et bailleur. Les horaires annoncés ne correspondent pas ou les messages d'attente ne sont pas à jour. b/ 2 personnes différentes (à la suite d'une interruption technique ?) ne donnent…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour , Je suis papa séparé et depuis juillet 2024 ( date du jugement JAF) Je verse une pension qui est prélevé tout les mois sur mon compte par la caf . J'ai reçu hier , un courrier ARIPA m'informant qu'aucune pensions n'a été versé depuis cette date auprès de la mère de mon…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"delai"
+],
+"texte": "À chaque déclaration je reçois une notification ou mail pour déclarer et je le fais de suite, et comme par hasard j’ai eu une sanction du conseil général en me supprimant les droits, alors je suis sur que j’ai déclaré."
+}
+]
+},
+"s:caf du loiret": {
+"portee": "Retours sur la CAF du LOIRET, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 12,
+"passent": 6,
+"ecartes": {
+"terme : santé": 3,
+"deux mots capitalisés (nom de personne possible)": 2,
+"terme : justice": 1
+},
+"extraits": [
+{
+"date": "2026-06",
+"criteres": [
+"explication"
+],
+"texte": "Appelant en vain, depuis des jours, le service est constamment saturé, qu'importe l'heure d'appel. Il est anormal de ne pouvoir échanger sur une urgence de dossier, ni par téléphone, ni par mail. J'ai envoyé un mail via le site de la CAF, transféré à un conseiller pour étude…"
+},
+{
+"date": "2025-11",
+"criteres": [
+"explication"
+],
+"texte": "Je dois déclarer les loyers perçus pour mes locataires bénéficiant d’une aide. Or, malgré plusieurs tentatives (changement de navigateur, essais répétés...) je n’arrive pas à me connecter. Je n’ai pas non plus réussi à joindre vos services par téléphone, malgré six appels."
+},
+{
+"date": "2025-08",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "La caf à mis les déclaration pré-remplie non seulement les dates déclarer non rien à voir avec la réalité et en plus ya des erreur de salaire et sur les déclaration france travail alors je perds du temp à corriger à envoyer les document concerné après ça me créer des trop perçu…"
+}
+]
+},
+"s:caf du morbihan": {
+"portee": "Retours sur la CAF du MORBIHAN, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 23,
+"passent": 17,
+"ecartes": {
+"terme : séjour (condition détaillée)": 1,
+"deux mots capitalisés (nom de personne possible)": 2,
+"terme : santé": 2,
+"terme : justice": 1
+},
+"extraits": [
+{
+"date": "2026-05",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, Cela fait plus d'un mois que la seule chose que je vois sur mon compte CAF est : mon dossier est en cours de traitement. Depuis, plus de paiement de ma prime d'activité. Je ne comprends pas pourquoi c'est aussi long, cela n'avait été aussi long pour le transfert à la…"
+},
+{
+"date": "2026-05",
+"criteres": [
+"explication"
+],
+"texte": "J'ai déposé un courrier pour savoir pourquoi je percevais 150 € de moins. J'ai demandé au guichet d'où provenaient les 21 € de revenus mensuels… jamais de réponse !!! D'où sortez-vous ces 21 € ?"
+},
+{
+"date": "2026-04",
+"criteres": [
+"explication"
+],
+"texte": "Le simulateur indique que je suis éligible à certaines aides. Pourtant, lorsque je me rends sur le site officiel recommandé et que je renseigne correctement toutes les informations demandées, les aides sont systématiquement refusées. Il serait donc nécessaire de revoir le…"
+}
+]
+},
+"s:caf du nord": {
+"portee": "Retours sur la CAF du NORD, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 63,
+"passent": 40,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 5,
+"terme : santé": 9,
+"terme : justice": 6,
+"adresse web": 1,
+"terme : séjour (condition détaillée)": 1,
+"téléphone": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Service public effroyablement opaque. Je me suis séparé de ma conjointe et ai fait une demande d'APL depuis plusieurs mois. Mon accès à l'espace commun avec mon ex avait bien été supprimé mais mon espace personnel n'avait pour autant pas été créé (ce qui n'a pas empêché un…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "J’ai contacté ce 19/11/2026 à 10h, pour connaître l’avancée de mon dossier CAF et les raisons de sa clôture précédente… J’ai eu au téléphone une conseillère particulièrement désagréable, sèche et qui ne répondait même pas à mes questions. Finalement, j’ai perdu du temps, je…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Tous les ans, c'est la même chose, la CAF me demande de valider les loyers de mes locataires. Tout d'abord, je ne comprends pas pourquoi je suis associé à cela, je ne devrais pas avoir l'information que mes locataires touchent des APL. Je reçois un mail avec un nouveau mot de…"
+}
+]
+},
+"s:caf du rhone": {
+"portee": "Retours sur la CAF du RHONE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 64,
+"passent": 43,
+"ecartes": {
+"terme : santé": 5,
+"adresse web": 1,
+"deux mots capitalisés (nom de personne possible)": 6,
+"terme : justice": 5,
+"suite de 6 chiffres ou plus": 1,
+"terme : injure ou menace": 1,
+"terme : séjour (condition détaillée)": 2
+},
+"extraits": [
+{
+"date": "2026-12",
+"criteres": [
+"explication"
+],
+"texte": "Le 30 novembre 2026, j'ai contacté la CAF par téléphone, après 15 minutes d'attente j ai enfin été mise en relation avec une conseillère. Cette dernière m'a dit que l'allocataire devait rappeler en personne, ce que je comprends. Seulement je ne voulais pas avoir d'information…"
+},
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "j'ai 3 espaces bailleurs car 2 sci et un sté loueur meublé, mon locataire a été mis dans le mauvais espace, il n'y a rien sur le site où je puisse expliquer le pb, et passer des heures au tél pour avoir le service, j'abandonne ... un espace messagerie serait le bienvenu. j'ai…"
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai"
+],
+"texte": "Depuis début juillet j'ai fait la demande d'un congé d'aidant, le délai de traitement indiqué est de 5 semaines, aujourd’hui le 06 octobre après de nombreuses relances, j'avais planifié un rdv téléphonique qui n'a pas été honoré Je me permets de rappeler le 3230 et on me répond…"
+}
+]
+},
+"s:caf du tarn": {
+"portee": "Retours sur la CAF du TARN, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 5,
+"passent": 4,
+"ecartes": {
+"terme : santé": 1
+},
+"extraits": [
+{
+"date": "2025-11",
+"criteres": [
+"explication"
+],
+"texte": "Dans la déclaration de revenus, en temps que travailleur non salarié soumis à l'IS on nous demande de renseigner d'abord une rémunération puis sur la page d'après un chiffre d'affaires. Ce n'est pas cohérent car quand on est à l'IS le chiffre d'affaires n'a rien à voir avec…"
+},
+{
+"date": "2025-10",
+"criteres": [
+"explication"
+],
+"texte": "La caf fait des erreurs tous les trois mois sur les ressources et fait peser l’erreur sur les employeurs et les salariés allocataires pourtant c'est bien la caf qui est en cause, car c'est récurent tous les trois mois , ainsi que beaucoup d'allocataires vivent la même…"
+},
+{
+"date": "2025-07",
+"criteres": [
+"explication"
+],
+"texte": "Démarche en ligne sur la page mon compte difficile à remplir dans la mesure où les explications trouvées ne correspondent pas à la page ! Dans le cadre d'une demande d'APL, nous souhaitions percevoir directement le versement en cochant la case correspondante pour finalement…"
+}
+]
+},
+"s:caf du val d'oise": {
+"portee": "Retours sur la CAF du VAL D'OISE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 44,
+"passent": 26,
+"ecartes": {
+"terme : santé": 8,
+"deux mots capitalisés (nom de personne possible)": 3,
+"terme : justice": 5,
+"adresse web": 1,
+"terme : séjour (condition détaillée)": 1
+},
+"extraits": [
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "Impossible de prendre rdv via le site internet depuis des mois. La plupart du temps il n'y a pas de date qui s'affiche, ou alors le motif qu'on sélectionne (quel qu'il soit) ne mérite visiblement pas qu'on lui attribue un créneau. Je parviens finalement à obtenir un rdv en…"
+},
+{
+"date": "2026-08",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Un transfert MSA vers la CAF est plus que compliqué surtout en période estivale ou le standard de la MSA n'est ouvert que le matin et impossible d'obtenir un conseiller car toutes les lignes sont saturées. Mon dossier est en cours de traitement depuis Avril... Comment faire…"
+},
+{
+"date": "2026-07",
+"criteres": [
+"explication"
+],
+"texte": "Agent arrogante, elle m'explique mal, je n'ai pas le droit de contester sinon elle élève sa voix en me menaçant de me suspendre de la CAF. Je finis par faire ma démarche sur l'ordinateur seul sans son aide."
+}
+]
+},
+"s:caf du val-de-marne": {
+"portee": "Retours sur la CAF du VAL-DE-MARNE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 46,
+"passent": 26,
+"ecartes": {
+"terme : santé": 7,
+"deux mots capitalisés (nom de personne possible)": 4,
+"adresse web": 1,
+"terme : séjour (condition détaillée)": 4,
+"terme : justice": 3,
+"suite de 6 chiffres ou plus": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Très déçu(e) par la CAF du Val-de-Marne (94). Le service est particulièrement insatisfaisant. Il est très difficile d'obtenir des réponses claires, de joindre quelqu'un et surtout de faire avancer son dossier. Les démarches sont longues, le suivi manque de sérieux et les…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Malgré l'envoi du jugement des AF en juillet 2026, la relance téléphonique en septembre, la réclamation écrite en octobre, la mise à jour n'est pas faite. Le 3238 est injoignable, attente puis raccroche."
+},
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Une demande d'APL a été faite cet été par mon fils, étudiant, qui a déménagé de Paris à Villejuif. A ce jour, et malgré toutes nos relances, l'allocation à laquelle il a droit n'a toujours pas été versée. Nous avons fourni toutes les pièces justificatives. Nous avons eu au…"
+}
+]
+},
+"s:caf du var": {
+"portee": "Retours sur la CAF du VAR, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 19,
+"passent": 11,
+"ecartes": {
+"terme : séjour (condition détaillée)": 3,
+"deux mots capitalisés (nom de personne possible)": 3,
+"terme : justice": 1,
+"terme : santé": 1
+},
+"extraits": [
+{
+"date": "2026-08",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, J'ai créé un compte CAF pour l'APL ce 12/1/26. Depuis resté bloqué en provisoire (on est le 27/8/26!) réponses mail automatisées, conseiller qui dit comme un mail déjà eu, de recréer un compte avec le n° CPAM. Plusieurs essais, échec: _ réponse \"vous avez déjà un…"
+},
+{
+"date": "2026-07",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Je ne relève plus du régime agricole depuis le 1er octobre 2024, date de la fin de mon contrat salarié. J’ai créé une micro-entreprise en mars 2025. Depuis novembre 2025, je demande la mutation de mon dossier de la MSA vers la CAF. Neuf mois plus tard, rien n’a bougé. J’ai…"
+},
+{
+"date": "2026-04",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Bonjour J'ai envoyé mon attestation ajpp le 30 mars, nous sommes le 28 avril à ce jour elle n'a toujours pas été traitée donc pas de paiement.. J'ai appelé on m'a dis \"on fait le nécessaire\". Mon dossier est tout bon, complet etc, donc je ne comprends pas et on ne peut pas…"
+}
+]
+},
+"s:caf du vaucluse": {
+"portee": "Retours sur la CAF du VAUCLUSE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 26,
+"passent": 14,
+"ecartes": {
+"terme : justice": 3,
+"terme : origine": 2,
+"terme : santé": 4,
+"deux mots capitalisés (nom de personne possible)": 2,
+"suite de 6 chiffres ou plus": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "On me ressort des titres de perception pour prétendues dettes de pensions alimentaires de 2014 que déjà en 2019 j'avais largement réglées. Je ne devais plus que 371,73 euros à cette date. Mais il se trouve que ces titres de perception de 2014 me reviennent pour la même somme de…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "N'apporte jamais de solution aux problèmes qu'ils ont fait, il y a un blocage et personne ne sait faire le nécessaire."
+},
+{
+"date": "2026-08",
+"criteres": [
+"explication"
+],
+"texte": "Tous les conseillés sont bien et toutes les semaines on me dit pareil. Le 17 juin on m'a dit 20 jours Puis le 7 juillet votre dossier sera traité après le 14 juillet Le 21 juillet ils ont fait passer une demande prioritaire. Le 31 juillet même combat on me dit 15 jours pour que…"
+}
+]
+},
+"s:carsat normandie": {
+"portee": "Retours sur la Carsat Normandie, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 239,
+"passent": 171,
+"ecartes": {
+"suite de 6 chiffres ou plus": 8,
+"terme : santé": 17,
+"deux mots capitalisés (nom de personne possible)": 27,
+"terme : séjour (condition détaillée)": 4,
+"terme : injure ou menace": 4,
+"terme : justice": 4,
+"téléphone": 1,
+"adresse web": 2,
+"terme : origine": 1
+},
+"extraits": [
+{
+"date": "2026-12",
+"criteres": [
+"explication"
+],
+"texte": "Impossible d'avoir un rdv, il n'y a jamais de créneau sur le site. Je me suis connectée à peu près tous les jours sans pouvoir voir un créneau. C'est une honte. Le téléphone c'est pareil, il faut appeler sans cesse. Et lorsqu'on a le bonheur d'avoir quelqu'un, la personne ne…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Renseignez-vous auprès de vos agents qui répondent au téléphone… Incapables de répondre à une question, pas aimables et menaçants…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "J’ai fait ma demande de retraite sur le site de la Carsat qui a d’abord été validée, puis annulée. Du coup j’ai dû faire par voie postale dès les moyens du traitement des documents environ 10 jours. Traitement de ma demande quatre mois validation 4 novembre réception de ma…"
+}
+]
+},
+"s:cnam": {
+"portee": "Retours sur la CNAM, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 233,
+"passent": 107,
+"ecartes": {
+"terme : santé": 74,
+"adresse web": 14,
+"deux mots capitalisés (nom de personne possible)": 30,
+"terme : injure ou menace": 1,
+"terme : justice": 2,
+"terme : origine": 2,
+"courriel": 1,
+"terme : séjour (condition détaillée)": 2
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "J’ai créé mon espace santé depuis plusieurs mois, mais impossible de me connecter. Pourtant j’ai reçu mon identifiant et code par mail et par sms. J’ai appelé plusieurs fois le 3422 mais ça ne fonctionne toujours pas. L’opérateur n’est jamais le même c’est une plateforme, « je…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Il est inadmissible de ne pas pouvoir envoyer un mail a un service public C'est très compliqué d'avoir un contact et on doit attendre que l'on nous rappelle, les services sont saturés... Aberrant !"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "A quand la suppression d'internet et le retour de personnes pour répondre aux questions ? Les personnes âgées qui ont travaillé en usine 42 ans, et à partir de 14 ans, ont besoin d'aide sans passer par internet."
+}
+]
+},
+"s:cpam de loire atlantique": {
+"portee": "Retours sur la CPAM de Loire Atlantique, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 60,
+"passent": 23,
+"ecartes": {
+"terme : santé": 27,
+"terme : séjour (condition détaillée)": 5,
+"terme : injure ou menace": 2,
+"deux mots capitalisés (nom de personne possible)": 3
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Deux mois de retard de paiement sur l'IJSS d'un mi-temps thérapeutique, dossier complet. Selon la personne au téléphone, il y aurait un problème informatique qui bloquerait tout."
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai"
+],
+"texte": "Attente de paiement d’indemnités depuis le début d’année, malgré des rdv, appels et réclamation, rien ne bouge."
+},
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "Je suis en attente de paiement ijss depuis 9 mois. Dossier bloqué sans explication, sans delai de résolution, sans demande de leur part, sans excuses Cette situation est inadmissible Les assurés paient lourd la mise en place d'un logiciel. La bonne volonté et l'empathie des…"
+}
+]
+},
+"s:cpam lille douai": {
+"portee": "Retours sur la CPAM LILLE DOUAI, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 31,
+"passent": 8,
+"ecartes": {
+"terme : santé": 18,
+"adresse web": 2,
+"terme : justice": 1,
+"deux mots capitalisés (nom de personne possible)": 1,
+"terme : séjour (condition détaillée)": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Manque d'efficacité et pertes de temps ! Je ne donnerai pas de détail personnel, je voudrais juste signaler et faire l'amer constat que même les services publics renoncent à des services de qualité pour leur \"clientèle\" ou \"patientèle\" (je n'ose pas dire bénéficiaires). Je…"
+},
+{
+"date": "2026-05",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Très mauvaise expérience avec la CPAM. Cela fait plus d’un mois que mes paiements sont en retard et, malgré mes nombreuses démarches, on me demande encore de patienter un mois supplémentaire sans réelle solution. Le manque de professionnalisme, de respect et d’empathie est…"
+},
+{
+"date": "2026-03",
+"criteres": [
+"explication"
+],
+"texte": "Je suis très déçue du traitement de ma demande qui était plus qu'urgente, ne pas recevoir des IJSS de MATERNITE pendant son arrêt, geler un dossier sans en être informée (uniquement mise au courant quand j'ai contacté la CPAM) et plus que honteuse ! J'envoie des mails, je…"
+}
+]
+},
+"s:dgfip": {
+"portee": "Retours sur la DGFiP, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 47,
+"passent": 37,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 1,
+"suite de 6 chiffres ou plus": 2,
+"terme : justice": 3,
+"adresse web": 3,
+"courriel": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "J'ai acheté un timbre de 50 euros pour la validation de mon titre de séjour et il fallait plutôt un timbre de 100 euros. J'ai donc racheté un timbre de 100 euros et j'ai demandé le remboursement des 50 euros. Depuis le 14 novembre 2026, je n'ai pas reçu ledit remboursement."
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "La démarche en ligne est simple. Je sélectionne le motif et le montant du timbre que je souhaite acheter. Il est dit que je recevrai le timbre par SMS juste après le paiement. Mais c'est FAUX. je n'ai rien reçu par SMS. J'ai donc dû télécharger les justificatifs au format PDF…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "J’ai acheté un timbre pour une démarche de titre de séjour, sauf que le jour J j’ai eu un problème, du coup, j’ai dû demander un remboursement du timbre. Ca fait un mois et je n’ai aucune réponse, et quand j’essaie de renouveler ma demande de remboursement, on me dit que ma…"
+}
+]
+},
+"s:direction interministérielle du numérique (dinum)": {
+"portee": "Retours sur la direction interministérielle du Numérique (DINUM), toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 26,
+"passent": 11,
+"ecartes": {
+"adresse web": 5,
+"deux mots capitalisés (nom de personne possible)": 6,
+"terme : séjour (condition détaillée)": 2,
+"terme : justice": 1,
+"courriel": 1
+},
+"extraits": [
+{
+"date": "2026-10",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, Suite à mon déménagement, j'ai commencé les démarches afin d'effectuer mon changement d'adresse. J'avais déjà effectué ces démarches lors de mon dernier déménagement en 2023. La totalité de ces démarches, un bonne trentaine au total (via sites en ligne, courriers…"
+},
+{
+"date": "2026-08",
+"criteres": [
+"delai"
+],
+"texte": "Demande de communication de Neph sur démarches simplifiées suite Aipc perdue et inscription datant de plus de 6 mois. Aucune réponse après 6 jours. Messages envoyés au service concerné et toujours aucune réponse. C'est inadmissible !!!"
+},
+{
+"date": "2026-04",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, Je tente de réactiver mon numéro NEPH afin de passer le permis A2. J'ai effectué la démarche le 22 mars 2026 sur le site démarche numérique ; nous sommes le 17 avril et le suivi de mon dossier indique qu'il n'est toujours pas en phase d'instruction. J'ai envoyé un…"
+}
+]
+},
+"s:ministère des solidarités et de la santé": {
+"portee": "Retours sur le ministère des Solidarités et de la Santé, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 31,
+"passent": 20,
+"ecartes": {
+"terme : santé": 7,
+"terme : justice": 1,
+"terme : origine": 1,
+"deux mots capitalisés (nom de personne possible)": 1,
+"adresse web": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "L'application certificat de vie du gouvernement ne fonctionne pas depuis plusieurs années ne semble être utilisable que pour les Français , ma femme est philippines et ca ne marche pas aucune explication n est donnée"
+},
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "J'ai demandé une attestation d'honorabilité en date du 27 septembre 2026, et malheureusement à ce jour 05 novembre 2026 aucune réponse ne m'a été donnée."
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Absence de tout retour sur l'issue de ma candidature jusqu'au jour, où je reçois une convocation pour une date fixée sans concertation. Dans ce courrier, on me dit de contacter mes suppléants qui me sont totalement inconnus"
+}
+]
+},
+"s:pass culture": {
+"portee": "Retours sur le pass Culture, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 28,
+"passent": 11,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 10,
+"suite de 6 chiffres ou plus": 2,
+"terme : justice": 3,
+"adresse web": 1,
+"civilité suivie d'un nom": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Délai de réponse de 6 mois contre les 3 mois annoncés. Pour un refus pas du tout explicité qui me laisse une ouverture vers le recours mais pas de piste d'aide pour améliorer le dossier et faire en sorte qu'il soit accepté. Il serait utile de pouvoir contacter quelqu'un pour ce…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, J'ai déposé ma demande le 5 avril. Je n'ai pas eu de nouvelles jusqu'à ce jour pour m'informer du refus de mon dossier. Très long pour un tel aboutissement. Cordialement."
+},
+{
+"date": "2026-09",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Vous persistez à classer mon dossier sans suite tandis que chaque changement demandé a été effectué de ma part. Il y a de cela plus d’1 an que j’aurais dû recevoir mon PassCulture et que vous vous obstinez à me le renier alors que c’est mon droit. J’ose espérer que ce message…"
+}
+]
+},
+"s:préfecture de l'essonne": {
+"portee": "Retours sur la préfecture de l'Essonne, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 329,
+"passent": 71,
+"ecartes": {
+"terme : séjour (condition détaillée)": 133,
+"deux mots capitalisés (nom de personne possible)": 47,
+"terme : origine": 14,
+"terme : justice": 12,
+"terme : santé": 24,
+"courriel": 9,
+"adresse web": 7,
+"terme : injure ou menace": 1,
+"suite de 6 chiffres ou plus": 9,
+"civilité suivie d'un nom": 2
+},
+"extraits": [
+{
+"date": "2026-12",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour, Jai besoin de faire renouveler le titre de sejour de mon Père, je contacte l'Anef qui me dit que le titre etant périmé depuis plus de 9 mois, il faut voir avec la préfecture. Je ne sais pas comment mais jai reussi a avoir la préfecture qui me dit qu'il faut voir avec…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, J'ai fait ma demande en ligne en suivant la liste de documents indiquée sur votre site. Une fois sur place, on m'a dit que mon dossier n'était pas complet, car les pièces demandées n'étaient pas celles de la liste en ligne. On m'a demandé de reprendre un nouveau…"
+},
+{
+"date": "2026-08",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour, La gestion de mon dossier a été catastrophique. Un dossier complet déposé le 8 juin 2026, des relances par tel, messagerie 'mails non lus\", plusieurs relances par mails. Enfin une énième relance a porté ses fruits puisque le dossier a enfin été traité ce jour, le 25…"
+}
+]
+},
+"s:préfecture de l'oise": {
+"portee": "Retours sur la préfecture de l'Oise, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 18,
+"passent": 5,
+"ecartes": {
+"terme : séjour (condition détaillée)": 11,
+"terme : justice": 1,
+"deux mots capitalisés (nom de personne possible)": 1
+},
+"extraits": [
+{
+"date": "2026-06",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, en avril j'ai créé une demande en ligne pour modifier l'adresse postale d'une association (action simple a priori) Outre le mail automatique contenant l'accusé de réception initial je n'ai reçu aucune autre information et, à ce jour, la demande n'est pas traitée. J'ai…"
+},
+{
+"date": "2026-02",
+"criteres": [
+"explication"
+],
+"texte": "La création de mon association a été rejetée et on m’a indiqué que le motif dans le porte documents de mon espace CompteAssociation sauf que celui ci ne peut être créer qu’avec le RNA suivant la création de l’association ! Je suis vraiment dégoûté de la logique de ceux qui…"
+},
+{
+"date": "2025-10",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'ai fait, le 2 septembre dernier, une démarche en ligne demandant la modification du siège social de notre association en joignant les justificatifs demandés. Depuis, pas de nouvelles, et aucun moyen de suivre le traitement du dossier, est-ce normal ?"
+}
+]
+},
+"s:préfecture de la gironde": {
+"portee": "Retours sur la préfecture de la Gironde, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 64,
+"passent": 21,
+"ecartes": {
+"terme : origine": 2,
+"deux mots capitalisés (nom de personne possible)": 8,
+"terme : santé": 11,
+"terme : séjour (condition détaillée)": 15,
+"terme : justice": 5,
+"adresse web": 2
+},
+"extraits": [
+{
+"date": "2026-07",
+"criteres": [
+"explication"
+],
+"texte": "J'ai voulu déclarer le bureau, et changer l'adresse qui était obsolète depuis longtemps. Trop compliqué. deux échecs. Je fais donc juste le changement des membres du bureau (suite à la démission du bureau précédent). et je reçois un refus motivé par : ''Ce dossier est géré au…"
+},
+{
+"date": "2026-07",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, Cela fait trois jours que j'essaie de me connecter pour modifier mon association mais ça ne fonctionne pas. Que puis-je faire ? Merci beaucoup"
+},
+{
+"date": "2026-06",
+"criteres": [
+"delai"
+],
+"texte": "Le 08/06/2026 je me connecte à 8h00 et toute le minutes je me reconnecte en pensant que il y’aura des créneaux mais seulement à 8h 23 je reconnecte le site marque que des créneaux en été mise en ligne le 08/06/2026 à 8h 23 mais c’est vraiment un état qui ce moque des citoyens…"
+}
+]
+},
+"s:préfecture de la haute-garonne": {
+"portee": "Retours sur la préfecture de la Haute-Garonne, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 23,
+"passent": 6,
+"ecartes": {
+"terme : séjour (condition détaillée)": 3,
+"terme : justice": 2,
+"terme : santé": 2,
+"deux mots capitalisés (nom de personne possible)": 6,
+"adresse web": 3,
+"terme : origine": 1
+},
+"extraits": [
+{
+"date": "2026-08",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, impossible de rentrer dans mon SIA... Renvoie sur création d'un compte et rien n'avance sinon que j'ai bien un compte et impossible d'y accéder... Heureusement que j'avais imprimé la totalité des documents en Décembre 2025 pouvant justifier l'utilisation de l'arme en…"
+},
+{
+"date": "2026-06",
+"criteres": [
+"delai"
+],
+"texte": "Madame/monsieur, Je vous explique mon problème concernant mon dossier d’étrangère. J'avais fait une démarche pour le titre étudiante, en attendant le nouveau document, je recevais l'attestation de prolongation pour conserver mes droits, mon attestation a expiré depuis 4 jours…"
+},
+{
+"date": "2025-07",
+"criteres": [
+"explication"
+],
+"texte": "Malgré une identité certifiée et ma CNI intégrée sur l’appli, je n’ai pu importer que mon certificat d’immatriculation ! Pour le permis de conduire, j’obtiens un écran : numéro de dossier inconnu ! Et pour la carte Vitale, j’obtiens : oups ! Nous avons rencontré une difficulté…"
+}
+]
+},
+"s:préfecture de la loire": {
+"portee": "Retours sur la préfecture de la Loire, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 25,
+"passent": 11,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 2,
+"terme : justice": 1,
+"terme : séjour (condition détaillée)": 8,
+"terme : origine": 1,
+"terme : santé": 1,
+"suite de 6 chiffres ou plus": 1
+},
+"extraits": [
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "J'ai fait ma demande de médaille d'honneur du travail en mai 2026, nous sommes fin octobre, je n'ai aucune information : je ne sais pas où en est ma demande. C'est inacceptable"
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "C’est bien dommage que malgré mes relances encore et encore pour obtenir une attestation de prolongation, la préfecture ne fait rien. J’ai un examen de mémoire à passer aujourd’hui et je ne peux malheureusement pas y participer par manque d’attestation. C’est très décevant de…"
+},
+{
+"date": "2026-04",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "De 2023 à 2025, j’habitais à Saint-Etienne . Malgré ma régularité justifier sur le territoire français ( 2 Titres de séjour obtenu en amont) en 2025 apres mainte reclamations ,je n’ai eu droit qu’à une “Attestation de décision favorable “ arrivée à expiration au 10 Mars 2026…"
+}
+]
+},
+"s:préfecture de la loire-atlantique": {
+"portee": "Retours sur la préfecture de la Loire-Atlantique, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 40,
+"passent": 12,
+"ecartes": {
+"terme : origine": 7,
+"deux mots capitalisés (nom de personne possible)": 4,
+"terme : santé": 4,
+"terme : séjour (condition détaillée)": 10,
+"adresse web": 2,
+"courriel": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Je peux me connecter sur mon compte association sans problème mais pour faire des mises à jour sur info services c'est toujours refusé. Merci de votre support"
+},
+{
+"date": "2026-10",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, J'ai fais 2 démarches afin d'avoir une attestation préfectorale pour l'aptitude à la conduite d'une ambulance, auprès de la préfecture de Nantes. j'ai eu un premier refus car il a fallu que je refasse mon permis (Pourquoi ? Allez savoir car les personnes de ma…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'ai déposé une demande le 10 juin 2026 pour obtenir une médaille du travail or. Courant août j'ai adressé un message au service, qui préalablement avait accusé réception et instruction du dossier, pour connaître le suivi. Une réponse m'a été donnée, m'indiquant qu'on ne…"
+}
+]
+},
+"s:préfecture de la marne": {
+"portee": "Retours sur la préfecture de la Marne, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 13,
+"passent": 3,
+"ecartes": {
+"terme : séjour (condition détaillée)": 7,
+"terme : justice": 2,
+"terme : santé": 1
+},
+"extraits": [
+{
+"date": "2025-06",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonsoir, Je rencontre un problème au moment d'accés a mon compte, je n'arrive pas à voir mes points. A la place ou d'habitude il affiche les points permis, il est mis un message (a authentifier). J'ai contacté par téléphone la sécurité routière, il m'ont dit qu'ils ne peuvent…"
+},
+{
+"date": "2025-03",
+"criteres": [
+"explication"
+],
+"texte": "Nous avons déposé une demande de renouvellement de passeport pour notre fille le 25/02 en mairie. Trois semaines plus tard, l'instruction est toujours bloquée au niveau des services préfectoraux (préfecture de la Marne). Je trouve absolument lamentable qu'un service instructeur…"
+},
+{
+"date": "2024-12",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'ai du refaire une deuxième demande par manque d'information. Je n'ai pas reçu de mail m'indiquant les pièces manquantes nécessaires a ma première demande de titre de sejour, malgré le fait que je sois venu sur place faire le dépôt d'empreinte. On m'a dit qu'on allait me…"
+}
+]
+},
+"s:préfecture de la moselle": {
+"portee": "Retours sur la préfecture de la Moselle, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 22,
+"passent": 13,
+"ecartes": {
+"terme : séjour (condition détaillée)": 4,
+"terme : justice": 2,
+"terme : santé": 1,
+"adresse web": 1,
+"terme : injure ou menace": 1
+},
+"extraits": [
+{
+"date": "2026-09",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour à tous, Je souhaite partager ma situation concernant mon renouvellement de titre de séjour auprès de la préfecture de Moselle. J’ai déposé ma demande de renouvellement il y a maintenant 13 mois et, depuis, je n’ai toujours reçu aucune réponse concernant l’avancement de…"
+},
+{
+"date": "2026-05",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'ai commencé de faire les démarches nécessaires au mois d'octobre 2025 . Tout est passé très bien jusqu'au moment où on arrive à la préfecture au mois de décembre 2025, jusqu'à aujourd'hui j'ai pas reçu le fameux avis malgré que j'ai essayé de contacter la préfecture plusieurs…"
+},
+{
+"date": "2025-11",
+"criteres": [
+"explication"
+],
+"texte": "Voilà je me rend à la prefecture de Metz pour la carte de séjour de ma Mère. J'arrive à l'accueil je dis s'il vous plaît Monsieur pouvez-vous regarder si la carte de séjour de ma Mère est prête et quand est-ce qu'ont dois venir pour la prendre ? Et il me dit après elle n'est…"
+}
+]
+},
+"s:préfecture de la sarthe": {
+"portee": "Retours sur la préfecture de la Sarthe, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 17,
+"passent": 7,
+"ecartes": {
+"terme : justice": 2,
+"terme : séjour (condition détaillée)": 7,
+"terme : origine": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Lorsque nous voulons créer une association en ligne, il nous ai demandé de déclarer les personnes chargées de l'administration. Ce document est donc automatiquement daté au moment où nous faisons la démarche. Or cette date ne correspond forcément pas à la date du PV d'AG…"
+},
+{
+"date": "2026-07",
+"criteres": [
+"explication"
+],
+"texte": "Je voudrais connaître le taux de refus de création ou de modification d'association dès le 1er dépôt ! Cela fait 4 fois que je recommence, des mois que cela dure et je suis secrétaire professionnelle ! J'imagine quelqu'un qui n'y connait pas grand chose ! La moindre virgule ou…"
+},
+{
+"date": "2026-07",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J’ai effectué ma demande de médaille du travail le 20 mars 2026, j’ai un accusé de réception rapidement et mon dossier passe en instruction à la préfecture de la Sarthe. Les délais de traitement annoncés alors sont plutôt raisonnable, 10 jours si tout est ok jusqu’à quelques…"
+}
+]
+},
+"s:préfecture de la seine-maritime": {
+"portee": "Retours sur la préfecture de la Seine-Maritime, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 30,
+"passent": 8,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 6,
+"terme : séjour (condition détaillée)": 14,
+"terme : justice": 1,
+"suite de 6 chiffres ou plus": 1
+},
+"extraits": [
+{
+"date": "2025-12",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour, J'ai effectué ma demande de renouvellement VPF à la préfecture du havre depuis le 14/10/2024 et jusqu'à ce jour je n' ai que pas retour,Rien . Il est impossible pour moi de travailler et même de contacter cette préfecture. Je ne sais pas comment faire.je suis dépassée…"
+},
+{
+"date": "2025-07",
+"criteres": [
+"delai"
+],
+"texte": "Demande faite pour la médaille des 20 ans, délai annoncé au mieux 5 jours, au pire 1 mois. Résultat au bout de 3 semaines, dossier toujours \"en instruction\", aucun message rien, j'envoie un message via la messagerie, pas de réponse...je relance 1 mois après, pas de réponse...je…"
+},
+{
+"date": "2025-06",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, Nous sommes devant l'impossibilité de réaliser totalement notre déclaration en ligne. En effet, l'onglet 3 de la page \"modification d'association\" n'accepte pas les nouveaux membres du bureau qui sont les mêmes mais changent de fonction. De plus, les fonctions cumulées…"
+}
+]
+},
+"s:préfecture de la seine-saint-denis": {
+"portee": "Retours sur la préfecture de la Seine-Saint-Denis, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 737,
+"passent": 190,
+"ecartes": {
+"courriel": 56,
+"terme : séjour (condition détaillée)": 272,
+"deux mots capitalisés (nom de personne possible)": 108,
+"téléphone": 4,
+"suite de 6 chiffres ou plus": 12,
+"terme : santé": 45,
+"terme : justice": 26,
+"adresse web": 13,
+"civilité suivie d'un nom": 3,
+"terme : origine": 6,
+"terme : injure ou menace": 2
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'ai déposé ma demande de renouvellement de titre de séjour via ANEF début mai 2026 et fourni tous les documents complémentaires en septembre. Mon ancien titre de séjour est expiré depuis début septembre. Depuis, mon dossier reste bloqué au même statut. Impossible de joindre la…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "La demande de prolongation d'attestation d'instruction ne figure pas sur l'espace en ligne. Pourtant présent dans les démarches en lignes de certaines autres préfectures."
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J’ai reçu une décision favorable pour ma première demande de titre de séjour en septembre 2025. Plus d’un an après, en octobre 2026, je n’ai toujours pas reçu ma carte. Le statut de mon dossier sur l’ANEF indique toujours « en attente de fabrication de la carte ». Il m’est…"
+}
+]
+},
+"s:préfecture des alpes-maritimes": {
+"portee": "Retours sur la préfecture des Alpes-Maritimes, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 123,
+"passent": 37,
+"ecartes": {
+"terme : séjour (condition détaillée)": 44,
+"suite de 6 chiffres ou plus": 2,
+"deux mots capitalisés (nom de personne possible)": 16,
+"terme : justice": 9,
+"terme : santé": 9,
+"terme : origine": 1,
+"courriel": 2,
+"adresse web": 3
+},
+"extraits": [
+{
+"date": "2026-12",
+"criteres": [
+"delai"
+],
+"texte": "Indisponibilité du service de création en ligne d'association loi 1901. Je souhaite finaliser la déclaration en ligne d'une association. J'ai commencé il y a quelques jours. Je ne peux pas continuer car le service e-creation est indisponible depuis le 01/12. Merci de préciser…"
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'ai fait une demande de médaille du travail le 30 octobre 2025. Elle a été enregistrée sous un numéro de dossier. Depuis, je n'ai reçu aucune nouvelle, ni information. Je cherche sur le site comment savoir où en est mon dossier. Impossible de trouver quoi que ce soit."
+},
+{
+"date": "2026-07",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, Je n'ai toujours pas de réponse à ma demande de duplicata de mon permis de chasse. J'ai bien envoyé le dossier et payé. Merci de me répondre. Cordialement"
+}
+]
+},
+"s:préfecture des bouches-du-rhône": {
+"portee": "Retours sur la préfecture des Bouches-du-Rhône, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 173,
+"passent": 51,
+"ecartes": {
+"terme : séjour (condition détaillée)": 65,
+"courriel": 9,
+"terme : origine": 2,
+"suite de 6 chiffres ou plus": 7,
+"terme : santé": 9,
+"deux mots capitalisés (nom de personne possible)": 20,
+"terme : justice": 6,
+"adresse web": 3,
+"téléphone": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour, Mon titre de séjour est fabriqué et disponible à la préfecture des Bouches-du-Rhône (Marseille), ce que vos services m’ont confirmé par courriel le [10 novembre2026], bien que mon compte ANEF affiche toujours « en fabrication ». Malgré plusieurs relances par e-mail…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "J’ai déposé une demande d’autorisation d’acquisition et de détention d’armes de catégorie B sur le SIA le 24 mars 2026, auprès de la préfecture des Bouches-du-Rhône. À ce jour, plus de sept mois et demi après le dépôt de ma demande, mon dossier est toujours indiqué « En cours…"
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai"
+],
+"texte": "Je vie en France depuis 56 ans, j'ai demandé le renouvellement de ma carte de séjour depuis 2023. Des prolongations j' en ai eu jusqu'au dernier en date du 28/03/2026 plus rien, en gros j'ai tout perdu. Je reçois un mail que mon dossier et accepté le 16/06/2026 mais encore une…"
+}
+]
+},
+"s:préfecture des hauts-de-seine": {
+"portee": "Retours sur la préfecture des Hauts-de-Seine, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 388,
+"passent": 91,
+"ecartes": {
+"terme : santé": 21,
+"deux mots capitalisés (nom de personne possible)": 53,
+"terme : séjour (condition détaillée)": 170,
+"terme : origine": 15,
+"courriel": 11,
+"adresse web": 6,
+"suite de 6 chiffres ou plus": 8,
+"terme : justice": 13
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Je suis très déçu par la qualité de l'accueil téléphonique du service des titres de séjour de la préfecture des Hauts-de-Seine. J'ai appelé pour obtenir un simple renseignement : cela fait maintenant deux mois que j'ai reçu mon attestation de décision favorable, mais je n'ai…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Aujour'hui j’ai reçu un SMS m’indiquant que mon titre de séjour est disponible et que je dois venir le retirer dans deux jours, le 18/11/2026, soit deux jours seulement après la réception du message. Malheureusement, je suis actuellement à l'étranger, et je ne suis pas en…"
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai"
+],
+"texte": "Je trouve inadmissible la façon dont mon dossier est traité. J’ai déposé ma demande de renouvellement le 7 janvier 2026, bien avant l’expiration de mon titre, qui a eu lieu le 27 avril 2026. Malgré cela, je me suis retrouvé sans document valable pendant des semaines, et j’ai…"
+}
+]
+},
+"s:préfecture des pyrénées-orientales": {
+"portee": "Retours sur la préfecture des Pyrénées-Orientales, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 18,
+"passent": 4,
+"ecartes": {
+"terme : origine": 2,
+"terme : séjour (condition détaillée)": 5,
+"terme : santé": 5,
+"deux mots capitalisés (nom de personne possible)": 1,
+"terme : justice": 1
+},
+"extraits": [
+{
+"date": "2026-06",
+"criteres": [
+"delai"
+],
+"texte": "J'ai fait une demande de renouvellement de mon titre de séjour en septembre 2025 sur l'ANEF. En retour, j'ai reçu mes attestations de prolongation en attendant le renouvellement de mon titre de séjour. Ma dernière attestation se terminait au mois de mars. Tous les mois, j'ai…"
+},
+{
+"date": "2026-05",
+"criteres": [
+"delai"
+],
+"texte": "Chère équipe, cela fait presque un an que nous avons fait une demande de titre de voyage pour notre enfant. Nous avons fourni tous les documents requis. Par la suite, la préfecture nous a demandé de joindre un certificat de mariage de l'Ofpra. Nous avons contacté l'Ofpra, qui…"
+},
+{
+"date": "2025-12",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Demande du troisième renouvellement de mon titre de séjour le 16/02/ 25, mom 2ème titre expirant le 09/05/25. N'ayant pas reçu mon renouvellement, J'ai envoyé une demande de prolongation de validité de mon titre de séjour. Je reçois un prolongement de sa validité du 03/07 au…"
+}
+]
+},
+"s:préfecture des yvelines": {
+"portee": "Retours sur la préfecture des Yvelines, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 153,
+"passent": 46,
+"ecartes": {
+"terme : séjour (condition détaillée)": 60,
+"adresse web": 3,
+"terme : origine": 12,
+"deux mots capitalisés (nom de personne possible)": 19,
+"terme : santé": 6,
+"suite de 6 chiffres ou plus": 1,
+"terme : justice": 5,
+"courriel": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'ai déposé une demande pour la médaille du travail le 23 octobre et n'ai aucune confirmation de dépôt de dossier ni de possibilité de suivre ma demande en ligne . Que puis-je faire ? recommencer une demande en ligne ?"
+},
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Mon frère a déposé sa demande de renouvellement de titre de séjour deux mois avant l'expiration du titre soit à la fin du mois d'octobre dernier. Et son titre expire en fin du mois de décembre. Depuis le dépôt du renouvellement de son titre sur ANEF jusqu'à maintenant, il va…"
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Très déçu par le manque de suivi et de communication. Malgré l'aboutissement favorable de ma demande, l'attente pour la remise du document reste anormalement longue sans qu'aucune explication ne soit fournie. Les usagers se retrouvent dans une situation difficile lorsqu'ils…"
+}
+]
+},
+"s:préfecture du bas-rhin": {
+"portee": "Retours sur la préfecture du Bas-Rhin, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 51,
+"passent": 26,
+"ecartes": {
+"terme : séjour (condition détaillée)": 11,
+"terme : santé": 3,
+"deux mots capitalisés (nom de personne possible)": 5,
+"terme : justice": 1,
+"terme : origine": 4,
+"suite de 6 chiffres ou plus": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, Mon dossier de médaille d'honneur du travail a été validé pour la promotion du 14 juillet 2026 et mon nom figure dans l'arrêté n°xxx du 22 septembre 2026. Le courriel de validation indiquait que le diplôme serait envoyé à l'employeur dans le mois suivant l'arrêté…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Mon compte particulier SIA est affiché comme désactivé depuis 9 mois.Mes relances régulières auprès de la sous-préfecture du Bas Rhin n'aboutissent pas ,on me répond que c'est en cours . je suis un citoyen et tireur en règle ,totalement bloqué par l'administration sans aucune…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Le 28 septembre, réponse de la préfecture : mon dossier est refusé parce que ce n'est pas le bon formulaire. J'ai rempli celui des salariés et non celui des salariés agricoles. Il a fallu 6 mois pour me dire ça. Je recommence donc le dossier... qui est le même... Depuis.. pas…"
+}
+]
+},
+"s:préfecture du calvados": {
+"portee": "Retours sur la préfecture du Calvados, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 20,
+"passent": 8,
+"ecartes": {
+"terme : santé": 4,
+"terme : justice": 1,
+"terme : séjour (condition détaillée)": 4,
+"suite de 6 chiffres ou plus": 1,
+"deux mots capitalisés (nom de personne possible)": 1,
+"terme : origine": 1
+},
+"extraits": [
+{
+"date": "2026-08",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Depuis le 9 avril 2026, mon épouse et moi-même attendons une confirmation de réception et de complétude de notre dossier de remboursement des frais de propagande électorale pour les élections municipales 2026. Le 1er avril, la Préfecture nous a demandé des compléments, que nous…"
+},
+{
+"date": "2026-04",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Je souhaite apporter mon témoignage sur la situation des travailleurs étrangers en France. Les étrangers jouent un rôle essentiel dans de nombreux secteurs, notamment dans les métiers en tension. Après avoir obtenu mon diplôme d’ingénieur en France, je pensais pouvoir m’insérer…"
+},
+{
+"date": "2026-01",
+"criteres": [
+"explication"
+],
+"texte": "Suite à la création de notre association nous avons eu un rejet pour motif : \"pièce jointe et une erreur dans l\"objet des statuts.\" En effet nous avons joint un seul document car impossible de vous joindre d'autres documents. J'ai essayé de vous joindre par téléphone…"
+}
+]
+},
+"s:préfecture du gard": {
+"portee": "Retours sur la préfecture du Gard, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 38,
+"passent": 11,
+"ecartes": {
+"terme : séjour (condition détaillée)": 16,
+"terme : origine": 1,
+"terme : santé": 4,
+"deux mots capitalisés (nom de personne possible)": 4,
+"suite de 6 chiffres ou plus": 1,
+"adresse web": 1
+},
+"extraits": [
+{
+"date": "2026-07",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour J'ai déposé une demande de permis international qui a été refusé pour un problème d'informatisation, on me demande de reprendre contact avec ma préfecture qui a délivrée mon permis (donc à plus de 700 km de chez moi), ils m'informent faire une demande au niveau du…"
+},
+{
+"date": "2026-06",
+"criteres": [
+"explication"
+],
+"texte": "C'est la 5e année que je fais notre déclaration, et chaque année c'est la galère. - Vous devriez préciser dès le début que la taille des pièces jointes est (trop) limitée et expliquer comment on peut compresser un pdf. Nous sommes tous des bénévoles et pas des spécialistes de…"
+},
+{
+"date": "2026-05",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J’ai effectué une démarche numérique non traitée sur l’ANEF depuis le 24 mars, mais ma demande n’a toujours pas été traitée. J’ai envoyé plusieurs mails via le site ainsi qu’à la préfecture afin d’obtenir des informations sur l’avancement de mon dossier, mais je n’ai reçu…"
+}
+]
+},
+"s:préfecture du nord": {
+"portee": "Retours sur la préfecture du Nord, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 139,
+"passent": 40,
+"ecartes": {
+"deux mots capitalisés (nom de personne possible)": 20,
+"terme : justice": 4,
+"adresse web": 3,
+"terme : séjour (condition détaillée)": 50,
+"courriel": 7,
+"terme : santé": 10,
+"suite de 6 chiffres ou plus": 1,
+"terme : origine": 2,
+"téléphone": 2
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'ai fait une e-modification d'association en date du 19 octobre 2026. Depuis le dossier reste bloqué \"transmis au service instructeur\" et aucune nouvelle. Ayant besoin rapidement de l'avis de notification, j'ai tenté à deux reprises d'envoyer un mail au service concerné qui…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Voilà maintenant plusieurs semaines que je cherche à déclarer le changement de statuts de l'association dont je suis secrétaire afin de pouvoir réaliser les appels à projet qui nous concernent en cette fin d'année où les questions budgétaires sont essentielles pour aborder…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Que vous dire sur la création d'une association digne d'un parcours du combattant. Malgré le suivi des conseils, refus plusieurs fois pour différentes raisons..! La création d'une association sans but lucratif loi 1901 est-elle encore faisable avec la démarche en ligne ? Je…"
+}
+]
+},
+"s:préfecture du rhône": {
+"portee": "Retours sur la préfecture du Rhône, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 201,
+"passent": 51,
+"ecartes": {
+"terme : séjour (condition détaillée)": 84,
+"suite de 6 chiffres ou plus": 7,
+"terme : santé": 16,
+"adresse web": 5,
+"terme : injure ou menace": 1,
+"deux mots capitalisés (nom de personne possible)": 25,
+"terme : origine": 5,
+"terme : justice": 7
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour, Méthode papier ou méthode courrier jamais personne au téléphone. Et le village voisin crée une association en une journée fait des ventes et on ne leur demande pas d’assurance. Aidez-moi cela devient urgent. Merci d’avance, dans l’attente, cordialement"
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'ai créé mon association le 2 septembre 2026. Depuis lors, mon dossier est \"en cours de traitement\". J'ai contacté le Bureau des réglementations, des élections et des associations à la Direction des affaires juridiques et de l'administration locale de la Préfecture du Rhône…"
+},
+{
+"date": "2026-10",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'attends la fabrication de mon titre de séjour depuis 2024 inadmissible Appel mail courrier rien aucune réponse Aucun rdv depuis 2 ans"
+}
+]
+},
+"s:préfecture du val-d'oise": {
+"portee": "Retours sur la préfecture du Val-d'Oise, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 93,
+"passent": 22,
+"ecartes": {
+"terme : séjour (condition détaillée)": 47,
+"terme : santé": 5,
+"deux mots capitalisés (nom de personne possible)": 7,
+"terme : origine": 3,
+"terme : justice": 2,
+"courriel": 5,
+"suite de 6 chiffres ou plus": 2
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour, Une décision favorable concernant ma demande de titre de séjour m'a été notifiée le 10 juillet 2026 par la sous-préfecture de Sarcelles, pour un titre d'une durée de deux ans. Il m'était indiqué que je serais recontactée pour le paiement de la taxe et le retrait de la…"
+},
+{
+"date": "2026-07",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Mon dossier est indiqué comme « en cours d'instruction » depuis plusieurs mois. Mon attestation de prolongation de titre de séjour a expiré le 7 juillet 2026 et, malgré plusieurs relances, je n'ai obtenu aucune solution ni prolongation. Cette situation m'occasionne de sérieuses…"
+},
+{
+"date": "2026-04",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Je souhaite relater mon parcours concernant le renouvellement de mon titre de séjour (conjointe de Français) effectué sur le portail ANEF le 05/01/2026. ​Mon titre actuel arrivant à expiration le 27 avril 2026, j'ai organisé un déplacement hors espace Schengen avec un retour…"
+}
+]
+},
+"s:préfecture du val-de-marne": {
+"portee": "Retours sur la préfecture du Val-de-Marne, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 231,
+"passent": 57,
+"ecartes": {
+"terme : justice": 10,
+"deux mots capitalisés (nom de personne possible)": 25,
+"courriel": 10,
+"terme : séjour (condition détaillée)": 101,
+"terme : santé": 17,
+"terme : origine": 4,
+"terme : injure ou menace": 1,
+"adresse web": 4,
+"suite de 6 chiffres ou plus": 2
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "La préfecture de Créteil me bloque depuis 6 mois juste pour un changement d'adresse et toujours aucune nouvelle, c'est triste. Prefacture ma même pense service de adresse"
+},
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, Pour commencer, je voudrais remercier le bureau pour le courrier reçu m'invitant à récupérer l'objet trouvé. Ceci dit, la démarche à faire sur le site lui-même s'est trouvée être bien peu pratique. En effet, le courrier reçu indique \"Connectez-vous en utilisant votre…"
+},
+{
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour, J’ai déposé une demande de carte professionnelle VTC le 21/07/2026. Mon dossier est passé en instruction le 13/08/2026 et, à ce jour (14/11/2026), je n'ai toujours reçu aucune décision. J’ai envoyé plusieurs messages via la messagerie de la plateforme, qui apparaissent…"
+}
+]
+},
+"s:préfecture du var": {
+"portee": "Retours sur la préfecture du Var, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 36,
+"passent": 17,
+"ecartes": {
+"terme : santé": 8,
+"terme : séjour (condition détaillée)": 7,
+"deux mots capitalisés (nom de personne possible)": 1,
+"terme : justice": 1,
+"suite de 6 chiffres ou plus": 1,
+"adresse web": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "J'ai déposé ma demande de renouvellement de titre de séjour le 13 mars 2026. Malgré le dépôt de ma demande, mon dossier est resté en attente pendant plusieurs mois. Ce n'est que le 31 août 2026, près de six mois après le dépôt, que j'ai reçu une demande de pièces…"
+},
+{
+"date": "2026-06",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, Je souhaite comprendre les raisons pour lesquelles les délais d'instruction sont si longs. Ma fille a soumis une demande de CNI et de passeport le 22 avril 2026 à Marseille, au Bureau municipal de proximité Chartreux. En appelant la mairie, on m'a dit que cela allait…"
+},
+{
+"date": "2026-02",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Voilà plus de 3 ans que j'ai vendu 2 armes de chasse. La première un fusil juxtaposé calibre 12 vendu sur un Site aux enchères. La deuxième une carabine a verrou en calibre 30)06, vendu à un particulier,vente faite chez un armurier certifié. Après plusieurs rappels sur la…"
+}
+]
+},
+"s:urssaf aquitaine": {
+"portee": "Retours sur l'Urssaf AQUITAINE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"candidats": 11,
+"passent": 7,
+"ecartes": {
+"terme : séjour (condition détaillée)": 2,
+"deux mots capitalisés (nom de personne possible)": 1,
+"terme : origine": 1
+},
+"extraits": [
+{
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Depuis le début du mois de novembre je ne peux pas effectuer ma déclaration en ligne. J'ai essayé des dizaines de fois. J'ai contacté vos services par téléphone à 2 reprises qui m'ont dit que ce problème était connu et que vous alliez faire le nécessaire. J'attends toujours…"
+},
+{
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, j'ai exercé une activité complémentaire de micro-entrepreneur. Je suis retraité des PTT, FRANCE TELECOM, Orange et donc perçoit une pension à ce titre. Ayant cessé mon activité de miro-entreprise au 31/12/2025, j'ai essayé d'avoir plus d'explications auprès de l'URSSAF…"
+},
+{
+"date": "2026-03",
+"criteres": [
+"explication"
+],
+"texte": "Impossible de contacter une personne physique, bug sur le site..."
+}
+]
+}
+},
+"fiches": {
+"DN-100387": "s:préfecture de la seine-saint-denis",
+"DN-100438": "s:préfecture de la seine-saint-denis",
+"DN-100520": "p:préfecture de la seine-saint-denis",
+"DN-100543": "s:préfecture de la seine-saint-denis",
+"DN-100682": "s:préfecture de la gironde",
+"DN-100694": "p:préfecture de la seine-saint-denis",
+"DN-100869": "s:préfecture des hauts-de-seine",
+"DN-100920": "p:préfecture du nord",
+"DN-101112": "s:préfecture du calvados",
+"DN-101587": "s:préfecture des hauts-de-seine",
+"DN-101595": "s:préfecture des hauts-de-seine",
+"DN-101596": "s:préfecture des hauts-de-seine",
+"DN-10186": "s:caf du calvados",
+"DN-10188": "s:caf du calvados",
+"DN-10189": "s:caf du calvados",
+"DN-102676": "p:préfecture de la haute-savoie",
+"DN-10327": "s:caf du nord",
+"DN-103515": "p:préfecture des hauts-de-seine",
+"DN-104525": "p:préfecture de la seine-saint-denis",
+"DN-104681": "p:préfecture de la seine-saint-denis",
+"DN-104682": "p:préfecture de la seine-saint-denis",
+"DN-10469": "s:caf de la savoie",
+"DN-10470": "s:caf de la savoie",
+"DN-10471": "s:caf de la savoie",
+"DN-104719": "s:préfecture du rhône",
+"DN-104812": "p:préfecture du rhône",
+"DN-10486": "s:caf de la marne",
+"DN-10487": "s:caf de la marne",
+"DN-10488": "s:caf de la marne",
+"DN-104956": "s:préfecture du rhône",
+"DN-10526": "s:dgfip",
+"DN-10532": "s:caf de maine-et-loire",
+"DN-105447": "s:préfecture du nord",
+"DN-10554": "s:caf de paris",
+"DN-10556": "s:caf de paris",
+"DN-10557": "s:caf de paris",
+"DN-10578": "s:caf de maine-et-loire",
+"DN-10582": "s:caf de la loire",
+"DN-10583": "s:caf de la loire",
+"DN-105853": "s:préfecture de la seine-saint-denis",
+"DN-105874": "s:préfecture de la seine-saint-denis",
+"DN-106480": "p:préfecture de la loire",
+"DN-107016": "p:préfecture du nord",
+"DN-107332": "p:préfecture des yvelines",
+"DN-107476": "p:préfecture du nord",
+"DN-107684": "p:préfecture du val-de-marne",
+"DN-107687": "p:préfecture du val-de-marne",
+"DN-107803": "s:préfecture de la seine-saint-denis",
+"DN-108917": "s:caf du morbihan",
+"DN-109569": "s:préfecture de la haute-garonne",
+"DN-10977": "s:caf de seine-maritime",
+"DN-10978": "s:caf de seine-maritime",
+"DN-109887": "p:préfecture de la manche",
+"DN-110153": "p:préfecture de la seine-saint-denis",
+"DN-110202": "s:cpam de loire atlantique",
+"DN-110847": "p:préfecture de la seine-saint-denis",
+"DN-110849": "p:préfecture de la seine-saint-denis",
+"DN-11163": "s:ministère des solidarités et de la santé",
+"DN-111651": "s:préfecture de la sarthe",
+"DN-111994": "p:préfecture de l'hérault",
+"DN-112585": "s:direction interministérielle du numérique (dinum)",
+"DN-112653": "s:préfecture de la seine-saint-denis",
+"DN-112662": "p:préfecture de la seine-saint-denis",
+"DN-114217": "s:préfecture de la moselle",
+"DN-114218": "s:préfecture de la moselle",
+"DN-114540": "s:préfecture de la moselle",
+"DN-114883": "s:préfecture du bas-rhin",
+"DN-115358": "p:préfecture du val-d'oise",
+"DN-115993": "s:préfecture de la moselle",
+"DN-116013": "p:préfecture du val-de-marne",
+"DN-116074": "s:direction interministérielle du numérique (dinum)",
+"DN-116308": "p:préfecture des pyrénées-orientales",
+"DN-116712": "p:préfecture des yvelines",
+"DN-116871": "p:préfecture du nord",
+"DN-117059": "s:préfecture de la seine-saint-denis",
+"DN-117116": "p:préfecture de la gironde",
+"DN-117692": "s:préfecture de la moselle",
+"DN-118106": "p:préfecture des bouches-du-rhône",
+"DN-118435": "p:préfecture du val-de-marne",
+"DN-118738": "s:carsat normandie",
+"DN-118824": "s:préfecture du val-de-marne",
+"DN-119086": "p:préfecture de l'essonne",
+"DN-11922": "s:caf du bas-rhin",
+"DN-120346": "s:caf du var",
+"DN-120609": "p:préfecture du var",
+"DN-121034": "p:préfecture du nord",
+"DN-12111": "s:caf de la drome",
+"DN-12112": "s:caf de la drome",
+"DN-12113": "s:caf de la drome",
+"DN-121130": "s:cpam de loire atlantique",
+"DN-121708": "s:préfecture du var",
+"DN-12183": "s:caf des landes",
+"DN-12184": "s:caf des landes",
+"DN-12185": "s:caf des landes",
+"DN-121887": "p:préfecture du var",
+"DN-122912": "s:préfecture des hauts-de-seine",
+"DN-12323": "s:caf de la gironde",
+"DN-12324": "s:caf de la gironde",
+"DN-12326": "s:caf de la gironde",
+"DN-123587": "p:préfecture du var",
+"DN-123968": "p:préfecture du var",
+"DN-124018": "p:préfecture du bas-rhin",
+"DN-124053": "s:ministère des solidarités et de la santé",
+"DN-124247": "s:préfecture des bouches-du-rhône",
+"DN-124570": "s:préfecture du gard",
+"DN-124745": "p:préfecture du var",
+"DN-124755": "s:préfecture du gard",
+"DN-124951": "p:préfecture des alpes-maritimes",
+"DN-125586": "s:préfecture du gard",
+"DN-125627": "p:préfecture du var",
+"DN-125633": "p:préfecture du var",
+"DN-125798": "p:préfecture de la loire",
+"DN-126208": "s:pass culture",
+"DN-12686": "s:caf de seine-maritime",
+"DN-127265": "s:préfecture de la haute-garonne",
+"DN-127273": "s:préfecture du calvados",
+"DN-127383": "s:préfecture de la seine-saint-denis",
+"DN-127748": "s:préfecture du val-d'oise",
+"DN-128029": "s:préfecture de l'oise",
+"DN-128392": "s:préfecture de la seine-saint-denis",
+"DN-128823": "p:préfecture des pyrénées-orientales",
+"DN-128854": "s:préfecture de la seine-saint-denis",
+"DN-129138": "s:préfecture de la seine-maritime",
+"DN-12942": "s:caf de l'oise",
+"DN-12943": "s:caf de l'oise",
+"DN-12944": "s:caf de l'oise",
+"DN-130340": "p:préfecture du nord",
+"DN-13037": "s:caf de la haute-garonne",
+"DN-13038": "s:caf de la haute-garonne",
+"DN-13039": "s:caf de la haute-garonne",
+"DN-130477": "s:carsat normandie",
+"DN-130488": "s:carsat normandie",
+"DN-130639": "p:préfecture du rhône",
+"DN-130640": "p:préfecture du rhône",
+"DN-130641": "p:préfecture du rhône",
+"DN-130671": "s:préfecture de la seine-saint-denis",
+"DN-130688": "p:préfecture du rhône",
+"DN-130855": "p:préfecture du bas-rhin",
+"DN-131028": "p:préfecture de la haute-garonne",
+"DN-131184": "s:préfecture de la loire",
+"DN-13157": "s:caf de l'yonne",
+"DN-13158": "s:caf de l'yonne",
+"DN-13159": "s:caf de l'yonne",
+"DN-13206": "s:caf de l'herault",
+"DN-13207": "s:caf de l'herault",
+"DN-13208": "s:caf de l'herault",
+"DN-13261": "s:caf du var",
+"DN-13262": "s:caf du var",
+"DN-13263": "s:caf du var",
+"DN-132724": "s:préfecture du val-de-marne",
+"DN-13313": "p:préfecture de l'essonne",
+"DN-133297": "p:préfecture des pyrénées-orientales",
+"DN-133383": "p:préfecture de la seine-saint-denis",
+"DN-133589": "p:préfecture de l'essonne",
+"DN-133667": "s:préfecture des yvelines",
+"DN-13372": "s:caf du val-de-marne",
+"DN-13373": "s:caf du val-de-marne",
+"DN-133733": "p:préfecture des yvelines",
+"DN-13374": "s:caf du val-de-marne",
+"DN-13375": "s:caf des cotes d'armor",
+"DN-13376": "s:caf des cotes d'armor",
+"DN-13377": "s:caf des cotes d'armor",
+"DN-13385": "s:caf de maine-et-loire",
+"DN-133932": "s:préfecture de la seine-maritime",
+"DN-133972": "p:préfecture des yvelines",
+"DN-134016": "p:préfecture des pyrénées-orientales",
+"DN-134067": "p:préfecture du var",
+"DN-13435": "s:caf de la somme",
+"DN-13436": "s:caf de la somme",
+"DN-13437": "s:caf de la somme",
+"DN-134718": "p:préfecture des yvelines",
+"DN-13473": "s:caf de meurthe et moselle",
+"DN-13474": "s:caf de meurthe et moselle",
+"DN-13475": "s:caf de meurthe et moselle",
+"DN-134847": "p:préfecture du val-de-marne",
+"DN-134896": "p:préfecture des bouches-du-rhône",
+"DN-134950": "p:préfecture de la gironde",
+"DN-134973": "p:préfecture des pyrénées-orientales",
+"DN-135146": "p:préfecture des alpes-maritimes",
+"DN-135227": "p:préfecture du val-de-marne",
+"DN-13583": "p:préfecture de l'isère",
+"DN-135982": "s:préfecture de la seine-maritime",
+"DN-136299": "p:préfecture du var",
+"DN-13636": "s:caf du loiret",
+"DN-13637": "s:caf du loiret",
+"DN-13638": "s:caf du loiret",
+"DN-136436": "p:préfecture du var",
+"DN-137742": "p:préfecture de la seine-saint-denis",
+"DN-137784": "p:préfecture du nord",
+"DN-138106": "p:préfecture des pyrénées-orientales",
+"DN-138178": "p:préfecture du var",
+"DN-138203": "p:préfecture du var",
+"DN-138269": "s:carsat normandie",
+"DN-138376": "s:ministère des solidarités et de la santé",
+"DN-138378": "p:préfecture du var",
+"DN-138412": "s:caf du var",
+"DN-138464": "s:préfecture de la loire",
+"DN-13896": "s:caf du finistere",
+"DN-13897": "s:caf du finistere",
+"DN-13898": "s:caf du finistere",
+"DN-139058": "p:préfecture de la loire",
+"DN-139116": "p:préfecture de l'essonne",
+"DN-139308": "s:préfecture des yvelines",
+"DN-139448": "p:préfecture de la loire",
+"DN-139505": "p:préfecture de la loire",
+"DN-13971": "s:caf des yvelines",
+"DN-13972": "s:caf des yvelines",
+"DN-13973": "s:caf des yvelines",
+"DN-140446": "s:préfecture des alpes-maritimes",
+"DN-140561": "p:préfecture du val-d'oise",
+"DN-141284": "p:préfecture du val-de-marne",
+"DN-141446": "p:préfecture de la loire",
+"DN-141447": "p:préfecture de la loire",
+"DN-141724": "p:préfecture du rhône",
+"DN-141929": "p:préfecture des alpes-maritimes",
+"DN-141962": "p:préfecture des alpes-maritimes",
+"DN-141964": "p:préfecture des alpes-maritimes",
+"DN-142067": "p:préfecture de la seine-saint-denis",
+"DN-142247": "p:préfecture de la loire",
+"DN-142575": "p:préfecture de la haute-garonne",
+"DN-142661": "p:préfecture de la haute-garonne",
+"DN-143379": "s:préfecture des yvelines",
+"DN-143393": "s:cpam lille douai",
+"DN-143402": "s:préfecture des yvelines",
+"DN-143406": "s:préfecture des yvelines",
+"DN-144015": "s:caf du var",
+"DN-14403": "s:caf de la manche",
+"DN-14406": "s:caf du vaucluse",
+"DN-14407": "s:caf du vaucluse",
+"DN-14408": "s:caf du vaucluse",
+"DN-14420": "s:caf du rhone",
+"DN-14422": "s:caf du rhone",
+"DN-14423": "s:caf du rhone",
+"DN-144241": "p:préfecture des yvelines",
+"DN-144382": "s:préfecture de la loire-atlantique",
+"DN-145457": "p:préfecture du val-d'oise",
+"DN-145460": "p:préfecture de l'essonne",
+"DN-145507": "p:préfecture des hauts-de-seine",
+"DN-145648": "p:préfecture de la loire",
+"DN-145873": "p:préfecture de la seine-saint-denis",
+"DN-145977": "p:préfecture de l'essonne",
+"DN-146252": "p:préfecture du nord",
+"DN-146292": "s:préfecture de la seine-maritime",
+"DN-14635": "s:caf de saone-et-loire",
+"DN-14636": "s:caf de saone-et-loire",
+"DN-14637": "s:caf de saone-et-loire",
+"DN-14644": "s:caf de la guadeloupe",
+"DN-146495": "p:préfecture de la haute-garonne",
+"DN-14697": "s:caf de la guadeloupe",
+"DN-147093": "p:préfecture du val-de-marne",
+"DN-147114": "s:préfecture de la loire-atlantique",
+"DN-147135": "p:préfecture de l'ille-et-vilaine",
+"DN-148488": "p:préfecture du val-de-marne",
+"DN-148789": "s:préfecture de la loire",
+"DN-148816": "s:préfecture de la loire",
+"DN-148819": "s:préfecture de la loire",
+"DN-149173": "p:préfecture du bas-rhin",
+"DN-149338": "s:ministère des solidarités et de la santé",
+"DN-14954": "s:caf de la manche",
+"DN-14969": "s:caf de l'ardeche",
+"DN-150300": "p:préfecture de l'hérault",
+"DN-15063": "s:caf de la sarthe",
+"DN-150806": "s:caf du var",
+"DN-152214": "p:préfecture des alpes-maritimes",
+"DN-152593": "p:préfecture de la loire",
+"DN-152941": "s:caf des alpes-maritimes",
+"DN-153548": "p:préfecture de la gironde",
+"DN-153608": "s:préfecture de la seine-saint-denis",
+"DN-153705": "s:préfecture de la seine-saint-denis",
+"DN-153765": "s:cpam lille douai",
+"DN-153795": "p:préfecture de la loire-atlantique",
+"DN-153877": "p:préfecture du var",
+"DN-15407": "s:caf de l'aveyron",
+"DN-154251": "p:préfecture de la loire-atlantique",
+"DN-15432": "s:caf de la loire",
+"DN-15465": "s:caf du gard",
+"DN-15466": "s:caf du gard",
+"DN-15467": "s:caf du gard",
+"DN-154738": "p:préfecture du var",
+"DN-15548": "s:caf de la sarthe",
+"DN-15549": "s:caf de la sarthe",
+"DN-155807": "p:préfecture du rhône",
+"DN-156115": "s:préfecture de la seine-saint-denis",
+"DN-156207": "s:préfecture de la seine-saint-denis",
+"DN-156211": "s:préfecture de la seine-saint-denis",
+"DN-157911": "s:préfecture des yvelines",
+"DN-15931": "s:caf des vosges",
+"DN-15932": "s:caf des vosges",
+"DN-15933": "s:caf des vosges",
+"DN-15938": "s:caf de la moselle",
+"DN-15939": "s:caf de la moselle",
+"DN-15944": "s:caf de la moselle",
+"DN-159602": "p:préfecture du nord",
+"DN-159785": "s:direction interministérielle du numérique (dinum)",
+"DN-159854": "p:préfecture de la gironde",
+"DN-159859": "p:préfecture de la gironde",
+"DN-160196": "p:préfecture des yvelines",
+"DN-160212": "s:ambassade de france au japon",
+"DN-160374": "p:préfecture du rhône",
+"DN-160379": "p:préfecture du rhône",
+"DN-160428": "p:préfecture du bas-rhin",
+"DN-160593": "s:ambassade de france au japon",
+"DN-160716": "p:préfecture des bouches-du-rhône",
+"DN-160842": "p:préfecture du var",
+"DN-160845": "p:préfecture du var",
+"DN-160958": "s:caf du var",
+"DN-16156": "s:caf du val d'oise",
+"DN-16157": "s:caf du val d'oise",
+"DN-16158": "s:caf du val d'oise",
+"DN-16168": "s:caf de l'aude",
+"DN-16169": "s:caf de l'aude",
+"DN-16170": "s:caf de l'aude",
+"DN-16171": "s:caf du cher",
+"DN-161733": "p:préfecture de la manche",
+"DN-16192": "s:caf du cher",
+"DN-16194": "s:caf du cher",
+"DN-16243": "s:caf du tarn",
+"DN-16244": "s:caf du tarn",
+"DN-16245": "s:caf du tarn",
+"DN-16356": "s:caf de l'eure",
+"DN-16359": "s:caf de l'eure",
+"DN-16361": "s:caf de l'eure",
+"DN-16681": "s:caf du doubs",
+"DN-16682": "s:caf du doubs",
+"DN-17157": "s:caf de la guadeloupe",
+"DN-17303": "s:caf du doubs",
+"DN-19776": "s:préfecture des pyrénées-orientales",
+"DN-21506": "s:caf du nord",
+"DN-21524": "s:caf du nord",
+"DN-21828": "s:préfecture du val-de-marne",
+"DN-21832": "s:préfecture du val-de-marne",
+"DN-21849": "p:préfecture du bas-rhin",
+"DN-22397": "s:préfecture du val-de-marne",
+"DN-22398": "s:préfecture du val-de-marne",
+"DN-22529": "s:caf du bas-rhin",
+"DN-22530": "s:caf du bas-rhin",
+"DN-23873": "s:caf du morbihan",
+"DN-23876": "s:caf du morbihan",
+"DN-23877": "s:caf du morbihan",
+"DN-23936": "p:préfecture du var",
+"DN-25514": "p:préfecture des bouches-du-rhône",
+"DN-26617": "s:préfecture de la seine-maritime",
+"DN-26776": "s:préfecture de la seine-maritime",
+"DN-26777": "s:préfecture de la seine-maritime",
+"DN-27079": "p:préfecture de la gironde",
+"DN-27159": "s:préfecture du val-de-marne",
+"DN-27181": "s:préfecture du val-de-marne",
+"DN-27188": "s:préfecture du val-de-marne",
+"DN-27389": "p:préfecture du nord",
+"DN-27629": "s:préfecture du val-de-marne",
+"DN-28291": "s:préfecture des alpes-maritimes",
+"DN-28824": "s:préfecture du val-de-marne",
+"DN-29092": "s:préfecture de la marne",
+"DN-29329": "s:préfecture du val-de-marne",
+"DN-29535": "s:préfecture de la seine-saint-denis",
+"DN-29633": "s:préfecture de la seine-saint-denis",
+"DN-29887": "s:préfecture de la seine-saint-denis",
+"DN-29914": "s:préfecture de la seine-maritime",
+"DN-29943": "s:préfecture de la seine-saint-denis",
+"DN-29957": "s:préfecture de la marne",
+"DN-30226": "s:préfecture du calvados",
+"DN-30377": "s:préfecture de la marne",
+"DN-31028": "s:préfecture du calvados",
+"DN-31062": "s:préfecture du calvados",
+"DN-31063": "s:préfecture du calvados",
+"DN-31289": "s:préfecture du calvados",
+"DN-31293": "s:préfecture du calvados",
+"DN-31540": "s:préfecture du calvados",
+"DN-31541": "s:préfecture du calvados",
+"DN-31543": "p:préfecture de l'essonne",
+"DN-31858": "s:préfecture de l'essonne",
+"DN-32159": "s:préfecture de la seine-saint-denis",
+"DN-32533": "s:préfecture du val-de-marne",
+"DN-32875": "s:préfecture du bas-rhin",
+"DN-33262": "s:préfecture du val-de-marne",
+"DN-33263": "s:préfecture du val-de-marne",
+"DN-33264": "s:préfecture du val-de-marne",
+"DN-33814": "p:préfecture de l'essonne",
+"DN-34620": "p:préfecture des pyrénées-orientales",
+"DN-35136": "s:préfecture de la seine-maritime",
+"DN-36340": "p:préfecture de la loire-atlantique",
+"DN-36504": "p:préfecture du var",
+"DN-36521": "p:préfecture de la haute-savoie",
+"DN-37551": "p:préfecture de l'essonne",
+"DN-37693": "p:préfecture de l'essonne",
+"DN-37990": "p:préfecture de l'essonne",
+"DN-38476": "p:préfecture du rhône",
+"DN-38513": "p:préfecture des pyrénées-orientales",
+"DN-38526": "p:préfecture du bas-rhin",
+"DN-41750": "p:préfecture du bas-rhin",
+"DN-41767": "p:préfecture de la manche",
+"DN-41794": "p:préfecture de l'essonne",
+"DN-42432": "p:préfecture de la gironde",
+"DN-42739": "p:préfecture de la seine-saint-denis",
+"DN-42902": "p:préfecture de l'essonne",
+"DN-44283": "p:préfecture de l'essonne",
+"DN-45862": "s:préfecture du rhône",
+"DN-45957": "p:préfecture du var",
+"DN-46781": "p:préfecture du val-de-marne",
+"DN-46935": "p:préfecture de la loire",
+"DN-48671": "s:préfecture de la gironde",
+"DN-51080": "s:cpam lille douai",
+"DN-52012": "p:préfecture du val-d'oise",
+"DN-52084": "s:caf de la somme",
+"DN-52667": "s:caf de la somme",
+"DN-52677": "s:caf de la somme",
+"DN-52687": "s:caf de la somme",
+"DN-53097": "s:préfecture des hauts-de-seine",
+"DN-53106": "s:préfecture des hauts-de-seine",
+"DN-53112": "s:préfecture des hauts-de-seine",
+"DN-53113": "s:préfecture des hauts-de-seine",
+"DN-53114": "s:préfecture des hauts-de-seine",
+"DN-53272": "p:préfecture du var",
+"DN-5362": "s:dgfip",
+"DN-53638": "p:préfecture de la seine-saint-denis",
+"DN-53768": "s:préfecture des hauts-de-seine",
+"DN-54052": "s:ministère des solidarités et de la santé",
+"DN-54392": "p:préfecture de la loire",
+"DN-54518": "p:préfecture du val-d'oise",
+"DN-5453": "p:préfecture du rhône",
+"DN-55067": "s:préfecture de la haute-garonne",
+"DN-55069": "s:préfecture des alpes-maritimes",
+"DN-55197": "p:préfecture de la gironde",
+"DN-55410": "s:préfecture de la haute-garonne",
+"DN-55588": "p:préfecture de l'hérault",
+"DN-5749": "p:préfecture du rhône",
+"DN-58033": "p:préfecture du nord",
+"DN-58036": "p:préfecture du nord",
+"DN-58039": "p:préfecture du nord",
+"DN-59543": "p:préfecture du var",
+"DN-60455": "s:ministère des solidarités et de la santé",
+"DN-60754": "s:cpam de loire atlantique",
+"DN-61083": "s:cpam de loire atlantique",
+"DN-61209": "p:préfecture des alpes-maritimes",
+"DN-61260": "s:cpam de loire atlantique",
+"DN-61262": "s:cpam de loire atlantique",
+"DN-61629": "p:préfecture de la loire-atlantique",
+"DN-62457": "s:préfecture des hauts-de-seine",
+"DN-62564": "s:cpam lille douai",
+"DN-62711": "p:préfecture des alpes-maritimes",
+"DN-62769": "p:préfecture de la seine-saint-denis",
+"DN-62779": "p:préfecture de la seine-saint-denis",
+"DN-62873": "s:préfecture du rhône",
+"DN-63420": "p:préfecture du puy-de-dôme",
+"DN-63586": "s:direction interministérielle du numérique (dinum)",
+"DN-64863": "p:préfecture des pyrénées-orientales",
+"DN-64872": "p:préfecture des pyrénées-orientales",
+"DN-65605": "p:préfecture de la manche",
+"DN-65702": "p:préfecture de l'essonne",
+"DN-66265": "s:ministère des solidarités et de la santé",
+"DN-67175": "p:préfecture de la seine-saint-denis",
+"DN-67176": "p:préfecture de la seine-saint-denis",
+"DN-67177": "p:préfecture de la seine-saint-denis",
+"DN-67525": "s:préfecture de la haute-garonne",
+"DN-68169": "p:préfecture de la seine-saint-denis",
+"DN-68170": "p:préfecture de la seine-saint-denis",
+"DN-68179": "p:préfecture de la loire",
+"DN-68463": "p:préfecture des bouches-du-rhône",
+"DN-68464": "p:préfecture des bouches-du-rhône",
+"DN-68566": "p:préfecture de la seine-saint-denis",
+"DN-68632": "p:préfecture de la manche",
+"DN-68654": "p:préfecture de la seine-saint-denis",
+"DN-69262": "p:préfecture des pyrénées-orientales",
+"DN-70007": "p:préfecture de la seine-saint-denis",
+"DN-7056": "s:préfecture du rhône",
+"DN-71117": "p:préfecture de la manche",
+"DN-71239": "p:préfecture des bouches-du-rhône",
+"DN-72190": "s:préfecture de la gironde",
+"DN-73172": "p:préfecture des bouches-du-rhône",
+"DN-73290": "p:préfecture des bouches-du-rhône",
+"DN-74206": "p:préfecture des yvelines",
+"DN-74335": "s:préfecture de la gironde",
+"DN-74367": "s:anct",
+"DN-74719": "s:préfecture du val-d'oise",
+"DN-74964": "s:préfecture de la marne",
+"DN-75293": "p:préfecture des bouches-du-rhône",
+"DN-75326": "p:préfecture des bouches-du-rhône",
+"DN-75840": "p:préfecture de la seine-saint-denis",
+"DN-76135": "s:pass culture",
+"DN-76442": "s:pass culture",
+"DN-78279": "p:préfecture du rhône",
+"DN-78516": "s:direction interministérielle du numérique (dinum)",
+"DN-79062": "p:préfecture de la seine-saint-denis",
+"DN-79261": "p:préfecture du rhône",
+"DN-79356": "p:préfecture de la seine-saint-denis",
+"DN-80067": "p:préfecture du bas-rhin",
+"DN-81184": "s:pass culture",
+"DN-81318": "p:préfecture de l'hérault",
+"DN-81901": "p:préfecture de la seine-saint-denis",
+"DN-82501": "p:préfecture de l'hérault",
+"DN-82581": "p:préfecture des bouches-du-rhône",
+"DN-82945": "p:préfecture de la seine-saint-denis",
+"DN-83453": "p:préfecture des bouches-du-rhône",
+"DN-83454": "p:préfecture des bouches-du-rhône",
+"DN-83839": "p:préfecture de la seine-saint-denis",
+"DN-84310": "p:préfecture des bouches-du-rhône",
+"DN-84416": "s:préfecture du rhône",
+"DN-8517": "p:préfecture des pyrénées-orientales",
+"DN-8518": "p:préfecture des pyrénées-orientales",
+"DN-8519": "p:préfecture des pyrénées-orientales",
+"DN-85300": "p:préfecture des pyrénées-orientales",
+"DN-85722": "p:préfecture de la seine-saint-denis",
+"DN-85820": "p:préfecture de la seine-saint-denis",
+"DN-85938": "s:préfecture du calvados",
+"DN-86077": "p:préfecture des yvelines",
+"DN-86353": "s:urssaf aquitaine",
+"DN-86387": "p:préfecture de l'essonne",
+"DN-86388": "p:préfecture de l'essonne",
+"DN-86427": "s:urssaf aquitaine",
+"DN-86428": "s:urssaf aquitaine",
+"DN-86430": "s:urssaf aquitaine",
+"DN-86432": "s:urssaf aquitaine",
+"DN-86468": "p:préfecture des yvelines",
+"DN-86792": "p:préfecture du rhône",
+"DN-86833": "p:préfecture de la loire-atlantique",
+"DN-86912": "p:préfecture de la seine-saint-denis",
+"DN-87125": "p:préfecture des bouches-du-rhône",
+"DN-87216": "s:ministère des solidarités et de la santé",
+"DN-87790": "p:préfecture de la manche",
+"DN-88001": "p:préfecture des bouches-du-rhône",
+"DN-88791": "p:préfecture des bouches-du-rhône",
+"DN-89160": "p:préfecture du nord",
+"DN-89549": "s:cnam",
+"DN-89550": "s:cnam",
+"DN-89697": "p:préfecture du nord",
+"DN-89840": "p:préfecture de la seine-saint-denis",
+"DN-89876": "p:préfecture de la seine-saint-denis",
+"DN-89879": "p:préfecture de la seine-saint-denis",
+"DN-90471": "s:préfecture du var",
+"DN-90584": "p:préfecture du val-de-marne",
+"DN-90944": "p:préfecture de la seine-saint-denis",
+"DN-91197": "p:préfecture de la seine-saint-denis",
+"DN-91276": "p:préfecture de la loire",
+"DN-92021": "s:direction interministérielle du numérique (dinum)",
+"DN-92192": "p:préfecture de la loire",
+"DN-93000": "s:caf du morbihan",
+"DN-93302": "p:préfecture des bouches-du-rhône",
+"DN-93345": "p:préfecture du bas-rhin",
+"DN-93501": "s:préfecture des hauts-de-seine",
+"DN-94224": "p:préfecture de la loire-atlantique",
+"DN-94394": "p:préfecture du rhône",
+"DN-9608": "s:caf d'ille-et-vilaine",
+"DN-9609": "s:caf d'ille-et-vilaine",
+"DN-9610": "s:caf d'ille-et-vilaine",
+"DN-96356": "s:préfecture de la seine-maritime",
+"DN-97130": "s:préfecture du rhône",
+"DN-97595": "p:préfecture de la seine-saint-denis",
+"DN-97596": "p:préfecture de la seine-saint-denis",
+"DN-98185": "p:préfecture du var",
+"DN-99919": "s:préfecture de la seine-saint-denis",
+"DN-99986": "p:préfecture de la seine-saint-denis",
+"SP-R1448": "d:demande d'allocation de soutien familial - aripa",
+"SP-R31528": "d:rechercher des offres d'emploi (france travail)",
+"SP-R41137": "ants:immatriculation",
+"SP-R42726": "d:demande de prime d'activité",
+"SP-R42946": "ants:passeport et carte d'identité",
+"SP-R42947": "ants:permis de conduire",
+"SP-R45084": "d:demander l'ouverture des droits à l'assurance maladie",
+"SP-R45443": "d:demande de permis de conduire après réussite à l'examen",
+"SP-R45668": "ants:passeport et carte d'identité",
+"SP-R47917": "ants:immatriculation",
+"SP-R48603": "ants:immatriculation",
+"SP-R48607": "ants:immatriculation",
+"SP-R49166": "ants:immatriculation",
+"SP-R49186": "ants:permis de conduire",
+"SP-R49257": "ants:immatriculation",
+"SP-R49258": "ants:immatriculation",
+"SP-R49259": "ants:immatriculation",
+"SP-R49260": "ants:immatriculation",
+"SP-R49261": "ants:immatriculation",
+"SP-R49263": "ants:immatriculation",
+"SP-R49264": "ants:immatriculation",
+"SP-R49266": "ants:immatriculation",
+"SP-R49273": "ants:immatriculation",
+"SP-R49276": "ants:permis de conduire",
+"SP-R49279": "ants:immatriculation",
+"SP-R49287": "ants:immatriculation",
+"SP-R49289": "ants:immatriculation",
+"SP-R49291": "ants:immatriculation",
+"SP-R49299": "ants:permis de conduire",
+"SP-R49386": "ants:immatriculation",
+"SP-R49813": "d:demander une carte vitale",
+"SP-R49830": "d:attestation de paiement d'indemnités journalières",
+"SP-R50828": "ants:permis de conduire",
+"SP-R51109": "ants:permis de conduire",
+"SP-R52141": "ants:permis de conduire",
+"SP-R52684": "anef",
+"SP-R55669": "ants:permis de conduire",
+"SP-R56736": "ants:immatriculation",
+"SP-R56960": "ants:permis de conduire",
+"SP-R57629": "anef",
+"SP-R58908": "anef",
+"SP-R58939": "d:etablissement d'une procuration de vote (maprocuration)",
+"SP-R59398": "anef",
+"SP-R59426": "anef",
+"SP-R59785": "d:inscription en ligne à l'examen du permis de conduire",
+"SP-R60692": "d:mon espace santé",
+"SP-R60781": "anef",
+"SP-R60835": "anef",
+"SP-R62483": "ants:passeport et carte d'identité",
+"SP-R62484": "ants:passeport et carte d'identité",
+"SP-R62504": "anef",
+"SP-R63504": "ants:permis de conduire",
+"SP-R63568": "ants:permis de conduire",
+"SP-R64360": "anef",
+"SP-R64681": "anef",
+"SP-R65024": "anef",
+"SP-R65232": "ants:permis de conduire",
+"SP-R65534": "anef",
+"SP-R67053": "d:signalconso",
+"SP-R67336": "ants:permis de conduire",
+"SP-R67351": "ants:permis de conduire",
+"SP-R67352": "ants:permis de conduire",
+"SP-R67361": "ants:permis de conduire",
+"SP-R70560": "ants:immatriculation",
+"SP-R70562": "ants:immatriculation",
+"SP-R72578": "ants:immatriculation",
+"SP-R78702": "ants:permis de conduire"
+}
+}

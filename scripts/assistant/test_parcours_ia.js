@@ -16,6 +16,8 @@
 //   P8 à P11 France services (consigne du 1er décembre 2026) : version avec assistant, département seul → invitation à dire sa
 //      commune dans la question ; commune dans la question (démarche locale en ligne, démarche nationale) → France services dans
 //      « Où aller » et liens « Voir sur la carte » en #d=…&c=… ; page FORM sans commune → invitation, un seul champ code postal.
+//   P12 extraits Services Publics+ (consigne du 3 décembre 2026) : fiche DN-112653 (Raincy), repli fermé sous la vigilance, portée
+//      « préfecture de la Seine-Saint-Denis », 44 px au moins ; un clic l'ouvre.
 // Chrome : variable CHROME, sinon l'emplacement habituel (macOS) ou google-chrome / chromium dans le PATH. Node 22 ou plus
 // (WebSocket intégré).
 "use strict";
@@ -130,7 +132,22 @@ const ETAT = `JSON.stringify({ origine: window.ORIGINE_RESULTATS, reponse: !docu
   f = JSON.parse(await X.ev(FSA));
   verifie("P11 page FORM sans commune : invitation à saisir son code postal (France services sur la carte et dans la liste), un seul champ code postal sur la page",
     /Indiquez votre code postal pour voir les France services les plus proches/.test(f.texte) && f.cp === 1, JSON.stringify(f).slice(0, 300));
-  const exX = X.exceptions.slice(); X.fin(); exV.push(...exW, ...exX);
+  const exX = X.exceptions.slice(); X.fin();
+  // P12 extraits Services Publics+ (consigne du 3 décembre 2026) : fiche du Raincy (DN-112653, lien profond), « ? » ouvert,
+  // repli « Voir … retours récents » fermé, portée « préfecture de la Seine-Saint-Denis » ; un clic l'ouvre.
+  const Y = await session(serveur.address().port, url + "#d=DN-112653", false, false);
+  const RS = `(()=>{ const q=[...document.querySelectorAll(".symb-q")].find((b)=>{ const d=document.getElementById(b.getAttribute("aria-controls")); return d&&d.querySelector(".retours-spp"); });
+    if (!q) return JSON.stringify({ repli: false }); if (q.getAttribute("aria-expanded")!=="true") q.click();
+    const d=document.getElementById(q.getAttribute("aria-controls")).querySelector(".retours-spp"), p=d.querySelector(".retours-portee");
+    return JSON.stringify({ repli: true, ouvert: d.open, libelle: d.querySelector("summary").innerText.trim(), portee: p.textContent.trim(), visible: p.checkVisibility(),
+      extraits: d.querySelectorAll("blockquote").length, hauteur: Math.round(d.querySelector("summary").getBoundingClientRect().height) }); })()`;
+  let y = {}; for (let i = 0; i < 20 && !y.repli; i++) { await att(500); y = JSON.parse(await Y.ev(RS)); }
+  verifie("P12a fiche DN-112653 (Raincy) : repli « Voir … retours récents » sous la vigilance, fermé, portée « préfecture de la Seine-Saint-Denis », 44 px au moins",
+    y.repli && !y.ouvert && /^Voir (un|deux|trois) retours? récents?$/.test(y.libelle) && /préfecture de la Seine-Saint-Denis/.test(y.portee) && !y.visible && y.hauteur >= 44, JSON.stringify(y));
+  await Y.ev(`document.querySelector(".symb-det:not([hidden]) .retours-spp summary").click()`); await att(300);
+  y = JSON.parse(await Y.ev(RS));
+  verifie("P12b un clic ouvre le repli : portée visible et 1 à 3 extraits", y.ouvert && y.visible && y.extraits >= 1 && y.extraits <= 3, JSON.stringify(y));
+  const exY = Y.exceptions.slice(); Y.fin(); exV.push(...exW, ...exX, ...exY);
   verifie("P5 aucune exception JavaScript", !exA.length && !exN.length && !exV.length, [...exA, ...exN, ...exV].join(" | "));
   serveur.close();
   console.log(echecs ? `${echecs} échec(s).` : "Parcours assistant ↔ recherche simple : tous les tests passent.");

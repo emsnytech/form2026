@@ -15,13 +15,18 @@ Règles vraies quelles que soient les données du jour, une phrase par ligne :
   asymétriques (décision de l'éditeur du 1er décembre 2026) : alerte à 2 % dans les deux sens, blocage à 5 % pour une baisse
   nette et à 10 % pour une hausse nette (comme les ajouts de compare_maj.py, qui borne séparément retraits et ajouts) ;
 - France services (france_services.json) : lat, lon, code postal à 5 chiffres, code INSEE ; sinon alerte ;
-- cas témoins (donnees/assistant/cas_temoins.json) : champs clés de chaque cas, avec la raison du choix.
+- cas témoins (donnees/assistant/cas_temoins.json) : champs clés de chaque cas, avec la raison du choix ;
+- extraits Services Publics+ (retours_spp.json, consigne du 3 décembre 2026) : aucun texte que le filtre de qualite.py
+  écarterait (courriel, adresse web, suite de 6 chiffres, civilité suivie d'un nom, terme des listes fermées…) ; trois extraits
+  au plus par cible, plus récents d'abord ; 280 caractères au plus (plus la marque de troncature) ; chaque cible sert une
+  fiche qui affiche une vigilance ; cas faux du filtre (courriel, numéro, nom, terme sensible écartés ; texte long propre gardé) ;
+  l'export de Services Publics+ (pseudonymes, textes complets) n'est jamais suivi par git.
 
 Sortie : « OK », « ALERTE » (n'échoue pas) ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. Lancé par maj.py
 (étage contrôles) et en CI (controle-fiches.yml). Les sélections de l'accueil sont contrôlées par test_selections.py, qui
 réutilise lire_avant().
 """
-import argparse, glob, json, re, subprocess, sys
+import argparse, glob, importlib.util, json, re, subprocess, sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -72,9 +77,54 @@ def contacts_dn():
     return ids
 
 
+# Textes faux du filtre (inventés pour le test, aucun retour réel) : chacun doit être écarté par texte_publiable().
+FAUX_FILTRE = [("courriel", "Personne ne répond, j'ai écrit plusieurs fois à contact.usager" + "@" + "exemple.bzh sans aucune réponse depuis des semaines."),   # adresse coupée : contrôle des contacts
+               ("numéro", "Mon dossier 1234567 est bloqué depuis des mois et personne ne peut me dire où en est la demande, c'est usant."),
+               ("nom", "Le conseiller Jean Dupontel m'a raccroché au nez deux fois de suite, impossible d'avoir une explication claire."),
+               ("terme sensible", "Je suis en arrêt pour maladie et je n'arrive pas à faire valoir mes droits, aucune explication sur le dossier.")]
+PROPRE_LONG = ("Depuis plusieurs mois j'attends une réponse à ma demande déposée en ligne. Le site indique que le dossier est en cours "
+               "d'instruction mais aucun délai n'est donné et les relances restent sans effet. ") * 8   # ~1 600 caractères, rien d'interdit
+
+
+def extraits_spp(a, par_id):
+    """Extraits de retours Services Publics+ (retours_spp.json) et filtre de qualite.py (texte_publiable, motif_ecart)."""
+    sys.path.insert(0, str(Path(__file__).parent))
+    spec = importlib.util.spec_from_file_location("qualite_teste", a.qualite); Q = importlib.util.module_from_spec(spec); spec.loader.exec_module(Q)
+    Q.D = RACINE / "donnees"
+    ecartes = [nom for nom, t in FAUX_FILTRE if Q.texte_publiable(t) is None]
+    verifie("R1 le filtre écarte un texte avec courriel, numéro, nom de personne ou terme sensible (cas faux inventés)", len(ecartes) == len(FAUX_FILTRE),
+            "gardé : " + ", ".join(n for n, _ in FAUX_FILTRE if n not in ecartes))
+    g = Q.texte_publiable(PROPRE_LONG)
+    verifie(f"R2 volume : un texte long ({len(PROPRE_LONG)} caractères) sans information interdite passe, tronqué à 280 caractères au mot près",
+            bool(g) and len(g.rstrip("…")) <= 280 and g.endswith("…"), f"rendu : {g!r}"[:200])
+    p = Path(a.retours)
+    if not p.exists():
+        dit("ÉCHEC", f"R3 {p.name} absent : les vigilances n'ont plus d'extraits (relancer qualite.py puis build_index.py)"); return
+    R = json.loads(p.read_text(encoding="utf-8")); C, F = R.get("cibles", {}), R.get("fiches", {})
+    sales = [(k, Q.motif_ecart(e["texte"])) for k, v in C.items() for e in v.get("extraits", []) if Q.motif_ecart(e["texte"])]
+    verifie("R3 aucun extrait que le filtre écarterait (courriel, adresse web, 6 chiffres, civilité, nom, terme des listes fermées)", not sales,
+            " ; ".join(f"{k} : {m}" for k, m in sales[:5]))
+    trop = [k for k, v in C.items() if len(v.get("extraits", [])) > Q.EXTRAITS_MAX]
+    verifie(f"R4 au plus {Q.EXTRAITS_MAX} extraits par cible", not trop, ", ".join(f"{k} ({len(C[k]['extraits'])})" for k in trop[:5]))
+    desordre = [k for k, v in C.items() if [e["date"] for e in v.get("extraits", [])] != sorted((e["date"] for e in v.get("extraits", [])), reverse=True)]
+    verifie("R5 extraits du plus récent au plus ancien", not desordre, ", ".join(desordre[:5]))
+    longs = [k for k, v in C.items() for e in v.get("extraits", []) if len(e["texte"].rstrip("…")) > Q.TEXTE_COUPE]
+    verifie(f"R6 chaque extrait fait au plus {Q.TEXTE_COUPE} caractères, plus la marque de troncature", not longs, ", ".join(longs[:5]))
+    vig = lambda r: bool(r and r.get("spp") and r["spp"][0] >= 20 and r["spp"][2])
+    sans_vig = [i for i in F if not vig(par_id.get(i))]
+    orph = [k for k in C if k not in set(F.values())]; manque = [i for i, k in F.items() if k not in C]
+    verifie("R7 chaque cible sert au moins une fiche de l'index qui affiche une vigilance", not (sans_vig or orph or manque),
+            "; ".join(x for x in (f"fiches sans vigilance : {', '.join(sans_vig[:5])}" if sans_vig else "",
+                                  f"cibles sans fiche : {', '.join(orph[:5])}" if orph else "", f"fiches sans cible : {', '.join(manque[:5])}" if manque else "") if x))
+    suivis = subprocess.run(["git", "ls-files"], cwd=RACINE, capture_output=True, text=True).stdout.splitlines()
+    exp = [f for f in suivis if "qualite_spp/" in f or re.search(r"export-experiences", f)]
+    verifie("R8 l'export de Services Publics+ (pseudonymes, textes complets) n'est pas suivi par git", not exp, ", ".join(exp[:5]))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ref", default="origin/main"); ap.add_argument("--avant"); ap.add_argument("--index", default=str(D / "index.json"))
+    ap.add_argument("--retours", default=str(D / "retours_spp.json")); ap.add_argument("--qualite", default=str(Path(__file__).with_name("qualite.py")))
     a = ap.parse_args()
     ix = json.loads(Path(a.index).read_text(encoding="utf-8")); par_id = {r["id"]: r for r in ix}
     avant = lire_avant("index.json", a.avant, a.ref)
@@ -139,6 +189,8 @@ def main():
                 if lignes and not any(c["id"] in x.get("ids", []) for x in lignes): ecarts.append(f"n'est plus regroupée avec {at['variante_de']}")
         titre = nom_dem(r) if r else c["id"]
         verifie(f"T {titre} ({c['particularite']})", not ecarts, "; ".join(ecarts) + f". Pourquoi ce cas : {c['pourquoi']}")
+
+    extraits_spp(a, par_id)
 
     print(f"\nDonnées de l'index : {compte['OK']} règle(s) passée(s), {compte['ALERTE']} alerte(s), {compte['ÉCHEC']} échec(s).")
     sys.exit(1 if compte["ÉCHEC"] else 0)

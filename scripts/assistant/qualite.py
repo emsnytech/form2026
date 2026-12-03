@@ -6,7 +6,9 @@ Sources (données ouvertes, licence ouverte 2.0) :
     Handicap », « Taux audit RGAA »), FranceConnect, « Dites-le-nous une fois », adresse de la démarche ;
   - Services Publics + (DITP), « Liste des expériences partagées par les usagers » (export-experiences.csv) : seulement des
     comptes, par démarche nommée (« Démarches modérées », nomenclature de l'Observatoire) et par structure (« Intitulé
-    structure 1 à 3 »), sur les deux années avant la date du fichier. Aucun texte, aucun pseudonyme n'est lu ni écrit ;
+    structure 1 à 3 »), sur les deux années avant la date du fichier. Les comptes ne lisent aucun texte ; aucun pseudonyme
+    n'est lu ni écrit. Seule exception : les extraits de retours_spp.json (consigne du 3 décembre 2026), lus dans la colonne
+    « Description », filtrés par texte_publiable() et limités à trois par cible affichée ;
 
 Motifs de vigilance : les critères structurés que l'usager coche lui-même dans Services Publics +, comptés parmi les retours
 négatifs. Trois critères ont un symbole : Réactivité (délais), Relation (joignabilité), Information/Explication (explications).
@@ -321,8 +323,9 @@ ANEF = "administration-etrangers-en-france.interieur.gouv.fr"
 PART_FORTE = 0.5                           # part des retours d'une préfecture sur les étrangers jugée forte
 
 
-def lire_lignes_spp(chemin, debut=""):
-    """Une ligne par retour : date, ressenti, critères cochés, démarches nommées, structures, typologies, tags. Aucun texte."""
+def lire_lignes_spp(chemin, debut="", texte=False):
+    """Une ligne par retour : date, ressenti, critères cochés, démarches nommées, structures, typologies, tags. Aucun texte, sauf
+    texte=True (extraits) : la description, avec la date d'écriture et le rang de l'expérience pour l'ordre, gardés en mémoire."""
     csv.field_size_limit(10 ** 9)
     with open(chemin, encoding="utf-8-sig", newline="") as f:
         r = csv.reader(f, delimiter=";"); h = [x.strip() for x in next(r)]; col = {k: i for i, k in enumerate(h)}
@@ -337,7 +340,9 @@ def lire_lignes_spp(chemin, debut=""):
                    "dm": dm, "dms": [x.strip() for x in re.split(r", (?=[A-ZÉÈÀÂ])", dm) if x.strip()],
                    "st": list(dict.fromkeys(x for x in (row[i].strip() for i in i_st) if x and x != "Hors-structures")),
                    "ty": {row[i].strip() for i in i_ty} - {""},
-                   "tags": {t.strip() for t in row[col["Tags Métiers"]].split(",") if t.strip()}}
+                   "tags": {t.strip() for t in row[col["Tags Métiers"]].split(",") if t.strip()},
+                   **({"texte": row[col["Description"]], "ordre": (row[col["Date de publication"]][:10], row[col["Écrit le"]][:10],
+                       int(row[col["ID expérience"]]) if row[col["ID expérience"]].isdigit() else 0)} if texte else {})}
 
 
 def agreger(lignes):
@@ -397,6 +402,188 @@ def cibles_spp(chemin, obs_par_nom, debut):
             "anef": {"adresse": ANEF, "definition": "typologie « ANEF » ou tag métier « Titre de séjour »", **sans(agreger([x for x in L if est_anef(x)]))},
             "prefectures_sans_etrangers": {k: {"nom": nom, **sans(agreger(xs))} for (k, nom), xs in sorted(pref.items())},
             "titres_etrangers": DN_ETR_MOTS}
+
+
+# ---------- Extraits de retours sous les vigilances (consigne du 3 décembre 2026) : retours_spp.json.
+# Pour chaque cible qui a une vigilance (mêmes cibles, mêmes seuils que les comptes), les trois retours négatifs les plus récents
+# qui cochent un des critères affichés et dont la description passe texte_publiable(). Choix par règle, sans relecture : le jeu
+# est déjà anonymisé et modéré par la DITP, ce filtre est une deuxième couche, sans prétention d'exhaustivité. Échec par défaut :
+# un texte douteux est écarté, jamais corrigé. build_index.py garde ensuite les seules cibles affichées et la fiche → cible.
+EXTRAITS_MAX, TEXTE_MIN, TEXTE_BORNE, TEXTE_COUPE = 3, 40, 3000, 280
+JEU_SPP = "https://www.data.gouv.fr/datasets/64c062e02590f67d0f9f7201"
+LICENCE_SPP = "Licence Ouverte / Open Licence 2.0 (Etalab)"
+MENTION_SPP = "Extraits de retours publiés sur Services Publics+ (DITP), échantillon spontané, non représentatif"
+MAJ = "A-ZÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸ"; MIN = "a-zàâäçéèêëîïôöùûüÿœæ"
+# Noms d'organismes qui contiennent un terme de la liste santé : retirés avant le contrôle (« assurance maladie »).
+ORGANISMES_SANTE = re.compile(r"assurance[- ]maladie|mon espace sant[ée]|minist[èe]re[^.;]{0,60}sant[ée]|agence r[ée]gionale de sant[ée]|\bars\b", re.I)
+TERMES = {   # listes fermées : un mot de la liste écarte le texte
+    "santé": r"maladies?|malades?|cancers?|tumeurs?|handicap\w*|invalidit[ée]s?|enceinte|grossesses?|accouch\w*|hospitalis\w*|h[ôo]pita(?:l|ux)|"
+             r"psychiatr\w*|psychologi\w*|d[ée]pressi\w*|suicid\w*|vih|sida|chimioth[ée]rapies?|diab[èe]t\w*|chirurgi\w*|op[ée]r[ée]e?s? du|"
+             r"m[ée]dicaments?|m[ée]dica(?:l|le|les|ux)|m[ée]decins?|traitements? m[ée]dica\w*|sant[ée]|aah|mdph|ald|affection de longue dur[ée]e|autis\w*|alzheimer|covid|"
+             r"burn[- ]?out|arr[êe]ts? (?:de travail|maladie)|soins|th[ée]rapi\w*|addict\w*|accidents? (?:du|de) travail|bless[ée]\w*|fractur\w*|"
+             r"(?:pied|jambe|bras|main|poignet|genou|cheville|dos)s? cass[ée]e?s?",
+    "religion": r"religi\w*|musulman\w*|chr[ée]tien\w*|catholiques?|protestant\w*|juifs?|juives?|juda[ïi]\w*|islam\w*|mosqu[ée]es?|[ée]glises?|"
+                r"synagogues?|voilée?s?|imams?|pr[êe]tres?|rabbins?",
+    "origine": r"origines?|ethni\w*|races?|racis\w*|couleur de peau|nationalit[ée]s?|permis (?:de conduire )?[ée]trangers?|[ée]change de permis",
+    "orientation": r"homosexu\w*|gays?|lesbiennes?|bisexu\w*|transgenres?|orientation sexuelle|lgbt\w*",
+    "séjour (condition détaillée)": r"sans[- ]papiers|irr[ée]guli[èe]re?s?|oqtf|obligation de quitter|r[ée]fugi[ée]e?s?|asile|protection subsidiaire|"
+                                     r"apatrides?|r[ée]tention|expuls\w*|r[ée]gularis\w*|admission exceptionnelle|regroupement familial|r[ée]unification familiale|"
+                                     r"changement de statut|passeport talent|carte de r[ée]sident\w*|vie priv[ée]e et familiale|r[ée]c[ée]piss[ée]s?|apr|"
+                                     r"autorisation provisoire de s[ée]jour|demandeurs? d.asile|dcem|document de circulation|pluriannuel\w*|naturalis\w*|conjoints? de fran[çc]ais\w*|en qualit[ée] de|visas?|"
+                                     r"(?:carte|titre)s? de s[ée]jour (?:de )?(?:\d+|dix|cinq|quatre|deux) ans|[ée]tudiante?s?(?=.*s[ée]jour)|s[ée]jour(?=.*[ée]tudiante?s?)|(?:titre|carte|s[ée]jour)s? (?:de s[ée]jour )?(?:[ée]tudiants?|salari[ée]e?s?|travailleurs?|visiteurs?|conjoints?|parents? d.enfants?)",
+    "justice": r"casiers?|condamn\w*|prisons?|d[ée]tenue?s?|incarc[ée]r\w*|garde [àa] vue|proc[èe]s|tribuna(?:l|ux)|avocats?|juges?|plaintes?|"
+               r"p[ée]nal\w*|d[ée]lits?|crimes?|criminel\w*|suspension de (?:mon |son |ce |du )?permis|retraits? de points?|pertes? de points?|"
+               r"annulation de (?:mon |son |du )?permis|infractions?|amendes? (?:forfaitaire|major[ée]e)s?|suspendue?s?|suspensions?|invalid[ée]e?s?|"
+               r"points? (?:de|du) permis|totalit[ée] de (?:mes|ses) points",
+    "injure ou menace": r"connards?|connasses?|salauds?|salopes?|encul[ée]\w*|putains?|merdes?|merdiques?|bordels?|abrutis?|cr[ée]tins?|"
+                        r"imb[ée]ciles?|d[ée]biles?|idiots?|tuer|crever|buter|menac\w*|br[ûu]ler|d[ée]truire|violence\w*",
+}
+TERMES_RX = {k: re.compile(r"(?<![\w-])(?:%s)(?![\w-])" % v, re.I) for k, v in TERMES.items()}
+REGLES_TEXTE = [   # (règle, motif) ; dans cet ordre, la première qui répond donne le motif d'écart compté
+    ("courriel", re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")),
+    ("adresse web", re.compile(r"https?://|www\.|\b[\w-]+\.(?:fr|com|org|net|gouv|eu|info|io)\b", re.I)),
+    ("téléphone", re.compile(r"(?:\+33\s?|\b0)[1-9](?:[\s.-]?\d{2}){4}\b")),
+    ("IBAN", re.compile(r"\bFR\s?\d{2}(?:\s?[0-9A-Z]{4}){2,}", re.I)),
+    ("suite de 6 chiffres ou plus", re.compile(r"\d(?:[ .-]?\d){5,}")),
+    ("civilité suivie d'un nom", re.compile(r"(?<![\w])(?:M\.|Mr\.?|(?i:mme|mlle|madame|monsieur|mademoiselle|ma[îi]tre|docteur)|Me|Dr\.?)\s+[%s]" % MAJ)),
+]
+MOT_CAP = r"(?:[%s][%s]+|[%s]{2,})" % (MAJ, MIN, MAJ)
+PAIRE_CAP = re.compile(r"(?=(?<![\w'’-])(%s)[ \t]+(%s)(?![\w'’-]))" % (MOT_CAP, MOT_CAP))
+# Mots capitalisés admis côte à côte : organismes et sigles courants des retours ; lieux : noms de communes (communes.json) et de
+# départements (NOMS_DEPARTEMENTS de moteur.js), mot seul ou paire de mots consécutifs d'un même nom.
+ORGANISMES_MOTS = set("""préfecture prefecture sous-préfecture caf cpam cnam ants anef france travail services service public publics
+pôle emploi urssaf msa dgfip impôts impots ofii ameli carsat cnav mairie état etat république republique titres titre séjour sejour
+carte vitale grise identité permis conduire passeport passeports la poste anct dinum agence nationale caisse allocations familiales
+primaire assurance retraite trésor tresor public finances ministère ministere intérieur interieur justice""".split())
+_LIEUX = None
+
+
+def _sans_accents(s):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn").casefold()
+
+
+def lieux_connus():
+    """(mots seuls, paires) des noms de communes et de départements, sans accents ni casse."""
+    global _LIEUX
+    if _LIEUX is None:
+        noms = [c[1] for c in json.loads((D / "assistant" / "communes.json").read_text(encoding="utf-8"))["communes"]]
+        mj = (D.parent / "scripts" / "assistant" / "moteur.js").read_text(encoding="utf-8")
+        noms += re.search(r'NOMS_DEPARTEMENTS = new Set\("([^"]+)"', mj).group(1).split("|")
+        seuls, paires = set(), set()
+        for n in noms:
+            m = [w for w in re.split(r"[\s'’-]+", _sans_accents(n)) if w]
+            if len(m) == 1: seuls.add(m[0])
+            paires |= {(a, b) for a, b in zip(m, m[1:])}
+        _LIEUX = (seuls | {_sans_accents(w) for w in ORGANISMES_MOTS}, paires)
+    return _LIEUX
+
+
+def motif_ecart(texte):
+    """Règle qui écarte le texte (la première, dans l'ordre de la consigne), ou None s'il est publiable."""
+    t = " ".join((texte or "").split())
+    if len(t) < TEXTE_MIN: return "moins de 40 caractères"
+    if len(t) > TEXTE_BORNE: return "plus de 3 000 caractères (borne de sécurité)"
+    for nom, rx in REGLES_TEXTE:
+        if rx.search(t): return nom
+    seuls, paires = lieux_connus()
+    for m in PAIRE_CAP.finditer(t):
+        a, b = _sans_accents(m.group(1)), _sans_accents(m.group(2))
+        if m.group(1).isupper() and m.group(2).isupper(): continue      # deux sigles, ou texte en capitales
+        if not ((a in seuls and b in seuls) or (a, b) in paires): return "deux mots capitalisés (nom de personne possible)"
+    u = ORGANISMES_SANTE.sub(" ", t)
+    for nom, rx in TERMES_RX.items():
+        if rx.search(u): return f"terme : {nom}"
+    return None
+
+
+EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]")
+
+
+def texte_publiable(texte):
+    """Texte nettoyé (espaces) et tronqué à 280 caractères au mot près, avec « … », ou None si une règle l'écarte."""
+    if motif_ecart(texte): return None
+    t = " ".join(EMOJI.sub("", texte).split())   # émoticônes retirées : le texte seul
+    if len(t) <= TEXTE_COUPE: return t
+    coupe = t[:TEXTE_COUPE - 1]; coupe = coupe[:coupe.rfind(" ")] if " " in coupe else coupe
+    return coupe.rstrip(" ,;:.-–—(«\"'") + "…"
+
+
+DOMAINE_DE = {"immatriculation": "ANTS (immatriculation)", "permis de conduire": "ANTS (permis de conduire)",
+              "passeport et carte d'identité": "ANTS (passeports et cartes d'identité)"}
+PERIODE_PHRASE = "Retours négatifs des deux dernières années."
+# Nom d'une structure dans la phrase de portée : premier mot connu → article et casse (« Préfecture de la Seine-Saint-Denis » →
+# « la préfecture de la Seine-Saint-Denis », « CNAM » → « la CNAM ») ; premier mot inconnu → le nom entre guillemets, sans
+# article deviné. Règle générale sur le premier mot, jamais une liste de structures.
+ARTICLES = {"préfecture": "la préfecture", "sous-préfecture": "la sous-préfecture", "ambassade": "l'ambassade", "consulat": "le consulat",
+            "direction": "la direction", "ministère": "le ministère", "caisse": "la caisse", "agence": "l'agence", "mairie": "la mairie",
+            "caf": "la CAF", "cpam": "la CPAM", "cnam": "la CNAM", "dgfip": "la DGFiP", "carsat": "la Carsat", "anct": "l'ANCT", "msa": "la MSA",
+            "urssaf": "l'Urssaf", "pass": "le pass", "france": "", "office": "l'office", "centre": "le centre", "service": "le service", "tribunal": "le tribunal"}
+
+
+def nom_dans_phrase(nom):
+    m = re.match(r"([^\s]+)(.*)", nom.strip()); premier = m.group(1).casefold()
+    if premier in ARTICLES:
+        a = ARTICLES[premier]
+        return (a + m.group(2)) if a else nom.strip()
+    return f"« {nom.strip()} »"
+
+
+def portee_phrase(sur, perimetre=""):
+    return f"Retours sur {sur}{perimetre}. {PERIODE_PHRASE}"
+
+
+def retours_spp(chemin, obs_par_nom, debut, spp, cibles):
+    """Cibles qui ont une vigilance → portée en toutes lettres, extraits (trois au plus), comptes par règle. Rien d'autre du retour
+    n'est gardé : ni pseudonyme, ni identifiant, ni jour."""
+    L = list(lire_lignes_spp(chemin, debut, texte=True))
+    par_dm, par_st = collections.defaultdict(list), collections.defaultdict(list)
+    for x in L:
+        par_dm[cle(x["dm"])].append(x)
+        for s in x["st"]: par_st[cle(s)].append(x)
+    groupes = {}
+    for k, v in spp["demarche"].items():
+        if v["motifs"]: groupes["d:" + k] = (portee_phrase(f"« {v['nom']} »"), par_dm[k], v["motifs"])
+    for k, v in spp["structure"].items():
+        if v["motifs"]: groupes["s:" + k] = (portee_phrase(nom_dans_phrase(v["nom"]), ", toutes démarches confondues"), par_st[k], v["motifs"])
+    for k, v in cibles["prefectures_sans_etrangers"].items():
+        if v["n"] >= SEUIL_RETOURS and v["motifs"]:
+            groupes["p:" + k] = (portee_phrase(nom_dans_phrase(v["nom"]), ", toutes démarches confondues sauf celles des étrangers"),
+                                 [x for x in par_st[k] if not est_etranger(x)], v["motifs"])
+    _, _, par_dom, _ = ants_par_domaine(L, obs_par_nom)
+    for a in cibles["ants"]:
+        if a["n"] >= SEUIL_RETOURS and a["motifs"]:
+            groupes["ants:" + a["domaine"]] = (portee_phrase("le domaine " + DOMAINE_DE.get(a["domaine"], f"ANTS ({a['domaine']})")), par_dom[a["domaine"]], a["motifs"])
+    a = cibles["anef"]
+    if a["n"] >= SEUIL_RETOURS and a["motifs"]:
+        groupes["anef"] = (portee_phrase("le domaine titres de séjour (ANEF)"), [x for x in L if est_anef(x)], a["motifs"])
+    out, total = {}, collections.Counter()
+    for k, (portee, xs, motifs) in sorted(groupes.items()):
+        ordre = [m for m, _ in motifs]
+        cand = sorted((x for x in xs if x["neg"] and set(x["crit"]) & set(ordre)), key=lambda x: x["ordre"], reverse=True)
+        ecartes, extraits = collections.Counter(), []
+        for x in cand:
+            m = motif_ecart(x["texte"])
+            if m: ecartes[m] += 1; continue
+            if len(extraits) < EXTRAITS_MAX:
+                extraits.append({"date": x["date"][:7], "criteres": [m for m in ordre if m in x["crit"]], "texte": texte_publiable(x["texte"])})
+        total.update(ecartes); total["candidats"] += len(cand); total["passent"] += len(cand) - sum(ecartes.values())
+        out[k] = {"portee": portee, "candidats": len(cand), "passent": len(cand) - sum(ecartes.values()), "ecartes": dict(ecartes), "extraits": extraits}
+    return out, total
+
+
+def ecrire_retours(cibles_retours, date_spp, debut):
+    doc = {"objet": "Extraits de retours Services Publics+ affichés sous les points de vigilance (consigne du 3 décembre 2026) : pour chaque "
+                    "cible affichée, les trois retours négatifs les plus récents qui cochent un critère affiché et passent le filtre "
+                    "texte_publiable() de scripts/assistant/qualite.py. Ni pseudonyme ni identifiant. Écrit par qualite.py, réduit aux "
+                    "cibles affichées par build_index.py (clé « fiches » : fiche → cible).",
+           "source": {"jeu": JEU_SPP, "producteur": "DITP", "fichier": "export-experiences.csv", "date": date_spp, "debut": debut, "licence": LICENCE_SPP},
+           "mention": MENTION_SPP,
+           "regles": {"longueur": [TEXTE_MIN, TEXTE_BORNE], "troncature": TEXTE_COUPE, "extraits_max": EXTRAITS_MAX,
+                      "ecartes": [n for n, _ in REGLES_TEXTE] + ["deux mots capitalisés (nom de personne possible)"] + [f"terme : {k}" for k in TERMES]},
+           "cibles": {k: v for k, v in cibles_retours.items() if v["extraits"]}, "fiches": {}}
+    (D / "assistant" / "retours_spp.json").write_text(json.dumps(doc, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    return doc
 
 
 def etude_spp_suite(A, recs, obs_par_nom, debut):
@@ -550,6 +737,10 @@ def main():
     (D / "assistant" / "qualite.json").write_text(json.dumps(out, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     print(f"Observatoire : {len(obs)} démarches ; Services Publics + depuis {debut} : {len(spp['demarche'])} démarches et "
           f"{len(spp['structure'])} structures d'au moins {SEUIL_RETOURS} retours")
+    cr, total = retours_spp(A.spp, obs_par_nom, debut, spp, out["spp_cibles"])
+    doc = ecrire_retours(cr, A.date_spp, debut)
+    print(f"Extraits : {len(doc['cibles'])} cibles avec au moins un extrait sur {len(cr)} ; {total['candidats']} retours candidats, "
+          f"{total['passent']} passent le filtre ; écartés par règle : " + ", ".join(f"{k} {v}" for k, v in total.most_common() if k not in ("candidats", "passent")))
 
 
 if __name__ == "__main__":

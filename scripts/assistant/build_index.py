@@ -266,7 +266,7 @@ qual=json.load(open(QUAL)) if os.path.exists(QUAL) else None
 if qual:
     par_id={r['id']:r for r in recs}; obs={o['id']:o for o in qual['observatoire']}
     table=json.load(open(os.path.join(os.path.dirname(OUT),'observatoire_rattachement.json')))['rattachements']
-    n_q=collections.Counter(); spp=qual['spp']
+    n_q=collections.Counter(); spp=qual['spp']; cible={}   # fiche → cible Services Publics + (clé de retours_spp.json)
     for t in table:
         r,o=par_id.get(t['id']),obs.get(str(t['observatoire']))
         if not r or not o: n_q['rattachement sans démarche ou sans ligne Observatoire']+=1; print('ATTENTION rattachement Observatoire introuvable :',t); continue
@@ -275,23 +275,23 @@ if qual:
         # FranceConnect déclaré par l'Observatoire (« FranceConnect » ou « FranceConnect + ») ; « Non », « À venir »… : rien
         if (o.get('fc') or '').startswith('FranceConnect'): r['fc']=o['fc']; n_q['FranceConnect (Observatoire)']+=1
         v=spp['demarche'].get(' '.join(o['nom'].replace('’',"'").split()).casefold())
-        if v: r['spp']=[v['n'],v['neg'],v['motifs'],'']; n_q['vigilance par démarche']+=1
+        if v: r['spp']=[v['n'],v['neg'],v['motifs'],'']; cible[r['id']]='d:'+' '.join(o['nom'].replace('’',"'").split()).casefold(); n_q['vigilance par démarche']+=1
     # Rattachements Services Publics + validés (spp_rattachement.json) : démarche nommée → fiche de l'index.
     for t in json.load(open(os.path.join(os.path.dirname(OUT),'spp_rattachement.json')))['rattachements']:
         r,v=par_id.get(t['id']),spp['demarche'].get(' '.join(t['spp'].replace('’',"'").split()).casefold())
         if not r or not v: print('ATTENTION rattachement Services Publics + introuvable :',t); continue
-        if 'spp' not in r: r['spp']=[v['n'],v['neg'],v['motifs'],'']; n_q['vigilance par démarche (table SPP)']+=1
+        if 'spp' not in r: r['spp']=[v['n'],v['neg'],v['motifs'],'']; cible[r['id']]='d:'+' '.join(t['spp'].replace('’',"'").split()).casefold(); n_q['vigilance par démarche (table SPP)']+=1
     # Fiches service-public dont le service en ligne est un domaine retenu (ANTS par domaine, ANEF), sauf si la démarche a sa
     # propre vigilance : « portée » en 5e élément, pour l'infobulle.
     cib=qual.get('spp_cibles') or {}
     dom=lambda u:re.sub(r'^www\.','',(re.match(r'^https?://([^/?#:]+)',u or '') or [None,''])[1].lower())
     lib={'immatriculation':"l'immatriculation",'permis de conduire':'le permis de conduire',"passeport et carte d'identité":"les passeports et cartes d'identité"}
-    par_dom={a['adresse']:(a,f"retours sur {lib.get(a['domaine'],a['domaine'])} (ANTS)") for a in cib.get('ants',[])}
-    if cib.get('anef'): par_dom[cib['anef']['adresse']]=(cib['anef'],'retours sur les titres de séjour (ANEF)')
+    par_dom={a['adresse']:(a,f"retours sur {lib.get(a['domaine'],a['domaine'])} (ANTS)",'ants:'+a['domaine']) for a in cib.get('ants',[])}
+    if cib.get('anef'): par_dom[cib['anef']['adresse']]=(cib['anef'],'retours sur les titres de séjour (ANEF)','anef')
     for r in recs:
         if r['k']!='sp' or 'spp' in r: continue
-        a,portee=par_dom.get(dom(r.get('lc') or r.get('l')),(None,''))   # lien d'origine, même s'il menait à une connexion
-        if a and a['n']>=20 and a['motifs']: r['spp']=[a['n'],a['neg'],a['motifs'],'',portee]; n_q['vigilance par domaine : '+portee]+=1
+        a,portee,kc=par_dom.get(dom(r.get('lc') or r.get('l')),(None,'',''))   # lien d'origine, même s'il menait à une connexion
+        if a and a['n']>=20 and a['motifs']: r['spp']=[a['n'],a['neg'],a['motifs'],'',portee]; cible[r['id']]=kc; n_q['vigilance par domaine : '+portee]+=1
     # Démarche Numérique : par l'organisme. Préfecture : sans les retours sur les étrangers pour les démarches qui ne les concernent pas.
     pref,etr=cib.get('prefectures_sans_etrangers',{}),re.compile(cib.get('titres_etrangers') or r'(?!x)x',re.I)
     for r in recs:
@@ -301,11 +301,21 @@ if qual:
             if not (v and v['motifs']): continue
             if k in pref and not etr.search(r['t']):
                 w=pref[k]
-                if w['n']>=20 and w['motifs']: r['spp']=[w['n'],w['neg'],w['motifs'],v['nom'],'hors retours sur les étrangers']; n_q['vigilance préfecture sans étrangers (DN)']+=1
+                if w['n']>=20 and w['motifs']: r['spp']=[w['n'],w['neg'],w['motifs'],v['nom'],'hors retours sur les étrangers']; cible[r['id']]='p:'+k; n_q['vigilance préfecture sans étrangers (DN)']+=1
                 else: n_q['préfecture : vigilance retirée sans les étrangers (DN)']+=1
                 continue
-            r['spp']=[v['n'],v['neg'],v['motifs'],v['nom']]; n_q['vigilance par organisme (DN)']+=1
+            r['spp']=[v['n'],v['neg'],v['motifs'],v['nom']]; cible[r['id']]='s:'+k; n_q['vigilance par organisme (DN)']+=1
     print('accessibilité et vigilance :',dict(n_q))
+    # Extraits sous les vigilances (retours_spp.json, écrit par qualite.py) : on ne garde que les cibles d'une vigilance affichée
+    # (au moins 20 retours et un motif), avec la fiche → cible ; l'index n'en porte rien (fichier chargé à part par la page).
+    f_ret=os.path.join(os.path.dirname(OUT),'retours_spp.json')
+    if os.path.exists(f_ret):
+        ret=json.load(open(f_ret,encoding='utf-8'))
+        fiches={i:k for i,k in sorted(cible.items()) if k in ret['cibles'] and par_id[i]['spp'][0]>=20 and par_id[i]['spp'][2]}
+        ret['cibles']={k:v for k,v in ret['cibles'].items() if k in set(fiches.values())}; ret['fiches']=fiches
+        open(f_ret,'w',encoding='utf-8').write(json.dumps(ret,ensure_ascii=False,indent=0)+'\n')
+        print(f"extraits Services Publics + : {len(ret['cibles'])} cibles affichées, {len(fiches)} fiches ; sans extrait : "
+              f"{len({i for i,k in cible.items() if k not in ret['cibles'] and par_id[i]['spp'][0]>=20 and par_id[i]['spp'][2]})} fiches")
 # Nom d'organisme écrit entièrement en capitales (« DIRECTION DEPARTEMENTALE DE L'EMPLOI… ») : forme en casse normale pour
 # l'affichage, clé « oa ». Rien n'est inventé : l'orthographe (accents, majuscules des noms propres) et les sigles sont lus
 # dans les noms d'organismes et les titres en casse mixte de l'index. Un mot est gardé en capitales s'il y apparaît surtout en
