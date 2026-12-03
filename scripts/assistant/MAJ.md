@@ -195,6 +195,23 @@ s'affiche jamais. Les verdicts (`donnees/assistant/retours_spp_revue.json`) sont
 5. **Signalement** : un extrait signalé (formulaire « Signaler un extrait », étiquette `signalement-extrait`) reçoit le verdict C
    (`revue_spp.py verdicts`, avec `"remplace": true`) et sort à la mise à jour suivante au plus tard.
 
+### 2.6 Reformulations d'usager (à chaque mise à jour du descriptif ou des fiches DILA ; consigne du 3 décembre 2026)
+
+`donnees/assistant/reformulations.json` : façons de demander chaque entrée du périmètre en langage courant, indexées avec un
+poids faible par le moteur (`POIDS_REFORMULATION`), jamais affichées. Périmètre : `perimetre()` de
+`scripts/assistant/reformulations.py`.
+
+1. **Qui, quand** : Claude Code, dans la session de mise à jour, après `build_index.py`. `test_donnees.py` (lancé par `maj.py`)
+   signale en alerte les entrées dont le titre ou la description ont changé (F3) et les entrées du périmètre sans reformulation
+   (F4) : c'est le retard à résorber ; pas de blocage.
+2. **Comment** : `reformulations.py lots` écrit, hors dépôt (`~/Documents/cartographie/reformulations/lots/`), les seules
+   entrées nouvelles ou modifiées, avec leur titre et leur description. **Règle d'indépendance** : la génération ne reçoit que ces
+   lots et les règles du script, jamais les questions de référence ni les cas de test (agents qui ne voient que les lots).
+3. `reformulations.py verifier` contrôle les règles, fait l'auto-contrôle (chaque phrase ramène son entrée dans les 10 premiers)
+   et réécrit `reformulations.json` (les entrées inchangées sont gardées).
+4. Mesurer (`mesure.js`, avec et sans `--sans-reformulations`) : aucune baisse du noyau ; faux positifs dans les 3 premiers à
+   suivre (blocage au-delà de +5 %).
+
 ## 3. Lien avec le skill `maj-demarches-form2026`
 
 **Ce qu'il couvre déjà**

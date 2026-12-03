@@ -25,7 +25,8 @@ nom propre (mot capitalisé hors titre et description) ; puis AUTO-CONTRÔLE : c
 10 premiers résultats du moteur (Moteur.search, reformulations comprises), sinon elle est écartée.
 
 Périmètre du pilote (perimetre()) : démarches Démarche Numérique d'au moins SEUIL_DOSSIERS dossiers ; fiches DILA de démarche
-en ligne (Téléservice, selNG) et de formulaire de la nomenclature actuelle (formulaireNG), pour particuliers ou professionnels ;
+en ligne (Téléservice, selNG), de formulaire (formulaireNG, Formulaire) et d'information (Fiche d'information conditionnée),
+pour particuliers ou professionnels ;
 et, dans tous les cas, les entrées IMPOSEES (démarches pyrotechniques nationales et réponses attendues des questions de vocabulaire
 désignées par l'éditeur le 3 décembre 2026 : les identifiants seuls, jamais les questions).
 """
@@ -37,7 +38,9 @@ RACINE = Path(__file__).resolve().parents[2]; D = RACINE / "donnees" / "assistan
 SORTIE = D / "reformulations.json"
 TRAVAIL = Path.home() / "Documents" / "cartographie" / "reformulations"
 SEUIL_DOSSIERS = 20000
-TYPES_SP = {"Téléservice", "selNG", "formulaireNG"}
+# Démarches en ligne et formulaires, et fiches d'information (décision de l'éditeur du 3 décembre 2026, après le blocage du
+# premier pilote : reformuler les téléservices sans les fiches d'information faisait passer les premiers devant les secondes).
+TYPES_SP = {"Téléservice", "selNG", "formulaireNG", "Formulaire", "Fiche d'information conditionnée"}
 IMPOSEES = ["DN-116841", "SP-R14323", "DN-63347", "DN-104726", "SP-R46472", "SP-R64411", "SP-R34630", "SP-R41137", "SP-F1707", "SP-R42185",
             "SP-R69012", "SP-R68865", "SP-R46002", "SP-R14531", "SP-R47816", "SP-R48112", "SP-R20467", "SP-R13984", "DN-160412", "DN-103515",
             "DN-109340", "DN-127051", "DN-42964", "DN-42959", "SP-R59398", "SP-R62504"]
