@@ -3,3 +3,8 @@ Claude outputs/
 
 # Caches de Python, produits en lançant les scripts
 __pycache__/
+
+# Export Services Publics+ (DITP) : pseudonymes et textes complets, jamais dans le dépôt (gardé dans
+# ~/Documents/cartographie/qualite_spp/ ; contrôle R8 de scripts/assistant/test_donnees.py)
+qualite_spp/
+export-experiences*.csv

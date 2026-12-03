@@ -6,8 +6,8 @@
 "jeu": "https://www.data.gouv.fr/datasets/observatoire-de-la-qualite-des-demarches-en-ligne"
 },
 "spp": {
-"date": "2026-11-23",
-"debut": "2024-11-23",
+"date": "2026-12-03",
+"debut": "2024-12-03",
 "jeu": "https://www.data.gouv.fr/datasets/64c062e02590f67d0f9f7201",
 "seuil_retours": 20,
 "seuil_motif": 5,
@@ -1784,7 +1784,7 @@
 "demarche": {
 "achat de timbre fiscal": {
 "nom": "Achat de timbre fiscal",
-"n": 66,
+"n": 68,
 "neg": 24,
 "motifs": [
 [
@@ -1810,8 +1810,8 @@
 },
 "affiliation des travailleurs indépendants": {
 "nom": "Affiliation des travailleurs indépendants",
-"n": 47,
-"neg": 38,
+"n": 46,
+"neg": 37,
 "motifs": [
 [
 "explication",
@@ -1825,23 +1825,23 @@
 },
 "attestation de paiement d'indemnités journalières": {
 "nom": "Attestation de paiement d'indemnités journalières",
-"n": 121,
-"neg": 77,
+"n": 127,
+"neg": 83,
 "motifs": [
 [
 "delai",
-58
+61
 ],
 [
 "explication",
-41
+44
 ]
 ]
 },
 "attestations fiscales retraités régime général": {
 "nom": "Attestations fiscales retraités régime général",
-"n": 24,
-"neg": 18,
+"n": 25,
+"neg": 19,
 "motifs": [
 [
 "explication",
@@ -1855,22 +1855,22 @@
 },
 "autres demandes concernant l'immatriculation de véhicule": {
 "nom": "Autres demandes concernant l’immatriculation de véhicule",
-"n": 247,
-"neg": 181,
+"n": 254,
+"neg": 187,
 "motifs": [
 [
 "explication",
-81
+84
 ],
 [
 "delai",
-61
+64
 ]
 ]
 },
 "candidater à une offre d'emploi (france travail)": {
 "nom": "Candidater à une offre d’emploi (France Travail)",
-"n": 56,
+"n": 57,
 "neg": 30,
 "motifs": [
 [
@@ -1897,8 +1897,8 @@
 },
 "cesu - déclarer les heures des volets sociaux (chèque emploi service universel)": {
 "nom": "CESU - Déclarer les heures des volets sociaux (Chèque Emploi Service Universel)",
-"n": 269,
-"neg": 73,
+"n": 285,
+"neg": 78,
 "motifs": [
 [
 "explication",
@@ -1912,8 +1912,8 @@
 },
 "changement d'adresse (ameli)": {
 "nom": "Changement d'adresse (Ameli)",
-"n": 38,
-"neg": 16,
+"n": 40,
+"neg": 18,
 "motifs": [
 [
 "delai",
@@ -1923,7 +1923,7 @@
 },
 "changement de situation (france travail)": {
 "nom": "Changement de situation (France Travail)",
-"n": 67,
+"n": 68,
 "neg": 47,
 "motifs": [
 [
@@ -1938,8 +1938,8 @@
 },
 "consultation du plan cadastral": {
 "nom": "Consultation du plan cadastral",
-"n": 24,
-"neg": 21,
+"n": 25,
+"neg": 22,
 "motifs": [
 [
 "explication",
@@ -1955,8 +1955,8 @@
 },
 "consulter le montant déclaré à l'administration fiscale": {
 "nom": "Consulter le montant déclaré à l’administration fiscale",
-"n": 38,
-"neg": 25,
+"n": 39,
+"neg": 26,
 "motifs": [
 [
 "explication",
@@ -1977,7 +1977,7 @@
 },
 "demande d'acte de mariage (célébré à l'étranger)": {
 "nom": "Demande d'acte de mariage (célébré à l'étranger)",
-"n": 53,
+"n": 55,
 "neg": 25,
 "motifs": [
 [
@@ -1992,12 +1992,12 @@
 },
 "demande d'acte de naissance (à l'étranger)": {
 "nom": "Demande d'acte de naissance (à l'étranger)",
-"n": 184,
-"neg": 100,
+"n": 196,
+"neg": 107,
 "motifs": [
 [
 "explication",
-27
+30
 ],
 [
 "delai",
@@ -2007,12 +2007,12 @@
 },
 "demande d'aide au logement": {
 "nom": "Demande d'aide au logement",
-"n": 109,
-"neg": 65,
+"n": 110,
+"neg": 66,
 "motifs": [
 [
 "explication",
-35
+36
 ],
 [
 "delai",
@@ -2022,28 +2022,28 @@
 },
 "demande d'aide financière": {
 "nom": "Demande d'aide financière",
-"n": 154,
-"neg": 112,
+"n": 151,
+"neg": 108,
 "motifs": [
 [
 "delai",
-47
+42
 ],
 [
 "explication",
-40
+36
 ]
 ]
 },
 "demande d'aide juridictionnelle": {
 "nom": "Demande d'aide juridictionnelle",
-"n": 36,
+"n": 39,
 "neg": 12,
 "motifs": []
 },
 "demande d'allocation de solidarité spécifique (france travail)": {
 "nom": "Demande d'allocation de solidarité spécifique (France Travail)",
-"n": 28,
+"n": 29,
 "neg": 13,
 "motifs": [
 [
@@ -2054,33 +2054,28 @@
 },
 "demande d'allocation de soutien familial - aripa": {
 "nom": "Demande d'allocation de soutien familial - ARIPA",
-"n": 20,
-"neg": 18,
+"n": 21,
+"neg": 19,
 "motifs": [
 [
 "delai",
-10
+11
 ],
 [
 "explication",
-8
+9
 ]
 ]
 },
 "demande d'autorisation d'urbanisme": {
 "nom": "Demande d'autorisation d'urbanisme",
 "n": 23,
-"neg": 18,
-"motifs": [
-[
-"explication",
-5
-]
-]
+"neg": 17,
+"motifs": []
 },
 "demande d'extrait de casier judiciaire (bulletin n°3)": {
 "nom": "Demande d'extrait de casier judiciaire (bulletin n°3)",
-"n": 138,
+"n": 143,
 "neg": 45,
 "motifs": [
 [
@@ -2091,33 +2086,33 @@
 },
 "demande d'extrait de casier judiciaire (par internet) pour les personnes nées en france": {
 "nom": "Demande d’extrait de casier judiciaire (par internet) pour les personnes nées en France",
-"n": 41,
+"n": 42,
 "neg": 12,
 "motifs": []
 },
 "demande d'inscription sur les listes électorales communales": {
 "nom": "Demande d'inscription sur les listes électorales communales",
-"n": 396,
-"neg": 154,
+"n": 424,
+"neg": 172,
 "motifs": [
 [
 "explication",
-50
+51
 ],
 [
 "delai",
-5
+6
 ]
 ]
 },
 "demande d'éligibilité à maprimerenov'": {
 "nom": "Demande d'éligibilité à MaPrimeRenov'",
-"n": 209,
-"neg": 184,
+"n": 210,
+"neg": 186,
 "motifs": [
 [
 "explication",
-91
+93
 ],
 [
 "delai",
@@ -2163,12 +2158,12 @@
 },
 "demande de carte nationale d'identité": {
 "nom": "Demande de carte nationale d’identité",
-"n": 262,
-"neg": 149,
+"n": 265,
+"neg": 151,
 "motifs": [
 [
 "explication",
-37
+38
 ],
 [
 "delai",
@@ -2178,38 +2173,38 @@
 },
 "demande de carte nationale d'identité auprès des services consulaires": {
 "nom": "Demande de carte nationale d'identité auprès des services consulaires",
-"n": 246,
-"neg": 100,
+"n": 242,
+"neg": 97,
 "motifs": [
 [
 "delai",
-30
+28
 ],
 [
 "joignable",
-27
+26
 ]
 ]
 },
 "demande de certificat d'immatriculation d'un véhicule d'occasion immatriculé en france (": {
 "nom": "Demande de certificat d'immatriculation d'un véhicule d'occasion immatriculé en France (",
-"n": 346,
-"neg": 191,
+"n": 359,
+"neg": 197,
 "motifs": [
 [
 "explication",
-62
+65
 ],
 [
 "delai",
-56
+60
 ]
 ]
 },
 "demande de certificat de situation administrative (non gage)": {
 "nom": "Demande de certificat de situation administrative (non gage)",
-"n": 92,
-"neg": 21,
+"n": 98,
+"neg": 22,
 "motifs": [
 [
 "delai",
@@ -2223,8 +2218,8 @@
 },
 "demande de certificat qualité de l'air (crit'air)": {
 "nom": "Demande de certificat qualité de l'air (Crit’air)",
-"n": 112,
-"neg": 33,
+"n": 116,
+"neg": 35,
 "motifs": [
 [
 "explication",
@@ -2238,12 +2233,12 @@
 },
 "demande de cni/passeport (ants)": {
 "nom": "Demande de CNI/Passeport (ANTS)",
-"n": 521,
-"neg": 252,
+"n": 529,
+"neg": 255,
 "motifs": [
 [
 "explication",
-81
+82
 ],
 [
 "delai",
@@ -2283,16 +2278,16 @@
 },
 "demande de copie ou d'extrait d'acte d'état civil par voie dématérialisée": {
 "nom": "Demande de copie ou d'extrait d'acte d'état civil par voie dématérialisée",
-"n": 249,
-"neg": 149,
+"n": 246,
+"neg": 145,
 "motifs": [
 [
 "delai",
-39
+37
 ],
 [
 "explication",
-36
+34
 ]
 ]
 },
@@ -2309,19 +2304,19 @@
 },
 "demande de logement social – demande initiale": {
 "nom": "Demande de logement social – demande initiale",
-"n": 41,
-"neg": 26,
+"n": 43,
+"neg": 28,
 "motifs": [
 [
 "explication",
-9
+10
 ]
 ]
 },
 "demande de logement social – renouvellement": {
 "nom": "Demande de logement social – renouvellement",
-"n": 43,
-"neg": 25,
+"n": 45,
+"neg": 26,
 "motifs": [
 [
 "explication",
@@ -2335,8 +2330,8 @@
 },
 "demande de passeport": {
 "nom": "Demande de passeport",
-"n": 784,
-"neg": 272,
+"n": 796,
+"neg": 276,
 "motifs": [
 [
 "explication",
@@ -2344,7 +2339,7 @@
 ],
 [
 "joignable",
-79
+81
 ]
 ]
 },
@@ -2365,8 +2360,8 @@
 },
 "demande de pension de réversion": {
 "nom": "Demande de pension de réversion",
-"n": 143,
-"neg": 86,
+"n": 145,
+"neg": 87,
 "motifs": [
 [
 "delai",
@@ -2380,8 +2375,8 @@
 },
 "demande de permis de conduire après réussite à l'examen": {
 "nom": "Demande de permis de conduire après réussite à l'examen",
-"n": 182,
-"neg": 139,
+"n": 184,
+"neg": 140,
 "motifs": [
 [
 "delai",
@@ -2395,22 +2390,22 @@
 },
 "demande de permis de conduire après suspension, invalidation et annulation dont am après": {
 "nom": "Demande de permis de conduire après suspension, invalidation et annulation dont AM après",
-"n": 165,
-"neg": 109,
+"n": 171,
+"neg": 113,
 "motifs": [
 [
 "delai",
-57
+59
 ],
 [
 "explication",
-47
+50
 ]
 ]
 },
 "demande de permis de conduire international": {
 "nom": "Demande de permis de conduire international",
-"n": 123,
+"n": 125,
 "neg": 54,
 "motifs": [
 [
@@ -2425,8 +2420,8 @@
 },
 "demande de prime d'activité": {
 "nom": "Demande de prime d'activité",
-"n": 36,
-"neg": 25,
+"n": 38,
+"neg": 26,
 "motifs": [
 [
 "explication",
@@ -2434,48 +2429,48 @@
 ],
 [
 "delai",
-11
+12
 ]
 ]
 },
 "demande de remboursement de soins (cnmss)": {
 "nom": "Demande de remboursement de soins (CNMSS)",
-"n": 100,
-"neg": 64,
+"n": 103,
+"neg": 67,
 "motifs": [
 [
 "delai",
-38
+39
 ],
 [
 "explication",
-25
+26
 ]
 ]
 },
 "demande de renouvellement du certificat d'immatriculation (carte grise) suite à perte, v": {
 "nom": "Demande de renouvellement du certificat d'immatriculation (carte grise) suite à perte, v",
-"n": 260,
-"neg": 180,
+"n": 268,
+"neg": 186,
 "motifs": [
 [
 "explication",
-78
+81
 ],
 [
 "delai",
-62
+63
 ]
 ]
 },
 "demande de renouvellement du permis de conduire après expiration du titre": {
 "nom": "Demande de renouvellement du permis de conduire après expiration du titre",
-"n": 283,
-"neg": 81,
+"n": 292,
+"neg": 83,
 "motifs": [
 [
 "explication",
-28
+30
 ],
 [
 "delai",
@@ -2485,38 +2480,38 @@
 },
 "demande de renouvellement du permis de conduire en cas de perte, vol, détérioration ou c": {
 "nom": "Demande de renouvellement du permis de conduire en cas de perte, vol, détérioration ou c",
-"n": 666,
-"neg": 193,
+"n": 679,
+"neg": 197,
 "motifs": [
 [
 "explication",
-69
+72
 ],
 [
 "delai",
-47
+48
 ]
 ]
 },
 "demande de retraite personnelle": {
 "nom": "Demande de retraite personnelle",
-"n": 726,
-"neg": 362,
+"n": 755,
+"neg": 375,
 "motifs": [
 [
 "delai",
-194
+198
 ],
 [
 "explication",
-190
+196
 ]
 ]
 },
 "demande de subvention pour travaux - propriétaires occupants dite « monprojet anah »": {
 "nom": "Demande de subvention pour travaux - Propriétaires occupants dite « MonProjet ANAH »",
-"n": 84,
-"neg": 73,
+"n": 85,
+"neg": 74,
 "motifs": [
 [
 "delai",
@@ -2524,33 +2519,33 @@
 ],
 [
 "explication",
-39
+40
 ]
 ]
 },
 "demande de transcription d'un acte survenu à l'étranger": {
 "nom": "Demande de transcription d'un acte survenu à l'étranger",
-"n": 140,
-"neg": 108,
+"n": 144,
+"neg": 112,
 "motifs": [
 [
 "delai",
-85
+88
 ],
 [
 "explication",
-61
+65
 ]
 ]
 },
 "demande et attribution du chèque énergie": {
 "nom": "Demande et Attribution du chèque énergie",
-"n": 200,
-"neg": 157,
+"n": 203,
+"neg": 159,
 "motifs": [
 [
 "explication",
-68
+69
 ],
 [
 "delai",
@@ -2560,23 +2555,23 @@
 },
 "demande initiale de rsa": {
 "nom": "Demande initiale de RSA",
-"n": 52,
-"neg": 37,
+"n": 54,
+"neg": 39,
 "motifs": [
 [
 "explication",
-18
+19
 ],
 [
 "delai",
-17
+18
 ]
 ]
 },
 "demander l'ouverture des droits à l'assurance maladie": {
 "nom": "Demander l'ouverture des droits à l'assurance maladie",
-"n": 41,
-"neg": 32,
+"n": 42,
+"neg": 33,
 "motifs": [
 [
 "explication",
@@ -2584,22 +2579,22 @@
 ],
 [
 "delai",
-14
+15
 ]
 ]
 },
 "demander une carte vitale": {
 "nom": "Demander une carte vitale",
-"n": 120,
-"neg": 69,
+"n": 121,
+"neg": 70,
 "motifs": [
 [
 "delai",
-36
+37
 ],
 [
 "explication",
-21
+22
 ]
 ]
 },
@@ -2611,12 +2606,12 @@
 },
 "déclaration de cession d'un véhicule": {
 "nom": "Déclaration de cession d'un véhicule",
-"n": 184,
-"neg": 114,
+"n": 190,
+"neg": 116,
 "motifs": [
 [
 "explication",
-37
+38
 ],
 [
 "delai",
@@ -2626,8 +2621,8 @@
 },
 "déclaration de changement d'adresse sur le certificat d'immatriculation": {
 "nom": "Déclaration de changement d'adresse sur le certificat d'immatriculation",
-"n": 305,
-"neg": 145,
+"n": 312,
+"neg": 148,
 "motifs": [
 [
 "explication",
@@ -2641,12 +2636,12 @@
 },
 "déclaration de loyer pour l'aide au logement": {
 "nom": "Déclaration de loyer pour l'aide au logement",
-"n": 111,
-"neg": 49,
+"n": 114,
+"neg": 52,
 "motifs": [
 [
 "explication",
-15
+17
 ],
 [
 "delai",
@@ -2656,12 +2651,12 @@
 },
 "déclaration de ressources annuelles auprès de la caf": {
 "nom": "Déclaration de ressources annuelles auprès de la CAF",
-"n": 86,
-"neg": 41,
+"n": 91,
+"neg": 44,
 "motifs": [
 [
 "explication",
-24
+26
 ],
 [
 "delai",
@@ -2671,8 +2666,8 @@
 },
 "déclaration des revenus": {
 "nom": "Déclaration des revenus",
-"n": 2024,
-"neg": 807,
+"n": 2031,
+"neg": 809,
 "motifs": [
 [
 "explication",
@@ -2701,12 +2696,12 @@
 },
 "déclaration trimestrielle prime d'activité": {
 "nom": "Déclaration trimestrielle prime d'activité",
-"n": 99,
-"neg": 40,
+"n": 104,
+"neg": 43,
 "motifs": [
 [
 "explication",
-15
+17
 ],
 [
 "delai",
@@ -2716,16 +2711,16 @@
 },
 "déclaration trimestrielle rsa": {
 "nom": "Déclaration trimestrielle RSA",
-"n": 130,
-"neg": 53,
+"n": 132,
+"neg": 52,
 "motifs": [
 [
 "explication",
-26
+25
 ],
 [
 "delai",
-17
+16
 ]
 ]
 },
@@ -2746,12 +2741,12 @@
 },
 "dépôt d'une réclamation aux impôts (usagers particuliers)": {
 "nom": "Dépôt d'une réclamation aux impôts (usagers particuliers)",
-"n": 46,
-"neg": 33,
+"n": 48,
+"neg": 34,
 "motifs": [
 [
 "delai",
-11
+12
 ],
 [
 "explication",
@@ -2761,8 +2756,8 @@
 },
 "dépôt de plainte en ligne (pel) - gendamerie": {
 "nom": "Dépôt de plainte en ligne (PEL) - Gendamerie",
-"n": 114,
-"neg": 63,
+"n": 118,
+"neg": 64,
 "motifs": [
 [
 "explication",
@@ -2776,27 +2771,27 @@
 },
 "dépôt de plainte en ligne (pel) - gendamerie, dépôt de plainte en ligne (police)": {
 "nom": "Dépôt de plainte en ligne (PEL) - Gendamerie, Dépôt de plainte en ligne (police)",
-"n": 36,
-"neg": 17,
+"n": 40,
+"neg": 19,
 "motifs": [
 [
 "delai",
-7
+9
 ],
 [
 "explication",
-6
+8
 ]
 ]
 },
 "dépôt de plainte en ligne (police)": {
 "nom": "Dépôt de plainte en ligne (police)",
-"n": 454,
-"neg": 256,
+"n": 464,
+"neg": 261,
 "motifs": [
 [
 "delai",
-98
+99
 ],
 [
 "explication",
@@ -2806,7 +2801,7 @@
 },
 "dépôt de plainte en ligne pour escroqueries commises sur internet (thesee)": {
 "nom": "Dépôt de plainte en ligne pour escroqueries commises sur Internet (THESEE)",
-"n": 118,
+"n": 124,
 "neg": 56,
 "motifs": [
 [
@@ -2821,8 +2816,8 @@
 },
 "dépôts de compte et dépôts d'actes (entreprises)": {
 "nom": "Dépôts de compte et dépôts d’actes (entreprises)",
-"n": 29,
-"neg": 29,
+"n": 30,
+"neg": 30,
 "motifs": [
 [
 "explication",
@@ -2832,8 +2827,8 @@
 },
 "etablissement d'une procuration de vote (maprocuration)": {
 "nom": "Etablissement d'une procuration de vote (Maprocuration)",
-"n": 160,
-"neg": 99,
+"n": 163,
+"neg": 101,
 "motifs": [
 [
 "explication",
@@ -2841,7 +2836,7 @@
 ],
 [
 "joignable",
-5
+6
 ]
 ]
 },
@@ -2858,12 +2853,12 @@
 },
 "formalités des entreprises (création, modification, cessation)": {
 "nom": "Formalités des entreprises (création, modification, cessation)",
-"n": 649,
-"neg": 545,
+"n": 670,
+"neg": 566,
 "motifs": [
 [
 "explication",
-222
+231
 ],
 [
 "delai",
@@ -2873,7 +2868,7 @@
 },
 "gérer mes biens immobiliers – déclaration d'occupation": {
 "nom": "Gérer Mes Biens Immobiliers – Déclaration d’occupation",
-"n": 111,
+"n": 112,
 "neg": 68,
 "motifs": [
 [
@@ -2884,12 +2879,12 @@
 },
 "gérer mon prélèvement à la source": {
 "nom": "Gérer mon prélèvement à la source",
-"n": 163,
-"neg": 49,
+"n": 205,
+"neg": 61,
 "motifs": [
 [
 "explication",
-26
+30
 ],
 [
 "joignable",
@@ -2899,8 +2894,8 @@
 },
 "inscription consulaire (registre des français établis hors de france)": {
 "nom": "Inscription consulaire (registre des Français établis hors de France)",
-"n": 147,
-"neg": 96,
+"n": 150,
+"neg": 98,
 "motifs": [
 [
 "explication",
@@ -2929,8 +2924,8 @@
 },
 "inscription en ligne à l'examen du permis de conduire": {
 "nom": "Inscription en ligne à l'examen du permis de conduire",
-"n": 127,
-"neg": 93,
+"n": 129,
+"neg": 95,
 "motifs": [
 [
 "explication",
@@ -2950,8 +2945,8 @@
 },
 "mes points permis": {
 "nom": "Mes Points Permis",
-"n": 107,
-"neg": 63,
+"n": 111,
+"neg": 64,
 "motifs": [
 [
 "explication",
@@ -2965,14 +2960,14 @@
 },
 "mettre à jour ses données personnelles pour la journée défense et citoyenneté": {
 "nom": "Mettre à jour ses données personnelles pour la Journée Défense et Citoyenneté",
-"n": 36,
-"neg": 10,
+"n": 38,
+"neg": 11,
 "motifs": []
 },
 "modification des coordonnées médiatiques (msa)": {
 "nom": "Modification des coordonnées médiatiques (MSA)",
-"n": 29,
-"neg": 4,
+"n": 31,
+"neg": 5,
 "motifs": []
 },
 "mon espace santé": {
@@ -2988,31 +2983,31 @@
 },
 "notification des droits au chômage": {
 "nom": "Notification des droits au chômage",
-"n": 26,
-"neg": 20,
+"n": 28,
+"neg": 21,
 "motifs": [
 [
 "delai",
-11
+12
 ],
 [
 "explication",
-9
+10
 ]
 ]
 },
 "obtenir mon âge de départ à la retraite": {
 "nom": "Obtenir mon âge de départ à la retraite",
-"n": 195,
-"neg": 116,
+"n": 200,
+"neg": 119,
 "motifs": [
 [
 "explication",
-73
+74
 ],
 [
 "delai",
-41
+42
 ]
 ]
 },
@@ -3029,42 +3024,42 @@
 },
 "paiement amendes (amendes)": {
 "nom": "Paiement amendes (Amendes)",
-"n": 703,
-"neg": 522,
+"n": 715,
+"neg": 531,
 "motifs": [
 [
 "explication",
-191
+193
 ],
 [
 "delai",
-88
+92
 ]
 ]
 },
 "paiement de la contribution de vie étudiante et de campus (cvec)": {
 "nom": "Paiement de la contribution de vie étudiante et de campus (CVEC)",
-"n": 45,
-"neg": 41,
+"n": 47,
+"neg": 43,
 "motifs": [
 [
 "explication",
-8
+9
 ],
 [
 "delai",
-7
+8
 ]
 ]
 },
 "paiement impôts particuliers": {
 "nom": "Paiement impôts particuliers",
-"n": 129,
-"neg": 76,
+"n": 130,
+"neg": 78,
 "motifs": [
 [
 "explication",
-29
+30
 ],
 [
 "joignable",
@@ -3074,8 +3069,8 @@
 },
 "pourvoi des offres d'emploi déposées à france travail": {
 "nom": "Pourvoi des offres d’emploi déposées à France Travail",
-"n": 26,
-"neg": 17,
+"n": 24,
+"neg": 16,
 "motifs": [
 [
 "explication",
@@ -3085,7 +3080,7 @@
 },
 "recensement de la population": {
 "nom": "Recensement de la population",
-"n": 170,
+"n": 171,
 "neg": 87,
 "motifs": [
 [
@@ -3100,12 +3095,12 @@
 },
 "rechercher des offres d'emploi (france travail)": {
 "nom": "Rechercher des offres d’emploi (France Travail)",
-"n": 65,
-"neg": 42,
+"n": 69,
+"neg": 45,
 "motifs": [
 [
 "explication",
-13
+14
 ],
 [
 "joignable",
@@ -3115,8 +3110,8 @@
 },
 "rechercher sa formation (france travail)": {
 "nom": "Rechercher sa formation (France Travail)",
-"n": 42,
-"neg": 35,
+"n": 43,
+"neg": 36,
 "motifs": [
 [
 "explication",
@@ -3124,7 +3119,7 @@
 ],
 [
 "joignable",
-6
+7
 ]
 ]
 },
@@ -3145,8 +3140,8 @@
 },
 "renouvellement mensuel de la situation de demandeur d'emploi (france travail)": {
 "nom": "Renouvellement mensuel de la situation de demandeur d’emploi (France Travail)",
-"n": 289,
-"neg": 104,
+"n": 313,
+"neg": 108,
 "motifs": [
 [
 "explication",
@@ -3160,7 +3155,7 @@
 },
 "s'inscrire ou se réinscrire comme demandeur d'emploi": {
 "nom": "S'inscrire ou se réinscrire comme demandeur d'emploi",
-"n": 80,
+"n": 81,
 "neg": 24,
 "motifs": [
 [
@@ -3175,18 +3170,22 @@
 },
 "signalconso": {
 "nom": "SignalConso",
-"n": 69,
-"neg": 15,
+"n": 80,
+"neg": 17,
 "motifs": [
 [
 "explication",
 6
+],
+[
+"delai",
+5
 ]
 ]
 },
 "signaler une utilisation frauduleuse de sa carte bancaire en ligne (perceval)": {
 "nom": "Signaler une utilisation frauduleuse de sa carte bancaire en ligne (PERCEVAL)",
-"n": 99,
+"n": 101,
 "neg": 36,
 "motifs": [
 [
@@ -3201,22 +3200,22 @@
 },
 "suivi des demandes (de correction de mon relevé de carrière, retraite et réversion )": {
 "nom": "Suivi des demandes (de correction de mon relevé de carrière, retraite et réversion )",
-"n": 548,
-"neg": 468,
+"n": 562,
+"neg": 481,
 "motifs": [
 [
 "delai",
-294
+303
 ],
 [
 "explication",
-243
+247
 ]
 ]
 },
 "utilisation du chèque énergie": {
 "nom": "Utilisation du chèque énergie",
-"n": 137,
+"n": 139,
 "neg": 28,
 "motifs": [
 [
@@ -3235,13 +3234,19 @@
 6
 ]
 ]
+},
+"vote pour les français de l'etranger aux élections législatives": {
+"nom": "Vote pour les Français de l’Etranger aux élections législatives",
+"n": 21,
+"neg": 5,
+"motifs": []
 }
 },
 "structure": {
 "0809 401 401-plateforme d'assistance des particuliers de la direction générale des finances publiques": {
 "nom": "0809 401 401-Plateforme d'assistance des particuliers de la Direction Générale des Finances Publiques",
-"n": 56,
-"neg": 39,
+"n": 59,
+"neg": 40,
 "motifs": [
 [
 "explication",
@@ -3249,44 +3254,44 @@
 ],
 [
 "joignable",
-5
+6
 ]
 ]
 },
 "agence de services et de paiement (asp)": {
 "nom": "Agence de services et de paiement (ASP)",
-"n": 243,
-"neg": 222,
+"n": 239,
+"neg": 218,
 "motifs": [
 [
 "delai",
-147
+142
 ],
 [
 "explication",
-81
+80
 ]
 ]
 },
 "agirc-arrco": {
 "nom": "AGIRC-ARRCO",
-"n": 704,
-"neg": 530,
+"n": 709,
+"neg": 534,
 "motifs": [
 [
 "explication",
-258
+254
 ],
 [
 "delai",
-205
+202
 ]
 ]
 },
 "aides aux véhicules": {
 "nom": "Aides aux véhicules",
-"n": 44,
-"neg": 37,
+"n": 43,
+"neg": 36,
 "motifs": [
 [
 "explication",
@@ -3294,14 +3299,14 @@
 ],
 [
 "delai",
-12
+11
 ]
 ]
 },
 "ambassade de france au cambodge": {
 "nom": "Ambassade de France au Cambodge",
-"n": 24,
-"neg": 3,
+"n": 25,
+"neg": 4,
 "motifs": []
 },
 "ambassade de france au cameroun": {
@@ -3321,7 +3326,7 @@
 },
 "ambassade de france au congo": {
 "nom": "Ambassade de France au Congo",
-"n": 20,
+"n": 21,
 "neg": 11,
 "motifs": [
 [
@@ -3347,7 +3352,7 @@
 },
 "ambassade de france au luxembourg": {
 "nom": "Ambassade de France au Luxembourg",
-"n": 59,
+"n": 60,
 "neg": 19,
 "motifs": [
 [
@@ -3378,7 +3383,7 @@
 "ambassade de france au portugal": {
 "nom": "Ambassade de France au Portugal",
 "n": 66,
-"neg": 16,
+"neg": 17,
 "motifs": [
 [
 "joignable",
@@ -3394,16 +3399,16 @@
 },
 "ambassade de france aux comores": {
 "nom": "Ambassade de France aux Comores",
-"n": 27,
-"neg": 25,
+"n": 28,
+"neg": 26,
 "motifs": [
 [
 "delai",
-22
+23
 ],
 [
 "explication",
-13
+14
 ]
 ]
 },
@@ -3416,15 +3421,11 @@
 "ambassade de france en allemagne": {
 "nom": "Ambassade de France en Allemagne",
 "n": 125,
-"neg": 36,
+"neg": 35,
 "motifs": [
 [
 "explication",
-11
-],
-[
-"joignable",
-5
+10
 ]
 ]
 },
@@ -3448,7 +3449,7 @@
 },
 "ambassade de france en grèce": {
 "nom": "Ambassade de France en Grèce",
-"n": 21,
+"n": 20,
 "neg": 7,
 "motifs": []
 },
@@ -3460,8 +3461,8 @@
 },
 "ambassade de france en italie": {
 "nom": "Ambassade de France en Italie",
-"n": 49,
-"neg": 11,
+"n": 51,
+"neg": 12,
 "motifs": []
 },
 "ambassade de france en république démocratique du congo": {
@@ -3496,12 +3497,12 @@
 },
 "ambassade de france à singapour": {
 "nom": "Ambassade de France à Singapour",
-"n": 42,
-"neg": 18,
+"n": 44,
+"neg": 20,
 "motifs": [
 [
 "joignable",
-8
+9
 ],
 [
 "explication",
@@ -3511,12 +3512,12 @@
 },
 "amendes.gouv.fr": {
 "nom": "amendes.gouv.fr",
-"n": 819,
-"neg": 558,
+"n": 814,
+"neg": 556,
 "motifs": [
 [
 "explication",
-103
+100
 ],
 [
 "delai",
@@ -3526,23 +3527,23 @@
 },
 "anah": {
 "nom": "ANAH",
-"n": 819,
-"neg": 745,
+"n": 838,
+"neg": 765,
 "motifs": [
 [
 "delai",
-342
+343
 ],
 [
 "explication",
-321
+325
 ]
 ]
 },
 "anct": {
 "nom": "ANCT",
-"n": 191,
-"neg": 57,
+"n": 195,
+"neg": 58,
 "motifs": [
 [
 "explication",
@@ -3556,27 +3557,27 @@
 },
 "antai": {
 "nom": "ANTAI",
-"n": 1783,
-"neg": 1414,
+"n": 1790,
+"neg": 1419,
 "motifs": [
 [
 "explication",
-696
+700
 ],
 [
 "delai",
-370
+367
 ]
 ]
 },
 "assurance retraite ile-de-france": {
 "nom": "Assurance retraite Ile-de-France",
-"n": 2048,
-"neg": 1622,
+"n": 2051,
+"neg": 1630,
 "motifs": [
 [
 "delai",
-942
+945
 ],
 [
 "explication",
@@ -3597,22 +3598,22 @@
 },
 "bot rgara": {
 "nom": "BOT RGARA",
-"n": 157,
-"neg": 47,
+"n": 155,
+"neg": 46,
 "motifs": [
 [
 "explication",
 17
 ],
 [
-"joignable",
-14
+"delai",
+13
 ]
 ]
 },
 "bot rgbfc": {
 "nom": "BOT RGBFC",
-"n": 49,
+"n": 48,
 "neg": 21,
 "motifs": [
 [
@@ -3623,8 +3624,8 @@
 },
 "bot rgbret": {
 "nom": "BOT RGBRET",
-"n": 72,
-"neg": 22,
+"n": 73,
+"neg": 23,
 "motifs": [
 [
 "joignable",
@@ -3649,8 +3650,8 @@
 },
 "bot rgge": {
 "nom": "BOT RGGE",
-"n": 48,
-"neg": 17,
+"n": 47,
+"neg": 16,
 "motifs": [
 [
 "delai",
@@ -3664,7 +3665,7 @@
 },
 "bot rghf": {
 "nom": "BOT RGHF",
-"n": 43,
+"n": 42,
 "neg": 18,
 "motifs": [
 [
@@ -3675,8 +3676,8 @@
 },
 "bot rgif": {
 "nom": "BOT RGIF",
-"n": 50,
-"neg": 25,
+"n": 49,
+"neg": 24,
 "motifs": [
 [
 "joignable",
@@ -3726,7 +3727,7 @@
 },
 "bot rgpaca": {
 "nom": "BOT RGPACA",
-"n": 78,
+"n": 77,
 "neg": 28,
 "motifs": [
 [
@@ -3741,7 +3742,7 @@
 },
 "bot rgpl": {
 "nom": "BOT RGPL",
-"n": 51,
+"n": 50,
 "neg": 18,
 "motifs": [
 [
@@ -3752,8 +3753,8 @@
 },
 "cadastre.gouv.fr": {
 "nom": "Cadastre.gouv.fr",
-"n": 65,
-"neg": 50,
+"n": 67,
+"neg": 52,
 "motifs": [
 [
 "explication",
@@ -3819,12 +3820,12 @@
 },
 "caf de l'ain": {
 "nom": "Caf de l'AIN",
-"n": 27,
-"neg": 22,
+"n": 28,
+"neg": 23,
 "motifs": [
 [
 "explication",
-13
+14
 ],
 [
 "delai",
@@ -3834,7 +3835,7 @@
 },
 "caf de l'aisne": {
 "nom": "Caf de l'AISNE",
-"n": 35,
+"n": 36,
 "neg": 15,
 "motifs": [
 [
@@ -3861,11 +3862,26 @@
 "caf de l'aude": {
 "nom": "Caf de l'AUDE",
 "n": 47,
-"neg": 12,
+"neg": 11,
 "motifs": [
 [
 "explication",
 5
+]
+]
+},
+"caf de l'aveyron": {
+"nom": "Caf de l'AVEYRON",
+"n": 23,
+"neg": 19,
+"motifs": [
+[
+"explication",
+13
+],
+[
+"delai",
+7
 ]
 ]
 },
@@ -3886,8 +3902,8 @@
 },
 "caf de l'eure": {
 "nom": "Caf de l'EURE",
-"n": 31,
-"neg": 23,
+"n": 30,
+"neg": 22,
 "motifs": [
 [
 "explication",
@@ -3897,22 +3913,22 @@
 },
 "caf de l'herault": {
 "nom": "Caf de l'HERAULT",
-"n": 95,
-"neg": 61,
+"n": 91,
+"neg": 58,
 "motifs": [
 [
 "explication",
-29
+28
 ],
 [
 "delai",
-26
+24
 ]
 ]
 },
 "caf de l'isere": {
 "nom": "Caf de l'ISERE",
-"n": 103,
+"n": 105,
 "neg": 65,
 "motifs": [
 [
@@ -3953,42 +3969,42 @@
 },
 "caf de la cote d or": {
 "nom": "Caf de la cote d Or",
-"n": 21,
-"neg": 13,
+"n": 22,
+"neg": 14,
 "motifs": [
 [
 "delai",
-5
+6
 ],
 [
 "explication",
-5
+6
 ]
 ]
 },
 "caf de la drome": {
 "nom": "Caf de la DROME",
-"n": 45,
-"neg": 30,
+"n": 44,
+"neg": 29,
 "motifs": [
 [
-"explication",
-11
+"delai",
+10
 ],
 [
-"delai",
+"explication",
 10
 ]
 ]
 },
 "caf de la gironde": {
 "nom": "Caf de la GIRONDE",
-"n": 140,
-"neg": 84,
+"n": 139,
+"neg": 82,
 "motifs": [
 [
 "explication",
-33
+32
 ],
 [
 "delai",
@@ -4013,16 +4029,16 @@
 },
 "caf de la haute-garonne": {
 "nom": "Caf de la HAUTE-GARONNE",
-"n": 122,
+"n": 121,
 "neg": 87,
 "motifs": [
 [
 "explication",
-45
+44
 ],
 [
 "delai",
-35
+34
 ]
 ]
 },
@@ -4065,8 +4081,8 @@
 },
 "caf de la marne": {
 "nom": "Caf de la MARNE",
-"n": 45,
-"neg": 31,
+"n": 44,
+"neg": 30,
 "motifs": [
 [
 "explication",
@@ -4095,8 +4111,8 @@
 },
 "caf de la reunion": {
 "nom": "Caf de la REUNION",
-"n": 65,
-"neg": 52,
+"n": 66,
+"neg": 53,
 "motifs": [
 [
 "explication",
@@ -4104,7 +4120,7 @@
 ],
 [
 "delai",
-24
+25
 ]
 ]
 },
@@ -4170,8 +4186,8 @@
 },
 "caf de loire-atlantique": {
 "nom": "Caf de LOIRE-ATLANTIQUE",
-"n": 82,
-"neg": 60,
+"n": 83,
+"neg": 61,
 "motifs": [
 [
 "delai",
@@ -4185,18 +4201,18 @@
 },
 "caf de maine-et-loire": {
 "nom": "Caf de MAINE-ET-LOIRE",
-"n": 32,
-"neg": 25,
+"n": 30,
+"neg": 23,
 "motifs": [
 [
 "explication",
-12
+11
 ]
 ]
 },
 "caf de meurthe et moselle": {
 "nom": "Caf de MEURTHE ET MOSELLE",
-"n": 31,
+"n": 32,
 "neg": 16,
 "motifs": [
 [
@@ -4211,12 +4227,12 @@
 },
 "caf de paris": {
 "nom": "Caf de PARIS",
-"n": 168,
-"neg": 120,
+"n": 170,
+"neg": 122,
 "motifs": [
 [
 "explication",
-58
+59
 ],
 [
 "delai",
@@ -4226,8 +4242,8 @@
 },
 "caf de saone-et-loire": {
 "nom": "Caf de SAONE-ET-LOIRE",
-"n": 23,
-"neg": 12,
+"n": 25,
+"neg": 13,
 "motifs": [
 [
 "explication",
@@ -4237,8 +4253,8 @@
 },
 "caf de seine-et-marne": {
 "nom": "Caf de SEINE-ET-MARNE",
-"n": 92,
-"neg": 69,
+"n": 93,
+"neg": 70,
 "motifs": [
 [
 "delai",
@@ -4252,12 +4268,12 @@
 },
 "caf de seine-maritime": {
 "nom": "Caf de SEINE-MARITIME",
-"n": 68,
-"neg": 49,
+"n": 70,
+"neg": 51,
 "motifs": [
 [
 "delai",
-26
+27
 ],
 [
 "explication",
@@ -4267,16 +4283,16 @@
 },
 "caf de seine-saint-denis": {
 "nom": "Caf de SEINE-SAINT-DENIS",
-"n": 127,
-"neg": 93,
+"n": 122,
+"neg": 89,
 "motifs": [
 [
 "explication",
-49
+46
 ],
 [
 "delai",
-45
+41
 ]
 ]
 },
@@ -4327,31 +4343,31 @@
 },
 "caf des cotes d'armor": {
 "nom": "Caf des COTES D'ARMOR",
-"n": 40,
-"neg": 24,
+"n": 39,
+"neg": 23,
 "motifs": [
 [
 "delai",
-8
+7
 ],
 [
 "explication",
-8
+7
 ]
 ]
 },
 "caf des hauts-de-seine": {
 "nom": "Caf des HAUTS-DE-SEINE",
-"n": 103,
-"neg": 74,
+"n": 107,
+"neg": 77,
 "motifs": [
 [
 "delai",
-38
+39
 ],
 [
 "explication",
-35
+36
 ]
 ]
 },
@@ -4372,8 +4388,8 @@
 },
 "caf des pyrenees-atlantiques": {
 "nom": "Caf des PYRENEES-ATLANTIQUES",
-"n": 29,
-"neg": 22,
+"n": 27,
+"neg": 21,
 "motifs": [
 [
 "delai",
@@ -4387,8 +4403,8 @@
 },
 "caf des pyrenees-orientales": {
 "nom": "Caf des PYRENEES-ORIENTALES",
-"n": 37,
-"neg": 25,
+"n": 36,
+"neg": 24,
 "motifs": [
 [
 "explication",
@@ -4413,7 +4429,7 @@
 },
 "caf des yvelines": {
 "nom": "Caf des YVELINES",
-"n": 96,
+"n": 100,
 "neg": 59,
 "motifs": [
 [
@@ -4495,8 +4511,8 @@
 },
 "caf du gard": {
 "nom": "Caf du GARD",
-"n": 72,
-"neg": 50,
+"n": 73,
+"neg": 51,
 "motifs": [
 [
 "explication",
@@ -4540,8 +4556,8 @@
 },
 "caf du morbihan": {
 "nom": "Caf du MORBIHAN",
-"n": 42,
-"neg": 35,
+"n": 41,
+"neg": 34,
 "motifs": [
 [
 "explication",
@@ -4555,42 +4571,42 @@
 },
 "caf du nord": {
 "nom": "Caf du NORD",
-"n": 134,
-"neg": 102,
+"n": 135,
+"neg": 103,
 "motifs": [
 [
 "delai",
-42
+43
 ],
 [
 "explication",
-41
+43
 ]
 ]
 },
 "caf du pas-de-calais": {
 "nom": "Caf du PAS-DE-CALAIS",
-"n": 52,
-"neg": 36,
+"n": 54,
+"neg": 38,
 "motifs": [
 [
 "delai",
-14
+15
 ],
 [
 "explication",
-13
+15
 ]
 ]
 },
 "caf du puy-de-dome": {
 "nom": "Caf du PUY-DE-DOME",
-"n": 32,
-"neg": 22,
+"n": 34,
+"neg": 24,
 "motifs": [
 [
 "explication",
-8
+9
 ],
 [
 "delai",
@@ -4600,16 +4616,16 @@
 },
 "caf du rhone": {
 "nom": "Caf du RHONE",
-"n": 127,
+"n": 128,
 "neg": 93,
 "motifs": [
 [
 "explication",
-51
+50
 ],
 [
 "delai",
-34
+33
 ]
 ]
 },
@@ -4626,42 +4642,42 @@
 },
 "caf du val d'oise": {
 "nom": "Caf du VAL D'OISE",
-"n": 91,
-"neg": 66,
+"n": 90,
+"neg": 63,
 "motifs": [
 [
 "delai",
-31
+28
 ],
 [
 "explication",
-26
+24
 ]
 ]
 },
 "caf du val-de-marne": {
 "nom": "Caf du VAL-DE-MARNE",
-"n": 104,
+"n": 106,
 "neg": 74,
 "motifs": [
 [
 "delai",
-34
+33
 ],
 [
 "explication",
-28
+29
 ]
 ]
 },
 "caf du var": {
 "nom": "Caf du VAR",
-"n": 64,
-"neg": 37,
+"n": 62,
+"neg": 36,
 "motifs": [
 [
 "explication",
-19
+18
 ],
 [
 "delai",
@@ -4671,16 +4687,16 @@
 },
 "caf du vaucluse": {
 "nom": "Caf du VAUCLUSE",
-"n": 52,
-"neg": 40,
+"n": 51,
+"neg": 39,
 "motifs": [
 [
 "explication",
-21
+20
 ],
 [
 "delai",
-13
+12
 ]
 ]
 },
@@ -4701,8 +4717,8 @@
 },
 "carsat alsace moselle": {
 "nom": "CARSAT Alsace Moselle",
-"n": 234,
-"neg": 153,
+"n": 240,
+"neg": 155,
 "motifs": [
 [
 "delai",
@@ -4710,33 +4726,33 @@
 ],
 [
 "explication",
-73
+75
 ]
 ]
 },
 "carsat aquitaine": {
 "nom": "CARSAT Aquitaine",
-"n": 271,
-"neg": 183,
+"n": 280,
+"neg": 191,
 "motifs": [
 [
 "explication",
-96
+100
 ],
 [
 "delai",
-76
+80
 ]
 ]
 },
 "carsat auvergne": {
 "nom": "CARSAT Auvergne",
-"n": 98,
-"neg": 69,
+"n": 102,
+"neg": 71,
 "motifs": [
 [
 "explication",
-39
+40
 ],
 [
 "delai",
@@ -4746,16 +4762,16 @@
 },
 "carsat bourgogne et franche comté": {
 "nom": "CARSAT Bourgogne et Franche Comté",
-"n": 237,
-"neg": 149,
+"n": 239,
+"neg": 151,
 "motifs": [
 [
 "explication",
-74
+75
 ],
 [
 "delai",
-63
+65
 ]
 ]
 },
@@ -4766,33 +4782,33 @@
 "motifs": [
 [
 "explication",
-144
+143
 ],
 [
 "delai",
-111
+110
 ]
 ]
 },
 "carsat centre ouest": {
 "nom": "CARSAT Centre Ouest",
-"n": 1008,
-"neg": 385,
+"n": 966,
+"neg": 365,
 "motifs": [
 [
 "explication",
-205
+199
 ],
 [
 "delai",
-166
+152
 ]
 ]
 },
 "carsat centre val de loire": {
 "nom": "CARSAT Centre Val de Loire",
-"n": 192,
-"neg": 135,
+"n": 193,
+"neg": 134,
 "motifs": [
 [
 "delai",
@@ -4800,82 +4816,82 @@
 ],
 [
 "explication",
-63
+61
 ]
 ]
 },
 "carsat hauts de france": {
 "nom": "CARSAT Hauts de France",
-"n": 393,
-"neg": 291,
+"n": 392,
+"neg": 290,
 "motifs": [
 [
 "delai",
-151
+150
 ],
 [
 "explication",
-145
+144
 ]
 ]
 },
 "carsat languedoc-roussillon": {
 "nom": "CARSAT Languedoc-Roussillon",
-"n": 247,
-"neg": 170,
+"n": 246,
+"neg": 168,
 "motifs": [
 [
 "explication",
-88
+89
 ],
 [
 "delai",
-87
+86
 ]
 ]
 },
 "carsat midi-pyrénées": {
 "nom": "CARSAT Midi-Pyrénées",
-"n": 411,
+"n": 410,
 "neg": 269,
 "motifs": [
 [
 "explication",
-146
+147
 ],
 [
 "delai",
-130
+131
 ]
 ]
 },
 "carsat nord est": {
 "nom": "CARSAT NORD EST",
-"n": 242,
-"neg": 111,
+"n": 245,
+"neg": 113,
 "motifs": [
 [
 "explication",
-52
+53
 ],
 [
 "delai",
-51
+52
 ]
 ]
 },
 "carsat normandie": {
 "nom": "CARSAT Normandie",
-"n": 630,
-"neg": 279,
+"n": 661,
+"neg": 290,
 "motifs": [
 [
 "explication",
-171
+175
 ],
 [
 "delai",
-157
+159
 ]
 ]
 },
@@ -4886,7 +4902,7 @@
 "motifs": [
 [
 "explication",
-90
+91
 ],
 [
 "delai",
@@ -4896,37 +4912,37 @@
 },
 "carsat rhône-alpes": {
 "nom": "CARSAT Rhône-Alpes",
-"n": 590,
-"neg": 370,
+"n": 595,
+"neg": 374,
 "motifs": [
 [
 "explication",
-204
+207
 ],
 [
 "delai",
-183
+185
 ]
 ]
 },
 "carsat sud-est": {
 "nom": "CARSAT Sud-Est",
-"n": 787,
-"neg": 589,
+"n": 790,
+"neg": 590,
 "motifs": [
 [
 "delai",
-326
+328
 ],
 [
 "explication",
-316
+319
 ]
 ]
 },
 "casier judiciaire national": {
 "nom": "Casier judiciaire national",
-"n": 358,
+"n": 363,
 "neg": 107,
 "motifs": [
 [
@@ -4941,16 +4957,16 @@
 },
 "ccmsa": {
 "nom": "CCMSA",
-"n": 78,
-"neg": 63,
+"n": 80,
+"neg": 65,
 "motifs": [
 [
 "delai",
-24
+25
 ],
 [
 "explication",
-19
+20
 ]
 ]
 },
@@ -4971,7 +4987,7 @@
 },
 "centre du service national et de la jeunesse bordeaux": {
 "nom": "Centre du service national et de la jeunesse BORDEAUX",
-"n": 62,
+"n": 61,
 "neg": 8,
 "motifs": [
 [
@@ -4982,20 +4998,20 @@
 },
 "centre du service national et de la jeunesse la reunion-mayotte": {
 "nom": "Centre du service national et de la jeunesse LA REUNION-MAYOTTE",
-"n": 33,
+"n": 34,
 "neg": 0,
 "motifs": []
 },
 "centre du service national et de la jeunesse lille": {
 "nom": "Centre du service national et de la jeunesse LILLE",
-"n": 23,
+"n": 22,
 "neg": 4,
 "motifs": []
 },
 "centre du service national et de la jeunesse lyon": {
 "nom": "Centre du service national et de la jeunesse LYON",
-"n": 21,
-"neg": 11,
+"n": 22,
+"neg": 12,
 "motifs": [
 [
 "explication",
@@ -5005,35 +5021,35 @@
 },
 "centre du service national et de la jeunesse nancy": {
 "nom": "Centre du service national et de la jeunesse NANCY",
-"n": 58,
+"n": 59,
 "neg": 4,
 "motifs": []
 },
 "centre du service national et de la jeunesse paris": {
 "nom": "Centre du service national et de la jeunesse PARIS",
-"n": 121,
-"neg": 44,
+"n": 122,
+"neg": 46,
 "motifs": [
 [
 "explication",
-21
+23
 ],
 [
 "delai",
-12
+14
 ]
 ]
 },
 "centre du service national et de la jeunesse rennes": {
 "nom": "Centre du service national et de la jeunesse RENNES",
-"n": 20,
+"n": 21,
 "neg": 7,
 "motifs": []
 },
 "centre national cesu": {
 "nom": "CENTRE NATIONAL CESU",
-"n": 240,
-"neg": 90,
+"n": 247,
+"neg": 93,
 "motifs": [
 [
 "explication",
@@ -5041,13 +5057,13 @@
 ],
 [
 "delai",
-13
+15
 ]
 ]
 },
 "centre national pajemploi": {
 "nom": "CENTRE NATIONAL PAJEMPLOI",
-"n": 47,
+"n": 48,
 "neg": 41,
 "motifs": [
 [
@@ -5077,31 +5093,31 @@
 },
 "chèque énergie": {
 "nom": "Chèque énergie",
-"n": 1171,
-"neg": 698,
+"n": 1174,
+"neg": 699,
 "motifs": [
 [
 "explication",
-316
+318
 ],
 [
 "delai",
-152
+151
 ]
 ]
 },
 "cnam": {
 "nom": "CNAM",
-"n": 1034,
-"neg": 646,
+"n": 1039,
+"neg": 653,
 "motifs": [
 [
 "explication",
-178
+179
 ],
 [
 "delai",
-105
+108
 ]
 ]
 },
@@ -5169,8 +5185,8 @@
 },
 "consulat général de france à barcelone": {
 "nom": "Consulat Général de France à Barcelone",
-"n": 44,
-"neg": 9,
+"n": 46,
+"neg": 11,
 "motifs": []
 },
 "consulat général de france à beyrouth": {
@@ -5181,8 +5197,8 @@
 },
 "consulat général de france à bruxelles": {
 "nom": "Consulat Général de France à Bruxelles",
-"n": 190,
-"neg": 38,
+"n": 191,
+"neg": 37,
 "motifs": [
 [
 "explication",
@@ -5190,22 +5206,22 @@
 ],
 [
 "joignable",
-13
+12
 ]
 ]
 },
 "consulat général de france à casablanca": {
 "nom": "Consulat Général de France à Casablanca",
-"n": 86,
-"neg": 61,
+"n": 89,
+"neg": 64,
 "motifs": [
 [
 "delai",
-26
+27
 ],
 [
 "explication",
-23
+25
 ]
 ]
 },
@@ -5217,12 +5233,12 @@
 },
 "consulat général de france à dakar": {
 "nom": "Consulat Général de France à Dakar",
-"n": 114,
-"neg": 90,
+"n": 115,
+"neg": 91,
 "motifs": [
 [
 "delai",
-47
+48
 ],
 [
 "explication",
@@ -5232,7 +5248,7 @@
 },
 "consulat général de france à dubaï": {
 "nom": "Consulat Général de France à Dubaï",
-"n": 32,
+"n": 33,
 "neg": 7,
 "motifs": []
 },
@@ -5253,12 +5269,12 @@
 },
 "consulat général de france à fès": {
 "nom": "Consulat Général de France à Fès",
-"n": 31,
-"neg": 18,
+"n": 32,
+"neg": 19,
 "motifs": [
 [
 "explication",
-10
+11
 ],
 [
 "delai",
@@ -5268,7 +5284,7 @@
 },
 "consulat général de france à genève": {
 "nom": "Consulat Général de France à Genève",
-"n": 314,
+"n": 313,
 "neg": 90,
 "motifs": [
 [
@@ -5277,7 +5293,7 @@
 ],
 [
 "joignable",
-22
+21
 ]
 ]
 },
@@ -5300,12 +5316,12 @@
 },
 "consulat général de france à londres": {
 "nom": "Consulat Général de France à Londres",
-"n": 220,
-"neg": 88,
+"n": 222,
+"neg": 89,
 "motifs": [
 [
 "joignable",
-35
+34
 ],
 [
 "explication",
@@ -5315,7 +5331,7 @@
 },
 "consulat général de france à los angeles": {
 "nom": "Consulat Général de France à Los Angeles",
-"n": 44,
+"n": 45,
 "neg": 24,
 "motifs": [
 [
@@ -5330,8 +5346,8 @@
 },
 "consulat général de france à madrid": {
 "nom": "Consulat Général de France à Madrid",
-"n": 147,
-"neg": 59,
+"n": 149,
+"neg": 60,
 "motifs": [
 [
 "explication",
@@ -5360,7 +5376,7 @@
 },
 "consulat général de france à mexico": {
 "nom": "Consulat Général de France à Mexico",
-"n": 96,
+"n": 93,
 "neg": 18,
 "motifs": [
 [
@@ -5381,12 +5397,12 @@
 },
 "consulat général de france à montréal": {
 "nom": "Consulat Général de France à Montréal",
-"n": 194,
-"neg": 68,
+"n": 193,
+"neg": 66,
 "motifs": [
 [
 "explication",
-25
+24
 ],
 [
 "joignable",
@@ -5396,13 +5412,13 @@
 },
 "consulat général de france à munich": {
 "nom": "Consulat Général de France à Munich",
-"n": 30,
-"neg": 11,
+"n": 28,
+"neg": 9,
 "motifs": []
 },
 "consulat général de france à new york": {
 "nom": "Consulat Général de France à New York",
-"n": 45,
+"n": 46,
 "neg": 13,
 "motifs": [
 [
@@ -5413,16 +5429,16 @@
 },
 "consulat général de france à oran": {
 "nom": "Consulat Général de France à Oran",
-"n": 36,
-"neg": 23,
+"n": 39,
+"neg": 26,
 "motifs": [
 [
 "delai",
-22
+24
 ],
 [
 "explication",
-12
+14
 ]
 ]
 },
@@ -5439,16 +5455,16 @@
 },
 "consulat général de france à rabat": {
 "nom": "Consulat Général de France à Rabat",
-"n": 43,
-"neg": 21,
+"n": 42,
+"neg": 20,
 "motifs": [
 [
 "delai",
-12
+11
 ],
 [
 "explication",
-11
+10
 ]
 ]
 },
@@ -5466,8 +5482,8 @@
 },
 "consulat général de france à tananarive": {
 "nom": "Consulat Général de France à Tananarive",
-"n": 45,
-"neg": 22,
+"n": 44,
+"neg": 21,
 "motifs": [
 [
 "explication",
@@ -5475,24 +5491,24 @@
 ],
 [
 "delai",
-10
+9
 ]
 ]
 },
 "consulat général de france à tel-aviv": {
 "nom": "Consulat Général de France à Tel-Aviv",
-"n": 22,
+"n": 23,
 "neg": 7,
 "motifs": []
 },
 "consulat général de france à toronto": {
 "nom": "Consulat Général de France à Toronto",
-"n": 57,
-"neg": 26,
+"n": 59,
+"neg": 27,
 "motifs": [
 [
 "joignable",
-12
+13
 ],
 [
 "explication",
@@ -5502,8 +5518,8 @@
 },
 "consulat général de france à tunis": {
 "nom": "Consulat Général de France à Tunis",
-"n": 48,
-"neg": 30,
+"n": 51,
+"neg": 31,
 "motifs": [
 [
 "delai",
@@ -5532,7 +5548,7 @@
 },
 "consulat général de france à zurich": {
 "nom": "Consulat Général de France à Zurich",
-"n": 35,
+"n": 34,
 "neg": 8,
 "motifs": [
 [
@@ -5565,8 +5581,8 @@
 },
 "cpam albi": {
 "nom": "CPAM ALBI",
-"n": 23,
-"neg": 9,
+"n": 24,
+"neg": 10,
 "motifs": [
 [
 "explication",
@@ -5627,12 +5643,12 @@
 },
 "cpam artois": {
 "nom": "CPAM ARTOIS",
-"n": 32,
-"neg": 17,
+"n": 33,
+"neg": 18,
 "motifs": [
 [
 "explication",
-10
+11
 ],
 [
 "delai",
@@ -5657,8 +5673,8 @@
 },
 "cpam bas rhin": {
 "nom": "CPAM BAS RHIN",
-"n": 53,
-"neg": 25,
+"n": 52,
+"neg": 24,
 "motifs": [
 [
 "explication",
@@ -5683,31 +5699,31 @@
 },
 "cpam bobigny": {
 "nom": "CPAM BOBIGNY",
-"n": 84,
-"neg": 62,
+"n": 86,
+"neg": 64,
 "motifs": [
 [
 "delai",
-38
+40
 ],
 [
 "explication",
-29
+31
 ]
 ]
 },
 "cpam bordeaux": {
 "nom": "CPAM BORDEAUX",
-"n": 67,
-"neg": 44,
+"n": 69,
+"neg": 46,
 "motifs": [
 [
 "explication",
-24
+26
 ],
 [
 "delai",
-20
+21
 ]
 ]
 },
@@ -5724,12 +5740,12 @@
 },
 "cpam caen": {
 "nom": "CPAM CAEN",
-"n": 27,
-"neg": 11,
+"n": 28,
+"neg": 12,
 "motifs": [
 [
 "delai",
-5
+6
 ]
 ]
 },
@@ -5750,15 +5766,15 @@
 },
 "cpam cergy pontoise": {
 "nom": "CPAM CERGY PONTOISE",
-"n": 53,
-"neg": 34,
+"n": 54,
+"neg": 35,
 "motifs": [
 [
-"delai",
-16
+"explication",
+17
 ],
 [
-"explication",
+"delai",
 16
 ]
 ]
@@ -5855,16 +5871,16 @@
 },
 "cpam creteil": {
 "nom": "CPAM CRETEIL",
-"n": 77,
-"neg": 51,
+"n": 79,
+"neg": 53,
 "motifs": [
 [
 "explication",
-28
+29
 ],
 [
 "delai",
-25
+27
 ]
 ]
 },
@@ -5896,7 +5912,7 @@
 },
 "cpam de loire atlantique": {
 "nom": "CPAM de Loire Atlantique",
-"n": 104,
+"n": 105,
 "neg": 74,
 "motifs": [
 [
@@ -5958,12 +5974,12 @@
 },
 "cpam evry": {
 "nom": "CPAM EVRY",
-"n": 62,
-"neg": 36,
+"n": 61,
+"neg": 35,
 "motifs": [
 [
 "delai",
-16
+15
 ],
 [
 "explication",
@@ -6003,7 +6019,7 @@
 },
 "cpam herault": {
 "nom": "CPAM HERAULT",
-"n": 52,
+"n": 53,
 "neg": 23,
 "motifs": [
 [
@@ -6086,7 +6102,7 @@
 "cpam lille douai": {
 "nom": "CPAM LILLE DOUAI",
 "n": 104,
-"neg": 49,
+"neg": 48,
 "motifs": [
 [
 "explication",
@@ -6151,8 +6167,8 @@
 },
 "cpam marseille": {
 "nom": "CPAM MARSEILLE",
-"n": 107,
-"neg": 65,
+"n": 108,
+"neg": 66,
 "motifs": [
 [
 "explication",
@@ -6160,14 +6176,14 @@
 ],
 [
 "delai",
-24
+25
 ]
 ]
 },
 "cpam melun": {
 "nom": "CPAM MELUN",
-"n": 50,
-"neg": 22,
+"n": 51,
+"neg": 23,
 "motifs": [
 [
 "explication",
@@ -6175,7 +6191,7 @@
 ],
 [
 "delai",
-8
+9
 ]
 ]
 },
@@ -6202,23 +6218,23 @@
 },
 "cpam moselle": {
 "nom": "CPAM MOSELLE",
-"n": 50,
-"neg": 24,
+"n": 52,
+"neg": 26,
 "motifs": [
 [
 "explication",
-14
+15
 ],
 [
 "delai",
-13
+14
 ]
 ]
 },
 "cpam moulins": {
 "nom": "CPAM MOULINS",
-"n": 25,
-"neg": 15,
+"n": 24,
+"neg": 14,
 "motifs": [
 [
 "explication",
@@ -6226,7 +6242,7 @@
 ],
 [
 "delai",
-6
+5
 ]
 ]
 },
@@ -6262,8 +6278,8 @@
 },
 "cpam nice": {
 "nom": "CPAM NICE",
-"n": 80,
-"neg": 53,
+"n": 81,
+"neg": 54,
 "motifs": [
 [
 "delai",
@@ -6277,16 +6293,16 @@
 },
 "cpam nimes": {
 "nom": "CPAM NIMES",
-"n": 56,
-"neg": 20,
+"n": 57,
+"neg": 21,
 "motifs": [
 [
 "delai",
-8
+9
 ],
 [
 "explication",
-8
+9
 ]
 ]
 },
@@ -6318,16 +6334,16 @@
 },
 "cpam paris": {
 "nom": "CPAM PARIS",
-"n": 232,
-"neg": 157,
+"n": 239,
+"neg": 164,
 "motifs": [
 [
 "explication",
-78
+81
 ],
 [
 "delai",
-72
+75
 ]
 ]
 },
@@ -6386,7 +6402,7 @@
 },
 "cpam rennes": {
 "nom": "CPAM RENNES",
-"n": 54,
+"n": 53,
 "neg": 22,
 "motifs": [
 [
@@ -6416,31 +6432,31 @@
 },
 "cpam rouen elbeuf dieppe": {
 "nom": "CPAM ROUEN ELBEUF DIEPPE",
-"n": 43,
-"neg": 26,
+"n": 42,
+"neg": 25,
 "motifs": [
 [
 "explication",
-13
+12
 ],
 [
 "delai",
-9
+8
 ]
 ]
 },
 "cpam st lo": {
 "nom": "CPAM ST LO",
-"n": 314,
-"neg": 159,
+"n": 316,
+"neg": 160,
 "motifs": [
 [
 "explication",
-99
+100
 ],
 [
 "delai",
-72
+73
 ]
 ]
 },
@@ -6461,7 +6477,7 @@
 },
 "cpam toulouse": {
 "nom": "CPAM TOULOUSE",
-"n": 72,
+"n": 73,
 "neg": 30,
 "motifs": [
 [
@@ -6532,8 +6548,8 @@
 },
 "crit'air": {
 "nom": "Crit'air",
-"n": 718,
-"neg": 295,
+"n": 709,
+"neg": 292,
 "motifs": [
 [
 "explication",
@@ -6562,12 +6578,12 @@
 },
 "crous bordeaux-aquitaine": {
 "nom": "CROUS BORDEAUX-AQUITAINE",
-"n": 27,
-"neg": 23,
+"n": 26,
+"neg": 22,
 "motifs": [
 [
 "explication",
-10
+9
 ],
 [
 "delai",
@@ -6661,6 +6677,21 @@
 ]
 ]
 },
+"crous versailles": {
+"nom": "CROUS VERSAILLES",
+"n": 21,
+"neg": 20,
+"motifs": [
+[
+"explication",
+8
+],
+[
+"delai",
+7
+]
+]
+},
 "dalo": {
 "nom": "Dalo",
 "n": 25,
@@ -6685,7 +6716,7 @@
 "dgccrf": {
 "nom": "DGCCRF",
 "n": 199,
-"neg": 75,
+"neg": 77,
 "motifs": [
 [
 "explication",
@@ -6729,8 +6760,8 @@
 },
 "direction de la relation cotisants": {
 "nom": "DIRECTION DE LA RELATION COTISANTS",
-"n": 424,
-"neg": 302,
+"n": 423,
+"neg": 299,
 "motifs": [
 [
 "explication",
@@ -6738,7 +6769,7 @@
 ],
 [
 "delai",
-62
+61
 ]
 ]
 },
@@ -6759,27 +6790,27 @@
 },
 "direction des français à l'étranger et de l'administration consulaire": {
 "nom": "Direction des Français à l'étranger et de l'administration consulaire",
-"n": 1684,
-"neg": 631,
+"n": 1673,
+"neg": 626,
 "motifs": [
 [
 "explication",
-182
+181
 ],
 [
-"joignable",
-138
+"delai",
+134
 ]
 ]
 },
 "direction des offres particulieres": {
 "nom": "DIRECTION DES OFFRES PARTICULIERES",
-"n": 714,
-"neg": 312,
+"n": 707,
+"neg": 311,
 "motifs": [
 [
 "explication",
-87
+86
 ],
 [
 "delai",
@@ -6804,27 +6835,27 @@
 },
 "direction générale de l'administration pénitentiaire (ac)": {
 "nom": "Direction générale de l'administration pénitentiaire (AC)",
-"n": 43,
-"neg": 24,
+"n": 46,
+"neg": 26,
 "motifs": [
 [
 "explication",
-7
+8
 ],
 [
 "delai",
-5
+6
 ]
 ]
 },
 "direction générale de l'insee": {
 "nom": "Direction générale de l'INSEE",
-"n": 1241,
+"n": 1240,
 "neg": 566,
 "motifs": [
 [
 "explication",
-150
+149
 ],
 [
 "joignable",
@@ -6845,7 +6876,7 @@
 },
 "direction interministérielle du numérique (dinum)": {
 "nom": "Direction interministérielle du Numérique (DINUM)",
-"n": 60,
+"n": 59,
 "neg": 40,
 "motifs": [
 [
@@ -6860,14 +6891,14 @@
 },
 "direction régionale de la banque de france ile de france": {
 "nom": "Direction régionale de la Banque de France ILE DE FRANCE",
-"n": 29,
+"n": 33,
 "neg": 8,
 "motifs": []
 },
 "dispositif national du masa": {
 "nom": "Dispositif national du Masa",
-"n": 67,
-"neg": 55,
+"n": 69,
+"neg": 56,
 "motifs": [
 [
 "delai",
@@ -6881,8 +6912,8 @@
 },
 "dr auvergne-rhone-alpes-france travail": {
 "nom": "DR AUVERGNE-RHONE-ALPES-France Travail",
-"n": 261,
-"neg": 160,
+"n": 263,
+"neg": 162,
 "motifs": [
 [
 "explication",
@@ -6890,13 +6921,13 @@
 ],
 [
 "joignable",
-36
+37
 ]
 ]
 },
 "dr bourgogne-franche-comte-france travail": {
 "nom": "DR BOURGOGNE-FRANCHE-COMTE-France Travail",
-"n": 119,
+"n": 120,
 "neg": 56,
 "motifs": [
 [
@@ -6911,16 +6942,16 @@
 },
 "dr bretagne-france travail": {
 "nom": "DR BRETAGNE-France Travail",
-"n": 96,
-"neg": 58,
+"n": 97,
+"neg": 59,
 "motifs": [
 [
 "explication",
-29
+30
 ],
 [
 "joignable",
-12
+13
 ]
 ]
 },
@@ -6942,21 +6973,21 @@
 "dr grand est-france travail": {
 "nom": "DR GRAND EST-France Travail",
 "n": 161,
-"neg": 99,
+"neg": 97,
 "motifs": [
 [
 "explication",
-47
+45
 ],
 [
 "joignable",
-28
+29
 ]
 ]
 },
 "dr guadeloupe-france travail": {
 "nom": "DR GUADELOUPE-France Travail",
-"n": 30,
+"n": 29,
 "neg": 23,
 "motifs": [
 [
@@ -6971,8 +7002,8 @@
 },
 "dr hauts-de-france-france travail": {
 "nom": "DR HAUTS-DE-FRANCE-France Travail",
-"n": 155,
-"neg": 102,
+"n": 159,
+"neg": 106,
 "motifs": [
 [
 "explication",
@@ -6986,27 +7017,27 @@
 },
 "dr ile de france-france travail": {
 "nom": "DR ILE DE FRANCE-France Travail",
-"n": 581,
-"neg": 412,
+"n": 588,
+"neg": 418,
 "motifs": [
 [
 "explication",
-188
+192
 ],
 [
 "delai",
-104
+107
 ]
 ]
 },
 "dr normandie-france travail": {
 "nom": "DR NORMANDIE-France Travail",
-"n": 101,
-"neg": 64,
+"n": 102,
+"neg": 63,
 "motifs": [
 [
 "explication",
-34
+33
 ],
 [
 "delai",
@@ -7016,7 +7047,7 @@
 },
 "dr nouvelle-aquitaine-france travail": {
 "nom": "DR NOUVELLE-AQUITAINE-France Travail",
-"n": 189,
+"n": 197,
 "neg": 125,
 "motifs": [
 [
@@ -7025,18 +7056,18 @@
 ],
 [
 "joignable",
-38
+40
 ]
 ]
 },
 "dr occitanie-france travail": {
 "nom": "DR OCCITANIE-France Travail",
 "n": 228,
-"neg": 143,
+"neg": 142,
 "motifs": [
 [
 "explication",
-63
+64
 ],
 [
 "joignable",
@@ -7046,12 +7077,12 @@
 },
 "dr pays de la loire-france travail": {
 "nom": "DR PAYS DE LA LOIRE-France Travail",
-"n": 106,
-"neg": 62,
+"n": 110,
+"neg": 64,
 "motifs": [
 [
 "explication",
-25
+26
 ],
 [
 "joignable",
@@ -7062,37 +7093,26 @@
 "dr provence alpes cote d'azur-france travail": {
 "nom": "DR PROVENCE ALPES COTE D'AZUR-France Travail",
 "n": 201,
-"neg": 124,
+"neg": 125,
 "motifs": [
 [
 "explication",
-59
+60
 ],
 [
 "delai",
-43
-]
-]
-},
-"dr reunion-france travail": {
-"nom": "DR REUNION-France Travail",
-"n": 20,
-"neg": 12,
-"motifs": [
-[
-"joignable",
-5
+42
 ]
 ]
 },
 "ensap": {
 "nom": "ENSAP",
-"n": 389,
-"neg": 368,
+"n": 392,
+"neg": 371,
 "motifs": [
 [
 "explication",
-87
+86
 ],
 [
 "delai",
@@ -7102,61 +7122,61 @@
 },
 "france connect": {
 "nom": "France connect",
-"n": 1833,
-"neg": 1438,
+"n": 1843,
+"neg": 1448,
 "motifs": [
 [
 "explication",
-197
+198
 ],
 [
 "delai",
-82
+80
 ]
 ]
 },
 "france titres-ants": {
 "nom": "France Titres-ANTS",
-"n": 10801,
-"neg": 6866,
+"n": 10788,
+"neg": 6855,
 "motifs": [
 [
 "explication",
-2359
+2353
 ],
 [
 "delai",
-2218
+2209
 ]
 ]
 },
 "impots.gouv.fr": {
 "nom": "Impots.gouv.fr",
-"n": 3975,
-"neg": 1978,
+"n": 4001,
+"neg": 1994,
 "motifs": [
 [
 "explication",
-641
+643
 ],
 [
 "delai",
-107
+109
 ]
 ]
 },
 "inpi-institut national de la propriété industrielle": {
 "nom": "INPI-Institut National de la Propriété Industrielle",
-"n": 1431,
-"neg": 1251,
+"n": 1474,
+"neg": 1293,
 "motifs": [
 [
 "explication",
-533
+550
 ],
 [
 "delai",
-166
+169
 ]
 ]
 },
@@ -7177,8 +7197,8 @@
 },
 "logement social": {
 "nom": "Logement social",
-"n": 110,
-"neg": 87,
+"n": 113,
+"neg": 90,
 "motifs": [
 [
 "explication",
@@ -7186,29 +7206,29 @@
 ],
 [
 "delai",
-25
+26
 ]
 ]
 },
 "maprim'renov": {
 "nom": "maprim'renov",
-"n": 388,
-"neg": 350,
+"n": 391,
+"neg": 352,
 "motifs": [
 [
 "explication",
-171
+172
 ],
 [
 "delai",
-153
+152
 ]
 ]
 },
 "maprocuration.gouv.fr": {
 "nom": "Maprocuration.gouv.fr",
-"n": 272,
-"neg": 175,
+"n": 274,
+"neg": 176,
 "motifs": [
 [
 "explication",
@@ -7218,16 +7238,16 @@
 },
 "masecurite.fr": {
 "nom": "masecurite.fr",
-"n": 713,
-"neg": 392,
+"n": 727,
+"neg": 395,
 "motifs": [
 [
 "explication",
-118
+117
 ],
 [
 "delai",
-112
+111
 ]
 ]
 },
@@ -7244,8 +7264,8 @@
 },
 "mes services etudiant": {
 "nom": "Mes Services Etudiant",
-"n": 305,
-"neg": 278,
+"n": 303,
+"neg": 276,
 "motifs": [
 [
 "explication",
@@ -7253,28 +7273,28 @@
 ],
 [
 "delai",
-42
+41
 ]
 ]
 },
 "ministère des solidarités et de la santé": {
 "nom": "Ministère des Solidarités et de la Santé",
-"n": 147,
-"neg": 85,
+"n": 153,
+"neg": 88,
 "motifs": [
 [
 "explication",
-21
+22
 ],
 [
 "delai",
-14
+15
 ]
 ]
 },
 "ministère du travail, de l'emploi et de l'insertion": {
 "nom": "Ministère du Travail, de l'Emploi et de l'Insertion",
-"n": 288,
+"n": 289,
 "neg": 249,
 "motifs": [
 [
@@ -7283,29 +7303,29 @@
 ],
 [
 "delai",
-35
+34
 ]
 ]
 },
 "mon compte formation (cpf)": {
 "nom": "Mon Compte Formation (CPF)",
-"n": 1192,
-"neg": 1099,
+"n": 1190,
+"neg": 1095,
 "motifs": [
 [
 "explication",
-270
+272
 ],
 [
 "delai",
-119
+116
 ]
 ]
 },
 "msa ain rhône": {
 "nom": "MSA Ain Rhône",
-"n": 29,
-"neg": 25,
+"n": 28,
+"neg": 24,
 "motifs": [
 [
 "explication",
@@ -7319,23 +7339,23 @@
 },
 "msa alpes du nord": {
 "nom": "MSA Alpes du Nord",
-"n": 33,
-"neg": 27,
+"n": 32,
+"neg": 26,
 "motifs": [
 [
 "explication",
-14
+13
 ],
 [
 "delai",
-13
+12
 ]
 ]
 },
 "msa alpes vaucluse": {
 "nom": "MSA Alpes Vaucluse",
-"n": 36,
-"neg": 29,
+"n": 37,
+"neg": 30,
 "motifs": [
 [
 "delai",
@@ -7349,12 +7369,12 @@
 },
 "msa alsace": {
 "nom": "MSA Alsace",
-"n": 27,
-"neg": 20,
+"n": 26,
+"neg": 19,
 "motifs": [
 [
 "explication",
-13
+12
 ],
 [
 "delai",
@@ -7364,23 +7384,23 @@
 },
 "msa ardèche drôme loire": {
 "nom": "MSA Ardèche Drôme Loire",
-"n": 27,
-"neg": 24,
+"n": 29,
+"neg": 26,
 "motifs": [
 [
 "explication",
-15
+17
 ],
 [
 "delai",
-11
+13
 ]
 ]
 },
 "msa auvergne": {
 "nom": "MSA Auvergne",
-"n": 30,
-"neg": 21,
+"n": 29,
+"neg": 20,
 "motifs": [
 [
 "delai",
@@ -7394,8 +7414,8 @@
 },
 "msa beauce cœur de loire": {
 "nom": "MSA Beauce Cœur de Loire",
-"n": 34,
-"neg": 31,
+"n": 35,
+"neg": 32,
 "motifs": [
 [
 "delai",
@@ -7409,23 +7429,38 @@
 },
 "msa bourgogne": {
 "nom": "MSA Bourgogne",
-"n": 46,
-"neg": 39,
+"n": 44,
+"neg": 37,
 "motifs": [
-[
-"delai",
-19
-],
 [
 "explication",
 19
+],
+[
+"delai",
+18
+]
+]
+},
+"msa dordogne lot et garonne": {
+"nom": "MSA Dordogne Lot et Garonne",
+"n": 20,
+"neg": 18,
+"motifs": [
+[
+"delai",
+11
+],
+[
+"explication",
+10
 ]
 ]
 },
 "msa gironde": {
 "nom": "MSA Gironde",
-"n": 24,
-"neg": 19,
+"n": 25,
+"neg": 20,
 "motifs": [
 [
 "explication",
@@ -7454,12 +7489,12 @@
 },
 "msa ile de france": {
 "nom": "MSA Ile de France",
-"n": 93,
-"neg": 86,
+"n": 92,
+"neg": 85,
 "motifs": [
 [
 "delai",
-45
+44
 ],
 [
 "explication",
@@ -7499,12 +7534,12 @@
 },
 "msa loire atlantique vendée": {
 "nom": "MSA Loire Atlantique Vendée",
-"n": 32,
-"neg": 23,
+"n": 31,
+"neg": 22,
 "motifs": [
 [
 "explication",
-17
+16
 ],
 [
 "delai",
@@ -7514,12 +7549,12 @@
 },
 "msa marne ardennes meuse": {
 "nom": "MSA Marne Ardennes Meuse",
-"n": 38,
-"neg": 29,
+"n": 37,
+"neg": 28,
 "motifs": [
 [
 "delai",
-17
+16
 ],
 [
 "explication",
@@ -7544,23 +7579,23 @@
 },
 "msa midi pyrénées nord": {
 "nom": "MSA Midi Pyrénées Nord",
-"n": 27,
-"neg": 26,
+"n": 29,
+"neg": 28,
 "motifs": [
 [
 "delai",
-16
+18
 ],
 [
 "explication",
-8
+10
 ]
 ]
 },
 "msa midi pyrénées sud": {
 "nom": "MSA Midi Pyrénées Sud",
-"n": 42,
-"neg": 38,
+"n": 43,
+"neg": 39,
 "motifs": [
 [
 "delai",
@@ -7568,7 +7603,7 @@
 ],
 [
 "explication",
-14
+15
 ]
 ]
 },
@@ -7589,31 +7624,31 @@
 },
 "msa portes de bretagne": {
 "nom": "MSA Portes de Bretagne",
-"n": 29,
-"neg": 24,
+"n": 30,
+"neg": 25,
 "motifs": [
 [
 "explication",
-13
+14
 ],
 [
 "delai",
-12
+13
 ]
 ]
 },
 "msa provence azur": {
 "nom": "MSA Provence Azur",
-"n": 59,
-"neg": 51,
+"n": 58,
+"neg": 50,
 "motifs": [
 [
 "delai",
-30
+29
 ],
 [
 "explication",
-23
+22
 ]
 ]
 },
@@ -7635,22 +7670,22 @@
 "mte-mctrct": {
 "nom": "MTE-MCTRCT",
 "n": 170,
-"neg": 91,
+"neg": 90,
 "motifs": [
 [
 "delai",
-28
+27
 ],
 [
 "explication",
-24
+22
 ]
 ]
 },
 "omp": {
 "nom": "OMP",
-"n": 39,
-"neg": 39,
+"n": 38,
+"neg": 38,
 "motifs": [
 [
 "delai",
@@ -7664,7 +7699,7 @@
 },
 "opération tranquillité vacances (otv)": {
 "nom": "Opération tranquillité vacances (OTV)",
-"n": 320,
+"n": 321,
 "neg": 51,
 "motifs": [
 [
@@ -7690,8 +7725,8 @@
 },
 "payfip.gouv.fr": {
 "nom": "PayFip.gouv.fr",
-"n": 237,
-"neg": 219,
+"n": 244,
+"neg": 223,
 "motifs": [
 [
 "explication",
@@ -7705,23 +7740,23 @@
 },
 "perceval": {
 "nom": "PERCEVAL",
-"n": 408,
-"neg": 183,
+"n": 406,
+"neg": 180,
 "motifs": [
 [
 "explication",
-44
+43
 ],
 [
 "delai",
-28
+27
 ]
 ]
 },
 "pharos": {
 "nom": "PHAROS",
-"n": 71,
-"neg": 59,
+"n": 76,
+"neg": 63,
 "motifs": [
 [
 "explication",
@@ -7731,27 +7766,27 @@
 },
 "plainte en ligne (pel)": {
 "nom": "Plainte en ligne (PEL)",
-"n": 1214,
-"neg": 698,
+"n": 1213,
+"neg": 699,
 "motifs": [
 [
 "delai",
-210
+209
 ],
 [
 "explication",
-203
+204
 ]
 ]
 },
 "préfecture d'indre-et-loire": {
 "nom": "Préfecture d'Indre-et-Loire",
-"n": 35,
-"neg": 31,
+"n": 36,
+"neg": 32,
 "motifs": [
 [
 "delai",
-21
+22
 ],
 [
 "explication",
@@ -7761,8 +7796,8 @@
 },
 "préfecture de charente-maritime": {
 "nom": "Préfecture de Charente-Maritime",
-"n": 40,
-"neg": 37,
+"n": 41,
+"neg": 38,
 "motifs": [
 [
 "delai",
@@ -7791,46 +7826,42 @@
 },
 "préfecture de l'essonne": {
 "nom": "Préfecture de l'Essonne",
-"n": 408,
+"n": 411,
 "neg": 385,
 "motifs": [
 [
 "delai",
-302
+301
 ],
 [
 "explication",
-185
+186
 ]
 ]
 },
 "préfecture de l'eure": {
 "nom": "Préfecture de l'Eure",
-"n": 24,
+"n": 25,
 "neg": 21,
 "motifs": [
 [
 "delai",
 12
-],
-[
-"explication",
-5
 ]
 ]
 },
 "préfecture de l'eure-et-loir": {
 "nom": "Préfecture de l'Eure-et-Loir",
-"n": 29,
-"neg": 27,
+"n": 27,
+"neg": 25,
 "motifs": [
 [
 "delai",
-16
+15
 ],
 [
 "explication",
-16
+14
 ]
 ]
 },
@@ -7845,29 +7876,29 @@
 ],
 [
 "explication",
-33
+32
 ]
 ]
 },
 "préfecture de l'ille-et-vilaine": {
 "nom": "Préfecture de l'Ille-et-Vilaine",
-"n": 64,
-"neg": 52,
+"n": 61,
+"neg": 50,
 "motifs": [
 [
 "delai",
-32
+30
 ],
 [
 "explication",
-22
+20
 ]
 ]
 },
 "préfecture de l'isère": {
 "nom": "Préfecture de l'Isère",
-"n": 210,
-"neg": 185,
+"n": 208,
+"neg": 183,
 "motifs": [
 [
 "delai",
@@ -7875,14 +7906,14 @@
 ],
 [
 "explication",
-87
+88
 ]
 ]
 },
 "préfecture de l'oise": {
 "nom": "Préfecture de l'Oise",
-"n": 34,
-"neg": 24,
+"n": 33,
+"neg": 23,
 "motifs": [
 [
 "delai",
@@ -7890,18 +7921,18 @@
 ],
 [
 "explication",
-11
+10
 ]
 ]
 },
 "préfecture de la gironde": {
 "nom": "Préfecture de la Gironde",
-"n": 118,
-"neg": 98,
+"n": 121,
+"neg": 100,
 "motifs": [
 [
 "delai",
-51
+52
 ],
 [
 "explication",
@@ -7911,8 +7942,8 @@
 },
 "préfecture de la guadeloupe": {
 "nom": "Préfecture de la Guadeloupe",
-"n": 23,
-"neg": 17,
+"n": 24,
+"neg": 18,
 "motifs": [
 [
 "explication",
@@ -7926,8 +7957,8 @@
 },
 "préfecture de la haute-garonne": {
 "nom": "Préfecture de la Haute-Garonne",
-"n": 49,
-"neg": 33,
+"n": 48,
+"neg": 31,
 "motifs": [
 [
 "delai",
@@ -7935,18 +7966,18 @@
 ],
 [
 "explication",
-13
+14
 ]
 ]
 },
 "préfecture de la haute-savoie": {
 "nom": "Préfecture de la Haute-Savoie",
-"n": 90,
+"n": 91,
 "neg": 83,
 "motifs": [
 [
 "delai",
-54
+53
 ],
 [
 "explication",
@@ -7956,8 +7987,8 @@
 },
 "préfecture de la loire": {
 "nom": "Préfecture de la Loire",
-"n": 45,
-"neg": 35,
+"n": 43,
+"neg": 34,
 "motifs": [
 [
 "delai",
@@ -7971,8 +8002,8 @@
 },
 "préfecture de la loire-atlantique": {
 "nom": "Préfecture de la Loire-Atlantique",
-"n": 74,
-"neg": 53,
+"n": 76,
+"neg": 55,
 "motifs": [
 [
 "delai",
@@ -7980,29 +8011,29 @@
 ],
 [
 "explication",
-24
+26
 ]
 ]
 },
 "préfecture de la manche": {
 "nom": "Préfecture de la Manche",
-"n": 24,
-"neg": 19,
+"n": 25,
+"neg": 20,
 "motifs": [
 [
 "explication",
-10
+11
 ],
 [
 "delai",
-6
+7
 ]
 ]
 },
 "préfecture de la marne": {
 "nom": "Préfecture de la Marne",
-"n": 23,
-"neg": 19,
+"n": 24,
+"neg": 20,
 "motifs": [
 [
 "delai",
@@ -8016,16 +8047,16 @@
 },
 "préfecture de la meurthe-et-moselle": {
 "nom": "Préfecture de la Meurthe-et-Moselle",
-"n": 36,
-"neg": 23,
+"n": 37,
+"neg": 24,
 "motifs": [
 [
 "delai",
-16
+17
 ],
 [
 "explication",
-10
+11
 ]
 ]
 },
@@ -8051,11 +8082,11 @@
 "motifs": [
 [
 "delai",
-41
+39
 ],
 [
 "explication",
-31
+30
 ]
 ]
 },
@@ -8076,7 +8107,7 @@
 },
 "préfecture de la savoie": {
 "nom": "Préfecture de la Savoie",
-"n": 22,
+"n": 21,
 "neg": 15,
 "motifs": [
 [
@@ -8091,12 +8122,12 @@
 },
 "préfecture de la seine-et-marne": {
 "nom": "Préfecture de la Seine-et-Marne",
-"n": 111,
-"neg": 90,
+"n": 112,
+"neg": 91,
 "motifs": [
 [
 "delai",
-61
+62
 ],
 [
 "explication",
@@ -8106,42 +8137,42 @@
 },
 "préfecture de la seine-maritime": {
 "nom": "Préfecture de la Seine-Maritime",
-"n": 51,
-"neg": 39,
+"n": 50,
+"neg": 38,
 "motifs": [
 [
 "delai",
-26
+25
 ],
 [
 "explication",
-19
+18
 ]
 ]
 },
 "préfecture de la seine-saint-denis": {
 "nom": "Préfecture de la Seine-Saint-Denis",
-"n": 902,
-"neg": 835,
+"n": 908,
+"neg": 836,
 "motifs": [
 [
 "delai",
-680
+682
 ],
 [
 "explication",
-350
+352
 ]
 ]
 },
 "préfecture de police de paris (police)": {
 "nom": "Préfecture de police de Paris (Police)",
-"n": 38,
+"n": 39,
 "neg": 26,
 "motifs": [
 [
 "joignable",
-11
+12
 ],
 [
 "explication",
@@ -8151,44 +8182,49 @@
 },
 "préfecture de police de paris-dupa": {
 "nom": "Préfecture de police de Paris-DUPA",
-"n": 20,
-"neg": 12,
-"motifs": []
-},
-"préfecture de police de paris-délim": {
-"nom": "Préfecture de police de Paris-Délim",
-"n": 158,
-"neg": 132,
+"n": 23,
+"neg": 14,
 "motifs": [
 [
 "delai",
-98
+5
+]
+]
+},
+"préfecture de police de paris-délim": {
+"nom": "Préfecture de police de Paris-Délim",
+"n": 160,
+"neg": 134,
+"motifs": [
+[
+"delai",
+100
 ],
 [
 "explication",
-61
+62
 ]
 ]
 },
 "préfecture des alpes-maritimes": {
 "nom": "Préfecture des Alpes-Maritimes",
-"n": 157,
-"neg": 149,
+"n": 155,
+"neg": 147,
 "motifs": [
 [
 "delai",
-113
+111
 ],
 [
 "explication",
-72
+69
 ]
 ]
 },
 "préfecture des bouches-du-rhône": {
 "nom": "Préfecture des Bouches-du-Rhône",
-"n": 236,
-"neg": 209,
+"n": 237,
+"neg": 210,
 "motifs": [
 [
 "delai",
@@ -8211,7 +8247,7 @@
 ],
 [
 "explication",
-231
+229
 ]
 ]
 },
@@ -8232,23 +8268,23 @@
 },
 "préfecture des yvelines": {
 "nom": "Préfecture des Yvelines",
-"n": 220,
-"neg": 204,
+"n": 224,
+"neg": 207,
 "motifs": [
 [
 "delai",
-126
+129
 ],
 [
 "explication",
-71
+72
 ]
 ]
 },
 "préfecture du bas-rhin": {
 "nom": "Préfecture du Bas-Rhin",
-"n": 74,
-"neg": 62,
+"n": 73,
+"neg": 61,
 "motifs": [
 [
 "delai",
@@ -8262,27 +8298,27 @@
 },
 "préfecture du calvados": {
 "nom": "Préfecture du Calvados",
-"n": 37,
-"neg": 28,
+"n": 36,
+"neg": 27,
 "motifs": [
 [
 "delai",
-20
+19
 ],
 [
 "explication",
-14
+13
 ]
 ]
 },
 "préfecture du gard": {
 "nom": "Préfecture du Gard",
-"n": 63,
-"neg": 54,
+"n": 62,
+"neg": 53,
 "motifs": [
 [
 "delai",
-36
+35
 ],
 [
 "explication",
@@ -8307,7 +8343,7 @@
 },
 "préfecture du morbihan": {
 "nom": "Préfecture du Morbihan",
-"n": 22,
+"n": 24,
 "neg": 12,
 "motifs": [
 [
@@ -8318,23 +8354,23 @@
 },
 "préfecture du nord": {
 "nom": "Préfecture du Nord",
-"n": 188,
-"neg": 167,
+"n": 190,
+"neg": 169,
 "motifs": [
 [
 "delai",
-124
+123
 ],
 [
 "explication",
-66
+67
 ]
 ]
 },
 "préfecture du pas-de-calais": {
 "nom": "Préfecture du Pas-de-Calais",
-"n": 27,
-"neg": 21,
+"n": 30,
+"neg": 23,
 "motifs": [
 [
 "explication",
@@ -8342,14 +8378,14 @@
 ],
 [
 "delai",
-6
+7
 ]
 ]
 },
 "préfecture du puy-de-dôme": {
 "nom": "Préfecture du Puy-de-Dôme",
-"n": 120,
-"neg": 110,
+"n": 119,
+"neg": 109,
 "motifs": [
 [
 "delai",
@@ -8363,38 +8399,38 @@
 },
 "préfecture du rhône": {
 "nom": "Préfecture du Rhône",
-"n": 272,
-"neg": 233,
+"n": 271,
+"neg": 232,
 "motifs": [
 [
 "delai",
-184
+181
 ],
 [
 "explication",
-116
+118
 ]
 ]
 },
 "préfecture du val-d'oise": {
 "nom": "Préfecture du Val-d'Oise",
-"n": 124,
-"neg": 105,
+"n": 127,
+"neg": 108,
 "motifs": [
 [
 "delai",
-82
+83
 ],
 [
 "explication",
-51
+52
 ]
 ]
 },
 "préfecture du val-de-marne": {
 "nom": "Préfecture du Val-de-Marne",
-"n": 301,
-"neg": 275,
+"n": 300,
+"neg": 274,
 "motifs": [
 [
 "delai",
@@ -8402,14 +8438,14 @@
 ],
 [
 "explication",
-127
+126
 ]
 ]
 },
 "préfecture du var": {
 "nom": "Préfecture du Var",
 "n": 67,
-"neg": 59,
+"neg": 58,
 "motifs": [
 [
 "delai",
@@ -8423,46 +8459,46 @@
 },
 "préfecture du vaucluse": {
 "nom": "Préfecture du Vaucluse",
-"n": 28,
-"neg": 21,
+"n": 27,
+"neg": 20,
 "motifs": [
 [
 "delai",
-12
+11
 ],
 [
 "explication",
-11
+10
 ]
 ]
 },
 "relation usagers des ministères en-esre-sjva": {
 "nom": "Relation usagers des ministères EN-ESRE-SJVA",
-"n": 941,
-"neg": 786,
+"n": 939,
+"neg": 783,
 "motifs": [
 [
 "delai",
-380
+376
 ],
 [
 "explication",
-273
+271
 ]
 ]
 },
 "retraitesdeletat.gouv.fr": {
 "nom": "retraitesdeletat.gouv.fr",
-"n": 29,
-"neg": 27,
+"n": 28,
+"neg": 26,
 "motifs": [
-[
-"delai",
-11
-],
 [
 "explication",
 11
+],
+[
+"delai",
+10
 ]
 ]
 },
@@ -8474,7 +8510,7 @@
 },
 "secrétariat général du ministère de la justice": {
 "nom": "Secrétariat général du Ministère de la Justice",
-"n": 74,
+"n": 77,
 "neg": 47,
 "motifs": [
 [
@@ -8483,33 +8519,33 @@
 ],
 [
 "delai",
-9
+8
 ]
 ]
 },
 "service central d'etat civil": {
 "nom": "Service Central d'Etat Civil",
-"n": 623,
-"neg": 459,
+"n": 640,
+"neg": 473,
 "motifs": [
 [
 "delai",
-217
+220
 ],
 [
 "explication",
-131
+135
 ]
 ]
 },
 "service des impôts des particuliers (sip) bordeaux": {
 "nom": "Service des Impôts des particuliers (SIP) BORDEAUX",
-"n": 21,
-"neg": 13,
+"n": 23,
+"neg": 14,
 "motifs": [
 [
 "explication",
-5
+6
 ]
 ]
 },
@@ -8557,17 +8593,6 @@
 ]
 ]
 },
-"service des impôts des particuliers (sip) nice est-ouest-menton": {
-"nom": "Service des Impôts des particuliers (SIP) NICE EST-OUEST-MENTON",
-"n": 20,
-"neg": 15,
-"motifs": [
-[
-"explication",
-5
-]
-]
-},
 "service des impôts des particuliers (sip) nimes": {
 "nom": "Service des Impôts des particuliers (SIP) NIMES",
 "n": 29,
@@ -8604,48 +8629,33 @@
 ]
 ]
 },
-"service départemental de l'enregistrement (sde) lyon": {
-"nom": "Service départemental de l'enregistrement (SDE) LYON",
-"n": 20,
-"neg": 20,
-"motifs": [
-[
-"delai",
-16
-],
-[
-"explication",
-6
-]
-]
-},
 "service-public.gouv.fr": {
 "nom": "Service-public.gouv.fr",
-"n": 2772,
-"neg": 1489,
+"n": 2776,
+"neg": 1499,
 "motifs": [
 [
 "explication",
-385
+388
 ],
 [
 "delai",
-160
+159
 ]
 ]
 },
 "services numériques du ministère de l'intérieur": {
 "nom": "Services numériques du ministère de l'Intérieur",
-"n": 3510,
-"neg": 2941,
+"n": 3567,
+"neg": 2978,
 "motifs": [
 [
 "explication",
-1078
+1090
 ],
 [
 "delai",
-1007
+1012
 ]
 ]
 },
@@ -8662,7 +8672,7 @@
 },
 "services électoraux": {
 "nom": "Services électoraux",
-"n": 87,
+"n": 88,
 "neg": 44,
 "motifs": [
 [
@@ -8688,16 +8698,16 @@
 },
 "signalconso": {
 "nom": "SignalConso",
-"n": 758,
-"neg": 177,
+"n": 772,
+"neg": 185,
 "motifs": [
 [
 "delai",
-55
+60
 ],
 [
 "explication",
-48
+50
 ]
 ]
 },
@@ -8718,12 +8728,12 @@
 },
 "thesee": {
 "nom": "THESEE",
-"n": 181,
+"n": 183,
 "neg": 125,
 "motifs": [
 [
 "explication",
-36
+35
 ],
 [
 "delai",
@@ -8748,64 +8758,64 @@
 },
 "tribunal judiciaire de paris": {
 "nom": "Tribunal judiciaire de Paris",
-"n": 27,
-"neg": 21,
+"n": 28,
+"neg": 22,
 "motifs": [
 [
-"explication",
+"delai",
 10
 ],
 [
-"delai",
-9
+"explication",
+10
 ]
 ]
 },
 "trésorerie amendes lille amendes": {
 "nom": "Trésorerie amendes LILLE AMENDES",
-"n": 33,
-"neg": 33,
+"n": 34,
+"neg": 34,
 "motifs": [
 [
 "explication",
-15
+16
 ],
 [
 "delai",
-7
+8
 ]
 ]
 },
 "trésorerie amendes paris amendes 2eme division": {
 "nom": "Trésorerie amendes PARIS AMENDES 2EME DIVISION",
-"n": 53,
-"neg": 53,
+"n": 52,
+"neg": 52,
 "motifs": [
 [
 "explication",
-21
+20
 ],
 [
 "delai",
-9
+8
 ]
 ]
 },
 "trésorerie amendes seine-et-marne amendes": {
 "nom": "Trésorerie amendes SEINE-ET-MARNE AMENDES",
-"n": 26,
-"neg": 25,
+"n": 27,
+"neg": 26,
 "motifs": [
 [
 "explication",
-10
+11
 ]
 ]
 },
 "trésorerie amendes toulouse amendes": {
 "nom": "Trésorerie amendes TOULOUSE AMENDES",
-"n": 78,
-"neg": 73,
+"n": 77,
+"neg": 72,
 "motifs": [
 [
 "explication",
@@ -8819,8 +8829,8 @@
 },
 "télépoint": {
 "nom": "Télépoint",
-"n": 295,
-"neg": 179,
+"n": 299,
+"neg": 180,
 "motifs": [
 [
 "explication",
@@ -8847,14 +8857,25 @@
 ]
 ]
 },
-"urssaf caisse nationale": {
-"nom": "URSSAF CAISSE NATIONALE",
-"n": 41,
-"neg": 32,
+"urssaf aquitaine": {
+"nom": "URSSAF AQUITAINE",
+"n": 20,
+"neg": 16,
 "motifs": [
 [
 "explication",
-10
+11
+]
+]
+},
+"urssaf caisse nationale": {
+"nom": "URSSAF CAISSE NATIONALE",
+"n": 44,
+"neg": 35,
+"motifs": [
+[
+"explication",
+11
 ]
 ]
 },
@@ -8871,8 +8892,8 @@
 },
 "urssaf rhône alpes": {
 "nom": "URSSAF RHÔNE ALPES",
-"n": 36,
-"neg": 29,
+"n": 39,
+"neg": 31,
 "motifs": [
 [
 "explication",
@@ -8880,18 +8901,22 @@
 ],
 [
 "delai",
-5
+6
 ]
 ]
 },
 "urssaf île de france": {
 "nom": "URSSAF ÎLE DE FRANCE",
-"n": 61,
-"neg": 51,
+"n": 66,
+"neg": 56,
 "motifs": [
 [
 "explication",
-13
+14
+],
+[
+"delai",
+5
 ]
 ]
 }
@@ -8902,48 +8927,48 @@
 {
 "adresse": "immatriculation.ants.gouv.fr",
 "domaine": "immatriculation",
-"n": 1256,
-"neg": 769,
+"n": 1292,
+"neg": 790,
 "motifs": [
 [
 "explication",
-300
+310
 ],
 [
 "delai",
-232
+239
 ]
 ]
 },
 {
 "adresse": "passeport.ants.gouv.fr",
 "domaine": "passeport et carte d'identité",
-"n": 578,
-"neg": 413,
+"n": 582,
+"neg": 416,
 "motifs": [
 [
 "delai",
-146
+145
 ],
 [
 "explication",
-139
+140
 ]
 ]
 },
 {
 "adresse": "permisdeconduire.ants.gouv.fr",
 "domaine": "permis de conduire",
-"n": 1343,
-"neg": 532,
+"n": 1369,
+"neg": 539,
 "motifs": [
 [
 "explication",
-204
+209
 ],
 [
 "delai",
-198
+199
 ]
 ]
 }
@@ -8951,16 +8976,16 @@
 "anef": {
 "adresse": "administration-etrangers-en-france.interieur.gouv.fr",
 "definition": "typologie « ANEF » ou tag métier « Titre de séjour »",
-"n": 5344,
-"neg": 4803,
+"n": 5348,
+"neg": 4799,
 "motifs": [
 [
 "delai",
-3691
+3686
 ],
 [
 "explication",
-2240
+2239
 ]
 ]
 },
@@ -8979,8 +9004,8 @@
 },
 "préfecture de charente-maritime": {
 "nom": "Préfecture de Charente-Maritime",
-"n": 22,
-"neg": 20,
+"n": 23,
+"neg": 21,
 "motifs": [
 [
 "delai",
@@ -9032,8 +9057,8 @@
 },
 "préfecture de l'aude": {
 "nom": "Préfecture de l'Aude",
-"n": 14,
-"neg": 12,
+"n": 13,
+"neg": 11,
 "motifs": []
 },
 "préfecture de l'aveyron": {
@@ -9044,8 +9069,8 @@
 },
 "préfecture de l'essonne": {
 "nom": "Préfecture de l'Essonne",
-"n": 68,
-"neg": 59,
+"n": 70,
+"neg": 60,
 "motifs": [
 [
 "delai",
@@ -9053,34 +9078,34 @@
 ],
 [
 "explication",
-27
+28
 ]
 ]
 },
 "préfecture de l'eure": {
 "nom": "Préfecture de l'Eure",
-"n": 11,
-"neg": 9,
+"n": 13,
+"neg": 10,
 "motifs": []
 },
 "préfecture de l'eure-et-loir": {
 "nom": "Préfecture de l'Eure-et-Loir",
-"n": 16,
-"neg": 14,
+"n": 14,
+"neg": 12,
 "motifs": []
 },
 "préfecture de l'hérault": {
 "nom": "Préfecture de l'Hérault",
-"n": 30,
-"neg": 21,
+"n": 29,
+"neg": 20,
 "motifs": [
 [
 "explication",
-8
+7
 ],
 [
 "delai",
-7
+6
 ]
 ]
 },
@@ -9101,14 +9126,14 @@
 },
 "préfecture de l'indre": {
 "nom": "Préfecture de l'Indre",
-"n": 4,
-"neg": 2,
+"n": 5,
+"neg": 3,
 "motifs": []
 },
 "préfecture de l'isère": {
 "nom": "Préfecture de l'Isère",
 "n": 57,
-"neg": 47,
+"neg": 46,
 "motifs": [
 [
 "explication",
@@ -9164,14 +9189,14 @@
 },
 "préfecture de la drôme": {
 "nom": "Préfecture de la Drôme",
-"n": 8,
-"neg": 5,
+"n": 7,
+"neg": 4,
 "motifs": []
 },
 "préfecture de la gironde": {
 "nom": "Préfecture de la Gironde",
-"n": 68,
-"neg": 56,
+"n": 70,
+"neg": 57,
 "motifs": [
 [
 "delai",
@@ -9185,8 +9210,8 @@
 },
 "préfecture de la guadeloupe": {
 "nom": "Préfecture de la Guadeloupe",
-"n": 12,
-"neg": 9,
+"n": 13,
+"neg": 10,
 "motifs": []
 },
 "préfecture de la guyane française": {
@@ -9203,12 +9228,12 @@
 },
 "préfecture de la haute-garonne": {
 "nom": "Préfecture de la Haute-Garonne",
-"n": 33,
-"neg": 22,
+"n": 30,
+"neg": 19,
 "motifs": [
 [
 "delai",
-11
+10
 ],
 [
 "explication",
@@ -9230,8 +9255,8 @@
 },
 "préfecture de la haute-savoie": {
 "nom": "Préfecture de la Haute-Savoie",
-"n": 22,
-"neg": 17,
+"n": 21,
+"neg": 16,
 "motifs": [
 [
 "explication",
@@ -9239,7 +9264,7 @@
 ],
 [
 "delai",
-7
+6
 ]
 ]
 },
@@ -9257,8 +9282,8 @@
 },
 "préfecture de la loire": {
 "nom": "Préfecture de la Loire",
-"n": 23,
-"neg": 15,
+"n": 21,
+"neg": 14,
 "motifs": [
 [
 "explication",
@@ -9268,15 +9293,15 @@
 },
 "préfecture de la loire-atlantique": {
 "nom": "Préfecture de la Loire-Atlantique",
-"n": 36,
-"neg": 21,
+"n": 37,
+"neg": 22,
 "motifs": [
 [
-"delai",
-11
+"explication",
+12
 ],
 [
-"explication",
+"delai",
 10
 ]
 ]
@@ -9289,12 +9314,12 @@
 },
 "préfecture de la manche": {
 "nom": "Préfecture de la Manche",
-"n": 20,
-"neg": 15,
+"n": 21,
+"neg": 16,
 "motifs": [
 [
 "explication",
-8
+9
 ]
 ]
 },
@@ -9324,8 +9349,8 @@
 },
 "préfecture de la meuse": {
 "nom": "Préfecture de la Meuse",
-"n": 6,
-"neg": 4,
+"n": 7,
+"neg": 5,
 "motifs": []
 },
 "préfecture de la moselle": {
@@ -9342,7 +9367,7 @@
 },
 "préfecture de la région île de france": {
 "nom": "Préfecture de la région île de France",
-"n": 17,
+"n": 18,
 "neg": 15,
 "motifs": []
 },
@@ -9372,12 +9397,12 @@
 },
 "préfecture de la seine-et-marne": {
 "nom": "Préfecture de la Seine-et-Marne",
-"n": 48,
-"neg": 37,
+"n": 49,
+"neg": 38,
 "motifs": [
 [
 "delai",
-19
+20
 ],
 [
 "explication",
@@ -9393,16 +9418,16 @@
 },
 "préfecture de la seine-saint-denis": {
 "nom": "Préfecture de la Seine-Saint-Denis",
-"n": 85,
-"neg": 72,
+"n": 89,
+"neg": 76,
 "motifs": [
 [
 "delai",
-44
+48
 ],
 [
 "explication",
-37
+41
 ]
 ]
 },
@@ -9432,12 +9457,12 @@
 },
 "préfecture de police de paris (police)": {
 "nom": "Préfecture de police de Paris (Police)",
-"n": 31,
+"n": 32,
 "neg": 20,
 "motifs": [
 [
 "joignable",
-11
+12
 ],
 [
 "explication",
@@ -9447,14 +9472,14 @@
 },
 "préfecture de police de paris-dupa": {
 "nom": "Préfecture de police de Paris-DUPA",
-"n": 20,
-"neg": 12,
+"n": 22,
+"neg": 13,
 "motifs": []
 },
 "préfecture de police de paris-délim": {
 "nom": "Préfecture de police de Paris-Délim",
-"n": 18,
-"neg": 11,
+"n": 19,
+"neg": 12,
 "motifs": []
 },
 "préfecture de saint-pierre-et-miquelon": {
@@ -9471,12 +9496,12 @@
 },
 "préfecture des alpes-maritimes": {
 "nom": "Préfecture des Alpes-Maritimes",
-"n": 38,
-"neg": 32,
+"n": 39,
+"neg": 33,
 "motifs": [
 [
 "delai",
-20
+21
 ],
 [
 "explication",
@@ -9531,16 +9556,16 @@
 },
 "préfecture des hauts-de-seine": {
 "nom": "Préfecture des Hauts-de-Seine",
-"n": 66,
-"neg": 53,
+"n": 67,
+"neg": 54,
 "motifs": [
 [
 "explication",
-30
+31
 ],
 [
 "delai",
-22
+23
 ]
 ]
 },
@@ -9552,8 +9577,8 @@
 },
 "préfecture des pyrénées-atlantiques": {
 "nom": "Préfecture des Pyrénées-Atlantiques",
-"n": 9,
-"neg": 9,
+"n": 11,
+"neg": 10,
 "motifs": []
 },
 "préfecture des pyrénées-orientales": {
@@ -9575,16 +9600,16 @@
 },
 "préfecture des yvelines": {
 "nom": "Préfecture des Yvelines",
-"n": 54,
-"neg": 45,
+"n": 55,
+"neg": 46,
 "motifs": [
 [
 "explication",
-20
+21
 ],
 [
 "delai",
-18
+19
 ]
 ]
 },
@@ -9677,7 +9702,7 @@
 },
 "préfecture du lot-et-garonne": {
 "nom": "Préfecture du Lot-et-Garonne",
-"n": 6,
+"n": 5,
 "neg": 3,
 "motifs": []
 },
@@ -9689,35 +9714,35 @@
 },
 "préfecture du morbihan": {
 "nom": "Préfecture du Morbihan",
-"n": 17,
+"n": 19,
 "neg": 8,
 "motifs": []
 },
 "préfecture du nord": {
 "nom": "Préfecture du Nord",
-"n": 41,
-"neg": 28,
+"n": 44,
+"neg": 31,
 "motifs": [
 [
 "delai",
-11
+12
 ],
 [
 "explication",
-9
+11
 ]
 ]
 },
 "préfecture du pas-de-calais": {
 "nom": "Préfecture du Pas-de-Calais",
-"n": 17,
-"neg": 14,
+"n": 19,
+"neg": 15,
 "motifs": []
 },
 "préfecture du puy-de-dôme": {
 "nom": "Préfecture du Puy-de-Dôme",
-"n": 36,
-"neg": 30,
+"n": 35,
+"neg": 29,
 "motifs": [
 [
 "delai",
@@ -9731,8 +9756,8 @@
 },
 "préfecture du rhône": {
 "nom": "Préfecture du Rhône",
-"n": 53,
-"neg": 36,
+"n": 54,
+"neg": 37,
 "motifs": [
 [
 "delai",
@@ -9740,7 +9765,7 @@
 ],
 [
 "explication",
-17
+18
 ]
 ]
 },
@@ -9764,8 +9789,8 @@
 },
 "préfecture du val-d'oise": {
 "nom": "Préfecture du Val-d'Oise",
-"n": 21,
-"neg": 13,
+"n": 23,
+"neg": 15,
 "motifs": [
 [
 "explication",
@@ -9779,23 +9804,23 @@
 },
 "préfecture du val-de-marne": {
 "nom": "Préfecture du Val-de-Marne",
-"n": 45,
-"neg": 38,
+"n": 48,
+"neg": 41,
 "motifs": [
 [
 "delai",
-23
+25
 ],
 [
 "explication",
-21
+22
 ]
 ]
 },
 "préfecture du var": {
 "nom": "Préfecture du Var",
 "n": 49,
-"neg": 42,
+"neg": 41,
 "motifs": [
 [
 "delai",
@@ -9827,8 +9852,8 @@
 },
 "sous-préfecture d'argenteuil": {
 "nom": "Sous-Préfecture d'Argenteuil",
-"n": 1,
-"neg": 1,
+"n": 2,
+"neg": 2,
 "motifs": []
 },
 "sous-préfecture de bayonne": {
@@ -9865,6 +9890,12 @@
 "nom": "Sous-Préfecture de Jonzac",
 "n": 3,
 "neg": 2,
+"motifs": []
+},
+"sous-préfecture de l'haÿ-les-roses": {
+"nom": "Sous-préfecture de l'Haÿ-les-Roses",
+"n": 5,
+"neg": 0,
 "motifs": []
 },
 "sous-préfecture de muret": {

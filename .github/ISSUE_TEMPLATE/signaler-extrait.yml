@@ -1,0 +1,32 @@
+name: Signaler un extrait de retour d'usager
+description: Un extrait de Services Publics+ affiché sous un point de vigilance de « Où faire sa démarche ? » qui permettrait de reconnaître quelqu'un, ou qui ne devrait pas être publié.
+title: "Extrait à retirer : "
+labels: ["signalement-extrait"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci. **Ne recopiez pas l'extrait ni aucune donnée personnelle** (nom, numéro de dossier, adresse, téléphone, santé) : ce signalement est public une fois envoyé. La cible et la date de l'extrait suffisent, la page les a recopiées.
+
+        L'extrait signalé est retiré à la mise à jour suivante au plus tard, ou plus tôt à la demande de l'éditeur.
+  - type: input
+    id: cible
+    attributes:
+      label: Portée des extraits
+      description: Recopiée par la page (par exemple « Retours sur la préfecture de la Seine-Saint-Denis, toutes démarches confondues »).
+  - type: input
+    id: extraits
+    attributes:
+      label: Mois des extraits affichés
+      description: Recopiés par la page, dans l'ordre d'affichage. Indiquez ci-dessous lequel (1er, 2e ou 3e).
+  - type: input
+    id: fiche
+    attributes:
+      label: Démarche où l'extrait est affiché
+      description: Référence du répertoire (DN-…, SP-…), recopiée par la page.
+  - type: textarea
+    id: motif
+    attributes:
+      label: Quel extrait, et pourquoi le retirer
+    validations:
+      required: true
