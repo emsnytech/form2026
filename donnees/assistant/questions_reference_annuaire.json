@@ -447,13 +447,21 @@
    "theme": "permis",
    "q": "aménagement permis de conduire",
    "ok": [
-    "DN-92656"
+    "DN-92656",
+    "DN-142602"
    ],
    "options": {
     "dep": "80"
    },
    "origine": "Annuaire DN, recherches répétées",
-   "famille": "noyau"
+   "famille": "noyau",
+   "ok_elargi": [
+    {
+     "id": "DN-142602",
+     "date": "2026-12-03",
+     "decision": "éditeur (consigne du 3 décembre 2026, partie A1)"
+    }
+   ]
   },
   {
    "theme": "permis",

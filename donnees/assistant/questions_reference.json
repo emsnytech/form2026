@@ -164,10 +164,18 @@
    "theme": "santé",
    "q": "soins à l'étranger remboursement",
    "ok": [
-    "SP-R62328"
+    "SP-R62328",
+    "SP-F213"
    ],
    "origine": "Observatoire",
-   "famille": "noyau"
+   "famille": "noyau",
+   "ok_elargi": [
+    {
+     "id": "SP-F213",
+     "date": "2026-12-03",
+     "decision": "éditeur (consigne du 3 décembre 2026, partie A1)"
+    }
+   ]
   },
   {
    "theme": "santé",
@@ -741,10 +749,18 @@
     "SP-R67351",
     "SP-R49276",
     "SP-R67336",
-    "SP-F31133"
+    "SP-F31133",
+    "SP-R42947"
    ],
    "origine": "Observatoire",
-   "famille": "noyau"
+   "famille": "noyau",
+   "ok_elargi": [
+    {
+     "id": "SP-R42947",
+     "date": "2026-12-03",
+     "decision": "éditeur (consigne du 3 décembre 2026, partie A1)"
+    }
+   ]
   },
   {
    "theme": "véhicule",
@@ -1110,10 +1126,18 @@
    "theme": "étrangers",
    "q": "naturalisation",
    "ok": [
-    "SP-F2213"
+    "SP-F2213",
+    "SP-R59398"
    ],
    "origine": "Observatoire",
-   "famille": "noyau"
+   "famille": "noyau",
+   "ok_elargi": [
+    {
+     "id": "SP-R59398",
+     "date": "2026-12-03",
+     "decision": "éditeur (consigne du 3 décembre 2026, partie A1)"
+    }
+   ]
   },
   {
    "theme": "étrangers",
@@ -1316,10 +1340,18 @@
    "q": "pension alimentaire impayée",
    "ok": [
     "SP-R57339",
-    "SP-F1249"
+    "SP-F1249",
+    "SP-F998"
    ],
    "origine": "Observatoire",
-   "famille": "noyau"
+   "famille": "noyau",
+   "ok_elargi": [
+    {
+     "id": "SP-F998",
+     "date": "2026-12-03",
+     "decision": "éditeur (consigne du 3 décembre 2026, partie A1)"
+    }
+   ]
   },
   {
    "theme": "famille",
@@ -2045,6 +2077,18 @@
    "famille": "noyau",
    "statut": "en attente",
    "attente": "écart de vocabulaire (« feu d'artifice » / « spectacle pyrotechnique ») : reformulations d'usager, partie 3 de la consigne du 1er décembre 2026"
+  },
+  {
+   "theme": "sécurité",
+   "q": "je veux organiser un feu d'artifice",
+   "ok": [
+    "DN-116841",
+    "SP-R14323"
+   ],
+   "origine": "Signalement 2026-12-03",
+   "famille": "noyau",
+   "statut": "en attente",
+   "attente": "écart de vocabulaire (« feu d'artifice » / « spectacle pyrotechnique ») et démarches fluviales d'Indre-et-Loire devant la démarche nationale : reformulations d'usager (consigne du 3 décembre 2026, partie A)"
   }
  ],
  "echantillon_examen": [
