@@ -46,16 +46,6 @@
 ],
 "extraits": [
 {
-"empreinte": "f6f393509a4e2822",
-"date": "2026-12",
-"criteres": [
-"delai",
-"explication"
-],
-"texte": "J’ai demandé un renouvellement de mon titre de séjour en janvier de cette année. Mon titre actuel est maintenant expiré depuis avril. D’abord, ce n’était pas clair si je devais passer les examens de français et civique, mais j’ai compris qu’il le fallait lorsque la préfecture a…",
-"v": "B"
-},
-{
 "empreinte": "29c16c816aa770fd",
 "date": "2026-12",
 "criteres": [
@@ -64,6 +54,16 @@
 ],
 "texte": "J'ai déposé un dossier de demande d'attestation de prolongation d'instruction sur Démarche numérique avant l'expiration de mon API actuelle, en prévision du délai de traitement. Après près de deux mois, mon dossier a été accepté avec le message suivant :\"Veuillez consulter…",
 "v": "A"
+},
+{
+"empreinte": "ea5b41ecff6c5849",
+"date": "2026-11",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour, Mon titre de séjour est fabriqué et disponible à la préfecture des Bouches-du-Rhône (Marseille), ce que vos services m’ont confirmé par courriel le [10 novembre2026], bien que mon compte ANEF affiche toujours « en fabrication ». Malgré plusieurs relances par e-mail…",
+"v": "B"
 },
 {
 "empreinte": "973d5bc04abbd0c6",
@@ -906,12 +906,12 @@
 "v": "A"
 },
 {
-"empreinte": "c26806163bc75f4c",
+"empreinte": "4f28a18e5e86be6c",
 "date": "2025-07",
 "criteres": [
 "explication"
 ],
-"texte": "Démarche assez simple MAIS impossible de connaitre l'état de la demande. Impossible d'avoir un contact ! Dossier accepté mais impossible de retrouver la marche à suivre pour commander une médaille ! Bref service à minima qui ne répond pas aux questions et n'aide pas à avancer.",
+"texte": "Cette préfecture est une honte pour la France et les Français. Un gâchis de nos impôts pour payer des incapables... Une loterie pour obtenir des rendez-vous. Des pré-demandes d'enregistrement pour faire encore plus traîner les dossiers. On vous rit au nez quand vous annoncez…",
 "v": "A"
 }
 ]
@@ -1052,15 +1052,6 @@
 ],
 "extraits": [
 {
-"empreinte": "a4e15433a968400d",
-"date": "2026-10",
-"criteres": [
-"explication"
-],
-"texte": "J'ai fait ma demande de médaille d'honneur du travail en mai 2026, nous sommes fin octobre, je n'ai aucune information : je ne sais pas où en est ma demande. C'est inacceptable",
-"v": "B"
-},
-{
 "empreinte": "0af41efa81503708",
 "date": "2026-02",
 "criteres": [
@@ -1076,6 +1067,15 @@
 "explication"
 ],
 "texte": "Voulant déposer un dossier association en préfecture (et en ligne) au nom d'un club service de bénévoles , on a vu le dossier rejeté plusieurs fois ; dans certains cas de rejets , c'était notre \"faute\" et nous avons corrigé ; mais le dossier revenait avec une nouvelle erreur…",
+"v": "B"
+},
+{
+"empreinte": "8a053e198bcc87d4",
+"date": "2025-06",
+"criteres": [
+"explication"
+],
+"texte": "Je n'arrive pas à créer un compte SIA en tant que chasseur. Le dernier jour de la date butoir, je n'y suis pas parvenu et depuis, malgré de nombreuses tentatives, impossible, avec un message d'erreur lors de la validation de la première page \"identité\" ( erreur lors de l'accès…",
 "v": "B"
 }
 ]
@@ -1103,22 +1103,22 @@
 "v": "A"
 },
 {
-"empreinte": "4f4082f67fcc3fc5",
-"date": "2026-09",
-"criteres": [
-"explication",
-"delai"
-],
-"texte": "J'ai déposé une demande le 10 juin 2026 pour obtenir une médaille du travail or. Courant août j'ai adressé un message au service, qui préalablement avait accusé réception et instruction du dossier, pour connaître le suivi. Une réponse m'a été donnée, m'indiquant qu'on ne…",
-"v": "B"
-},
-{
 "empreinte": "30ab7c69b0f4d4cf",
 "date": "2026-07",
 "criteres": [
 "explication"
 ],
 "texte": "J’ai même pas les mots pour les préfectures qui traitent les demandes des étrangers , ma situation se retrouve dans une impasse et pas moyen d’avoir un rendez-vous physique ou téléphonique, on est livré à nous même face à nos questionnements, les réponses à nos demandes n’ont…",
+"v": "B"
+},
+{
+"empreinte": "63cc9f039b599694",
+"date": "2026-06",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Envoie de justificatif pour une année avec une pleine activité \"travaille et service militaire\" et malgré tout seulement 3 trimestres de comptés.",
 "v": "B"
 }
 ]
@@ -1135,15 +1135,6 @@
 ],
 "extraits": [
 {
-"empreinte": "aefa8bf263206bbc",
-"date": "2026-11",
-"criteres": [
-"explication"
-],
-"texte": "Aucune réponse à mes relances concernant ma demande de médaille du travail que se soit en ligne ou par mail. Dossier en instruction depuis 4 mois sans demande de pièces complémentaires. Comment faire maintenant pour avoir un retour, qui puis-je contacter ?",
-"v": "A"
-},
-{
 "empreinte": "ceedd4aa58abd108",
 "date": "2026-09",
 "criteres": [
@@ -1151,6 +1142,15 @@
 ],
 "texte": "Cela fait plusieurs fois que j'essaie de faire le changement du siège social pour notre association. Je reçois un refus par mail, mais aucun document dans mon espace association, donc je ne sais pas pourquoi. Pourtant, j'ai fourni les documents : procès-verbal signé par la…",
 "v": "A"
+},
+{
+"empreinte": "9e6b55f78975a4cb",
+"date": "2026-07",
+"criteres": [
+"explication"
+],
+"texte": "La Préfecture de la Manche m'indique que c'est au ministère d'envoyer la lettre 44 et non la Préfecture. Permis déposé en Préfecture il y a 4 mois et enregistré que ce jour au ministère.",
+"v": "B"
 },
 {
 "empreinte": "398e6c6467078e34",
@@ -1430,15 +1430,6 @@
 ],
 "extraits": [
 {
-"empreinte": "f78f1edc1fffe1b5",
-"date": "2026-11",
-"criteres": [
-"delai"
-],
-"texte": "Bonjour, Mon dossier de médaille d'honneur du travail a été validé pour la promotion du 14 juillet 2026 et mon nom figure dans l'arrêté n°xxx du 22 septembre 2026. Le courriel de validation indiquait que le diplôme serait envoyé à l'employeur dans le mois suivant l'arrêté…",
-"v": "B"
-},
-{
 "empreinte": "0f7fcfd5169854db",
 "date": "2026-11",
 "criteres": [
@@ -1456,6 +1447,16 @@
 ],
 "texte": "Des mois d’instruction sans réponse claire. Des attestations provisoires à répétition. Aucun interlocuteur réel. Mon dossier est complet, déposé dans les délais, pourtant il reste bloqué dans un silence administratif total. Impossible d’obtenir une explication précise…",
 "v": "A"
+},
+{
+"empreinte": "3db3e8b98c379d97",
+"date": "2025-09",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "J'ai acheté un véhicule dans un grand garage le 2 Mai 2025 avec une carte grise provisoire jusqu'au 1 Septembre. Aujourd'hui 16 Septembre mon véhicule est immobilisé dans mon garage et plus assuré car toujours pas de carte grise plus de 4 mois après, alors qu'auparavant elle…",
+"v": "B"
 }
 ]
 },
@@ -1672,13 +1673,12 @@
 "v": "A"
 },
 {
-"empreinte": "2bceafbc3bf283ca",
-"date": "2026-07",
+"empreinte": "1d00c3cd6aecec15",
+"date": "2026-06",
 "criteres": [
-"delai",
-"explication"
+"delai"
 ],
-"texte": "J’ai déposé une demande de renouvellement de passeport le 28 avril 2026. En mairie (94), on m’avait annoncé un délai de moins de quatre semaines, instruction et fabrication comprises. Plus de deux mois après, mon dossier est toujours en cours d’instruction. Une « instruction…",
+"texte": "Bonjour. J’ai effectué mon renouvellement au mois de janvier dernier. Nous sommes le 26 juin et à ce jour aucune validation pour le moment. Lorsque j’appelle, ils nous disent que tout est OK qu’il n’y a pas d’avis défavorable, et ensuite rien ne se passe, je comprends qu'il…",
 "v": "B"
 }
 ]
@@ -1712,15 +1712,6 @@
 "v": "B"
 },
 {
-"empreinte": "b7d57563ccd742f6",
-"date": "2025-12",
-"criteres": [
-"explication"
-],
-"texte": "Ma démarche à la mairie pour un renouvellement de passeport s'est soldée par un refus de la préfecture qui me demande un acte de naissance pour vérifier que mon prénom (écrit en minuscules) est bien accentué, sur mon ancien passeport il l'est! D'autre part, ayant refait ma…",
-"v": "B"
-},
-{
 "empreinte": "7212f8e7a1a06f7b",
 "date": "2025-06",
 "criteres": [
@@ -1729,6 +1720,15 @@
 ],
 "texte": "Bonjour J'ai effectué une pré-demande de CNI ensuite j'ai eu rdv a la mairie pour donner tout mes documents Le statut sur le site de l'ANTS le statut du suivi n'a pas bougé depuis des semaines toujours en instruction et ce ,depuis le premier jour . J'ai appelé la mairie de…",
 "v": "A"
+},
+{
+"empreinte": "493272b970169008",
+"date": "2025-05",
+"criteres": [
+"delai"
+],
+"texte": "J'ai déposé une demande de VIDEOPROTECTION PAR TELEPROCEDURE mi-décembre. 15 mai, le Cerfa en attente de traitement par la préfecture. Il n'est même pas en cours d'instruction !",
+"v": "B"
 }
 ]
 },
@@ -2007,15 +2007,6 @@
 "70e837094447995b"
 ],
 "extraits": [
-{
-"empreinte": "f5d698cd276ea90c",
-"date": "2026-11",
-"criteres": [
-"explication"
-],
-"texte": "Bonjour, Fin septembre : création de compte sur la CAF via remplissage automatique grâce à FranceConnect. Les informations sont erronées : Prénom + Nom marié au lieu de Prénom + Nom. Le nom marié étant le nom de famille de mon conjoint. Donc fin septembre, tentative d'appel…",
-"v": "B"
-},
 {
 "empreinte": "d2b484c5e8aa90eb",
 "date": "2026-01",
@@ -2374,15 +2365,6 @@
 ],
 "texte": "impossible d'avoir une personne au téléphone , temps d'attente annoncé moins de 15 mn , 3o mn après toujours rien le matin entre 9h30 et 10 h ; ceci 2 fois par semaine pendant 4 semaine . Essais changement de mail : impossible. Comment fait on pour avoir des nouvelles d'un…",
 "v": "A"
-},
-{
-"empreinte": "51eeccb452268b96",
-"date": "2025-10",
-"criteres": [
-"explication"
-],
-"texte": "Après plusieurs tentatives pour joindre la CAF, je suis tombée sur un conseiller. J'ai expliqué la situation car cela concernait le dossier de ma mère pour ses ressources trimestrielles. Il m'a fait comprendre que je prenais mon temps et que je n'étais pas seule, qu'il avait…",
-"v": "B"
 }
 ]
 },
@@ -2471,15 +2453,6 @@
 ],
 "extraits": [
 {
-"empreinte": "e57d3d5a8c648ba6",
-"date": "2026-09",
-"criteres": [
-"explication"
-],
-"texte": "Étant étudiante, ma simulation estimait mon aide au logement à environ 200 € par mois, mais je ne perçois finalement que 53 €. Je comprends qu’une simulation soit indicative, mais une différence de près de 150 €, soit une aide divisée par 4, mérite tout de même une explication…",
-"v": "B"
-},
-{
 "empreinte": "980968e1665d4c3b",
 "date": "2026-08",
 "criteres": [
@@ -2487,6 +2460,16 @@
 "explication"
 ],
 "texte": "Suite à un déménagement en début d'année, je contacte la caf pour avoir le droit à une aide pour le centre aéré. J'ai réussis a trouver très vite un nouvel emploi et là on m'annonce que je n'avais qu'à déménager à un autre moment et que je n'ai qu'a voir avec ma caf précédente…",
+"v": "B"
+},
+{
+"empreinte": "b120204a4993477a",
+"date": "2026-07",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Je passe de la MSA à la CAF. Je fais mes demandes d'aides à la CAF. Il y a un problème avec la MSA tout ça en 2025. La CAF fait une demande janvier 2026 à la MSA. J'essaie de contacter la CAF la MSA il y a un problème avec mon dossier je viens de tout perdre mon emploi m'a…",
 "v": "B"
 },
 {
@@ -2644,21 +2627,12 @@
 ],
 "extraits": [
 {
-"empreinte": "bad13cf6a2cc50fd",
-"date": "2026-09",
+"empreinte": "9843b55213413696",
+"date": "2026-01",
 "criteres": [
 "explication"
 ],
-"texte": "J'ai fait une simulation d'aide au logement actuellement je suis a 49 euros et en simulation il me dise que j ai le droit a 369 euros",
-"v": "B"
-},
-{
-"empreinte": "0d3abe80500489f2",
-"date": "2026-09",
-"criteres": [
-"explication"
-],
-"texte": "J'ai emménagé le 3 juillet, j'ai fait ma demande d'allocation logements tout de suite, leur ai fourni tous les documents. Je les contacte par téléphone, on me dit qu'ils ont tout et que j'aurai une réponse mi-août. N'ayant toujours rien, je les appelle aujourd'hui 7 septembre…",
+"texte": "Il y a trois mois j’avais déjà déclarer mon changement de situation pro. Donc en 2025. Aujourd’hui je reçois un message pour demander de déclarer ma situation pro car ils ne savent pas depuis le 1 janvier 2026 ? Donc après 3 mois et même après avoir confirmer le changement lors…",
 "v": "B"
 },
 {
@@ -2669,6 +2643,15 @@
 ],
 "texte": "1/ accès au service trop complexe 2/ quelle incidence pour le propriétaire s'il ne déclare pas son locataire ? 3/ pourquoi la déclaration doit-elle se faire sur une présence en juillet ? 4/ impossible de déclarer la présence d'un seul locataire (= loyer total identique au loyer…",
 "v": "A"
+},
+{
+"empreinte": "8563daf0f13b5588",
+"date": "2025-08",
+"criteres": [
+"explication"
+],
+"texte": "Le problème, c'est le passage à marche forcée au tout numérique ! On ne nous a pas laissé le temps de nous adapter, nous les vieux. Moi, il a fallu que je fasse pour mes parents qui avaient 80 ans à l'époque. Et même en étant \"pas neuneu\" moi-même, j'éprouve encore pas mal de…",
+"v": "B"
 }
 ]
 },
@@ -2960,13 +2943,12 @@
 "v": "B"
 },
 {
-"empreinte": "4ccf9aff24c197dc",
-"date": "2026-01",
+"empreinte": "2642a4d410c26eee",
+"date": "2025-12",
 "criteres": [
-"explication",
-"delai"
+"explication"
 ],
-"texte": "Demande faite le 31 octobre 2025 en allant dans un bureau de la CAF les documents sont scannés par le conseiller On me télephone quelques semaines plus tard : on me laisse un message, limite je me fais engueuler : les papiers sont illisibles et on ne comprend pas si je…",
+"texte": "J’ai un compte Caf en commun avec mon compagnon et à ma grande surprise j’ai été limité à l’accès sans même le savoir donc plus de possibilité de faire de démarches. Peut-on appeler ça une usurpation d’identité ? Sachant que mes coordonnées y figures ?",
 "v": "B"
 },
 {
@@ -3181,15 +3163,6 @@
 ],
 "texte": "J'ai le même souci mes déclarations d'impôts ne correspondent pas avec la caf cela fait 6 mois que je me bat avec la caf pour régler ce litige je leur ai adressé tous les justificatifs bulletins de salaires ,feuille d'imposition . Je n'arrête pas de contacter les organismes…",
 "v": "A"
-},
-{
-"empreinte": "2b214edd5323b7ec",
-"date": "2025-10",
-"criteres": [
-"delai"
-],
-"texte": "Notre fille a commencé son contrat chez la nourrice le 2 septembre, et lors de la déclaration, pas de droit de CMG alors que nous avons le droit à cette aide. Évidemment nous devons avancer tout l'argent, et seule réponse en retour : \"vous devrez faire la demande de…",
-"v": "B"
 }
 ]
 },
@@ -4385,15 +4358,6 @@
 ],
 "extraits": [
 {
-"empreinte": "a4e15433a968400d",
-"date": "2026-10",
-"criteres": [
-"explication"
-],
-"texte": "J'ai fait ma demande de médaille d'honneur du travail en mai 2026, nous sommes fin octobre, je n'ai aucune information : je ne sais pas où en est ma demande. C'est inacceptable",
-"v": "B"
-},
-{
 "empreinte": "0af41efa81503708",
 "date": "2026-02",
 "criteres": [
@@ -4409,6 +4373,15 @@
 "explication"
 ],
 "texte": "Voulant déposer un dossier association en préfecture (et en ligne) au nom d'un club service de bénévoles , on a vu le dossier rejeté plusieurs fois ; dans certains cas de rejets , c'était notre \"faute\" et nous avons corrigé ; mais le dossier revenait avec une nouvelle erreur…",
+"v": "B"
+},
+{
+"empreinte": "8a053e198bcc87d4",
+"date": "2025-06",
+"criteres": [
+"explication"
+],
+"texte": "Je n'arrive pas à créer un compte SIA en tant que chasseur. Le dernier jour de la date butoir, je n'y suis pas parvenu et depuis, malgré de nombreuses tentatives, impossible, avec un message d'erreur lors de la validation de la première page \"identité\" ( erreur lors de l'accès…",
 "v": "B"
 }
 ]
@@ -4440,13 +4413,12 @@
 "v": "A"
 },
 {
-"empreinte": "4f4082f67fcc3fc5",
-"date": "2026-09",
+"empreinte": "30ab7c69b0f4d4cf",
+"date": "2026-07",
 "criteres": [
-"delai",
 "explication"
 ],
-"texte": "J'ai déposé une demande le 10 juin 2026 pour obtenir une médaille du travail or. Courant août j'ai adressé un message au service, qui préalablement avait accusé réception et instruction du dossier, pour connaître le suivi. Une réponse m'a été donnée, m'indiquant qu'on ne…",
+"texte": "J’ai même pas les mots pour les préfectures qui traitent les demandes des étrangers , ma situation se retrouve dans une impasse et pas moyen d’avoir un rendez-vous physique ou téléphonique, on est livré à nous même face à nos questionnements, les réponses à nos demandes n’ont…",
 "v": "B"
 },
 {
@@ -4477,15 +4449,6 @@
 ],
 "texte": "Bonsoir, Je rencontre un problème au moment d'accés a mon compte, je n'arrive pas à voir mes points. A la place ou d'habitude il affiche les points permis, il est mis un message (a authentifier). J'ai contacté par téléphone la sécurité routière, il m'ont dit qu'ils ne peuvent…",
 "v": "A"
-},
-{
-"empreinte": "f566496181068d29",
-"date": "2025-03",
-"criteres": [
-"explication"
-],
-"texte": "Nous avons déposé une demande de renouvellement de passeport pour notre fille le 25/02 en mairie. Trois semaines plus tard, l'instruction est toujours bloquée au niveau des services préfectoraux (préfecture de la Marne). Je trouve absolument lamentable qu'un service instructeur…",
-"v": "B"
 },
 {
 "empreinte": "1aa4a65872594592",
@@ -4578,13 +4541,12 @@
 "v": "B"
 },
 {
-"empreinte": "4da2c80028a288f8",
-"date": "2026-07",
+"empreinte": "1f2a1345e492c494",
+"date": "2025-11",
 "criteres": [
-"delai",
 "explication"
 ],
-"texte": "J’ai effectué ma demande de médaille du travail le 20 mars 2026, j’ai un accusé de réception rapidement et mon dossier passe en instruction à la préfecture de la Sarthe. Les délais de traitement annoncés alors sont plutôt raisonnable, 10 jours si tout est ok jusqu’à quelques…",
+"texte": "Les lunettes sont désormais acceptées pour une CNI.....Sauf pour la préfecture de la Sarthe (ou pour seulement certains agents de cette préfecture). Mes lunettes sont tout à fait conformes à celles autorisée, mais n'ont vraisemblablement pas plu à la personne chargée de mon…",
 "v": "B"
 }
 ]
@@ -4603,15 +4565,6 @@
 ],
 "extraits": [
 {
-"empreinte": "00c12701a495eab2",
-"date": "2025-07",
-"criteres": [
-"delai"
-],
-"texte": "Demande faite pour la médaille des 20 ans, délai annoncé au mieux 5 jours, au pire 1 mois. Résultat au bout de 3 semaines, dossier toujours \"en instruction\", aucun message rien, j'envoie un message via la messagerie, pas de réponse...je relance 1 mois après, pas de réponse...je…",
-"v": "B"
-},
-{
 "empreinte": "00ea1f193b17df38",
 "date": "2025-06",
 "criteres": [
@@ -4621,12 +4574,21 @@
 "v": "A"
 },
 {
-"empreinte": "41a2d0d75584a17e",
-"date": "2025-06",
+"empreinte": "42309a6a501e2dd2",
+"date": "2025-03",
 "criteres": [
 "delai"
 ],
-"texte": "Bonjour, L’administration me redemande des justificatifs à répétition. Elle m’indique que mes empreintes sont manquantes, alors que je les ai données en préfecture en février ! Demande déposée le 3 novembre, toujours rien aujourd’hui, le 2 juin, pour le renouvellement de mon…",
+"texte": "Nous nous sommes rendus compte il y a de ça 3 semaines que le passeport que nous avions fait renouveler l'année dernière pour notre fils ne nous a pas été remis, mais l'ancien oui. Nous sommes donc dans l'attente du nouveau en urgence car nous avions réservé nos billets pour…",
+"v": "B"
+},
+{
+"empreinte": "d1ccb5f2c4ee8271",
+"date": "2025-01",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, Je vous écris pour vous faire part d’une situation bloquante concernant ma demande de renouvellement de titre de séjour. Après avoir constaté une erreur sur ma demande (indiquée comme une “première demande” au lieu d’un renouvellement), j’ai déjà contacté vos services…",
 "v": "B"
 }
 ]
@@ -4964,21 +4926,21 @@
 ],
 "extraits": [
 {
-"empreinte": "f78f1edc1fffe1b5",
-"date": "2026-11",
-"criteres": [
-"delai"
-],
-"texte": "Bonjour, Mon dossier de médaille d'honneur du travail a été validé pour la promotion du 14 juillet 2026 et mon nom figure dans l'arrêté n°xxx du 22 septembre 2026. Le courriel de validation indiquait que le diplôme serait envoyé à l'employeur dans le mois suivant l'arrêté…",
-"v": "B"
-},
-{
 "empreinte": "0f7fcfd5169854db",
 "date": "2026-11",
 "criteres": [
 "delai"
 ],
 "texte": "Le 28 septembre, réponse de la préfecture : mon dossier est refusé parce que ce n'est pas le bon formulaire. J'ai rempli celui des salariés et non celui des salariés agricoles. Il a fallu 6 mois pour me dire ça. Je recommence donc le dossier... qui est le même... Depuis.. pas…",
+"v": "B"
+},
+{
+"empreinte": "0088fea42aba9ae2",
+"date": "2026-04",
+"criteres": [
+"delai"
+],
+"texte": "Ayant déposé ma demande de renouvellement de titre de séjour 4 mois en avance, comme le veut la procédure, je suis toujours en attente d’une simple attestation de prolongation. C’est un enfer, un système infernal. J’ai perdu mon emploi, car je ne dispose d’aucun document…",
 "v": "B"
 },
 {
@@ -5351,15 +5313,6 @@
 "v": "B"
 },
 {
-"empreinte": "b7d57563ccd742f6",
-"date": "2025-12",
-"criteres": [
-"explication"
-],
-"texte": "Ma démarche à la mairie pour un renouvellement de passeport s'est soldée par un refus de la préfecture qui me demande un acte de naissance pour vérifier que mon prénom (écrit en minuscules) est bien accentué, sur mon ancien passeport il l'est! D'autre part, ayant refait ma…",
-"v": "B"
-},
-{
 "empreinte": "7212f8e7a1a06f7b",
 "date": "2025-06",
 "criteres": [
@@ -5368,6 +5321,15 @@
 ],
 "texte": "Bonjour J'ai effectué une pré-demande de CNI ensuite j'ai eu rdv a la mairie pour donner tout mes documents Le statut sur le site de l'ANTS le statut du suivi n'a pas bougé depuis des semaines toujours en instruction et ce ,depuis le premier jour . J'ai appelé la mairie de…",
 "v": "A"
+},
+{
+"empreinte": "493272b970169008",
+"date": "2025-05",
+"criteres": [
+"delai"
+],
+"texte": "J'ai déposé une demande de VIDEOPROTECTION PAR TELEPROCEDURE mi-décembre. 15 mai, le Cerfa en attente de traitement par la préfecture. Il n'est même pas en cours d'instruction !",
+"v": "B"
 }
 ]
 },

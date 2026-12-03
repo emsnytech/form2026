@@ -32,8 +32,8 @@
 "raison": "pays ou parcours migratoire avec d'autres indices"
 },
 "00c12701a495eab2": {
-"v": "B",
-"raison": "situation personnelle ou professionnelle générale, sans autre indice"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "00ea1f193b17df38": {
 "v": "A",
@@ -44,8 +44,12 @@
 "raison": "relation familiale associée à une situation personnelle sensible"
 },
 "022a3b908bbee6f5": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
+},
+"0231adcc19e2155c": {
+"v": "C",
+"raison": "détail rare permettant de reconnaître la personne"
 },
 "024ebc136b721e41": {
 "v": "B",
@@ -208,8 +212,8 @@
 "raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
 },
 "0d3abe80500489f2": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "0d519b5a58f7959b": {
 "v": "C",
@@ -284,8 +288,8 @@
 "raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
 },
 "130568e717f3b515": {
-"v": "B",
-"raison": "un proche mentionné sans situation sensible ni autre indice"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "130f7174e736600c": {
 "v": "A",
@@ -456,8 +460,8 @@
 "raison": "situation de santé mentionnée"
 },
 "20292dec22ef48ab": {
-"v": "B",
-"raison": "un proche mentionné sans situation sensible ni autre indice"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "2043e27f5d6d8aed": {
 "v": "A",
@@ -584,8 +588,8 @@
 "raison": "plainte générale sur le service, sans détail personnel"
 },
 "2b214edd5323b7ec": {
-"v": "B",
-"raison": "un proche mentionné sans situation sensible ni autre indice"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "2b267964fb2c1c35": {
 "v": "C",
@@ -604,8 +608,8 @@
 "raison": "plainte générale sur le service, sans détail personnel"
 },
 "2bceafbc3bf283ca": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "2bea21236516fbd9": {
 "v": "C",
@@ -692,8 +696,8 @@
 "raison": "combinaison de dates précises et de détails du dossier"
 },
 "327fab8550776b0b": {
-"v": "B",
-"raison": "situation personnelle ou professionnelle générale, sans autre indice"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "32abbd85b96c0812": {
 "v": "B",
@@ -726,6 +730,10 @@
 "336aec159ebd2e08": {
 "v": "A",
 "raison": "plainte générale sur le service, sans détail personnel"
+},
+"33b88524c7904324": {
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "33c75bbb4de600a4": {
 "v": "B",
@@ -796,8 +804,8 @@
 "raison": "pays ou parcours migratoire avec d'autres indices"
 },
 "375ac46bb45e6065": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "montants précis joints à un statut ou à une situation"
 },
 "37898f8a5286b86f": {
 "v": "B",
@@ -956,8 +964,8 @@
 "raison": "plainte générale sur le service, sans détail personnel"
 },
 "41a2d0d75584a17e": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "41ab6f95d9b5aa8d": {
 "v": "A",
@@ -1004,8 +1012,8 @@
 "raison": "détail rare permettant de reconnaître la personne"
 },
 "441f865a887c3c28": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "446f9b715cc2a5b6": {
 "v": "B",
@@ -1140,8 +1148,8 @@
 "raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
 },
 "4ccf9aff24c197dc": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "4cd2faa06f917001": {
 "v": "B",
@@ -1156,8 +1164,8 @@
 "raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
 },
 "4da2c80028a288f8": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "4da41fc287567709": {
 "v": "C",
@@ -1175,9 +1183,13 @@
 "v": "A",
 "raison": "plainte générale sur le service, sans détail personnel"
 },
+"4f28a18e5e86be6c": {
+"v": "A",
+"raison": "plainte générale sur le service, sans détail personnel"
+},
 "4f4082f67fcc3fc5": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "4f4f01363059ffff": {
 "v": "B",
@@ -1196,8 +1208,8 @@
 "raison": "situation personnelle ou professionnelle générale, sans autre indice"
 },
 "4fb8bd09986d4f10": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "500a05259c2eca9f": {
 "v": "B",
@@ -1224,8 +1236,8 @@
 "raison": "plainte générale sur le service, sans détail personnel"
 },
 "51eeccb452268b96": {
-"v": "B",
-"raison": "un proche mentionné sans situation sensible ni autre indice"
+"v": "C",
+"raison": "proche ou tiers associé à une situation personnelle"
 },
 "5203638a467312c5": {
 "v": "C",
@@ -1256,8 +1268,8 @@
 "raison": "plainte générale sur le service, sans détail personnel"
 },
 "53e26149de4a983f": {
-"v": "B",
-"raison": "un proche mentionné sans situation sensible ni autre indice"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "55896f8e9ebed18b": {
 "v": "A",
@@ -1340,8 +1352,8 @@
 "raison": "profession ou employeur précis avec d'autres indices"
 },
 "5a5beb4537541dbe": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "5b3cbebe52b686a2": {
 "v": "C",
@@ -1468,8 +1480,8 @@
 "raison": "pays ou parcours migratoire avec d'autres indices"
 },
 "635de3cf8e1a64e8": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "63a71080b33c6fba": {
 "v": "C",
@@ -1636,16 +1648,16 @@
 "raison": "situation personnelle ou professionnelle générale, sans autre indice"
 },
 "6ea4143197155296": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "6eb39078dddaf4fa": {
 "v": "B",
 "raison": "un proche mentionné sans situation sensible ni autre indice"
 },
 "6ef2683a4c4abf0d": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "6f55ee776d04b0a3": {
 "v": "A",
@@ -1676,8 +1688,8 @@
 "raison": "relation familiale associée à une situation personnelle sensible"
 },
 "70b556c28e4363e4": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "70c08e4dea3db6f7": {
 "v": "B",
@@ -1764,8 +1776,8 @@
 "raison": "combinaison de dates précises et de détails du dossier"
 },
 "76cd718d44b74136": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "775aff90d9141f21": {
 "v": "C",
@@ -2019,6 +2031,10 @@
 "v": "A",
 "raison": "plainte générale sur le service, sans détail personnel"
 },
+"86f3fc45b8fa1f65": {
+"v": "C",
+"raison": "pays ou parcours migratoire avec d'autres indices"
+},
 "87f59c25a8f375ca": {
 "v": "A",
 "raison": "plainte générale sur le service, sans détail personnel"
@@ -2100,8 +2116,8 @@
 "raison": "pays ou parcours migratoire avec d'autres indices"
 },
 "8f2a0e552b2ceaaa": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "8f5fa070fe481908": {
 "v": "B",
@@ -2160,8 +2176,8 @@
 "raison": "combinaison de dates précises et de détails du dossier"
 },
 "93a903a9c5d1afb4": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "944c681aaace73ee": {
 "v": "C",
@@ -2304,8 +2320,8 @@
 "raison": "plainte générale sur le service, sans détail personnel"
 },
 "9cb301a24ae705b1": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "9e38c7bae0f2de1a": {
 "v": "C",
@@ -2332,8 +2348,8 @@
 "raison": "plainte générale sur le service, sans détail personnel"
 },
 "a00e646b110efbdf": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "a0167350bba79ce5": {
 "v": "A",
@@ -2376,8 +2392,8 @@
 "raison": "plainte générale sur le service, sans détail personnel"
 },
 "a1b395e2007203cc": {
-"v": "B",
-"raison": "un proche mentionné sans situation sensible ni autre indice"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "a1e664c3a4feb2ab": {
 "v": "B",
@@ -2412,8 +2428,8 @@
 "raison": "plainte générale sur le service, sans détail personnel"
 },
 "a4e15433a968400d": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "a5421ba272a51647": {
 "v": "C",
@@ -2548,8 +2564,8 @@
 "raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
 },
 "adf26a2cfe5dd023": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "adfbe27c72f56b04": {
 "v": "C",
@@ -2588,8 +2604,8 @@
 "raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
 },
 "aefa8bf263206bbc": {
-"v": "A",
-"raison": "plainte générale sur le service, sans détail personnel"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "af0b48d444f862f9": {
 "v": "B",
@@ -2672,8 +2688,8 @@
 "raison": "relation familiale associée à une situation personnelle sensible"
 },
 "b61aaa300e3e3c41": {
-"v": "B",
-"raison": "situation personnelle ou professionnelle générale, sans autre indice"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "b64ab687c6db74d1": {
 "v": "A",
@@ -2696,8 +2712,8 @@
 "raison": "situation personnelle ou professionnelle générale, sans autre indice"
 },
 "b7d57563ccd742f6": {
-"v": "B",
-"raison": "situation personnelle ou professionnelle générale, sans autre indice"
+"v": "C",
+"raison": "détail rare permettant de reconnaître la personne"
 },
 "b7e19af85a333a78": {
 "v": "B",
@@ -2736,8 +2752,8 @@
 "raison": "plainte générale sur le service, sans détail personnel"
 },
 "bad13cf6a2cc50fd": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "montants précis joints à un statut ou à une situation"
 },
 "bb245536fd41f22d": {
 "v": "A",
@@ -2748,8 +2764,8 @@
 "raison": "relation familiale associée à une situation personnelle sensible"
 },
 "bb790aaab318a828": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "bc020b1e5c18cda8": {
 "v": "C",
@@ -2808,20 +2824,20 @@
 "raison": "plainte générale sur le service, sans détail personnel"
 },
 "c13e0d93654369ca": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "c1eb163927615334": {
-"v": "B",
-"raison": "un proche mentionné sans situation sensible ni autre indice"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "c211f874ea00d80b": {
 "v": "C",
 "raison": "détail rare permettant de reconnaître la personne"
 },
 "c26806163bc75f4c": {
-"v": "A",
-"raison": "plainte générale sur le service, sans détail personnel"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "c33b7114ebc3b40f": {
 "v": "B",
@@ -2976,8 +2992,8 @@
 "raison": "combinaison de dates précises et de détails du dossier"
 },
 "cbc43bc6bde6c95a": {
-"v": "B",
-"raison": "situation personnelle ou professionnelle générale, sans autre indice"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "cc121fda62bc141d": {
 "v": "A",
@@ -2992,8 +3008,8 @@
 "raison": "plainte générale sur le service, sans détail personnel"
 },
 "cd1ee46ae84e48c8": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "cd4e9240d450a847": {
 "v": "B",
@@ -3028,8 +3044,8 @@
 "raison": "situation personnelle ou professionnelle générale, sans autre indice"
 },
 "cf44333854b898f2": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "cf563bea8019e7c4": {
 "v": "C",
@@ -3332,8 +3348,8 @@
 "raison": "situation personnelle ou professionnelle générale, sans autre indice"
 },
 "e57d3d5a8c648ba6": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "montants précis joints à un statut ou à une situation"
 },
 "e5ae18183a499d45": {
 "v": "A",
@@ -3408,8 +3424,8 @@
 "raison": "combinaison de dates précises et de détails du dossier"
 },
 "ea25644f1d37ca50": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "ea41e6bb262b9d13": {
 "v": "B",
@@ -3476,8 +3492,8 @@
 "raison": "un lieu mentionné seul, sans autre indice"
 },
 "f01d661ad05ea4b5": {
-"v": "B",
-"raison": "situation personnelle ou professionnelle générale, sans autre indice"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "f024995d2638caf0": {
 "v": "C",
@@ -3572,8 +3588,8 @@
 "raison": "détail rare permettant de reconnaître la personne"
 },
 "f566496181068d29": {
-"v": "B",
-"raison": "un proche mentionné sans situation sensible ni autre indice"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "f56f612edc0b73a1": {
 "v": "C",
@@ -3588,8 +3604,8 @@
 "raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
 },
 "f5d698cd276ea90c": {
-"v": "B",
-"raison": "un proche mentionné sans situation sensible ni autre indice"
+"v": "C",
+"raison": "proche ou tiers associé à une situation personnelle"
 },
 "f5d8b6ca480b4f2d": {
 "v": "C",
@@ -3616,12 +3632,12 @@
 "raison": "plainte générale sur le service, sans détail personnel"
 },
 "f6f393509a4e2822": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "f701468eab6b23de": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "f758c6bf4403b0f9": {
 "v": "A",
@@ -3636,8 +3652,8 @@
 "raison": "relation familiale associée à une situation personnelle sensible"
 },
 "f78f1edc1fffe1b5": {
-"v": "B",
-"raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+"v": "C",
+"raison": "distinction ou titre nominatif publié, recoupable avec l'acte"
 },
 "f7baa609e3b29353": {
 "v": "A",
@@ -3668,8 +3684,8 @@
 "raison": "relation familiale associée à une situation personnelle sensible"
 },
 "fa14e2a11d5f5f0e": {
-"v": "B",
-"raison": "un proche mentionné sans situation sensible ni autre indice"
+"v": "C",
+"raison": "date précise jointe à un tiers ou à un lieu"
 },
 "fa45b16ab58226f6": {
 "v": "A",

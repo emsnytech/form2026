@@ -34,6 +34,15 @@ NIVEAUX = {"A": "rien d'identifiant : plainte générale sur un délai, une expl
            "B": "acceptable avec réserve : un détail isolé non identifiant (un mois, un département, « mon enfant », un nom d'organisme), sans combinaison avec d'autres indices",
            "C": "écarté : combinaison d'indices, ou détail rare ; aussi tout extrait signalé par un usager (retrait)"}
 RAISON_MAX = 160
+# Règles de bascule en C précisées par l'éditeur le 3 décembre 2026 (contrôle de la revue), avec leur raison générique, sans
+# citation : une date précise jointe à un tiers (enfant, parent, nourrice, employeur, locataire) ou à un lieu ; des montants
+# précis joints à un statut ou à une situation ; un titre ou une distinction nominative publiée (médaille, arrêté, décret),
+# recoupable avec l'acte publié. À appliquer aux nouveaux candidats comme aux B déjà jugés.
+RAISONS_C = {"date_tiers_lieu": "date précise jointe à un tiers ou à un lieu",
+             "montants_statut": "montants précis joints à un statut ou à une situation",
+             "distinction": "distinction ou titre nominatif publié, recoupable avec l'acte",
+             "tiers_situation": "proche ou tiers associé à une situation personnelle",
+             "detail_rare": "détail rare permettant de reconnaître la personne"}
 
 
 def candidats():
