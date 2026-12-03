@@ -136,6 +136,10 @@ def main():
             if m: ecarts[m] += 1; continue
             vus.add(norm(p)); ok.append(p)
         if ok: E[i] = {"sig": signature(par[i]), "p": ok}
+    # Auto-contrôle sur l'index complet : les entrées déjà validées (titre et description inchangés) et les nouvelles ensemble,
+    # pour que chaque phrase soit jugée face à toutes les reformulations qui seront publiées.
+    for k, v in R.get("entrees", {}).items():
+        if k in par and k not in E and v.get("sig") == signature(par[k]): E[k] = v
     tmp = TRAVAIL / "candidates.json"; tmp.write_text(json.dumps(E, ensure_ascii=False), encoding="utf-8")
     r = subprocess.run(["node", "-e", AUTO_JS, str(Path(__file__).with_name("moteur.js")), str(D), str(tmp), str(TOP_AUTOCONTROLE)],
                        capture_output=True, text=True, timeout=3600)
