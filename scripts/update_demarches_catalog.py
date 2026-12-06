@@ -271,7 +271,7 @@ def main():
     # --- patch de compteur-roi.html (source cartographie + copie déployée form2026-site) ---
     # PLAT n'est plus patché ici : c'est une constante externe fixe depuis l'alignement 2025
     # (voir le docstring en tête de fichier). Ne pas réintroduire un patch_plat() sans relire
-    # la note .claude/skills/maj-demarches-form2026/SKILL.md dans cartographie.
+    # la note .claude/skills/maj-demarches-form2026/SKILL.md du dépôt.
     log(f"mix_dossiers calculé : {mix_dossiers}")
     log(f"mix_demarches calculé : simple={by_niveau_n['simple']}/{n_enrichis}, "
         f"modere={by_niveau_n['modere']}/{n_enrichis}, complexe={by_niveau_n['complexe']}/{n_enrichis}")

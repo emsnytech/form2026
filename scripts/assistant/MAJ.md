@@ -197,6 +197,8 @@ s'affiche jamais. Les verdicts (`donnees/assistant/retours_spp_revue.json`) sont
 
 ## 3. Lien avec le skill `maj-demarches-form2026`
 
+*Fait le 6 décembre 2026 : le skill est versionné dans le dépôt (`.claude/skills/maj-demarches-form2026/SKILL.md`), décrit `maj.py` et ce qui reste manuel ; `scripts/test_maj.py` vérifie qu'il cite des commandes qui existent. La source `qualite` est séparée en `observatoire` (par édition) et `spp` (mensuelle). Ci-dessous, l'état d'avant.*
+
 **Ce qu'il couvre déjà**
 - le catalogue mensuel : `update_demarches_catalog.py`, mix, `update_compteur_parametres.py` ;
 - l'index du répertoire (étape 5) : slim, descriptions, `build_index`, France services, `selections`, `actualite`, communes, assemblage, tests, contrôle des contacts ;

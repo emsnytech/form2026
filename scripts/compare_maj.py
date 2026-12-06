@@ -14,12 +14,13 @@ Lit les seuils et les sources dans donnees/assistant/sources.json. Contrôles, c
      date de source qui recule par rapport à la référence est un blocage.
 Écrit un rapport Markdown (pour la PR) ; sort en erreur (1) s'il y a au moins un blocage. Ne modifie aucun fichier.
 """
-import argparse, datetime, json, os, subprocess, sys
+import argparse, datetime, json, os, re, subprocess, sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
 D = RACINE / "donnees" / "assistant"
 NIVEAU = {"ok": 0, "alerte": 1, "blocage": 2}
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
 
 def git(*a):
@@ -50,6 +51,10 @@ def date_source(ptr, ref=None):
         return r.stdout.strip() or None
     d = lire_ref(ref, ptr["fichier"]) if ref else lire(ptr["fichier"])
     v = cle(d, ptr["cle"]) if d is not None else None
+    if ptr.get("format") == "mois" and isinstance(v, str):
+        # Libellé d'édition (« édition 15 (octobre 2026) ») : premier jour du mois indiqué.
+        m = re.search(r"(" + "|".join(MOIS) + r")\s+(\d{4})", v.lower())
+        return f"{m[2]}-{MOIS.index(m[1]) + 1:02d}-01" if m else None
     return v[:10] if isinstance(v, str) else None
 
 

@@ -1,0 +1,189 @@
+---
+name: maj-demarches-form2026
+description: "Mise à jour des données FORM 2026 : le répertoire « Où faire sa démarche ? » (index, fiches DILA, contacts, lieux, sélections de l'accueil, Services Publics+) et le catalogue des démarches (app_demarches, mix du compteur) à partir des exports data.gouv.fr. Utiliser quand l'utilisateur demande la mise à jour du répertoire, de « Où faire sa démarche », la maj des référentiels ou des sources, la mise à jour hebdomadaire ou mensuelle, de rafraîchir ou actualiser le catalogue des démarches ou les démarches publiées, ou dit 'mise à jour mensuelle du catalogue' / 'maj demarches data.gouv' / 'maj.py'."
+---
+
+<!-- Copie de référence : form2026-site/.claude/skills/maj-demarches-form2026/SKILL.md (versionnée). La copie de
+     ~/Documents/cartographie/.claude/skills/ doit lui rester identique : scripts/test_maj.py le vérifie (diff) quand elle existe. -->
+
+## Déroulé court
+
+Depuis `form2026-site/` (toutes les commandes ci-dessous en partent ; `<carto>` = `~/Documents/cartographie`).
+
+1. **Branche** : `git checkout main && git pull --ff-only && git checkout -b maj-AAAAMMJJ` ; puis hygiène du gabarit : `python3 scripts/assistant/assembler_page.py --depuis <carto>/assistant/page.html --check` doit dire « identique » (sinon arrêter, voir § Artefact).
+2. **À sec** : `python3 scripts/maj.py --a-sec` : lire quelles sources sont dues, et celles qui sont « manuel » (catalogue, Observatoire, Services Publics+) ou « actions » (compteur).
+3. **Collecte** : `python3 scripts/maj.py --etage collecte` ; puis, s'ils sont dus, le catalogue (§ Catalogue) et Services Publics+ (§ SPP), à la main.
+4. **Préparation** : `python3 scripts/maj.py --etage preparation` (index, détails, contacts des fiches, sélections, pages, mesure du jour).
+5. **Contrôles** : `python3 scripts/maj.py --etage controles`, puis les tests de la CI absents du manifeste (§ Contrôles). Un blocage arrête tout.
+6. **Rapport** : reprendre `<carto>/assistant/rapports/maj_AAAAMMJJ.md` (écrit par `compare_maj.py`) et y ajouter ce que Philippe doit valider (§ Validation éditoriale).
+7. **PR** : une seule PR sur `main` pour toute la mise à jour, CI verte, rapport dans la description ; aucun push sur `main`, aucun force-push.
+8. **Merge par Philippe**, jamais par Claude Code.
+9. **Artefact** : seulement si Philippe le demande, après le merge (§ Artefact) ; c'est lui qui le publie sur claude.ai.
+10. **En ligne** : attendre le build GitHub Pages, puis vérifier les pages (§ Vérification en ligne).
+
+`python3 scripts/maj.py` sans option enchaîne 3 (sources locales dues), 4 et 5. Il ne fait ni commit ni push.
+
+## La chaîne : `maj.py` et `sources.json`
+
+`scripts/maj.py` est un chef d'orchestre : il appelle les scripts existants, dans l'ordre et avec les arguments du manifeste `donnees/assistant/sources.json`, sans changer aucune règle (voir `scripts/assistant/MAJ.md`).
+
+```
+python3 scripts/maj.py                        # collecte (sources dues), préparation, contrôles
+python3 scripts/maj.py --etage collecte       # sources dues selon leur fréquence (--toutes pour forcer)
+python3 scripts/maj.py --etage preparation    # règles et fichiers lus par la page
+python3 scripts/maj.py --etage controles      # contrôles du dépôt et comparaison avec --ref (rapport Markdown)
+python3 scripts/maj.py --source justice       # une source (forcée), puis préparation et contrôles
+python3 scripts/maj.py --a-sec                # dit ce qui serait fait, n'exécute rien
+```
+
+Options de chemin : `--carto` (défaut `~/Documents/cartographie`), `--gabarit` (défaut `<carto>/assistant/page.html`), `--observatoire` (défaut : l'ODS de la dernière édition trouvé dans `<carto>` ou `~/Downloads`), `--ref` (défaut `origin/main`), `--sortie` (défaut `<carto>/assistant/rapports/maj_AAAAMMJJ.md`).
+
+`sources.json` donne, pour chaque source : script, fréquence (`quotidienne` 1 j, `hebdomadaire` 7, `mensuelle` 31, `edition` 92), mode (`local` : lancé par `maj.py` ; `manuel` : signalé, jamais lancé ; `actions` : GitHub Actions), où lire la date du dernier relevé (dans le fichier produit lui-même, ou la date du dernier commit), sorties. Une source est due quand sa date a plus que sa fréquence. Une collecte qui échoue garde les fichiers précédents et le signale ; la préparation s'arrête à la première erreur ; les contrôles sortent en erreur s'il y a un échec ou un blocage.
+
+### Ce que produit chaque étape
+
+**Collecte locale** (fréquences et durées : `MAJ.md` § 1.1 et § 2.2 ; durées estimées sauf mention)
+
+| Source (`id`) | Fréquence | Durée | Script → sorties |
+|---|---|---|---|
+| `descriptif_dn` | hebdomadaire | ~5 min | téléchargement de l'export DN (data.gouv.fr) dans `<carto>/exports/AAAAMMJJ-demarches.json.gz`, puis `extraire_slim.py` (`<carto>/assistant/slim_AAAAMMJJ.jsonl`), `extraire_descriptions.py` (`descriptions_publiees.jsonl`), `extraire_champs.py` (`champs_export.jsonl`, `details_export.jsonl`). Ces scripts lisent le `.gz` tel quel. |
+| `dila` | hebdomadaire | ~3 min (trois exports, ~36 Mo) | `maj_dila.py` (fiches pratiques, `<carto>/dila/`, `date_export_dila` dans `index_meta.json`), puis `actualite.py` avec les actualités du jour (`actualite_nationales.json`, `empreintes_dila.json`) |
+| `france_services` | mensuelle | < 1 min | `france_services.py` → `france_services.json` |
+| `mediation_numerique` | mensuelle | non mesurée | `mediation_numerique.py` → `mediation_numerique.json` |
+| `communes` | mensuelle | ~1 min | `communes.py` (API Géo) → `communes.json` |
+| `prefectures` | mensuelle | ~1 min | `prefectures.py` (Annuaire de l'administration) → `prefectures.json` |
+| `justice` | mensuelle | ~3 min | `justice.py` (Annuaire et deux jeux du ministère) → `justice.json` |
+| `sites_collectivites` | mensuelle | ~1 min | `sites_collectivites.py` (ANCT) → `sites_collectivites/<dép>.json` |
+| `rdv_solidarites` | mensuelle | ~2 min (pause de 0,5 s) | `rdv_solidarites.py` → `rdv_solidarites.json` |
+| `contacts_dn` | mensuelle (pages de plus de 25 jours) | ~3 h 30 par défaut ; ~1 h 15 avec `--fils 4 --pause 0.3` | `contacts_demarches.py --age 25` → `contacts_dn/<nn>.json`, `limites_dn.json` |
+| `accessibilite`, `organismes_sirene` | à la demande | < 1 min | `accessibilite_plateformes.py`, `organismes_sirene.py` |
+
+`contacts_dn` est la seule collecte longue : la lancer à part (`python3 scripts/maj.py --source contacts_dn`, ou en tâche de fond) et le dire dans le rapport.
+
+**Sources signalées, jamais lancées par `maj.py`** : `catalogue` (manuel, mensuel, § Catalogue), `observatoire` (manuel, par édition, § SPP), `spp` (manuel, mensuel, § SPP), `compteur` (workflow `maj-compteur.yml`, mensuel).
+
+**Préparation** (toujours en entier, ~15 s hors gabarit)
+
+- `assembler_page.py --depuis <gabarit> --check` : hygiène du gabarit (§ Artefact) ; s'il diffère de la page de `origin/main`, la préparation s'arrête avant d'assembler.
+- `build_index.py --form . --carto <carto> --slim <slim> --out donnees/assistant/index.json` : `index.json`, `index_meta.json`. Il applique `portees_corrigees.json` (portées corrigées à la main par l'éditeur, liste éditoriale, jamais de règle automatique ; ne jamais y ajouter une démarche sans décision de l'utilisateur), réécrit `retours_spp.json` depuis le réservoir et les verdicts (§ SPP), et vérifie en dernier que toutes les références de `exemples.json` existent encore. Vérifier qu'il annonce quelque 12 000 démarches en ligne (« DN … »).
+- `details_demarches.py` → `details_dn/` ; `contacts_fiches.py` → `contacts_sp.json`.
+- `selections.py --observatoire <édition>` : `plus_demandees.json`, `a_la_une.json`, en gardant les champs `editeur`.
+- `page_comment.py` → `trouver-sa-demarche-comment.html` ; `assembler_page.py --depuis <gabarit>` → `trouver-sa-demarche.html` et la version avec assistant dans `<carto>/assistant/artefact/` (§ Artefact).
+- `mesure.js --historique` : score du jour dans `historique_mesure.json`.
+
+## Contrôles
+
+**Lancés par `maj.py --etage controles`** (liste `controles` de `sources.json`) : `test_moteur.js`, `test_selections.py`, `test_donnees.py`, `retirer_contacts.py --check`, `assembler_page.py --check`, `page_comment.py --check`, `sync_nav.py --check`, `sync_cadre.py --check`, `sync_accueil.py --check`, `controle_fiches.py`, `classement_cerfa.py --check`, `verifier_liens.py --portee pages` ; puis `scripts/compare_maj.py --ref origin/main --sortie <rapport>`, qui lance lui-même `node scripts/assistant/mesure.js --index-avant origin/main` (même moteur, index de la référence puis index actuel, sur les questions de référence et celles de l'Annuaire).
+
+**À lancer en plus avant la PR** (dans la CI, pas dans le manifeste) :
+
+```
+python3 scripts/assistant/test_mutations.py     # chaque contrôle de propriété voit son cas faux
+python3 scripts/test_maj.py                     # manifeste, seuils, ce skill
+python3 scripts/assistant/test_version_ia.py    # liens de la version avec assistant en nouvel onglet
+node scripts/assistant/test_parcours_ia.js      # parcours assistant ↔ recherche simple (Chrome sans interface)
+```
+
+**Ce qui bloque** (rien ne se publie, le dire à l'utilisateur) — seuils validés le 29 novembre 2026, écrits dans `sources.json` (« seuils ») et appliqués par `compare_maj.py` :
+
+| Contrôle | Alerte | Blocage |
+|---|---|---|
+| Démarches retirées (part de l'index précédent) | 1 % | 5 % |
+| Démarches ajoutées | 3 % | 10 % |
+| Dossiers en baisse (compteur cumulé d'une démarche DN) | dès 1 démarche | 1 % des démarches |
+| Contacts perdus (par fichier de contacts ou de lieux) | 2 % | 10 % |
+| Variation du nombre total d'entrées de l'index (`test_donnees.py`, 1er décembre) | 2 % | 5 % en baisse, 10 % en hausse |
+| Questions de référence (`mesure.js --index-avant`) | — | toute baisse (une question juste qui ne l'est plus, ou un score juste ou proche en baisse) |
+| Source non rafraîchie | au-delà de sa fréquence | au-delà de 2 fois sa fréquence, ou date qui recule |
+
+Bloquent aussi : tout test en échec (`test_moteur.js` doit afficher « Toutes les situations de référence passent », R4 peut rester « en attente » ; `test_selections.py` « tous les tests passent » ; `retirer_contacts.py --check` vert) ; la fin de `build_index.py` en erreur (« RÉFÉRENCES DISPARUES ») : remettre `git checkout -- donnees/assistant/index.json`, et signaler les exemples à revoir avec les références disparues.
+
+**Ce qui alerte** : à reporter dans la PR, avec une explication (ex. variantes sorties, démarches closes).
+
+**Ce qu'on ne fait jamais** : modifier un seuil (`sources.json`, protégé par `test_maj.py` M3), une situation de référence, un cas témoin ou une attente de test pour faire passer un blocage ; réécrire soi-même le texte des réponses préparées (`exemples.json`) ; publier malgré un blocage. Un blocage se signale, avec les chiffres, et la décision revient à Philippe.
+
+## Catalogue (mensuel, manuel)
+
+Rafraîchir les champs bruts (état, nombre de dossiers déposés, date de publication) des démarches déjà connues du corpus FORM 2026, ajouter les démarches nouvellement publiées, et recalculer les deux constantes de mix codées en dur dans `compteur-roi.html` — sans jamais retoucher la classification, le niveau de complexité ou les gains déjà calculés pour les démarches enrichies. Cadence : mensuelle, ou à la demande (décision prise avec l'utilisateur début octobre 2026 : pas d'automatisation quotidienne). `maj.py` le signale quand il est dû (source `catalogue`, date du dernier commit de `app_demarches_0.json`) ; il ne le lance pas.
+
+### `scripts/update_demarches_catalog.py`
+1. Télécharge l'export complet du jour depuis data.gouv.fr (`https://www.data.gouv.fr/api/1/datasets/r/666211e9-6226-4fad-8d2f-5a4135f40e47`, jeu `descriptif-des-demarches-publiees-sur-demarche-numerique-gouv-fr`, mis à jour quotidiennement). N'écrit rien si le téléchargement ou la décompression échoue.
+2. Décode l'identifiant de chaque démarche (base64 → `Procedure-NNNNN`).
+3. Pour les démarches déjà dans `<carto>/app/app_demarches.json` : met à jour uniquement `etat`, `nb_dossiers`, `date_publication`. Retire celles qui ont disparu ou ne sont plus publiées/closes.
+4. Pour les démarches nouvelles : les ajoute avec leurs seuls champs bruts, et marque `enrichissement_en_attente: true` ; une trentaine de champs d'enrichissement (classification, `niveau_brut`, gains v7…) sont laissés à `null` — **à traiter séparément, jamais par ce script**. `type_organisme` est écrit en **code brut** (`svc.get("typeOrganisme")` : `administration_centrale`, `service_deconcentre_de_l_etat`, `operateur_d_etat`, `collectivite_territoriale`, `autre`, `etablissement_enseignement`, `association`, ou `None`) — **jamais un libellé français traduit**. Un libellé traduit (ex. « État central ») casse le regroupement par valeur brute dans l'explorateur et crée des doublons apparents ; c'est ce qui s'est produit du 4 au 11 octobre 2026 (bug `TYPE_ORG_MAP`, corrigé, 1 475 des 1 477 démarches concernées réparées par `repair_type_organisme.py`, 2 laissées en l'état faute d'être retrouvées dans l'export du jour du correctif).
+   Le titre de chaque nouvelle démarche passe par `nettoyer_titre()` (retire adresse électronique et téléphone français, règle de confidentialité du projet — voir `donnees/gains/LISEZMOI_gains.md`) avant d'être écrit. Elle absorbe aussi les crochets ou parenthèses qui entourent l'adresse ou le numéro d'origine, pour éviter les doubles crochets (ex. `[a@b.fr]` → `[adresse électronique retirée]`, pas `[[adresse électronique retirée]]`). Après toute modification de `nettoyer_titre`, relancer `python3 scripts/update_demarches_catalog.py --selftest` (cinq cas figés en `assert`) avant tout dry-run ou passage réel.
+   **Règle d'inclusion à respecter impérativement** (c'est la même que celle du corpus d'origine, vérifiée empiriquement — l'oublier a déjà produit 8 803 fausses « nouvelles » démarches dans une version précédente de ce script) : exclure toute démarche publiée avant le 1ᵉʳ janvier 2026 avec moins de 10 dossiers déposés.
+5. Réécrit `<carto>/app/app_demarches.json` (source fusionnée) puis le redécoupe en 4 parts contiguës égales (`app_demarches_0.json` à `_3.json` du dépôt).
+6. Recalcule `mix_dossiers` et `mix_demarches` dans `compteur-roi.html` (celui du dépôt et la copie de `<carto>`), à partir du sous-ensemble déjà enrichi (`gain_admin_central_v7` non nul) : `mix_dossiers` = part des dossiers par `niveau_brut_v7`, `mix_demarches` = nombre de démarches par `niveau_brut_v7`.
+7. Ne fait **aucun commit**. Toute valeur écrite passe par `masquer_donnees()` (ni adresse ni téléphone, quel que soit le champ).
+
+**PLAT n'est plus touché par ce script.** Jusqu'au 8 octobre 2026, `PLAT` (coût de la plateforme par dossier, utilisé par le simulateur et la grille de cadrage) était recalculé chaque mois à partir du corpus (`14 000 000 / total dossiers enrichis`). Depuis l'alignement sur la référence 2025 (commit `b650180`), `PLAT` est une **constante externe fixe** (`1 600 000 / 4 300 000`, bilan 2025 de la plateforme, sans rapport avec le nombre de dossiers du corpus FORM). L'ancienne fonction `patch_plat()` a été retirée le 11 octobre 2026. Ne changer `PLAT` qu'à la main, le jour où Démarche Numérique publie un nouveau bilan annuel — jamais en l'inférant du corpus.
+
+### `scripts/update_compteur_parametres.py`
+Télécharge trois séries mensuelles publiées par la plateforme sur data.gouv.fr et régénère `compteur-parametres.json` (activité mensuelle, `ratio_pub`). Préserve `plateforme_annuel` et `plateforme_annuel_libelle` existants (ne les écrase jamais). Tourne chaque mois dans GitHub Actions (`maj-compteur.yml`, une PR automatique) ; à la main : `python3 scripts/update_compteur_parametres.py --publier`.
+
+### Passage
+1. `python3 scripts/update_demarches_catalog.py --dry-run` (depuis le dépôt, sur la branche de la mise à jour) : télécharge et calcule tout (démarches ajoutées/retirées/rafraîchies, répartition `type_organisme` des nouvelles, titres nettoyés, mix), journalise avec le préfixe `[DRY-RUN]`, n'écrit rien. Lire le log en entier ; un avertissement « type_organisme inconnu du corpus existant » signale un code non documenté, à examiner avant d'aller plus loin.
+2. Si le dry-run est sain : `python3 scripts/update_demarches_catalog.py`. Lire `<carto>/update_demarches_catalog.log` (avertissements, ex. motif `mix_*` non trouvé).
+3. `git diff` : rien ne régresse (un `compteur-parametres.json` plus ancien n'écrase jamais une version déjà déployée plus récente — déjà arrivé une fois), le nombre de nouvelles démarches est plausible, les démarches ajoutées sont bien de 2026. **Fourchette à recalibrer** : « quelques centaines à ~1 500 par mois » vient du rattrapage de 2026 ; le dry-run du 11 octobre (7 jours après le dernier passage réel) donnait 194 nouvelles démarches, et le catalogue du 1er décembre en a ajouté 1 348.
+4. Le catalogue va dans la même PR que le reste de la mise à jour.
+
+## Services Publics+ (mensuel) et Observatoire (par édition)
+
+Deux sources distinctes dans `sources.json` : `spp` (mensuelle, date `spp.date` de `index_meta.json`) et `observatoire` (par édition, ~92 jours, date tirée du libellé « édition N (mois AAAA) » de `qualite.json`). `qualite.py` lit toujours les deux fichiers : un mois sans nouvelle édition, on le relance avec l'ODS de l'édition courante et le nouvel export SPP ; à une nouvelle édition, avec le dernier export SPP. Procédure de `MAJ.md` § 2.5 :
+
+1. **Export** : télécharger « Liste des expériences partagées par les usagers » (DITP, data.gouv.fr) dans `<carto>/qualite_spp/export_AAAAMMJJ/` — **jamais dans le dépôt** (pseudonymes et textes complets). Si les colonnes ont changé, `qualite.py` s'arrête et le dit.
+2. **Régénération** : `python3 scripts/assistant/qualite.py --observatoire <édition.ods> --edition "édition N (mois AAAA)" --spp <export-experiences.csv> --date-spp AAAA-MM-JJ` écrit `qualite.json` et le réservoir hors dépôt (`candidats_spp.json`, à côté de l'export) ; puis `build_index.py` (ou `python3 scripts/maj.py --etage preparation`) réécrit entièrement `retours_spp.json` : un retour retiré de l'export n'y reste pas, même s'il a un verdict.
+3. **Revue d'identifiabilité** (par Claude Code, dans la session) : `python3 scripts/assistant/revue_spp.py lots` prépare les lots des seuls nouveaux candidats (hors dépôt) ; lire chaque texte et rendre un verdict A (rien d'identifiant), B (réserve : détail isolé non identifiant) ou C (écarté) avec une raison générale, sans citer le texte ; `python3 scripts/assistant/revue_spp.py verdicts <fichier.json>` les verse ; relancer `build_index.py`, puis `lots`, jusqu'à « Rien à revoir ». Un texte non revu ne s'affiche jamais ; un texte déjà jugé n'est jamais rejugé. `revue_spp.py etat` dit où en est la revue.
+4. **Contrôle par l'éditeur** : tirer au hasard 10 extraits affichés (graine notée dans le rapport) et les mettre dans la PR ; Philippe les relit avant le merge.
+5. **Signalements** : un extrait signalé (formulaire « Signaler un extrait », étiquette `signalement-extrait` : `gh issue list --label signalement-extrait`) reçoit le verdict C (`revue_spp.py verdicts`, avec `"remplace": true`) et sort à la mise à jour suivante au plus tard.
+
+## Validation éditoriale : Claude Code propose, Philippe décide
+
+- **Accueil** : `selections.py` reconstruit `plus_demandees.json` et `a_la_une.json` en gardant les champs `editeur`. Lister dans la PR les dix candidates de chaque groupe des « plus demandées » et, pour « À la une », les six retenues et les six suivantes ; reporter toute sortie « editeur.ajout … sorti de la colonne ».
+- **Démarches nationales d'actualité** : `actualite.py` propose dix démarches notées (`actualite_nationales.json`) ; rien ne monte dans la colonne sans que Philippe recopie une proposition dans `editeur.ajout` de `plus_demandees.json` (position, `jusqua`, `raison`). Reporter toute ligne « À voir : nouvelle candidate notée … ».
+- **Échéances** : `echeances.json` n'est jamais rempli par Claude Code. Une date non publiée reste vide ; ne jamais en inventer. Reporter toute ligne « À valider : la fiche … publie une date … », pour décision.
+- **Exemples** (`exemples.json`, réponses préparées) : jamais réécrits. Si une référence disparaît, le signaler avec la référence ; Philippe revoit l'exemple.
+- **Portées corrigées** (`portees_corrigees.json`) : seulement sur décision de Philippe ; une référence disparue de l'export est signalée par `build_index.py`.
+- **France services** : reporter le taux de rapprochement avec l'Annuaire affiché par `france_services.py`, et le nombre (jamais la liste) de courriels d'allure nominative. `france_services.json` est le seul fichier exclu du contrôle des contacts (`EXCEPTIONS` de `retirer_contacts.py`).
+- **Fiches DILA** : reporter le nombre de fiches nouvelles et disparues ; mettre à jour dans `donnees/assistant/LISEZMOI_assistant.md` la date de l'export et les nombres affichés par `build_index.py` ; toute nouvelle règle d'exclusion s'y note aussi.
+
+## Artefact (version avec assistant)
+
+- **Chemin** : `~/Documents/cartographie/assistant/artefact/version_ia.html`, écrit par `assembler_page.py --depuis`, avec à côté les fichiers qu'il charge, sous les mêmes noms (liste `FICHIERS_IA` de `scripts/assistant/assembler_page.py`) : `index.json`, `index_meta.json`, `exemples.json`, `plus_demandees.json`, `a_la_une.json`, `types_guichets.json`, `communes.json`, `france_services.json`, `besoins.json`, `titres_identite.json`, `sigles.json`, `prefectures.json`, `rdv_solidarites.json`, `contacts_sp.json`, `limites_dn.json`, `mediation_numerique.json`, `details_sp.json`, `retours_spp.json`, `contacts_dn/00.json` à `19.json`, `details_dn/00.json` à `99.json`. Le script écrit aussi `artefact/LISEZMOI.txt` (tailles).
+- **Hygiène du gabarit** : le gabarit `<carto>/assistant/page.html` n'est pas versionné et peut contenir du code en cours (le 3 décembre 2026, le chargement de `reformulations.json`, qui n'était pas sur `main`). Avant tout assemblage ou build d'artefact : `python3 scripts/assistant/assembler_page.py --depuis <carto>/assistant/page.html --check` doit dire que la page produite est **identique** à `trouver-sa-demarche.html` de `origin/main` (`--ref` pour une autre référence). Sinon : ne rien assembler, ne rien publier, et le dire à Philippe avec les lignes affichées. `maj.py` fait ce contrôle en tête de la préparation.
+- **Publication** : seulement sur demande explicite de Philippe, après le merge ; c'est lui qui publie le dossier `artefact/` sur claude.ai. Claude Code ne republie jamais l'artefact de lui-même.
+
+## Vérification en ligne
+
+Attendre le build GitHub Pages (`gh api repos/emsnytech/form2026/pages/builds -q '.[0].status'` jusqu'à `built`), puis `python3 scripts/verifier_deploiement.py` (le site en ligne correspond à `main` ; il tourne aussi chaque matin dans Actions). Vérifier `trouver-sa-demarche.html` (une question de référence), et, après un passage du catalogue, que `compteur-roi.html` affiche les nouveaux `mix_dossiers`/`mix_demarches` sans régression sur le simulateur ni la grille de cadrage.
+
+## Ce qu'il ne faut jamais faire
+
+- Ne jamais recalculer `niveau_brut`, la classification (`categorie`) ou les gains (`gain_*`) des démarches déjà enrichies : aucun pipeline fiable n'existe pour ça (reconstruction empirique tentée et abandonnée — chevauchement des scores entre niveaux de complexité faute de connaître les règles de dérogation d'origine).
+- Ne jamais réintroduire un recalcul de `PLAT` à partir du corpus.
+- Ne jamais traiter les démarches `enrichissement_en_attente: true` comme si elles avaient des gains calculés : le sous-ensemble enrichi (`gain_admin_central_v7` non nul) les exclut déjà.
+- Ne jamais écrire un libellé français pour `type_organisme` : toujours le code brut.
+- Ne jamais modifier un seuil ni une attente de test pour passer un blocage.
+- Ne jamais pousser sur `main`, ni fusionner, ni force-pousser ; ne jamais pousser sans revue du diff.
+- Ne jamais mettre dans le dépôt un export de Services Publics+, un pseudonyme ou un texte non revu ; ni adresse ni téléphone hors des exceptions documentées (`retirer_contacts.py --check`).
+- Ne jamais republier l'artefact sans demande explicite.
+
+## Nommage à connaître
+
+`niveau_brut_v7` (champ JSON) correspond à la colonne `niveau_brut` du CSV v8 des gains (`donnees/gains/demarches_gains_v8.csv`) — le nom ne s'est pas mis à jour avec la version du CSV, c'est normal, ne pas « corriger ». Le champ `niveau_brut` (sans suffixe) du JSON est une classification différente, plus ancienne : 6 804 démarches ont une valeur différente entre les deux champs. Ne pas chercher à les faire coïncider sans une décision explicite de l'auteur.
+
+## Points ouverts — décision de l'auteur en attente (ne rien implémenter sans son feu vert)
+
+*Notés le 11 octobre 2026, toujours ouverts au 6 décembre 2026.*
+
+a. `nb_dossiers` est rafraîchi chaque passage, mais pas les `gain_*` qui en dérivent (gain admin = coût unitaire × nombre de dossiers, voir `donnees/gains/LISEZMOI_gains.md`) : ces gains dérivés se décalent donc progressivement du vrai volume de dossiers. `app_organismes_gains.json` et les données embarquées dans `explorer.html` ne sont pas régénérés par ce script non plus.
+b. Mix : le site affiche aujourd'hui `11139/34185` (figé dans le CSV v8 publié), alors que ce script recalcule le mix sur le catalogue courant (34 172 démarches enrichies au 11 octobre) et écrasera cette valeur au prochain passage réel. À clarifier : faut-il republier le CSV v8 en même temps, ou geler le mix affiché indépendamment du script ?
+
+## Périmètre — ce que ce skill ne couvre pas (encore)
+
+La codification des nouvelles démarches (`categorie`, `niveau_brut`, gains, moments de vie), l'extraction des champs (`champs_shards`), le rapprochement API (`app_donnees_ids.json`), le croisement service-public, ni la régénération d'`explorer.html`. Deux étapes s'ajouteront ici une fois leur chantier fusionné sur `main`, pas avant : les reformulations d'usager (démarches ajoutées ou modifiées sans reformulation, régénération par lots ; `CONSIGNE_CLAUDE_CODE_reformulations_en_secours.md`, PR 2) et la codification des nouvelles démarches (`CONSIGNE_CLAUDE_CODE_codification_nouvelles_demarches.md`).
+
+## Lien obligations SVA → démarches (dépendance en aval, pas couverte automatiquement)
+
+`cartographie/obligations-sva/scripts/03_lien_demarches.py` lit `form2026-site/app_demarches_*.json` pour produire `liens_obligations_dn_AAAA-MM-JJ.csv` (page `obligations-sva/`). Ce script n'est **pas** relancé automatiquement — après une mise à jour réelle du catalogue, si on veut que la page « Obligations SVA » reflète les démarches à jour, relancer à la main `python3 03_lien_demarches.py` (depuis `cartographie/obligations-sva/scripts/`), vérifier que les 4 démarches de référence du test de validation sont toujours retrouvées (102322 guide-conférencier, 77412 et 64844 professeur de danse, 89138 CCF), puis republier `liens_obligations_dn_AAAA-MM-JJ.csv` dans `form2026-site/donnees/obligations-sva/` avec la date du jour (ne jamais écraser une version déjà publiée). La précision mesurée (~28 %/~36 %, voir `NOTE_RESULTATS_*.md`) n'a pas vocation à être recalculée à chaque passage — seulement si le périmètre ou la méthode change.
