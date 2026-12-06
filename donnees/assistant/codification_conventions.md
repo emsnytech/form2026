@@ -86,6 +86,9 @@ Exemples (diagnostic et stock enrichi) :
 - un professionnel externe qui travaille pour l'administration sous contrat, vacation, marché ou convention (expert,
   architecte-conseil, praticien candidat à une autorisation d'exercice) → `entreprise` (prompt d'origine) ;
 - une candidature à un **concours externe** ou à un emploi public ouvert à tous → `particulier` ;
+- un **avis de vacance** (relecture de l'éditeur du 6 décembre 2026) : « I » après le numéro d'avis (« 2024-49 I ») ou
+  « interne » dans le titre → `agent_public` (poste ouvert aux agents en poste) ; « E » (« 2024-70 E ») → `particulier`
+  (recrutement externe, ouvert à tous) ; sans marqueur → `indetermine` ;
 - un **établissement** de santé ou médico-social (hôpital, EHPAD, ESMS) qui répond à l'agence régionale de santé en tant que
   structure : son gestionnaire peut être public, associatif ou commercial, et le titre ne le dit pas → `personne_morale` si
   le formulaire a un champ SIRET (`a_siret = 1` : le § 5 l'emporte, relecture de l'éditeur du 6 décembre 2026), sinon
