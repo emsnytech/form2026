@@ -7,7 +7,8 @@ corrections). Ne s'applique jamais à une démarche enrichie : sa catégorie res
 ## Ce que l'on code
 
 Le **public** d'une démarche : à **qui** elle est destinée, qui la remplit, jamais l'administration qui la publie. Une seule
-valeur parmi `particulier`, `entreprise`, `association`, `collectivite`, `agent_public`, `mixte`, `indetermine`.
+valeur parmi `particulier`, `entreprise`, `association`, `collectivite`, `agent_public`, `mixte`, `indetermine`, et
+`personne_morale` (public professionnel non précisé, § 5 ; valeur ajoutée par la consigne du 6 décembre 2026).
 
 Base : `classification/prompt_template.txt`, la consigne d'origine qui a codé les démarches enrichies, reprise telle quelle
 pour les définitions des catégories et ses deux pièges (un mot « régional », « communal » qui qualifie le niveau d'une
@@ -118,10 +119,19 @@ c'est la seule catégorie qui fait sortir une démarche.
 
 ## 5. SIRET et RNA
 
-La règle de `classification/regle_siret_rna.md` est reprise telle quelle : `a_siret` et `a_rna` sont des indices lus dans le
-formulaire (champ de type SIRET ou RNA, blocs répétables compris), jamais le SIRET de l'organisme qui publie. Ils
-départagent un titre ambigu (`a_rna` = 1 : `association` ; `a_siret` = 1 sans autre indice : `entreprise`) ; ils ne
-l'emportent pas sur un titre clair.
+*Paragraphe remplacé par la consigne du 6 décembre 2026 (« règles d'abord, jugement ensuite ») ; aucun autre paragraphe ne
+change.*
+
+La règle de `classification/regle_siret_rna.md` est reprise telle quelle : `a_siret` et `a_rna` sont lus dans le formulaire
+(champ de type SIRET ou RNA, blocs répétables compris), jamais le SIRET de l'organisme qui publie.
+
+- `a_siret = 1` sans autre indice → **`personne_morale`** (public professionnel non précisé : la valeur que `build_index.py`
+  et le moteur utilisent déjà ; elle passe les filtres entreprise, association et collectivité, ne donne ni la ligne
+  FranceConnect ni la visibilité pour les particuliers), et non `entreprise`.
+- `a_rna = 1` → **`association`**.
+- Un **titre clair l'emporte toujours** : il peut préciser `entreprise`, `association` ou `collectivite` ; il peut aussi dire
+  `particulier` (une personne physique avec un SIRET, ou le SIRET d'un employeur à renseigner) : cas rare, signalé à la
+  relecture (toute démarche à `a_siret = 1` jugée `particulier` est listée en entier).
 
 ## 6. Procédure
 

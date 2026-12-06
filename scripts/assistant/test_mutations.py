@@ -164,7 +164,10 @@ MUT_K = [("K2", "pièce Kbis, statuts, RCS plus récupérables par API", "codifi
          ("K2", "champs des blocs répétables ignorés (RNA d'un bloc perdu)", "codification_regles.py", 'yield from aplatir(c.get("champDescriptors"))', "pass"),
          ("K2", "numéro CERFA lu seulement collé au mot", "codification_regles.py", "cerfa[^0-9]{0,10}", "cerfa[^0-9]{0,1}"),
          ("K3", "champ jugé remplacé par la règle", "codification_regles.py", "if v is None or k in e: continue", "if v is None: continue"),
-         ("K4", "secours lu aussi pour une démarche enrichie", "build_index.py", "if fr.get('enrichissement_en_attente') else None", "if True else None")]
+         ("K4", "secours lu aussi pour une démarche enrichie", "build_index.py", "if fr.get('enrichissement_en_attente') else None", "if True else None"),
+         ("K6", "seuil de précision des règles du public abaissé à 90 %", "codification_regles.py", 'r.get("precision_stricte", 0) >= 0.95', 'r.get("precision_stricte", 0) >= 0.90'),
+         ("K6", "règle produisant agent_public admise", "codification_regles.py", 'r.get("categorie") in PUBLIC_PERMIS and r.get("categorie") != "agent_public"', "True"),
+         ("K6", "règle du public appliquée à une démarche enrichie", "codification_regles.py", 'if not fiche.get("enrichissement_en_attente"): return None', "pass")]
 with tempfile.TemporaryDirectory() as tmp:
     def k(regle, quoi, args, vu_avant=True):
         global rates
@@ -183,6 +186,15 @@ with tempfile.TemporaryDirectory() as tmp:
                        ("source inconnue", {i: {c: dict(v, source="inconnue") for c, v in e.items()} for i, e in cn.items()})):
         m = Path(tmp) / "codif.json"; m.write_text(json.dumps(faux, ensure_ascii=False), encoding="utf-8")
         k("K1", quoi, ["--fichier", str(m)], bool(cn))
+    i0 = next(iter(cn)); faux = copy.deepcopy(cn); faux[i0]["categorie"] = {"valeur": "agent publique", "source": "claude_code", "date": "2026-12-06"}
+    m = Path(tmp) / "codif.json"; m.write_text(json.dumps(faux, ensure_ascii=False), encoding="utf-8")
+    k("K1", "valeur du public hors liste", ["--fichier", str(m)])
+    faux = copy.deepcopy(cn); faux[i0]["categorie"] = {"valeur": "agent_public", "source": "regle", "date": "2026-12-06", "regle": "P1"}
+    m.write_text(json.dumps(faux, ensure_ascii=False), encoding="utf-8")
+    k("K1", "agent_public écrit par une règle", ["--fichier", str(m)])
+    rp = json.loads((D / "codification_regles_public.json").read_text(encoding="utf-8")); rp["niveau_1"][0]["categorie"] = "agent_public"
+    m = Path(tmp) / "regles.json"; m.write_text(json.dumps(rp, ensure_ascii=False), encoding="utf-8")
+    k("K7", "règle du fichier produisant agent_public", ["--regles", str(m)])
     faux = json.loads((D / "index.json").read_text(encoding="utf-8")); e = next(x for x in faux if x["id"].startswith("DN-") and int(x["id"][3:]) in cat and not cat[int(x["id"][3:])].get("enrichissement_en_attente"))
     e["fd"] = ["F0"]; m = Path(tmp) / "index.json"; m.write_text(json.dumps(faux, ensure_ascii=False), encoding="utf-8")
     k("K5", "fiche service-public d'une démarche enrichie remplacée", ["--index", str(m)])

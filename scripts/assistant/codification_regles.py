@@ -29,6 +29,7 @@ Non codés par ce script (restent « en attente ») : categorie (jugée par lots
 niveaux, durées, gains, categories_detail, opportunités, ministere.
 """
 import argparse, datetime, glob, gzip, json, os, re, sys
+from collections import Counter
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -141,6 +142,52 @@ def dans_perimetre(ident, dossiers, index):
     return (dossiers or 0) >= SEUIL_DOSSIERS or ident in index
 
 
+# ---------- public (categorie) par règle : donnees/assistant/codification_regles_public.json (apprendre_regles_public.py)
+REGLES_PUBLIC = RACINE / "donnees" / "assistant" / "codification_regles_public.json"
+NOMBRES = {"IntegerNumber": "Number", "DecimalNumber": "Number"}
+PUBLIC_PERMIS = {"particulier", "entreprise", "association", "collectivite", "mixte", "indetermine", "personne_morale"}
+
+
+def regle_admise(r, gf):
+    """Garde-fous de la consigne, revérifiés à l'exécution (une règle du fichier qui ne les tient pas n'est jamais appliquée) :
+    précision stricte >= 95 % sur le stock (support >= 30) et sur l'échantillon de 500 (support >= 10), jamais agent_public."""
+    return (r.get("categorie") in PUBLIC_PERMIS and r.get("categorie") != "agent_public"
+            and r.get("precision_stricte", 0) >= 0.95 and r.get("support", 0) >= 30
+            and r.get("precision_stricte_echantillon", 0) >= 0.95 and r.get("support_echantillon", 0) >= 10
+            and gf.get("precision_stricte_min", 0) >= 0.95)
+
+
+def regles_public(chemin=REGLES_PUBLIC):
+    """Règles appliquées : niveau 0 s'il est marqué appliqué, niveau 1 ; chacune revérifiée par regle_admise()."""
+    if not Path(chemin).exists(): return []
+    R = json.loads(Path(chemin).read_text(encoding="utf-8")); gf = R.get("garde_fous", {})
+    n0 = [dict(r, id=r["regle"]) for r in R.get("niveau_0", []) if r.get("appliquee")]
+    return [r for r in n0 + R.get("niveau_1", []) if regle_admise(r, gf)]
+
+
+def condition_vraie(si, d):
+    """d = {a_siret, a_rna, for_individual, type_organisme, types} ; si = [[clé, valeur], …] (« sans_champ » : type absent)."""
+    for k, v in si:
+        if k == "a_siret": ok = str(int(d["a_siret"] == 1)) == v
+        elif k == "a_rna": ok = str(int(d["a_rna"] == 1)) == v
+        elif k == "for_individual": ok = ("oui" if d["for_individual"] else "non") == v
+        elif k == "type_organisme": ok = str(d["type_organisme"]) == v
+        elif k == "champ": ok = v in d["types"]
+        elif k == "sans_champ": ok = v not in d["types"]
+        else: ok = False
+        if not ok: return False
+    return True
+
+
+def public_par_regle(fiche, d, regles):
+    """Catégorie donnée par les règles à une démarche EN ATTENTE (jamais une enrichie), si toutes celles qui s'appliquent
+    s'accordent ; sinon rien (le jugement tranche). Renvoie {"valeur", "regle"} ou None."""
+    if not fiche.get("enrichissement_en_attente"): return None
+    m = [r for r in regles if condition_vraie(r["si"], d)]
+    if not m or len({r["categorie"] for r in m}) > 1: return None
+    return {"valeur": m[0]["categorie"], "regle": ", ".join(r["id"] for r in m)}
+
+
 def fusionner(ancien, calcule, en_attente, date):
     """Nouveau contenu du fichier : champs « regle » remplacés (date gardée si la valeur ne change pas), champs jugés
     (claude_code, editeur) gardés tels quels, démarches qui ne sont plus en attente retirées."""
@@ -150,8 +197,10 @@ def fusionner(ancien, calcule, en_attente, date):
         e = {k: v for k, v in (ancien.get(ident) or {}).items() if v.get("source") != "regle"}
         for k, v in (calcule.get(ident) or {}).items():
             if v is None or k in e: continue
+            trace = v if isinstance(v, dict) else {"valeur": v}   # {"valeur", "regle"} : règle du public tracée
             a = (ancien.get(ident) or {}).get(k)
-            e[k] = {"valeur": v, "source": "regle", "date": a["date"] if a and a.get("source") == "regle" and a.get("valeur") == v else date}
+            meme = a and a.get("source") == "regle" and all(a.get(x) == y for x, y in trace.items())
+            e[k] = {"valeur": trace["valeur"], "source": "regle", "date": a["date"] if meme else date, **{x: y for x, y in trace.items() if x != "valeur"}}
         if e: out[ident] = dict(sorted(e.items()))
     return out
 
@@ -168,6 +217,7 @@ def main():
     ap.add_argument("--carto", default=os.path.expanduser("~/Documents/cartographie"))
     ap.add_argument("--export", help="export complet du descriptif (.json.gz) ; défaut : le plus récent de <carto>/exports/")
     ap.add_argument("--sortie", default=str(SORTIE))
+    ap.add_argument("--regles-public", default=str(REGLES_PUBLIC), help="règles du public apprises (apprendre_regles_public.py)")
     ap.add_argument("--index", default=str(RACINE / "donnees" / "assistant" / "index.json"), help="index du répertoire (périmètre)")
     ap.add_argument("--a-sec", action="store_true", help="calcule et résume, n'écrit rien")
     a = ap.parse_args()
@@ -185,6 +235,7 @@ def main():
     for l in open(os.path.join(a.carto, "dila", "dila_liens_demarches.jsonl"), encoding="utf-8"):
         x = json.loads(l); liens.setdefault(x["slug"], set()).add(x["fiche_id"])
     index = {x["id"] for x in json.load(open(a.index, encoding="utf-8"))} if Path(a.index).exists() else set()
+    RP = regles_public(a.regles_public)
     calcule, vus, hors, dossiers_export = {}, set(), 0, {}
     with gzip.open(src, "rb") as f:
         for it in ijson.items(f, "item"):
@@ -196,10 +247,16 @@ def main():
             v["for_individual"] = it.get("forIndividual")
             v["region"] = REGION_DE.get((it.get("service") or {}).get("departement"))
             v["fiches_dila"] = fiches_dila(it.get("demarcheURL"), liens)
+            d = {"a_siret": v["a_siret"], "a_rna": v["a_rna"], "for_individual": v["for_individual"], "type_organisme": attente[n].get("type_organisme"),
+                 "types": {NOMBRES.get(t, t) for t, _, _ in aplatir((it.get("revision") or {}).get("champDescriptors"))}}
+            v["categorie"] = public_par_regle(attente[n], d, RP)
             calcule[f"DN-{n}"] = v
     ancien = json.loads(Path(a.sortie).read_text(encoding="utf-8")) if Path(a.sortie).exists() else {}
     nouveau = fusionner(ancien, calcule, {f"DN-{n}" for n in attente}, date)
     sans_public = [i for i in nouveau if "categorie" not in nouveau[i]]
+    par_source = Counter(e["categorie"]["source"] for e in nouveau.values() if "categorie" in e)
+    print(f"Public : {len(RP)} règle(s) admise(s) ; codé par règle {par_source['regle']}, jugé {par_source['claude_code']}, "
+          f"relu par l'éditeur {par_source['editeur']}.")
     dossiers = sum(dossiers_export.get(i, 0) for i in sans_public)
     print(f"Export {os.path.basename(src)} ({date}) : {len(attente)} démarches en attente dans le catalogue, {len(vus)} dans l'export, "
           f"{len(calcule)} dans le périmètre (au moins {SEUIL_DOSSIERS} dossiers ou dans l'index), {hors} hors du périmètre.")

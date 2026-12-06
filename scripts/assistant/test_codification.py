@@ -18,6 +18,11 @@ K4 build_index.py lit le fichier en secours seulement : une démarche enrichie n
    la valeur codée.
 K5 dans l'index publié, chaque démarche enrichie a la fiche service-public de son catalogue, et chaque démarche en attente
    codée celle du fichier.
+K6 garde-fous des règles du public : une règle sous 95 % (stock ou échantillon de 500) ou sous son support est refusée,
+   une règle qui produirait agent_public est refusée, aucune règle ne s'applique à une démarche enrichie, deux règles en
+   désaccord laissent la démarche au jugement.
+K7 donnees/assistant/codification_regles_public.json : chaque règle tient les garde-fous et se lit (condition, catégorie,
+   précision, support) ; chaque public codé par règle cite une règle du fichier.
 
 Sortie : « OK » ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. En CI (controle-fiches.yml).
 """
@@ -31,6 +36,7 @@ ap.add_argument("--script", default=str(Path(__file__).with_name("codification_r
 ap.add_argument("--build-index", default=str(Path(__file__).with_name("build_index.py")))
 ap.add_argument("--fichier", default=str(D / "codification_nouvelles.json"))
 ap.add_argument("--index", default=str(D / "index.json"))
+ap.add_argument("--regles", default=str(D / "codification_regles_public.json"))
 A = ap.parse_args()
 spec = importlib.util.spec_from_file_location("codif_teste", A.script)
 R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
@@ -56,11 +62,15 @@ for i, e in F.items():
     elif not r.get("enrichissement_en_attente"): mal.append(f"{i} est enrichie")
     for k, v in e.items():
         if k not in CONNUS: mal.append(f"{i} champ inconnu {k}")
-        if not isinstance(v, dict) or set(v) != {"valeur", "source", "date"}: mal.append(f"{i}.{k} forme {v}"); continue
+        if not isinstance(v, dict) or not ({"valeur", "source", "date"} <= set(v) <= {"valeur", "source", "date", "regle"}) \
+                or ("regle" in v and (k != "categorie" or v["source"] != "regle")): mal.append(f"{i}.{k} forme {v}"); continue
+        # public : une règle ne donne jamais agent_public (seul un jugement ou l'éditeur le peut : la démarche sort du répertoire)
+        if k == "categorie" and v["valeur"] not in (R.PUBLIC_PERMIS if v["source"] == "regle" else R.PUBLIC_PERMIS | {"agent_public"}):
+            mal.append(f"{i}.categorie valeur {v['valeur']} ({v['source']})")
         if v["source"] not in R.SOURCES: mal.append(f"{i}.{k} source {v['source']}")
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v["date"])): mal.append(f"{i}.{k} date {v['date']}")
         if v["valeur"] is None or PERSO.search(str(v["valeur"])): mal.append(f"{i}.{k} valeur {str(v['valeur'])[:40]}")
-verifie(f"K1 forme du fichier de codification ({len(F)} démarches) : catalogue, en attente seulement, champs, sources, dates", not mal, " ; ".join(mal[:5]))
+verifie(f"K1 forme du fichier de codification ({len(F)} démarches) : catalogue, en attente seulement, champs, sources, dates, valeurs du public", not mal, " ; ".join(mal[:5]))
 
 # K2 règles sur des formulaires construits
 def c(t, lib="", desc=None, enfants=None):
@@ -129,6 +139,33 @@ for i, x in IX.items():
     att = fd(rc.get("fiches_dila")) if not rc.get("enrichissement_en_attente") else fd(rc.get("fiches_dila") or F.get(i, {}).get("fiches_dila", {}).get("valeur"))
     if x.get("fd", []) != att: mal.append(f"{i} fd {x.get('fd')} au lieu de {att}")
 verifie("K5 index : fiche service-public du catalogue pour une démarche enrichie, du fichier pour une démarche en attente", not mal, " ; ".join(mal[:3]))
+
+# K6 garde-fous des règles du public (consigne du 6 décembre 2026, PR 2), sur des règles construites
+GF = {"precision_stricte_min": 0.95}
+bonne = {"id": "X1", "si": [["type_organisme", "etablissement_enseignement"]], "categorie": "particulier", "support": 100,
+         "precision_stricte": 0.97, "support_echantillon": 20, "precision_stricte_echantillon": 1.0}
+d_ens = {"a_siret": 0, "a_rna": 0, "for_individual": True, "type_organisme": "etablissement_enseignement", "types": {"Civilite"}}
+mal = []
+if not R.regle_admise(bonne, GF): mal.append("règle valide refusée")
+if R.regle_admise(dict(bonne, precision_stricte=0.94), GF): mal.append("règle sous 95 % sur le stock admise")
+if R.regle_admise(dict(bonne, precision_stricte_echantillon=0.90), GF): mal.append("règle sous 95 % sur l'échantillon admise")
+if R.regle_admise(dict(bonne, support=12), GF): mal.append("règle à moins de 30 démarches admise")
+if R.regle_admise(dict(bonne, categorie="agent_public"), GF): mal.append("règle produisant agent_public admise")
+if R.public_par_regle({"enrichissement_en_attente": True}, d_ens, [bonne]) != {"valeur": "particulier", "regle": "X1"}: mal.append("règle valide non appliquée")
+if R.public_par_regle({"categorie": "entreprise"}, d_ens, [bonne]) is not None: mal.append("règle appliquée à une démarche enrichie")
+if R.public_par_regle({"enrichissement_en_attente": True}, d_ens, [bonne, dict(bonne, id="X2", categorie="entreprise")]) is not None: mal.append("règles en désaccord appliquées")
+verifie("K6 garde-fous des règles du public : sous 95 % ou sous le support refusée, agent_public refusé, jamais sur une enrichie, désaccord laissé au jugement", not mal, " ; ".join(mal))
+
+# K7 fichier des règles publié et traces
+RP_ = json.loads(Path(A.regles).read_text(encoding="utf-8")) if Path(A.regles).exists() else {}
+toutes = RP_.get("niveau_1", []) + [r for r in RP_.get("niveau_0", []) if r.get("appliquee")]
+ids = {r.get("id") or r.get("regle") for r in toutes}
+mal = [f"{r.get('id')} ne tient pas les garde-fous" for r in toutes if not R.regle_admise(r, RP_.get("garde_fous", {}))]
+mal += [f"{r.get('id')} sans condition lisible" for r in toutes if not r.get("si") or any(len(x) != 2 for x in r["si"])]
+for i, e in F.items():
+    c = e.get("categorie")
+    if c and c["source"] == "regle" and not set(x.strip() for x in c.get("regle", "").split(",")) <= ids: mal.append(f"{i} : règle {c.get('regle')} absente du fichier des règles")
+verifie(f"K7 codification_regles_public.json : chaque règle tient les garde-fous et se lit ; chaque public codé par règle cite une règle du fichier ({len(toutes)} règles)", not mal, " ; ".join(mal[:5]))
 
 print("Codification : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
 sys.exit(1 if echecs else 0)
