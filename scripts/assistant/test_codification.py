@@ -238,9 +238,10 @@ verifie(f"K10 totaux : rien de niveau ni de gain sur une démarche en attente ; 
 
 # K11 codification_catalogue.py : idempotence et garde-fous, sur le catalogue et sur un cas construit
 mal = []
-cat = [copy.deepcopy(r) for r in CAT.values()]
+ATTENTE = [r for r in CAT.values() if r.get("enrichissement_en_attente")]   # le report ne lit que celles-ci (garde-fou des enrichies : cas construit)
+cat = [copy.deepcopy(r) for r in ATTENTE]
 c, err = C.appliquer(cat, F)
-if err or c["modifiees"] or json.dumps(cat, ensure_ascii=False) != json.dumps(list(CAT.values()), ensure_ascii=False):
+if err or c["modifiees"] or cat != ATTENTE:
     mal.append(f"seconde passe : {c['modifiees']} valeur(s) changée(s) {err[:2]}")
 ENR = {"demarche": 1, "categorie": "particulier", "a_siret": 0, "ministere": "Ministère A"}
 ATT = {"demarche": 2, "enrichissement_en_attente": True, "categorie": None, "a_siret": 0, "ministere": None, "niveau_brut_v7": None}
