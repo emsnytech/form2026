@@ -21,6 +21,13 @@ les {{titre}}, {{sous_titre}} et {{nom_court}} du gabarit en sont remplis, et pa
   artefact/ : une page posée à côté d'anciennes données les aurait lues.
 Chaque adaptation doit trouver sa place exactement une fois, sinon rien n'est écrit : le gabarit a changé et la liste est à revoir.
 --check vérifie aussi que la page « Comment ça marche » est à jour.
+
+    python3 scripts/assistant/assembler_page.py --depuis <gabarit> --check [--ref origin/main]
+
+Hygiène du gabarit, avant tout assemblage ou build de l'artefact : n'écrit rien ; la page que produirait le gabarit doit être
+identique à trouver-sa-demarche.html de --ref (défaut origin/main). Le gabarit n'est pas versionné et peut porter du code en
+cours (le 3 décembre 2026 : le chargement de reformulations.json, absent de main) ; sinon, sortie en erreur (1) et les lignes
+qui diffèrent.
 """
 import json, re, subprocess, sys
 from pathlib import Path
@@ -139,7 +146,28 @@ def avec_moteur(t):
     return t
 
 
+def controle_gabarit(source, ref):
+    """Hygiène du gabarit (hors dépôt, non versionné) : la page qu'il produirait doit être identique à celle de <ref>.
+    N'écrit rien. Sort en erreur (1) avec les premières lignes qui diffèrent : le gabarit porte du code absent de <ref>."""
+    import difflib
+    produite = avec_moteur(adapter(source.read_text(encoding="utf-8")))
+    r = subprocess.run(["git", "show", f"{ref}:{PAGE.name}"], cwd=RACINE, capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"{ref}:{PAGE.name} illisible : {r.stderr.strip()}")
+    if produite == r.stdout:
+        print(f"Gabarit {source} : la page produite est identique à {PAGE.name} de {ref}.")
+        return 0
+    d = [x[:160] for x in difflib.unified_diff(r.stdout.splitlines(), produite.splitlines(), f"{ref}:{PAGE.name}", "gabarit", lineterm="", n=0)]
+    print(f"Gabarit {source} : la page produite DIFFÈRE de {PAGE.name} de {ref} ({sum(1 for x in d if x[:1] in '+-') - 2} ligne(s)) ;"
+          " ne rien assembler ni publier avant d'avoir remis le gabarit d'accord avec la page.")
+    print("\n".join(d[:40]) + ("\n…" if len(d) > 40 else ""))
+    return 1
+
+
 if __name__ == "__main__":
+    if "--depuis" in sys.argv and "--check" in sys.argv:
+        ref = sys.argv[sys.argv.index("--ref") + 1] if "--ref" in sys.argv else "origin/main"
+        sys.exit(controle_gabarit(Path(sys.argv[sys.argv.index("--depuis") + 1]).expanduser(), ref))
     if "--depuis" in sys.argv:
         source = Path(sys.argv[sys.argv.index("--depuis") + 1]).expanduser()
         gabarit = source.read_text(encoding="utf-8")
