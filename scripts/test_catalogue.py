@@ -8,6 +8,11 @@ C1 règle de référence (celle des démarches enrichies) : `a_siret` = 1 si le 
    s'il a un champ RNA, champs des blocs répétables compris ; trois formulaires (avec SIRET, sans, avec RNA dans un bloc).
 C2 le SIRET de l'organisme qui publie (`service.siret`) ne donne jamais `a_siret` = 1 à une démarche nouvelle.
 C3 l'extraction jq des types (blocs répétables compris) donne les mêmes types que la lecture en Python.
+C4 valeurs codifiées (codification_catalogue.py) : la fusion mensuelle avec l'export ne touche que état, dossiers et date
+   d'une démarche connue ; une valeur codifiée et son marqueur `codification` restent tels quels, une démarche enrichie
+   aussi ; le garde-fou `codifiees_intactes` voit une valeur codifiée effacée.
+C5 `--corriger-siret-rna` ne recalcule pas un a_siret / a_rna codifié, et recalcule toujours celui d'une démarche en
+   attente non codifiée.
 
 Sortie : « OK » ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. En CI (controle-fiches.yml).
 """
@@ -67,6 +72,55 @@ if shutil.which("jq"):
         verifie("C3 l'extraction jq des types égale la lecture Python (blocs répétables compris)", jq == py, f"jq {jq} / python {py} {out.stderr[:200]}")
 else:
     print("        C3 non lancé : jq absent")
+
+# C4 fusion mensuelle et valeurs codifiées
+import copy
+ENR = {"demarche": 1, "titre": "Enrichie", "etat": "publiee", "nb_dossiers": 50, "date_publication": "2025-01-01 10:00:00",
+       "categorie": "particulier", "a_siret": 0, "a_rna": 0, "ministere": "Ministère A", "niveau_brut_v7": "simple", "gain_admin_central_v7": 12.5}
+COD = {"demarche": 2, "titre": "Codifiée", "etat": "publiee", "nb_dossiers": 5, "date_publication": "2026-11-01 10:00:00",
+       "enrichissement_en_attente": True, "categorie": "association", "a_siret": 0, "a_rna": 1, "ministere": "Ministère B",
+       "region": "Bretagne", "nb_champs": 14, "niveau_brut_v7": None, "gain_admin_central_v7": None,
+       "codification": {"categorie": "claude_code", "a_siret": "regle", "a_rna": "regle", "ministere": "regle M1", "region": "regle", "nb_champs": "regle"}}
+NUE = {"demarche": 3, "titre": "Nouvelle", "etat": "publiee", "nb_dossiers": 1, "date_publication": "2026-11-20 10:00:00",
+       "enrichissement_en_attente": True, "categorie": None, "a_siret": 0, "a_rna": 0}
+cat = [copy.deepcopy(x) for x in (ENR, COD, NUE)]
+fresh = {1: {"state": "close", "dossiersCount": 60, "datePublication": "2025-01-01T10:00:00+01:00"},
+         2: {"state": "publiee", "dossiersCount": 9, "datePublication": "2026-11-01T10:00:00+01:00"}}
+avant = U.valeurs_codifiees(cat)
+kept, n_maj, n_ret = U.fusionner_export(cat, fresh)
+k = {x["demarche"]: x for x in kept}
+mal = []
+if (n_maj, n_ret, sorted(k)) != (2, 1, [1, 2]): mal.append(f"gardées {sorted(k)}, {n_maj} mises à jour, {n_ret} retirée(s)")
+TROIS = {"etat", "nb_dossiers", "date_publication"}
+for ref in (ENR, COD):
+    x = k.get(ref["demarche"], {})
+    autres = [c for c in set(ref) | set(x) if c not in TROIS and x.get(c) != ref.get(c)]
+    if autres: mal.append(f"{ref['titre']} : {autres} changé(s)")
+if k.get(2, {}).get("nb_dossiers") != 9 or k.get(1, {}).get("etat") != "close": mal.append("état / dossiers non mis à jour")
+if U.codifiees_intactes(avant, kept): mal.append("garde-fou déclenché sur une fusion correcte")
+faux = copy.deepcopy(kept); [x.update({"categorie": None}) for x in faux if x["demarche"] == 2]
+if U.codifiees_intactes(avant, faux) != [2]: mal.append("garde-fou aveugle à une catégorie codifiée effacée")
+faux = copy.deepcopy(kept); [x.pop("codification", None) for x in faux if x["demarche"] == 2]
+if U.codifiees_intactes(avant, faux) != [2]: mal.append("garde-fou aveugle à un marqueur retiré")
+if U.codifiees_intactes(avant, U.masquer_donnees(copy.deepcopy(kept))): mal.append("masquer_donnees change une valeur codifiée")
+verifie("C4 fusion mensuelle : état, dossiers, date seulement ; valeurs codifiées, marqueur et démarche enrichie intacts ; garde-fou", not mal, " ; ".join(mal))
+
+# C5 --corriger-siret-rna saute un champ codifié
+with tempfile.TemporaryDirectory() as tmp:
+    U.SITE, U.APP_FILE, U.LOG_FILE = tmp, str(Path(tmp) / "absente.json"), str(Path(tmp) / "journal.log")
+    parts = [[copy.deepcopy(ENR)], [copy.deepcopy(COD)], [copy.deepcopy(NUE)], []]
+    for i, p in enumerate(parts): (Path(tmp) / f"app_demarches_{i}.json").write_text(json.dumps(p, ensure_ascii=False), encoding="utf-8")
+    ch = Path(tmp) / "champs.jsonl"   # les trois formulaires ont un champ Siret
+    ch.write_text("".join(json.dumps([n, [["Siret", "SIRET"], ["Text", "Nom"]]]) + "\n" for n in (1, 2, 3)), encoding="utf-8")
+    import contextlib, io as _io
+    with contextlib.redirect_stdout(_io.StringIO()): code = U.corriger_siret_rna(str(ch))
+    lu = {x["demarche"]: x for i in range(4) for x in json.loads((Path(tmp) / f"app_demarches_{i}.json").read_text(encoding="utf-8"))}
+    mal = []
+    if code != 0: mal.append(f"code {code}")
+    if lu[2]["a_siret"] != 0 or lu[2]["codification"] != COD["codification"]: mal.append(f"a_siret codifié recalculé ({lu[2]['a_siret']})")
+    if lu[3]["a_siret"] != 1: mal.append("a_siret d'une démarche non codifiée non recalculé")
+    if lu[1] != ENR: mal.append("démarche enrichie modifiée")
+verifie("C5 --corriger-siret-rna : a_siret / a_rna codifié jamais recalculé, non codifié recalculé, enrichie intacte", not mal, " ; ".join(mal))
 
 print("Catalogue : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
 sys.exit(1 if echecs else 0)

@@ -37,6 +37,7 @@
     --cat-agent_public:#A8432F; --cat-agent_public-soft:#F1DCD6;
     --cat-mixte:#4A6D5E; --cat-mixte-soft:#DCE7E1;
     --cat-indetermine:#7B7365; --cat-indetermine-soft:#E7E4DC;
+    --cat-personne_morale:#8A6A1F; --cat-personne_morale-soft:#EFE6CF;
     --cat-non_classe:#6B6E76; --cat-non_classe-soft:#E3E4E7;
   }
   @media (prefers-color-scheme: dark){
@@ -73,6 +74,7 @@
       --cat-agent_public:#E48D76; --cat-agent_public-soft:#331F1A;
       --cat-mixte:#8FC0AC; --cat-mixte-soft:#1F2E27;
       --cat-indetermine:#ADA593; --cat-indetermine-soft:#2A2820;
+      --cat-personne_morale:#D4B86A; --cat-personne_morale-soft:#2E2818;
       --cat-non_classe:#A6A9B0; --cat-non_classe-soft:#292A2E;
     }
   }
@@ -105,6 +107,7 @@
     --cat-agent_public:#E48D76; --cat-agent_public-soft:#331F1A;
     --cat-mixte:#8FC0AC; --cat-mixte-soft:#1F2E27;
     --cat-indetermine:#ADA593; --cat-indetermine-soft:#2A2820;
+    --cat-personne_morale:#D4B86A; --cat-personne_morale-soft:#2E2818;
     --cat-non_classe:#A6A9B0; --cat-non_classe-soft:#292A2E;
 
   }
@@ -264,6 +267,9 @@
   tbody tr.clickable:hover{background:var(--accent-soft)}
   td.titre{color:var(--ink); max-width:340px}
   td.organisme{max-width:200px; color:var(--muted); font-size:.82rem}
+  sup.codif{font-size:.6rem; font-weight:600; color:var(--muted); margin-left:3px; cursor:help; letter-spacing:.02em}
+  sup.codif.estime{color:var(--cat-personne_morale)}
+  sup.codif.attente{color:var(--cat-non_classe)}
   .badge{display:inline-flex; align-items:center; gap:6px; font-size:.77rem; font-weight:500; padding:3px 9px 3px 7px; border-radius:20px; white-space:nowrap}
   a.ext-link{font-size:.78rem; color:var(--accent); text-decoration:none; white-space:nowrap}
   a.ext-link:hover{text-decoration:underline}
@@ -720,19 +726,40 @@
     particulier:   {label:"Particulier"},
     entreprise:    {label:"Entreprise"},
     association:   {label:"Association"},
+    personne_morale: {label:"Personne morale"},
     collectivite:  {label:"Collectivité"},
     agent_public:  {label:"Agent public"},
     mixte:         {label:"Mixte"},
     indetermine:   {label:"Indéterminé"},
     non_classe:    {label:"Non classé"}
   };
-  const CAT_ORDER = ["particulier","entreprise","association","collectivite","agent_public","mixte","indetermine","non_classe"];
+  const CAT_ORDER = ["particulier","entreprise","association","personne_morale","collectivite","agent_public","mixte","indetermine","non_classe"];
+
+  // Démarches nouvelles (enrichissement_en_attente) : champs codifiés par scripts/assistant/codification_catalogue.py,
+  // source dans d.codification = {champ: "regle" | "regle M1" (estimé) | "claude_code" | "editeur"}. Repère discret,
+  // titre au survol ; réutilisable pour une valeur estimée plus tard.
+  const CODIF_TITRE = {
+    'regle': "Codé par règle : la même règle que pour les démarches enrichies (formulaire, département, Observatoire)",
+    'regle M1': "Estimé : ministère commun à toutes les démarches enrichies du même organisme (au moins 3) ; 97 à 98 % de justesse mesurée sur les démarches enrichies",
+    'claude_code': "Public jugé automatiquement d'après le titre et l'organisme : 72 % d'accord exact avec la classification des démarches enrichies, 92,5 % sur « particulier ou non »",
+    'editeur': "Public relu par l'éditeur"
+  };
+  function codif(d, champ){
+    const s = d.codification && d.codification[champ];
+    if(!s) return '';
+    const estime = s.indexOf('regle ')===0;
+    const t = champ==='categorie' && s==='regle' ? "Public codé par une règle (au moins 95 % de justesse mesurée sur les démarches enrichies)" : (CODIF_TITRE[s] || s);
+    return `<sup class="codif${estime?' estime':''}" title="${escapeHtml(t)}">${estime ? 'estimé' : (s==='editeur' ? 'relu' : 'codé')}</sup>`;
+  }
+  function attenteMarker(d){
+    return d.enrichissement_en_attente ? `<sup class="codif attente" title="Démarche nouvelle : enrichissement en attente (niveau, typologie, durées et gains non calculés). Champs codifiés repérés « codé », « estimé » ou « relu ».">nouv.</sup>` : '';
+  }
 
   function catBadge(d){
     const cat = CATS[d.categorie] || {label:d.categorie};
     const detail = (d.categories_detail||[]).map(k=>(CATS[k]||{label:k}).label);
     const title = d.categorie==='mixte' && detail.length ? ` title="${escapeHtml(detail.join(', '))}"` : '';
-    return `<span class="badge"${title} style="background:var(--cat-${d.categorie}-soft);color:var(--cat-${d.categorie})">${cat.label}${d.categorie==='mixte'&&detail.length?' ('+escapeHtml(detail.join(', '))+')':''}</span>`;
+    return `<span class="badge"${title} style="background:var(--cat-${d.categorie}-soft);color:var(--cat-${d.categorie})">${cat.label}${d.categorie==='mixte'&&detail.length?' ('+escapeHtml(detail.join(', '))+')':''}</span>${codif(d,'categorie')}`;
   }
 
   const STATUS_LABEL = {oui:"API disponible", partiel:"Partielle", non:"Aucune API"};
@@ -1026,7 +1053,7 @@
 
         <div class="cover-section">
           <h3><span class="dot" style="background:var(--cat-particulier)"></span>Classification par public cible</h3>
-          <p>Chaque démarche est classée en 7 catégories (particulier, entreprise, association, collectivité, agent public, mixte, indéterminé) à partir de son <b>titre</b> et de son <b>organisme éditeur</b> — jamais du champ <span class="mono">forIndividual</span> de la source, inexploitable (le SIRET s'y répartit à parts égales des deux côtés).</p>
+          <p>Chaque démarche est classée en 7 catégories (particulier, entreprise, association, collectivité, agent public, mixte, indéterminé) à partir de son <b>titre</b> et de son <b>organisme éditeur</b> (démarches nouvelles, en attente d'enrichissement : même liste plus <b>personne morale</b>, groupe professionnel sans précision, codée par règle ou jugée, repère « codé », « estimé » ou « relu ») — jamais du champ <span class="mono">forIndividual</span> de la source, inexploitable (le SIRET s'y répartit à parts égales des deux côtés).</p>
           <p>Classification faite par lots via un modèle de langage (Claude Haiku), avec une nomenclature figée à l'avance. Le prompt a été corrigé après un contrôle croisé sur 86 démarches liées à une fiche DILA : l'accord est passé de 73% à 91% sur les démarches « Particuliers » et de 69% à 78% sur les démarches « Professionnels ».</p>
           <p>Deuxième passe sur les démarches restées « indéterminé » après la première classification : mêmes lots, même modèle, mais avec deux signaux techniques supplémentaires en plus du titre — présence d'un champ natif SIRET ou RNA dans le formulaire — et une septième catégorie « mixte » (avec le détail des publics concernés) pour les démarches réellement ouvertes à plusieurs types de déposants (ex. subvention association/collectivité), plutôt que de forcer un choix unique. Sur 3 395 démarches indéterminées, cette passe en a reclassé 2 100 (1 123 en « mixte », le reste réparti entre les 5 catégories simples) ; 1 295 restent indéterminées — formulaires de contact génériques, démarches de test, titres trop vagues même avec ces signaux.</p>
         </div>
@@ -1394,8 +1421,9 @@
             </div>
             ${distinctSorted('ministere','Non identifié').map(v=>{
               const n = DEMARCHES.filter(d=>(d.ministere||'Non identifié')===v).length;
+              const ne = DEMARCHES.filter(d=>(d.ministere||'Non identifié')===v && d.codification && d.codification.ministere).length;
               const checked = state.demFilterMinistere.includes(v);
-              return `<label class="ms-option"><input type="checkbox" value="${escapeHtml(v)}" ${checked?'checked':''}><span>${escapeHtml(v)}</span><span class="num ms-count">${n}</span></label>`;
+              return `<label class="ms-option"><input type="checkbox" value="${escapeHtml(v)}" ${checked?'checked':''}><span>${escapeHtml(v)}</span><span class="num ms-count"${ne?` title="dont ${ne} démarche(s) nouvelle(s) au ministère estimé (organisme dont toutes les démarches enrichies ont ce ministère)"`:''}>${n}${ne?` · dont ${ne} estimé${ne>1?'s':''}`:''}</span></label>`;
             }).join('')}
           </div>
         </details>
@@ -1517,7 +1545,7 @@
     const tbody = content.querySelector('#dem-tbody');
     tbody.innerHTML = pagedRows.map(d=>{
       return `<tr class="clickable" data-demarche="${d.demarche}">
-        <td class="mono num">${d.demarche}</td>
+        <td class="mono num">${d.demarche}${attenteMarker(d)}</td>
         <td class="titre">${escapeHtml(d.titre)}${cerfaMarker(CERFA_BY_DEMNUM, d.demarche)}</td>
         <td class="organisme">${escapeHtml(d.organisme||'—')}</td>
         <td>${catBadge(d)}</td>
@@ -1534,7 +1562,7 @@
           ? `<span class="badge" style="background:var(--status-open_data-soft);color:var(--status-open_data)">En ligne + CERFA</span>`
           : `<span class="badge" style="background:var(--status-oui-soft);color:var(--status-oui)">En ligne</span>`}</td>
         <td>${d.url ? `<a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" class="ext-link" title="Ouvrir la démarche sur démarche.numérique.gouv.fr">Démarche ↗</a>` : '—'}${d.cerfa_lien ? `<br><a href="${escapeHtml(d.cerfa_lien)}" target="_blank" rel="noopener" class="ext-link" title="Formulaire CERFA (formulaires.service-public.gouv.fr)">CERFA ↗</a>` : ''}</td>
-        <td style="font-size:.78rem;color:var(--muted)">${d.perimetre_ministeriel||'—'}</td>
+        <td style="font-size:.78rem;color:var(--muted)">${d.perimetre_ministeriel||'—'}${d.perimetre_ministeriel?codif(d,'ministere'):''}</td>
         <td>${d.essentielle ? `<span class="badge" style="background:var(--tab-essentielles-soft);color:var(--tab-essentielles)">Oui</span>` : '—'}</td>
         <td onclick="event.stopPropagation()">${toolButtonsHtml(d.demarche)}</td>
       </tr>`;
@@ -3336,18 +3364,19 @@
       <div class="fiche-grid">
         <div class="infoblock">
           <div class="kv"><span class="k">Statut</span><span class="v">${d.etat ? `<span class="badge" style="background:${(ETAT_STYLE[d.etat]||{}).soft};color:${(ETAT_STYLE[d.etat]||{}).color}">${(ETAT_STYLE[d.etat]||{}).label||escapeHtml(d.etat)}</span>` : '—'}</span></div>
+          ${d.enrichissement_en_attente ? `<div class="kv"><span class="k">Enrichissement</span><span class="v">En attente : niveau, typologie, durées et gains non calculés${d.codification ? ` ; ${Object.keys(d.codification).length} champs codifiés (repère « codé », « estimé » ou « relu »)` : ''}</span></div>` : ''}
           <div class="kv"><span class="k">Organisme</span><span class="v">${escapeHtml(d.organisme||'—')}</span></div>
           <div class="kv"><span class="k">Type d'organisme</span><span class="v">${escapeHtml(d.type_organisme||'—')}</span></div>
-          <div class="kv"><span class="k">Ministère</span><span class="v">${escapeHtml(d.ministere||'Non identifié')}</span></div>
-          <div class="kv"><span class="k">Région</span><span class="v">${escapeHtml(d.region||'—')}</span></div>
+          <div class="kv"><span class="k">Ministère</span><span class="v">${escapeHtml(d.ministere||'Non identifié')}${codif(d,'ministere')}</span></div>
+          <div class="kv"><span class="k">Région</span><span class="v">${escapeHtml(d.region||'—')}${codif(d,'region')}</span></div>
           <div class="kv"><span class="k">Département</span><span class="v mono">${escapeHtml(d.departement||'—')}</span></div>
           <div class="kv"><span class="k">Date de publication</span><span class="v mono">${fmtDate(d.date_publication)}</span></div>
           <div class="kv"><span class="k">Volumétrie (dossiers déposés)</span><span class="v num">${fmtInt(d.nb_dossiers)}</span></div>
-          <div class="kv"><span class="k">Champ Siret présent</span><span class="v">${d.a_siret? 'Oui':'Non'}</span></div>
-          <div class="kv"><span class="k">Champ RNA présent</span><span class="v">${d.a_rna? 'Oui':'Non'}</span></div>
-          <div class="kv"><span class="k">Localisation redondante</span><span class="v">${d.loc_siege_redondante? '⚠️ Oui — siège social redemandé malgré le Siret':'Non'}</span></div>
-          <div class="kv"><span class="k">Fiche(s) service-public.fr</span><span class="v mono">${escapeHtml(d.fiches_dila||'—')}</span></div>
-          <div class="kv"><span class="k">N° CERFA détecté(s)</span><span class="v mono">${escapeHtml(d.cerfa_numeros||'—')}</span></div>
+          <div class="kv"><span class="k">Champ Siret présent</span><span class="v">${d.a_siret? 'Oui':'Non'}${codif(d,'a_siret')}</span></div>
+          <div class="kv"><span class="k">Champ RNA présent</span><span class="v">${d.a_rna? 'Oui':'Non'}${codif(d,'a_rna')}</span></div>
+          <div class="kv"><span class="k">Localisation redondante</span><span class="v">${d.loc_siege_redondante? '⚠️ Oui — siège social redemandé malgré le Siret':'Non'}${codif(d,'loc_siege_redondante')}</span></div>
+          <div class="kv"><span class="k">Fiche(s) service-public.fr</span><span class="v mono">${escapeHtml(d.fiches_dila||'—')}${codif(d,'fiches_dila')}</span></div>
+          <div class="kv"><span class="k">N° CERFA détecté(s)</span><span class="v mono">${escapeHtml(d.cerfa_numeros||'—')}${codif(d,'cerfa_numeros')}</span></div>
           <div class="kv"><span class="k">Accès à la démarche</span><span class="v">${d.url? `<a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" class="ext-link">Ouvrir ↗</a>` : '—'}</span></div>
           <div class="kv"><span class="k">Formulaire CERFA</span><span class="v">${d.cerfa_lien? `<a href="${escapeHtml(d.cerfa_lien)}" target="_blank" rel="noopener" class="ext-link">PDF ↗</a>${d.cerfa_notice? ` · <a href="${escapeHtml(d.cerfa_notice)}" target="_blank" rel="noopener" class="ext-link">Notice ↗</a>`:''}` : '—'}</span></div>
         </div>

@@ -128,6 +128,7 @@ pages DN (contacts, mensuel, local) ────► contacts (a)
 | Fiches DILA | hebdomadaire, avec l'index | ~3 min | local, puis Actions |
 | Catalogue `app_demarches`, mix | mensuelle | ~5 min | local (skill) |
 | Codification des nouvelles : champs par règle (`codification_regles.py`) | hebdomadaire, dans la préparation, avant `build_index` | ~6 s | local (`maj.py`) |
+| Codification des nouvelles : report dans le catalogue (`codification_catalogue.py`) | hebdomadaire, dans la préparation, après la codification | ~5 s | local (`maj.py`) |
 | Codification des nouvelles : public (`categorie`), règles puis jugement du reste | règles hebdomadaires ; jugement mensuel, après le catalogue | lots de 100 | local (skill, Claude Code) ; `maj.py` alerte seulement |
 | Séries d'utilisation DN | mensuelle | < 1 min | Actions (inchangé) |
 | France services, présence numérique, communes, préfectures | mensuelle | ~3 min en tout | Actions possible (sources ouvertes, sorties dans le dépôt) |
@@ -199,16 +200,18 @@ s'affiche jamais. Les verdicts (`donnees/assistant/retours_spp_revue.json`) sont
 
 ### 2.6 Codification des démarches nouvelles (consigne du 6 décembre 2026, phase 1)
 
-Les démarches du catalogue en attente d'enrichissement, dans le périmètre (au moins 10 dossiers, ou dans l'index du
-répertoire ; recalculé à chaque passage), sont codées dans `donnees/assistant/codification_nouvelles.json`, un fichier séparé
-lu par `build_index.py` **en secours seulement** : une démarche enrichie n'en lit jamais rien, et rien n'est écrit dans
-`app_demarches_*.json` ni dans `explorer.html`.
+Toutes les démarches du catalogue en attente d'enrichissement (depuis la partie A de la consigne « l'explorateur », 7 décembre
+2026 ; avant, seulement celles d'au moins 10 dossiers ou de l'index) sont codées dans `donnees/assistant/codification_nouvelles.json`,
+lu par `build_index.py` en secours (une démarche enrichie n'en lit jamais rien) et reporté dans le catalogue par
+`codification_catalogue.py` (point 6).
 
 1. **Après le catalogue** (mensuel) : le catalogue ajoute les démarches nouvelles, en attente.
 2. **Règles, chaque semaine** : `codification_regles.py` (préparation, avant `build_index`) applique à l'export du jour les
    règles SQL de `classification/` reprises telles quelles : comptes de champs et de pièces, informations et pièces récupérables
-   par API, siège redondant, `a_siret`, `a_rna`, `for_individual`, région, numéro CERFA, fiche service-public liée. `source:
-   "regle"`, idempotent, jamais par-dessus un champ jugé.
+   par API, siège redondant, `a_siret`, `a_rna`, `for_individual`, région, numéro CERFA, fiche service-public liée ; et deux
+   règles de la partie A : E1 `essentielle` (Observatoire, 99,9 %) et M1 `ministere` estimé (`regle: "M1"`, organisme dont
+   les démarches enrichies, au moins 3, ont toutes le même ministère ; 97 à 98 %). `source: "regle"`, idempotent, jamais
+   par-dessus un champ jugé.
 3. **Public (`categorie`) en cascade, règles d'abord, jugement ensuite** (consigne du 6 décembre 2026, PR 2) :
    - **règles, chaque semaine** : `codification_regles.py` lit `donnees/assistant/codification_regles_public.json` (règles
      lisibles, datées, graine de l'échantillon de test notée) et code `source: "regle"` (avec `regle`: P1…) les seules démarches
@@ -229,8 +232,17 @@ lu par `build_index.py` **en secours seulement** : une démarche enrichie n'en l
    Tant qu'il reste des démarches sans public, `maj.py` reprend dans le rapport l'alerte « N démarches nouvelles sans
    codification du public (M dossiers) », sans blocage ; il ne lance pas le jugement.
 4. **Non codés** (restent « en attente ») : niveau, gains, typologie, durées, `categories_detail`, opportunités, moment de vie.
-5. **Contrôles** : `test_codification.py` (K1 à K7 : forme et valeurs, règles, jamais d'écrasement, secours, garde-fous des
-   règles du public) et leurs cas faux dans `test_mutations.py`.
+   Le mix du compteur reste celui des démarches enrichies.
+5. **Contrôles** : `test_codification.py` (K1 à K13 : forme et valeurs, règles, jamais d'écrasement, secours, garde-fous des
+   règles du public, qualification, catalogue et marqueur, totaux, report, explorateur, règles E1 et M1), `test_catalogue.py`
+   (C4, C5 : valeurs codifiées jamais effacées ni recalculées) et leurs cas faux dans `test_mutations.py`.
+6. **Report dans le catalogue** (`codification_catalogue.py --carto <carto>`, préparation de `maj.py`, après la codification) :
+   champs codés écrits dans `app_demarches_0..3.json` et dans la copie de travail `<carto>/app/app_demarches.json`, démarches
+   en attente seulement ; `enrichissement_en_attente` reste vrai, marqueur `codification: {champ: source}` (« regle »,
+   « regle M1 » pour le ministère estimé, « claude_code », « editeur ») lu par l'explorateur (repères « codé », « estimé »,
+   « relu », « nouv. »). Abandon si une démarche enrichie devait changer ; idempotent. `update_demarches_catalog.py` ne les
+   efface ni ne les recalcule (`fusionner_export`, `codifiees_intactes`, `--corriger-siret-rna` qui saute un champ codifié).
+   Ordre du mois : catalogue → règles → jugement et `verser` → report → `build_index`.
 
 ## 3. Lien avec le skill `maj-demarches-form2026`
 

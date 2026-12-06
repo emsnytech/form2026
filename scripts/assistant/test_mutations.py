@@ -8,7 +8,7 @@ réintroduite, fiche proposée deux fois…) dans un dossier temporaire, puis le
 ÉCHEC (ALERTE pour une baisse expliquée par des variantes sorties). Une règle qui ne voit pas son cas faux fait échouer ce
 script : elle ne protège plus rien. À compléter à chaque règle ajoutée (consigne du 1er décembre 2026, « jeux de test fiables »).
 """
-import copy, json, subprocess, sys, tempfile
+import copy, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[2]; D = R / "donnees" / "assistant"
@@ -148,7 +148,12 @@ with tempfile.TemporaryDirectory() as tmp:
 # (toujours 0, comme avant) : C1 doit le voir.
 CATA = (R / "scripts" / "update_demarches_catalog.py").read_text(encoding="utf-8")
 MUT_C = [("C2", "SIRET de l'organisme lu pour a_siret", '"a_siret": a_siret,', '"a_siret": 1 if svc.get("siret") else 0,'),
-         ("C1", "a_rna toujours 0", '"a_rna": a_rna,', '"a_rna": 0,')]
+         ("C1", "a_rna toujours 0", '"a_rna": a_rna,', '"a_rna": 0,'),
+         # Partie A (valeurs codifiées) : la fusion mensuelle efface un public codé et son marqueur ; le garde-fou aveugle ;
+         # --corriger-siret-rna recalcule un champ codifié.
+         ("C4", "valeur codifiée effacée par la fusion mensuelle", '        x["etat"] = f["state"]', '        x.pop("codification", None); x["categorie"] = None\n        x["etat"] = f["state"]'),
+         ("C4", "garde-fou des valeurs codifiées aveugle", "and apres.get(d) != v)", "and False)"),
+         ("C5", "a_siret codifié recalculé par --corriger-siret-rna", 'if "a_siret" in cod or "a_rna" in cod:', "if False:")]
 with tempfile.TemporaryDirectory() as tmp:
     for regle, quoi, avant, apres in MUT_C:
         m = Path(tmp) / "update_demarches_catalog.py"; m.write_text(CATA.replace(avant, apres, 1), encoding="utf-8")
@@ -170,7 +175,17 @@ MUT_K = [("K2", "pièce Kbis, statuts, RCS plus récupérables par API", "codifi
          ("K6", "règle produisant agent_public admise", "codification_regles.py", 'r.get("categorie") in PUBLIC_PERMIS and r.get("categorie") != "agent_public"', "True"),
          ("K6", "règle du public appliquée à une démarche enrichie", "codification_regles.py", 'if not fiche.get("enrichissement_en_attente"): return None', "pass"),
          ("K8", "« [Qualif …] » reconnu seulement seul entre crochets", "build_index.py", r'qualif(?:ication)?\s+[^\])\s][^\])]*[\])]', r'qualif(?:ication)?\s*[\])]'),
-         ("K8", "« [Qualif …] » soumis au seuil de 10 dossiers", "build_index.py", "if QUALIF_CROCHETS.match(titre or ''):", "if QUALIF_CROCHETS.match(titre or '') and (nd or 0)<=10:")]
+         ("K8", "« [Qualif …] » soumis au seuil de 10 dossiers", "build_index.py", "if QUALIF_CROCHETS.match(titre or ''):", "if QUALIF_CROCHETS.match(titre or '') and (nd or 0)<=10:"),
+         ("K13", "M1 avec un support de 2 démarches", "codification_regles.py", "MINISTERE_SUPPORT_MIN = 3", "MINISTERE_SUPPORT_MIN = 2"),
+         ("K13", "M1 sur un organisme à deux ministères (majorité)", "codification_regles.py", "if len(c) == 1 and next(iter(c))", "if next(iter(c))"),
+         ("K13", "M1 appliqué à une démarche enrichie", "codification_regles.py", 'if fiche.get("enrichissement_en_attente") is not True:', "if False:"),
+         ("K13", "M1 appris aussi sur les démarches en attente", "codification_regles.py", 'if r.get("enrichissement_en_attente") or not r.get("organisme"): continue', 'if not r.get("organisme"): continue'),
+         ("K13", "E1 sans filtre des identifiants vides", "codification_regles.py", 'for x in liste if x.get("demarche_numerique_id") is not None}', "for x in liste if 'demarche_numerique_id' in x}"),
+         ("K11", "démarche enrichie écrite par le report dans le catalogue", "codification_catalogue.py",
+          'if not x.get("enrichissement_en_attente"): err.append(f"{ident} est enrichie : jamais écrite"); continue', "pass"),
+         ("K11", "marqueur de codification non posé", "codification_catalogue.py", "x.pop(MARQUEUR, None); x[MARQUEUR] = m;", "pass;")]
+CCAT = Path(__file__).with_name("codification_catalogue.py").read_text(encoding="utf-8")
+SRC_K = {"codification_regles.py": (CODIF, "--script"), "build_index.py": (BIDX, "--build-index"), "codification_catalogue.py": (CCAT, "--catalogue-script")}
 with tempfile.TemporaryDirectory() as tmp:
     def k(regle, quoi, args, vu_avant=True):
         global rates
@@ -179,9 +194,9 @@ with tempfile.TemporaryDirectory() as tmp:
         print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi})")
         rates += not vu; CAS.append(None)
     for regle, quoi, fichier, avant, apres in MUT_K:
-        src = CODIF if fichier == "codification_regles.py" else BIDX
+        src, opt = SRC_K[fichier]
         m = Path(tmp) / fichier; m.write_text(src.replace(avant, apres, 1), encoding="utf-8")
-        k(regle, quoi, ["--script" if fichier == "codification_regles.py" else "--build-index", str(m)], avant in src)
+        k(regle, quoi, [opt, str(m)], avant in src)
     cn = json.loads((D / "codification_nouvelles.json").read_text(encoding="utf-8"))
     cat = {r["demarche"]: r for f in sorted(R.glob("app_demarches_*.json")) for r in json.loads(f.read_text(encoding="utf-8"))}
     enrichie = next(n for n, r in cat.items() if not r.get("enrichissement_en_attente"))
@@ -204,5 +219,25 @@ with tempfile.TemporaryDirectory() as tmp:
     faux = json.loads((D / "index.json").read_text(encoding="utf-8")); faux.append(dict(faux[0], id="DN-155071", n=116, t="[Qualif sept 2026] Demande d'identifiant RNF"))
     m.write_text(json.dumps(faux, ensure_ascii=False), encoding="utf-8")
     k("K8", "démarche « [Qualif sept 2026] » de 116 dossiers dans l'index", ["--index", str(m)])
+    # Partie A : catalogue faussé (démarche enrichie écrasée, total qui bouge), compteur faussé, explorateur sans personne_morale.
+    parts = [json.loads((R / f"app_demarches_{i}.json").read_text(encoding="utf-8")) for i in range(4)]
+    def faux_catalogue(modif):
+        d = Path(tmp) / "form"; d.mkdir(exist_ok=True); pp = copy.deepcopy(parts); modif(pp)
+        for i, p in enumerate(pp): (d / f"app_demarches_{i}.json").write_text(json.dumps(p, ensure_ascii=False), encoding="utf-8")
+        return ["--form", str(d)]
+    def ecrase_enrichie(pp):
+        x = next(x for p in pp for x in p if not x.get("enrichissement_en_attente"))
+        x["categorie"] = "personne_morale"; x["codification"] = {"categorie": "claude_code"}
+    k("K9", "démarche enrichie écrasée dans le catalogue", faux_catalogue(ecrase_enrichie))
+    def niveau_en_attente(pp):
+        x = next(x for p in pp for x in p if x.get("enrichissement_en_attente") and x.get("nb_dossiers"))
+        x["niveau_brut_v7"] = "simple"; x["gain_admin_central_v7"] = 5.0
+    k("K10", "total qui bouge : niveau et gain posés sur une démarche en attente", faux_catalogue(niveau_en_attente))
+    cr = (R / "compteur-roi.html").read_text(encoding="utf-8")
+    m = Path(tmp) / "compteur-roi.html"; m.write_text(re.sub(r"mix_demarches:\{simple:(\d+)", lambda g: f"mix_demarches:{{simple:{int(g.group(1)) + 53}", cr, count=1), encoding="utf-8")
+    k("K10", "total qui bouge : mix du compteur différent du catalogue", ["--compteur", str(m)], "mix_demarches:{simple:" in cr)
+    ex = (R / "explorer.html").read_text(encoding="utf-8")
+    m = Path(tmp) / "explorer.html"; m.write_text(ex.replace('    personne_morale: {label:"Personne morale"},\n', "", 1), encoding="utf-8")
+    k("K12", "personne_morale retirée des catégories de l'explorateur", ["--explorer", str(m)], 'personne_morale: {label:"Personne morale"}' in ex)
 print(f"\nCas faux : {len(CAS) - rates} vus sur {len(CAS)}.")
 sys.exit(1 if rates else 0)
