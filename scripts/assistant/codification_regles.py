@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Codification des démarches nouvelles, champs par règle (consigne du 6 décembre 2026, phase 1).
+
+    python3 scripts/assistant/codification_regles.py [--carto ~/Documents/cartographie] [--export <export>.json.gz] [--a-sec]
+
+Pour les démarches du catalogue FORM en attente d'enrichissement (`enrichissement_en_attente: true` dans
+app_demarches_*.json) qui sont dans le périmètre — au moins 10 dossiers, ou présentes dans l'index du répertoire (donnees/assistant/index.json,
+celui du passage précédent : le script tourne avant build_index.py ; une démarche qui y entre est codée au passage
+suivant) —, applique
+à l'export du jour (le plus récent de <carto>/exports/, celui que maj.py télécharge chaque semaine) les règles qui ont
+produit les mêmes champs pour les démarches enrichies, reprises telles quelles des scripts SQL de
+<carto>/classification/ (identité vérifiée sur les 43 572 démarches de la base de septembre, voir la PR) :
+
+- enrichissement_champs_api.sql : nb_champs, nb_pj, nb_infos_api_isable, nb_pj_api_isable ;
+- redondance_siret_localisation.sql : loc_siege_redondante ;
+- public_cible : a_siret, a_rna (champ Siret / RNA du formulaire, blocs répétables compris) ;
+- selection_v3.sql : cerfa_numeros (numéro CERFA dans une pièce, un titre ou une explication) et fiches_dila (fiche
+  service-public.gouv.fr qui renvoie vers l'adresse /commencer/ de la démarche : <carto>/dila/dila_liens_demarches.jsonl,
+  écrit par maj_dila.py) ;
+- geo_ministere.sql : region (table département → région) ;
+- for_individual : forIndividual de l'export.
+
+Écrit donnees/assistant/codification_nouvelles.json : {"DN-<n>": {champ: {"valeur": …, "source": "regle", "date":
+"AAAA-MM-JJ"}}}. Les champs de source « claude_code » ou « editeur » ne sont jamais touchés ; une démarche devenue enrichie
+(ou sortie du catalogue) est retirée du fichier ; jamais une démarche enrichie. Idempotent : sur le même export, un champ
+qui ne change pas garde sa date, et le fichier reste identique. Lu par build_index.py en secours seulement.
+
+Non codés par ce script (restent « en attente ») : categorie (jugée par lots, consigne PR 2), evenement, typologie,
+niveaux, durées, gains, categories_detail, opportunités, ministere.
+"""
+import argparse, datetime, glob, gzip, json, os, re, sys
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parents[2]
+SORTIE = RACINE / "donnees" / "assistant" / "codification_nouvelles.json"
+CHAMPS_REGLE = ["nb_champs", "nb_pj", "nb_infos_api_isable", "nb_pj_api_isable", "loc_siege_redondante", "a_siret", "a_rna",
+                "for_individual", "region", "fiches_dila", "cerfa_numeros"]
+CHAMPS_JUGES = ["categorie", "evenement"]
+SOURCES = ("regle", "claude_code", "editeur")
+SEUIL_DOSSIERS = 10
+
+
+# ---------- ILIKE de DuckDB : insensible à la casse, « % » = n'importe quelle suite, comparaison du texte entier
+def _ilike(motif):
+    rx = re.compile("".join(".*" if c == "%" else "." if c == "_" else re.escape(c) for c in motif), re.I | re.S)
+    return lambda s: s is not None and rx.fullmatch(s) is not None
+
+
+def _un(*motifs):
+    f = [_ilike(m) for m in motifs]
+    return lambda s: any(g(s) for g in f)
+
+
+# enrichissement_champs_api.sql, pj_api_isable (champs PieceJustificative)
+_PJ_SIMPLE = _un("%kbis%", "%k-bis%", "%extrait rcs%", "%extrait k%bis%", "%statuts%")
+_BILAN = _ilike("%bilan%")
+_BILAN_CONTEXTE = _un("%exercice%", "%comptable%", "%compte de r%sultat%", "%commissaire aux comptes%", "%liasse fiscale%")
+_BILAN_FAUX_AMIS = _un("%pr%visionnel%", "%formation%", "%p%dagogique%", "%qualitatif%", "%comp%tences%", "%carbone%",
+                       "%hydrique%", "%social%", "%de l'action%")
+_PJ_SUITE = _un("%liasse fiscale%", "%compte de r%sultat%", "%certificat fiscal%")
+_ATT_FISCALE, _PARENT = _ilike("%attestation fiscale%"), _ilike("%parent%")
+_PJ_FIN = _un("%attestation urssaf%", "%attestation de vigilance%", "%certificat de situation sociale%", "%attestation msa%",
+              "%attestation p%le emploi%", "%attestation france travail%", "%certificat d'immatriculation%", "%carte grise%",
+              "%justificatif d'immatriculation%")
+# enrichissement_champs_api.sql, info_api_isable (champs hors pièces, titres et explications)
+TYPES_API = {"Siret", "RNA", "Commune", "Departement", "Region", "Pays", "Epci", "AnnuaireEducation", "RNF"}
+_INFO = _un("%siren%", "%d%nomination%", "%raison sociale%", "%forme juridique%", "%activit% principale%", "%code ape%",
+            "%code naf%", "%chiffre d'affaires%", "%capital social%", "%tva intracommunautaire%", "%effectif de l'entreprise%",
+            "%effectif de l'%tablissement%", "%immatriculation du v%hicule%", "%carte grise%", "%si%ge social%",
+            "%immatriculation au rcs%")
+# redondance_siret_localisation.sql
+_SIEGE = _un("%si%ge social%", "%si%ge de l'entreprise%", "%si%ge de la soci%t%")
+_SI_DIFF = _ilike("%si diff%")
+# selection_v3.sql (demarches_cerfa)
+_CERFA = _ilike("%cerfa%")
+CERFA_RE = re.compile(r"cerfa[^0-9]{0,10}([0-9]{4,5})")
+COMMENCER_RE = re.compile(r"/commencer/([A-Za-z0-9\-]+)")
+# geo_ministere.sql, ref_departement_region
+REGIONS = {
+    "Auvergne-Rhône-Alpes": "01,03,07,15,26,38,42,43,63,69,73,74", "Bourgogne-Franche-Comté": "21,25,39,58,70,71,89,90",
+    "Bretagne": "22,29,35,56", "Centre-Val de Loire": "18,28,36,37,41,45", "Corse": "2A,2B,20",
+    "Grand Est": "08,10,51,52,54,55,57,67,68,88", "Hauts-de-France": "02,59,60,62,80", "Île-de-France": "75,77,78,91,92,93,94,95",
+    "Normandie": "14,27,50,61,76", "Nouvelle-Aquitaine": "16,17,19,23,24,33,40,47,64,79,86,87",
+    "Occitanie": "09,11,12,30,31,32,34,46,48,65,66,81,82", "Pays de la Loire": "44,49,53,72,85",
+    "Provence-Alpes-Côte d'Azur": "04,05,06,13,83,84", "Guadeloupe": "971", "Martinique": "972", "Guyane": "973",
+    "La Réunion": "974", "Saint-Pierre-et-Miquelon": "975", "Mayotte": "976", "Saint-Barthélemy": "977", "Saint-Martin": "978",
+    "Polynésie française": "987", "Nouvelle-Calédonie": "988"}
+REGION_DE = {d: r for r, ds in REGIONS.items() for d in ds.split(",")}   # virgules : une suite de numéros séparés par des espaces ressemble à un téléphone (retirer_contacts.py --check)
+
+
+def pj_api_isable(libelle):
+    return bool(_PJ_SIMPLE(libelle) or (_BILAN(libelle) and _BILAN_CONTEXTE(libelle) and not _BILAN_FAUX_AMIS(libelle))
+                or _PJ_SUITE(libelle) or (_ATT_FISCALE(libelle) and not _PARENT(libelle)) or _PJ_FIN(libelle))
+
+
+def info_api_isable(type_champ, libelle):
+    return type_champ in TYPES_API or _INFO(libelle)
+
+
+def regles_champs(champs):
+    """Champs d'une démarche → valeurs par règle. `champs` : [(type court, libellé, description)], blocs répétables compris
+    (aplatis, comme la table `champs` de la base de septembre)."""
+    types = {t for t, _, _ in champs}
+    siret = "Siret" in types
+    cerfa = set()
+    for t, lib, desc in champs:
+        if t in ("PieceJustificative", "Explication", "HeaderSection") and (_CERFA(lib) or _CERFA(desc)):
+            m = CERFA_RE.search(((lib or "") + " " + (desc or "")).lower())
+            if m and m.group(1): cerfa.add(m.group(1))
+    return {
+        "nb_champs": len(champs),
+        "nb_pj": sum(t == "PieceJustificative" for t, _, _ in champs),
+        "nb_infos_api_isable": sum(info_api_isable(t, lib) for t, lib, _ in champs if t not in ("PieceJustificative", "HeaderSection", "Explication")),
+        "nb_pj_api_isable": sum(pj_api_isable(lib) for t, lib, _ in champs if t == "PieceJustificative"),
+        "loc_siege_redondante": siret and any(t in ("Address", "Commune", "Departement", "Region") and _SIEGE(lib) and not _SI_DIFF(lib)
+                                              for t, lib, _ in champs),
+        "a_siret": 1 if siret else 0,
+        "a_rna": 1 if "RNA" in types else 0,
+        "cerfa_numeros": "; ".join(sorted(cerfa)) or None,
+    }
+
+
+def fiches_dila(url, liens):
+    m = COMMENCER_RE.search(url or "")
+    f = sorted(liens.get(m.group(1), ())) if m else []
+    return "; ".join(f) or None
+
+
+def aplatir(ch):
+    for c in ch or []:
+        yield ((c.get("__typename") or "").replace("ChampDescriptor", ""), c.get("label"), c.get("description"))
+        yield from aplatir(c.get("champDescriptors"))
+
+
+def catalogue(form):
+    return [r for f in sorted(glob.glob(str(Path(form) / "app_demarches_*.json"))) for r in json.load(open(f, encoding="utf-8"))]
+
+
+def dans_perimetre(ident, dossiers, index):
+    """Au moins 10 dossiers, ou dans l'index du répertoire (consigne du 6 décembre 2026, recalculé à chaque passage)."""
+    return (dossiers or 0) >= SEUIL_DOSSIERS or ident in index
+
+
+def fusionner(ancien, calcule, en_attente, date):
+    """Nouveau contenu du fichier : champs « regle » remplacés (date gardée si la valeur ne change pas), champs jugés
+    (claude_code, editeur) gardés tels quels, démarches qui ne sont plus en attente retirées."""
+    out = {}
+    for ident in sorted(set(ancien) | set(calcule), key=lambda i: int(i[3:])):
+        if ident not in en_attente: continue
+        e = {k: v for k, v in (ancien.get(ident) or {}).items() if v.get("source") != "regle"}
+        for k, v in (calcule.get(ident) or {}).items():
+            if v is None or k in e: continue
+            a = (ancien.get(ident) or {}).get(k)
+            e[k] = {"valeur": v, "source": "regle", "date": a["date"] if a and a.get("source") == "regle" and a.get("valeur") == v else date}
+        if e: out[ident] = dict(sorted(e.items()))
+    return out
+
+
+def ecrire(chemin, d):
+    """Une démarche par ligne (diff lisible)."""
+    lignes = [f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(',', ':'))}" for k, v in d.items()]
+    Path(chemin).write_text("{\n" + ",\n".join(lignes) + "\n}\n" if lignes else "{}\n", encoding="utf-8")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--form", default=str(RACINE), help="dépôt (app_demarches_*.json)")
+    ap.add_argument("--carto", default=os.path.expanduser("~/Documents/cartographie"))
+    ap.add_argument("--export", help="export complet du descriptif (.json.gz) ; défaut : le plus récent de <carto>/exports/")
+    ap.add_argument("--sortie", default=str(SORTIE))
+    ap.add_argument("--index", default=str(RACINE / "donnees" / "assistant" / "index.json"), help="index du répertoire (périmètre)")
+    ap.add_argument("--a-sec", action="store_true", help="calcule et résume, n'écrit rien")
+    a = ap.parse_args()
+    try:
+        import ijson
+    except ImportError:
+        sys.exit("ijson est nécessaire (pip install ijson) : l'export complet pèse plus de 700 Mo décompressé")
+    exports = sorted(glob.glob(os.path.join(a.carto, "exports", "*-demarches.json.gz")))
+    src = a.export or (exports[-1] if exports else sys.exit("aucun export dans <carto>/exports/ : passer --export"))
+    m = re.search(r"(\d{4})(\d{2})(\d{2})", os.path.basename(src))
+    date = f"{m[1]}-{m[2]}-{m[3]}" if m else datetime.date.today().isoformat()
+    cat = catalogue(a.form)
+    attente = {r["demarche"]: r for r in cat if r.get("enrichissement_en_attente")}
+    liens = {}
+    for l in open(os.path.join(a.carto, "dila", "dila_liens_demarches.jsonl"), encoding="utf-8"):
+        x = json.loads(l); liens.setdefault(x["slug"], set()).add(x["fiche_id"])
+    index = {x["id"] for x in json.load(open(a.index, encoding="utf-8"))} if Path(a.index).exists() else set()
+    calcule, vus, hors, dossiers_export = {}, set(), 0, {}
+    with gzip.open(src, "rb") as f:
+        for it in ijson.items(f, "item"):
+            n = it.get("number")
+            if n not in attente: continue
+            vus.add(n); dossiers_export[f"DN-{n}"] = it.get("dossiersCount") or 0
+            if not dans_perimetre(f"DN-{n}", it.get("dossiersCount"), index): hors += 1; continue
+            v = regles_champs(list(aplatir((it.get("revision") or {}).get("champDescriptors"))))
+            v["for_individual"] = it.get("forIndividual")
+            v["region"] = REGION_DE.get((it.get("service") or {}).get("departement"))
+            v["fiches_dila"] = fiches_dila(it.get("demarcheURL"), liens)
+            calcule[f"DN-{n}"] = v
+    ancien = json.loads(Path(a.sortie).read_text(encoding="utf-8")) if Path(a.sortie).exists() else {}
+    nouveau = fusionner(ancien, calcule, {f"DN-{n}" for n in attente}, date)
+    sans_public = [i for i in nouveau if "categorie" not in nouveau[i]]
+    dossiers = sum(dossiers_export.get(i, 0) for i in sans_public)
+    print(f"Export {os.path.basename(src)} ({date}) : {len(attente)} démarches en attente dans le catalogue, {len(vus)} dans l'export, "
+          f"{len(calcule)} dans le périmètre (au moins {SEUIL_DOSSIERS} dossiers ou dans l'index), {hors} hors du périmètre.")
+    print(f"Champs par règle : {', '.join(CHAMPS_REGLE)} ; fiche service-public liée : {sum('fiches_dila' in e for e in nouveau.values())} ; "
+          f"numéro CERFA : {sum('cerfa_numeros' in e for e in nouveau.values())}.")
+    if not a.a_sec:
+        ecrire(a.sortie, nouveau)
+        print(f"Écrit : {a.sortie} ({len(nouveau)} démarches){' — inchangé' if nouveau == ancien else ''}.")
+    print(f"ALERTE : {len(sans_public)} démarches nouvelles sans codification du public ({dossiers} dossiers)." if sans_public
+          else "Toutes les démarches nouvelles du périmètre ont un public codé.")
+
+
+if __name__ == "__main__":
+    main()

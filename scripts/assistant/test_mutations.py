@@ -155,5 +155,36 @@ with tempfile.TemporaryDirectory() as tmp:
         vu = avant in CATA and any(l.startswith("ÉCHEC") and l[8:].startswith(regle) for l in out.splitlines())
         print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi})")
         rates += not vu; CAS.append(None)
+# Codification des démarches nouvelles (consigne du 6 décembre 2026, phase 1) : règles de codification_regles.py faussées
+# (K2, K3), secours de build_index.py lu aussi pour les démarches enrichies (K4), fichier et index faussés (K1, K5) ;
+# test_codification.py doit voir chacun.
+CODIF = Path(__file__).with_name("codification_regles.py").read_text(encoding="utf-8")
+BIDX = Path(__file__).with_name("build_index.py").read_text(encoding="utf-8")
+MUT_K = [("K2", "pièce Kbis, statuts, RCS plus récupérables par API", "codification_regles.py", "return bool(_PJ_SIMPLE(libelle) or", "return bool(False or"),
+         ("K2", "champs des blocs répétables ignorés (RNA d'un bloc perdu)", "codification_regles.py", 'yield from aplatir(c.get("champDescriptors"))', "pass"),
+         ("K2", "numéro CERFA lu seulement collé au mot", "codification_regles.py", "cerfa[^0-9]{0,10}", "cerfa[^0-9]{0,1}"),
+         ("K3", "champ jugé remplacé par la règle", "codification_regles.py", "if v is None or k in e: continue", "if v is None: continue"),
+         ("K4", "secours lu aussi pour une démarche enrichie", "build_index.py", "if fr.get('enrichissement_en_attente') else None", "if True else None")]
+with tempfile.TemporaryDirectory() as tmp:
+    def k(regle, quoi, args, vu_avant=True):
+        global rates
+        out = subprocess.run([sys.executable, str(Path(__file__).with_name("test_codification.py")), *args], cwd=R, capture_output=True, text=True).stdout
+        vu = vu_avant and any(l.startswith("ÉCHEC") and l[8:].startswith(regle) for l in out.splitlines())
+        print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi})")
+        rates += not vu; CAS.append(None)
+    for regle, quoi, fichier, avant, apres in MUT_K:
+        src = CODIF if fichier == "codification_regles.py" else BIDX
+        m = Path(tmp) / fichier; m.write_text(src.replace(avant, apres, 1), encoding="utf-8")
+        k(regle, quoi, ["--script" if fichier == "codification_regles.py" else "--build-index", str(m)], avant in src)
+    cn = json.loads((D / "codification_nouvelles.json").read_text(encoding="utf-8"))
+    cat = {r["demarche"]: r for f in sorted(R.glob("app_demarches_*.json")) for r in json.loads(f.read_text(encoding="utf-8"))}
+    enrichie = next(n for n, r in cat.items() if not r.get("enrichissement_en_attente"))
+    for quoi, faux in (("démarche enrichie dans le fichier", {**cn, f"DN-{enrichie}": next(iter(cn.values()))}),
+                       ("source inconnue", {i: {c: dict(v, source="inconnue") for c, v in e.items()} for i, e in cn.items()})):
+        m = Path(tmp) / "codif.json"; m.write_text(json.dumps(faux, ensure_ascii=False), encoding="utf-8")
+        k("K1", quoi, ["--fichier", str(m)], bool(cn))
+    faux = json.loads((D / "index.json").read_text(encoding="utf-8")); e = next(x for x in faux if x["id"].startswith("DN-") and int(x["id"][3:]) in cat and not cat[int(x["id"][3:])].get("enrichissement_en_attente"))
+    e["fd"] = ["F0"]; m = Path(tmp) / "index.json"; m.write_text(json.dumps(faux, ensure_ascii=False), encoding="utf-8")
+    k("K5", "fiche service-public d'une démarche enrichie remplacée", ["--index", str(m)])
 print(f"\nCas faux : {len(CAS) - rates} vus sur {len(CAS)}.")
 sys.exit(1 if rates else 0)

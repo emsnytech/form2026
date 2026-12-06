@@ -65,6 +65,7 @@ Options de chemin : `--carto` (défaut `~/Documents/cartographie`), `--gabarit` 
 **Préparation** (toujours en entier, ~15 s hors gabarit)
 
 - `assembler_page.py --depuis <gabarit> --check` : hygiène du gabarit (§ Artefact) ; s'il diffère de la page de `origin/main`, la préparation s'arrête avant d'assembler.
+- `codification_regles.py --carto <carto>` : champs par règle des démarches nouvelles (§ Codification des nouvelles) → `codification_nouvelles.json` ; son alerte « N démarches nouvelles sans codification du public (M dossiers) » est reprise dans le rapport, sans blocage.
 - `build_index.py --form . --carto <carto> --slim <slim> --out donnees/assistant/index.json` : `index.json`, `index_meta.json`. Il applique `portees_corrigees.json` (portées corrigées à la main par l'éditeur, liste éditoriale, jamais de règle automatique ; ne jamais y ajouter une démarche sans décision de l'utilisateur), réécrit `retours_spp.json` depuis le réservoir et les verdicts (§ SPP), et vérifie en dernier que toutes les références de `exemples.json` existent encore. Vérifier qu'il annonce quelque 12 000 démarches en ligne (« DN … »).
 - `details_demarches.py` → `details_dn/` ; `contacts_fiches.py` → `contacts_sp.json`.
 - `selections.py --observatoire <édition>` : `plus_demandees.json`, `a_la_une.json`, en gardant les champs `editeur`.
@@ -127,6 +128,17 @@ Télécharge trois séries mensuelles publiées par la plateforme sur data.gouv.
 2. Si le dry-run est sain : `python3 scripts/update_demarches_catalog.py`. Lire `<carto>/update_demarches_catalog.log` (avertissements, ex. motif `mix_*` non trouvé).
 3. `git diff` : rien ne régresse (un `compteur-parametres.json` plus ancien n'écrase jamais une version déjà déployée plus récente — déjà arrivé une fois), le nombre de nouvelles démarches est plausible, les démarches ajoutées sont bien de 2026. **Fourchette à recalibrer** : « quelques centaines à ~1 500 par mois » vient du rattrapage de 2026 ; le dry-run du 11 octobre (7 jours après le dernier passage réel) donnait 194 nouvelles démarches, et le catalogue du 1er décembre en a ajouté 1 348.
 4. Le catalogue va dans la même PR que le reste de la mise à jour.
+5. Puis la codification des nouvelles (§ suivant).
+
+## Codification des nouvelles (règles chaque semaine, public chaque mois)
+
+Consigne du 6 décembre 2026 (phase 1). Les démarches `enrichissement_en_attente: true` du **périmètre** — au moins 10 dossiers, ou dans l'index du répertoire, recalculé à chaque passage (1 907 démarches, 159 412 dossiers au 1er décembre 2026) — reçoivent une codification dans un fichier séparé, `donnees/assistant/codification_nouvelles.json` : `{"DN-<n>": {champ: {"valeur", "source": "regle" | "claude_code" | "editeur", "date"}}}`. **Lu par le répertoire seulement** (`build_index.py`, en secours) ; jamais écrit dans `app_demarches_*.json` ni dans `explorer.html`.
+
+- **Jamais d'écrasement** : un champ enrichi du catalogue n'est jamais remplacé ; une démarche enrichie ne lit rien du fichier et n'y figure pas (elle en est retirée quand elle devient enrichie) ; une passe des règles ne touche jamais un champ `claude_code` ou `editeur`.
+- **Par règle, chaque semaine** (`codification_regles.py`, dans la préparation de `maj.py`, avant `build_index.py`) : `nb_champs`, `nb_pj`, `nb_infos_api_isable`, `nb_pj_api_isable`, `loc_siege_redondante`, `a_siret`, `a_rna`, `for_individual`, `region`, `cerfa_numeros`, `fiches_dila` — les règles SQL de `<carto>/classification/` reprises telles quelles (identité vérifiée sur les 43 572 démarches de la base de septembre). Idempotent. Seule `fiches_dila` est lue aujourd'hui par le répertoire (`fd`).
+- **Jugé, chaque mois** (consigne phase 1, PR 2) : le public (`categorie`), par lots de 100, `source: "claude_code"`, relu par l'éditeur (`source: "editeur"`). `maj.py` alerte, ne lance pas le jugement. `build_index.py` lit `categorie` et `evenement` du fichier s'ils sont codés ; sinon le repli actuel (`forIndividual` : particulier ou personne morale).
+- **Non codés, restent « en attente »** : `niveau_brut`, gains, typologie, durées, `categories_detail`, opportunités, `ministere`, `evenement` (hors consigne : ne change aucune question de référence).
+- Tests : `scripts/assistant/test_codification.py` (forme du fichier, règles, jamais d'écrasement, secours de `build_index.py`), cas faux dans `test_mutations.py`.
 
 ## Services Publics+ (mensuel) et Observatoire (par édition)
 
@@ -162,6 +174,7 @@ Attendre le build GitHub Pages (`gh api repos/emsnytech/form2026/pages/builds -q
 
 - Ne jamais recalculer `niveau_brut`, la classification (`categorie`) ou les gains (`gain_*`) des démarches déjà enrichies : aucun pipeline fiable n'existe pour ça (reconstruction empirique tentée et abandonnée — chevauchement des scores entre niveaux de complexité faute de connaître les règles de dérogation d'origine).
 - Ne jamais réintroduire un recalcul de `PLAT` à partir du corpus.
+- Ne jamais écrire la codification des nouvelles dans `app_demarches_*.json` ou `explorer.html`, ni laisser une règle remplacer un champ jugé (`claude_code`, `editeur`) ou un champ enrichi du catalogue.
 - Ne jamais traiter les démarches `enrichissement_en_attente: true` comme si elles avaient des gains calculés : le sous-ensemble enrichi (`gain_admin_central_v7` non nul) les exclut déjà.
 - Ne jamais écrire un libellé français pour `type_organisme` : toujours le code brut.
 - Ne jamais modifier un seuil ni une attente de test pour passer un blocage.
