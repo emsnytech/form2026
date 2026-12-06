@@ -128,7 +128,7 @@ pages DN (contacts, mensuel, local) ────► contacts (a)
 | Fiches DILA | hebdomadaire, avec l'index | ~3 min | local, puis Actions |
 | Catalogue `app_demarches`, mix | mensuelle | ~5 min | local (skill) |
 | Codification des nouvelles : champs par règle (`codification_regles.py`) | hebdomadaire, dans la préparation, avant `build_index` | ~6 s | local (`maj.py`) |
-| Codification des nouvelles : public jugé (`categorie`) | mensuelle, après le catalogue | lots de 100 | local (skill, Claude Code) ; `maj.py` alerte seulement |
+| Codification des nouvelles : public (`categorie`), règles puis jugement du reste | règles hebdomadaires ; jugement mensuel, après le catalogue | lots de 100 | local (skill, Claude Code) ; `maj.py` alerte seulement |
 | Séries d'utilisation DN | mensuelle | < 1 min | Actions (inchangé) |
 | France services, présence numérique, communes, préfectures | mensuelle | ~3 min en tout | Actions possible (sources ouvertes, sorties dans le dépôt) |
 | Justice (deux jeux du ministère, Annuaire) | mensuelle | ~3 min | Actions possible |
@@ -209,11 +209,28 @@ lu par `build_index.py` **en secours seulement** : une démarche enrichie n'en l
    règles SQL de `classification/` reprises telles quelles : comptes de champs et de pièces, informations et pièces récupérables
    par API, siège redondant, `a_siret`, `a_rna`, `for_individual`, région, numéro CERFA, fiche service-public liée. `source:
    "regle"`, idempotent, jamais par-dessus un champ jugé.
-3. **Public, chaque mois** : jugé par Claude Code par lots de 100 (`source: "claude_code"`), relu par l'éditeur (`source:
-   "editeur"`), selon `codification_conventions.md` (PR 2). Tant qu'il ne l'est pas, `maj.py` reprend dans le rapport l'alerte
-   « N démarches nouvelles sans codification du public (M dossiers) », sans blocage.
+3. **Public (`categorie`) en cascade, règles d'abord, jugement ensuite** (consigne du 6 décembre 2026, PR 2) :
+   - **règles, chaque semaine** : `codification_regles.py` lit `donnees/assistant/codification_regles_public.json` (règles
+     lisibles, datées, graine de l'échantillon de test notée) et code `source: "regle"` (avec `regle`: P1…) les seules démarches
+     en attente où les règles admises s'accordent ; jamais une enrichie, jamais `agent_public`, jamais par-dessus un champ jugé.
+     Une règle n'est admise (`regle_admise`) qu'avec une précision stricte d'au moins 95 % sur le stock enrichi **et** sur les
+     500 démarches de l'échantillon de test (graine 20261206), et un support d'au moins 30 : seuils à ne pas abaisser. Les
+     règles sont réapprises à la main avec `apprendre_regles_public.py --echantillon <echantillon_500.csv>` (stock enrichi hors
+     échantillon, types de champs seulement, aucun texte, aucun appel réseau) ;
+   - **jugement, chaque mois, sur le reste seulement** : `codification_jugement.py lots` (démarches sans public, de la plus
+     lourde à la plus légère, lots de 100 hors dépôt, avec l'indice des règles de niveau 0 non appliquées : `a_siret = 1` →
+     `personne_morale`, `a_rna = 1` → `association`), jugés par Claude Code avec `codification_conventions.md` et
+     `classification/prompt_template.txt`, puis `codification_jugement.py verser <verdicts.tsv>` (`source: "claude_code"`) ;
+     les corrections de l'éditeur avec `--editeur` (`source: "editeur"`, jamais rejugées). Un jugement peut préciser une
+     règle ; il est alors écrit en `claude_code`.
+   - `personne_morale` (public professionnel non précisé) est une valeur permise : le moteur la rend trouvable par les filtres
+     entreprise, association et collectivité, pas par le filtre particulier. `agent_public` fait sortir la démarche du
+     répertoire (`build_index.py`) : jamais par règle, jamais en cas de doute (`indetermine`).
+   Tant qu'il reste des démarches sans public, `maj.py` reprend dans le rapport l'alerte « N démarches nouvelles sans
+   codification du public (M dossiers) », sans blocage ; il ne lance pas le jugement.
 4. **Non codés** (restent « en attente ») : niveau, gains, typologie, durées, `categories_detail`, opportunités, moment de vie.
-5. **Contrôles** : `test_codification.py` (K1 à K5) et ses cas faux dans `test_mutations.py`.
+5. **Contrôles** : `test_codification.py` (K1 à K7 : forme et valeurs, règles, jamais d'écrasement, secours, garde-fous des
+   règles du public) et leurs cas faux dans `test_mutations.py`.
 
 ## 3. Lien avec le skill `maj-demarches-form2026`
 

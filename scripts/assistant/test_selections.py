@@ -14,6 +14,7 @@ Contrôles de propriété (consigne du 1er décembre 2026), une phrase par ligne
   les mêmes (baisse inexpliquée), alerte sinon, avec les variantes sorties et la raison (sortie de l'index, ou publiée
   depuis plus de 30 jours) ;
 - P4 chaque épinglage de l'éditeur retrouve encore une ligne ;
+- P6 plus_demandees.json garde ses candidates nationales (selections.py s'arrête plutôt que de les vider) ;
 - P5 chaque fiche imposée par l'éditeur (editeur.fiche_imposee) vise une démarche candidate, existe dans l'index, porte sa
   raison et n'est imposée qu'une fois.
 """
@@ -23,7 +24,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).parent))
-from selections import colonne_nationale, SOCLE_NATIONAL, n_  # noqa: E402
+from selections import colonne_nationale, SOCLE_NATIONAL, n_, garde_candidates_nationales  # noqa: E402
 from test_donnees import lire_avant  # noqa: E402
 
 D = Path(__file__).resolve().parents[2] / "donnees" / "assistant"
@@ -71,6 +72,10 @@ verifie("S10 au 23 novembre 2026 : listes électorales en tête, sans l'attestat
 l, s = colonne_nationale(SOCLE_NATIONAL, pd["editeur"], "2027-03-14")
 verifie("S11 au 14 mars 2027 : 3 lignes, dont l'attestation de droits", len(l) == 3 and any("SP-R49811" in x["ids"] for x in l),
         " | ".join(x["titre"] for x in l))
+verifie("S12 selections.py s'arrête (garde_candidates_nationales) plutôt que de vider les candidates nationales ; rien à dire s'il en reste ou s'il n'y en avait pas",
+        garde_candidates_nationales({"candidates_nationales": [{"nom": "x"}]}, []) is not None
+        and garde_candidates_nationales({"candidates_nationales": [{"nom": "x"}]}, [{"nom": "y"}]) is None
+        and garde_candidates_nationales({}, []) is None)
 
 # Fichiers publiés : une proposition d'actualité n'entre dans la colonne que validée (editeur.ajout ou editeur.epingle).
 an = json.loads((DS / "actualite_nationales.json").read_text(encoding="utf-8")) if (DS / "actualite_nationales.json").exists() else json.loads((D / "actualite_nationales.json").read_text(encoding="utf-8"))
@@ -139,6 +144,10 @@ for nom, v in imp.items():
         + ([] if v.get("fiche") in ix else [f"fiche {v.get('fiche')} absente de l'index"]) + ([] if (v.get("raison") or "").strip() else ["raison manquante"]) \
         + ([f"fiche {v.get('fiche')} imposée aussi à une autre démarche"] if [w.get("fiche") for w in imp.values()].count(v.get("fiche")) > 1 else [])
     verifie(f"P5 fiche imposée à « {nom[:50]} » : {titre(v.get('fiche', '?'))}, en ligne, avec sa raison, sans doublon", not pb, "; ".join(pb))
+
+# P6 : les candidates nationales ne sont jamais vidées (relecture de l'éditeur du 6 décembre 2026).
+verifie(f"P6 plus_demandees.json garde ses candidates nationales ({len(pd.get('candidates_nationales', []))})", bool(pd.get("candidates_nationales")),
+        "" if pd.get("candidates_nationales") else "liste vide : selections.py lancé sans --observatoire ?")
 
 print("\nSélections de l'accueil : " + ("tous les tests passent." if not echecs else f"{echecs} échec(s)."))
 sys.exit(1 if echecs else 0)

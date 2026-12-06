@@ -1,0 +1,209 @@
+{
+ "date": "2026-12-06",
+ "graine_echantillon": 20261206,
+ "garde_fous": {
+  "precision_stricte_min": 0.95,
+  "support_stock_min": 30,
+  "support_echantillon_min": 10,
+  "categories_interdites": [
+   "agent_public"
+  ],
+  "profondeur_max": 3
+ },
+ "apprentissage": {
+  "enrichies": 34306,
+  "stock": 33806,
+  "echantillon": 500
+ },
+ "niveau_0": [
+  {
+   "regle": "a_siret = 1",
+   "si": [
+    [
+     "a_siret",
+     "1"
+    ]
+   ],
+   "categorie": "personne_morale",
+   "support": 1187,
+   "precision_stricte": 0.0,
+   "precision_compatible": 0.5072,
+   "repartition": {
+    "mixte": 442,
+    "entreprise": 345,
+    "collectivite": 141,
+    "association": 116,
+    "particulier": 72,
+    "indetermine": 65,
+    "agent_public": 6
+   },
+   "support_echantillon": 51,
+   "precision_stricte_echantillon": 0.0,
+   "appliquee": false
+  },
+  {
+   "regle": "a_rna = 1",
+   "si": [
+    [
+     "a_rna",
+     "1"
+    ]
+   ],
+   "categorie": "association",
+   "support": 156,
+   "precision_stricte": 0.4359,
+   "precision_compatible": 0.5,
+   "repartition": {
+    "mixte": 71,
+    "association": 68,
+    "entreprise": 7,
+    "particulier": 4,
+    "indetermine": 3,
+    "collectivite": 3
+   },
+   "support_echantillon": 3,
+   "precision_stricte_echantillon": 0.3333,
+   "appliquee": false
+  }
+ ],
+ "niveau_1": [
+  {
+   "si": [
+    [
+     "champ",
+     "Commune"
+    ],
+    [
+     "champ",
+     "Civilite"
+    ],
+    [
+     "type_organisme",
+     "etablissement_enseignement"
+    ]
+   ],
+   "categorie": "particulier",
+   "support": 542,
+   "precision_stricte": 0.9834,
+   "support_echantillon": 16,
+   "precision_stricte_echantillon": 1.0,
+   "id": "P1"
+  },
+  {
+   "si": [
+    [
+     "champ",
+     "Phone"
+    ],
+    [
+     "champ",
+     "Commune"
+    ],
+    [
+     "type_organisme",
+     "etablissement_enseignement"
+    ]
+   ],
+   "categorie": "particulier",
+   "support": 746,
+   "precision_stricte": 0.9759,
+   "support_echantillon": 18,
+   "precision_stricte_echantillon": 1.0,
+   "id": "P2"
+  },
+  {
+   "si": [
+    [
+     "champ",
+     "Date"
+    ],
+    [
+     "champ",
+     "Commune"
+    ],
+    [
+     "type_organisme",
+     "etablissement_enseignement"
+    ]
+   ],
+   "categorie": "particulier",
+   "support": 753,
+   "precision_stricte": 0.9734,
+   "support_echantillon": 20,
+   "precision_stricte_echantillon": 0.95,
+   "id": "P3"
+  },
+  {
+   "si": [
+    [
+     "champ",
+     "Repetition"
+    ],
+    [
+     "champ",
+     "Civilite"
+    ],
+    [
+     "type_organisme",
+     "etablissement_enseignement"
+    ]
+   ],
+   "categorie": "particulier",
+   "support": 468,
+   "precision_stricte": 0.9722,
+   "support_echantillon": 10,
+   "precision_stricte_echantillon": 1.0,
+   "id": "P4"
+  },
+  {
+   "si": [
+    [
+     "champ",
+     "Departement"
+    ],
+    [
+     "type_organisme",
+     "etablissement_enseignement"
+    ],
+    [
+     "sans_champ",
+     "Textarea"
+    ]
+   ],
+   "categorie": "particulier",
+   "support": 452,
+   "precision_stricte": 0.969,
+   "support_echantillon": 10,
+   "precision_stricte_echantillon": 1.0,
+   "id": "P5"
+  },
+  {
+   "si": [
+    [
+     "champ",
+     "Civilite"
+    ],
+    [
+     "champ",
+     "Checkbox"
+    ],
+    [
+     "type_organisme",
+     "etablissement_enseignement"
+    ]
+   ],
+   "categorie": "particulier",
+   "support": 772,
+   "precision_stricte": 0.9689,
+   "support_echantillon": 16,
+   "precision_stricte_echantillon": 1.0,
+   "id": "P6"
+  }
+ ],
+ "niveau_1_reunion": {
+  "support": 1323,
+  "precision_stricte": 0.9501,
+  "support_echantillon": 25,
+  "precision_stricte_echantillon": 0.96
+ }
+}
