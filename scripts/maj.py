@@ -14,7 +14,8 @@ donnees/assistant/sources.json, sans changer aucune règle. Voir scripts/assista
 - Collecte : une source est due quand sa date (lue dans le fichier qu'elle produit) a plus de sa fréquence. Les sources
   « manuel » (catalogue, Observatoire) et « actions » (compteur) sont signalées, jamais lancées. Une collecte qui échoue
   est signalée et la suite continue, avec les fichiers précédents.
-- Préparation : toujours en entier ; s'arrête à la première erreur.
+- Préparation : toujours en entier ; s'arrête à la première erreur. Une étape marquée « alerte » dans sources.json voit ses
+  lignes « ALERTE : … » reprises dans le rapport, sans blocage (codification des démarches nouvelles).
 - Contrôles : tous les contrôles de sources.json, puis scripts/compare_maj.py (seuils validés). Sort en erreur (1) si un
   contrôle échoue ou s'il y a un blocage ; rien n'est publié par ce script.
 
@@ -53,7 +54,7 @@ def slim_recent(carto):
 class Maj:
     def __init__(self, a):
         self.a, self.S = a, json.loads((RACINE / "donnees" / "assistant" / "sources.json").read_text(encoding="utf-8"))
-        self.erreurs, self.signalees, self.tmp = [], [], tempfile.mkdtemp(prefix="maj-")
+        self.erreurs, self.signalees, self.tmp, self.sortie = [], [], tempfile.mkdtemp(prefix="maj-"), ""
         self.subst = {"<carto>": a.carto, "<gabarit>": a.gabarit, "<observatoire>": a.observatoire or observatoire_recent(a.carto), "<tmp>": self.tmp}
 
     def commande(self, c):
@@ -65,7 +66,7 @@ class Maj:
     def lancer(self, c, etape):
         dire(f"  $ {' '.join(c)}")
         if self.a.a_sec: return True
-        t = time.time(); r = subprocess.run(c, cwd=RACINE, capture_output=True, text=True)
+        t = time.time(); r = subprocess.run(c, cwd=RACINE, capture_output=True, text=True); self.sortie = r.stdout
         fin = (r.stdout.strip().splitlines() or [""])[-1][:160]
         dire(f"    {'ok' if r.returncode == 0 else 'ÉCHEC'} en {time.time() - t:.0f} s{' — ' + fin if fin else ''}")
         if r.returncode: dire("    " + (r.stderr.strip() or r.stdout.strip())[-600:].replace("\n", "\n    ")); self.erreurs.append(etape)
@@ -132,6 +133,8 @@ class Maj:
         for p in self.S["preparation"]:
             if not self.lancer(self.commande(p["commande"]), p["id"]):
                 dire("  ARRÊT de la préparation."); return False
+            if p.get("alerte"):   # alerte sans blocage, reprise dans le rapport (ex. codification : démarches sans public codé)
+                self.signalees += [f"{p['id']} : {l.split(':', 1)[1].strip()}" for l in self.sortie.splitlines() if l.startswith("ALERTE")]
         return True
 
     def controles(self):
@@ -145,7 +148,7 @@ class Maj:
         r = subprocess.run(c, cwd=RACINE, capture_output=True, text=True)
         dire(r.stdout.rstrip())
         if r.returncode: self.erreurs.append("comparaison : blocage" if r.returncode == 1 else "comparaison en erreur : " + r.stderr[-300:])
-        if self.signalees: Path(sortie).write_text(Path(sortie).read_text(encoding="utf-8") + "\n**Signalé par la collecte**\n\n" + "\n".join(f"- {x}" for x in self.signalees) + "\n", encoding="utf-8")
+        if self.signalees: Path(sortie).write_text(Path(sortie).read_text(encoding="utf-8") + "\n**Signalé par la collecte et la préparation**\n\n" + "\n".join(f"- {x}" for x in self.signalees) + "\n", encoding="utf-8")
 
 
 def main():

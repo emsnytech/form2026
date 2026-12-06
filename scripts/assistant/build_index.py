@@ -48,6 +48,13 @@ D={}
 for f in sorted(glob.glob(FORM+'/app_demarches_*.json')):
     for r in json.load(open(f)): D[r['demarche']]=r
 ev={e['demarche']:e['evenement'] for e in embedded('data-evenements')}
+# Codification des démarches nouvelles (donnees/assistant/codification_nouvelles.json, codification_regles.py et jugement par
+# lots) : lue EN SECOURS SEULEMENT, pour les démarches du catalogue en attente d'enrichissement (public, fiche service-public
+# liée, moment de vie). Une démarche enrichie n'en lit jamais rien : ses champs restent ceux du catalogue.
+_cn=os.path.join(FORM,'donnees','assistant','codification_nouvelles.json')
+CODIF={int(k[3:]):{c:v['valeur'] for c,v in e.items()} for k,e in (json.load(open(_cn,encoding='utf-8')).items() if os.path.exists(_cn) else [])}
+def secours(fr,num,champ):
+    return CODIF.get(num,{}).get(champ) if fr.get('enrichissement_en_attente') else None
 man=embedded('data-champs-manifest'); types=man['types']
 shards={}
 for f in glob.glob(FORM+'/champs_shards/*.json'): shards.update(json.load(open(f)))
@@ -93,7 +100,7 @@ for num,a in desc.items():
     if not s: skipped['sans_titre']+=1; continue
     _,state,datepub,nd,siret,org,torg,dep,titre=s
     fr=D.get(num,{})
-    cat=fr.get('categorie') or ('particulier' if a[3] else 'personne_morale')
+    cat=fr.get('categorie') or secours(fr,num,'categorie') or ('particulier' if a[3] else 'personne_morale')
     if cat=='agent_public': skipped['agent_public']+=1; continue
     if re.search(r'\b(test|essai|brouillon)\b',titre or '',re.I): skipped['test']+=1; continue
     m=RECETTE_DEBUT.match(titre or ''); pp=PREPROD.search(titre or '')
@@ -139,8 +146,8 @@ for num,a in desc.items():
         po,dep=corr['portee'],corr.get('departement') or ''
     portee[po]+=1
     recs.append({'k':'dn','id':'DN-%d'%num,'t':clean(titre,220),'d':clean(a[1],300),'o':clean(org,250),'dep':dep,'po':po,'dp':(datepub or '')[:10],
-      'n':nd or 0,'cat':cat,'ev':ev.get(num,''),'u':slug,'ch':fr.get('nb_champs') or (sum(1 for x in ch if x[0] not in ('HeaderSection','Explication')) if depuis_export else len(ch)),'pj':pj,'pre':sorted(pre),
-      'fd':[x.strip() for x in (fr.get('fiches_dila') or '').split(';') if x.strip()],'fe':(a[5] or '')[:10]})
+      'n':nd or 0,'cat':cat,'ev':ev.get(num,'') or secours(fr,num,'evenement') or '','u':slug,'ch':fr.get('nb_champs') or (sum(1 for x in ch if x[0] not in ('HeaderSection','Explication')) if depuis_export else len(ch)),'pj':pj,'pre':sorted(pre),
+      'fd':[x.strip() for x in (fr.get('fiches_dila') or secours(fr,num,'fiches_dila') or '').split(';') if x.strip()],'fe':(a[5] or '')[:10]})
     if carte: recs[-1]['crt']=1
     # Ministères déclarés par la démarche (« zones » du descriptif, 5e élément de descriptions_publiees.jsonl) : gardés quand il
     # y en a plusieurs (« z ») ; un seul, c'est le cas ordinaire, déjà porté par l'organisme.

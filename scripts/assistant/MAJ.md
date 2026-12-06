@@ -127,6 +127,8 @@ pages DN (contacts, mensuel, local) ────► contacts (a)
 | Descriptif DN → index | **hebdomadaire** (lundi), et à la demande en cas d'actualité | ~5 min | local, puis GitHub Actions quand les entrées hors dépôt seront versées (§ 4) |
 | Fiches DILA | hebdomadaire, avec l'index | ~3 min | local, puis Actions |
 | Catalogue `app_demarches`, mix | mensuelle | ~5 min | local (skill) |
+| Codification des nouvelles : champs par règle (`codification_regles.py`) | hebdomadaire, dans la préparation, avant `build_index` | ~6 s | local (`maj.py`) |
+| Codification des nouvelles : public jugé (`categorie`) | mensuelle, après le catalogue | lots de 100 | local (skill, Claude Code) ; `maj.py` alerte seulement |
 | Séries d'utilisation DN | mensuelle | < 1 min | Actions (inchangé) |
 | France services, présence numérique, communes, préfectures | mensuelle | ~3 min en tout | Actions possible (sources ouvertes, sorties dans le dépôt) |
 | Justice (deux jeux du ministère, Annuaire) | mensuelle | ~3 min | Actions possible |
@@ -194,6 +196,24 @@ s'affiche jamais. Les verdicts (`donnees/assistant/retours_spp_revue.json`) sont
 4. **Contrôle par l'éditeur** : 10 extraits affichés tirés au hasard (graine notée), relus avant le merge.
 5. **Signalement** : un extrait signalé (formulaire « Signaler un extrait », étiquette `signalement-extrait`) reçoit le verdict C
    (`revue_spp.py verdicts`, avec `"remplace": true`) et sort à la mise à jour suivante au plus tard.
+
+### 2.6 Codification des démarches nouvelles (consigne du 6 décembre 2026, phase 1)
+
+Les démarches du catalogue en attente d'enrichissement, dans le périmètre (au moins 10 dossiers, ou dans l'index du
+répertoire ; recalculé à chaque passage), sont codées dans `donnees/assistant/codification_nouvelles.json`, un fichier séparé
+lu par `build_index.py` **en secours seulement** : une démarche enrichie n'en lit jamais rien, et rien n'est écrit dans
+`app_demarches_*.json` ni dans `explorer.html`.
+
+1. **Après le catalogue** (mensuel) : le catalogue ajoute les démarches nouvelles, en attente.
+2. **Règles, chaque semaine** : `codification_regles.py` (préparation, avant `build_index`) applique à l'export du jour les
+   règles SQL de `classification/` reprises telles quelles : comptes de champs et de pièces, informations et pièces récupérables
+   par API, siège redondant, `a_siret`, `a_rna`, `for_individual`, région, numéro CERFA, fiche service-public liée. `source:
+   "regle"`, idempotent, jamais par-dessus un champ jugé.
+3. **Public, chaque mois** : jugé par Claude Code par lots de 100 (`source: "claude_code"`), relu par l'éditeur (`source:
+   "editeur"`), selon `codification_conventions.md` (PR 2). Tant qu'il ne l'est pas, `maj.py` reprend dans le rapport l'alerte
+   « N démarches nouvelles sans codification du public (M dossiers) », sans blocage.
+4. **Non codés** (restent « en attente ») : niveau, gains, typologie, durées, `categories_detail`, opportunités, moment de vie.
+5. **Contrôles** : `test_codification.py` (K1 à K5) et ses cas faux dans `test_mutations.py`.
 
 ## 3. Lien avec le skill `maj-demarches-form2026`
 

@@ -47,6 +47,8 @@ jobs:
         run: python3 scripts/test_maj.py
       - name: "Catalogue des démarches : a_siret et a_rna lus dans le formulaire (jamais le SIRET de l'organisme)"
         run: python3 scripts/test_catalogue.py
+      - name: "Codification des démarches nouvelles : forme du fichier, règles, jamais d'écrasement, lecture en secours"
+        run: python3 scripts/assistant/test_codification.py
       - name: "Version avec assistant (artefact claude.ai) : les liens vers le site FORM s'ouvrent dans un nouvel onglet"
         run: python3 scripts/assistant/test_version_ia.py
       - name: "Parcours assistant ↔ recherche simple (assistant simulé, Chrome sans interface)"

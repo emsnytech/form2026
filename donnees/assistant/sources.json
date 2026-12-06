@@ -75,7 +75,8 @@
  ],
  "preparation": [
   {"id": "gabarit", "commande": ["scripts/assistant/assembler_page.py", "--depuis", "<gabarit>", "--check"]},
-  {"id": "index", "commande": ["scripts/assistant/build_index.py", "--form", ".", "--carto", "<carto>", "--slim", "<slim>", "--out", "donnees/assistant/index.json"]},
+  {"id": "codification", "commande": ["scripts/assistant/codification_regles.py", "--carto", "<carto>"], "alerte": true, "note": "champs par règle des démarches nouvelles du catalogue (au moins 10 dossiers ou dans l'index), avant build_index ; le public est jugé chaque mois (skill), jamais par maj.py"},
+    {"id": "index", "commande": ["scripts/assistant/build_index.py", "--form", ".", "--carto", "<carto>", "--slim", "<slim>", "--out", "donnees/assistant/index.json"]},
   {"id": "details", "commande": ["scripts/assistant/details_demarches.py", "--carto", "<carto>"], "comptage": {"dossier": "donnees/assistant/details_dn", "cle": "demarches"}},
   {"id": "contacts_fiches", "commande": ["scripts/assistant/contacts_fiches.py", "--carto", "<carto>"], "comptage": {"fichier": "donnees/assistant/contacts_sp.json", "cle": "fiches"}},
   {"id": "selections", "commande": ["scripts/assistant/selections.py", "--observatoire", "<observatoire>"]},
