@@ -168,7 +168,9 @@ MUT_K = [("K2", "pièce Kbis, statuts, RCS plus récupérables par API", "codifi
          ("K4", "secours lu aussi pour une démarche enrichie", "build_index.py", "if fr.get('enrichissement_en_attente') else None", "if True else None"),
          ("K6", "seuil de précision des règles du public abaissé à 90 %", "codification_regles.py", 'r.get("precision_stricte", 0) >= 0.95', 'r.get("precision_stricte", 0) >= 0.90'),
          ("K6", "règle produisant agent_public admise", "codification_regles.py", 'r.get("categorie") in PUBLIC_PERMIS and r.get("categorie") != "agent_public"', "True"),
-         ("K6", "règle du public appliquée à une démarche enrichie", "codification_regles.py", 'if not fiche.get("enrichissement_en_attente"): return None', "pass")]
+         ("K6", "règle du public appliquée à une démarche enrichie", "codification_regles.py", 'if not fiche.get("enrichissement_en_attente"): return None', "pass"),
+         ("K8", "« [Qualif …] » reconnu seulement seul entre crochets", "build_index.py", r'qualif(?:ication)?\s+[^\])\s][^\])]*[\])]', r'qualif(?:ication)?\s*[\])]'),
+         ("K8", "« [Qualif …] » soumis au seuil de 10 dossiers", "build_index.py", "if QUALIF_CROCHETS.match(titre or ''):", "if QUALIF_CROCHETS.match(titre or '') and (nd or 0)<=10:")]
 with tempfile.TemporaryDirectory() as tmp:
     def k(regle, quoi, args, vu_avant=True):
         global rates
@@ -199,5 +201,8 @@ with tempfile.TemporaryDirectory() as tmp:
     faux = json.loads((D / "index.json").read_text(encoding="utf-8")); e = next(x for x in faux if x["id"].startswith("DN-") and int(x["id"][3:]) in cat and not cat[int(x["id"][3:])].get("enrichissement_en_attente"))
     e["fd"] = ["F0"]; m = Path(tmp) / "index.json"; m.write_text(json.dumps(faux, ensure_ascii=False), encoding="utf-8")
     k("K5", "fiche service-public d'une démarche enrichie remplacée", ["--index", str(m)])
+    faux = json.loads((D / "index.json").read_text(encoding="utf-8")); faux.append(dict(faux[0], id="DN-155071", n=116, t="[Qualif sept 2026] Demande d'identifiant RNF"))
+    m.write_text(json.dumps(faux, ensure_ascii=False), encoding="utf-8")
+    k("K8", "démarche « [Qualif sept 2026] » de 116 dossiers dans l'index", ["--index", str(m)])
 print(f"\nCas faux : {len(CAS) - rates} vus sur {len(CAS)}.")
 sys.exit(1 if rates else 0)

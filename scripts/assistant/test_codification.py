@@ -23,6 +23,9 @@ K6 garde-fous des règles du public : une règle sous 95 % (stock ou échantillo
    désaccord laissent la démarche au jugement.
 K7 donnees/assistant/codification_regles_public.json : chaque règle tient les garde-fous et se lit (condition, catégorie,
    précision, support) ; chaque public codé par règle cite une règle du fichier.
+K8 démarches de qualification (éditeur, 6 décembre 2026) : build_index.py écarte un titre qui commence par « [Qualif …] »
+   (marqueur entre crochets suivi d'autres mots) quel que soit son nombre de dossiers, garde « Qualification … » hors
+   crochets ; l'index publié n'en contient aucune.
 
 Sortie : « OK » ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. En CI (controle-fiches.yml).
 """
@@ -166,6 +169,22 @@ for i, e in F.items():
     c = e.get("categorie")
     if c and c["source"] == "regle" and not set(x.strip() for x in c.get("regle", "").split(",")) <= ids: mal.append(f"{i} : règle {c.get('regle')} absente du fichier des règles")
 verifie(f"K7 codification_regles_public.json : chaque règle tient les garde-fous et se lit ; chaque public codé par règle cite une règle du fichier ({len(toutes)} règles)", not mal, " ; ".join(mal[:5]))
+
+# K8 démarches de qualification : la règle est relue dans build_index.py, l'index publié est vérifié
+m = re.search(r"^QUALIF_CROCHETS=.*$", BI, re.M)
+env = {"re": re}
+if m: exec(m.group(0), env)
+Q = env.get("QUALIF_CROCHETS")
+ecartes = ["[Qualif sept 2026] Demande d'identifiant RNF", "[QUALIF NOV 2026] Modification d'un fonds de dotation (national)",
+           "[ Qualif sept 2026] Création d'une fondation d'entreprise (national)", "[Qualif MEP collision] Création d'une fondation d'entreprise (national)",
+           "(Qualification 2026) Création d'un fonds de dotation"]
+gardes = ["Qualification professionnelle des artisans", "Demande de qualification [Qualif sept 2026]", "Avis de vacance 2024-49 I - Chef d'agrès"]
+mal = ["QUALIF_CROCHETS absente de build_index.py"] if not Q else []
+if Q:
+    mal += [f"« {t} » gardé" for t in ecartes if not Q.match(t)] + [f"« {t} » écarté" for t in gardes if Q.match(t)]
+    if not re.search(r"^\s*if QUALIF_CROCHETS\.match\(titre or ''\):[^\n]*continue", BI, re.M): mal.append("QUALIF_CROCHETS non appliquée (ou sous condition)")
+    mal += [f"{x['id']} dans l'index : {x['t'][:60]}" for x in IX.values() if Q.match(x.get("t") or "")]
+verifie("K8 démarches de qualification : « [Qualif …] » écarté quel que soit le nombre de dossiers, aucune dans l'index", not mal, " ; ".join(mal[:5]))
 
 print("Codification : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
 sys.exit(1 if echecs else 0)

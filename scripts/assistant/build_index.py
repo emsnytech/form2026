@@ -81,6 +81,10 @@ for l in open(UP+'/assistant/descriptions_publiees.jsonl'):
 # [Préprod], [Recette], [Test], [Démo], [Formation], [Copie], [Brouillon], « Recette - »…), ou qui contient le mot isolé
 # « préprod ». Jamais « recette », « qualification » ou « formation » hors de ces marqueurs. Une démarche de plus de 10
 # dossiers n'est pas écartée : elle est signalée (une vraie démarche peut porter un tel marqueur).
+# Exception (éditeur, 6 décembre 2026) : un titre qui commence par « [Qualif …] », marqueur entre crochets ou parenthèses suivi
+# d'autres mots (« [Qualif sept 2026] », « [QUALIF NOV 2026] », « [Qualif MEP collision] »), est toujours écarté, quel que soit
+# son nombre de dossiers (DN-155071, 116 dossiers ; DN-161735, 16 dossiers).
+QUALIF_CROCHETS=re.compile(r"^\s*[\[(]\s*qualif(?:ication)?\s+[^\])\s][^\])]*[\])]",re.I)
 _MARQ=r"(qualif|qualification|pr[ée][- ]?prod|recette|test|d[ée]mo|formation|copie|brouillon)"
 RECETTE_DEBUT=re.compile(r"^\s*(?:[\[(]\s*"+_MARQ+r"\s*[\])]|"+_MARQ+r"\s*[-–—]\s)",re.I)
 PREPROD=re.compile(r"(?<![\w])pr[ée][- ]?prod(?![\w])",re.I)
@@ -103,6 +107,7 @@ for num,a in desc.items():
     cat=fr.get('categorie') or secours(fr,num,'categorie') or ('particulier' if a[3] else 'personne_morale')
     if cat=='agent_public': skipped['agent_public']+=1; continue
     if re.search(r'\b(test|essai|brouillon)\b',titre or '',re.I): skipped['test']+=1; continue
+    if QUALIF_CROCHETS.match(titre or ''): skipped['recette']+=1; recettes['qualif'].append({'id':'DN-%d'%num,'dossiers':nd or 0,'titre':titre}); continue
     m=RECETTE_DEBUT.match(titre or ''); pp=PREPROD.search(titre or '')
     if m or pp:
         k=norm_marqueur((m.group(1) or m.group(2)) if m else pp.group(0))
