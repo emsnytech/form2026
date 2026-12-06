@@ -142,5 +142,18 @@ with tempfile.TemporaryDirectory() as tmp:
         vu = avant in QUAL and any(l.startswith("ÉCHEC") and l[8:].startswith(regle) for l in out.splitlines())
         print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi})")
         rates += not vu; CAS.append(None)
+# Catalogue (update_demarches_catalog.py) : a_siret relu sur le SIRET de l'organisme (service.siret), comme avant la consigne
+# du 6 décembre 2026 ; C2 de test_catalogue.py doit voir une démarche sans champ SIRET marquée a_siret = 1. Puis le RNA ignoré
+# (toujours 0, comme avant) : C1 doit le voir.
+CATA = (R / "scripts" / "update_demarches_catalog.py").read_text(encoding="utf-8")
+MUT_C = [("C2", "SIRET de l'organisme lu pour a_siret", '"a_siret": a_siret,', '"a_siret": 1 if svc.get("siret") else 0,'),
+         ("C1", "a_rna toujours 0", '"a_rna": a_rna,', '"a_rna": 0,')]
+with tempfile.TemporaryDirectory() as tmp:
+    for regle, quoi, avant, apres in MUT_C:
+        m = Path(tmp) / "update_demarches_catalog.py"; m.write_text(CATA.replace(avant, apres, 1), encoding="utf-8")
+        out = subprocess.run([sys.executable, str(R / "scripts" / "test_catalogue.py"), "--script", str(m)], cwd=R, capture_output=True, text=True).stdout
+        vu = avant in CATA and any(l.startswith("ÉCHEC") and l[8:].startswith(regle) for l in out.splitlines())
+        print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi})")
+        rates += not vu; CAS.append(None)
 print(f"\nCas faux : {len(CAS) - rates} vus sur {len(CAS)}.")
 sys.exit(1 if rates else 0)
