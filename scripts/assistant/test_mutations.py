@@ -69,6 +69,7 @@ CAS = [  # (règle attendue, niveau attendu, script, mutation)
     ("P2", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["retenues"][2]["ids"].append("DN-138339")),
     ("P3", "ÉCHEC", "test_selections.py", lambda d: epure(d, 4, 0)),
     ("P3", "ALERTE", "test_selections.py", lambda d: epure(d, 1, 3)),
+    ("P6", "ÉCHEC", "test_selections.py", lambda d: d["plus_demandees.json"].update(candidates_nationales=[])),
     ("P4", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["editeur"]["epingle"].append("demarche inexistante")),
     ("P5", "ÉCHEC", "test_selections.py", lambda d: next(iter(d["plus_demandees.json"]["editeur"]["fiche_imposee"].values())).update(fiche="SP-R0")),
     ("P5", "ÉCHEC", "test_selections.py", lambda d: next(iter(d["plus_demandees.json"]["editeur"]["fiche_imposee"].values())).update(raison="")),

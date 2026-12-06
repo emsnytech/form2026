@@ -182,6 +182,15 @@ def lire_observatoire(chemin):
     return out
 
 
+def garde_candidates_nationales(avant, cand_nat):
+    """Message d'erreur si la mise à jour viderait les candidates nationales de plus_demandees.json (lancé sans
+    --observatoire, ou édition illisible), sinon None. Relecture de l'éditeur du 6 décembre 2026 : s'arrêter plutôt que vider."""
+    if (avant or {}).get("candidates_nationales") and not cand_nat:
+        return ("selections.py : aucune candidate nationale (lancer avec --observatoire <édition>, comme maj.py) ; "
+                f"plus_demandees.json en a {len(avant['candidates_nationales'])} : rien n'est écrit")
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--observatoire", default=None, help="fichier ODS de l'Observatoire de la qualité des démarches en ligne")
@@ -235,6 +244,10 @@ process.stdin.on('data',d=>s+=d).on('end',()=>{ const out={}; for (const q of JS
             cand_nat.append({"nom": o["Nom Démarche"], "ministere": o.get("Ministère politique", ""), "administration": o.get("Réf Administration", ""),
                              "volume": o["volume"], "volume_arrondi": arrondi(o["volume"]), "usagers": o.get("Categories Usagers", ""),
                              "fiche_proposee": f["id"] if f else None, "fiche_titre": f["t"] if f else None})
+    try: _pd_avant = json.loads(pd_chemin.read_text(encoding="utf-8"))
+    except (OSError, ValueError): _pd_avant = {}
+    err = garde_candidates_nationales(_pd_avant, cand_nat)
+    if err: sys.exit(err)   # avant toute écriture : ni plus_demandees.json ni a_la_une.json ne changent
     nat_defaut = [dict(x) for x in SOCLE_NATIONAL]
     if len(nat_defaut) < 5: sys.exit("selections.py : le socle national doit garder au moins 2 lignes de réserve (5 lignes)")
     avant = {}

@@ -40,7 +40,11 @@ du 6 décembre 2026.
   cartes cadeaux ;
 - **élections** d'un COS ou d'une instance d'action sociale (l'agent y vote comme adhérent) ;
 - **incorporation** d'élèves dans une école (école nationale de police, gardiens de la paix, élèves sous-officiers), cérémonies
-  de sortie, inscription des familles à une cérémonie : l'élève ou sa famille s'y inscrit à titre individuel.
+  de sortie, inscription des familles à une cérémonie : l'élève ou sa famille s'y inscrit à titre individuel ;
+- **élèves en formation** dans une école de la fonction publique : accusés de réception, prise en charge financière, dossier
+  individuel de renseignements d'un élève (relecture de l'éditeur du 6 décembre 2026 : 158028 à 158037 « Dépôt des accusés
+  réception » de l'Académie de police, 157692 et 157636 « Prise en charge financière des élèves gardiens de la paix »,
+  124208 « Dossier individuel de renseignements de Technicien supérieur » de l'INFOMA).
 
 Exemples du diagnostic, tous `particulier` :
 - 154000 « SRIAS IDF - Chèques sport 2026 » ;
@@ -83,9 +87,10 @@ Exemples (diagnostic et stock enrichi) :
   architecte-conseil, praticien candidat à une autorisation d'exercice) → `entreprise` (prompt d'origine) ;
 - une candidature à un **concours externe** ou à un emploi public ouvert à tous → `particulier` ;
 - un **établissement** de santé ou médico-social (hôpital, EHPAD, ESMS) qui répond à l'agence régionale de santé en tant que
-  structure : son gestionnaire peut être public, associatif ou commercial, et le titre ne le dit pas → `indetermine`
-  (le stock enrichi code ainsi 116982 et 127176, « crédits non reconductibles ESMS », « fermetures de capacités en ESMS ») ;
-  `entreprise` ou `association` seulement si le titre nomme le gestionnaire ;
+  structure : son gestionnaire peut être public, associatif ou commercial, et le titre ne le dit pas → `personne_morale` si
+  le formulaire a un champ SIRET (`a_siret = 1` : le § 5 l'emporte, relecture de l'éditeur du 6 décembre 2026), sinon
+  `indetermine` (le stock enrichi code ainsi 116982 et 127176, « crédits non reconductibles ESMS », « fermetures de capacités
+  en ESMS ») ; `entreprise` ou `association` seulement si le titre nomme le gestionnaire ;
 - une **école ou un rectorat** qui inscrit des élèves ou des équipes à un projet → selon le demandeur réel (l'établissement :
   `collectivite` ; un consortium mêlant établissements et collectivités : voir § 3).
 
@@ -125,7 +130,8 @@ change.*
 La règle de `classification/regle_siret_rna.md` est reprise telle quelle : `a_siret` et `a_rna` sont lus dans le formulaire
 (champ de type SIRET ou RNA, blocs répétables compris), jamais le SIRET de l'organisme qui publie.
 
-- `a_siret = 1` sans autre indice → **`personne_morale`** (public professionnel non précisé : la valeur que `build_index.py`
+- `a_siret = 1` sans autre indice → **`personne_morale`**, y compris pour un établissement de santé ou médico-social (§ 2)
+  et hors démarche de test (§ 4) (public professionnel non précisé : la valeur que `build_index.py`
   et le moteur utilisent déjà ; elle passe les filtres entreprise, association et collectivité, ne donne ni la ligne
   FranceConnect ni la visibilité pour les particuliers), et non `entreprise`.
 - `a_rna = 1` → **`association`**.
