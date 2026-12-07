@@ -269,6 +269,7 @@
   td.organisme{max-width:200px; color:var(--muted); font-size:.82rem}
   sup.codif{font-size:.6rem; font-weight:600; color:var(--muted); margin-left:3px; cursor:help; letter-spacing:.02em}
   sup.codif.estime{color:var(--cat-personne_morale)}
+  .badge.estime{outline:1px dashed currentColor; outline-offset:-2px}
   sup.codif.attente{color:var(--cat-non_classe)}
   .badge{display:inline-flex; align-items:center; gap:6px; font-size:.77rem; font-weight:500; padding:3px 9px 3px 7px; border-radius:20px; white-space:nowrap}
   a.ext-link{font-size:.78rem; color:var(--accent); text-decoration:none; white-space:nowrap}
@@ -764,9 +765,31 @@
     return state.demFilterTests ? _demBaseCache.tests : _demBaseCache.sans;
   }
   function nTests(){ demBase(); return _demBaseCache.tests.length; }
+  // Niveau estimé et gains des démarches nouvelles (consigne « niveau estimé et gains », décembre 2026) : champs à part,
+  // jamais niveau_brut_v7 ni gain_*_v7 (seuls lus par le mix, le bloc D des statistiques et le tri) ; niveau_estime posé
+  // par une règle sûre (R1, R2 : scripts/assistant/niveau_estime.py), gain_admin_*_calcule (exact, sans niveau),
+  // gain_demat_*_estime (là où le niveau est estimé). Lus seulement par niveauCell et renderFicheGainsAttente : aucun total,
+  // aucun décompte, aucun filtre ne les compte.
+  const NIVEAU_REGLE_TITRE = {
+    'R1': "Niveau estimé par la règle R1 : 8 pièces justificatives ou plus → complexe (100 % de justesse sur les démarches enrichies et sur l'échantillon de 500, mesure du 7 décembre 2026)",
+    'R2': "Niveau estimé par la règle R2 : champs + 5 × pièces ≤ 33 et 19 champs au plus → simple (97,0 % de justesse sur les démarches enrichies, 95,8 % sur l'échantillon de 500, mesure du 7 décembre 2026)"
+  };
+  function regleEstimee(d, champ){
+    const s = d.codification && d.codification[champ];
+    return s && s.indexOf('regle ')===0 ? s.slice(6) : '';
+  }
+  function niveauCell(d){
+    const badge = (n, estime) => `<span class="badge${estime?' estime':''}" style="background:${CERFA_NIVEAU_STYLE[n].soft};color:${CERFA_NIVEAU_STYLE[n].color}">${CERFA_NIVEAU_STYLE[n].label}</span>`;
+    if(d.niveau_brut_v7) return badge(d.niveau_brut_v7, false);
+    if(d.enrichissement_en_attente && d.niveau_estime && CERFA_NIVEAU_STYLE[d.niveau_estime]){
+      const t = (NIVEAU_REGLE_TITRE[regleEstimee(d,'niveau_estime')] || "Niveau estimé") + " ; compté dans aucun total ni décompte";
+      return `${badge(d.niveau_estime, true)}<sup class="codif estime" title="${escapeHtml(t)}">estimé</sup>`;
+    }
+    return '—';
+  }
   function attenteMarker(d){
     if(estTest(d)) return `<sup class="codif attente" title="Démarche de test (motif : ${escapeHtml(d.test_motif||'')}), hors codification ; masquée par défaut.">test</sup>`;
-    return d.enrichissement_en_attente ? `<sup class="codif attente" title="Démarche nouvelle : enrichissement en attente (niveau, typologie, durées et gains non calculés). Champs codifiés repérés « codé », « estimé » ou « relu ».">nouv.</sup>` : '';
+    return d.enrichissement_en_attente ? `<sup class="codif attente" title="Démarche nouvelle : enrichissement en attente (typologie, durées et gain usagers non calculés ; niveau estimé seulement par deux règles sûres, gain administration calculé, hors totaux). Champs codifiés repérés « codé », « estimé » ou « relu ».">nouv.</sup>` : '';
   }
 
   function catBadge(d){
@@ -1092,6 +1115,8 @@
           <p>Deux natures de gain sont estimées, à ne jamais confondre : pour une démarche <b>déjà en ligne</b> (onglet Démarche numérique), le gain vient d'un meilleur <b>préremplissage</b> ; pour un <b>CERFA papier</b> (onglet CERFA papier), le gain vient d'une <b>dématérialisation complète</b>. Chacune combine un gain côté <b>administration</b> et un gain côté <b>usagers</b>, toujours donnés en fourchette bas/central/haut — jamais le seul scénario central.</p>
 
           <p><b>Gain administration</b> — forfait par dossier, indépendant du niveau de complexité : <b>6,79 €</b> (bas, Deloitte 2015 : coût hors ligne pondéré 7,04 € − coût en ligne 0,25 €) / <b>8,96 €</b> (central, Aston Campbell, Royaume-Uni 2008 : 9,05 − 0,092) / <b>10,70 €</b> (haut, moyenne retenue par France Stratégie). Source : France Stratégie, <i>Coûts et bénéfices de la simplification administrative</i>, 2018, tableau 12.</p>
+
+          <p><b>Démarches nouvelles</b> (en attente d'enrichissement) — niveau et gains dans des champs à part, <b>comptés dans aucun total</b> (statistiques, mix du compteur, tri). Le <b>niveau</b> n'est estimé que par deux règles sûres : 8 pièces justificatives ou plus → complexe ; champs + 5 × pièces ≤ 33 avec 19 champs au plus → simple (au moins 95 % de justesse, revérifiée à chaque mise à jour sur les démarches enrichies et sur un échantillon de 500) ; ailleurs, « — ». Repère : contour en pointillé et « estimé ». Le <b>gain administration</b> est calculé pour toutes (forfait par dossier, exact sans niveau) ; le <b>gain de dématérialisation</b> seulement là où le niveau est estimé ; le <b>gain usagers du préremplissage</b> n'est pas calculé (« — »).</p>
 
           <p><b>Gain usagers</b> — deux composantes :</p>
           <ul class="source-list">
@@ -1480,7 +1505,7 @@
             <th data-key="nb_pj">PJ</th>
             <th data-key="nb_infos_api_isable">Infos API</th>
             <th data-key="nb_pj_api_isable">PJ API</th>
-            <th data-key="niveau_brut_v7" title="Niveau de complexité (v7)">Niveau</th>
+            <th data-key="niveau_brut_v7" title="Niveau de complexité (v7). Démarches nouvelles : niveau estimé par une règle sûre (contour en pointillé, repère « estimé »), sinon « — » ; le tri ne lit que le niveau d'origine">Niveau</th>
             <th data-key="gain_usagers_realise_30" title="Gain usagers déjà réalisé par le préremplissage, durées réelles de la plateforme (scénario 30 % FranceConnect) — comparaison au 60 % au survol">Gain usagers</th>
             <th data-key="cerfa_lien">Modalité</th>
             <th>Accès</th>
@@ -1577,7 +1602,7 @@
         <td class="num">${fmtInt(d.nb_pj)}</td>
         <td class="num">${fmtInt(d.nb_infos_api_isable)}</td>
         <td class="num">${fmtInt(d.nb_pj_api_isable)}</td>
-        <td>${d.niveau_brut_v7 ? `<span class="badge" style="background:${CERFA_NIVEAU_STYLE[d.niveau_brut_v7].soft};color:${CERFA_NIVEAU_STYLE[d.niveau_brut_v7].color}">${CERFA_NIVEAU_STYLE[d.niveau_brut_v7].label}</span>` : '—'}</td>
+        <td>${niveauCell(d)}</td>
         <td class="num" ${d.gain_usagers_realise_30!=null ? `title="Gain usagers réalisé (préremplissage) : ${fmtInt(d.gain_usagers_realise_30)} € (30 % FranceConnect) — ${fmtInt(d.gain_usagers_realise_60)} € (60 % FranceConnect)"` : ''}>${d.gain_usagers_realise_30!=null ? fmtInt(d.gain_usagers_realise_30)+' €' : '—'}</td>
         <td>${d.cerfa_lien
           ? `<span class="badge" style="background:var(--status-open_data-soft);color:var(--status-open_data)">En ligne + CERFA</span>`
@@ -3386,7 +3411,7 @@
         <div class="infoblock">
           <div class="kv"><span class="k">Statut</span><span class="v">${d.etat ? `<span class="badge" style="background:${(ETAT_STYLE[d.etat]||{}).soft};color:${(ETAT_STYLE[d.etat]||{}).color}">${(ETAT_STYLE[d.etat]||{}).label||escapeHtml(d.etat)}</span>` : '—'}</span></div>
           ${estTest(d) ? `<div class="kv"><span class="k">Démarche de test</span><span class="v">Oui (motif : ${escapeHtml(d.test_motif||'')}) : hors codification, hors répertoire, masquée par défaut dans l'explorateur</span></div>` : ''}
-          ${d.enrichissement_en_attente ? `<div class="kv"><span class="k">Enrichissement</span><span class="v">En attente : niveau, typologie, durées et gains non calculés${d.codification ? ` ; ${Object.keys(d.codification).length} champs codifiés (repère « codé », « estimé » ou « relu »)` : ''}</span></div>` : ''}
+          ${d.enrichissement_en_attente ? `<div class="kv"><span class="k">Enrichissement</span><span class="v">En attente : typologie, durées et gain usagers non calculés${estTest(d) ? '' : ' ; '+(d.niveau_estime ? 'niveau estimé par une règle sûre' : 'pas de niveau (aucune règle sûre ne s\'applique)')+(d.gain_admin_central_calcule!=null ? ', gain administration calculé (hors totaux)' : '')}${d.codification ? ` ; ${Object.keys(d.codification).length} champs codifiés (repère « codé », « estimé » ou « relu »)` : ''}</span></div>` : ''}
           <div class="kv"><span class="k">Organisme</span><span class="v">${escapeHtml(d.organisme||'—')}</span></div>
           <div class="kv"><span class="k">Type d'organisme</span><span class="v">${escapeHtml(d.type_organisme||'—')}</span></div>
           <div class="kv"><span class="k">Ministère</span><span class="v">${escapeHtml(d.ministere||'Non identifié')}${codif(d,'ministere')}</span></div>
@@ -3427,8 +3452,46 @@
     `;
   }
 
+  function renderFicheGainsAttente(d){
+    if(d.gain_admin_central_calcule==null){
+      return `<p class="empty-note">Gains non calculés pour cette démarche (${estTest(d) ? 'démarche de test, hors codification' : 'démarche nouvelle, dossiers inconnus'}).</p>`;
+    }
+    const r = regleEstimee(d,'niveau_estime');
+    const demat = d.gain_demat_bas_estime!=null
+      ? `<td class="num" colspan="3" style="text-align:right">${fmtInt(d.gain_demat_bas_estime)} € à ${fmtInt(d.gain_demat_haut_estime)} € <sup class="codif estime" title="${escapeHtml(NIVEAU_REGLE_TITRE[r]||'Niveau estimé')}">estimé</sup></td>`
+      : `<td class="num" colspan="3" style="text-align:right">— <span style="color:var(--muted);font-weight:400">(pas de niveau sûr)</span></td>`;
+    return `
+      <div class="potentiel-panel">
+        <h3>Gains calculés hors totaux — démarche nouvelle</h3>
+        <p style="font-size:.8rem;color:var(--muted);margin:0 0 8px">Démarche en attente d'enrichissement : ces montants ne sont comptés dans aucun total (statistiques, mix du compteur, tri de la liste).</p>
+        <div class="kv"><span class="k">Niveau</span><span class="v">${niveauCell(d)}</span></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th></th><th style="text-align:right">Bas</th><th style="text-align:right">Central</th><th style="text-align:right">Haut</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="titre">Côté administration <sup class="codif" title="Calculé : ${fmtInt(d.nb_dossiers)} dossiers × coût de traitement évité par dossier (6,79 / 8,96 / 10,70 €, France Stratégie 2018), formule du jeu de gains v8 ; exact, indépendant du niveau">calculé</sup></td>
+                <td class="num">${fmtInt(d.gain_admin_bas_calcule)} €</td>
+                <td class="num">${fmtInt(d.gain_admin_central_calcule)} €</td>
+                <td class="num">${fmtInt(d.gain_admin_haut_calcule)} €</td>
+              </tr>
+              <tr>
+                <td class="titre">Côté usagers — dématérialisation <span style="color:var(--muted);font-weight:400">(minutes évitées par dossier selon le niveau, ${d.for_individual?'7,28 €/h':'44,7 €/h'})</span></td>
+                ${demat}
+              </tr>
+              <tr>
+                <td class="titre">Côté usagers — préremplissage</td>
+                <td class="num" colspan="3" style="text-align:right">— <span style="color:var(--muted);font-weight:400">(non calculé : durées par champ indisponibles pour les démarches nouvelles)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
   function renderFicheGains(d){
     if(d.gain_admin_central_v7==null){
+      if(d.enrichissement_en_attente) return renderFicheGainsAttente(d);
       return `<p class="empty-note">Gains non calculés pour cette démarche (hors périmètre : démarche publiée avant 2018, ou données de champ manquantes).</p>`;
     }
     const niv = d.niveau_brut_v7 || d.niveau_brut;

@@ -51,6 +51,22 @@ K16 démarches de test, répertoire : build_index.py applique est_demarche_test 
    ne contient aucune démarche de test.
 K17 démarches de test, explorateur : masquées par défaut (liste des démarches et vue générale), pastille « Tests », totaux
    du corpus inchangés (37 119 démarches chargées).
+K18 niveau estimé et gains (consigne « niveau estimé et gains », décembre 2026), définition : donnees/assistant/niveau_estime.json
+   porte R1 (nb_pj ≥ 8 → complexe) et R2 (nb_champs + 5 × nb_pj ≤ 33, nb_champs ≤ 19 → simple), cible niveau_brut_v7, seuil
+   de 95 % jamais abaissé, échantillon de 500 ; paramètres lus dans parametres_v8.csv ; gains_admin et gains_demat
+   reproduisent au centime le CSV v8 (34 185 lignes) ; précision stricte revérifiée sur les démarches enrichies et sur
+   l'échantillon (au moins 95 % chacune) ; une règle sous le seuil sur l'un des deux ensembles n'est pas appliquée (cas
+   construits) ; le gain usagers du préremplissage n'est pas calculé.
+K19 niveau estimé et gains, écriture : chaque démarche en attente du fichier (hors test) porte exactement ce que donnent
+   les règles admises et les formules (dossiers du catalogue), dans des champs à part avec leur règle (R1, R2, GA) ; aucune
+   démarche enrichie ni de test n'en porte ; codification_catalogue.py les reporte sans toucher un champ d'origine et retire
+   un niveau périmé (cas construits).
+K20 niveau estimé et gains, totaux : mix, bloc D des statistiques et décomptes par niveau calculés sur tout le catalogue =
+   calculés sur les seules démarches enrichies ; update_demarches_catalog.py ne lit aucun champ estimé, garde son
+   sous-ensemble du mix, et sa fusion mensuelle ne les efface ni ne les recalcule (cas construit).
+K21 niveau estimé et gains, explorateur : colonne « Niveau » par niveauCell (niveau d'origine d'abord, sinon niveau estimé
+   avec contour en pointillé et repère « estimé ») ; champs estimés lus seulement par niveauCell, la fiche (Gains,
+   Enrichissement) ; bloc D et tri inchangés ; fiche Gains « calculé », « estimé », préremplissage « non calculé ».
 K12 explorateur : il connaît « personne_morale » (catégorie, ordre, couleur des trois thèmes) et repère les valeurs
    codifiées (marqueur, ministère estimé « regle M1 », démarche en attente).
 
@@ -73,9 +89,18 @@ ap.add_argument("--explorer", default=str(RACINE / "explorer.html"))
 ap.add_argument("--compteur", default=str(RACINE / "compteur-roi.html"))
 ap.add_argument("--definition", default=str(D / "demarches_test.json"), help="définition des démarches de test")
 ap.add_argument("--module", default=str(Path(__file__).with_name("demarches_test.py")), help="est_demarche_test")
+ap.add_argument("--niveau-def", default=str(D / "niveau_estime.json"), help="règles du niveau estimé")
+ap.add_argument("--niveau-module", default=str(Path(__file__).with_name("niveau_estime.py")), help="niveau estimé et gains")
+ap.add_argument("--update-script", default=str(RACINE / "scripts" / "update_demarches_catalog.py"), help="mise à jour mensuelle du catalogue")
+ap.add_argument("--gains-csv", default=str(RACINE / "donnees" / "gains" / "demarches_gains_v8.csv"))
+ap.add_argument("--parametres", default=str(RACINE / "donnees" / "gains" / "parametres_v8.csv"))
 A = ap.parse_args()
+spec = importlib.util.spec_from_file_location("niveau_estime_teste", A.niveau_module)
+NE = importlib.util.module_from_spec(spec); spec.loader.exec_module(NE)
 spec = importlib.util.spec_from_file_location("codif_teste", A.script)
 R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
+R.NE = NE   # le module du niveau estimé testé (version faussée par test_mutations.py le cas échéant)
+DN = NE.charger(A.niveau_def, A.parametres)
 echecs = []
 spec = importlib.util.spec_from_file_location("demarches_test_teste", A.module)
 DT = importlib.util.module_from_spec(spec); spec.loader.exec_module(DT)
@@ -91,7 +116,9 @@ CAT = {r["demarche"]: r for f in sorted(glob.glob(str(Path(A.form) / "app_demarc
 F = json.loads(Path(A.fichier).read_text(encoding="utf-8"))
 
 # K1 forme
-CONNUS = set(R.CHAMPS_REGLE) | set(R.CHAMPS_JUGES) | set(R.CHAMPS_TEST)
+CONNUS = set(R.CHAMPS_REGLE) | set(R.CHAMPS_JUGES) | set(R.CHAMPS_TEST) | set(R.CHAMPS_ESTIMES)
+TRACES = {"categorie": None, "ministere": {"M1"}, "niveau_estime": {"R1", "R2"}, "gain_demat_bas_estime": {"R1", "R2"},
+          "gain_demat_haut_estime": {"R1", "R2"}, "gain_admin_bas_calcule": {"GA"}, "gain_admin_central_calcule": {"GA"}, "gain_admin_haut_calcule": {"GA"}}
 PERSO = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|\b0[1-9](?:[ .-]?\d{2}){4}\b")
 mal = []
 for i, e in F.items():
@@ -105,8 +132,9 @@ for i, e in F.items():
     for k, v in e.items():
         if k not in CONNUS: mal.append(f"{i} champ inconnu {k}")
         if not isinstance(v, dict) or not ({"valeur", "source", "date"} <= set(v) <= {"valeur", "source", "date", "regle"}) \
-                or ("regle" in v and (k not in ("categorie", "ministere") or v["source"] != "regle")) \
-                or (k == "ministere" and v["source"] == "regle" and v.get("regle") != "M1"): mal.append(f"{i}.{k} forme {v}"); continue
+                or ("regle" in v and (k not in TRACES or v["source"] != "regle")) \
+                or (TRACES.get(k) and v["source"] == "regle" and v.get("regle") not in TRACES[k]) \
+                or (k in R.CHAMPS_ESTIMES and (v["source"] != "regle" or "regle" not in v)): mal.append(f"{i}.{k} forme {v}"); continue
         # public : une règle ne donne jamais agent_public (seul un jugement ou l'éditeur le peut : la démarche sort du répertoire)
         if k == "categorie" and v["valeur"] not in (R.PUBLIC_PERMIS if v["source"] == "regle" else R.PUBLIC_PERMIS | {"agent_public"}):
             mal.append(f"{i}.categorie valeur {v['valeur']} ({v['source']})")
@@ -394,6 +422,129 @@ if 'id="filter-tests"' not in X or "state.demFilterTests = !state.demFilterTests
 if "if(estTest(d)) return false;" not in X: mal.append("vue générale sans masque des tests")
 if '${fmtInt(DEMARCHES.length)}</div><div class="l">démarches démarche numérique chargées (corpus complet)' not in X: mal.append("total du corpus modifié")
 verifie("K17 démarches de test, explorateur : masquées par défaut (liste, vue générale), pastille « Tests », total du corpus inchangé", not mal, " ; ".join(mal))
+
+# K18 niveau estimé et gains : définition, formules, précision revérifiée
+import csv
+mal = []
+RG = {r["id"]: r for r in DN["regles"]}
+if DN.get("precision_min") != 0.95: mal.append(f"seuil de précision {DN.get('precision_min')} au lieu de 0,95 (jamais abaissé)")
+if DN.get("cible") != "niveau_brut_v7": mal.append(f"cible {DN.get('cible')}")
+if set(RG) != {"R1", "R2"} or RG["R1"].get("niveau") != "complexe" or RG["R1"].get("nb_pj_min") != 8 or RG["R2"].get("niveau") != "simple" \
+        or RG["R2"].get("score_max") != 33 or RG["R2"].get("nb_champs_max") != 19: mal.append(f"règles {DN['regles']}")
+if len(DN["_echantillon"]) != 500: mal.append(f"échantillon de {len(DN['_echantillon'])}")
+g = DN["_gains"]
+if g["admin"] != {"bas": 6.79, "central": 8.96, "haut": 10.70} or g["minutes_bas"] != {"simple": 2, "modere": 4, "complexe": 8} \
+        or g["minutes_haut"] != {"simple": 9.5, "modere": 14.5, "complexe": 26.5} or g["taux"] != {True: 7.28, False: 44.70}:
+    mal.append(f"paramètres {g}")
+if any("usagers" in k or "realise" in k or "preremplissage" in k for k in NE.CHAMPS): mal.append(f"gain usagers du préremplissage calculé : {NE.CHAMPS}")
+n_csv = faux = 0
+for r in csv.DictReader(open(A.gains_csv, encoding="utf-8")):
+    n_csv += 1; nd = int(r["nb_dossiers"])
+    ga = NE.gains_admin(nd, DN); gd = NE.gains_demat(nd, r["for_individual"] == "True", r["niveau_brut"], DN)
+    faux += any(ga[k] != float(r[f"gain_admin_{k}"]) for k in ga) + any(gd[k] != float(r[f"gain_usagers_demat_{k}"]) for k in gd)
+if faux or n_csv < 34000: mal.append(f"CSV v8 : {faux} valeur(s) non reproduite(s) au centime sur {n_csv} lignes")
+admises, mesures = NE.regles_admises(list(CAT.values()), DN)
+for rid in ("R1", "R2"):
+    for k, v in mesures.items():
+        if v[rid]["precision"] < 0.95: mal.append(f"{rid} sous 95 % sur {k} ({v[rid]})")
+if admises != {"R1", "R2"}: mal.append(f"règles admises {admises}")
+if mesures["echantillon_500"]["R1"]["couvertes"] + mesures["echantillon_500"]["R2"]["couvertes"] < 200: mal.append(f"échantillon peu couvert {mesures['echantillon_500']}")
+# cas construits : une règle sous le seuil sur l'un des deux ensembles n'est pas appliquée
+def construit(prec_enr, prec_ech):
+    rows = [{"demarche": i, "nb_champs": 5, "nb_pj": 0, "niveau_brut_v7": "simple" if i % 100 >= prec_enr else "modere"} for i in range(1000)]
+    rows += [{"demarche": 5000 + i, "nb_champs": 5, "nb_pj": 0, "niveau_brut_v7": "simple" if i >= 100 - prec_ech else "modere"} for i in range(100)]
+    rows += [{"demarche": 9000 + i, "nb_champs": 40, "nb_pj": 9, "niveau_brut_v7": "complexe"} for i in range(20)]
+    rows += [{"demarche": 99999, "nb_champs": 5, "nb_pj": 0, "enrichissement_en_attente": True, "niveau_brut_v7": None}]
+    d = dict(DN, _echantillon=frozenset(range(5000, 5100)) | {9000})
+    return NE.regles_admises(rows, d)[0]
+for (pe, pc), attendu in (((96, 96), {"R1", "R2"}), ((90, 96), {"R1"}), ((96, 90), {"R1"})):
+    a = construit(100 - pe, pc)
+    if a != attendu: mal.append(f"cas construit (enrichies {pe} %, échantillon {pc} %) : admises {sorted(a)} au lieu de {sorted(attendu)}")
+for (ch, pj, ad), att in (((40, 8, {"R1", "R2"}), ("complexe", "R1")), ((19, 2, {"R1", "R2"}), ("simple", "R2")), ((20, 2, {"R1", "R2"}), (None, None)),
+                          ((19, 3, {"R1", "R2"}), (None, None)), ((19, 2, {"R1"}), (None, None)), ((None, 9, {"R1", "R2"}), (None, None))):
+    if NE.niveau_estime(ch, pj, ad, DN) != att: mal.append(f"niveau_estime({ch}, {pj}, {sorted(ad)}) = {NE.niveau_estime(ch, pj, ad, DN)} au lieu de {att}")
+pc = lambda x: f"{x * 100:.1f} %".replace(".", ",")
+verifie(f"K18 niveau estimé, définition : R1 et R2 à 95 % ou plus (R1 {pc(mesures['enrichies']['R1']['precision'])} / {pc(mesures['echantillon_500']['R1']['precision'])}, "
+        f"R2 {pc(mesures['enrichies']['R2']['precision'])} / {pc(mesures['echantillon_500']['R2']['precision'])}), seuil non abaissé, gains du CSV v8 reproduits au centime ({n_csv} lignes)",
+        not mal, " ; ".join(mal[:5]))
+
+# K19 niveau estimé et gains : écriture (fichier, catalogue), démarches en attente seulement
+mal = []
+n_niv = n_ga = 0
+for i, e in F.items():
+    r = CAT.get(int(i[3:]))
+    if r is None or not r.get("enrichissement_en_attente") or "demarche_test" in e: continue
+    v = {k: (e.get(k) or {}).get("valeur") for k in ("nb_champs", "nb_pj", "for_individual")}
+    att = R.niveau_et_gains(v, r.get("nb_dossiers"), admises, DN)
+    eu = {k: {"valeur": e[k]["valeur"], "regle": e[k].get("regle")} for k in R.CHAMPS_ESTIMES if k in e}
+    if eu != att: mal.append(f"{i} : {eu} au lieu de {att}")
+    n_niv += "niveau_estime" in e; n_ga += "gain_admin_central_calcule" in e
+mal += [f"DN-{n} enrichie porte {k}" for n, r in CAT.items() if not r.get("enrichissement_en_attente") for k in R.CHAMPS_ESTIMES if k in r]
+mal += [f"DN-{n} de test porte {k}" for n, r in CAT.items() if r.get("demarche_test") for k in R.CHAMPS_ESTIMES if k in r]
+TOUS = {"R1", "R2"}
+for v, nd, ad, cles in (({"nb_champs": 40, "nb_pj": 9, "for_individual": False}, 10, TOUS, {"niveau_estime", "gain_demat_bas_estime", "gain_demat_haut_estime"}),
+                        ({"nb_champs": 10, "nb_pj": 2, "for_individual": True}, 10, TOUS, {"niveau_estime", "gain_demat_bas_estime", "gain_demat_haut_estime"}),
+                        ({"nb_champs": 30, "nb_pj": 1, "for_individual": True}, 10, TOUS, set()),
+                        ({"nb_champs": 10, "nb_pj": 2, "for_individual": True}, 10, {"R1"}, set()),
+                        ({"nb_champs": 10, "nb_pj": 2, "for_individual": True}, None, TOUS, None)):
+    o = R.niveau_et_gains(v, nd, ad, DN)
+    attendu = {"niveau_estime"} if cles is None else cles | set(NE.CHAMPS_GAIN_ADMIN)   # sans dossiers : niveau seul, aucun gain
+    if set(o) != attendu: mal.append(f"niveau_et_gains({v}, {nd}, {sorted(ad)}) : {sorted(o)} au lieu de {sorted(attendu)}")
+    if set(o) - set(NE.CHAMPS): mal.append(f"champ d'origine écrit : {sorted(set(o) - set(NE.CHAMPS))}")
+ATT0 = {"demarche": 7, "enrichissement_en_attente": True, "nb_dossiers": 10, "niveau_brut_v7": None, "gain_admin_central_v7": None}
+FF = {"DN-7": {"niveau_estime": {"valeur": "simple", "source": "regle", "date": "2026-12-07", "regle": "R2"},
+               "gain_admin_central_calcule": {"valeur": 89.6, "source": "regle", "date": "2026-12-07", "regle": "GA"}}}
+cat = [copy.deepcopy(ATT0)]; c, err = C.appliquer(cat, FF)
+if err or cat[0].get("niveau_estime") != "simple" or cat[0].get("gain_admin_central_calcule") != 89.6 or cat[0].get("niveau_brut_v7") is not None \
+        or cat[0].get("gain_admin_central_v7") is not None or cat[0].get("codification") != {"niveau_estime": "regle R2", "gain_admin_central_calcule": "regle GA"}:
+    mal.append(f"report construit : {cat[0]} {err}")
+c, err = C.appliquer(cat, {"DN-7": {"gain_admin_central_calcule": FF["DN-7"]["gain_admin_central_calcule"]}})
+if "niveau_estime" in cat[0]: mal.append("niveau estimé périmé laissé dans le catalogue")
+verifie(f"K19 niveau estimé, écriture : fichier = règles admises et formules ({n_niv} niveaux, {n_ga} gains administration), champs à part, "
+        "jamais sur une démarche enrichie ni de test, report dans le catalogue sans champ d'origine", not mal, " ; ".join(mal[:5]))
+
+# K20 niveau estimé et gains : totaux inchangés (mix, bloc D, décomptes par niveau), update_demarches_catalog.py n'y touche pas
+mal = []
+def totaux(rows):
+    e = [x for x in rows if x.get("gain_admin_central_v7") is not None]
+    return {"n": len(e), "mix": {k: (sum(1 for x in e if x.get("niveau_brut_v7") == k), sum(x["nb_dossiers"] for x in e if x.get("niveau_brut_v7") == k)) for k in ("simple", "modere", "complexe")},
+            "bloc_D": {k: round(sum(x.get(k) or 0 for x in e), 2) for k in ("gain_admin_bas_v7", "gain_admin_central_v7", "gain_admin_haut_v7", "gain_usagers_realise_30", "gain_usagers_realise_60")},
+            "par_niveau": sorted(Counter(x.get("niveau_brut_v7") for x in rows if x.get("niveau_brut_v7")).items())}
+from collections import Counter
+tout, enrichies = totaux(list(CAT.values())), totaux([x for x in CAT.values() if not x.get("enrichissement_en_attente")])
+if tout != enrichies: mal.append(f"une démarche en attente entre dans un total : {tout} contre {enrichies}")
+US = Path(A.update_script).read_text(encoding="utf-8")
+mal += [f"update_demarches_catalog.py lit {k}" for k in R.CHAMPS_ESTIMES if k in US]
+if 'enrichis = [x for x in kept if x.get("gain_admin_central_v7") is not None]' not in US: mal.append("sous-ensemble du mix modifié")
+sys.path.insert(0, str(RACINE / "scripts"))   # retirer_contacts, importé par le script (copie faussée comprise)
+spec = importlib.util.spec_from_file_location("maj_catalogue_teste", A.update_script)
+U = importlib.util.module_from_spec(spec); spec.loader.exec_module(U)
+X1 = {"demarche": 7, "enrichissement_en_attente": True, "etat": "publiee", "nb_dossiers": 10, "date_publication": "2026-01-01 00:00:00",
+      "niveau_estime": "simple", "gain_admin_central_calcule": 89.6, "codification": {"niveau_estime": "regle R2", "gain_admin_central_calcule": "regle GA"}}
+avant = U.valeurs_codifiees([X1])
+if set(avant.get(7, {})) != {"niveau_estime", "gain_admin_central_calcule", "codification"}: mal.append(f"valeurs codifiées : {avant}")
+kept, _, _ = U.fusionner_export([copy.deepcopy(X1)], {7: {"state": "publiee", "dossiersCount": 25, "datePublication": "2026-01-01T00:00:00"}})
+if not kept or kept[0].get("niveau_estime") != "simple" or kept[0].get("gain_admin_central_calcule") != 89.6 or U.codifiees_intactes(avant, kept):
+    mal.append(f"mise à jour du catalogue : {kept}")
+verifie(f"K20 niveau estimé, totaux : mix ({tout['n']} démarches), bloc D et décomptes par niveau identiques sans les démarches en attente ; "
+        "update_demarches_catalog.py ne les efface ni ne les recalcule", not mal, " ; ".join(mal[:5]))
+
+# K21 niveau estimé et gains : explorateur (lecture statique)
+mal = []
+LUS = {"niveauCell", "renderFicheGainsAttente", "renderFichePresentation"}
+for m_ in re.finditer(r"niveau_estime|gain_admin_(?:bas|central|haut)_calcule|gain_demat_(?:bas|haut)_estime", X):
+    ligne = X[X.rfind("\n", 0, m_.start()) + 1:m_.start()]
+    if ligne.strip().startswith("//"): continue
+    f = re.findall(r"function (\w+)\(", X[:m_.start()])
+    if not f or f[-1] not in LUS: mal.append(f"{m_.group(0)} lu dans {f[-1] if f else '?'}")
+if "<td>${niveauCell(d)}</td>" not in X: mal.append("colonne Niveau sans niveauCell")
+if "badge(d.niveau_estime, true)" not in X or "<sup class=\"codif estime\"" not in X or ".badge.estime{" not in X: mal.append("niveau estimé sans repère")
+if "if(d.niveau_brut_v7) return badge(d.niveau_brut_v7, false);" not in X: mal.append("niveau d'origine pas prioritaire")
+if 'data-key="niveau_brut_v7"' not in X: mal.append("tri de la colonne Niveau modifié")
+if "const dnAvecGains = DEMARCHES.filter(d=>d.gain_admin_central_v7!=null);" not in X: mal.append("bloc D modifié")
+if "if(d.enrichissement_en_attente) return renderFicheGainsAttente(d);" not in X or ">calculé</sup>" not in X or "(non calculé : durées par champ" not in X:
+    mal.append("fiche Gains d'une démarche en attente : calculé / estimé / non calculé absents")
+verifie("K21 niveau estimé, explorateur : niveau estimé avec repère, gains calculés et estimés dans la fiche seulement, aucun total ni tri ne les lit", not mal, " ; ".join(mal[:5]))
 
 print("Codification : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
 sys.exit(1 if echecs else 0)
