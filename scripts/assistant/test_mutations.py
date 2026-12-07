@@ -174,8 +174,17 @@ MUT_K = [("K2", "pièce Kbis, statuts, RCS plus récupérables par API", "codifi
          ("K6", "seuil de précision des règles du public abaissé à 90 %", "codification_regles.py", 'r.get("precision_stricte", 0) >= 0.95', 'r.get("precision_stricte", 0) >= 0.90'),
          ("K6", "règle produisant agent_public admise", "codification_regles.py", 'r.get("categorie") in PUBLIC_PERMIS and r.get("categorie") != "agent_public"', "True"),
          ("K6", "règle du public appliquée à une démarche enrichie", "codification_regles.py", 'if not fiche.get("enrichissement_en_attente"): return None', "pass"),
-         ("K8", "« [Qualif …] » reconnu seulement seul entre crochets", "build_index.py", r'qualif(?:ication)?\s+[^\])\s][^\])]*[\])]', r'qualif(?:ication)?\s*[\])]'),
-         ("K8", "« [Qualif …] » soumis au seuil de 10 dossiers", "build_index.py", "if QUALIF_CROCHETS.match(titre or ''):", "if QUALIF_CROCHETS.match(titre or '') and (nd or 0)<=10:"),
+         ("K8", "« [Qualif …] » soumis au seuil de dossiers", "demarches_test.json", '"revue_au_dela_du_seuil": false', '"revue_au_dela_du_seuil": true'),
+         ("K14", "motif retiré : « test » en tête de titre", "demarches_test.json", '"motif": "^[\\\\W_]*tests?\\\\b"', '"motif": "^$jamais"'),
+         ("K14", "faux positif : protection des objets d'évaluation retirée (« test de connaissance du français » écarté)", "demarches_test.json", '"motif": "\\\\btests?\\\\s+(?:d', '"motif": "^$jamais(?:d'),
+         ("K14", "test certain écarté au-dessus du seuil de dossiers", "demarches_test.py", 'if (dossiers or 0) >= D["seuil"]:', "if False:"),
+         ("K14", "décisions de l'éditeur ignorées", "demarches_test.py", 'if i in D["confirmes"]:', "if False:"),
+         ("K14", "protection gardée malgré un marqueur fort", "demarches_test.py", "if forts: return", "if False: return"),
+         ("K15", "démarche de test gardée dans la codification", "codification_regles.py", "        if ident in tests:", "        if False:"),
+         ("K15", "champs codés laissés sur une démarche de test", "codification_catalogue.py", "else: x[k] = None", "else: pass"),
+         ("K15", "marque de test gardée sur une démarche qui n'en est plus une", "codification_catalogue.py", "for k in CHAMPS_TEST: x.pop(k, None)", "pass"),
+         ("K16", "build_index.py n'écarte plus les démarches de test", "build_index.py", "if vt['test']: skipped['test']+=1;", "if False: skipped['test']+=1;"),
+         ("K16", "motif propre réintroduit dans build_index.py", "build_index.py", "    vt=est_demarche_test(titre,org,nd,state,num)", "    if re.search(r'\\b(test|essai|brouillon)\\b',titre or '',re.I): pass\n    vt=est_demarche_test(titre,org,nd,state,num)"),
          ("K13", "M1 avec un support de 2 démarches", "codification_regles.py", "MINISTERE_SUPPORT_MIN = 3", "MINISTERE_SUPPORT_MIN = 2"),
          ("K13", "M1 sur un organisme à deux ministères (majorité)", "codification_regles.py", "if len(c) == 1 and next(iter(c))", "if next(iter(c))"),
          ("K13", "M1 appliqué à une démarche enrichie", "codification_regles.py", 'if fiche.get("enrichissement_en_attente") is not True:', "if False:"),
@@ -185,7 +194,10 @@ MUT_K = [("K2", "pièce Kbis, statuts, RCS plus récupérables par API", "codifi
           'if not x.get("enrichissement_en_attente"): err.append(f"{ident} est enrichie : jamais écrite"); continue', "pass"),
          ("K11", "marqueur de codification non posé", "codification_catalogue.py", "x.pop(MARQUEUR, None); x[MARQUEUR] = m;", "pass;")]
 CCAT = Path(__file__).with_name("codification_catalogue.py").read_text(encoding="utf-8")
-SRC_K = {"codification_regles.py": (CODIF, "--script"), "build_index.py": (BIDX, "--build-index"), "codification_catalogue.py": (CCAT, "--catalogue-script")}
+DEFT = (D / "demarches_test.json").read_text(encoding="utf-8")
+MODT = Path(__file__).with_name("demarches_test.py").read_text(encoding="utf-8")
+SRC_K = {"codification_regles.py": (CODIF, "--script"), "build_index.py": (BIDX, "--build-index"), "codification_catalogue.py": (CCAT, "--catalogue-script"),
+         "demarches_test.json": (DEFT, "--definition"), "demarches_test.py": (MODT, "--module")}
 with tempfile.TemporaryDirectory() as tmp:
     def k(regle, quoi, args, vu_avant=True):
         global rates
@@ -239,5 +251,18 @@ with tempfile.TemporaryDirectory() as tmp:
     ex = (R / "explorer.html").read_text(encoding="utf-8")
     m = Path(tmp) / "explorer.html"; m.write_text(ex.replace('    personne_morale: {label:"Personne morale"},\n', "", 1), encoding="utf-8")
     k("K12", "personne_morale retirée des catégories de l'explorateur", ["--explorer", str(m)], 'personne_morale: {label:"Personne morale"}' in ex)
+    # Démarches de test (consigne du 7 décembre 2026) : démarche enrichie marquée, index et explorateur faussés.
+    def enrichie_marquee(pp):
+        x = next(x for p in pp for x in p if not x.get("enrichissement_en_attente") and str(x.get("titre", "")).upper().startswith("TEST"))
+        x["demarche_test"] = True; x["test_motif"] = "mot_tete"
+    k("K15", "démarche enrichie marquée test (un motif qui écarte une démarche enrichie)", faux_catalogue(enrichie_marquee))
+    faux = json.loads((D / "index.json").read_text(encoding="utf-8")); faux.append(dict(faux[0], id="DN-72334", n=19, t="TEST - Déclaration CENTRE des contrôles techniques"))
+    m = Path(tmp) / "index.json"; m.write_text(json.dumps(faux, ensure_ascii=False), encoding="utf-8")
+    k("K16", "démarche de test dans l'index", ["--index", str(m)])
+    for quoi, avant, apres in (("tests affichés par défaut dans la liste", "let rows = demBase().filter(", "let rows = DEMARCHES.filter("),
+                               ("tests dans la vue générale", "if(estTest(d)) return false;", ""),
+                               ("total qui bouge : corpus compté sans les tests", '${fmtInt(DEMARCHES.length)}</div><div class="l">démarches démarche numérique chargées', '${fmtInt(demBase().length)}</div><div class="l">démarches démarche numérique chargées')):
+        m = Path(tmp) / "explorer.html"; m.write_text(ex.replace(avant, apres, 1), encoding="utf-8")
+        k("K17", quoi, ["--explorer", str(m)], avant in ex)
 print(f"\nCas faux : {len(CAS) - rates} vus sur {len(CAS)}.")
 sys.exit(1 if rates else 0)

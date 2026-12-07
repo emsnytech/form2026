@@ -1,0 +1,640 @@
+{
+  "objet": "Démarches de test : définition unique, lue par scripts/assistant/demarches_test.py (est_demarche_test), utilisée par build_index.py, codification_regles.py, codification_catalogue.py et, par le champ demarche_test du catalogue, l'explorateur. Consigne du 7 décembre 2026.",
+  "date": "2026-12-07",
+  "regles": [
+    "Ordre : tests_confirmes, puis vraies_demarches (décisions de l'éditeur, jamais réécrites automatiquement), puis protections, puis motifs.",
+    "Les motifs se lisent sur le titre, sans casse ; le mot « test » est toujours cherché entier (jamais dans « attestation », « contester », « testament »).",
+    "Niveau « certain » : écarté sans regarder les dossiers, sauf à partir de seuil_revue_dossiers dossiers : présenté un par un à l'éditeur, gardé tant qu'il n'est pas dans tests_confirmes.",
+    "Niveau « douteux » : jamais écarté seul ; présenté à l'éditeur.",
+    "Une protection (objet d'évaluation réel) l'emporte sur les motifs du mot « test » ; si le titre porte aussi un marqueur certain, le cas devient douteux."
+  ],
+  "seuil_revue_dossiers": 30,
+  "protections": [
+    {
+      "id": "objet_evaluation",
+      "motif": "\\btests?\\s+(?:d['’]\\s*|de\\s+(?:la\\s+|l['’]\\s*)?|des\\s+|du\\s+|sur\\s+l['’]\\s*)?(?:aptitude|sauvetage|natation|niveau|positionnement|s[ée]lection|connaissances?|langues?|fran[cç]ais|psychotechniques?|entr[ée]es?|d[ée]pistage|antig[ée]niques?|pcr|s[ée]rologiques?|exigences|[ée]cole|parcours|offre)",
+      "contexte": "« test » suivi d'un objet d'évaluation réel : test d'aptitude, de sauvetage, de natation, de niveau, de positionnement, de sélection, de connaissance(s), de langue, de français, psychotechnique, d'entrée, de dépistage, antigénique, PCR, sérologique, Tests d'Exigences Préalables, test de l'école (de natation), test du parcours (professionnel adapté), test sur l'offre",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "precede_inscription",
+      "motif": "\\b(?:inscriptions?|candidatures?|sessions?|[ée]preuves?|acc[èe]s|r[ée]sultats?|laboratoires?|utilisation|passage|convocation)\\s+(?:(?:au|aux|à|a|de|des|du|d['’]|pour|et)\\s*)?(?:(?:la|les|le|l['’])\\s*)?tests?\\b",
+      "contexte": "« test » précédé de : inscription, candidature, session, épreuve, accès, résultats, laboratoires, utilisation, passage, convocation (« Inscription au test de natation », « accès aux tests ABC Pix », « résultats de test »)",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "identification_de_test",
+      "motif": "identification\\s+[ée]lectronique\\s+de\\s+test",
+      "contexte": "« moyens d'identification électronique de test » (F414, vraie démarche)",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "essai_clinique",
+      "motif": "\\bessais?\\s+cliniques?|art\\s+et\\s+l['’]\\s*essai",
+      "contexte": "« essai clinique », « l'Art et l'Essai »",
+      "source": "regle",
+      "date": "2026-12-07"
+    }
+  ],
+  "motifs": [
+    {
+      "id": "mot_tete",
+      "niveau": "certain",
+      "motif": "^[\\W_]*tests?\\b",
+      "contexte": "« test » en tête de titre (« TEST - », « Test : », « [TEST] », « ** TEST ** »), hors objet d'évaluation",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "mot_fin",
+      "niveau": "certain",
+      "motif": "[-–—_:(\\[/|]\\s*tests?\\s*\\d*\\s*[)\\]]?\\s*$",
+      "contexte": "« test » en fin de titre isolé par un séparateur (« - test », « : test », « _TEST », « (test) », « - test 3 ») ; pas « résultats de test »",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "mot_crochets",
+      "niveau": "certain",
+      "motif": "[\\[(][^\\])]*\\btests?\\b[^\\])]*[\\])]",
+      "contexte": "« test » dans un marqueur entre crochets ou parenthèses (« (version test) », « [PHASE DE TEST] », « (prod test) », « (Demande fictive pour TEST) »)",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "mot_code",
+      "niveau": "certain",
+      "motif": "^(?-i:[A-Z0-9][A-Z0-9_]+)(?:[\\s\\-_./]+(?-i:[A-Z0-9][A-Z0-9_]+)){0,3}[\\s\\-_]+tests?\\b",
+      "contexte": "code de service en capitales suivi de « TEST » (« 01 TEST PP DTPP SG DSI », « DGEFP-Test _ », « PREF91 TEST », « ARS NA - TEST »)",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "mot_expression",
+      "niveau": "certain",
+      "motif": "\\b(?:formulaires?|d[ée]marches?|proc[ée]dures?|dossiers?|versions?|phase|jeu)\\s+(?:de\\s+|pour\\s+(?:le\\s+)?)?tests?\\b|\\bmod[èe]le\\s+tests?\\b|\\bdemande\\s+(?:fictive\\s+pour\\s+)?tests?\\b|\\b(?:nouveau|nouvelle|premi[èe]re)\\s+(?:proc[ée]dure\\s+)?tests?\\b",
+      "contexte": "« formulaire de test », « démarche (de) test », « procédure (pour) test », « version (de) test », « jeu de test », « demande test », « modèle test », « nouveau test » ; pas « démarche en test » ni « demande de test »",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "qualif_crochets_mots",
+      "niveau": "certain",
+      "motif": "^\\s*[\\[(]\\s*qualif(?:ication)?\\s+[^\\])\\s][^\\])]*[\\])]",
+      "contexte": "« [Qualif …] » en tête, crochets ou parenthèses contenant d'autres mots (« [Qualif sept 2026] », « [QUALIF NOV 2026] », « [Qualif MEP collision] »)",
+      "source": "regle",
+      "date": "2026-12-07",
+      "revue_au_dela_du_seuil": false,
+      "decision": "éditeur, 6 décembre 2026 : « [Qualif …] » toujours écarté, quel que soit le nombre de dossiers (DN-155071, 116 ; DN-161735, 16)"
+    },
+    {
+      "id": "qualif",
+      "niveau": "certain",
+      "motif": "[\\[(]\\s*qualif|\\bqualif\\b|qualification\\s+mep",
+      "contexte": "« [Qualif] », « qualif », « qualification MEP » ; jamais « qualification » seul",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "preprod",
+      "niveau": "certain",
+      "motif": "pr[ée][- ]?prod",
+      "contexte": "« préprod », « [PREPROD] », « - preprod »",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "staging",
+      "niveau": "certain",
+      "motif": "\\bstaging\\b",
+      "contexte": "« [STAGING] »",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "bac_a_sable",
+      "niveau": "certain",
+      "motif": "bac\\s+[àa]\\s+sable",
+      "contexte": "« bac à sable »",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "brouillon",
+      "niveau": "certain",
+      "motif": "\\bbrouillon\\b",
+      "contexte": "« brouillon »",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "demo",
+      "niveau": "certain",
+      "motif": "\\bd[ée]mo\\b",
+      "contexte": "« démo », « [DEMO 2024] », « (test pour démo) »",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "demonstration",
+      "niveau": "certain",
+      "motif": "\\b(?:version|d[ée]marche|module)\\s+(?:de\\s+)?d[ée]monstration|\\bd[ée]monstration\\s+(?:module|d[ée]marches)",
+      "contexte": "« version démonstration », « démarche démonstration », « démonstration module » ; pas « stand - démonstration »",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "fictif",
+      "niveau": "certain",
+      "motif": "\\bficti(?:f|ve)s?\\b|\\bfactices?\\b",
+      "contexte": "« demande fictive », « formulaire fictif », « factice »",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "recette",
+      "niveau": "certain",
+      "motif": "^[\\W_]*recette\\b|[\\[(][^\\])]*\\brecette\\b",
+      "contexte": "« recette » en tête ou entre crochets (« Recette HC … », « [Qualif recette DILA] ») ; pas « demande de recette (facture client) »",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "dev",
+      "niveau": "certain",
+      "motif": "[\\[(]\\s*dev\\s*[\\])]",
+      "contexte": "« [DEV] », « (DEV) »",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "essai_tete",
+      "niveau": "certain",
+      "motif": "^[\\W_]*essai\\b",
+      "contexte": "« essai » en tête de titre (« ESSAI », « ESSAI 3 », « Essai - … »)",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "toto",
+      "niveau": "certain",
+      "motif": "\\btoto\\b",
+      "contexte": "« toto »",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "mot_ailleurs",
+      "niveau": "douteux",
+      "motif": "\\btests?\\b",
+      "contexte": "le mot « test » ailleurs dans le titre, sans contexte",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "essai_ailleurs",
+      "niveau": "douteux",
+      "motif": "\\bessais?\\b",
+      "contexte": "« essai » ailleurs qu'en tête",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "recette_ailleurs",
+      "niveau": "douteux",
+      "motif": "\\brecette\\b",
+      "contexte": "« recette » hors marqueur",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "demonstration_ailleurs",
+      "niveau": "douteux",
+      "motif": "\\bd[ée]monstration\\b",
+      "contexte": "« démonstration » hors contexte",
+      "source": "regle",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "clone",
+      "niveau": "douteux",
+      "motif": "\\bclone\\b",
+      "contexte": "« clone » (les clones de production du CD92 sont de vraies démarches)",
+      "source": "regle",
+      "date": "2026-12-07"
+    }
+  ],
+  "tests_confirmes": [
+    {
+      "id": "DN-12280",
+      "dossiers": 10,
+      "decision": "liste 2 (douteuse en attente) : test",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-159164",
+      "dossiers": 1,
+      "decision": "liste 2 (douteuse en attente) : test",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-150482",
+      "dossiers": 8,
+      "decision": "liste 2 (douteuse en attente) : test ; le formulaire de production est DN-145461 (523 dossiers)",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-6729",
+      "dossiers": 110,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-14239",
+      "dossiers": 44,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-26727",
+      "dossiers": 49,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-26793",
+      "dossiers": 42,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-26794",
+      "dossiers": 113,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-56392",
+      "dossiers": 68,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-60459",
+      "dossiers": 41,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-62618",
+      "dossiers": 107,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-72334",
+      "dossiers": 190,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-73457",
+      "dossiers": 74,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-80500",
+      "dossiers": 68,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-80503",
+      "dossiers": 96,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-80505",
+      "dossiers": 134,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-84768",
+      "dossiers": 79,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-85405",
+      "dossiers": 167,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-95651",
+      "dossiers": 41,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-97035",
+      "dossiers": 36,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-100314",
+      "dossiers": 41,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-103363",
+      "dossiers": 86,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-108743",
+      "dossiers": 49,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-111545",
+      "dossiers": 121,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-114120",
+      "dossiers": 60,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-122296",
+      "dossiers": 47,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-129267",
+      "dossiers": 65,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-138382",
+      "dossiers": 52,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-139174",
+      "dossiers": 211,
+      "decision": "liste 4 (test certain, 30 dossiers ou plus) : test confirmé",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-1349",
+      "dossiers": 2,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-1568",
+      "dossiers": 6,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-2033",
+      "dossiers": 3,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-2035",
+      "dossiers": 1,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-2380",
+      "dossiers": 3,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-2935",
+      "dossiers": 1,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-3022",
+      "dossiers": 2,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-5509",
+      "dossiers": 1,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-6518",
+      "dossiers": 6,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-6581",
+      "dossiers": 4,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-8464",
+      "dossiers": 1,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-11977",
+      "dossiers": 10,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-16595",
+      "dossiers": 4,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-43377",
+      "dossiers": 1,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-96955",
+      "dossiers": 2,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-131016",
+      "dossiers": 117,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-139736",
+      "dossiers": 17,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-142961",
+      "dossiers": 12,
+      "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
+      "source": "editeur",
+      "date": "2026-12-07"
+    }
+  ],
+  "vraies_demarches": [
+    {
+      "id": "DN-143834",
+      "dossiers": 3,
+      "decision": "liste 2 : « Essai » nom de lieu, à garder",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-154862",
+      "dossiers": 1,
+      "decision": "liste 3 (protégée en attente) : vraie démarche",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-139209",
+      "dossiers": 6,
+      "decision": "liste 3 (protégée en attente) : vraie démarche",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-162165",
+      "dossiers": 2,
+      "decision": "liste 3 (protégée en attente) : vraie démarche",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-32380",
+      "dossiers": 218,
+      "decision": "liste 5 (protégée publiée) : vraie démarche",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-62817",
+      "dossiers": 2376,
+      "decision": "liste 5 (protégée publiée) : vraie démarche",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-75086",
+      "dossiers": 31,
+      "decision": "liste 5 (protégée publiée) : vraie démarche",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-88264",
+      "dossiers": 96,
+      "decision": "liste 5 (protégée publiée) : vraie démarche",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-145429",
+      "dossiers": 77,
+      "decision": "liste 5 (protégée publiée) : vraie démarche",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-21011",
+      "dossiers": 5,
+      "decision": "liste 5 : « ESSAI » lieu (Manigod), à garder",
+      "source": "editeur",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "DN-111342",
+      "dossiers": 23,
+      "decision": "liste 6 : « Commission fictive », vraie démarche",
+      "source": "editeur",
+      "date": "2026-12-07"
+    }
+  ]
+}

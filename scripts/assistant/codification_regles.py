@@ -29,6 +29,12 @@ produit les mêmes champs pour les démarches enrichies, reprises telles quelles
 (ou sortie du catalogue) est retirée du fichier ; jamais une démarche enrichie. Idempotent : sur le même export, un champ
 qui ne change pas garde sa date, et le fichier reste identique. Lu par build_index.py en secours seulement.
 
+Démarches de test (consigne du 7 décembre 2026) : une démarche en attente que reconnaît est_demarche_test
+(scripts/assistant/demarches_test.py, définition dans donnees/assistant/demarches_test.json) sort de la codification. Son
+entrée ne porte plus que demarche_test (true) et test_motif (motif reconnu), source « regle », ou « editeur » si l'éditeur l'a
+confirmée dans tests_confirmes ; tout autre champ, jugé compris, en est retiré. Elle n'est pas comptée parmi les démarches
+sans public codé ; la ligne « ALERTE : N démarches nouvelles détectées comme tests » les liste pour le rapport de maj.py.
+
 Le public (categorie) est codé par les règles de codification_regles_public.json quand elles s'appliquent, sinon jugé par
 lots (codification_jugement.py). Non codés (restent « en attente ») : evenement, typologie, niveaux, durées, gains,
 categories_detail, opportunités. codification_catalogue.py reporte ensuite le fichier dans le catalogue.
@@ -38,10 +44,13 @@ from collections import Counter
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from demarches_test import est_demarche_test
 SORTIE = RACINE / "donnees" / "assistant" / "codification_nouvelles.json"
 CHAMPS_REGLE = ["nb_champs", "nb_pj", "nb_infos_api_isable", "nb_pj_api_isable", "loc_siege_redondante", "a_siret", "a_rna",
                 "for_individual", "region", "fiches_dila", "cerfa_numeros", "essentielle", "ministere"]
 CHAMPS_JUGES = ["categorie", "evenement"]
+CHAMPS_TEST = ["demarche_test", "test_motif"]
 SOURCES = ("regle", "claude_code", "editeur")
 MINISTERE_SUPPORT_MIN = 3   # règle M1 : au moins 3 démarches enrichies du même organisme, toutes du même ministère
 
@@ -211,13 +220,42 @@ def public_par_regle(fiche, d, regles):
     return {"valeur": m[0]["categorie"], "regle": ", ".join(r["id"] for r in m)}
 
 
-def fusionner(ancien, calcule, en_attente, date):
-    """Nouveau contenu du fichier : champs « regle » remplacés (date gardée si la valeur ne change pas), champs jugés
-    (claude_code, editeur) gardés tels quels, démarches qui ne sont plus en attente retirées."""
+def douteuses_en_attente(attente):
+    """[(DN-n, verdict, motif)] des démarches en attente douteuses ou au-dessus du seuil (« revue ») que l'éditeur n'a pas
+    encore tranchées : présentées dans le rapport de maj.py, jamais écartées seules."""
+    out = []
+    for n, r in sorted(attente.items()):
+        v = est_demarche_test(r.get("titre"), r.get("organisme"), r.get("nb_dossiers"), r.get("etat"), n)
+        if v["verdict"] in ("douteux", "revue"): out.append((f"DN-{n}", v["verdict"], v["motif"]))
+    return out
+
+
+def tests_en_attente(attente):
+    """{DN-n: (motif, source)} des démarches en attente que reconnaît est_demarche_test (source « editeur » si l'éditeur
+    l'a confirmée, sinon « regle »)."""
     out = {}
-    for ident in sorted(set(ancien) | set(calcule), key=lambda i: int(i[3:])):
+    for n, r in attente.items():
+        v = est_demarche_test(r.get("titre"), r.get("organisme"), r.get("nb_dossiers"), r.get("etat"), n)
+        if v["test"]: out[f"DN-{n}"] = (v["motif"], "editeur" if v["motif"] == "editeur" else "regle")
+    return out
+
+
+def fusionner(ancien, calcule, en_attente, date, tests=None):
+    """Nouveau contenu du fichier : champs « regle » remplacés (date gardée si la valeur ne change pas), champs jugés
+    (claude_code, editeur) gardés tels quels, démarches qui ne sont plus en attente retirées. Une démarche de test (tests :
+    {ident: (motif, source)}) ne garde que demarche_test et test_motif ; tous ses autres champs sont retirés."""
+    out, tests = {}, tests or {}
+    for ident in sorted(set(ancien) | set(calcule) | set(tests), key=lambda i: int(i[3:])):
         if ident not in en_attente: continue
-        e = {k: v for k, v in (ancien.get(ident) or {}).items() if v.get("source") != "regle"}
+        a = ancien.get(ident) or {}
+        if ident in tests:
+            motif, src = tests[ident]
+            e = {}
+            for k, v in (("demarche_test", True), ("test_motif", motif)):
+                meme = a.get(k) and a[k].get("valeur") == v and a[k].get("source") == src
+                e[k] = {"valeur": v, "source": src, "date": a[k]["date"] if meme else date}
+            out[ident] = e; continue
+        e = {k: v for k, v in a.items() if v.get("source") != "regle" and k not in CHAMPS_TEST}
         for k, v in (calcule.get(ident) or {}).items():
             if v is None or k in e: continue
             trace = v if isinstance(v, dict) else {"valeur": v}   # {"valeur", "regle"} : règle du public tracée
@@ -277,8 +315,10 @@ def main():
             v["ministere"] = ministere_par_regle(attente[n], TM)
             calcule[f"DN-{n}"] = v
     ancien = json.loads(Path(a.sortie).read_text(encoding="utf-8")) if Path(a.sortie).exists() else {}
-    nouveau = fusionner(ancien, calcule, {f"DN-{n}" for n in attente}, date)
-    sans_public = [i for i in nouveau if "categorie" not in nouveau[i]]
+    tests = tests_en_attente(attente)
+    nouveau = fusionner(ancien, calcule, {f"DN-{n}" for n in attente}, date, tests)
+    sans_public = [i for i in nouveau if "categorie" not in nouveau[i] and i not in tests]
+    nouveaux_tests = sorted((i for i in tests if "demarche_test" not in (ancien.get(i) or {})), key=lambda i: int(i[3:]))
     par_source = Counter(e["categorie"]["source"] for e in nouveau.values() if "categorie" in e)
     print(f"Public : {len(RP)} règle(s) admise(s) ; codé par règle {par_source['regle']}, jugé {par_source['claude_code']}, "
           f"relu par l'éditeur {par_source['editeur']}.")
@@ -287,6 +327,20 @@ def main():
           f"{len(calcule)} codées ; ministère estimé (M1, {len(TM)} organismes) : {sum('ministere' in e for e in nouveau.values())}.")
     print(f"Champs par règle : {', '.join(CHAMPS_REGLE)} ; fiche service-public liée : {sum('fiches_dila' in e for e in nouveau.values())} ; "
           f"numéro CERFA : {sum('cerfa_numeros' in e for e in nouveau.values())}.")
+    print(f"Démarches de test : {len(tests)} en attente, hors codification ({sum(attente[int(i[3:])].get('nb_dossiers') or 0 for i in tests)} dossiers).")
+    if nouveaux_tests:
+        print(f"ALERTE : {len(nouveaux_tests)} démarches nouvelles détectées comme tests (écartées de la codification, du répertoire "
+              f"et des vues par défaut de l'explorateur ; à corriger dans donnees/assistant/demarches_test.json, vraies_demarches) :")
+        for i in nouveaux_tests:
+            r_ = attente[int(i[3:])]
+            print(f"  {i}\t{tests[i][0]}\t{r_.get('nb_dossiers') or 0} dossiers\t{(r_.get('titre') or '').strip()[:100]}\t{(r_.get('organisme') or '')[:60]}")
+    douteuses = douteuses_en_attente(attente)
+    if douteuses:
+        print(f"ALERTE : {len(douteuses)} démarches nouvelles douteuses (motif de test sans contexte sûr, ou test au-dessus du seuil "
+              f"de dossiers) : gardées et codifiées ; à trancher dans donnees/assistant/demarches_test.json (tests_confirmes ou vraies_demarches) :")
+        for i, verdict, motif in douteuses:
+            r_ = attente[int(i[3:])]
+            print(f"  {i}\t{verdict} ({motif})\t{r_.get('nb_dossiers') or 0} dossiers\t{(r_.get('titre') or '').strip()[:100]}\t{(r_.get('organisme') or '')[:60]}")
     if not a.a_sec:
         ecrire(a.sortie, nouveau)
         print(f"Écrit : {a.sortie} ({len(nouveau)} démarches){' — inchangé' if nouveau == ancien else ''}.")

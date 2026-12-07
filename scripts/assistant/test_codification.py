@@ -24,9 +24,9 @@ K6 garde-fous des règles du public : une règle sous 95 % (stock ou échantillo
    désaccord laissent la démarche au jugement.
 K7 donnees/assistant/codification_regles_public.json : chaque règle tient les garde-fous et se lit (condition, catégorie,
    précision, support) ; chaque public codé par règle cite une règle du fichier.
-K8 démarches de qualification (éditeur, 6 décembre 2026) : build_index.py écarte un titre qui commence par « [Qualif …] »
-   (marqueur entre crochets suivi d'autres mots) quel que soit son nombre de dossiers, garde « Qualification … » hors
-   crochets ; l'index publié n'en contient aucune.
+K8 démarches de qualification (éditeur, 6 décembre 2026) : la définition unique (est_demarche_test) écarte un titre qui
+   commence par « [Qualif …] » (marqueur entre crochets suivi d'autres mots) quel que soit son nombre de dossiers, garde
+   « Qualification … » hors crochets ; l'index publié n'en contient aucune.
 K9 catalogue (partie A, codification_catalogue.py) : chaque champ codé du fichier est dans app_demarches_*.json, même
    valeur, avec son marqueur `codification` (source, « regle M1 » pour le ministère estimé) ; aucune démarche enrichie
    n'a de marqueur ; aucune démarche en attente sans marqueur.
@@ -37,6 +37,20 @@ K11 codification_catalogue.py : une seconde passe ne change rien (idempotence) ;
 K13 règles E1 et M1, sur un catalogue construit : essentielle si l'Observatoire cite la démarche ; ministère estimé
    seulement pour une démarche en attente dont l'organisme a au moins 3 démarches enrichies, toutes du même ministère
    (jamais pour une démarche enrichie, jamais sous 3, jamais si l'organisme a deux ministères).
+K14 démarches de test, définition (consigne du 7 décembre 2026) : forme de donnees/assistant/demarches_test.json (motifs,
+   protections, seuil, décisions de l'éditeur sans recouvrement) ; est_demarche_test reconnaît les tests certains, laisse
+   les vraies démarches qui portent le mot (« test de connaissance du français », « test psychotechnique », « Testament »,
+   sauvetage aquatique, natation, F414…), garde au-dessus du seuil (revue), ne décide jamais seule sur un motif faible
+   (douteux), suit les décisions de l'éditeur.
+K15 démarches de test, marquage : les démarches en attente du fichier de codification marquées demarche_test sont exactement
+   celles que reconnaît est_demarche_test, sans autre champ ; dans le catalogue, demarche_test et test_motif sur elles
+   seulement (jamais sur une démarche enrichie), sans marqueur ni valeur codée ; fusionner et codification_catalogue.py, sur
+   des cas construits, retirent les champs (jugés compris), remettent l'état non codé et se défont si la démarche n'est
+   plus un test.
+K16 démarches de test, répertoire : build_index.py applique est_demarche_test et n'a plus de motifs propres ; l'index publié
+   ne contient aucune démarche de test.
+K17 démarches de test, explorateur : masquées par défaut (liste des démarches et vue générale), pastille « Tests », totaux
+   du corpus inchangés (37 119 démarches chargées).
 K12 explorateur : il connaît « personne_morale » (catégorie, ordre, couleur des trois thèmes) et repère les valeurs
    codifiées (marqueur, ministère estimé « regle M1 », démarche en attente).
 
@@ -57,10 +71,15 @@ ap.add_argument("--form", default=str(RACINE), help="dossier des app_demarches_*
 ap.add_argument("--catalogue-script", default=str(Path(__file__).with_name("codification_catalogue.py")))
 ap.add_argument("--explorer", default=str(RACINE / "explorer.html"))
 ap.add_argument("--compteur", default=str(RACINE / "compteur-roi.html"))
+ap.add_argument("--definition", default=str(D / "demarches_test.json"), help="définition des démarches de test")
+ap.add_argument("--module", default=str(Path(__file__).with_name("demarches_test.py")), help="est_demarche_test")
 A = ap.parse_args()
 spec = importlib.util.spec_from_file_location("codif_teste", A.script)
 R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
 echecs = []
+spec = importlib.util.spec_from_file_location("demarches_test_teste", A.module)
+DT = importlib.util.module_from_spec(spec); spec.loader.exec_module(DT)
+est = lambda titre, org=None, n=None, etat=None, ident=None: DT.est_demarche_test(titre, org, n, etat, ident, definition=A.definition)
 
 
 def verifie(nom, ok, detail=""):
@@ -72,7 +91,7 @@ CAT = {r["demarche"]: r for f in sorted(glob.glob(str(Path(A.form) / "app_demarc
 F = json.loads(Path(A.fichier).read_text(encoding="utf-8"))
 
 # K1 forme
-CONNUS = set(R.CHAMPS_REGLE) | set(R.CHAMPS_JUGES)
+CONNUS = set(R.CHAMPS_REGLE) | set(R.CHAMPS_JUGES) | set(R.CHAMPS_TEST)
 PERSO = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|\b0[1-9](?:[ .-]?\d{2}){4}\b")
 mal = []
 for i, e in F.items():
@@ -80,6 +99,9 @@ for i, e in F.items():
     r = CAT.get(int(i[3:]))
     if r is None: mal.append(f"{i} absente du catalogue")
     elif not r.get("enrichissement_en_attente"): mal.append(f"{i} est enrichie")
+    if "demarche_test" in e and (set(e) != set(R.CHAMPS_TEST) or e["demarche_test"].get("valeur") is not True
+                                 or not isinstance(e["test_motif"].get("valeur"), str) or e["demarche_test"].get("source") not in ("regle", "editeur")):
+        mal.append(f"{i} démarche de test : {sorted(e)}"); continue
     for k, v in e.items():
         if k not in CONNUS: mal.append(f"{i} champ inconnu {k}")
         if not isinstance(v, dict) or not ({"valeur", "source", "date"} <= set(v) <= {"valeur", "source", "date", "regle"}) \
@@ -188,20 +210,14 @@ for i, e in F.items():
     if c and c["source"] == "regle" and not set(x.strip() for x in c.get("regle", "").split(",")) <= ids: mal.append(f"{i} : règle {c.get('regle')} absente du fichier des règles")
 verifie(f"K7 codification_regles_public.json : chaque règle tient les garde-fous et se lit ; chaque public codé par règle cite une règle du fichier ({len(toutes)} règles)", not mal, " ; ".join(mal[:5]))
 
-# K8 démarches de qualification : la règle est relue dans build_index.py, l'index publié est vérifié
-m = re.search(r"^QUALIF_CROCHETS=.*$", BI, re.M)
-env = {"re": re}
-if m: exec(m.group(0), env)
-Q = env.get("QUALIF_CROCHETS")
+# K8 démarches de qualification : la définition unique est appliquée (build_index.py : vu par K16), l'index publié est vérifié
 ecartes = ["[Qualif sept 2026] Demande d'identifiant RNF", "[QUALIF NOV 2026] Modification d'un fonds de dotation (national)",
            "[ Qualif sept 2026] Création d'une fondation d'entreprise (national)", "[Qualif MEP collision] Création d'une fondation d'entreprise (national)",
            "(Qualification 2026) Création d'un fonds de dotation"]
-gardes = ["Qualification professionnelle des artisans", "Demande de qualification [Qualif sept 2026]", "Avis de vacance 2024-49 I - Chef d'agrès"]
-mal = ["QUALIF_CROCHETS absente de build_index.py"] if not Q else []
-if Q:
-    mal += [f"« {t} » gardé" for t in ecartes if not Q.match(t)] + [f"« {t} » écarté" for t in gardes if Q.match(t)]
-    if not re.search(r"^\s*if QUALIF_CROCHETS\.match\(titre or ''\):[^\n]*continue", BI, re.M): mal.append("QUALIF_CROCHETS non appliquée (ou sous condition)")
-    mal += [f"{x['id']} dans l'index : {x['t'][:60]}" for x in IX.values() if Q.match(x.get("t") or "")]
+gardes = ["Qualification professionnelle des artisans", "Demande de qualification d'un fournisseur de service pour FranceConnect", "Avis de vacance 2024-49 I - Chef d'agrès"]
+mal = [f"« {x} » (116 dossiers) gardé" for x in ecartes if not est(x, None, 116, "publiee")["test"]]
+mal += [f"« {x} » écarté" for x in gardes if est(x, None, 116, "publiee")["verdict"] != "non"]
+mal += [f"{x['id']} dans l'index : {x['t'][:60]}" for x in IX.values() if re.match(r"^\s*[\[(]\s*qualif", x.get("t") or "", re.I) and est(x["t"], x.get("o"), 116, "publiee")["test"]]
 verifie("K8 démarches de qualification : « [Qualif …] » écarté quel que soit le nombre de dossiers, aucune dans l'index", not mal, " ; ".join(mal[:5]))
 
 # K9 catalogue
@@ -216,7 +232,8 @@ for i, e in F.items():
     if (r.get("codification") or {}) != att: mal.append(f"{i} marqueur {r.get('codification')} au lieu de {att}")
     mal += [f"{i}.{k} = {r.get(k)!r} au lieu de {e[k]['valeur']!r}" for k in att if r.get(k) != e[k]["valeur"]]
 mal += [f"DN-{n} enrichie porte un marqueur" for n, r in CAT.items() if not r.get("enrichissement_en_attente") and "codification" in r]
-mal += [f"DN-{n} en attente sans marqueur" for n, r in CAT.items() if r.get("enrichissement_en_attente") and f"DN-{n}" in F and not r.get("codification")]
+mal += [f"DN-{n} en attente sans marqueur" for n, r in CAT.items() if r.get("enrichissement_en_attente") and f"DN-{n}" in F
+        and "demarche_test" not in F[f"DN-{n}"] and not r.get("codification")]
 verifie(f"K9 catalogue : champs codés reportés avec leur marqueur, aucune démarche enrichie marquée ({sum(1 for r in CAT.values() if r.get('codification'))} démarches)", not mal, " ; ".join(mal[:5]))
 
 # K10 totaux
@@ -283,6 +300,100 @@ if (R.ministere_par_regle({"organisme": "A", "enrichissement_en_attente": True},
 if R.ministere_par_regle({"organisme": "A"}, TM) is not None: mal.append("M1 : appliqué à une démarche enrichie")
 if R.ministere_par_regle({"organisme": "B", "enrichissement_en_attente": True}, TM) is not None: mal.append("M1 : organisme sous le support")
 verifie("K13 règles E1 (Observatoire) et M1 (ministère estimé : support 3, un seul ministère, jamais sur une enrichie)", not mal, " ; ".join(mal))
+
+# K14 démarches de test : définition (fichier et fonction)
+DEF = json.loads(Path(A.definition).read_text(encoding="utf-8"))
+mal = []
+ids = [m["id"] for m in DEF["motifs"] + DEF["protections"]]
+if len(ids) != len(set(ids)): mal.append("identifiants de motif en double")
+for m in DEF["motifs"] + DEF["protections"]:
+    if not {"id", "motif", "contexte", "source", "date"} <= set(m): mal.append(f"{m.get('id')} : champs {sorted(m)}")
+    try: re.compile(m["motif"])
+    except (re.error, KeyError) as x: mal.append(f"{m.get('id')} : motif illisible ({x})")
+mal += [f"{m['id']} : niveau {m.get('niveau')}" for m in DEF["motifs"] if m.get("niveau") not in ("certain", "douteux")]
+if not isinstance(DEF.get("seuil_revue_dossiers"), int) or DEF["seuil_revue_dossiers"] <= 0: mal.append("seuil de dossiers")
+for cle in ("tests_confirmes", "vraies_demarches"):
+    mal += [f"{cle} : {x}" for x in DEF[cle] if not re.fullmatch(r"DN-\d+", str(x.get("id"))) or x.get("source") != "editeur" or not x.get("date") or not x.get("decision")]
+deux = {x["id"] for x in DEF["tests_confirmes"]} & {x["id"] for x in DEF["vraies_demarches"]}
+if deux: mal.append(f"dans les deux listes : {sorted(deux)[:3]}")
+TESTS = ["TEST - Déclaration CENTRE des contrôles techniques", "TEST: formulaire de test de Démarches-simplifiées pour personne physique",
+         "Demande d'acte de naissance (Demande fictive pour TEST)", "01 TEST PP DTPP SG DSI", "DGEFP-Test _ Demande d'agrément",
+         "Saisine CST - Test", "[PREPROD] Modification d'une fondation d'entreprise (national)", "Démo demarches-simplfiees.fr Particulierv2",
+         "Label Diversité brouillon 1", "Acquisition d'un bien culturel - Musée de France (VERSION TEST)", "[STAGING] Calvados (14)",
+         "Demande de notification d'affectation_test", "Recette HC 20210427-FinalVersion1.1", "ESSAI ETABLISSEMENT 1", "[DEV] Modification d'un fonds de dotation"]
+VRAIES = ["Test de connaissance du français pour la naturalisation", "Test psychotechnique : rendez-vous", "Testament olographe : dépôt",
+          "Test de positionnement en langue", "Attestation de déplacement dérogatoire", "Contester une amende", "Inscription au test de l'école municipale de natation de Castanet-Tolosan 2026",
+          "TEST D'APTITUDE AU SAUVETAGE AQUATIQUE 2026/2027", "F414 - Commande de moyens d’identification électronique de test", "Essais cliniques RIPH2 et RIPH3", "Demande d'accès aux tests ABC Pix",
+          "Qualification professionnelle des artisans", "Formulaire pour les fabricants de masques grand public titulaires de résultats de test"]
+JAMAIS_SEULES = ["Formulaire de demande de recette (facture client) - ISAE-Supméca", "Journées nationales de la réparation - Stand - Démonstration au sein de la CMA IDF",
+                 "CD92 - Demande d'APA à domicile - clone de production (DATN)", "Hébergement Essai"]
+mal += [f"« {x} » non reconnu" for x in TESTS if not est(x, None, 3, "publiee")["test"]]
+mal += [f"« {x} » écarté ou douteux ({est(x, None, 3, 'publiee')['verdict']})" for x in VRAIES if est(x, None, 3, "publiee")["verdict"] not in ("non", "protegee")]
+mal += [f"« {x} » écarté sur un motif faible" for x in JAMAIS_SEULES if est(x, None, 3, "publiee")["test"]]
+v = est("TEST - Déclaration CENTRE des contrôles techniques", None, DEF["seuil_revue_dossiers"], "close")
+if v["test"] or v["verdict"] != "revue": mal.append(f"au seuil de dossiers : {v['verdict']} au lieu de revue")
+v = est("Appel à candidatures territorial de l'ARS TEST", None, 1, "publiee")
+if v["test"] or v["verdict"] != "douteux": mal.append(f"motif faible : {v['verdict']} au lieu de douteux")
+v = est("[Qualif] Test de positionnement", None, 1, "publiee")
+if v["test"] or v["verdict"] != "douteux": mal.append(f"protection et marqueur fort : {v['verdict']} au lieu de douteux")
+if DEF["tests_confirmes"]:
+    i = DEF["tests_confirmes"][0]["id"]
+    if not est("Demande ordinaire", None, 500, "publiee", i)["test"]: mal.append(f"{i} confirmé par l'éditeur non écarté")
+if DEF["vraies_demarches"]:
+    i = DEF["vraies_demarches"][0]["id"]
+    if est("TEST - Démarche", None, 1, "publiee", i)["test"]: mal.append(f"{i} gardée par l'éditeur écartée")
+verifie(f"K14 démarches de test, définition : {len(DEF['motifs'])} motifs, {len(DEF['protections'])} protections, seuil {DEF.get('seuil_revue_dossiers')} ; "
+        f"vraies démarches protégées (« test de connaissance du français », « Testament »…), douteux et revue jamais écartés seuls, décisions de l'éditeur", not mal, " ; ".join(mal[:5]))
+
+# K15 démarches de test : marquage dans le fichier et dans le catalogue
+mal = []
+attendus = {f"DN-{n}" for n, r in CAT.items() if r.get("enrichissement_en_attente") and est(r.get("titre"), r.get("organisme"), r.get("nb_dossiers"), r.get("etat"), n)["test"]}
+marques = {i for i, e in F.items() if "demarche_test" in e}
+mal += [f"{i} reconnue test, non marquée" for i in sorted(attendus - marques)[:3]] + [f"{i} marquée, non reconnue" for i in sorted(marques - attendus)[:3]]
+for n, r in CAT.items():
+    i = f"DN-{n}"
+    if "demarche_test" in r or "test_motif" in r:
+        if not r.get("enrichissement_en_attente"): mal.append(f"{i} enrichie marquée test"); continue
+        if i not in marques or r.get("demarche_test") is not True or r.get("test_motif") != F[i]["test_motif"]["valeur"]: mal.append(f"{i} marque du catalogue ≠ fichier")
+        if r.get("codification") or any(r.get(k) is not None for k in ("categorie", "nb_champs", "nb_pj", "region", "ministere", "essentielle")):
+            mal.append(f"{i} test encore codé")
+    elif i in marques: mal.append(f"{i} test non reporté dans le catalogue")
+rr = lambda v, s="regle", d="2026-11-01": {"valeur": v, "source": s, "date": d}
+anc = {"DN-5": {"categorie": rr("indetermine", "claude_code"), "nb_pj": rr(2)}}
+n1 = R.fusionner(anc, {"DN-5": {"nb_pj": 2}}, {"DN-5"}, "2026-12-07", {"DN-5": ("mot_tete", "regle")})
+if n1 != {"DN-5": {"demarche_test": rr(True, d="2026-12-07"), "test_motif": rr("mot_tete", d="2026-12-07")}}: mal.append(f"fusionner : {n1}")
+if R.fusionner(n1, {"DN-5": {"nb_pj": 2}}, {"DN-5"}, "2026-12-14", {"DN-5": ("mot_tete", "regle")}) != n1: mal.append("fusionner : seconde passe différente")
+if any(k in R.fusionner(n1, {"DN-5": {"nb_pj": 2}}, {"DN-5"}, "2026-12-14", {}).get("DN-5", {}) for k in R.CHAMPS_TEST): mal.append("fusionner : marque gardée hors test")
+ENR2 = {"demarche": 1, "titre": "TEST - enrichie", "categorie": "particulier"}
+ATT2 = {"demarche": 2, "enrichissement_en_attente": True, "categorie": "indetermine", "a_siret": 1, "for_individual": True, "nb_pj": 3,
+        "codification": {"categorie": "claude_code", "a_siret": "regle", "for_individual": "regle", "nb_pj": "regle"}}
+cat = [copy.deepcopy(ENR2), copy.deepcopy(ATT2)]
+c, err = C.appliquer(cat, {"DN-2": {"demarche_test": rr(True), "test_motif": rr("mot_tete")}})
+x = cat[1]
+if err or cat[0] != ENR2 or x.get("categorie") is not None or x.get("nb_pj") is not None or x.get("a_siret") != 1 or "for_individual" in x \
+        or "codification" in x or x.get("demarche_test") is not True or x.get("test_motif") != "mot_tete":
+    mal.append(f"codification_catalogue.py, test : {cat} {err}")
+C.appliquer(cat, {"DN-2": {"nb_pj": rr(3)}})
+if "demarche_test" in cat[1] or "test_motif" in cat[1] or cat[1].get("nb_pj") != 3: mal.append(f"codification_catalogue.py, plus un test : {cat[1]}")
+verifie(f"K15 démarches de test, marquage : fichier = est_demarche_test ({len(marques)} en attente), catalogue sans valeur codée, aucune enrichie marquée ; retrait et retour sur cas construits", not mal, " ; ".join(mal[:5]))
+
+# K16 démarches de test : répertoire
+mal = []
+if "from demarches_test import est_demarche_test" not in BI or not re.search(r"^\s*vt=est_demarche_test\(titre,org,nd,state,num\)", BI, re.M) \
+        or not re.search(r"^\s*if vt\['test'\]:[^\n]*continue", BI, re.M): mal.append("build_index.py n'applique pas est_demarche_test")
+for propre in ("QUALIF_CROCHETS", "RECETTE_DEBUT", r"\b(test|essai|brouillon)\b"):
+    if propre in BI: mal.append(f"motif propre à build_index.py : {propre}")
+mal += [f"{x['id']} dans l'index : {x['t'][:60]}" for x in IX.values() if est(x.get("t"), x.get("o"), x.get("n"), "publiee", x["id"])["test"]]
+verifie(f"K16 démarches de test, répertoire : build_index.py applique la définition unique, aucune démarche de test dans l'index ({len(IX)})", not mal, " ; ".join(mal[:5]))
+
+# K17 démarches de test : explorateur (lecture statique)
+mal = []
+if "const estTest = d => d.demarche_test === true;" not in X: mal.append("estTest absent")
+if "let rows = demBase().filter(" not in X: mal.append("liste des démarches sans masque des tests")
+if 'id="filter-tests"' not in X or "state.demFilterTests = !state.demFilterTests" not in X: mal.append("pastille « Tests » absente")
+if "if(estTest(d)) return false;" not in X: mal.append("vue générale sans masque des tests")
+if '${fmtInt(DEMARCHES.length)}</div><div class="l">démarches démarche numérique chargées (corpus complet)' not in X: mal.append("total du corpus modifié")
+verifie("K17 démarches de test, explorateur : masquées par défaut (liste, vue générale), pastille « Tests », total du corpus inchangé", not mal, " ; ".join(mal))
 
 print("Codification : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
 sys.exit(1 if echecs else 0)

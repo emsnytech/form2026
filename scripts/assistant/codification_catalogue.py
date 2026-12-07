@@ -15,6 +15,13 @@ démarche reçoit `codification: {champ: source}`, source « regle », « regle 
 « editeur ». L'explorateur s'en sert pour marquer une valeur codée ou estimée ; update_demarches_catalog.py ne touche
 jamais un champ qui y figure.
 
+Démarches de test (consigne du 7 décembre 2026) : une entrée qui porte demarche_test (codification_regles.py, définition
+unique de scripts/assistant/demarches_test.py) écrit demarche_test: true et test_motif dans la démarche, et la sort de la
+codification : les champs de son marqueur reviennent à l'état « non codé » d'une démarche en attente (null ; for_individual
+retiré ; a_siret et a_rna, calculés par update_demarches_catalog.py, gardés), le marqueur est retiré. Une démarche qui n'est
+plus un test perd demarche_test et test_motif, puis reçoit sa codification comme les autres. L'explorateur masque par défaut
+les démarches marquées.
+
 Garde-fous : aucune démarche enrichie n'est modifiée (comparaison champ par champ avant écriture : sinon abandon, rien
 d'écrit) ; une démarche du fichier absente du catalogue ou enrichie fait abandonner ; ordre, découpage et format des
 fichiers conservés (json.dump, ensure_ascii=False, sans indentation) ; un fichier n'est réécrit que s'il change.
@@ -31,6 +38,20 @@ CARTO = os.environ.get("FORM2026_CARTOGRAPHIE", str(Path.home() / "Documents/car
 CHAMPS_CATALOGUE = ["categorie", "a_siret", "a_rna", "for_individual", "loc_siege_redondante", "nb_champs", "nb_pj",
                     "nb_infos_api_isable", "nb_pj_api_isable", "region", "cerfa_numeros", "fiches_dila", "essentielle", "ministere"]
 MARQUEUR = "codification"
+CHAMPS_TEST = ["demarche_test", "test_motif"]
+GARDES_HORS_CODIFICATION = {"a_siret", "a_rna"}     # calculés chaque mois par update_demarches_catalog.py
+RETIRES_HORS_CODIFICATION = {"for_individual"}      # absent d'une démarche en attente non codée
+
+
+def decodifier(x):
+    """Ramène une démarche en attente à l'état « non codé » (démarche de test). Renvoie le nombre de champs remis."""
+    n = 0
+    for k in (x.pop(MARQUEUR, None) or {}):
+        if k in GARDES_HORS_CODIFICATION: continue
+        if k in RETIRES_HORS_CODIFICATION: x.pop(k, None)
+        else: x[k] = None
+        n += 1
+    return n
 
 
 def marque(champ, v):
@@ -48,6 +69,15 @@ def appliquer(cat, F):
         x = par_id.get(int(ident[3:]))
         if x is None: continue                       # dans une autre part
         if not x.get("enrichissement_en_attente"): err.append(f"{ident} est enrichie : jamais écrite"); continue
+        if e.get("demarche_test"):
+            c["champs_decodifies"] += decodifier(x)
+            avant_t = (x.get("demarche_test"), x.get("test_motif"))
+            x["demarche_test"] = True; x["test_motif"] = e["test_motif"]["valeur"]
+            c["modifiees"] += avant_t != (True, x["test_motif"]); c["tests"] += 1
+            continue
+        if any(k in x for k in CHAMPS_TEST):
+            for k in CHAMPS_TEST: x.pop(k, None)
+            c["modifiees"] += 1; c["tests_retires"] += 1
         m = {}
         for k in CHAMPS_CATALOGUE:
             v = e.get(k)
@@ -83,7 +113,7 @@ def main():
             print(f"ABANDON ({p}) : " + " ; ".join(err[:5]) + ". Aucun fichier écrit."); return 1
         if p in parts: vus |= {x["demarche"] for x in cat}; total += c
         nouveau = json.dumps(cat, ensure_ascii=False)
-        print(f"{p} : {c['demarches']} démarches codées, {c['modifiees']} valeur(s) changée(s)" + ("" if nouveau != brut else " — inchangé"))
+        print(f"{p} : {c['demarches']} démarches codées, {c['tests']} de test hors codification ({c['champs_decodifies']} champ(s) remis à l'état non codé), {c['modifiees']} valeur(s) changée(s)" + ("" if nouveau != brut else " — inchangé"))
         if nouveau != brut: ecrire.append((p, nouveau))
     absentes = sorted(i for i in F if int(i[3:]) not in vus)
     if absentes:
