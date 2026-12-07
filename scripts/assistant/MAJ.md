@@ -233,8 +233,8 @@ lu par `build_index.py` en secours (une démarche enrichie n'en lit jamais rien)
    codification du public (M dossiers) », sans blocage ; il ne lance pas le jugement.
 4. **Non codés** (restent « en attente ») : niveau, gains, typologie, durées, `categories_detail`, opportunités, moment de vie.
    Le mix du compteur reste celui des démarches enrichies.
-5. **Contrôles** : `test_codification.py` (K1 à K13 : forme et valeurs, règles, jamais d'écrasement, secours, garde-fous des
-   règles du public, qualification, catalogue et marqueur, totaux, report, explorateur, règles E1 et M1), `test_catalogue.py`
+5. **Contrôles** : `test_codification.py` (K1 à K17 : forme et valeurs, règles, jamais d'écrasement, secours, garde-fous des
+   règles du public, qualification, catalogue et marqueur, totaux, report, explorateur, règles E1 et M1, démarches de test), `test_catalogue.py`
    (C4, C5 : valeurs codifiées jamais effacées ni recalculées) et leurs cas faux dans `test_mutations.py`.
 6. **Report dans le catalogue** (`codification_catalogue.py --carto <carto>`, préparation de `maj.py`, après la codification) :
    champs codés écrits dans `app_demarches_0..3.json` et dans la copie de travail `<carto>/app/app_demarches.json`, démarches
@@ -243,6 +243,14 @@ lu par `build_index.py` en secours (une démarche enrichie n'en lit jamais rien)
    « relu », « nouv. »). Abandon si une démarche enrichie devait changer ; idempotent. `update_demarches_catalog.py` ne les
    efface ni ne les recalcule (`fusionner_export`, `codifiees_intactes`, `--corriger-siret-rna` qui saute un champ codifié).
    Ordre du mois : catalogue → règles → jugement et `verser` → report → `build_index`.
+7. **Démarches de test** (consigne du 7 décembre 2026) : définition unique `scripts/assistant/demarches_test.py`
+   (`est_demarche_test`), motifs, protections, seuil (30 dossiers) et décisions de l'éditeur (`tests_confirmes`,
+   `vraies_demarches`, jamais réécrites) dans `donnees/assistant/demarches_test.json`. Test certain sous le seuil ou confirmé :
+   écarté ; au-dessus du seuil ou douteux : gardé et présenté ; protégé (objet d'évaluation réel) : gardé. Une démarche en
+   attente reconnue test est marquée (`demarche_test`, `test_motif`) dans le fichier de codification puis le catalogue, sort de
+   la codification (champs remis à l'état non codé), du répertoire (`build_index.py`) et des vues par défaut de l'explorateur.
+   Aucune ligne n'est retirée du catalogue ; aucune démarche enrichie n'est marquée. Rapport de `maj.py` : alertes « N
+   démarches nouvelles détectées comme tests » et « N démarches nouvelles douteuses », avec leur liste. Contrôles K14 à K17.
 
 ## 3. Lien avec le skill `maj-demarches-form2026`
 

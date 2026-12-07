@@ -77,18 +77,12 @@ for l in open(UP+'/assistant/descriptions_publiees.jsonl'):
 # Portée d'une démarche en ligne (champ « po ») : « nat » (administration centrale ou opérateur national, hors services
 # territoriaux), « dep » (département de l'organisme, ou déduit de son nom ou du titre par departements.py), « inc » (locale,
 # département inconnu).
-# Démarches de recette : titre qui commence par un marqueur entre crochets ou parenthèses, ou suivi d'un tiret ([Qualif],
-# [Préprod], [Recette], [Test], [Démo], [Formation], [Copie], [Brouillon], « Recette - »…), ou qui contient le mot isolé
-# « préprod ». Jamais « recette », « qualification » ou « formation » hors de ces marqueurs. Une démarche de plus de 10
-# dossiers n'est pas écartée : elle est signalée (une vraie démarche peut porter un tel marqueur).
-# Exception (éditeur, 6 décembre 2026) : un titre qui commence par « [Qualif …] », marqueur entre crochets ou parenthèses suivi
-# d'autres mots (« [Qualif sept 2026] », « [QUALIF NOV 2026] », « [Qualif MEP collision] »), est toujours écarté, quel que soit
-# son nombre de dossiers (DN-155071, 116 dossiers ; DN-161735, 16 dossiers).
-QUALIF_CROCHETS=re.compile(r"^\s*[\[(]\s*qualif(?:ication)?\s+[^\])\s][^\])]*[\])]",re.I)
-_MARQ=r"(qualif|qualification|pr[ée][- ]?prod|recette|test|d[ée]mo|formation|copie|brouillon)"
-RECETTE_DEBUT=re.compile(r"^\s*(?:[\[(]\s*"+_MARQ+r"\s*[\])]|"+_MARQ+r"\s*[-–—]\s)",re.I)
-PREPROD=re.compile(r"(?<![\w])pr[ée][- ]?prod(?![\w])",re.I)
-norm_marqueur=lambda k: re.sub(r"[ée]","e",k.lower()).replace(" ","-").replace("pre-prod","preprod")
+# Démarches de test (consigne du 7 décembre 2026) : définition unique, scripts/assistant/demarches_test.py (est_demarche_test),
+# motifs, protections, seuil et décisions de l'éditeur dans donnees/assistant/demarches_test.json. Écartée : test certain sous
+# le seuil de dossiers, ou confirmée par l'éditeur. Gardée et signalée : test certain au-dessus du seuil, ou douteuse
+# (recettes_gardees du rapport). Les motifs propres à ce script (« test », « essai », « brouillon » partout dans le titre,
+# marqueurs de recette en tête) sont remplacés par cette définition.
+from demarches_test import est_demarche_test
 recettes=collections.defaultdict(list); recettes_gardees=[]
 recs=[]; skipped=collections.Counter(); portee=collections.Counter(); deduits=[]; formes=collections.Counter(); ecarts=[]
 # Communes de donnees/assistant/communes.json (dans le dépôt) : lieu nommé dans le titre d'une démarche d'organisme national.
@@ -106,13 +100,9 @@ for num,a in desc.items():
     fr=D.get(num,{})
     cat=fr.get('categorie') or secours(fr,num,'categorie') or ('particulier' if a[3] else 'personne_morale')
     if cat=='agent_public': skipped['agent_public']+=1; continue
-    if re.search(r'\b(test|essai|brouillon)\b',titre or '',re.I): skipped['test']+=1; continue
-    if QUALIF_CROCHETS.match(titre or ''): skipped['recette']+=1; recettes['qualif'].append({'id':'DN-%d'%num,'dossiers':nd or 0,'titre':titre}); continue
-    m=RECETTE_DEBUT.match(titre or ''); pp=PREPROD.search(titre or '')
-    if m or pp:
-        k=norm_marqueur((m.group(1) or m.group(2)) if m else pp.group(0))
-        if (nd or 0)>10: recettes_gardees.append({'id':'DN-%d'%num,'marqueur':k,'dossiers':nd,'titre':titre})
-        else: skipped['recette']+=1; recettes[k].append({'id':'DN-%d'%num,'dossiers':nd or 0,'titre':titre}); continue
+    vt=est_demarche_test(titre,org,nd,state,num)
+    if vt['test']: skipped['test']+=1; recettes[vt['motif']].append({'id':'DN-%d'%num,'dossiers':nd or 0,'titre':titre}); continue
+    if vt['verdict'] in ('revue','douteux'): recettes_gardees.append({'id':'DN-%d'%num,'marqueur':vt['motif'],'verdict':vt['verdict'],'dossiers':nd or 0,'titre':titre})
     ch=shards.get(str(num),[]); depuis_export=False
     if not ch and str(num) in CHAMPS_EXPORT:
         ch=[(t,lib,obl,None) for t,lib,obl in CHAMPS_EXPORT[str(num)]]; depuis_export=True; n_champs_export+=1
@@ -162,7 +152,7 @@ for num,a in desc.items():
     elif po=='dep' and dep_adresse: recs[-1]['dep_declare']=dep_adresse
     if titre_technique(titre): recs[-1]['tc']=1; techniques.append({'id':'DN-%d'%num,'n':nd or 0,'portee':po,'titre':titre,'code':titre_technique(titre)})
 print('DN',len(recs),dict(skipped),'; champs lus dans l\'export pour',n_champs_export,'démarches absentes du catalogue FORM')
-print('démarches de recette écartées :',{k:len(v) for k,v in recettes.items()},'; gardées et signalées (plus de 10 dossiers) :',len(recettes_gardees))
+print('démarches de test écartées (par motif) :',{k:len(v) for k,v in recettes.items()},'; gardées et signalées (au-dessus du seuil ou douteuses) :',len(recettes_gardees))
 print('portée des démarches en ligne :',dict(portee),'; départements déduits :',len(deduits),dict(formes),'; organisme et titre divergents :',len(ecarts))
 print('portées corrigées par l\'éditeur :',len(corr_appliquees),corr_appliquees)
 _absentes=sorted(set(CORRECTIONS)-set(corr_appliquees))

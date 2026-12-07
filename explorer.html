@@ -751,7 +751,21 @@
     const t = champ==='categorie' && s==='regle' ? "Public codé par une règle (au moins 95 % de justesse mesurée sur les démarches enrichies)" : (CODIF_TITRE[s] || s);
     return `<sup class="codif${estime?' estime':''}" title="${escapeHtml(t)}">${estime ? 'estimé' : (s==='editeur' ? 'relu' : 'codé')}</sup>`;
   }
+  // Démarches de test (consigne du 7 décembre 2026) : marquées demarche_test par codification_catalogue.py, d'après la
+  // définition unique (scripts/assistant/demarches_test.py, donnees/assistant/demarches_test.json). Masquées par défaut dans la
+  // liste des démarches et la vue générale ; la pastille « Tests (N) » les affiche seules. Les totaux du corpus (37 119) les
+  // comptent : le catalogue reproduit celui de la plateforme.
+  const estTest = d => d.demarche_test === true;
+  let _demBaseCache = null;
+  function demBase(){
+    if(!_demBaseCache || _demBaseCache.n !== DEMARCHES.length){
+      _demBaseCache = {n: DEMARCHES.length, sans: DEMARCHES.filter(d=>!estTest(d)), tests: DEMARCHES.filter(estTest)};
+    }
+    return state.demFilterTests ? _demBaseCache.tests : _demBaseCache.sans;
+  }
+  function nTests(){ demBase(); return _demBaseCache.tests.length; }
   function attenteMarker(d){
+    if(estTest(d)) return `<sup class="codif attente" title="Démarche de test (motif : ${escapeHtml(d.test_motif||'')}), hors codification ; masquée par défaut.">test</sup>`;
     return d.enrichissement_en_attente ? `<sup class="codif attente" title="Démarche nouvelle : enrichissement en attente (niveau, typologie, durées et gains non calculés). Champs codifiés repérés « codé », « estimé » ou « relu ».">nouv.</sup>` : '';
   }
 
@@ -859,6 +873,7 @@
     dilaExpanded: null,
     dilaFilterEssentielle: false,
     demFilterEssentielle: false,
+    demFilterTests: false,
     essQuery: '',
     essSort: {key:'nom', dir:1},
     toutesQuery: '',
@@ -1054,6 +1069,7 @@
         <div class="cover-section">
           <h3><span class="dot" style="background:var(--cat-particulier)"></span>Classification par public cible</h3>
           <p>Chaque démarche est classée en 8 catégories (particulier, entreprise, association, collectivité, agent public, personne morale, mixte, indéterminé) à partir de son <b>titre</b> et de son <b>organisme éditeur</b>. « Personne morale » (groupe professionnel sans précision) ne sert qu'aux démarches nouvelles, en attente d'enrichissement, dont le public est codé par règle ou jugé (repère « codé », « estimé » ou « relu ») — jamais du champ <span class="mono">forIndividual</span> de la source, inexploitable (le SIRET s'y répartit à parts égales des deux côtés).</p>
+          <p><b>Démarches de test.</b> Les démarches créées pour essayer la plateforme (« TEST - … », « [Qualif …] », « [PREPROD] », démo, brouillon…) sont repérées par une définition unique : un motif <b>et</b> un contexte qui dit « démarche d'essai » (marqueur en tête, entre crochets, séparé en fin de titre), jamais le mot « test » seul ; les vraies démarches qui portent le mot (« test d'aptitude au sauvetage aquatique », « inscription au test de natation ») sont protégées, et au-delà de 30 dossiers un cas n'est écarté que sur décision de l'éditeur. Les démarches nouvelles reconnues comme tests ne sont pas codifiées, sortent du répertoire « Où faire sa démarche ? » et sont <b>masquées par défaut</b> dans la liste des démarches et la vue générale ; la pastille « 🧪 Tests » les affiche seules. Elles restent dans le catalogue et dans les totaux du corpus, qui reproduisent ceux de la plateforme.</p>
           <p>Classification faite par lots via un modèle de langage (Claude Haiku), avec une nomenclature figée à l'avance. Le prompt a été corrigé après un contrôle croisé sur 86 démarches liées à une fiche DILA : l'accord est passé de 73% à 91% sur les démarches « Particuliers » et de 69% à 78% sur les démarches « Professionnels ».</p>
           <p>Deuxième passe sur les démarches restées « indéterminé » après la première classification : mêmes lots, même modèle, mais avec deux signaux techniques supplémentaires en plus du titre — présence d'un champ natif SIRET ou RNA dans le formulaire — et une septième catégorie « mixte » (avec le détail des publics concernés) pour les démarches réellement ouvertes à plusieurs types de déposants (ex. subvention association/collectivité), plutôt que de forcer un choix unique. Sur 3 395 démarches indéterminées, cette passe en a reclassé 2 100 (1 123 en « mixte », le reste réparti entre les 5 catégories simples) ; 1 295 restent indéterminées — formulaires de contact génériques, démarches de test, titres trop vagues même avec ces signaux.</p>
         </div>
@@ -1153,6 +1169,7 @@
   function demarchesMatchingOverviewFilter(dim){
     // demarches passing every active overview filter EXCEPT `dim`
     return DEMARCHES.filter(d=>{
+      if(estTest(d)) return false;   // démarches de test masquées (consigne du 7 décembre 2026)
       if(dim!=='categorie' && state.ovCategorie && d.categorie!==state.ovCategorie) return false;
       if(dim!=='organisme' && state.ovOrganisme && (d.type_organisme||'N/A')!==state.ovOrganisme) return false;
       if(dim!=='pj' && state.ovPj){
@@ -1352,7 +1369,7 @@
   }
 
   function getFilteredDemarches(){
-    let rows = DEMARCHES.filter(d=>{
+    let rows = demBase().filter(d=>{
       if(state.demExtra && !state.demExtra.ids.has(d.demarche)) return false;
       if(state.demFilterCat!=='all' && d.categorie!==state.demFilterCat) return false;
       if(state.demFilterEtat!=='all' && d.etat!==state.demFilterEtat) return false;
@@ -1385,8 +1402,8 @@
     const msScroll = prevPanel ? prevPanel.scrollTop : 0;
 
     const rows = getFilteredDemarches();
-    const catCounts = {}; DEMARCHES.forEach(d=>{catCounts[d.categorie]=(catCounts[d.categorie]||0)+1;});
-    const etatCounts = {}; DEMARCHES.forEach(d=>{etatCounts[d.etat]=(etatCounts[d.etat]||0)+1;});
+    const catCounts = {}; demBase().forEach(d=>{catCounts[d.categorie]=(catCounts[d.categorie]||0)+1;});
+    const etatCounts = {}; demBase().forEach(d=>{etatCounts[d.etat]=(etatCounts[d.etat]||0)+1;});
     const ETAT_LABEL = {publiee:'Publiée', close:'Close'};
 
     const pageSize = state.demPageSize==='all' ? rows.length : state.demPageSize;
@@ -1402,13 +1419,13 @@
         <button class="chip active" id="dem-extra-clear">Sélection active : ${escapeHtml(state.demExtra.label)} ✕</button>
       </div>` : ''}
       <div class="controls" id="dem-controls">
-        <button class="chip ${state.demFilterCat==='all'?'active':''}" data-cat="all">Toutes (${DEMARCHES.length})</button>
+        <button class="chip ${state.demFilterCat==='all'?'active':''}" data-cat="all">Toutes (${demBase().length})</button>
         ${CAT_ORDER.map(k=>`<button class="chip ${state.demFilterCat===k?'active':''}" data-cat="${k}"><span class="dot" style="background:var(--cat-${k})"></span>${CATS[k].label} <span class="num">(${catCounts[k]||0})</span></button>`).join('')}
         <input class="search" id="dem-search" type="search" placeholder="Chercher un titre, un n° CERFA, un descriptif…" value="${escapeHtml(state.demQuery)}">
       </div>
       <div class="controls" id="dem-etat-controls" style="margin-top:-6px">
         <span class="tab-group-label" style="align-self:center">État</span>
-        <button class="chip ${state.demFilterEtat==='all'?'active':''}" data-etat="all">Toutes (${DEMARCHES.length})</button>
+        <button class="chip ${state.demFilterEtat==='all'?'active':''}" data-etat="all">Toutes (${demBase().length})</button>
         ${Object.keys(ETAT_LABEL).map(k=>`<button class="chip ${state.demFilterEtat===k?'active':''}" data-etat="${k}">${ETAT_LABEL[k]} <span class="num">(${etatCounts[k]||0})</span></button>`).join('')}
       </div>
       <div class="controls" id="dem-filters" style="margin-top:-6px">
@@ -1420,8 +1437,8 @@
               <button type="button" data-msaction="none">Tout décocher</button>
             </div>
             ${distinctSorted('ministere','Non identifié').map(v=>{
-              const n = DEMARCHES.filter(d=>(d.ministere||'Non identifié')===v).length;
-              const ne = DEMARCHES.filter(d=>(d.ministere||'Non identifié')===v && d.codification && d.codification.ministere).length;
+              const n = demBase().filter(d=>(d.ministere||'Non identifié')===v).length;
+              const ne = demBase().filter(d=>(d.ministere||'Non identifié')===v && d.codification && d.codification.ministere).length;
               const checked = state.demFilterMinistere.includes(v);
               return `<label class="ms-option"><input type="checkbox" value="${escapeHtml(v)}" ${checked?'checked':''}><span>${escapeHtml(v)}</span><span class="num ms-count"${ne?` title="dont ${ne} démarche(s) nouvelle(s) au ministère estimé (organisme dont toutes les démarches enrichies ont ce ministère)"`:''}>${n}${ne?` · dont ${ne} estimé${ne>1?'s':''}`:''}</span></label>`;
             }).join('')}
@@ -1435,13 +1452,14 @@
           <option value="all">Département : tous</option>
           ${distinctSorted('departement','Non renseigné').map(v=>`<option value="${escapeHtml(v)}" ${state.demFilterDept===v?'selected':''}>${escapeHtml(v)}</option>`).join('')}
         </select>
-        <button class="chip ${state.demFilterLocRedondante?'active':''}" id="filter-loc-redondante" title="Démarches avec un Siret ET une adresse/commune/département de siège social redemandée séparément">⚠️ Localisation redondante (${DEMARCHES.filter(d=>d.loc_siege_redondante).length})</button>
-        <button class="chip ${state.demFilterEssentielle?'active':''}" id="filter-essentielle" title="Démarche suivie par l'Observatoire DINUM des démarches essentielles"><span class="dot" style="background:var(--tab-essentielles)"></span>Démarche essentielle (${DEMARCHES.filter(d=>d.essentielle).length})</button>
-        ${(state.demFilterMinistere.length||state.demFilterRegion!=='all'||state.demFilterDept!=='all'||state.demFilterLocRedondante||state.demFilterEssentielle) ? `<button class="chip" id="filter-reset">Réinitialiser les filtres géo/ministère</button>` : ''}
+        <button class="chip ${state.demFilterLocRedondante?'active':''}" id="filter-loc-redondante" title="Démarches avec un Siret ET une adresse/commune/département de siège social redemandée séparément">⚠️ Localisation redondante (${demBase().filter(d=>d.loc_siege_redondante).length})</button>
+        <button class="chip ${state.demFilterEssentielle?'active':''}" id="filter-essentielle" title="Démarche suivie par l'Observatoire DINUM des démarches essentielles"><span class="dot" style="background:var(--tab-essentielles)"></span>Démarche essentielle (${demBase().filter(d=>d.essentielle).length})</button>
+        <button class="chip ${state.demFilterTests?'active':''}" id="filter-tests" title="Démarches de test (« TEST - … », « [Qualif …] », démo, préprod…), masquées par défaut ; ce filtre les affiche seules. Définition : donnees/assistant/demarches_test.json">🧪 Tests (${nTests()})</button>
+        ${(state.demFilterMinistere.length||state.demFilterRegion!=='all'||state.demFilterDept!=='all'||state.demFilterLocRedondante||state.demFilterEssentielle||state.demFilterTests) ? `<button class="chip" id="filter-reset">Réinitialiser les filtres géo/ministère</button>` : ''}
       </div>
       ${state.demFilterMinistere.length ? `<p class="count-note" style="margin-top:-8px">Ministères retenus : ${state.demFilterMinistere.map(escapeHtml).join(' · ')}</p>` : ''}
       <div class="controls" id="dem-pager-top" style="justify-content:space-between;align-items:center">
-        <p class="count-note" style="margin:0">${rows.length} démarche${rows.length>1?'s':''} affichée${rows.length>1?'s':''} sur ${DEMARCHES.length} — cliquez une ligne pour ouvrir la fiche</p>
+        <p class="count-note" style="margin:0">${rows.length} démarche${rows.length>1?'s':''} affichée${rows.length>1?'s':''} sur ${demBase().length}${state.demFilterTests ? ' démarches de test' : (nTests() ? ` (${nTests()} démarches de test masquées)` : '')} — cliquez une ligne pour ouvrir la fiche</p>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
           <span style="font-size:.8rem;color:var(--muted)">Par page :</span>
           ${[20,50,100].map(n=>`<button class="chip ${state.demPageSize===n?'active':''}" data-pagesize="${n}">${n}</button>`).join('')}
@@ -1522,12 +1540,15 @@
     content.querySelector('#filter-loc-redondante').addEventListener('click', ()=>{
       state.demFilterLocRedondante = !state.demFilterLocRedondante; state.demPage=1; renderDemarches();
     });
+    content.querySelector('#filter-tests').addEventListener('click', ()=>{
+      state.demFilterTests = !state.demFilterTests; state.demFilterCat='all'; state.demPage=1; renderDemarches();
+    });
     content.querySelector('#filter-essentielle').addEventListener('click', ()=>{
       state.demFilterEssentielle = !state.demFilterEssentielle; state.demPage=1; renderDemarches();
     });
     const resetBtn = content.querySelector('#filter-reset');
     if(resetBtn) resetBtn.addEventListener('click', ()=>{
-      state.demFilterMinistere=[]; state.demFilterRegion='all'; state.demFilterDept='all'; state.demFilterLocRedondante=false; state.demFilterEssentielle=false; state.demPage=1; renderDemarches();
+      state.demFilterMinistere=[]; state.demFilterRegion='all'; state.demFilterDept='all'; state.demFilterLocRedondante=false; state.demFilterEssentielle=false; state.demFilterTests=false; state.demPage=1; renderDemarches();
     });
     content.querySelectorAll('thead th[data-key]').forEach(th=>{
       th.addEventListener('click', ()=>{
@@ -3364,6 +3385,7 @@
       <div class="fiche-grid">
         <div class="infoblock">
           <div class="kv"><span class="k">Statut</span><span class="v">${d.etat ? `<span class="badge" style="background:${(ETAT_STYLE[d.etat]||{}).soft};color:${(ETAT_STYLE[d.etat]||{}).color}">${(ETAT_STYLE[d.etat]||{}).label||escapeHtml(d.etat)}</span>` : '—'}</span></div>
+          ${estTest(d) ? `<div class="kv"><span class="k">Démarche de test</span><span class="v">Oui (motif : ${escapeHtml(d.test_motif||'')}) : hors codification, hors répertoire, masquée par défaut dans l'explorateur</span></div>` : ''}
           ${d.enrichissement_en_attente ? `<div class="kv"><span class="k">Enrichissement</span><span class="v">En attente : niveau, typologie, durées et gains non calculés${d.codification ? ` ; ${Object.keys(d.codification).length} champs codifiés (repère « codé », « estimé » ou « relu »)` : ''}</span></div>` : ''}
           <div class="kv"><span class="k">Organisme</span><span class="v">${escapeHtml(d.organisme||'—')}</span></div>
           <div class="kv"><span class="k">Type d'organisme</span><span class="v">${escapeHtml(d.type_organisme||'—')}</span></div>

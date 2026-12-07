@@ -15,7 +15,8 @@ donnees/assistant/sources.json, sans changer aucune règle. Voir scripts/assista
   « manuel » (catalogue, Observatoire) et « actions » (compteur) sont signalées, jamais lancées. Une collecte qui échoue
   est signalée et la suite continue, avec les fichiers précédents.
 - Préparation : toujours en entier ; s'arrête à la première erreur. Une étape marquée « alerte » dans sources.json voit ses
-  lignes « ALERTE : … » reprises dans le rapport, sans blocage (codification des démarches nouvelles).
+  lignes « ALERTE : … » reprises dans le rapport, sans blocage (codification des démarches nouvelles), avec les lignes
+  indentées qui les suivent (liste des démarches nouvelles détectées comme tests, consigne du 7 décembre 2026).
 - Contrôles : tous les contrôles de sources.json, puis scripts/compare_maj.py (seuils validés). Sort en erreur (1) si un
   contrôle échoue ou s'il y a un blocage ; rien n'est publié par ce script.
 
@@ -49,6 +50,17 @@ def observatoire_recent(carto):
 def slim_recent(carto):
     l = sorted(glob.glob(os.path.join(carto, "assistant", "slim_*.jsonl")))
     return l[-1] if l else ""
+
+
+def alertes(etape, sortie):
+    """Lignes « ALERTE : … » d'une étape, avec les lignes indentées qui les suivent (liste : démarches de test détectées),
+    reprises en sous-liste du rapport."""
+    out, bloc = [], False
+    for l in sortie.splitlines():
+        if l.startswith("ALERTE"): out.append(f"{etape} : {l.split(':', 1)[1].strip()}"); bloc = True
+        elif bloc and l.startswith("  ") and l.strip(): out[-1] += "\n  - " + " — ".join(x for x in l.strip().split("\t") if x)
+        else: bloc = False
+    return out
 
 
 class Maj:
@@ -134,7 +146,7 @@ class Maj:
             if not self.lancer(self.commande(p["commande"]), p["id"]):
                 dire("  ARRÊT de la préparation."); return False
             if p.get("alerte"):   # alerte sans blocage, reprise dans le rapport (ex. codification : démarches sans public codé)
-                self.signalees += [f"{p['id']} : {l.split(':', 1)[1].strip()}" for l in self.sortie.splitlines() if l.startswith("ALERTE")]
+                self.signalees += alertes(p["id"], self.sortie)
         return True
 
     def controles(self):
