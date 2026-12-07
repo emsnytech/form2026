@@ -8,7 +8,8 @@
 
 K1 forme de donnees/assistant/codification_nouvelles.json : identifiants DN-<n> du catalogue, toutes en attente
    d'enrichissement (jamais une démarche enrichie) ; champs connus ; source « regle », « claude_code » ou « editeur » ; date
-   AAAA-MM-JJ ; une valeur par champ ; rien de personnel (courriel, téléphone) dans les valeurs.
+   AAAA-MM-JJ ; une valeur par champ ; trace `regle` seulement sur le public (P…) et sur le ministère estimé (M1) ; rien de
+   personnel (courriel, téléphone) dans les valeurs.
 K2 règles (celles des scripts SQL de classification/, reprises telles quelles) sur des formulaires construits : comptes de
    champs et de pièces, informations et pièces récupérables par API, siège redondant avec le SIRET, SIRET et RNA (blocs
    répétables compris), numéro CERFA, fiche service-public liée, région du département.
@@ -26,6 +27,18 @@ K7 donnees/assistant/codification_regles_public.json : chaque règle tient les g
 K8 démarches de qualification (éditeur, 6 décembre 2026) : build_index.py écarte un titre qui commence par « [Qualif …] »
    (marqueur entre crochets suivi d'autres mots) quel que soit son nombre de dossiers, garde « Qualification … » hors
    crochets ; l'index publié n'en contient aucune.
+K9 catalogue (partie A, codification_catalogue.py) : chaque champ codé du fichier est dans app_demarches_*.json, même
+   valeur, avec son marqueur `codification` (source, « regle M1 » pour le ministère estimé) ; aucune démarche enrichie
+   n'a de marqueur ; aucune démarche en attente sans marqueur.
+K10 totaux inchangés : aucune démarche en attente n'a de niveau, de typologie, de durée ni de gain ; le mix du compteur
+   (compteur-roi.html) est celui des démarches enrichies du catalogue.
+K11 codification_catalogue.py : une seconde passe ne change rien (idempotence) ; une démarche enrichie dans le fichier
+   fait abandonner sans rien modifier ; une valeur codée remplace la valeur en attente et pose son marqueur.
+K13 règles E1 et M1, sur un catalogue construit : essentielle si l'Observatoire cite la démarche ; ministère estimé
+   seulement pour une démarche en attente dont l'organisme a au moins 3 démarches enrichies, toutes du même ministère
+   (jamais pour une démarche enrichie, jamais sous 3, jamais si l'organisme a deux ministères).
+K12 explorateur : il connaît « personne_morale » (catégorie, ordre, couleur des trois thèmes) et repère les valeurs
+   codifiées (marqueur, ministère estimé « regle M1 », démarche en attente).
 
 Sortie : « OK » ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. En CI (controle-fiches.yml).
 """
@@ -40,6 +53,10 @@ ap.add_argument("--build-index", default=str(Path(__file__).with_name("build_ind
 ap.add_argument("--fichier", default=str(D / "codification_nouvelles.json"))
 ap.add_argument("--index", default=str(D / "index.json"))
 ap.add_argument("--regles", default=str(D / "codification_regles_public.json"))
+ap.add_argument("--form", default=str(RACINE), help="dossier des app_demarches_*.json")
+ap.add_argument("--catalogue-script", default=str(Path(__file__).with_name("codification_catalogue.py")))
+ap.add_argument("--explorer", default=str(RACINE / "explorer.html"))
+ap.add_argument("--compteur", default=str(RACINE / "compteur-roi.html"))
 A = ap.parse_args()
 spec = importlib.util.spec_from_file_location("codif_teste", A.script)
 R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
@@ -51,7 +68,7 @@ def verifie(nom, ok, detail=""):
     if not ok: echecs.append(nom)
 
 
-CAT = {r["demarche"]: r for f in sorted(glob.glob(str(RACINE / "app_demarches_*.json"))) for r in json.load(open(f, encoding="utf-8"))}
+CAT = {r["demarche"]: r for f in sorted(glob.glob(str(Path(A.form) / "app_demarches_*.json"))) for r in json.load(open(f, encoding="utf-8"))}
 F = json.loads(Path(A.fichier).read_text(encoding="utf-8"))
 
 # K1 forme
@@ -66,7 +83,8 @@ for i, e in F.items():
     for k, v in e.items():
         if k not in CONNUS: mal.append(f"{i} champ inconnu {k}")
         if not isinstance(v, dict) or not ({"valeur", "source", "date"} <= set(v) <= {"valeur", "source", "date", "regle"}) \
-                or ("regle" in v and (k != "categorie" or v["source"] != "regle")): mal.append(f"{i}.{k} forme {v}"); continue
+                or ("regle" in v and (k not in ("categorie", "ministere") or v["source"] != "regle")) \
+                or (k == "ministere" and v["source"] == "regle" and v.get("regle") != "M1"): mal.append(f"{i}.{k} forme {v}"); continue
         # public : une règle ne donne jamais agent_public (seul un jugement ou l'éditeur le peut : la démarche sort du répertoire)
         if k == "categorie" and v["valeur"] not in (R.PUBLIC_PERMIS if v["source"] == "regle" else R.PUBLIC_PERMIS | {"agent_public"}):
             mal.append(f"{i}.categorie valeur {v['valeur']} ({v['source']})")
@@ -185,6 +203,86 @@ if Q:
     if not re.search(r"^\s*if QUALIF_CROCHETS\.match\(titre or ''\):[^\n]*continue", BI, re.M): mal.append("QUALIF_CROCHETS non appliquée (ou sous condition)")
     mal += [f"{x['id']} dans l'index : {x['t'][:60]}" for x in IX.values() if Q.match(x.get("t") or "")]
 verifie("K8 démarches de qualification : « [Qualif …] » écarté quel que soit le nombre de dossiers, aucune dans l'index", not mal, " ; ".join(mal[:5]))
+
+# K9 catalogue
+import copy
+spec = importlib.util.spec_from_file_location("catalogue_teste", A.catalogue_script)
+C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
+mal = []
+for i, e in F.items():
+    r = CAT.get(int(i[3:]))
+    if r is None or not r.get("enrichissement_en_attente"): continue   # vu par K1
+    att = {k: C.marque(k, v) for k, v in e.items() if k in C.CHAMPS_CATALOGUE}
+    if (r.get("codification") or {}) != att: mal.append(f"{i} marqueur {r.get('codification')} au lieu de {att}")
+    mal += [f"{i}.{k} = {r.get(k)!r} au lieu de {e[k]['valeur']!r}" for k in att if r.get(k) != e[k]["valeur"]]
+mal += [f"DN-{n} enrichie porte un marqueur" for n, r in CAT.items() if not r.get("enrichissement_en_attente") and "codification" in r]
+mal += [f"DN-{n} en attente sans marqueur" for n, r in CAT.items() if r.get("enrichissement_en_attente") and f"DN-{n}" in F and not r.get("codification")]
+verifie(f"K9 catalogue : champs codés reportés avec leur marqueur, aucune démarche enrichie marquée ({sum(1 for r in CAT.values() if r.get('codification'))} démarches)", not mal, " ; ".join(mal[:5]))
+
+# K10 totaux
+NON_CODES = ["niveau_brut", "niveau_net", "typologie", "niveau_brut_v7", "categories_detail", "nb_champs_opportunite", "nb_pj_opportunite",
+             "duree_estimee_totale_s", "duree_realise_s_30", "duree_realise_s_60", "ratio_realise_30", "ratio_realise_60",
+             "gain_admin_bas", "gain_admin_central", "gain_admin_haut", "gain_usagers_bas", "gain_usagers_central", "gain_usagers_haut",
+             "gain_admin_bas_v7", "gain_admin_central_v7", "gain_admin_haut_v7", "gain_usagers_realise_30", "gain_usagers_realise_60",
+             "gain_usagers_potentiel_v7", "gain_usagers_demat_bas_v7", "gain_usagers_demat_haut_v7"]
+mal = [f"DN-{n}.{k} = {r[k]!r}" for n, r in CAT.items() if r.get("enrichissement_en_attente") for k in NON_CODES if r.get(k) is not None]
+enr = [r for r in CAT.values() if r.get("gain_admin_central_v7") is not None]
+nv = {k: sum(1 for r in enr if r.get("niveau_brut_v7") == k) for k in ("simple", "modere", "complexe")}
+dv = {k: sum(r["nb_dossiers"] for r in enr if r.get("niveau_brut_v7") == k) for k in nv}
+td = sum(r["nb_dossiers"] for r in enr)
+attendu = ["mix_dossiers:{simple:%s,modere:%s,complexe:%s}" % tuple(round(dv[k] / td, 4) for k in nv),
+           "mix_demarches:{simple:%d/%d,modere:%d/%d,complexe:%d/%d}" % (nv["simple"], len(enr), nv["modere"], len(enr), nv["complexe"], len(enr))]
+page = Path(A.compteur).read_text(encoding="utf-8")
+mal += [f"compteur-roi.html n'a pas {x}" for x in attendu if x not in page]
+verifie(f"K10 totaux : rien de niveau ni de gain sur une démarche en attente ; mix du compteur = démarches enrichies du catalogue ({len(enr)})", not mal, " ; ".join(mal[:5]))
+
+# K11 codification_catalogue.py : idempotence et garde-fous, sur le catalogue et sur un cas construit
+mal = []
+ATTENTE = [r for r in CAT.values() if r.get("enrichissement_en_attente")]   # le report ne lit que celles-ci (garde-fou des enrichies : cas construit)
+cat = [copy.deepcopy(r) for r in ATTENTE]
+c, err = C.appliquer(cat, F)
+if err or c["modifiees"] or cat != ATTENTE:
+    mal.append(f"seconde passe : {c['modifiees']} valeur(s) changée(s) {err[:2]}")
+ENR = {"demarche": 1, "categorie": "particulier", "a_siret": 0, "ministere": "Ministère A"}
+ATT = {"demarche": 2, "enrichissement_en_attente": True, "categorie": None, "a_siret": 0, "ministere": None, "niveau_brut_v7": None}
+FF = {"DN-2": {"categorie": {"valeur": "personne_morale", "source": "claude_code", "date": "2026-12-07"},
+               "a_siret": {"valeur": 1, "source": "regle", "date": "2026-12-07"},
+               "ministere": {"valeur": "Ministère B", "source": "regle", "date": "2026-12-07", "regle": "M1"}}}
+cat = [copy.deepcopy(ENR), copy.deepcopy(ATT)]
+c, err = C.appliquer(cat, FF)
+if err or cat[1].get("categorie") != "personne_morale" or cat[1].get("a_siret") != 1 \
+        or cat[1].get("codification") != {"categorie": "claude_code", "a_siret": "regle", "ministere": "regle M1"} or cat[0] != ENR:
+    mal.append(f"cas construit : {cat} {err}")
+une = json.dumps(cat); C.appliquer(cat, FF)
+if json.dumps(cat) != une: mal.append("cas construit : seconde passe différente")
+cat = [copy.deepcopy(ENR), copy.deepcopy(ATT)]
+c, err = C.appliquer(cat, {"DN-1": {"categorie": {"valeur": "entreprise", "source": "claude_code", "date": "2026-12-07"}}})
+if not err or cat[0] != ENR: mal.append(f"démarche enrichie écrite sans abandon : {cat[0]}")
+verifie("K11 codification_catalogue.py : idempotent, une démarche enrichie fait abandonner sans être touchée, valeur et marqueur posés", not mal, " ; ".join(mal[:3]))
+
+# K12 explorateur (lecture statique de explorer.html)
+X = Path(A.explorer).read_text(encoding="utf-8")
+mal = []
+if not re.search(r'personne_morale:\s*\{label:"Personne morale"\}', X): mal.append("CATS sans personne_morale")
+if not re.search(r'const CAT_ORDER = \[[^\]]*"personne_morale"', X): mal.append("CAT_ORDER sans personne_morale")
+if len(re.findall(r"--cat-personne_morale:#[0-9A-Fa-f]{6}; --cat-personne_morale-soft:#[0-9A-Fa-f]{6};", X)) != 3: mal.append("couleur personne_morale absente d'un thème")
+if "function codif(d, champ)" not in X or "${codif(d,'categorie')}" not in X or "codif(d,'ministere')" not in X: mal.append("repère des valeurs codifiées absent")
+if "s.indexOf('regle ')===0" not in X: mal.append("ministère estimé (regle M1) non distingué")
+if "attenteMarker(d)" not in X or "d.enrichissement_en_attente" not in X: mal.append("démarche en attente non repérée")
+verifie("K12 explorateur : personne_morale (catégorie, ordre, trois thèmes), repère codé / estimé, démarche en attente", not mal, " ; ".join(mal))
+
+# K13 règles E1 et M1
+mal = []
+if R.essentielles([{"demarche_numerique_id": 12}, {"demarche_numerique_id": None}, {"id": 3}]) != {12}: mal.append("E1 : identifiants de l'Observatoire")
+def enr(n, org, mi): return {"demarche": n, "organisme": org, "ministere": mi}
+cc = [enr(1, "A", "MA"), enr(2, "A", "MA"), enr(3, "A", "MA"), enr(4, "B", "MB"), enr(5, "B", "MB"),
+      enr(6, "C", "MC"), enr(7, "C", "MC"), enr(8, "C", "MX"), enr(9, "D", None), enr(10, "D", None), enr(11, "D", None)]
+TM = R.table_ministere(cc + [{"demarche": 99, "organisme": "B", "ministere": "MB", "enrichissement_en_attente": True}])
+if TM != {"A": "MA"}: mal.append(f"M1 : table {TM} au lieu de {{'A': 'MA'}} (support 3, un seul ministère, démarches en attente ignorées)")
+if (R.ministere_par_regle({"organisme": "A", "enrichissement_en_attente": True}, TM) or {}).get("valeur") != "MA": mal.append("M1 : démarche en attente de A")
+if R.ministere_par_regle({"organisme": "A"}, TM) is not None: mal.append("M1 : appliqué à une démarche enrichie")
+if R.ministere_par_regle({"organisme": "B", "enrichissement_en_attente": True}, TM) is not None: mal.append("M1 : organisme sous le support")
+verifie("K13 règles E1 (Observatoire) et M1 (ministère estimé : support 3, un seul ministère, jamais sur une enrichie)", not mal, " ; ".join(mal))
 
 print("Codification : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
 sys.exit(1 if echecs else 0)

@@ -23,6 +23,12 @@ formulaire, champs des blocs répétables compris (`presence_siret_rna`), comme 
 SIRET de l'organisme qui publie (`service.siret`). `--corriger-siret-rna` recalcule ces deux champs pour les seules
 démarches en attente, à partir de `champs_export.jsonl` (export du jour, `scripts/assistant/extraire_champs.py`).
 
+Valeurs codifiées (scripts/assistant/codification_catalogue.py) : une démarche en attente peut porter des champs
+codés et le marqueur `codification: {champ: source}`. Ce script ne les efface ni ne les recalcule : la fusion avec
+l'export (`fusionner_export`) ne touche que état, dossiers et date d'une démarche connue, `--corriger-siret-rna` saute
+un champ codifié, et l'écriture est abandonnée si une valeur codifiée d'une démarche gardée a changé
+(`valeurs_codifiees`). Une démarche nouvelle n'a pas de marqueur : codification_catalogue.py le pose ensuite.
+
 N'écrit rien si le téléchargement échoue. Ne recalcule JAMAIS la classification,
 le niveau de complexité ou les gains des démarches déjà enrichies.
 """
@@ -155,6 +161,36 @@ def nouvelle_demarche(did, f):
     return rec
 
 
+def valeurs_codifiees(cat):
+    """{démarche: {champ: valeur, …, "codification": marqueur}} des démarches qui portent le marqueur `codification`."""
+    return {x["demarche"]: {**{k: x.get(k) for k in x["codification"]}, "codification": x["codification"]}
+            for x in cat if x.get("codification")}
+
+
+def fusionner_export(catalog, fresh):
+    """Démarches gardées (publiées ou closes dans l'export `fresh`), mises à jour en place : état, nb_dossiers et
+    date_publication SEULEMENT ; aucun autre champ (classification, valeurs codifiées et leur marqueur, gains) n'est
+    touché. Renvoie (gardées, nb mises à jour, nb retirées)."""
+    kept, n_updated, n_removed = [], 0, 0
+    for x in catalog:
+        f = fresh.get(x["demarche"])
+        if f is None or f["state"] not in ("publiee", "close"):
+            n_removed += 1
+            continue
+        x["etat"] = f["state"]
+        x["nb_dossiers"] = f["dossiersCount"]
+        x["date_publication"] = (f["datePublication"] or "")[:19].replace("T", " ")
+        n_updated += 1
+        kept.append(x)
+    return kept, n_updated, n_removed
+
+
+def codifiees_intactes(avant, kept):
+    """Démarches gardées dont une valeur codifiée (ou le marqueur) a changé : doit être vide."""
+    apres = valeurs_codifiees(kept)
+    return sorted(d for d, v in avant.items() if d in {x["demarche"] for x in kept} and apres.get(d) != v)
+
+
 def corriger_siret_rna(champs_path, dry_run=False):
     """Recalcule `a_siret` et `a_rna` des seules démarches en attente des quatre parts du catalogue publiées (et de la copie
     de travail <carto>/app/app_demarches.json), à partir de `champs_export.jsonl`. N'écrit rien si une démarche enrichie
@@ -179,6 +215,11 @@ def corriger_siret_rna(champs_path, dry_run=False):
             if not x.get("enrichissement_en_attente"):
                 # Une démarche enrichie n'est jamais recalculée : un écart ne dit que son formulaire a changé depuis septembre.
                 c["enrichies_formulaire_change_non_touchees"] += (s, r) != (x.get("a_siret"), x.get("a_rna"))
+                continue
+            cod = x.get("codification") or {}
+            if "a_siret" in cod or "a_rna" in cod:
+                # Valeur codifiée (codification_catalogue.py) : jamais recalculée ici.
+                c["codifiees_non_touchees"] += 1
                 continue
             if (s, r) == (x.get("a_siret"), x.get("a_rna")):
                 continue
@@ -272,18 +313,9 @@ def main():
     log(f"Catalogue actuel : {len(catalog)} démarches.")
     known_type_organisme = {x.get("type_organisme") for x in catalog}
 
-    n_updated = n_removed = n_added = n_titres_nettoyes = 0
-    kept = []
-    for x in catalog:
-        f = fresh.get(x["demarche"])
-        if f is None or f["state"] not in ("publiee", "close"):
-            n_removed += 1
-            continue
-        x["etat"] = f["state"]
-        x["nb_dossiers"] = f["dossiersCount"]
-        x["date_publication"] = (f["datePublication"] or "")[:19].replace("T", " ")
-        n_updated += 1
-        kept.append(x)
+    codifiees_avant = valeurs_codifiees(catalog)
+    n_added = n_titres_nettoyes = 0
+    kept, n_updated, n_removed = fusionner_export(catalog, fresh)
 
     existing_ids = set(by_id.keys())
     new_type_organisme = Counter()
@@ -317,12 +349,17 @@ def main():
         log(f"AVERTISSEMENT : type_organisme inconnu(s) du corpus existant parmi les "
             f"nouvelles démarches : {sorted(str(v) for v in inconnues)}")
 
+    # Aucune donnée de contact ne doit atteindre les données publiées, quel que soit le champ.
+    kept = masquer_donnees(kept)
+    abimees = codifiees_intactes(codifiees_avant, kept)
+    if abimees:
+        log(f"ABANDON : valeur codifiée effacée ou recalculée ({len(abimees)} démarche(s), ex. {abimees[:5]}). Aucun fichier modifié.")
+        return 1
+
     if DRY_RUN:
         log(f"Aucune écriture (dry-run) : {len(kept)} démarches auraient été écrites dans "
             f"{APP_FILE} et redécoupées en 4 parts vers {SITE}.")
     else:
-        # Aucune donnée de contact ne doit atteindre les données publiées, quel que soit le champ.
-        kept = masquer_donnees(kept)
         json.dump(kept, open(APP_FILE, "w", encoding="utf-8"), ensure_ascii=False)
         log(f"Écrit : {APP_FILE} ({len(kept)} démarches)")
 

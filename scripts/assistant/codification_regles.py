@@ -3,10 +3,9 @@
 
     python3 scripts/assistant/codification_regles.py [--carto ~/Documents/cartographie] [--export <export>.json.gz] [--a-sec]
 
-Pour les démarches du catalogue FORM en attente d'enrichissement (`enrichissement_en_attente: true` dans
-app_demarches_*.json) qui sont dans le périmètre — au moins 10 dossiers, ou présentes dans l'index du répertoire (donnees/assistant/index.json,
-celui du passage précédent : le script tourne avant build_index.py ; une démarche qui y entre est codée au passage
-suivant) —, applique
+Pour toutes les démarches du catalogue FORM en attente d'enrichissement (`enrichissement_en_attente: true` dans
+app_demarches_*.json ; depuis la partie A de la consigne « l'explorateur » du 6 décembre 2026, plus seulement celles d'au
+moins 10 dossiers ou de l'index du répertoire), applique
 à l'export du jour (le plus récent de <carto>/exports/, celui que maj.py télécharge chaque semaine) les règles qui ont
 produit les mêmes champs pour les démarches enrichies, reprises telles quelles des scripts SQL de
 <carto>/classification/ (identité vérifiée sur les 43 572 démarches de la base de septembre, voir la PR) :
@@ -18,15 +17,21 @@ produit les mêmes champs pour les démarches enrichies, reprises telles quelles
   service-public.gouv.fr qui renvoie vers l'adresse /commencer/ de la démarche : <carto>/dila/dila_liens_demarches.jsonl,
   écrit par maj_dila.py) ;
 - geo_ministere.sql : region (table département → région) ;
-- for_individual : forIndividual de l'export.
+- for_individual : forIndividual de l'export ;
+- essentielle (règle E1) : la démarche est citée par l'Observatoire des démarches essentielles
+  (<carto>/app/app_essentielles.json, `demarche_numerique_id`), règle qui redonne 99,9 % du catalogue enrichi ;
+- ministere (règle M1, estimée) : le ministère commun à toutes les démarches enrichies de même organisme, s'il y en a au
+  moins 3 et qu'elles ont toutes le même ministère (table recalculée à chaque passage sur le catalogue enrichi ; 98,2 % sur
+  l'échantillon de 500, 97,3 % sur le stock) ; sinon rien.
 
 Écrit donnees/assistant/codification_nouvelles.json : {"DN-<n>": {champ: {"valeur": …, "source": "regle", "date":
 "AAAA-MM-JJ"}}}. Les champs de source « claude_code » ou « editeur » ne sont jamais touchés ; une démarche devenue enrichie
 (ou sortie du catalogue) est retirée du fichier ; jamais une démarche enrichie. Idempotent : sur le même export, un champ
 qui ne change pas garde sa date, et le fichier reste identique. Lu par build_index.py en secours seulement.
 
-Non codés par ce script (restent « en attente ») : categorie (jugée par lots, consigne PR 2), evenement, typologie,
-niveaux, durées, gains, categories_detail, opportunités, ministere.
+Le public (categorie) est codé par les règles de codification_regles_public.json quand elles s'appliquent, sinon jugé par
+lots (codification_jugement.py). Non codés (restent « en attente ») : evenement, typologie, niveaux, durées, gains,
+categories_detail, opportunités. codification_catalogue.py reporte ensuite le fichier dans le catalogue.
 """
 import argparse, datetime, glob, gzip, json, os, re, sys
 from collections import Counter
@@ -35,10 +40,10 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[2]
 SORTIE = RACINE / "donnees" / "assistant" / "codification_nouvelles.json"
 CHAMPS_REGLE = ["nb_champs", "nb_pj", "nb_infos_api_isable", "nb_pj_api_isable", "loc_siege_redondante", "a_siret", "a_rna",
-                "for_individual", "region", "fiches_dila", "cerfa_numeros"]
+                "for_individual", "region", "fiches_dila", "cerfa_numeros", "essentielle", "ministere"]
 CHAMPS_JUGES = ["categorie", "evenement"]
 SOURCES = ("regle", "claude_code", "editeur")
-SEUIL_DOSSIERS = 10
+MINISTERE_SUPPORT_MIN = 3   # règle M1 : au moins 3 démarches enrichies du même organisme, toutes du même ministère
 
 
 # ---------- ILIKE de DuckDB : insensible à la casse, « % » = n'importe quelle suite, comparaison du texte entier
@@ -137,9 +142,27 @@ def catalogue(form):
     return [r for f in sorted(glob.glob(str(Path(form) / "app_demarches_*.json"))) for r in json.load(open(f, encoding="utf-8"))]
 
 
-def dans_perimetre(ident, dossiers, index):
-    """Au moins 10 dossiers, ou dans l'index du répertoire (consigne du 6 décembre 2026, recalculé à chaque passage)."""
-    return (dossiers or 0) >= SEUIL_DOSSIERS or ident in index
+def table_ministere(cat):
+    """Règle M1 : organisme → ministère, à partir des seules démarches enrichies. Un organisme n'y entre que si toutes ses
+    démarches enrichies (au moins MINISTERE_SUPPORT_MIN) ont le même ministère, non vide."""
+    g = {}
+    for r in cat:
+        if r.get("enrichissement_en_attente") or not r.get("organisme"): continue
+        g.setdefault(r["organisme"], Counter())[r.get("ministere") or ""] += 1
+    return {o: next(iter(c)) for o, c in g.items() if len(c) == 1 and next(iter(c)) and sum(c.values()) >= MINISTERE_SUPPORT_MIN}
+
+
+def essentielles(liste):
+    """Règle E1 : identifiants des démarches citées par l'Observatoire (app_essentielles.json, `demarche_numerique_id`)."""
+    return {x["demarche_numerique_id"] for x in liste if x.get("demarche_numerique_id") is not None}
+
+
+def ministere_par_regle(fiche, table):
+    """Ministère estimé d'une démarche EN ATTENTE (jamais une enrichie) : {"valeur", "regle": "M1"} ou None."""
+    if fiche.get("enrichissement_en_attente") is not True:
+        return None   # jamais une démarche enrichie
+    m = table.get(fiche.get("organisme"))
+    return {"valeur": m, "regle": "M1"} if m else None
 
 
 # ---------- public (categorie) par règle : donnees/assistant/codification_regles_public.json (apprendre_regles_public.py)
@@ -218,7 +241,7 @@ def main():
     ap.add_argument("--export", help="export complet du descriptif (.json.gz) ; défaut : le plus récent de <carto>/exports/")
     ap.add_argument("--sortie", default=str(SORTIE))
     ap.add_argument("--regles-public", default=str(REGLES_PUBLIC), help="règles du public apprises (apprendre_regles_public.py)")
-    ap.add_argument("--index", default=str(RACINE / "donnees" / "assistant" / "index.json"), help="index du répertoire (périmètre)")
+    ap.add_argument("--index", default=str(RACINE / "donnees" / "assistant" / "index.json"), help="ignoré depuis la partie A (toutes les démarches en attente sont codées) ; gardé pour les appels existants")
     ap.add_argument("--a-sec", action="store_true", help="calcule et résume, n'écrit rien")
     a = ap.parse_args()
     try:
@@ -234,15 +257,15 @@ def main():
     liens = {}
     for l in open(os.path.join(a.carto, "dila", "dila_liens_demarches.jsonl"), encoding="utf-8"):
         x = json.loads(l); liens.setdefault(x["slug"], set()).add(x["fiche_id"])
-    index = {x["id"] for x in json.load(open(a.index, encoding="utf-8"))} if Path(a.index).exists() else set()
     RP = regles_public(a.regles_public)
-    calcule, vus, hors, dossiers_export = {}, set(), 0, {}
+    TM = table_ministere(cat)
+    ess = essentielles(json.load(open(os.path.join(a.carto, "app", "app_essentielles.json"), encoding="utf-8")))
+    calcule, vus, dossiers_export = {}, set(), {}
     with gzip.open(src, "rb") as f:
         for it in ijson.items(f, "item"):
             n = it.get("number")
             if n not in attente: continue
             vus.add(n); dossiers_export[f"DN-{n}"] = it.get("dossiersCount") or 0
-            if not dans_perimetre(f"DN-{n}", it.get("dossiersCount"), index): hors += 1; continue
             v = regles_champs(list(aplatir((it.get("revision") or {}).get("champDescriptors"))))
             v["for_individual"] = it.get("forIndividual")
             v["region"] = REGION_DE.get((it.get("service") or {}).get("departement"))
@@ -250,6 +273,8 @@ def main():
             d = {"a_siret": v["a_siret"], "a_rna": v["a_rna"], "for_individual": v["for_individual"], "type_organisme": attente[n].get("type_organisme"),
                  "types": {NOMBRES.get(t, t) for t, _, _ in aplatir((it.get("revision") or {}).get("champDescriptors"))}}
             v["categorie"] = public_par_regle(attente[n], d, RP)
+            v["essentielle"] = n in ess   # E1
+            v["ministere"] = ministere_par_regle(attente[n], TM)
             calcule[f"DN-{n}"] = v
     ancien = json.loads(Path(a.sortie).read_text(encoding="utf-8")) if Path(a.sortie).exists() else {}
     nouveau = fusionner(ancien, calcule, {f"DN-{n}" for n in attente}, date)
@@ -259,7 +284,7 @@ def main():
           f"relu par l'éditeur {par_source['editeur']}.")
     dossiers = sum(dossiers_export.get(i, 0) for i in sans_public)
     print(f"Export {os.path.basename(src)} ({date}) : {len(attente)} démarches en attente dans le catalogue, {len(vus)} dans l'export, "
-          f"{len(calcule)} dans le périmètre (au moins {SEUIL_DOSSIERS} dossiers ou dans l'index), {hors} hors du périmètre.")
+          f"{len(calcule)} codées ; ministère estimé (M1, {len(TM)} organismes) : {sum('ministere' in e for e in nouveau.values())}.")
     print(f"Champs par règle : {', '.join(CHAMPS_REGLE)} ; fiche service-public liée : {sum('fiches_dila' in e for e in nouveau.values())} ; "
           f"numéro CERFA : {sum('cerfa_numeros' in e for e in nouveau.values())}.")
     if not a.a_sec:
