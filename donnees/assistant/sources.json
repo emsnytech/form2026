@@ -83,7 +83,9 @@
   {"id": "selections", "commande": ["scripts/assistant/selections.py", "--observatoire", "<observatoire>"]},
   {"id": "page_comment", "commande": ["scripts/assistant/page_comment.py"]},
   {"id": "assemblage", "commande": ["scripts/assistant/assembler_page.py", "--depuis", "<gabarit>"]},
-  {"id": "historique_mesure", "commande": ["node", "scripts/assistant/mesure.js", "--historique"]}
+  {"id": "historique_mesure", "commande": ["node", "scripts/assistant/mesure.js", "--historique"]},
+  {"id": "chiffres_accueil", "commande": ["scripts/chiffres_accueil.py", "--carto", "<carto>"], "note": "bandeau « En chiffres » de l'accueil, bloc descriptif : slim le plus récent de <carto>/assistant/ (date du nom du fichier), arrêt s'il manque ou a plus de 14 jours ; gains et charge inchangés (CSV v8, note)"},
+  {"id": "accueil", "commande": ["scripts/sync_accueil.py"], "note": "index.html et publications.html depuis donnees/chiffres-accueil.json et ressources.json"}
  ],
  "controles": [
   ["node", "scripts/assistant/test_moteur.js"],

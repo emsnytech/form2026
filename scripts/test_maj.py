@@ -9,8 +9,16 @@
 3. maj.py --a-sec s'exécute sans rien écrire.
 4. Le skill .claude/skills/maj-demarches-form2026/SKILL.md : front matter, commandes citées présentes (avec cas faux) ;
    sur le poste de l'éditeur, la copie de cartographie/.claude/skills/ lui est identique.
+5. Bandeau « En chiffres » de l'accueil (A1, consigne « chiffres des pages statiques », décembre 2026) : le bloc descriptif
+   de donnees/chiffres-accueil.json cite un slim daté (slim_AAAAMMJJ.jsonl, même date) ; les états (publiées, closes,
+   dépubliées) somment au total, démarches et dossiers ; index.html affiche ces totaux et cette date ; sur le poste de
+   l'éditeur (slim présent dans cartographie/assistant/), les totaux égalent ceux du slim. Cas faux vus : slim périmé
+   (chiffres_accueil.py refuse), total qui bouge, état manquant, date absente. Ici plutôt que dans test_donnees.py : le slim
+   est une sortie de la collecte de maj.py, et chiffres_accueil.py une étape de sa préparation ; test_donnees.py contrôle
+   l'index du répertoire.
 """
-import json, re, subprocess, sys
+import copy, datetime as dt, json, os, re, subprocess, sys, tempfile
+from collections import Counter
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -87,6 +95,65 @@ verifie("S3 cas faux : commande retirée, commande inexistante, front matter cas
 if COPIE_CARTO.exists():   # poste de l'éditeur seulement : la copie de cartographie/ doit rester identique
     verifie("S4 la copie de cartographie/.claude/skills/ est identique (diff)", COPIE_CARTO.read_bytes() == SKILL.read_bytes(),
             f"diff {COPIE_CARTO} {SKILL}")
+
+
+# Bandeau « En chiffres » de l'accueil (A1)
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+def _d(x): j = int(x[8:10]); return f"{j}{'er' if j == 1 else ''} {MOIS[int(x[5:7]) - 1]} {x[:4]}"
+def _n(x): return f"{round(x):,}".replace(",", "\u202f")
+def totaux_slim(chemin):
+    e, d = Counter(), Counter()
+    for l in open(chemin, encoding="utf-8"):
+        r = json.loads(l); e[r[1]] += 1; d[r[1]] += r[3] or 0
+    return e, d
+def defauts_chiffres(de, page, slim=None):
+    """Défauts du bloc descriptif `de` (chiffres-accueil.json) affiché par `page` (index.html), comparé au slim s'il est donné."""
+    out = []
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(de.get("date") or "")): return ["date absente"]
+    if de.get("fichier") != f"slim_{de['date'].replace('-', '')}.jsonl": out.append(f"fichier {de.get('fichier')} ≠ date {de['date']}")
+    pe = de.get("par_etat") or {}
+    if set(pe) != {"publiee", "close", "depubliee"}: out.append(f"états {sorted(pe)}")
+    for k in ("demarches", "dossiers"):
+        if sum((v or {}).get(k, 0) for v in pe.values()) != de.get(k): out.append(f"{k} : états {sum((v or {}).get(k, 0) for v in pe.values())} ≠ total {de.get(k)}")
+    attendus = [f"<b>{_n(de.get('demarches') or 0)} démarches</b>", f"dans le descriptif ouvert du {_d(de['date'])} : "] + \
+               [f"{_n((pe.get(k) or {}).get('demarches', 0))} {l}" for k, l in (("publiee", "publiées"), ("close", "closes"), ("depubliee", "dépubliées"))]
+    out += [f"index.html sans « {a} »" for a in attendus if a not in page]
+    if slim is not None:
+        e, d = totaux_slim(slim)
+        if (sum(e.values()), sum(d.values())) != (de.get("demarches"), de.get("dossiers")): out.append(f"slim {sum(e.values())} / {sum(d.values())} ≠ bandeau {de.get('demarches')} / {de.get('dossiers')}")
+        out += [f"{k} : slim {e[k]} / {d[k]} ≠ bandeau {pe.get(k)}" for k in ("publiee", "close", "depubliee") if pe.get(k) != {"demarches": e[k], "dossiers": d[k]}]
+    return out
+CH = json.loads((RACINE / "donnees" / "chiffres-accueil.json").read_text(encoding="utf-8"))
+PAGE = (RACINE / "index.html").read_text(encoding="utf-8")
+DE = CH["descriptif"]
+CARTO = Path(os.environ.get("FORM2026_CARTOGRAPHIE", str(Path.home() / "Documents/cartographie")))
+SLIM = CARTO / "assistant" / str(DE.get("fichier"))
+d = defauts_chiffres(DE, PAGE, SLIM if SLIM.exists() else None)
+verifie(f"A1 bandeau de l'accueil : {DE['demarches']} démarches et {DE['dossiers']} dossiers du descriptif du {DE['date']}, états sommés au total, "
+        + ("égaux au slim " + SLIM.name if SLIM.exists() else "slim absent (CI) : cohérence seule"), not d, " ; ".join(d[:4]))
+# cas faux : slim construit à l'image du bandeau (accepté), puis total qui bouge, état manquant, date absente ; slim périmé
+faux = []
+with tempfile.TemporaryDirectory() as tmp:
+    construit = Path(tmp) / "assistant"; construit.mkdir()
+    sl = construit / str(DE["fichier"])
+    sl.write_text("".join(json.dumps([i * 10 + j, k, None, (v["dossiers"] if j == 0 else 0), None]) + "\n"
+                          for i, (k, v) in enumerate(DE["par_etat"].items()) for j in range(v["demarches"])), encoding="utf-8")
+    faux.append(not defauts_chiffres(DE, PAGE, sl))                      # accepté tel quel
+    x = copy.deepcopy(DE); x["demarches"] += 1; x["par_etat"]["publiee"]["demarches"] += 1
+    faux.append(bool(defauts_chiffres(x, PAGE, sl)))                     # total qui bouge (états cohérents entre eux)
+    x = copy.deepcopy(DE); x["par_etat"].pop("depubliee")
+    faux.append(bool(defauts_chiffres(x, PAGE)))                         # état manquant
+    x = copy.deepcopy(DE); x.pop("date")
+    faux.append(bool(defauts_chiffres(x, PAGE)))                         # date absente
+    vieux = (dt.date.today() - dt.timedelta(days=15)).strftime("%Y%m%d")
+    sl.rename(construit / f"slim_{vieux}.jsonl")
+    r = subprocess.run([sys.executable, "scripts/chiffres_accueil.py", "--carto", tmp, "--check"], cwd=RACINE, capture_output=True, text=True)
+    faux.append(r.returncode != 0 and "périmé" in (r.stderr + r.stdout))  # slim périmé : refusé, message explicite
+    (construit / f"slim_{vieux}.jsonl").unlink()
+    r = subprocess.run([sys.executable, "scripts/chiffres_accueil.py", "--carto", tmp, "--check"], cwd=RACINE, capture_output=True, text=True)
+    faux.append(r.returncode != 0 and "aucun slim" in (r.stderr + r.stdout))   # slim absent : refusé
+verifie("A2 cas faux du bandeau : slim construit accepté ; total qui bouge, état manquant, date absente vus ; slim périmé (15 jours) et slim absent refusés par chiffres_accueil.py",
+        all(faux), str(faux))
 
 print("Chaîne de mise à jour : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
 sys.exit(1 if echecs else 0)

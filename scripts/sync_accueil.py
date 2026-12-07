@@ -218,7 +218,7 @@ corps = f"""  <header>
       <div class="fig u"><b>{CG['deposes_le_jour_meme_pct']} %</b><span>des dossiers sont déposés le jour même où ils sont commencés : la saisie n'est plus le problème</span></div>
       <div class="fig"><b>Environ {e(CG['part_des_differes_5_pieces'])}</b><span>des dépôts différés viennent des démarches à cinq pièces justificatives ou plus ({CG['differes_5_pieces_pct']} % de dépôts différés, contre {CG['differes_1_2_pieces_pct']} % avec une ou deux pièces)</span></div>
     </div>
-    <p class="note">Trois sources, nommées et datées : le descriptif ouvert, que lisent aussi les fiches ministères ; le calcul des gains, sur sa propre extraction ; <a href="note/">la note sur les gains</a> (section 5, données du {e(CG['donnees'])}). <a href="compteur-roi.html">Les mêmes paramètres de gains, mis à jour en continu : le compteur →</a></p>
+    <p class="note">Trois sources, nommées et datées : le descriptif ouvert du {d(DE['date'])}, mis à jour chaque semaine et compté tel quel (démarches de test comprises) ; les gains, à la date de leur calcul (activité au {d(GA['date'])}), sur leur propre extraction ; <a href="note/">la note sur les gains</a> (section 5, données du {e(CG['donnees'])}). Les fiches ministères gardent leur extraction du {d(DE['date_fiches_ministeres'])}. <a href="compteur-roi.html">Les mêmes paramètres de gains, mis à jour en continu : le compteur →</a></p>
   </section>
 
   <section id="commencer" aria-labelledby="h-commencer">

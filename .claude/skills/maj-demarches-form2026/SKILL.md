@@ -71,6 +71,7 @@ Options de chemin : `--carto` (défaut `~/Documents/cartographie`), `--gabarit` 
 - `selections.py --observatoire <édition>` : `plus_demandees.json`, `a_la_une.json`, en gardant les champs `editeur`.
 - `page_comment.py` → `trouver-sa-demarche-comment.html` ; `assembler_page.py --depuis <gabarit>` → `trouver-sa-demarche.html` et la version avec assistant dans `<carto>/assistant/artefact/` (§ Artefact).
 - `mesure.js --historique` : score du jour dans `historique_mesure.json`.
+- `chiffres_accueil.py --carto <carto>` puis `sync_accueil.py` : bandeau « En chiffres » de l'accueil (`index.html`, `publications.html`). Le bloc descriptif suit le slim le plus récent de `<carto>/assistant/` (date du nom du fichier, open data compté tel quel, démarches de test comprises) ; le script s'arrête si le slim manque ou a plus de 14 jours (relancer la collecte, jamais écrire un chiffre à la main). Gains (CSV v8, activité au 28 septembre 2026) et charge (note) ne changent pas. Les fiches ministères gardent leur extraction du 21 octobre 2026. Contrôles A1 et A2 de `test_maj.py`.
 
 ## Contrôles
 
