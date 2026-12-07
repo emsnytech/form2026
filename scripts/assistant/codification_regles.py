@@ -35,9 +35,21 @@ entrée ne porte plus que demarche_test (true) et test_motif (motif reconnu), so
 confirmée dans tests_confirmes ; tout autre champ, jugé compris, en est retiré. Elle n'est pas comptée parmi les démarches
 sans public codé ; la ligne « ALERTE : N démarches nouvelles détectées comme tests » les liste pour le rapport de maj.py.
 
+Niveau estimé et gains (consigne « niveau estimé et gains », décembre 2026 ; scripts/assistant/niveau_estime.py, règles
+dans donnees/assistant/niveau_estime.json), dans des champs À PART, jamais dans niveau_brut_v7 ni dans un gain_*_v7 (le mix
+et les totaux ne lisent que ceux-là) :
+- niveau_estime : R1 (nb_pj ≥ 8 → complexe) ou R2 (nb_champs + 5 × nb_pj ≤ 33 et nb_champs ≤ 19 → simple), seulement si la
+  règle tient 95 % de précision stricte sur les démarches enrichies ET sur l'échantillon de 500 (revérifié à chaque passage ;
+  sinon ALERTE et règle non appliquée) ; ailleurs, pas de niveau ;
+- gain_admin_{bas,central,haut}_calcule (règle GA) : dossiers du catalogue × coût évité par dossier, exact sans niveau ;
+- gain_demat_{bas,haut}_estime (règle du niveau) : seulement là où un niveau estimé existe ;
+- le gain usagers du préremplissage n'est pas calculé.
+Mêmes paramètres (donnees/gains/parametres_v8.csv) et même arrondi que le CSV v8. Une démarche de test n'en reçoit aucun.
+
 Le public (categorie) est codé par les règles de codification_regles_public.json quand elles s'appliquent, sinon jugé par
-lots (codification_jugement.py). Non codés (restent « en attente ») : evenement, typologie, niveaux, durées, gains,
-categories_detail, opportunités. codification_catalogue.py reporte ensuite le fichier dans le catalogue.
+lots (codification_jugement.py). Non codés (restent « en attente ») : evenement, typologie, niveau d'origine
+(niveau_brut_v7), durées, gain usagers du préremplissage, categories_detail, opportunités. codification_catalogue.py reporte
+ensuite le fichier dans le catalogue.
 """
 import argparse, datetime, glob, gzip, json, os, re, sys
 from collections import Counter
@@ -46,9 +58,11 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from demarches_test import est_demarche_test
+import niveau_estime as NE
 SORTIE = RACINE / "donnees" / "assistant" / "codification_nouvelles.json"
 CHAMPS_REGLE = ["nb_champs", "nb_pj", "nb_infos_api_isable", "nb_pj_api_isable", "loc_siege_redondante", "a_siret", "a_rna",
                 "for_individual", "region", "fiches_dila", "cerfa_numeros", "essentielle", "ministere"]
+CHAMPS_ESTIMES = NE.CHAMPS   # niveau estimé (R1, R2) et gains, champs à part : jamais niveau_brut_v7 ni gain_*_v7
 CHAMPS_JUGES = ["categorie", "evenement"]
 CHAMPS_TEST = ["demarche_test", "test_motif"]
 SOURCES = ("regle", "claude_code", "editeur")
@@ -220,6 +234,25 @@ def public_par_regle(fiche, d, regles):
     return {"valeur": m[0]["categorie"], "regle": ", ".join(r["id"] for r in m)}
 
 
+def niveau_et_gains(v, nb_dossiers, admises, DN):
+    """Niveau estimé et gains d'une démarche en attente (consigne « niveau estimé et gains ») : {champ: {"valeur", "regle"}}.
+    Gain administration (règle GA) pour toute démarche dont on connaît les dossiers : exact, sans niveau. Niveau estimé
+    seulement si une règle admise (R1, R2) s'applique ; gain de dématérialisation seulement dans ce cas, estimé, avec la
+    règle du niveau. Jamais de champ d'origine (niveau_brut_v7, gain_*_v7)."""
+    out = {}
+    if nb_dossiers is not None:
+        for k, x in NE.gains_admin(nb_dossiers, DN).items():
+            out[f"gain_admin_{k}_calcule"] = {"valeur": x, "regle": DN["gains"]["regle_admin"]}
+    niv, rid = NE.niveau_estime(v.get("nb_champs"), v.get("nb_pj"), admises, DN)
+    if niv:
+        out["niveau_estime"] = {"valeur": niv, "regle": rid}
+        g = NE.gains_demat(nb_dossiers, v.get("for_individual"), niv, DN) if nb_dossiers is not None else None
+        if g:
+            out["gain_demat_bas_estime"] = {"valeur": g["bas"], "regle": rid}
+            out["gain_demat_haut_estime"] = {"valeur": g["haut"], "regle": rid}
+    return out
+
+
 def douteuses_en_attente(attente):
     """[(DN-n, verdict, motif)] des démarches en attente douteuses ou au-dessus du seuil (« revue ») que l'éditeur n'a pas
     encore tranchées : présentées dans le rapport de maj.py, jamais écartées seules."""
@@ -280,6 +313,7 @@ def main():
     ap.add_argument("--sortie", default=str(SORTIE))
     ap.add_argument("--regles-public", default=str(REGLES_PUBLIC), help="règles du public apprises (apprendre_regles_public.py)")
     ap.add_argument("--index", default=str(RACINE / "donnees" / "assistant" / "index.json"), help="ignoré depuis la partie A (toutes les démarches en attente sont codées) ; gardé pour les appels existants")
+    ap.add_argument("--niveau-estime", default=str(NE.DEFINITION), help="règles du niveau estimé (donnees/assistant/niveau_estime.json)")
     ap.add_argument("--a-sec", action="store_true", help="calcule et résume, n'écrit rien")
     a = ap.parse_args()
     try:
@@ -298,6 +332,8 @@ def main():
     RP = regles_public(a.regles_public)
     TM = table_ministere(cat)
     ess = essentielles(json.load(open(os.path.join(a.carto, "app", "app_essentielles.json"), encoding="utf-8")))
+    DN = NE.charger(a.niveau_estime)
+    admises, mesures = NE.regles_admises(cat, DN)
     calcule, vus, dossiers_export = {}, set(), {}
     with gzip.open(src, "rb") as f:
         for it in ijson.items(f, "item"):
@@ -313,6 +349,7 @@ def main():
             v["categorie"] = public_par_regle(attente[n], d, RP)
             v["essentielle"] = n in ess   # E1
             v["ministere"] = ministere_par_regle(attente[n], TM)
+            v.update(niveau_et_gains(v, attente[n].get("nb_dossiers"), admises, DN))
             calcule[f"DN-{n}"] = v
     ancien = json.loads(Path(a.sortie).read_text(encoding="utf-8")) if Path(a.sortie).exists() else {}
     tests = tests_en_attente(attente)
@@ -327,6 +364,17 @@ def main():
           f"{len(calcule)} codées ; ministère estimé (M1, {len(TM)} organismes) : {sum('ministere' in e for e in nouveau.values())}.")
     print(f"Champs par règle : {', '.join(CHAMPS_REGLE)} ; fiche service-public liée : {sum('fiches_dila' in e for e in nouveau.values())} ; "
           f"numéro CERFA : {sum('cerfa_numeros' in e for e in nouveau.values())}.")
+    pct = lambda x: f"{x * 100:.1f} %".replace(".", ",")
+    niv = Counter(e["niveau_estime"]["regle"] for e in nouveau.values() if "niveau_estime" in e)
+    print("Niveau estimé (règles sûres, hors mix et totaux) : " + " ; ".join(
+        f"{r['id']} ({r['niveau']}) {pct(mesures['enrichies'][r['id']]['precision'])} sur les enrichies, "
+        f"{pct(mesures['echantillon_500'][r['id']]['precision'])} sur l'échantillon de 500, "
+        + (f"{niv[r['id']]} démarches" if r["id"] in admises else "NON APPLIQUÉE") for r in DN["regles"])
+        + f" ; gain administration calculé : {sum('gain_admin_central_calcule' in e for e in nouveau.values())} démarches.")
+    for r in DN["regles"]:
+        if r["id"] not in admises:
+            print(f"ALERTE : règle {r['id']} du niveau estimé sous {DN['precision_min']:.0%} de précision (enrichies ou échantillon de 500) : "
+                  f"non appliquée ; le seuil ne s'abaisse pas (donnees/assistant/niveau_estime.json).")
     print(f"Démarches de test : {len(tests)} en attente, hors codification ({sum(attente[int(i[3:])].get('nb_dossiers') or 0 for i in tests)} dossiers).")
     if nouveaux_tests:
         print(f"ALERTE : {len(nouveaux_tests)} démarches nouvelles détectées comme tests (écartées de la codification, du répertoire "

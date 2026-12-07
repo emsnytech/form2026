@@ -8,7 +8,9 @@
 app_demarches_0..3.json ET de la copie de travail <carto>/app/app_demarches.json (celle d'où update_demarches_catalog.py
 redécoupe les parts), les champs codés de donnees/assistant/codification_nouvelles.json : categorie, a_siret, a_rna,
 for_individual, loc_siege_redondante, nb_champs, nb_pj, nb_infos_api_isable, nb_pj_api_isable, region, cerfa_numeros,
-fiches_dila, essentielle, ministere.
+fiches_dila, essentielle, ministere ; et, dans des champs à part (consigne « niveau estimé et gains »), niveau_estime,
+gain_admin_{bas,central,haut}_calcule et gain_demat_{bas,haut}_estime : jamais niveau_brut_v7 ni un gain_*_v7, que lisent
+le mix et les totaux. Un niveau ou un gain qui n'est plus dans le fichier est retiré de la démarche.
 
 Marqueur d'état : `enrichissement_en_attente` reste vrai (niveau, typologie, durées et gains ne sont pas codés) ; chaque
 démarche reçoit `codification: {champ: source}`, source « regle », « regle M1 » (ministère estimé), « claude_code » ou
@@ -32,15 +34,18 @@ from collections import Counter
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
+sys.path.insert(0, str(ICI))
+from niveau_estime import CHAMPS as CHAMPS_ESTIMES
 RACINE = ICI.parents[1]
 FICHIER = RACINE / "donnees" / "assistant" / "codification_nouvelles.json"
 CARTO = os.environ.get("FORM2026_CARTOGRAPHIE", str(Path.home() / "Documents/cartographie"))
 CHAMPS_CATALOGUE = ["categorie", "a_siret", "a_rna", "for_individual", "loc_siege_redondante", "nb_champs", "nb_pj",
-                    "nb_infos_api_isable", "nb_pj_api_isable", "region", "cerfa_numeros", "fiches_dila", "essentielle", "ministere"]
+                    "nb_infos_api_isable", "nb_pj_api_isable", "region", "cerfa_numeros", "fiches_dila", "essentielle", "ministere"] + CHAMPS_ESTIMES
+TRACE_MARQUEE = {"ministere"} | set(CHAMPS_ESTIMES)   # marqueur « regle M1 », « regle R1 », « regle R2 », « regle GA »
 MARQUEUR = "codification"
 CHAMPS_TEST = ["demarche_test", "test_motif"]
 GARDES_HORS_CODIFICATION = {"a_siret", "a_rna"}     # calculés chaque mois par update_demarches_catalog.py
-RETIRES_HORS_CODIFICATION = {"for_individual"}      # absent d'une démarche en attente non codée
+RETIRES_HORS_CODIFICATION = {"for_individual"} | set(CHAMPS_ESTIMES)   # absents d'une démarche en attente non codée
 
 
 def decodifier(x):
@@ -55,8 +60,9 @@ def decodifier(x):
 
 
 def marque(champ, v):
-    """Source portée par le marqueur : « regle M1 » pour le ministère estimé, sinon la source du fichier."""
-    return f"{v['source']} {v['regle']}" if champ == "ministere" and v.get("regle") else v["source"]
+    """Source portée par le marqueur : « regle M1 » pour le ministère estimé, « regle R1 » / « regle R2 » pour le niveau estimé
+    et le gain de dématérialisation qui en découle, « regle GA » pour le gain administration calculé ; sinon la source."""
+    return f"{v['source']} {v['regle']}" if champ in TRACE_MARQUEE and v.get("regle") else v["source"]
 
 
 def appliquer(cat, F):
@@ -78,6 +84,8 @@ def appliquer(cat, F):
         if any(k in x for k in CHAMPS_TEST):
             for k in CHAMPS_TEST: x.pop(k, None)
             c["modifiees"] += 1; c["tests_retires"] += 1
+        for k in CHAMPS_ESTIMES:                     # niveau ou gain qui n'a plus de règle : retiré, jamais laissé périmé
+            if k in x and not e.get(k): x.pop(k); c["modifiees"] += 1
         m = {}
         for k in CHAMPS_CATALOGUE:
             v = e.get(k)

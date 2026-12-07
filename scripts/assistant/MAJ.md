@@ -231,10 +231,12 @@ lu par `build_index.py` en secours (une démarche enrichie n'en lit jamais rien)
      répertoire (`build_index.py`) : jamais par règle, jamais en cas de doute (`indetermine`).
    Tant qu'il reste des démarches sans public, `maj.py` reprend dans le rapport l'alerte « N démarches nouvelles sans
    codification du public (M dossiers) », sans blocage ; il ne lance pas le jugement.
-4. **Non codés** (restent « en attente ») : niveau, gains, typologie, durées, `categories_detail`, opportunités, moment de vie.
-   Le mix du compteur reste celui des démarches enrichies.
-5. **Contrôles** : `test_codification.py` (K1 à K17 : forme et valeurs, règles, jamais d'écrasement, secours, garde-fous des
-   règles du public, qualification, catalogue et marqueur, totaux, report, explorateur, règles E1 et M1, démarches de test), `test_catalogue.py`
+4. **Non codés** (restent « en attente ») : niveau d'origine, gain usagers du préremplissage, typologie, durées,
+   `categories_detail`, opportunités, moment de vie. Le mix du compteur reste celui des démarches enrichies. Niveau estimé et
+   gains calculés : point 8.
+5. **Contrôles** : `test_codification.py` (K1 à K21 : forme et valeurs, règles, jamais d'écrasement, secours, garde-fous des
+   règles du public, qualification, catalogue et marqueur, totaux, report, explorateur, règles E1 et M1, démarches de test,
+   niveau estimé et gains), `test_catalogue.py`
    (C4, C5 : valeurs codifiées jamais effacées ni recalculées) et leurs cas faux dans `test_mutations.py`.
 6. **Report dans le catalogue** (`codification_catalogue.py --carto <carto>`, préparation de `maj.py`, après la codification) :
    champs codés écrits dans `app_demarches_0..3.json` et dans la copie de travail `<carto>/app/app_demarches.json`, démarches
@@ -251,6 +253,15 @@ lu par `build_index.py` en secours (une démarche enrichie n'en lit jamais rien)
    la codification (champs remis à l'état non codé), du répertoire (`build_index.py`) et des vues par défaut de l'explorateur.
    Aucune ligne n'est retirée du catalogue ; aucune démarche enrichie n'est marquée. Rapport de `maj.py` : alertes « N
    démarches nouvelles détectées comme tests » et « N démarches nouvelles douteuses », avec leur liste. Contrôles K14 à K17.
+8. **Niveau estimé et gains** (consigne « niveau estimé et gains », décembre 2026) : `scripts/assistant/niveau_estime.py`,
+   règles, seuil (95 %) et échantillon de 500 dans `donnees/assistant/niveau_estime.json`, paramètres lus dans
+   `donnees/gains/parametres_v8.csv`. `codification_regles.py` écrit, pour les démarches en attente hors test et dans des
+   champs à part, `niveau_estime` (R1 : `nb_pj ≥ 8` → complexe ; R2 : `nb_champs + 5 × nb_pj ≤ 33` et `nb_champs ≤ 19` →
+   simple ; précision revérifiée à chaque passage sur les enrichies et l'échantillon, règle sous le seuil non appliquée avec
+   ALERTE), `gain_admin_{bas,central,haut}_calcule` (règle GA, exact sans niveau) et `gain_demat_{bas,haut}_estime` (là où
+   le niveau est estimé) ; jamais `niveau_brut_v7` ni un `gain_*_v7`. Gains calculés sur les dossiers du catalogue : relancer
+   la codification après chaque mise à jour du catalogue. Le gain usagers du préremplissage n'est pas calculé. Aucun total
+   (mix, bloc D, compteur) ne les lit. Contrôles K18 à K21.
 
 ## 3. Lien avec le skill `maj-demarches-form2026`
 

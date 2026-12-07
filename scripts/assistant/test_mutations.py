@@ -192,12 +192,33 @@ MUT_K = [("K2", "pièce Kbis, statuts, RCS plus récupérables par API", "codifi
          ("K13", "E1 sans filtre des identifiants vides", "codification_regles.py", 'for x in liste if x.get("demarche_numerique_id") is not None}', "for x in liste if 'demarche_numerique_id' in x}"),
          ("K11", "démarche enrichie écrite par le report dans le catalogue", "codification_catalogue.py",
           'if not x.get("enrichissement_en_attente"): err.append(f"{ident} est enrichie : jamais écrite"); continue', "pass"),
-         ("K11", "marqueur de codification non posé", "codification_catalogue.py", "x.pop(MARQUEUR, None); x[MARQUEUR] = m;", "pass;")]
+         ("K11", "marqueur de codification non posé", "codification_catalogue.py", "x.pop(MARQUEUR, None); x[MARQUEUR] = m;", "pass;"),
+         # Niveau estimé et gains (consigne « niveau estimé et gains », décembre 2026)
+         ("K18", "seuil de précision abaissé à 90 %", "niveau_estime.json", '"precision_min": 0.95', '"precision_min": 0.9'),
+         ("K18", "règle R1 élargie (5 pièces au lieu de 8)", "niveau_estime.json", '"nb_pj_min": 8', '"nb_pj_min": 5'),
+         ("K18", "valeur centrale du gain administration changée", "niveau_estime.json", '"admin_central": 8.96', '"admin_central": 9.05'),
+         ("K18", "précision vérifiée sur les seules démarches enrichies (échantillon de 500 ignoré)", "niveau_estime.py", "for k in m)", 'for k in ["enrichies"])'),
+         ("K18", "règle appliquée sans être admise", "niveau_estime.py", 'if r["id"] in admises and couvre(', "if couvre("),
+         ("K18", "arrondi différent de celui du CSV v8", "niveau_estime.py", "return round(x * 100) / 100", "return round(x, 2)"),
+         ("K18", "valeur de l'heure inversée (particulier / personne morale)", "niveau_estime.py", 'D["_gains"]["taux"][bool(for_individual)]', 'D["_gains"]["taux"][not for_individual]'),
+         ("K19", "niveau estimé écrit dans le champ d'origine niveau_brut_v7", "codification_regles.py", 'out["niveau_estime"] = {"valeur": niv, "regle": rid}', 'out["niveau_brut_v7"] = {"valeur": niv, "regle": rid}'),
+         ("K19", "niveau et gain de dématérialisation estimés sans règle sûre (« modéré » par défaut)", "codification_regles.py",
+          '    if niv:\n        out["niveau_estime"]', '    niv = niv or "modere"\n    if niv:\n        out["niveau_estime"]'),
+         ("K19", "niveau estimé périmé laissé dans le catalogue", "codification_catalogue.py", 'if k in x and not e.get(k): x.pop(k); c["modifiees"] += 1', "pass"),
+         ("K19", "niveau estimé reporté dans niveau_brut_v7 (entrerait dans le mix)", "codification_catalogue.py", 'x[k] = v["valeur"]; m[k] = marque(k, v)',
+          'x[{"niveau_estime": "niveau_brut_v7", "gain_admin_central_calcule": "gain_admin_central_v7"}.get(k, k)] = v["valeur"]; m[k] = marque(k, v)'),
+         ("K20", "mise à jour mensuelle qui efface le niveau estimé", "update_demarches_catalog.py", '        x["etat"] = f["state"]\n', '        x["etat"] = f["state"]; x.pop("niveau_estime", None)\n'),
+         ("K20", "total qui bouge : mix du compteur compté avec les gains calculés", "update_demarches_catalog.py",
+          'enrichis = [x for x in kept if x.get("gain_admin_central_v7") is not None]', 'enrichis = [x for x in kept if x.get("gain_admin_central_v7") is not None or x.get("gain_admin_central_calcule") is not None]')]
 CCAT = Path(__file__).with_name("codification_catalogue.py").read_text(encoding="utf-8")
 DEFT = (D / "demarches_test.json").read_text(encoding="utf-8")
 MODT = Path(__file__).with_name("demarches_test.py").read_text(encoding="utf-8")
+DEFN = (D / "niveau_estime.json").read_text(encoding="utf-8")
+MODN = Path(__file__).with_name("niveau_estime.py").read_text(encoding="utf-8")
+UPD = (R / "scripts" / "update_demarches_catalog.py").read_text(encoding="utf-8")
 SRC_K = {"codification_regles.py": (CODIF, "--script"), "build_index.py": (BIDX, "--build-index"), "codification_catalogue.py": (CCAT, "--catalogue-script"),
-         "demarches_test.json": (DEFT, "--definition"), "demarches_test.py": (MODT, "--module")}
+         "demarches_test.json": (DEFT, "--definition"), "demarches_test.py": (MODT, "--module"),
+         "niveau_estime.json": (DEFN, "--niveau-def"), "niveau_estime.py": (MODN, "--niveau-module"), "update_demarches_catalog.py": (UPD, "--update-script")}
 with tempfile.TemporaryDirectory() as tmp:
     def k(regle, quoi, args, vu_avant=True):
         global rates
@@ -264,5 +285,22 @@ with tempfile.TemporaryDirectory() as tmp:
                                ("total qui bouge : corpus compté sans les tests", '${fmtInt(DEMARCHES.length)}</div><div class="l">démarches démarche numérique chargées', '${fmtInt(demBase().length)}</div><div class="l">démarches démarche numérique chargées')):
         m = Path(tmp) / "explorer.html"; m.write_text(ex.replace(avant, apres, 1), encoding="utf-8")
         k("K17", quoi, ["--explorer", str(m)], avant in ex)
+    # Niveau estimé et gains : un total qui bouge (gain calculé écrit dans le champ d'origine), un gain faux d'un centime dans
+    # le fichier, l'explorateur qui compte ou montre les valeurs estimées sans repère.
+    def gain_dans_le_total(pp):
+        x = next(x for p in pp for x in p if x.get("gain_admin_central_calcule"))
+        for b in ("bas", "central", "haut"): x[f"gain_admin_{b}_v7"] = x[f"gain_admin_{b}_calcule"]
+    k("K20", "total qui bouge : gain administration calculé écrit dans gain_admin_*_v7", faux_catalogue(gain_dans_le_total))
+    faux = copy.deepcopy(cn); i1 = next(i for i, e in faux.items() if "gain_admin_central_calcule" in e)
+    faux[i1]["gain_admin_central_calcule"]["valeur"] = round(faux[i1]["gain_admin_central_calcule"]["valeur"] + 0.01, 2)
+    m = Path(tmp) / "codif.json"; m.write_text(json.dumps(faux, ensure_ascii=False), encoding="utf-8")
+    k("K19", "gain administration faux d'un centime dans le fichier", ["--fichier", str(m)])
+    for quoi, avant, apres in (("total qui bouge : bloc D des statistiques compté avec les gains calculés", "const dnAvecGains = DEMARCHES.filter(d=>d.gain_admin_central_v7!=null);",
+                                "const dnAvecGains = DEMARCHES.filter(d=>d.gain_admin_central_v7!=null || d.gain_admin_central_calcule!=null);"),
+                               ("niveau estimé affiché sans repère", "badge(d.niveau_estime, true)", "badge(d.niveau_estime, false)"),
+                               ("gain de dématérialisation estimé dans la colonne « Gain usagers »", "fmtInt(d.gain_usagers_realise_30)+' €' : '—'",
+                                "fmtInt(d.gain_usagers_realise_30)+' €' : (d.gain_demat_bas_estime!=null ? fmtInt(d.gain_demat_bas_estime)+' €' : '—')")):
+        m = Path(tmp) / "explorer.html"; m.write_text(ex.replace(avant, apres, 1), encoding="utf-8")
+        k("K21", quoi, ["--explorer", str(m)], avant in ex)
 print(f"\nCas faux : {len(CAS) - rates} vus sur {len(CAS)}.")
 sys.exit(1 if rates else 0)
