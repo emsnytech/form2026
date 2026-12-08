@@ -145,6 +145,19 @@ const C=M.choisir(ix,"mon espace santé",{k:20});console.log(C.principal?C.princ
     vu = m.read_text(encoding="utf-8") != MOTEUR and p != "SP-R60692"
     print(("OK      " if vu else "RATÉ    ") + f"CT1 voit son cas faux (règle de clôture coupée : « mon espace santé » → {p}, SP-R60692 attendu)")
     rates += not vu; CAS.append(None)
+# Moteur : condition « même objet » retirée (permutation trop large, première version du 8 décembre 2026), CT3 de
+# test_moteur.js (même calcul) doit voir une des cinq formulations changer.
+with tempfile.TemporaryDirectory() as tmp:
+    m = Path(tmp) / "moteur.js"; m.write_text(MOTEUR.replace(" && sansVerbe(out[j]) === sansVerbe(out[j + 1])", "", 1), encoding="utf-8")
+    code = """const M=require(process.argv[1]),fs=require('fs'),D=process.argv[2];M.chargerSigles(JSON.parse(fs.readFileSync(D+'/sigles.json')));
+const ix=M.build(JSON.parse(fs.readFileSync(D+'/index.json')));M.chargerCommunes(JSON.parse(fs.readFileSync(D+'/communes.json')));
+const P=(q)=>{const C=M.choisir(ix,q,{k:20});return (C.principal?C.principal.id:'-')+' | '+M.search(ix,q,{k:5}).map(y=>y.r.id).join(' ');};
+const Q=['fin de bail commercial','assurance habitation déménagement','mettre fin à mon contrat de téléphone','arrêter mon abonnement internet',"contrat d'assurance"];
+const a=Q.map(P);M.CLOTURE_VOISINS=false;const s=Q.map(P);console.log(Q.filter((q,i)=>a[i]!==s[i]).join(' ; ')||'aucune');"""
+    p = subprocess.run(["node", "-e", code, str(m), str(D)], capture_output=True, text=True).stdout.strip()
+    vu = m.read_text(encoding="utf-8") != MOTEUR and p not in ("", "aucune")
+    print(("OK      " if vu else "RATÉ    ") + f"CT3 voit son cas faux (condition « même objet » retirée : formulations changées : {p})")
+    rates += not vu; CAS.append(None)
 # Filtre des extraits (qualite.py, texte_publiable) : chaque règle coupée, R1 de test_donnees.py voit le texte faux gardé ;
 # la limite de 600 caractères réintroduite, R2 (volume) voit le texte long propre écarté.
 QUAL = Path(__file__).with_name("qualite.py").read_text(encoding="utf-8")
