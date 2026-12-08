@@ -804,6 +804,14 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
     for (const id of sans) if (!avec.includes(id)&&!ix.formulaires.has(ix.byId.get(id))) pb.push(`« ${q} » : ${id} (sans jumeau) retiré`); }
   verifie(`FJ6 ${QS.length} questions (référence et Annuaire, 8 premiers) : aucun cerfa de la liste à part, aucun cerfa rangé sans son équivalent affiché (${groupes} regroupements) ; sur 6 questions, aucun résultat sans jumeau retiré par la règle`,
     !pb.length, pb.slice(0,6).join(' | ')); }
+  // « Votre démarche » : quand le cerfa l'était sans la règle, son équivalent l'est avec la règle (le titre du cerfa vaut pour
+  // l'équivalent dans toutes les règles de titre : relecture du 8 décembre 2026, « aide à la personne âgée » donnait la fiche
+  // F2572 parce que l'équivalent a « en ligne » en plus ; titre complet du cerfa 12502, « (DAT-MSA) » pris pour un cas particulier).
+  const CAS7=[['aide à la personne âgée','SP-R64469','SP-R66317'],['défrichement','SP-R19258','SP-R44607'],['permis de visite prison','SP-R1027','SP-R64825'],
+    ["Déclaration d'accident du travail des salariés agricoles",'SP-R14599','SP-R17840'],["Feuille d'accident du travail ou maladie professionnelle pour les salariés agricoles",'SP-R19398','SP-R17840']];
+  const ec7=[]; for (const [q,c,e] of CAS7) { M.FORMULAIRES_JUMEAUX=false; const a=(M.choisir(ix,q,{k:20}).principal||{}).id; M.FORMULAIRES_JUMEAUX=true;
+    const b=(M.choisir(ix,q,{k:20}).principal||{}).id; if (a!==c||b!==e) ec7.push(`« ${q} » : sans la règle ${a} (attendu ${c}), avec ${b} (attendu ${e})`); }
+  verifie(`FJ7 ${CAS7.length} questions dont le cerfa est « Votre démarche » sans la règle : son équivalent l'est avec la règle`, !ec7.length, ec7.join(' | '));
 const enTete=M.search(ix,'inscription liste électorale',{k:5}).map(x=>x.r.id);
 console.log(`        (classement, hors fautes : « inscription liste électorale » → ${enTete.join(' ')} ; SP-R16396 en ${enTete.indexOf('SP-R16396')+1}e position)`);
 console.log(`\n${echecs?echecs+' échec(s)':'Toutes les situations de référence passent'}${attente?', '+attente+' en attente':''}.`);

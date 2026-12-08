@@ -356,6 +356,21 @@ for(const q of ['permis de visite prison','aide au logement','carte grise','comp
 console.log(pb.length?pb.slice(0,2).join(' | '):'aucun');"""
 MUT_FJ = [("FJ6", "cerfa retiré sans que son équivalent soit affiché", "        out[j] = [s, e];\n", "        out.splice(j, 1); j--;\n"),
           ("FJ6", "règle coupée : cerfa de la liste affiché à part", "if (api.FORMULAIRES_JUMEAUX && !sansFormulairesJumeaux", "if (false && !sansFormulairesJumeaux")]
+# FJ7 (même calcul que test_moteur.js) : le titre du cerfa ne vaut plus pour l'équivalent dans les règles de titre de choisir,
+# puis dans la règle « cas particulier » de sure ; « Votre démarche » ne passe plus à l'équivalent.
+FJ7_JS = """const M=require(process.argv[1]),fs=require('fs'),D=process.argv[2];M.chargerSigles(JSON.parse(fs.readFileSync(D+'/sigles.json')));
+const ix=M.build(JSON.parse(fs.readFileSync(D+'/index.json')));M.chargerCommunes(JSON.parse(fs.readFileSync(D+'/communes.json')));
+const C=[['aide à la personne âgée','SP-R66317'],["Déclaration d'accident du travail des salariés agricoles",'SP-R17840']];
+console.log(C.filter(([q,e])=>(M.choisir(ix,q,{k:20}).principal||{}).id!==e).map(([q])=>q).join(' ; ')||'aucun');"""
+MUT_FJ7 = [("FJ7", "titre du cerfa ignoré par les règles de titre de choisir", "const T = (r) => { const L = api.FORMULAIRES_JUMEAUX", "const T = (r) => r; const T0 = (r) => { const L = api.FORMULAIRES_JUMEAUX"),
+           ("FJ7", "titre du cerfa ignoré par la règle « cas particulier » de sure", "      .some((i) => titreOk(opt.ix.recs[i]));", "      .some((i) => titreOk(opt.ix.recs[i]) && !casParticulierTitre(r, q));")]
+with tempfile.TemporaryDirectory() as tmp:
+    for regle, quoi, avant, apres in MUT_FJ7:
+        m = Path(tmp) / "moteur.js"; m.write_text(MOTEUR.replace(avant, apres, 1), encoding="utf-8")
+        p = subprocess.run(["node", "-e", FJ7_JS, str(m), str(D)], capture_output=True, text=True).stdout.strip()
+        vu = avant in MOTEUR and p not in ("", "aucun")
+        print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi} : {p[:150]})")
+        rates += not vu; CAS.append(None)
 with tempfile.TemporaryDirectory() as tmp:
     for regle, quoi, avant, apres in MUT_FJ:
         m = Path(tmp) / "moteur.js"; m.write_text(MOTEUR.replace(avant, apres, 1), encoding="utf-8")

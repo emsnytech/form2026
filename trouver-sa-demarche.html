@@ -1291,10 +1291,13 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
   function sure(r, q, opt = {}, P = null) {
     const { pub = "", dep = "" } = opt, d = departementConnu(q, dep);
     // Formulaire jumeau : l'équivalent en ligne porte aussi le titre de son cerfa (« Demande de permis de visite (prison) »
-    // rangé sous « Demande en ligne de permis de visite ou de parloir ») ; le titre de l'un ou de l'autre suffit.
+    // rangé sous « Demande en ligne de permis de visite ou de parloir ») ; le titre de l'un ou de l'autre suffit, pour les
+    // deux règles de titre (titre sûr, cas particulier non nommé : « (DAT-MSA) » quand la question dit « salariés agricoles »).
+    // Sans jumeau, la condition est inchangée.
+    const titreOk = (x) => titreSur(opt.ix, q, x) && !casParticulierTitre(x, q);
     const titreJumeau = () => api.FORMULAIRES_JUMEAUX && opt.ix && opt.ix.papier && (opt.ix.papier.get(opt.ix.byId.get(r.id)) || [])
-      .some((i) => { const c = opt.ix.recs[i]; return titreSur(opt.ix, q, c) && !casParticulierTitre(c, q); });
-    if (!r || !(P || opt.P).pertinente(r.id) || !(titreSur(opt.ix, q, r) || titreJumeau()) || horsTerritoire(r, q) || annexe(r, q) || casParticulierTitre(r, q)) return false;
+      .some((i) => titreOk(opt.ix.recs[i]));
+    if (!r || !(P || opt.P).pertinente(r.id) || !(titreOk(r) || titreJumeau()) || horsTerritoire(r, q) || annexe(r, q)) return false;
     // Une fiche question-réponse n'est pas une démarche : jamais en « Votre démarche », sauf si la question la nomme (annexe).
     // Exception : la fiche est en tête des résultats et son titre porte tous les mots de la question (« kbis »).
     if (/Question-réponse/.test(r.ty || "") && !annexeNommee(r, q) && !(opt.tete === r && titrePorteTout(q, r))) return false;
@@ -1362,19 +1365,25 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     // formulaire sûr des 5 premiers dont le titre porte tous les mots de la question et au plus deux autres (« Demande
     // d'allocation de soutien familial (ASF) ») ; la fiche reste dans « Comprendre ».
     const DEMARCHE = /Téléservice|selNG|^Formulaire|formulaireNG/;
-    let principal = (sures[0] && /^SP-F/.test(sures[0].id) && sures.find((r) => DEMARCHE.test(r.ty || "") && titrePorteTout(q, r) && motsEnPlus(q, r) <= 2 && motsEnPlus(q, r) < motsEnPlus(q, sures[0]))) || sures[0] || null;
+    // Formulaire jumeau : l'équivalent en ligne est jugé sur le plus proche de son titre et de celui de son cerfa rangé
+    // (« Demande en ligne d'aides à l'autonomie… » a « ligne » en plus du titre de son cerfa), comme dans sure().
+    const T = (r) => { const L = api.FORMULAIRES_JUMEAUX && ix.papier ? (ix.papier.get(ix.byId.get(r.id)) || []).map((i) => ix.recs[i]) : [];
+      return [r, ...L].reduce((a, b) => { const pa = titrePorteTout(q, a), pb = titrePorteTout(q, b);
+        return pb && (!pa || motsEnPlus(q, b) < motsEnPlus(q, a)) ? b : a; }); };
+    const porteTout = (r) => titrePorteTout(q, T(r)), enPlus = (r) => motsEnPlus(q, T(r));
+    let principal = (sures[0] && /^SP-F/.test(sures[0].id) && sures.find((r) => DEMARCHE.test(r.ty || "") && porteTout(r) && enPlus(r) <= 2 && enPlus(r) < enPlus(sures[0]))) || sures[0] || null;
     // Titre le plus proche de la question : parmi les 12 premiers, une démarche sûre dont le titre porte tous les mots de la
     // question, avec le moins de mots en plus, passe devant une démarche voisine (« Mariage en France » devant « Demande d'acte
     // de mariage… », « Parcoursup » devant « Parcoursup : intégrer le calendrier… »).
-    const proches = ordre.slice(0, 12).filter((r) => titrePorteTout(q, r) && sure(r, q, { ...opt, ix, tete: ordre[0] }, P));
+    const proches = ordre.slice(0, 12).filter((r) => porteTout(r) && sure(r, q, { ...opt, ix, tete: ordre[0] }, P));
     if (proches.length) {
-      const m = (r) => motsEnPlus(q, r), best = proches.reduce((a, b) => (m(b) < m(a) ? b : a));
+      const m = (r) => enPlus(r), best = proches.reduce((a, b) => (m(b) < m(a) ? b : a));
       // une démarche (service en ligne, formulaire, Démarche Numérique) proche de la question n'est pas remplacée par une fiche
       // (sauf une démarche d'un sous-cas : « Porter plainte pour un rançongiciel » quand la question dit seulement « porter plainte »)
       const pourAutre = (r) => { const m2 = / pour (.+)$/.exec(" " + norm(r.t) + " "); if (!m2) return false; const qq = new Set(toks(q));
         return toks(m2[1]).some((t) => !qq.has(t)); };
       const demarche = (r) => (r.k === "dn" || DEMARCHE.test(r.ty || "")) && !pourAutre(r);
-      if (principal ? m(best) <= 1 && !demarche(principal) && (!titrePorteTout(q, principal) || m(principal) >= 3) : m(best) <= 2) principal = best;
+      if (principal ? m(best) <= 1 && !demarche(principal) && (!porteTout(principal) || m(principal) >= 3) : m(best) <= 2) principal = best;
     }
     // « Démarches possibles » : parmi les 3 premières, seulement celles qui passent le seuil de pertinence et portent un
     // terme de la question (hors termes trop généraux) dans leur titre ; une ou deux lignes plutôt qu'une troisième hors
