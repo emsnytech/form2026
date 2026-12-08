@@ -344,6 +344,39 @@ with tempfile.TemporaryDirectory() as tmp:
         out = subprocess.run([sys.executable, str(R / "scripts" / "classement_cerfa.py"), "--check", "--statuts", str(f)], cwd=R, capture_output=True, text=True).stdout
         vu = any(l.startswith("ÉCHEC") and l[8:].startswith(regle) for l in out.splitlines())
         print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi})")
+# Formulaires jumeaux (consigne « cerfa doublés », phase 2, 8 décembre 2026) : FJ6 de test_moteur.js (même calcul) doit voir
+# un cerfa de la liste qui disparaît alors que son équivalent n'est pas affiché, puis un cerfa resté à part (règle coupée).
+MOTEUR = Path(__file__).with_name("moteur.js").read_text(encoding="utf-8")
+FJ_JS = """const M=require(process.argv[1]),fs=require('fs'),D=process.argv[2];M.chargerSigles(JSON.parse(fs.readFileSync(D+'/sigles.json')));
+const ix=M.build(JSON.parse(fs.readFileSync(D+'/index.json')));M.chargerCommunes(JSON.parse(fs.readFileSync(D+'/communes.json')));
+const pb=[];
+for(const q of ['permis de visite prison','aide au logement','carte grise','complémentaire santé solidaire','casier judiciaire','dpae']){M.TRACE_FORMULAIRES=[];const avec=M.search(ix,q,{k:8}),tr=M.TRACE_FORMULAIRES;M.TRACE_FORMULAIRES=null;
+ for(const y of avec) if(ix.formulaires.has(ix.byId.get(y.r.id))) pb.push(q+' : '+y.r.id+' à part');
+ for(const t of tr){if(t.rang>=8)continue;const z=avec.find(z=>z.r.id===t.eq);if(!z||!(z.formulaires||[]).some(r=>r.id===t.cerfa))pb.push(q+' : '+t.cerfa+' disparu sans '+t.eq);}}
+console.log(pb.length?pb.slice(0,2).join(' | '):'aucun');"""
+MUT_FJ = [("FJ6", "cerfa retiré sans que son équivalent soit affiché", "        out[j] = [s, e];\n", "        out.splice(j, 1); j--;\n"),
+          ("FJ6", "règle coupée : cerfa de la liste affiché à part", "if (api.FORMULAIRES_JUMEAUX && !sansFormulairesJumeaux", "if (false && !sansFormulairesJumeaux")]
+# FJ7 (même calcul que test_moteur.js) : le titre du cerfa ne vaut plus pour l'équivalent dans les règles de titre de choisir,
+# puis dans la règle « cas particulier » de sure ; « Votre démarche » ne passe plus à l'équivalent.
+FJ7_JS = """const M=require(process.argv[1]),fs=require('fs'),D=process.argv[2];M.chargerSigles(JSON.parse(fs.readFileSync(D+'/sigles.json')));
+const ix=M.build(JSON.parse(fs.readFileSync(D+'/index.json')));M.chargerCommunes(JSON.parse(fs.readFileSync(D+'/communes.json')));
+const C=[['aide à la personne âgée','SP-R66317'],["Déclaration d'accident du travail des salariés agricoles",'SP-R17840']];
+console.log(C.filter(([q,e])=>(M.choisir(ix,q,{k:20}).principal||{}).id!==e).map(([q])=>q).join(' ; ')||'aucun');"""
+MUT_FJ7 = [("FJ7", "titre du cerfa ignoré par les règles de titre de choisir", "const T = (r) => { const L = api.FORMULAIRES_JUMEAUX", "const T = (r) => r; const T0 = (r) => { const L = api.FORMULAIRES_JUMEAUX"),
+           ("FJ7", "titre du cerfa ignoré par la règle « cas particulier » de sure", "      .some((i) => titreOk(opt.ix.recs[i]));", "      .some((i) => titreOk(opt.ix.recs[i]) && !casParticulierTitre(r, q));")]
+with tempfile.TemporaryDirectory() as tmp:
+    for regle, quoi, avant, apres in MUT_FJ7:
+        m = Path(tmp) / "moteur.js"; m.write_text(MOTEUR.replace(avant, apres, 1), encoding="utf-8")
+        p = subprocess.run(["node", "-e", FJ7_JS, str(m), str(D)], capture_output=True, text=True).stdout.strip()
+        vu = avant in MOTEUR and p not in ("", "aucun")
+        print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi} : {p[:150]})")
+        rates += not vu; CAS.append(None)
+with tempfile.TemporaryDirectory() as tmp:
+    for regle, quoi, avant, apres in MUT_FJ:
+        m = Path(tmp) / "moteur.js"; m.write_text(MOTEUR.replace(avant, apres, 1), encoding="utf-8")
+        p = subprocess.run(["node", "-e", FJ_JS, str(m), str(D)], capture_output=True, text=True).stdout.strip()
+        vu = avant in MOTEUR and p not in ("", "aucun")
+        print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi} : {p[:150]})")
         rates += not vu; CAS.append(None)
 print(f"\nCas faux : {len(CAS) - rates} vus sur {len(CAS)}.")
 sys.exit(1 if rates else 0)

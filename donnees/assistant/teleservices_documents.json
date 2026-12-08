@@ -1,0 +1,51 @@
+{
+ "_lisezmoi": "Fiches service-public typées « Téléservice » dont le lien mène à un document (PDF, formulaire à imprimer), pas à un service en ligne. Liste éditoriale, relevée par le diagnostic des cerfa doublés et validée le 8 décembre 2026 ; aucune règle ne l'alimente. build_index.py les présente comme formulaires (type « Formulaire », type DILA d'origine dans « ty_dila ») : elles ne sont ni des démarches en ligne, ni des équivalents en ligne d'un cerfa.",
+ "date": "2026-12-08",
+ "fiches": [
+  {
+   "id": "SP-R17201",
+   "titre": "Demande de rétablissement du droit à pension de conjoint survivant",
+   "lien": "https://www.formulaires.service-public.gouv.fr/gf/cerfa_11056.do"
+  },
+  {
+   "id": "SP-R54297",
+   "titre": "Demande de chèques-vacances : agent de la fonction publique de l'État",
+   "lien": "https://contenu.zecarte.fr/1090/Documents/Formulaire%20demande%20Ch%C3%A8ques%20Vacances.pdf"
+  },
+  {
+   "id": "SP-R65024",
+   "titre": "Attestation employeur pour les dossiers talent/motifs salarié",
+   "lien": "https://administration-etrangers-en-france.interieur.gouv.fr/particuliers/assets/docs/attestation-employeur-PT.pdf"
+  },
+  {
+   "id": "SP-R66158",
+   "titre": "Cerfa n°15787 - Demander l'avis de la DGCCRF sur les modalités d'information du consommateur sur les prix",
+   "lien": "https://www.economie.gouv.fr/files/files/directions_services/dgccrf/profil_entreprises/doc/Cerfa_N15787_01_rescrit.pdf?v=1695030959"
+  },
+  {
+   "id": "SP-R66196",
+   "titre": "Formulaire de demande d’accès des personnes nées d’une assistance médicale à la procréation à l’identité et aux données non identifiantes du tiers donneur",
+   "lien": "https://sante.gouv.fr/IMG/pdf/capadd_demandeur_formulaire_demande_acces_v_2026_05.pdf"
+  },
+  {
+   "id": "SP-R68044",
+   "titre": "Demande de complémentaire santé solidaire (Mayotte)",
+   "lien": "https://www.cssm.fr/uploads//s3711.pdf"
+  },
+  {
+   "id": "SP-R17839",
+   "titre": "Attestation de salaire MSA (hors accident du travail)",
+   "lien": "https://www.formulaires.service-public.gouv.fr/gf/cerfa_12002.do"
+  },
+  {
+   "id": "SP-R21254",
+   "titre": "Demande d'autorisation de replantation de vignes d'appellation d'origine",
+   "lien": "https://www.inao.gouv.fr/fichier/Form-RI.pdf"
+  },
+  {
+   "id": "SP-R57346",
+   "titre": "Demande de reconnaissance de lourdeur du handicap (RLH)",
+   "lien": "https://www.agefiph.fr/sites/default/files/medias/fichiers/2021-07/1_RLH_FORMULAIRE_Integral-Salarie_Juin2021.pdf"
+  }
+ ]
+}

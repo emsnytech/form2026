@@ -187,6 +187,14 @@ for f in fiches:
       'th':f['theme'] or '','ev':x.get('evenement') or '','u':'https://www.service-public.gouv.fr/%s/vosdroits/%s'%(base,fid),
       'l':g.get('lien_web_url') or '','cerfa':g.get('numero_cerfa') or '','docs':list(dict.fromkeys(docs.get(fid,[])))[:10],'dn':liens.get(fid,[])[:5],
       'm':x.get('modalite') or ''})
+# « Téléservices » qui renvoient à un document (donnees/assistant/teleservices_documents.json) : liste éditoriale, jamais de
+# règle automatique. Présentés comme formulaires : type « Formulaire », type DILA d'origine dans « ty_dila ».
+_td=os.path.join(FORM,'donnees','assistant','teleservices_documents.json')
+TS_DOCUMENTS={x['id'] for x in (json.load(open(_td,encoding='utf8'))['fiches'] if os.path.exists(_td) else [])}
+_vus=set()
+for r in recs:
+    if r['k']=='sp' and r['id'] in TS_DOCUMENTS: r['ty_dila']=r['ty']; r['ty']='Formulaire'; _vus.add(r['id'])
+print('téléservices qui renvoient à un document :',len(_vus),'présentés comme formulaires'+('' if _vus==TS_DOCUMENTS else ' ; ATTENTION absents de l\'index : '+', '.join(sorted(TS_DOCUMENTS-_vus))))
 # Liens « l » qui aboutissent à une page de connexion (service-public « mademarche », /login, /connexion, OAuth, CAS…) au lieu
 # du site de la démarche. Adresse directe, dans l'ordre : le téléservice nommé dans le lien lui-même (paramètre service=,
 # TARGET= ou backURL=), sinon une adresse de démarche du même site lue dans le fichier XML DILA de la ressource ; sans adresse
@@ -409,6 +417,18 @@ if os.path.exists(RAF):
         for i in e['ids']:
             if i in par_id: par_id[i]['raf']=[e['phrase'],e['fiche']]
             else: print('ATTENTION rien_a_faire.json : démarche absente de l\'index :',i)
+# Formulaires jumeaux (donnees/assistant/formulaires_jumeaux.json) : liste éditoriale, jamais de règle automatique. La fiche
+# du cerfa reçoit « fj » : l'id de son équivalent en ligne (« eq ») et, s'il y en a une, la remarque de couverture (« rq »).
+# Le moteur ne regroupe que si l'équivalent est une démarche en ligne nationale et ouverte (Moteur.build).
+_fj=os.path.join(FORM,'donnees','assistant','formulaires_jumeaux.json')
+if os.path.exists(_fj):
+    par_id={r['id']:r for r in recs}; n_fj=0
+    for e in json.load(open(_fj,encoding='utf8'))['jumeaux']:
+        c,q=par_id.get(e['fiche']),par_id.get(e['equivalent'])
+        if not c or not q: print('ATTENTION formulaires_jumeaux.json : fiche absente de l\'index :',e['fiche'] if not c else e['equivalent']); continue
+        if e['equivalent'] in TS_DOCUMENTS: print('ATTENTION formulaires_jumeaux.json : équivalent qui renvoie à un document, ignoré :',e['equivalent']); continue
+        c['fj']={'eq':e['equivalent'],**({'rq':e['remarque']} if e.get('remarque') else {})}; n_fj+=1
+    print('formulaires jumeaux :',n_fj,'cerfa reliés à leur équivalent en ligne')
 with open(OUT,'w') as o:
     o.write('[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in recs)+'\n]\n')
 import os; print(os.path.getsize(OUT)/1e6,'Mo')
