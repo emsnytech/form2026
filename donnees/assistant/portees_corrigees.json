@@ -14,6 +14,20 @@
       "departement": "",
       "motif": "démarche nationale de demande de la médaille d'honneur du travail (lien de la fiche service-public R57479, « Demande en ligne ») ; le service traitant n'indique pas d'adresse ; déclarée Préfecture, sous-préfecture, DDETSPP, DRIEETS, 75",
       "date": "2026-11-24"
+    },
+    {
+      "id": "DN-161502",
+      "portee": "dep",
+      "departement": "75",
+      "motif": "site parisien (après-midis ludiques pour les retraités des MEF d'Île-de-France) ; déclarée nationale, Service des ressources humaines",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "DN-161652",
+      "portee": "dep",
+      "departement": "59",
+      "motif": "galette des retraités de la DDAS 59 (titre) ; déclarée nationale, Secrétariat général des ministères économiques et financiers",
+      "date": "2026-12-08"
     }
   ]
 }
