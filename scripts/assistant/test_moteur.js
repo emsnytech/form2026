@@ -384,9 +384,11 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
     caf&&caf.bouton.texte==='Se connecter sur caf.fr'&&/connect\.caf\.fr/.test(caf.bouton.url)&&caf.lien.texte==='Lire la fiche'&&/vosdroits\/R1165$/.test(caf.lien.url), caf&&caf.bouton.texte);
   verifie('B11 autre site (service-public « mademarche ») : bouton « Lire la fiche », lien « Se connecter directement sur service-public.gouv.fr »',
     pacs&&pacs.bouton.texte==='Lire la fiche'&&pacs.lien.texte==='Se connecter directement sur service-public.gouv.fr'&&/mademarche/.test(pacs.lien.url), pacs&&pacs.lien.texte);
+  // 121 depuis l'export DILA du 8 décembre 2026 : SP-R34754 (demande de logement social en ligne) pointe désormais vers
+  // https://www.demande-logement-social.gouv.fr/compte/connexion, page de connexion reconnue par la règle de build_index.py.
   const cx=R.filter(r=>r.lc&&r.ls), grands=cx.filter(r=>r.lg), mal=cx.filter(r=>!!r.lg!==G.includes(M.siteLisible(r.lc)));
   verifie(`B12 ${cx.length} ressources à deux liens, dont ${grands.length} grands espaces (${G.join(', ')}, liste relue dans grands_espaces.json) ; adresse directe : un seul bouton`,
-    cx.length===120&&grands.length>0&&!mal.length&&dir===null&&!/caf\.fr|ameli|impots|ants\.gouv/.test(fs.readFileSync(path.join(__dirname,'moteur.js'),'utf8').match(/function boutonsConnexion[\s\S]*?\n  \}/)[0]), mal.map(r=>r.id).join(' ')); }
+    cx.length===121&&grands.length>0&&!mal.length&&dir===null&&!/caf\.fr|ameli|impots|ants\.gouv/.test(fs.readFileSync(path.join(__dirname,'moteur.js'),'utf8').match(/function boutonsConnexion[\s\S]*?\n  \}/)[0]), mal.map(r=>r.id).join(' ')); }
 // Schéma des sources (« Comment ça marche », référence v2) : trois colonnes, chiffres et dates lus dans les données.
 { const c=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche-comment.html'),'utf8'), fig=(c.match(/<figure class="sources"[\s\S]*?<\/figure>/)||[''])[0];
   const me=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','index_meta.json'),'utf8')), fr=(n)=>n.toLocaleString('fr-FR').replace(/ /g,' ');
@@ -512,8 +514,10 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
 // Démarche préfectorale ou départementale sans territoire : département seul, une ligne par département qui la propose en ligne,
 // puis le contact de la préfecture (Annuaire, ou_aller.js).
 { const C=M.choisir(ix,'ACD',{k:20}), V=M.departementsEnLigne(ix,'ACD'), ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8');
-  verifie('DP1 « ACD » : le lieu est demandé, une ligne par département (77, 78, 91) ; la page demande le département seul et donne ensuite le contact de la préfecture',
-    C.demanderLieu&&V.map(v=>v.dep).join(',')==='77,78,91'&&/deps-en-ligne/.test(ou)&&/types = \["prefecture"\]/.test(ou)&&/async function contactsUtiles/.test(ou), V.map(v=>v.dep+' '+v.r.id).join(' ; ')); }
+  // 77 et 78 depuis l'export du 8 décembre 2026 : l'ACD de l'Essonne (DN-64214, « Accord collectif départemental de l'Essonne
+  // 2022-2024 ») est close (fermeture le 6 décembre 2026) et aucune autre ACD de l'Essonne n'est publiée.
+  verifie('DP1 « ACD » : le lieu est demandé, une ligne par département (77, 78) ; la page demande le département seul et donne ensuite le contact de la préfecture',
+    C.demanderLieu&&V.map(v=>v.dep).join(',')==='77,78'&&/deps-en-ligne/.test(ou)&&/types = \["prefecture"\]/.test(ou)&&/async function contactsUtiles/.test(ou), V.map(v=>v.dep+' '+v.r.id).join(' ; ')); }
 // Affichage des réponses : une ligne par élément, « Contacts utiles » à la fin (Annuaire seulement), l'assistant ne parle pas de lui.
 { const page=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8'), ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8');
   const cons=(page.match(/function consigne\(q\) \{[\s\S]*?\n\}/)||[''])[0];
