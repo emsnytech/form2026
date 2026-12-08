@@ -712,6 +712,11 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   verifie(`VF2 ${QR.length} questions du noyau en « demande de / demander » × 5 verbes d'obtention : même « Votre démarche », hors ${Object.keys(CONNUS).length} écarts connus`,
     !nouveaux.length, nouveaux.join(' | '));
   for (const c of connus) console.log('        écart connu : '+c); }
+// Clôture (décision de l'éditeur, 8 décembre 2026) : sans verbe de clôture dans la question, « Clôturer Mon espace santé »
+// passe après « Activer Mon espace santé » ; avec le verbe, elle reste en tête.
+{ const s=M.search(ix,'mon espace santé',{k:5}).map(y=>y.r.id), a=s.indexOf('SP-R60692'), b=s.indexOf('SP-R79940'), P=(q)=>{const C=M.choisir(ix,q,{k:20});return C.principal&&C.principal.id;};
+  verifie('CT1 « mon espace santé » : SP-R60692 (activer) en « Votre démarche » et avant SP-R79940 (clôturer)', P('mon espace santé')==='SP-R60692'&&a>=0&&(b<0||a<b), s.join(' '));
+  verifie('CT2 « clôturer mon espace santé » : SP-R79940 en tête', M.search(ix,'clôturer mon espace santé',{k:3})[0].r.id==='SP-R79940', M.search(ix,'clôturer mon espace santé',{k:3}).map(y=>y.r.id).join(' ')); }
 // National avant local (consigne du 1er décembre 2026) : sans territoire connu, une démarche locale des 5 premières qui est
 // la variante d'une démarche nationale (son titre contient tout le titre de la nationale) passe après celle-ci.
 { const rang=(q,id,o={})=>M.choisir(ix,q,{...o,k:20}).liste.findIndex(r=>r.id===id);

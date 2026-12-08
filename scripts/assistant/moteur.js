@@ -349,6 +349,10 @@
   const TERRITOIRES_PARTICULIERS = [/ nouvelle caledonie /, / polynesie /, / wallis /, / futuna /, / saint pierre et miquelon /, / saint barthelemy /,
     / saint martin /, / mayotte /, / guadeloupe /, / martinique /, / guyane /, / (la )?reunion (?!d)/, / outre mer /, / alsace /, / moselle /,
     / a l etranger /, / hors de france /, / francais de l etranger /, / etablis hors de france /, / a l international /, / consulaire(s)? /, / australie /, / canada /];
+  // Clôture (décision de l'éditeur, 8 décembre 2026) : sans verbe de clôture dans la question, les titres qui commencent par
+  // « clôturer », « supprimer », « résilier » ou « fermer » passent après les autres résultats (« mon espace santé » : la fiche
+  // « Activer Mon espace santé » avant « Clôturer Mon espace santé ») ; ordre des scores gardé dans chaque groupe.
+  const CLOTURE_QUESTION = / (clotur\w*|supprim\w*|suppression|resili\w*|ferm\w*) /, CLOTURE_TITRE = /^ (cloturer|supprimer|resilier|fermer) /;
   // Fiches annexes (timbre fiscal, suivi d'une demande, titre retrouvé) : après la démarche elle-même, sauf si la question en
   // parle ; jamais en « Votre démarche » dans ce cas. [motif sur le titre, motif sur la question], textes normalisés entourés d'espaces.
   const ANNEXES = [[/ timbres? /, / timbres? /], [/^ (suivre|suivez) | ou en est | etat d avancement | suivre /, / suivre | suivi | suivie | avancement | ou en est /],
@@ -671,6 +675,10 @@
       out.push([s, i]);
     }
     out.sort((a, b) => b[0] - a[0]);
+    if (!CLOTURE_QUESTION.test(" " + norm(q) + " ")) {
+      const clot = (x) => CLOTURE_TITRE.test(" " + norm(ix.recs[x[1]].t) + " ");
+      out.sort((x, y) => clot(x) - clot(y));   // tri stable : l'ordre des scores reste dans chaque groupe
+    }
     // Jumelle locale gardée (département choisi) : placée juste après sa nationale si elle la précède.
     for (let j = 0; j < out.length; j++) {
       const n = jumelles.get(out[j][1]); if (n === undefined) continue;

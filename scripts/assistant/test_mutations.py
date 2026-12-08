@@ -134,6 +134,17 @@ const C=M.choisir(ix,"comment obtenir la prime d'activité",{k:20});console.log(
     vu = m.read_text(encoding="utf-8") != MOTEUR and p != "SP-R42726"
     print(("OK      " if vu else "RATÉ    ") + f"VF1 voit son cas faux (« obtenir » retiré de GENERAUX : « comment obtenir la prime d'activité » → {p}, SP-R42726 attendu)")
     rates += not vu; CAS.append(None)
+# Moteur : règle de clôture coupée (motif de titre qui ne trouve plus rien), CT1 de test_moteur.js (même calcul) doit voir
+# « Clôturer Mon espace santé » repasser devant « Activer Mon espace santé ».
+with tempfile.TemporaryDirectory() as tmp:
+    m = Path(tmp) / "moteur.js"; m.write_text(MOTEUR.replace("CLOTURE_TITRE = /^ (cloturer|", "CLOTURE_TITRE = /^ (?!x)x(cloturer|", 1), encoding="utf-8")
+    code = """const M=require(process.argv[1]),fs=require('fs'),D=process.argv[2];M.chargerSigles(JSON.parse(fs.readFileSync(D+'/sigles.json')));
+const ix=M.build(JSON.parse(fs.readFileSync(D+'/index.json')));M.chargerCommunes(JSON.parse(fs.readFileSync(D+'/communes.json')));
+const C=M.choisir(ix,"mon espace santé",{k:20});console.log(C.principal?C.principal.id:'aucune');"""
+    p = subprocess.run(["node", "-e", code, str(m), str(D)], capture_output=True, text=True).stdout.strip()
+    vu = m.read_text(encoding="utf-8") != MOTEUR and p != "SP-R60692"
+    print(("OK      " if vu else "RATÉ    ") + f"CT1 voit son cas faux (règle de clôture coupée : « mon espace santé » → {p}, SP-R60692 attendu)")
+    rates += not vu; CAS.append(None)
 # Filtre des extraits (qualite.py, texte_publiable) : chaque règle coupée, R1 de test_donnees.py voit le texte faux gardé ;
 # la limite de 600 caractères réintroduite, R2 (volume) voit le texte long propre écarté.
 QUAL = Path(__file__).with_name("qualite.py").read_text(encoding="utf-8")
