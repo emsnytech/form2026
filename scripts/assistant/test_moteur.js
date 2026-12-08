@@ -384,9 +384,11 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
     caf&&caf.bouton.texte==='Se connecter sur caf.fr'&&/connect\.caf\.fr/.test(caf.bouton.url)&&caf.lien.texte==='Lire la fiche'&&/vosdroits\/R1165$/.test(caf.lien.url), caf&&caf.bouton.texte);
   verifie('B11 autre site (service-public « mademarche ») : bouton « Lire la fiche », lien « Se connecter directement sur service-public.gouv.fr »',
     pacs&&pacs.bouton.texte==='Lire la fiche'&&pacs.lien.texte==='Se connecter directement sur service-public.gouv.fr'&&/mademarche/.test(pacs.lien.url), pacs&&pacs.lien.texte);
+  // 121 depuis l'export DILA du 8 décembre 2026 : SP-R34754 (demande de logement social en ligne) pointe désormais vers
+  // https://www.demande-logement-social.gouv.fr/compte/connexion, page de connexion reconnue par la règle de build_index.py.
   const cx=R.filter(r=>r.lc&&r.ls), grands=cx.filter(r=>r.lg), mal=cx.filter(r=>!!r.lg!==G.includes(M.siteLisible(r.lc)));
   verifie(`B12 ${cx.length} ressources à deux liens, dont ${grands.length} grands espaces (${G.join(', ')}, liste relue dans grands_espaces.json) ; adresse directe : un seul bouton`,
-    cx.length===120&&grands.length>0&&!mal.length&&dir===null&&!/caf\.fr|ameli|impots|ants\.gouv/.test(fs.readFileSync(path.join(__dirname,'moteur.js'),'utf8').match(/function boutonsConnexion[\s\S]*?\n  \}/)[0]), mal.map(r=>r.id).join(' ')); }
+    cx.length===121&&grands.length>0&&!mal.length&&dir===null&&!/caf\.fr|ameli|impots|ants\.gouv/.test(fs.readFileSync(path.join(__dirname,'moteur.js'),'utf8').match(/function boutonsConnexion[\s\S]*?\n  \}/)[0]), mal.map(r=>r.id).join(' ')); }
 // Schéma des sources (« Comment ça marche », référence v2) : trois colonnes, chiffres et dates lus dans les données.
 { const c=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche-comment.html'),'utf8'), fig=(c.match(/<figure class="sources"[\s\S]*?<\/figure>/)||[''])[0];
   const me=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','index_meta.json'),'utf8')), fr=(n)=>n.toLocaleString('fr-FR').replace(/ /g,' ');
@@ -512,8 +514,10 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
 // Démarche préfectorale ou départementale sans territoire : département seul, une ligne par département qui la propose en ligne,
 // puis le contact de la préfecture (Annuaire, ou_aller.js).
 { const C=M.choisir(ix,'ACD',{k:20}), V=M.departementsEnLigne(ix,'ACD'), ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8');
-  verifie('DP1 « ACD » : le lieu est demandé, une ligne par département (77, 78, 91) ; la page demande le département seul et donne ensuite le contact de la préfecture',
-    C.demanderLieu&&V.map(v=>v.dep).join(',')==='77,78,91'&&/deps-en-ligne/.test(ou)&&/types = \["prefecture"\]/.test(ou)&&/async function contactsUtiles/.test(ou), V.map(v=>v.dep+' '+v.r.id).join(' ; ')); }
+  // 77 et 78 depuis l'export du 8 décembre 2026 : l'ACD de l'Essonne (DN-64214, « Accord collectif départemental de l'Essonne
+  // 2022-2024 ») est close (fermeture le 6 décembre 2026) et aucune autre ACD de l'Essonne n'est publiée.
+  verifie('DP1 « ACD » : le lieu est demandé, une ligne par département (77, 78) ; la page demande le département seul et donne ensuite le contact de la préfecture',
+    C.demanderLieu&&V.map(v=>v.dep).join(',')==='77,78'&&/deps-en-ligne/.test(ou)&&/types = \["prefecture"\]/.test(ou)&&/async function contactsUtiles/.test(ou), V.map(v=>v.dep+' '+v.r.id).join(' ; ')); }
 // Affichage des réponses : une ligne par élément, « Contacts utiles » à la fin (Annuaire seulement), l'assistant ne parle pas de lui.
 { const page=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8'), ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8');
   const cons=(page.match(/function consigne\(q\) \{[\s\S]*?\n\}/)||[''])[0];
@@ -708,6 +712,17 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   verifie(`VF2 ${QR.length} questions du noyau en « demande de / demander » × 5 verbes d'obtention : même « Votre démarche », hors ${Object.keys(CONNUS).length} écarts connus`,
     !nouveaux.length, nouveaux.join(' | '));
   for (const c of connus) console.log('        écart connu : '+c); }
+// Clôture (décisions de l'éditeur, 8 décembre 2026) : sans verbe de clôture dans la question, un titre « Clôturer / Supprimer /
+// Résilier / Fermer … » passe derrière son voisin immédiat de même objet si son score ne le dépasse pas de plus de 5 %.
+{ const P=(q)=>{const C=M.choisir(ix,q,{k:20});return (C.principal?C.principal.id:'-')+' | '+M.search(ix,q,{k:5}).map(y=>y.r.id).join(' ');};
+  const s=M.search(ix,'mon espace santé',{k:5}).map(y=>y.r.id), a=s.indexOf('SP-R60692'), b=s.indexOf('SP-R79940');
+  verifie('CT1 « mon espace santé » : SP-R60692 (activer) en « Votre démarche » et devant SP-R79940 (clôturer)', P('mon espace santé').startsWith('SP-R60692 ')&&a>=0&&(b<0||a<b), s.join(' '));
+  verifie('CT2 « clôturer mon espace santé » : SP-R79940 en tête', M.search(ix,'clôturer mon espace santé',{k:3})[0].r.id==='SP-R79940', M.search(ix,'clôturer mon espace santé',{k:3}).map(y=>y.r.id).join(' '));
+  // Formulations relevées par l'éditeur sur la première version (trop large) : résultats identiques à ceux sans la règle (main).
+  const Q4=['fin de bail commercial','assurance habitation déménagement','mettre fin à mon contrat de téléphone','arrêter mon abonnement internet','contrat d\'assurance'];
+  const avec=Q4.map(P); M.CLOTURE_VOISINS=false; const sans=Q4.map(P); M.CLOTURE_VOISINS=true;
+  const ecarts=Q4.filter((q,i)=>avec[i]!==sans[i]);
+  verifie(`CT3 ${Q4.length} formulations de fin de contrat ou d'assurance : « Votre démarche » et 5 premiers identiques avec et sans la règle`, !ecarts.length, ecarts.map(q=>q+' : '+sans[Q4.indexOf(q)]+' → '+avec[Q4.indexOf(q)]).join(' ; ')); }
 // National avant local (consigne du 1er décembre 2026) : sans territoire connu, une démarche locale des 5 premières qui est
 // la variante d'une démarche nationale (son titre contient tout le titre de la nationale) passe après celle-ci.
 { const rang=(q,id,o={})=>M.choisir(ix,q,{...o,k:20}).liste.findIndex(r=>r.id===id);

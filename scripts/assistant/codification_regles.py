@@ -351,6 +351,10 @@ def main():
             v["ministere"] = ministere_par_regle(attente[n], TM)
             v.update(niveau_et_gains(v, attente[n].get("nb_dossiers"), admises, DN))
             calcule[f"DN-{n}"] = v
+    # Démarche en attente absente de l'export du jour (close ou retirée entre deux exports) : aucun champ lu dans le
+    # formulaire, mais le gain administration (règle GA, exact, sans niveau) ne dépend que des dossiers du catalogue.
+    for n in attente:
+        if n not in vus: calcule[f"DN-{n}"] = niveau_et_gains({}, attente[n].get("nb_dossiers"), admises, DN)
     ancien = json.loads(Path(a.sortie).read_text(encoding="utf-8")) if Path(a.sortie).exists() else {}
     tests = tests_en_attente(attente)
     nouveau = fusionner(ancien, calcule, {f"DN-{n}" for n in attente}, date, tests)

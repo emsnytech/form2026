@@ -1,6 +1,6 @@
 {
  "objet": "Accueil, « Les plus demandées ». Corrigeable à la main, et gardé d'une mise à jour à l'autre : editeur.epingle (colonne Démarche Numérique : mots du titre, dans l'ordre voulu) ; editeur.exclu (clés Démarche Numérique, ou titre ou id d'une ligne nationale, à écarter) ; editeur.fiche_imposee ({nom de la démarche de l'Observatoire : {fiche : id SP, raison : une phrase}}, fiche proposée imposée aux candidates nationales, réservée à cette ligne) ; editeur.ajout (lignes nationales imposées, même absentes des candidates de l'Observatoire : titre, organisme, ids, fiche, requete, precision, position 1, 2 ou 3, jusqua = date de sortie AAAA-MM-JJ, raison = une phrase, remplace = titre ou id d'une ligne du socle écartée tant que l'ajout est actif, et qui revient quand il sort ; une fois jusqua passée, la ligne quitte la colonne à la mise à jour suivante, et le journal l'indique) ; les propositions d'actualité sont dans actualite_nationales.json, et n'entrent dans la colonne que recopiées ici ; pour chaque ligne, ids (ses démarches), fiche (fiche service-public) et question_lieu (question posée quand ses démarches sont locales).",
- "date": "2026-12-01",
+ "date": "2026-12-08",
  "nationales": [
   {
    "titre": "S'inscrire sur les listes électorales",
@@ -37,7 +37,7 @@
    "cle": "medaille honneur travail",
    "titre": "Demander la médaille d'honneur du travail",
    "organisme": "Préfecture, sous-préfecture, DDETSPP, DRIEETS",
-   "dossiers": 813341,
+   "dossiers": 815165,
    "dossiers_arrondis": "800 000",
    "variantes": 2,
    "ids": [
@@ -51,7 +51,7 @@
    "cle": "verification prealable embauche",
    "titre": "Vérifier le titre de séjour d'un futur salarié",
    "organisme": "5 démarches départementales",
-   "dossiers": 533049,
+   "dossiers": 535200,
    "dossiers_arrondis": "500 000",
    "variantes": 5,
    "ids": [
@@ -68,7 +68,7 @@
    "cle": "pass culture",
    "titre": "Demander le crédit du pass Culture",
    "organisme": "Ministère de la Culture",
-   "dossiers": 302059,
+   "dossiers": 302939,
    "dossiers_arrondis": "300 000",
    "variantes": 7,
    "ids": [
@@ -94,7 +94,7 @@
    "volume_arrondi": "400 000 000",
    "usagers": "Particulier, Autres",
    "fiche_proposee": "SP-R60692",
-   "fiche_titre": "Mon espace santé"
+   "fiche_titre": "Activer Mon espace santé"
   },
   {
    "nom": "Rechercher des offres d’emploi (France Travail)",
@@ -192,70 +192,70 @@
    "cle": "medaille honneur travail",
    "titre": "Demander la médaille d'honneur du travail",
    "organisme": "Préfecture, sous-préfecture, DDETSPP, DRIEETS",
-   "dossiers": 813341,
+   "dossiers": 815165,
    "variantes": 2
-  },
-  {
-   "cle": "verification prealable embauche",
-   "titre": "Vérifier le titre de séjour d'un futur salarié",
-   "organisme": "5 démarches départementales",
-   "dossiers": 533049,
-   "variantes": 5
   },
   {
    "cle": "consultation domaine version mai",
    "titre": "Consultation du Domaine (version de mai 2020)",
    "organisme": "Direction de l'immobilier de l'État",
-   "dossiers": 530472,
+   "dossiers": 532434,
    "variantes": 2
   },
   {
    "cle": "caf prestations familiales cmg attestation mensuelle micro creche",
    "titre": "CAF - PRESTATIONS FAMILIALES - CMG : ATTESTATION MENSUELLE MICRO-CRECHE",
    "organisme": "61 démarches départementales",
-   "dossiers": 484372,
+   "dossiers": 488271,
    "variantes": 61
   },
   {
    "cle": "pass culture",
    "titre": "Demander le crédit du pass Culture",
    "organisme": "Ministère de la Culture",
-   "dossiers": 302059,
+   "dossiers": 302939,
    "variantes": 7
-  },
-  {
-   "cle": "medaille honneur ou communale collectivites",
-   "titre": "Médaille d'honneur Régionale, Départementale ou Communale - Collectivités",
-   "organisme": "Préfecture de département",
-   "dossiers": 295705,
-   "variantes": 1
   },
   {
    "cle": "communication reactivation neph national dossierpermisdeconduire",
    "titre": "Communication/réactivation du NEPH national (dossierpermisdeconduire)",
    "organisme": "Ministère de l'Intérieur",
-   "dossiers": 295008,
+   "dossiers": 297899,
+   "variantes": 1
+  },
+  {
+   "cle": "medaille honneur ou communale collectivites",
+   "titre": "Médaille d'honneur Régionale, Départementale ou Communale - Collectivités",
+   "organisme": "Préfecture de département",
+   "dossiers": 295873,
    "variantes": 1
   },
   {
    "cle": "cd92 renouvellement titre amethyste v1",
    "titre": "CD92 - Demande de renouvellement de titre améthyste (v1.5)",
    "organisme": "Conseil Départemental des Hauts-de-Seine",
-   "dossiers": 216909,
+   "dossiers": 218444,
    "variantes": 1
   },
   {
    "cle": "caf prestations familiales cmg attestation mensuelle garde domicile",
    "titre": "CAF - PRESTATIONS FAMILIALES - CMG : ATTESTATION MENSUELLE GARDE A DOMICILE",
    "organisme": "62 démarches départementales",
-   "dossiers": 153349,
+   "dossiers": 154407,
    "variantes": 62
   },
   {
    "cle": "centre national jeunesse",
    "titre": "Centre du Service National Jeunesse",
    "organisme": "Direction du Service National et de la Jeunesse",
-   "dossiers": 145261,
+   "dossiers": 148730,
+   "variantes": 1
+  },
+  {
+   "cle": "pref33 authentification titres sejour cartes identite europeennes",
+   "titre": "PREF33 - Authentification des titres de séjour et cartes d'identité européennes",
+   "organisme": "Préfecture de la Gironde",
+   "dossiers": 142549,
    "variantes": 1
   }
  ],

@@ -1,25 +1,25 @@
 {
  "_commentaire": "Produit par scripts/chiffres_accueil.py ; lu par scripts/sync_accueil.py. Ne pas modifier à la main.",
  "descriptif": {
-  "date": "2026-12-01",
-  "fichier": "slim_20261201.jsonl",
+  "date": "2026-12-08",
+  "fichier": "slim_20261208.jsonl",
   "source": "Descriptif des démarches publiées (data.gouv.fr), export hebdomadaire de maj.py (slim le plus récent)",
   "note": "open data compté tel quel, démarches de test comprises, comme le catalogue (PR #139)",
   "date_fiches_ministeres": "2026-10-21",
-  "demarches": 45128,
-  "dossiers": 20391423,
+  "demarches": 45310,
+  "dossiers": 20485936,
   "par_etat": {
    "publiee": {
-    "demarches": 13646,
-    "dossiers": 12122401
+    "demarches": 13741,
+    "dossiers": 12148830
    },
    "close": {
-    "demarches": 30789,
-    "dossiers": 7171715
+    "demarches": 30876,
+    "dossiers": 7239793
    },
    "depubliee": {
     "demarches": 693,
-    "dossiers": 1097307
+    "dossiers": 1097313
    }
   }
  },

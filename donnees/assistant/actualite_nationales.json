@@ -1,11 +1,11 @@
 {
  "objet": "Propositions d'actualité pour la colonne « Démarches nationales », régénérées à chaque mise à jour par scripts/assistant/actualite.py. Ne changent pas l'affichage : l'éditeur recopie la proposition qu'il valide dans plus_demandees.json (editeur.ajout, avec position, jusqua et raison). Note : personnes touchées, urgence, échéance et obligation, de 0 à 2 chacun, plus 1 si une actualité de service-public.gouv.fr des 15 derniers jours cite la fiche. Poids provisoires, en tête du script.",
- "date": "2026-12-01",
+ "date": "2026-12-08",
  "signaux": {
   "export_precedent": "empreintes_dila.json",
-  "nouvelles": 1,
-  "modifiees": 136,
-  "actualites_citees": 20,
+  "nouvelles": 2,
+  "modifiees": 34,
+  "actualites_citees": 19,
   "echeances_actives": 2,
   "echeances_sans_date": [
    "declaration-revenus-2027",
@@ -36,6 +36,62 @@
   },
   {
    "ids": [
+    "SP-R10665",
+    "SP-R11193",
+    "SP-R31528"
+   ],
+   "fiche": "SP-F1637",
+   "titre": "Actualisation mensuelle France Travail (anciennement Pôle emploi)",
+   "note": 3,
+   "detail": {
+    "personnes": 2,
+    "urgence": 0,
+    "echeance": 0,
+    "obligation": 0,
+    "actualite": 1
+   },
+   "raison": "fiche modifiée le 1er décembre 2026 (mène à un service en ligne) ; citée dans l'actualité du 7 décembre 2026 (« Bénéficiaires du RSA : les règles concernant l’inscription à France Travail évoluent »)",
+   "date_sortie_proposee": "2027-01-06",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
+    "SP-R74067"
+   ],
+   "fiche": "SP-F33667",
+   "titre": "Chèque énergie",
+   "note": 3,
+   "detail": {
+    "personnes": 2,
+    "urgence": 0,
+    "echeance": 0,
+    "obligation": 0,
+    "actualite": 1
+   },
+   "raison": "citée dans l'actualité du 7 décembre 2026 (« Comment bénéficier du chèque énergie en 2027 ? »)",
+   "date_sortie_proposee": "2027-01-06",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
+    "SP-R10665"
+   ],
+   "fiche": "SP-F13240",
+   "titre": "Chômage : quelles sont les catégories de classification des demandeurs d'emploi ?",
+   "note": 3,
+   "detail": {
+    "personnes": 2,
+    "urgence": 0,
+    "echeance": 0,
+    "obligation": 0,
+    "actualite": 1
+   },
+   "raison": "citée dans l'actualité du 3 décembre 2026 (« Chômage : du nouveau pour les bénéficiaires d’un congé de paternité ou d’adoption »)",
+   "date_sortie_proposee": "2027-01-02",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
     "SP-R64882",
     "SP-R79875"
    ],
@@ -49,9 +105,9 @@
     "obligation": 0,
     "actualite": 1
    },
-   "raison": "fiche modifiée le 24 novembre 2026 (mène à un service en ligne) ; citée dans l'actualité du 30 novembre 2026 (« Encadrement du niveau des loyers : le dispositif est prolongé pour 2 ans »)",
+   "raison": "citée dans l'actualité du 30 novembre 2026 (« Encadrement du niveau des loyers : le dispositif est prolongé pour 2 ans »)",
    "date_sortie_proposee": "2026-12-30",
-   "dans_l_index": false
+   "dans_l_index": true
   },
   {
    "ids": [
@@ -105,7 +161,7 @@
     "obligation": 0,
     "actualite": 1
    },
-   "raison": "citée dans l'actualité du 27 novembre 2026 (« CAF : le calendrier 2027 des versements de prestations est paru »)",
+   "raison": "citée dans l'actualité du 27 novembre 2026 (« Caf : le calendrier 2027 des versements de prestations est paru »)",
    "date_sortie_proposee": "2026-12-27",
    "dans_l_index": true
   },
@@ -144,62 +200,6 @@
     "actualite": 1
    },
    "raison": "citée dans l'actualité du 24 novembre 2026 (« Légalisation ou apostille d’un document établi à l’étranger : un nouveau simulateur vous renseigne »)",
-   "date_sortie_proposee": "2026-12-24",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R1165"
-   ],
-   "fiche": "SP-F963",
-   "titre": "Grossesse : examens médicaux",
-   "note": 3,
-   "detail": {
-    "personnes": 2,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 0,
-    "actualite": 1
-   },
-   "raison": "citée dans l'actualité du 17 novembre 2026 (« Infertilité : un courriel envoyé pour sensibiliser les femmes et les hommes de 29 ans »)",
-   "date_sortie_proposee": "2026-12-17",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R3049",
-    "SP-R18438",
-    "SP-R1165"
-   ],
-   "fiche": "SP-F16225",
-   "titre": "Je deviens parent",
-   "note": 3,
-   "detail": {
-    "personnes": 2,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 0,
-    "actualite": 1
-   },
-   "raison": "citée dans l'actualité du 17 novembre 2026 (« Infertilité : un courriel envoyé pour sensibiliser les femmes et les hommes de 29 ans »)",
-   "date_sortie_proposee": "2026-12-17",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R69012"
-   ],
-   "fiche": "SP-F31301",
-   "titre": "Que faire en cas de litige lié à la location d'un logement ?",
-   "note": 3,
-   "detail": {
-    "personnes": 2,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 1,
-    "actualite": 0
-   },
-   "raison": "fiche modifiée le 24 novembre 2026 (mène à un service en ligne)",
    "date_sortie_proposee": "2026-12-24",
    "dans_l_index": true
   }

@@ -26,7 +26,13 @@ def hausse(pct):   # pct % d'entrées en plus (copies renumérotées)
 
 
 def epure(d, champ, ids):  # retire des variantes d'une ligne et divise ses dossiers par 3
-    r = d["a_la_une.json"]["retenues"][champ]; r["ids"] = r["ids"][:ids] if ids else r["ids"]; r["dossiers"] //= 3
+    # champ None : la première ligne qui a plus de `ids` variantes (le cas « variantes sorties » ne dépend pas de la place
+    # d'une ligne, qui change chaque semaine : le 8 décembre 2026, la 2e ligne était nouvelle et n'avait qu'une variante).
+    L = d["a_la_une.json"]["retenues"]
+    if champ is None:   # aucune ligne assez fournie : le cas faux est impossible, le script échoue (il ne saute jamais le cas)
+        champ = next((i for i, x in enumerate(L) if len(x["ids"]) > ids), None)
+        if champ is None: raise SystemExit(f"aucune ligne de « À la une » avec plus de {ids} variantes : cas faux P3 (alerte) impossible")
+    r = L[champ]; r["ids"] = r["ids"][:ids] if ids else r["ids"]; r["dossiers"] //= 3
 
 
 def premier_extrait(d):
@@ -68,7 +74,7 @@ CAS = [  # (règle attendue, niveau attendu, script, mutation)
     ("P1", "ÉCHEC", "test_selections.py", lambda d: d["plus_demandees.json"]["candidates_nationales"][9].update(fiche_proposee=d["plus_demandees.json"]["candidates_nationales"][4]["fiche_proposee"])),
     ("P2", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["retenues"][2]["ids"].append("DN-138339")),
     ("P3", "ÉCHEC", "test_selections.py", lambda d: epure(d, 4, 0)),
-    ("P3", "ALERTE", "test_selections.py", lambda d: epure(d, 1, 3)),
+    ("P3", "ALERTE", "test_selections.py", lambda d: epure(d, None, 3)),
     ("P6", "ÉCHEC", "test_selections.py", lambda d: d["plus_demandees.json"].update(candidates_nationales=[])),
     ("P4", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["editeur"]["epingle"].append("demarche inexistante")),
     ("P5", "ÉCHEC", "test_selections.py", lambda d: next(iter(d["plus_demandees.json"]["editeur"]["fiche_imposee"].values())).update(fiche="SP-R0")),
@@ -127,6 +133,30 @@ const C=M.choisir(ix,"comment obtenir la prime d'activité",{k:20});console.log(
     p = subprocess.run(["node", "-e", code, str(m), str(D)], capture_output=True, text=True).stdout.strip()
     vu = m.read_text(encoding="utf-8") != MOTEUR and p != "SP-R42726"
     print(("OK      " if vu else "RATÉ    ") + f"VF1 voit son cas faux (« obtenir » retiré de GENERAUX : « comment obtenir la prime d'activité » → {p}, SP-R42726 attendu)")
+    rates += not vu; CAS.append(None)
+# Moteur : règle de clôture coupée (motif de titre qui ne trouve plus rien), CT1 de test_moteur.js (même calcul) doit voir
+# « Clôturer Mon espace santé » repasser devant « Activer Mon espace santé ».
+with tempfile.TemporaryDirectory() as tmp:
+    m = Path(tmp) / "moteur.js"; m.write_text(MOTEUR.replace("CLOTURE_TITRE = /^ (cloturer|", "CLOTURE_TITRE = /^ (?!x)x(cloturer|", 1), encoding="utf-8")
+    code = """const M=require(process.argv[1]),fs=require('fs'),D=process.argv[2];M.chargerSigles(JSON.parse(fs.readFileSync(D+'/sigles.json')));
+const ix=M.build(JSON.parse(fs.readFileSync(D+'/index.json')));M.chargerCommunes(JSON.parse(fs.readFileSync(D+'/communes.json')));
+const C=M.choisir(ix,"mon espace santé",{k:20});console.log(C.principal?C.principal.id:'aucune');"""
+    p = subprocess.run(["node", "-e", code, str(m), str(D)], capture_output=True, text=True).stdout.strip()
+    vu = m.read_text(encoding="utf-8") != MOTEUR and p != "SP-R60692"
+    print(("OK      " if vu else "RATÉ    ") + f"CT1 voit son cas faux (règle de clôture coupée : « mon espace santé » → {p}, SP-R60692 attendu)")
+    rates += not vu; CAS.append(None)
+# Moteur : condition « même objet » retirée (permutation trop large, première version du 8 décembre 2026), CT3 de
+# test_moteur.js (même calcul) doit voir une des cinq formulations changer.
+with tempfile.TemporaryDirectory() as tmp:
+    m = Path(tmp) / "moteur.js"; m.write_text(MOTEUR.replace(" && sansVerbe(out[j]) === sansVerbe(out[j + 1])", "", 1), encoding="utf-8")
+    code = """const M=require(process.argv[1]),fs=require('fs'),D=process.argv[2];M.chargerSigles(JSON.parse(fs.readFileSync(D+'/sigles.json')));
+const ix=M.build(JSON.parse(fs.readFileSync(D+'/index.json')));M.chargerCommunes(JSON.parse(fs.readFileSync(D+'/communes.json')));
+const P=(q)=>{const C=M.choisir(ix,q,{k:20});return (C.principal?C.principal.id:'-')+' | '+M.search(ix,q,{k:5}).map(y=>y.r.id).join(' ');};
+const Q=['fin de bail commercial','assurance habitation déménagement','mettre fin à mon contrat de téléphone','arrêter mon abonnement internet',"contrat d'assurance"];
+const a=Q.map(P);M.CLOTURE_VOISINS=false;const s=Q.map(P);console.log(Q.filter((q,i)=>a[i]!==s[i]).join(' ; ')||'aucune');"""
+    p = subprocess.run(["node", "-e", code, str(m), str(D)], capture_output=True, text=True).stdout.strip()
+    vu = m.read_text(encoding="utf-8") != MOTEUR and p not in ("", "aucune")
+    print(("OK      " if vu else "RATÉ    ") + f"CT3 voit son cas faux (condition « même objet » retirée : formulations changées : {p})")
     rates += not vu; CAS.append(None)
 # Filtre des extraits (qualite.py, texte_publiable) : chaque règle coupée, R1 de test_donnees.py voit le texte faux gardé ;
 # la limite de 600 caractères réintroduite, R2 (volume) voit le texte long propre écarté.
