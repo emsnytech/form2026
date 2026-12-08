@@ -29,7 +29,9 @@ def epure(d, champ, ids):  # retire des variantes d'une ligne et divise ses doss
     # champ None : la première ligne qui a plus de `ids` variantes (le cas « variantes sorties » ne dépend pas de la place
     # d'une ligne, qui change chaque semaine : le 8 décembre 2026, la 2e ligne était nouvelle et n'avait qu'une variante).
     L = d["a_la_une.json"]["retenues"]
-    if champ is None: champ = next(i for i, x in enumerate(L) if len(x["ids"]) > ids)
+    if champ is None:   # aucune ligne assez fournie : le cas faux est impossible, le script échoue (il ne saute jamais le cas)
+        champ = next((i for i, x in enumerate(L) if len(x["ids"]) > ids), None)
+        if champ is None: raise SystemExit(f"aucune ligne de « À la une » avec plus de {ids} variantes : cas faux P3 (alerte) impossible")
     r = L[champ]; r["ids"] = r["ids"][:ids] if ids else r["ids"]; r["dossiers"] //= 3
 
 
