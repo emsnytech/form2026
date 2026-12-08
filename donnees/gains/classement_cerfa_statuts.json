@@ -1,6 +1,6 @@
 {
-  "_lisezmoi": "Statut de chaque entrée du classement CERFA dont la nature a été examinée. Appliqué à explorer.html par scripts/classement_cerfa.py, avec donnees/gains/telechargements_dila.csv. Une pièce jointe sort si sa démarche parente figure au classement ; un formulaire sort pour « en_ligne » seulement si une démarche correspond vraiment à ce formulaire.",
-  "date_examen": "2026-11-05",
+  "_lisezmoi": "Statut de chaque entrée du classement CERFA dont la nature a été examinée. Appliqué à explorer.html par scripts/classement_cerfa.py, avec donnees/gains/telechargements_dila.csv. Une pièce jointe sort si sa démarche parente figure au classement ; un formulaire sort pour « en_ligne » seulement si une démarche correspond vraiment à ce formulaire. Un formulaire retiré pour « en_ligne » porte un motif et le lien de son équivalent (champ equivalent : id, titre, url).",
+  "date_examen": "2026-12-08",
   "statuts": {
     "11527*03": {
       "statut": "retire",
@@ -41,13 +41,13 @@
       "statut": "mention",
       "categorie": "B",
       "parent_au_classement": false,
-      "mention": "Pièce de la demande de carte de séjour « salarié détaché ICT », absente du classement : seule représentation de ce flux."
+      "mention": "Pièce de la demande de carte de séjour « salarié détaché ICT », absente du classement : seule représentation de ce flux. La fiche service-public cite une voie en ligne ; même objet non établi."
     },
     "15614*04": {
       "statut": "mention",
       "categorie": "B",
       "parent_au_classement": false,
-      "mention": "Pièce de la demande de carte de séjour Passeport Talent, absente du classement : seule représentation de ce flux."
+      "mention": "Pièce de la demande de carte de séjour Passeport Talent, absente du classement : seule représentation de ce flux. La fiche service-public cite une voie en ligne ; même objet non établi."
     },
     "15615*01": {
       "statut": "mention",
@@ -71,7 +71,7 @@
       "statut": "mention",
       "categorie": "titre",
       "titre_corrige": "Notification d'un détachement de courte durée (90 jours au plus) d'un salarié étranger titulaire d'un titre de séjour européen ICT",
-      "mention": "Titre rétabli d'après le formulaire officiel : notification autonome, pas une pièce jointe."
+      "mention": "Titre rétabli d'après le formulaire officiel : notification autonome, pas une pièce jointe. La fiche service-public cite une voie en ligne ; même objet non établi."
     },
     "10103*14": {
       "statut": "mention",
@@ -87,7 +87,7 @@
       "statut": "mention",
       "categorie": "C",
       "parent_au_classement": false,
-      "mention": "Convention de droit privé, conservée : à joindre à la demande de visa ou de titre de séjour, absente du classement."
+      "mention": "Convention de droit privé, conservée : à joindre à la demande de visa ou de titre de séjour, absente du classement. La fiche service-public cite une voie en ligne ; même objet non établi."
     },
     "16079*03": {
       "statut": "mention",
@@ -98,7 +98,12 @@
     "11796*01": {
       "statut": "retire",
       "categorie": "en_ligne",
-      "motif": "Déjà en ligne sur Démarche Numérique : 798 904 dossiers sur des démarches qui portent ce même objet, dont 773 349 sur la démarche nationale."
+      "motif": "Déjà en ligne sur Démarche Numérique : 798 904 dossiers sur des démarches qui portent ce même objet, dont 773 349 sur la démarche nationale.",
+      "equivalent": {
+        "id": "DN-69348",
+        "titre": "Médaille d'honneur du travail employeur/salarié",
+        "url": "https://demarche.numerique.gouv.fr/commencer/mhtravail"
+      }
     },
     "11733*02": {
       "statut": "non_chiffre",
@@ -114,6 +119,161 @@
       "statut": "non_chiffre",
       "categorie": "volume",
       "mention": "Aucun téléchargement compté dans le fichier DILA : non chiffré. Cela ne dit rien de son usage réel, le formulaire pouvant circuler par d'autres canaux."
+    },
+    "13984": {
+      "statut": "retire",
+      "categorie": "en_ligne",
+      "motif": "Déjà en ligne : la déclaration se fait sur le portail du ministère de l'agriculture (téléservice « Déclaration de manipulation de denrées alimentaires d'origine animale », qui porte le numéro de ce Cerfa). Volume en ligne non publié.",
+      "equivalent": {
+        "id": "SP-R44572",
+        "titre": "Déclaration de manipulation de denrées alimentaires d'origine animale",
+        "url": "https://agriculture-portail.6tzen.fr/default/requests/Cerfa13984/"
+      }
+    },
+    "14069*05": {
+      "statut": "retire",
+      "categorie": "en_ligne",
+      "motif": "Déjà en ligne sur demande-logement-social.gouv.fr : 747 916 demandes initiales et 1 445 685 renouvellements en ligne (Observatoire, édition du 15 octobre 2026).",
+      "equivalent": {
+        "id": "SP-R34754",
+        "titre": "Demande de logement social en ligne (et renouvellement de demande)",
+        "url": "https://www.demande-logement-social.gouv.fr/compte/connexion"
+      }
+    },
+    "13824*04": {
+      "statut": "mention",
+      "categorie": "en_ligne_proche",
+      "mention": "Une démarche en ligne proche existe (démarche locale sur Démarche Numérique pour un établissement recevant du public, en Gironde). Même objet non établi : le formulaire reste au classement."
+    },
+    "10798*04": {
+      "statut": "mention",
+      "categorie": "en_ligne_proche",
+      "mention": "Une démarche en ligne proche existe (achat en ligne du timbre fiscal de l'attestation d'accueil). Même objet non établi : le formulaire reste au classement."
+    },
+    "12818*02": {
+      "statut": "mention",
+      "categorie": "en_ligne_proche",
+      "mention": "Une démarche en ligne proche existe (démarche régionale sur Démarche Numérique pour la VAE animation et sport, en Normandie). Même objet non établi : le formulaire reste au classement."
+    },
+    "15277*04": {
+      "statut": "mention",
+      "categorie": "en_ligne_proche",
+      "mention": "Une démarche en ligne proche existe (démarche préfectorale sur Démarche Numérique, en Seine-Saint-Denis). Même objet non établi : le formulaire reste au classement."
+    },
+    "16212*05": {
+      "statut": "mention",
+      "categorie": "en_ligne_proche",
+      "mention": "Une démarche en ligne proche existe (démarche académique sur Démarche Numérique, en Tarn-et-Garonne). Même objet non établi : le formulaire reste au classement. À remplir en ligne puis à imprimer et envoyer : cela ne supprime ni l'impression ni l'envoi."
+    },
+    "11203*03": {
+      "statut": "mention",
+      "categorie": "en_ligne_proche",
+      "mention": "Une démarche en ligne proche existe (démarche préfectorale sur Démarche Numérique, en Meurthe-et-Moselle). Même objet non établi : le formulaire reste au classement."
+    },
+    "15652*01": {
+      "statut": "mention",
+      "categorie": "en_ligne_proche",
+      "mention": "Une démarche en ligne proche existe (démarche intercommunale sur Démarche Numérique, dans le Libournais). Même objet non établi : le formulaire reste au classement."
+    },
+    "14098*02": {
+      "statut": "mention",
+      "categorie": "en_ligne_proche",
+      "mention": "Une démarche en ligne proche existe (démarche préfectorale sur Démarche Numérique, en Haute-Marne). Même objet non établi : le formulaire reste au classement."
+    },
+    "15651*01": {
+      "statut": "mention",
+      "categorie": "en_ligne_proche",
+      "mention": "Une démarche en ligne proche existe (démarche intercommunale sur Démarche Numérique, dans le sud de l'Oise). Même objet non établi : le formulaire reste au classement."
+    },
+    "13408*14": {
+      "statut": "mention",
+      "categorie": "en_ligne_proche",
+      "mention": "Une démarche en ligne proche existe (démarche sur Démarche Numérique portant le même titre, 1 dossier). Même objet non établi : le formulaire reste au classement."
+    },
+    "13410*13": {
+      "statut": "mention",
+      "categorie": "en_ligne_proche",
+      "mention": "Une démarche en ligne proche existe (« Assistance pour votre demande d'autorisation d'urbanisme » sur service-public.fr). Même objet non établi : le formulaire reste au classement."
+    },
+    "15625*04": {
+      "statut": "mention",
+      "categorie": "en_ligne_proche",
+      "mention": "Une démarche en ligne proche existe (« Mon transport exceptionnel », ministère de l'intérieur). Même objet non établi : le formulaire reste au classement."
+    },
+    "13407*11": {
+      "statut": "mention",
+      "categorie": "en_ligne_proche",
+      "mention": "Une démarche en ligne proche existe (démarche sur Démarche Numérique portant le même titre, 1 dossier). Même objet non établi : le formulaire reste au classement."
+    },
+    "14022*02": {
+      "statut": "mention",
+      "categorie": "en_ligne_fiche",
+      "mention": "La fiche service-public cite une voie en ligne ; même objet non établi."
+    },
+    "13394*05": {
+      "statut": "mention",
+      "categorie": "en_ligne_fiche",
+      "mention": "La fiche service-public cite une voie en ligne ; même objet non établi."
+    },
+    "14445*02": {
+      "statut": "mention",
+      "categorie": "en_ligne_fiche",
+      "mention": "La fiche service-public cite une voie en ligne ; même objet non établi."
+    },
+    "10400*28": {
+      "statut": "mention",
+      "categorie": "en_ligne_fiche",
+      "mention": "La fiche service-public cite une voie en ligne ; même objet non établi."
+    },
+    "15983*01": {
+      "statut": "mention",
+      "categorie": "en_ligne_fiche",
+      "mention": "La fiche service-public cite une voie en ligne ; même objet non établi."
+    },
+    "11414*05": {
+      "statut": "mention",
+      "categorie": "en_ligne_fiche",
+      "mention": "La fiche service-public cite une voie en ligne ; même objet non établi."
+    },
+    "13837*03": {
+      "statut": "mention",
+      "categorie": "en_ligne_fiche",
+      "mention": "La fiche service-public cite une voie en ligne ; même objet non établi."
+    },
+    "15824*03": {
+      "statut": "mention",
+      "categorie": "en_ligne_fiche",
+      "mention": "La fiche service-public cite une voie en ligne ; même objet non établi."
+    },
+    "13971*04": {
+      "statut": "mention",
+      "categorie": "plusieurs_voies",
+      "mention": "Plusieurs voies coexistent (formulaire en ligne, cerfa déposé en pièce jointe, courrier). Le formulaire reste au classement."
+    },
+    "12156*06": {
+      "statut": "mention",
+      "categorie": "plusieurs_voies",
+      "mention": "Sur Démarche Numérique, 735 démarches citent ce formulaire : environ 7 sur 10 le demandent en pièce jointe après téléchargement, moins de 2 sur 10 font saisir la demande en ligne. Le formulaire reste au classement."
+    },
+    "15059*02": {
+      "statut": "mention",
+      "categorie": "plusieurs_voies",
+      "mention": "Sur Démarche Numérique, 288 démarches citent ce compte rendu : plus de la moitié (156) le demandent par son numéro de cerfa, 83 autres sous l'intitulé « compte rendu financier ». Le formulaire reste au classement."
+    },
+    "16105*01": {
+      "statut": "mention",
+      "categorie": "plusieurs_voies",
+      "mention": "La demande se fait en ligne ou par courrier avec ce formulaire."
+    },
+    "15763*02": {
+      "statut": "mention",
+      "categorie": "formulaire_aide",
+      "mention": "À remplir en ligne puis à imprimer et envoyer : cela ne supprime ni l'impression ni l'envoi."
+    },
+    "12267*06": {
+      "statut": "mention",
+      "categorie": "formulaire_aide",
+      "mention": "À remplir en ligne puis à imprimer et envoyer : cela ne supprime ni l'impression ni l'envoi."
     }
   },
   "volume_publie_avant": {
