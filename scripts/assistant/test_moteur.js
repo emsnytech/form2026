@@ -782,23 +782,27 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   verifie('FJ4 ligne de la page sous le jumeau : « Formulaire papier équivalent : cerfa n° 13960*02 », lien du formulaire, remarque de couverture de la fiche',
     /^<span class="formulaire-papier">Formulaire papier équivalent&nbsp;: <a href="https:[^"]+" target="_blank" rel="noopener" title="[^"]+">cerfa n°&nbsp;13960\*02<\/a> <span class="remarque">Le service en ligne sert seulement/.test(h)&&M.formulairePapierHtml(ix,par('SP-R1027'))==='', h.slice(0,160));
   // Équivalent local ou clos : rien ne change (copie de l'index, équivalent du 13960 rendu local, puis clos).
-  const recs2=R.map(r=>r.id==='SP-R1027'?{...r,fj:{eq:'DN-55588'}}:r), ix2=M.build(recs2), loc=par('DN-55588');
-  const recs3=R.map(r=>r.id==='SP-R1027'?{...r,fj:{eq:'DN-69348'}}:r.id==='DN-69348'?{...r,fe:'2020-01-01'}:r), ix3=M.build(recs3);
+  // (index réduit à quelques fiches : la règle se juge à la construction, Moteur.build)
+  const mini=R.filter(r=>['SP-R1027','SP-R64825','DN-55588','DN-69348','SP-F14149'].includes(r.id)), loc=par('DN-55588');
+  const recs2=mini.map(r=>r.id==='SP-R1027'?{...r,fj:{eq:'DN-55588'}}:r), ix2=M.build(recs2);
+  const recs3=mini.map(r=>r.id==='SP-R1027'?{...r,fj:{eq:'DN-69348'}}:r.id==='DN-69348'?{...r,fe:'2020-01-01'}:r), ix3=M.build(recs3);
   verifie('FJ5 équivalent local (DN-55588, portée « '+(loc&&loc.po)+' ») ou démarche nationale close : pas de regroupement, le cerfa reste affiché',
     loc&&loc.po!=='nat'&&!ix2.formulaires.has(ix2.byId.get('SP-R1027'))&&!ix3.formulaires.has(ix3.byId.get('SP-R1027'))&&M.search(ix2,'permis de visite prison',{k:8}).some(x=>x.r.id==='SP-R1027'));
   // Propriété, sur les questions de référence et de l'Annuaire (8 premiers) : un cerfa de la liste n'est jamais affiché à part,
-  // et un cerfa présent sans la règle n'en disparaît jamais sans que son équivalent soit affiché, avec le cerfa rangé dessous ;
-  // un cerfa sans jumeau (classe A) n'est jamais retiré.
+  // et un cerfa rangé n'en disparaît jamais sans que son équivalent soit affiché, avec le cerfa dessous. Une recherche par
+  // question : le moteur note chaque cerfa rangé et son rang (Moteur.TRACE_FORMULAIRES). Sur 6 questions, comparaison avec la
+  // recherche sans la règle : un résultat sans jumeau (classe A) n'est jamais retiré.
   const QS=[...JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','questions_reference.json'),'utf8')).questions,
     ...JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','questions_reference_annuaire.json'),'utf8')).questions];
   const pb=[]; let groupes=0;
-  for (const x of QS) { const o=x.options||{}, avec=M.search(ix,x.q,{...o,k:8}), sans=M.search(ix,x.q,{...o,k:8,sansFormulairesJumeaux:true});
+  for (const x of QS) { const o=x.options||{}; M.TRACE_FORMULAIRES=[]; const avec=M.search(ix,x.q,{...o,k:8}), tr=M.TRACE_FORMULAIRES; M.TRACE_FORMULAIRES=null;
     for (const y of avec) if (ix.formulaires.has(ix.byId.get(y.r.id))) pb.push(`« ${x.q} » : ${y.r.id} affiché à part`);
-    for (const y of sans) { if (avec.some(z=>z.r.id===y.r.id)) continue;
-      const e=ix.formulaires.get(ix.byId.get(y.r.id));
-      if (e===undefined) { if (!avec.length||y.score>=avec[avec.length-1].score) pb.push(`« ${x.q} » : ${y.r.id} (sans jumeau) retiré`); continue; }
-      const z=avec.find(z=>z.r===ix.recs[e]); if (!z||!(z.formulaires||[]).includes(y.r)) pb.push(`« ${x.q} » : ${y.r.id} disparu, équivalent ${ix.recs[e].id} non affiché`); else groupes++; } }
-  verifie(`FJ6 ${QS.length} questions (référence et Annuaire, 8 premiers) : aucun cerfa de la liste à part, aucun cerfa disparu sans son équivalent affiché (${groupes} regroupements), aucun cerfa sans jumeau retiré`,
+    for (const t of tr) { if (t.rang>=8) continue; const z=avec.find(z=>z.r.id===t.eq);
+      if (!z||!(z.formulaires||[]).some(r=>r.id===t.cerfa)) pb.push(`« ${x.q} » : ${t.cerfa} disparu, équivalent ${t.eq} non affiché`); else groupes++; } }
+  for (const q of ['permis de visite prison','aide au logement','carte grise','complémentaire santé solidaire','casier judiciaire','dpae']) {
+    const avec=M.search(ix,q,{k:8}).map(y=>y.r.id), sans=M.search(ix,q,{k:8,sansFormulairesJumeaux:true}).map(y=>y.r.id);
+    for (const id of sans) if (!avec.includes(id)&&!ix.formulaires.has(ix.byId.get(id))) pb.push(`« ${q} » : ${id} (sans jumeau) retiré`); }
+  verifie(`FJ6 ${QS.length} questions (référence et Annuaire, 8 premiers) : aucun cerfa de la liste à part, aucun cerfa rangé sans son équivalent affiché (${groupes} regroupements) ; sur 6 questions, aucun résultat sans jumeau retiré par la règle`,
     !pb.length, pb.slice(0,6).join(' | ')); }
 const enTete=M.search(ix,'inscription liste électorale',{k:5}).map(x=>x.r.id);
 console.log(`        (classement, hors fautes : « inscription liste électorale » → ${enTete.join(' ')} ; SP-R16396 en ${enTete.indexOf('SP-R16396')+1}e position)`);

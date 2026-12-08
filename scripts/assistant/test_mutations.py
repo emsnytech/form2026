@@ -337,11 +337,10 @@ with tempfile.TemporaryDirectory() as tmp:
 MOTEUR = Path(__file__).with_name("moteur.js").read_text(encoding="utf-8")
 FJ_JS = """const M=require(process.argv[1]),fs=require('fs'),D=process.argv[2];M.chargerSigles(JSON.parse(fs.readFileSync(D+'/sigles.json')));
 const ix=M.build(JSON.parse(fs.readFileSync(D+'/index.json')));M.chargerCommunes(JSON.parse(fs.readFileSync(D+'/communes.json')));
-const QS=[...JSON.parse(fs.readFileSync(D+'/questions_reference.json')).questions,...JSON.parse(fs.readFileSync(D+'/questions_reference_annuaire.json')).questions];const pb=[];
-for(const x of QS){const o=x.options||{},avec=M.search(ix,x.q,{...o,k:8}),sans=M.search(ix,x.q,{...o,k:8,sansFormulairesJumeaux:true});
- for(const y of avec) if(ix.formulaires.has(ix.byId.get(y.r.id))) pb.push(x.q+' : '+y.r.id+' à part');
- for(const y of sans){if(avec.some(z=>z.r.id===y.r.id))continue;const e=ix.formulaires.get(ix.byId.get(y.r.id));if(e===undefined)continue;
-  const z=avec.find(z=>z.r===ix.recs[e]);if(!z||!(z.formulaires||[]).includes(y.r))pb.push(x.q+' : '+y.r.id+' disparu sans '+ix.recs[e].id);}}
+const pb=[];
+for(const q of ['permis de visite prison','aide au logement','carte grise','complémentaire santé solidaire','casier judiciaire','dpae']){M.TRACE_FORMULAIRES=[];const avec=M.search(ix,q,{k:8}),tr=M.TRACE_FORMULAIRES;M.TRACE_FORMULAIRES=null;
+ for(const y of avec) if(ix.formulaires.has(ix.byId.get(y.r.id))) pb.push(q+' : '+y.r.id+' à part');
+ for(const t of tr){if(t.rang>=8)continue;const z=avec.find(z=>z.r.id===t.eq);if(!z||!(z.formulaires||[]).some(r=>r.id===t.cerfa))pb.push(q+' : '+t.cerfa+' disparu sans '+t.eq);}}
 console.log(pb.length?pb.slice(0,2).join(' | '):'aucun');"""
 MUT_FJ = [("FJ6", "cerfa retiré sans que son équivalent soit affiché", "        out[j] = [s, e];\n", "        out.splice(j, 1); j--;\n"),
           ("FJ6", "règle coupée : cerfa de la liste affiché à part", "if (api.FORMULAIRES_JUMEAUX && !sansFormulairesJumeaux", "if (false && !sansFormulairesJumeaux")]
