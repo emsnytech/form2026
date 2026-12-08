@@ -332,5 +332,18 @@ with tempfile.TemporaryDirectory() as tmp:
                                 "fmtInt(d.gain_usagers_realise_30)+' €' : (d.gain_demat_bas_estime!=null ? fmtInt(d.gain_demat_bas_estime)+' €' : '—')")):
         m = Path(tmp) / "explorer.html"; m.write_text(ex.replace(avant, apres, 1), encoding="utf-8")
         k("K21", quoi, ["--explorer", str(m)], avant in ex)
+# Classement CERFA (consigne « cerfa doublés », phase 2, 8 décembre 2026) : un formulaire retiré pour « en_ligne » sans lien
+# d'équivalent, puis sans motif ; CE1 de classement_cerfa.py doit voir chacun.
+STAT = json.loads((R / "donnees" / "gains" / "classement_cerfa_statuts.json").read_text(encoding="utf-8"))
+def en_ligne(s): return next(v for v in s["statuts"].values() if v.get("statut") == "retire" and v.get("categorie") == "en_ligne")
+MUT_CE = [("CE1", "retrait « en_ligne » sans lien d'équivalent", lambda s: en_ligne(s).pop("equivalent")),
+          ("CE1", "retrait « en_ligne » sans motif", lambda s: en_ligne(s).update(motif=""))]
+with tempfile.TemporaryDirectory() as tmp:
+    for regle, quoi, muter in MUT_CE:
+        s = copy.deepcopy(STAT); muter(s); f = Path(tmp) / "statuts.json"; f.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
+        out = subprocess.run([sys.executable, str(R / "scripts" / "classement_cerfa.py"), "--check", "--statuts", str(f)], cwd=R, capture_output=True, text=True).stdout
+        vu = any(l.startswith("ÉCHEC") and l[8:].startswith(regle) for l in out.splitlines())
+        print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi})")
+        rates += not vu; CAS.append(None)
 print(f"\nCas faux : {len(CAS) - rates} vus sur {len(CAS)}.")
 sys.exit(1 if rates else 0)

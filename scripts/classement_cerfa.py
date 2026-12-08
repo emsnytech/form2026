@@ -8,6 +8,10 @@ motif de retrait ou de maintien ne correspond plus aux données.
 
     python3 scripts/classement_cerfa.py
     python3 scripts/classement_cerfa.py --check   # n'écrit rien, sort en erreur (1) si la page s'écarte des sources
+    python3 scripts/classement_cerfa.py --check --statuts <fichier>   # contrôle un autre fichier de statuts (cas faux)
+
+Contrôle CE1 : un formulaire retiré parce qu'il est déjà en ligne (catégorie « en_ligne ») doit porter un motif et
+le lien de son équivalent (champ « equivalent » : id, titre, url en https). Sinon le script s'arrête en ÉCHEC.
 """
 import csv
 import json
@@ -26,7 +30,8 @@ GAINS = ["gain_admin_bas", "gain_admin_central", "gain_admin_haut", "gain_usager
          "gain_usagers_preremplissage_bas", "gain_usagers_preremplissage_central", "gain_usagers_preremplissage_haut"]
 TOTAUX = ["total_bas", "total_central", "total_haut"]
 # Textes et code de la page qui n'existent que dans explorer.html : leur perte doit faire échouer le contrôle.
-PRESENTS = ["cerfaRetire", "CERFA_RESUME", "Un ordre de priorité, pas une mesure", "Un biais de canal", "Téléchargements annuels", "cerfa-retires"]
+PRESENTS = ["cerfaRetire", "CERFA_RESUME", "Un ordre de priorité, pas une mesure", "Un biais de canal", "Téléchargements annuels", "cerfa-retires",
+            "surtout un volume en ligne", "Équivalent en ligne"]
 ABSENTS = ["Dossiers cumulés", "Volumétrie DILA", "cumul sur la période"]
 BLOC = re.compile(r'(<script type="application/json" id="data-cerfa">)(.*?)(</script>)', re.S)
 
@@ -65,12 +70,32 @@ def concordance(lignes):
     return bonnes, total
 
 
+def controle_en_ligne(statuts):
+    """CE1 : chaque retrait « en_ligne » a un motif et le lien de son équivalent."""
+    ecarts = []
+    for numero, s in statuts.items():
+        if s.get("statut") != "retire" or s.get("categorie") != "en_ligne":
+            continue
+        eq = s.get("equivalent") or {}
+        if not (s.get("motif") or "").strip():
+            ecarts.append(f"{numero} retiré pour « en_ligne » sans motif")
+        if not (str(eq.get("url", "")).startswith("https://") and (eq.get("titre") or "").strip() and (eq.get("id") or "").strip()):
+            ecarts.append(f"{numero} retiré pour « en_ligne » sans lien d'équivalent (id, titre, url en https)")
+    return ecarts
+
+
 def main():
     page = PAGE.read_text(encoding="utf-8")
     bloc = BLOC.search(page)
     cerfa = json.loads(bloc.group(2))
-    config = json.loads(STATUTS.read_text(encoding="utf-8"))
+    fichier = Path(sys.argv[sys.argv.index("--statuts") + 1]) if "--statuts" in sys.argv else STATUTS
+    config = json.loads(fichier.read_text(encoding="utf-8"))
     statuts = config["statuts"]
+    ecarts_ce1 = controle_en_ligne(statuts)
+    for e in ecarts_ce1:
+        print(f"ÉCHEC   CE1 {e}")
+    if ecarts_ce1:
+        sys.exit(1)
     telech = lire_telechargements()
     par_numero = {c["cerfa"]: c for c in cerfa}
 
@@ -119,7 +144,7 @@ def main():
               "concordance": [bonnes, paires], "rapport_min": calibrage[0]["rapport"], "rapport_max": calibrage[-1]["rapport"],
               "apres": {t: somme(gardes, f"total_{t}") for t in ("bas", "central", "haut")}, "formulaires": len(gardes)}
 
-    controle = "--check" in sys.argv
+    controle = "--check" in sys.argv or "--statuts" in sys.argv   # un autre fichier de statuts ne réécrit jamais la page
     if not controle:
         with SORTIE.open("w", encoding="utf-8", newline="") as f:
             w = csv.writer(f)
