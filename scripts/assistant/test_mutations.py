@@ -26,7 +26,11 @@ def hausse(pct):   # pct % d'entrées en plus (copies renumérotées)
 
 
 def epure(d, champ, ids):  # retire des variantes d'une ligne et divise ses dossiers par 3
-    r = d["a_la_une.json"]["retenues"][champ]; r["ids"] = r["ids"][:ids] if ids else r["ids"]; r["dossiers"] //= 3
+    # champ None : la première ligne qui a plus de `ids` variantes (le cas « variantes sorties » ne dépend pas de la place
+    # d'une ligne, qui change chaque semaine : le 8 décembre 2026, la 2e ligne était nouvelle et n'avait qu'une variante).
+    L = d["a_la_une.json"]["retenues"]
+    if champ is None: champ = next(i for i, x in enumerate(L) if len(x["ids"]) > ids)
+    r = L[champ]; r["ids"] = r["ids"][:ids] if ids else r["ids"]; r["dossiers"] //= 3
 
 
 def premier_extrait(d):
@@ -68,7 +72,7 @@ CAS = [  # (règle attendue, niveau attendu, script, mutation)
     ("P1", "ÉCHEC", "test_selections.py", lambda d: d["plus_demandees.json"]["candidates_nationales"][9].update(fiche_proposee=d["plus_demandees.json"]["candidates_nationales"][4]["fiche_proposee"])),
     ("P2", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["retenues"][2]["ids"].append("DN-138339")),
     ("P3", "ÉCHEC", "test_selections.py", lambda d: epure(d, 4, 0)),
-    ("P3", "ALERTE", "test_selections.py", lambda d: epure(d, 1, 3)),
+    ("P3", "ALERTE", "test_selections.py", lambda d: epure(d, None, 3)),
     ("P6", "ÉCHEC", "test_selections.py", lambda d: d["plus_demandees.json"].update(candidates_nationales=[])),
     ("P4", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["editeur"]["epingle"].append("demarche inexistante")),
     ("P5", "ÉCHEC", "test_selections.py", lambda d: next(iter(d["plus_demandees.json"]["editeur"]["fiche_imposee"].values())).update(fiche="SP-R0")),
