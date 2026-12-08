@@ -2045,6 +2045,45 @@
    "famille": "noyau",
    "statut": "en attente",
    "attente": "écart de vocabulaire (« feu d'artifice » / « spectacle pyrotechnique ») : reformulations d'usager, partie 3 de la consigne du 1er décembre 2026"
+  },
+  {
+   "theme": "famille",
+   "q": "aide au logement",
+   "ok": [
+    "SP-R1292"
+   ],
+   "origine": "Consigne « cerfa doublés », 8 décembre 2026 (décision 12) : l'équivalent en ligne en « Votre démarche », le cerfa jumeau rangé dessous",
+   "famille": "noyau"
+  },
+  {
+   "theme": "famille",
+   "q": "allocation logement",
+   "ok": [
+    "SP-R1292"
+   ],
+   "origine": "Consigne « cerfa doublés », 8 décembre 2026 (décision 12) : l'équivalent en ligne en « Votre démarche », le cerfa jumeau rangé dessous",
+   "famille": "noyau"
+  },
+  {
+   "theme": "entreprise",
+   "q": "dpae",
+   "ok": [
+    "SP-R14530"
+   ],
+   "options": {
+    "pub": "entreprise"
+   },
+   "origine": "Consigne « cerfa doublés », 8 décembre 2026 (décision 12) : l'équivalent en ligne en « Votre démarche », le cerfa jumeau rangé dessous",
+   "famille": "noyau"
+  },
+  {
+   "theme": "justice",
+   "q": "permis de visite prison",
+   "ok": [
+    "SP-R64825"
+   ],
+   "origine": "Consigne « cerfa doublés », 8 décembre 2026 (décision 12) : l'équivalent en ligne en « Votre démarche », le cerfa jumeau rangé dessous",
+   "famille": "noyau"
   }
  ],
  "echantillon_examen": [

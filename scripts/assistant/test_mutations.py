@@ -332,5 +332,25 @@ with tempfile.TemporaryDirectory() as tmp:
                                 "fmtInt(d.gain_usagers_realise_30)+' €' : (d.gain_demat_bas_estime!=null ? fmtInt(d.gain_demat_bas_estime)+' €' : '—')")):
         m = Path(tmp) / "explorer.html"; m.write_text(ex.replace(avant, apres, 1), encoding="utf-8")
         k("K21", quoi, ["--explorer", str(m)], avant in ex)
+# Formulaires jumeaux (consigne « cerfa doublés », phase 2, 8 décembre 2026) : FJ6 de test_moteur.js (même calcul) doit voir
+# un cerfa de la liste qui disparaît alors que son équivalent n'est pas affiché, puis un cerfa resté à part (règle coupée).
+MOTEUR = Path(__file__).with_name("moteur.js").read_text(encoding="utf-8")
+FJ_JS = """const M=require(process.argv[1]),fs=require('fs'),D=process.argv[2];M.chargerSigles(JSON.parse(fs.readFileSync(D+'/sigles.json')));
+const ix=M.build(JSON.parse(fs.readFileSync(D+'/index.json')));M.chargerCommunes(JSON.parse(fs.readFileSync(D+'/communes.json')));
+const QS=[...JSON.parse(fs.readFileSync(D+'/questions_reference.json')).questions,...JSON.parse(fs.readFileSync(D+'/questions_reference_annuaire.json')).questions];const pb=[];
+for(const x of QS){const o=x.options||{},avec=M.search(ix,x.q,{...o,k:8}),sans=M.search(ix,x.q,{...o,k:8,sansFormulairesJumeaux:true});
+ for(const y of avec) if(ix.formulaires.has(ix.byId.get(y.r.id))) pb.push(x.q+' : '+y.r.id+' à part');
+ for(const y of sans){if(avec.some(z=>z.r.id===y.r.id))continue;const e=ix.formulaires.get(ix.byId.get(y.r.id));if(e===undefined)continue;
+  const z=avec.find(z=>z.r===ix.recs[e]);if(!z||!(z.formulaires||[]).includes(y.r))pb.push(x.q+' : '+y.r.id+' disparu sans '+ix.recs[e].id);}}
+console.log(pb.length?pb.slice(0,2).join(' | '):'aucun');"""
+MUT_FJ = [("FJ6", "cerfa retiré sans que son équivalent soit affiché", "        out[j] = [s, e];\n", "        out.splice(j, 1); j--;\n"),
+          ("FJ6", "règle coupée : cerfa de la liste affiché à part", "if (api.FORMULAIRES_JUMEAUX && !sansFormulairesJumeaux", "if (false && !sansFormulairesJumeaux")]
+with tempfile.TemporaryDirectory() as tmp:
+    for regle, quoi, avant, apres in MUT_FJ:
+        m = Path(tmp) / "moteur.js"; m.write_text(MOTEUR.replace(avant, apres, 1), encoding="utf-8")
+        p = subprocess.run(["node", "-e", FJ_JS, str(m), str(D)], capture_output=True, text=True).stdout.strip()
+        vu = avant in MOTEUR and p not in ("", "aucun")
+        print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi} : {p[:150]})")
+        rates += not vu; CAS.append(None)
 print(f"\nCas faux : {len(CAS) - rates} vus sur {len(CAS)}.")
 sys.exit(1 if rates else 0)

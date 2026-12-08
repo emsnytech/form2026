@@ -1,0 +1,522 @@
+{
+ "_lisezmoi": "Formulaires jumeaux : un cerfa (fiche service-public de type formulaire) et la démarche en ligne qui porte le même objet, auprès du même organisme. Liste éditoriale, de la main de l'éditeur : paires « sûres » du diagnostic des cerfa doublés (assistant/rapports/cerfa_doubles, typologie_cerfa.csv), relues à l'étape 0 et validées le 8 décembre 2026 ; aucune règle ne l'alimente. build_index.py la reporte dans l'index (champ « fj » de la fiche du cerfa) ; le moteur range alors le cerfa sous son équivalent en ligne, si celui-ci est une démarche en ligne nationale et ouverte. « remarque » : ce que la fiche dit de la couverture du service en ligne, affiché sous le jumeau. Regroupement familial (11436) hors de la liste tant que le lien de l'équivalent n'est pas validé.",
+ "date": "2026-12-08",
+ "jumeaux": [
+  {
+   "cerfa": "13960*02",
+   "fiche": "SP-R1027",
+   "titre": "Demande de permis de visite (prison)",
+   "equivalent": "SP-R64825",
+   "titre_equivalent": "Demande en ligne de permis de visite ou de parloir",
+   "remarque": "Le service en ligne sert seulement aux proches d'une personne condamnée (pas d'un prévenu) et ne couvre pas encore toutes les prisons."
+  },
+  {
+   "cerfa": "12156*06",
+   "fiche": "SP-R1271",
+   "titre": "Association : demande de subvention",
+   "equivalent": "SP-R50795",
+   "titre_equivalent": "Demande de subvention par une association"
+  },
+  {
+   "cerfa": "10860*05",
+   "fiche": "SP-R1301",
+   "titre": "Demande d'allocation de reconnaissance du combattant (anciennement retraite du combattant)",
+   "equivalent": "SP-R49332",
+   "titre_equivalent": "Demande en ligne d'allocation de reconnaissance du combattant (anciennement retraite du combattant)"
+  },
+  {
+   "cerfa": "13945",
+   "fiche": "SP-R1340",
+   "titre": "Demande d’inscription à l’examen et de délivrance du permis de chasser",
+   "equivalent": "SP-R64773",
+   "titre_equivalent": "Demande de pré-inscription en ligne à l'examen de délivrance du permis de chasser",
+   "remarque": "Le service en ligne est une pré-inscription à l'examen."
+  },
+  {
+   "cerfa": "13806*04",
+   "fiche": "SP-R13984",
+   "titre": "Demande d'autorisation d'un système de vidéoprotection",
+   "equivalent": "SP-R20467",
+   "titre_equivalent": "Demande en ligne d'autorisation d'un système de vidéoprotection"
+  },
+  {
+   "cerfa": "13749*05",
+   "fiche": "SP-R14220",
+   "titre": "Demande de certificat d’immatriculation (appelé auparavant carte grise) - Véhicule neuf",
+   "equivalent": "SP-R49257",
+   "titre_equivalent": "Demander l'immatriculation d'un véhicule neuf"
+  },
+  {
+   "cerfa": "11743*01",
+   "fiche": "SP-R14406",
+   "titre": "Déclaration de détention des appareils contenant des PCB ou PCT",
+   "equivalent": "SP-R32996",
+   "titre_equivalent": "Déclaration en ligne de détention des appareils contenant des PCB ou PCT"
+  },
+  {
+   "cerfa": "11137*03",
+   "fiche": "SP-R14581",
+   "titre": "Attestation de salaire - Accident du travail ou maladie professionnelle",
+   "equivalent": "SP-R17832",
+   "titre_equivalent": "Attestation de salaire en ligne pour le paiement des indemnités journalières"
+  },
+  {
+   "cerfa": "14463*03",
+   "fiche": "SP-R14587",
+   "titre": "Déclarer un accident du travail ou de trajet",
+   "equivalent": "SP-R19231",
+   "titre_equivalent": "Déclaration d'accident du travail ou de trajet (DAT) en ligne"
+  },
+  {
+   "cerfa": "12502*03",
+   "fiche": "SP-R14599",
+   "titre": "Déclaration d'accident du travail des salariés agricoles",
+   "equivalent": "SP-R17840",
+   "titre_equivalent": "Déclaration d'accident du travail et de maladie professionnelle en ligne (DAT-MSA)"
+  },
+  {
+   "cerfa": "10446*03",
+   "fiche": "SP-R14684",
+   "titre": "Demande de dispense du diplôme d'État de professeur de danse",
+   "equivalent": "SP-R44600",
+   "titre_equivalent": "Demande en ligne de dispense du diplôme d'État de professeur de danse"
+  },
+  {
+   "cerfa": "14069*05",
+   "fiche": "SP-R149",
+   "titre": "Demande de logement social (et renouvellement de demande)",
+   "equivalent": "SP-R34754",
+   "titre_equivalent": "Demande de logement social en ligne (et renouvellement de demande)"
+  },
+  {
+   "cerfa": "14734*04",
+   "fiche": "SP-R15289",
+   "titre": "Demande d'examen préalable à la réalisation d'une étude d'impact (Évaluation Environnementale)",
+   "equivalent": "SP-R70531",
+   "titre_equivalent": "Demande d'examen au cas par cas préalable à la réalisation d'une éventuelle évaluation environnementale"
+  },
+  {
+   "cerfa": "13995*08",
+   "fiche": "SP-R15642",
+   "titre": "Déclaration de détention et d'emplacement de ruches",
+   "equivalent": "SP-R42723",
+   "titre_equivalent": "Déclaration en ligne de détention et d'emplacement de ruches"
+  },
+  {
+   "cerfa": "11530*11",
+   "fiche": "SP-R15764",
+   "titre": "Demande au juge aux affaires familiales (autorité parentale, droit de visite, pension alimentaire...)",
+   "equivalent": "SP-R72663",
+   "titre_equivalent": "Requête au juge aux affaires familiales en ligne"
+  },
+  {
+   "cerfa": "12669*02",
+   "fiche": "SP-R16024",
+   "titre": "Demande d'inscription sur les listes électorales",
+   "equivalent": "SP-R16396",
+   "titre_equivalent": "Demande d'inscription en ligne sur les listes électorales"
+  },
+  {
+   "cerfa": "12946*02",
+   "fiche": "SP-R16191",
+   "titre": "Demande en injonction de payer au président du tribunal de commerce",
+   "equivalent": "SP-R22182",
+   "titre_equivalent": "Requête en ligne d'injonction de payer devant le tribunal de commerce"
+  },
+  {
+   "cerfa": "13594*02",
+   "fiche": "SP-R17094",
+   "titre": "Déclaration de surendettement",
+   "equivalent": "SP-R52881",
+   "titre_equivalent": "Déclaration en ligne de surendettement"
+  },
+  {
+   "cerfa": "14468*04",
+   "fiche": "SP-R17159",
+   "titre": "Déclaration préalable à l'embauche (DPAE) pour un salarié agricole en contrat à durée déterminée (CDD) à temps plein",
+   "equivalent": "SP-R17835",
+   "titre_equivalent": "Déclaration préalable à l'embauche en ligne pour les salariés agricoles (DPAE-MSA) sur le site internet Net-entreprises"
+  },
+  {
+   "cerfa": "14336*01",
+   "fiche": "SP-R17274",
+   "titre": "Déclaration d'un programme de manifestations commerciales se tenant dans un parc d'exposition enregistré",
+   "equivalent": "SP-R17271",
+   "titre_equivalent": "Télédéclaration des manifestations commerciales"
+  },
+  {
+   "cerfa": "14337*01",
+   "fiche": "SP-R17275",
+   "titre": "Déclaration modificative d'un programme de manifestations commerciales se tenant dans un parc d'exposition enregistré",
+   "equivalent": "SP-R17271",
+   "titre_equivalent": "Télédéclaration des manifestations commerciales"
+  },
+  {
+   "cerfa": "14732*03",
+   "fiche": "SP-R17461",
+   "titre": "Demande d'admission en Éhpad",
+   "equivalent": "SP-R46791",
+   "titre_equivalent": "Demande d'admission en Éhpad (demande en ligne via Trajectoire)",
+   "remarque": "La demande en ligne n'est possible que dans certains établissements."
+  },
+  {
+   "cerfa": "13984*06",
+   "fiche": "SP-R17520",
+   "titre": "Déclaration de manipulation de denrées alimentaires d'origine animale",
+   "equivalent": "SP-R44572",
+   "titre_equivalent": "Déclaration de manipulation de denrées alimentaires d'origine animale"
+  },
+  {
+   "cerfa": "12530*03",
+   "fiche": "SP-R18249",
+   "titre": "Demande d'autorisation administrative de coupe de bois ou d'abattage d'arbres",
+   "equivalent": "SP-R44606",
+   "titre_equivalent": "Demande en ligne d'autorisation administrative de coupe de bois ou d'abattage d'arbres"
+  },
+  {
+   "cerfa": "14341*02",
+   "fiche": "SP-R18543",
+   "titre": "Fiche de notification concernant les producteurs en agriculture biologique",
+   "equivalent": "SP-R44618",
+   "titre_equivalent": "Fiche de notification en ligne concernant les producteurs en agriculture biologique"
+  },
+  {
+   "cerfa": "13982*06",
+   "fiche": "SP-R18612",
+   "titre": "Dérogation à l'obligation d'agrément sanitaire",
+   "equivalent": "SP-R44608",
+   "titre_equivalent": "Demander une dérogation à l'obligation d'agrément sanitaire"
+  },
+  {
+   "cerfa": "13853*04",
+   "fiche": "SP-R19217",
+   "titre": "Déclaration d’un engin non homologué relevant de DICEM (quad, mini moto, dirt bike, moto-cross…)",
+   "equivalent": "SP-R20458",
+   "titre_equivalent": "Déclaration d’un engin non homologué"
+  },
+  {
+   "cerfa": "13632*12",
+   "fiche": "SP-R19258",
+   "titre": "Demande d’autorisation de défrichement",
+   "equivalent": "SP-R44607",
+   "titre_equivalent": "Demande en ligne d'autorisation de défrichement - procédure en ligne"
+  },
+  {
+   "cerfa": "11450*04",
+   "fiche": "SP-R19396",
+   "titre": "Attestation de salaire pour accident du travail et maladie professionnelle pour un salarié agricole",
+   "equivalent": "SP-R17840",
+   "titre_equivalent": "Déclaration d'accident du travail et de maladie professionnelle en ligne (DAT-MSA)"
+  },
+  {
+   "cerfa": "11451*04",
+   "fiche": "SP-R19398",
+   "titre": "Feuille d'accident du travail ou maladie professionnelle pour les salariés agricoles",
+   "equivalent": "SP-R17840",
+   "titre_equivalent": "Déclaration d'accident du travail et de maladie professionnelle en ligne (DAT-MSA)"
+  },
+  {
+   "cerfa": "10448*03",
+   "fiche": "SP-R1944",
+   "titre": "Demande de renouvellement de l'habilitation d'un centre de formation au diplôme d'État de professeur de danse",
+   "equivalent": "SP-R44602",
+   "titre_equivalent": "Demande en ligne d'habilitation ou de renouvellement d'habilitation d'un centre de formation au diplôme d'État de professeur de danse"
+  },
+  {
+   "cerfa": "13973*04",
+   "fiche": "SP-R19467",
+   "titre": "Création d'une association",
+   "equivalent": "SP-R1757",
+   "titre_equivalent": "Création d'une association (e-création)"
+  },
+  {
+   "cerfa": "13972*03",
+   "fiche": "SP-R19468",
+   "titre": "Modification d'une association (titre, objet, siège social, adresse de gestion, dissolution)",
+   "equivalent": "SP-R37933",
+   "titre_equivalent": "Modification d'une association (e-modification)"
+  },
+  {
+   "cerfa": "13681*04",
+   "fiche": "SP-R19701",
+   "titre": "Demande d'indemnisation des pertes (procédure des calamités agricoles)",
+   "equivalent": "SP-R19989",
+   "titre_equivalent": "Déclaration de calamités agricoles et demande d'indemnisation (Télécalam)"
+  },
+  {
+   "cerfa": "15692*01",
+   "fiche": "SP-R19993",
+   "titre": "Demande ou renouvellement de prestations Handicap (AEEH, AAH, PCH, CMI, hébergement, Ésat...)",
+   "equivalent": "SP-R48844",
+   "titre_equivalent": "Demande ou renouvellement de prestations Handicap (AAH, PCH, CMI, hébergement ...)",
+   "remarque": "La demande peut être faite en ligne si la MDPH de votre lieu de résidence le propose."
+  },
+  {
+   "cerfa": "12819*06",
+   "fiche": "SP-R2107",
+   "titre": "Demander un certificat de non-Pacs pour le partenaire étranger né à l'étranger",
+   "equivalent": "SP-R57680",
+   "titre_equivalent": "Demander en ligne un certificat de non-Pacs pour le partenaire étranger né à l'étranger"
+  },
+  {
+   "cerfa": "14583*01",
+   "fiche": "SP-R21251",
+   "titre": "Demande d'habilitation d'un centre de formation au diplôme d'État de professeur de danse",
+   "equivalent": "SP-R44602",
+   "titre_equivalent": "Demande en ligne d'habilitation ou de renouvellement d'habilitation d'un centre de formation au diplôme d'État de professeur de danse"
+  },
+  {
+   "cerfa": "14530*03",
+   "fiche": "SP-R21712",
+   "titre": "Déclaration d'activité de l'entreprise exerçant le commerce de matériels forestiers de reproduction",
+   "equivalent": "SP-R44622",
+   "titre_equivalent": "Déclaration en ligne d'activité d'une entreprise exerçant le commerce de matériels forestiers de reproduction"
+  },
+  {
+   "cerfa": "14345*02",
+   "fiche": "SP-R21878",
+   "titre": "Fiche de notification concernant les préparateurs en agriculture biologique",
+   "equivalent": "SP-R44620",
+   "titre_equivalent": "Fiche de notification en ligne concernant les préparateurs en agriculture biologique"
+  },
+  {
+   "cerfa": "14467*04",
+   "fiche": "SP-R23592",
+   "titre": "Déclaration préalable à l'embauche (DPAE) pour un salarié agricole",
+   "equivalent": "SP-R17835",
+   "titre_equivalent": "Déclaration préalable à l'embauche en ligne pour les salariés agricoles (DPAE-MSA) sur le site internet Net-entreprises"
+  },
+  {
+   "cerfa": "14095*03",
+   "fiche": "SP-R24394",
+   "titre": "Demande d'autorisation d'un système de vidéoprotection pour un établissement bancaire",
+   "equivalent": "SP-R20467",
+   "titre_equivalent": "Demande en ligne d'autorisation d'un système de vidéoprotection"
+  },
+  {
+   "cerfa": "14788*03",
+   "fiche": "SP-R24680",
+   "titre": "Demande d'autorisation de produire et de mettre sur le marché du lait cru (papier)",
+   "equivalent": "SP-R44623",
+   "titre_equivalent": "Demander une autorisation de production et de mise sur le marché de lait cru"
+  },
+  {
+   "cerfa": "14531*01",
+   "fiche": "SP-R2824",
+   "titre": "Demande de reconnaissance de qualifications professionnelles pour exercer la profession de professeur de danse",
+   "equivalent": "SP-R44902",
+   "titre_equivalent": "Demande en ligne de reconnaissance de qualifications professionnelles pour exercer la profession de professeur de danse"
+  },
+  {
+   "cerfa": "14049*12",
+   "fiche": "SP-R31402",
+   "titre": "Cotisation additionnelle due à la Caisse de garantie du logement locatif social",
+   "equivalent": "SP-R43156",
+   "titre_equivalent": "Télédéclaration de la cotisation due à la Caisse de garantie du logement locatif social"
+  },
+  {
+   "cerfa": "14917*04",
+   "fiche": "SP-R31736",
+   "titre": "Demande de reconnaissance par les laboratoires réalisant les tests de croissance de listeria monocytogenes dans les denrées alimentaires",
+   "equivalent": "SP-R36347",
+   "titre_equivalent": "Demande en ligne de reconnaissance par les laboratoires réalisant les tests de croissance de listeria monocytogenes dans les denrées alimentaires"
+  },
+  {
+   "cerfa": "14906*02",
+   "fiche": "SP-R32034",
+   "titre": "Demande d'agrément ou de renouvellement d'agrément d'un établissement utilisateur, éleveur ou fournisseur d'animaux utilisés à des fins scientifiques",
+   "equivalent": "SP-R44625",
+   "titre_equivalent": "Demande en ligne d'agrément ou de renouvellement d'agrément d'un établissement utilisateur, éleveur ou fournisseur d'animaux utilisés à des fins scientifiques"
+  },
+  {
+   "cerfa": "14938*15",
+   "fiche": "SP-R32312",
+   "titre": "Déclaration de débarquement de thon rouge dans le cadre d'une pêche de loisir",
+   "equivalent": "SP-R45001",
+   "titre_equivalent": "Demande de débarquement de thon rouge dans le cadre d'une pêche de loisir"
+  },
+  {
+   "cerfa": "13989*04",
+   "fiche": "SP-R32892",
+   "titre": "Déclaration d'activité d'un exploitant de troupeaux de volailles de l'espèce Gallus gallus",
+   "equivalent": "SP-R44611",
+   "titre_equivalent": "Déclaration en ligne d'activité d'un exploitant de troupeaux de volailles de l'espèce Gallus gallus"
+  },
+  {
+   "cerfa": "13990*05",
+   "fiche": "SP-R32893",
+   "titre": "Déclaration de mise en place ou de sortie d'un troupeau de volailles - Espèce Gallus gallus ou Meleagris gallopavo",
+   "equivalent": "SP-R44612",
+   "titre_equivalent": "Déclaration en ligne de mise en place ou de sortie d'un troupeau de volailles - Espèce Gallus gallus ou Meleagris gallopavo"
+  },
+  {
+   "cerfa": "13987*03",
+   "fiche": "SP-R33054",
+   "titre": "Alimentation des animaux - Demande d'autorisation pour être représentant d'un établissement situé dans un pays tiers",
+   "equivalent": "SP-R44610",
+   "titre_equivalent": "Alimentation des animaux - Demande en ligne d'autorisation pour être représentant d'un établissement situé dans un pays tiers"
+  },
+  {
+   "cerfa": "14148*02",
+   "fiche": "SP-R33062",
+   "titre": "Déclaration d'une densité d'élevage de poulets de chair",
+   "equivalent": "SP-R44614",
+   "titre_equivalent": "Déclaration en ligne d'une densité d'élevage de poulets de chair"
+  },
+  {
+   "cerfa": "14189*03",
+   "fiche": "SP-R34691",
+   "titre": "Demande d'aide au démarrage des associations foncières pastorales autorisées ou des groupements pastoraux agréés",
+   "equivalent": "SP-R44615",
+   "titre_equivalent": "Demande en ligne d'aide au démarrage des associations foncières pastorales autorisées ou des groupements pastoraux agréés"
+  },
+  {
+   "cerfa": "14817*03",
+   "fiche": "SP-R36345",
+   "titre": "Demande de reconnaissance par les laboratoires réalisant les analyses sanitaires nécessaires à la détermination du prix du lait",
+   "equivalent": "SP-R44624",
+   "titre_equivalent": "Demande en ligne de reconnaissance par les laboratoires réalisant les analyses sanitaires nécessaires à la détermination du prix du lait"
+  },
+  {
+   "cerfa": "14350*03",
+   "fiche": "SP-R36395",
+   "titre": "Bilan de la mise en œuvre du document de gestion durable",
+   "equivalent": "SP-R44621",
+   "titre_equivalent": "Bilan en ligne de la mise en œuvre du document de gestion durable"
+  },
+  {
+   "cerfa": "15064*01",
+   "fiche": "SP-R36787",
+   "titre": "Demande d'autorisation de captage et récolte de naissain issu d'une zone non classée pour être transféré dans une zone de production classée A, B ou C",
+   "equivalent": "SP-R44626",
+   "titre_equivalent": "Demande en ligne d'autorisation de captage et récolte de naissain issu d'une zone non classée pour être transféré dans une zone de production classée A, B ou C"
+  },
+  {
+   "cerfa": "15100*13",
+   "fiche": "SP-R36975",
+   "titre": "Demande d'autorisation de pêche de loisir du thon rouge",
+   "equivalent": "SP-R57807",
+   "titre_equivalent": "Télésisaap : demande en ligne d'autorisation de pêche de loisir du thon rouge"
+  },
+  {
+   "cerfa": "15264*02",
+   "fiche": "SP-R39695",
+   "titre": "Référendum d'initiative partagée (Rip) - Déclarer son soutien à une proposition de loi référendaire",
+   "equivalent": "SP-R53865",
+   "titre_equivalent": "Référendum d'initiative partagée (Rip) en ligne - Déclarer son soutien à une proposition de loi référendaire"
+  },
+  {
+   "cerfa": "10840*07",
+   "fiche": "SP-R41448",
+   "titre": "Demande d'aide personnelle au logement (APL, ALF, ALS) Caf et MSA",
+   "equivalent": "SP-R1292",
+   "titre_equivalent": "Demande d’aide personnelle au logement (APL, ALF, ALS) - Caf",
+   "remarque": "Service en ligne de la Caf ; au régime agricole, la demande se fait auprès de la MSA."
+  },
+  {
+   "cerfa": "15454*03",
+   "fiche": "SP-R42402",
+   "titre": "Requête en obligation alimentaire - Saisine du juge aux affaires familiales",
+   "equivalent": "SP-R76523",
+   "titre_equivalent": "Requête en obligation alimentaire - Saisine du juge aux affaires familiales"
+  },
+  {
+   "cerfa": "15472",
+   "fiche": "SP-R42501",
+   "titre": "Déclaration de détention d’oiseaux dans le cadre d’un foyer de maladie aviaire",
+   "equivalent": "SP-R44627",
+   "titre_equivalent": "Déclaration en ligne de détention d'oiseaux dans le cadre d'un foyer de maladie aviaire"
+  },
+  {
+   "cerfa": "15259*03",
+   "fiche": "SP-R44891",
+   "titre": "Demande par un laboratoire de reconnaissance pour la recherche de protéines animales transformées (PAT) d'identification de ruminants dans les matières premières et les aliments pour animaux",
+   "equivalent": "SP-R44890",
+   "titre_equivalent": "Demande en ligne par un laboratoire de reconnaissance pour la recherche de protéines animales transformées (PAT) d'identification de ruminants dans les matières premières et les aliments pour animaux"
+  },
+  {
+   "cerfa": "15785*02",
+   "fiche": "SP-R48833",
+   "titre": "Demande d'autorisation pour l'accès aux ressources génétiques et le partage des avantages découlant de leur utilisation",
+   "equivalent": "SP-R57669",
+   "titre_equivalent": "Autorisation pour l'accès aux ressources génétiques sur le territoire national et le partage des avantages découlant de leur utilisation lorsque le demandeur est une personne morale"
+  },
+  {
+   "cerfa": "15786*02",
+   "fiche": "SP-R48834",
+   "titre": "Déclaration pour l'accès aux ressources génétiques et le partage des avantages découlant de leur utilisation",
+   "equivalent": "SP-R57465",
+   "titre_equivalent": "Déclaration pour l'accès aux ressources génétiques sur le territoire national et le partage des avantages découlant de leur utilisation lorsque le déclarant est une personne morale"
+  },
+  {
+   "cerfa": "15817*03",
+   "fiche": "SP-R49753",
+   "titre": "Formulaire de requête devant le Tribunal du stationnement payant",
+   "equivalent": "SP-R79213",
+   "titre_equivalent": "Saisir en ligne le Tribunal du stationnement payant"
+  },
+  {
+   "cerfa": "15967",
+   "fiche": "SP-R53205",
+   "titre": "Déclaration préalable à la détention d’animaux d’espèces non domestiques",
+   "equivalent": "SP-R53489",
+   "titre_equivalent": "Déclaration préalable à la détention d'animaux d'espèces non domestiques"
+  },
+  {
+   "cerfa": "15964*03",
+   "fiche": "SP-R53949",
+   "titre": "Demande d'autorisation environnementale (cerfa n°15964)",
+   "equivalent": "SP-R57779",
+   "titre_equivalent": "Déposer une demande d'autorisation environnementale - procédure en ligne"
+  },
+  {
+   "cerfa": "12504*14",
+   "fiche": "SP-R54651",
+   "titre": "Demande de complémentaire santé solidaire",
+   "equivalent": "SP-R52880",
+   "titre_equivalent": "Demande de complémentaire santé solidaire"
+  },
+  {
+   "cerfa": "16105*01",
+   "fiche": "SP-R57096",
+   "titre": "Vétérinaires : demande d'habilitation sanitaire ou de modification d'une habilitation sanitaire - formulaire",
+   "equivalent": "SP-R59669",
+   "titre_equivalent": "Vétérinaires : Demande d'habilitation sanitaire ou de modification d'une habilitation sanitaire - service en ligne"
+  },
+  {
+   "cerfa": "14738*01",
+   "fiche": "SP-R57098",
+   "titre": "Déclaration préalable à l'embauche (DPAE)",
+   "equivalent": "SP-R14530",
+   "titre_equivalent": "Déclaration préalable à l'embauche (DPAE) sur le site internet Net-entreprises"
+  },
+  {
+   "cerfa": "16301*01",
+   "fiche": "SP-R64469",
+   "titre": "Demande d’aides à l’autonomie à domicile pour les personnes âgées",
+   "equivalent": "SP-R66317",
+   "titre_equivalent": "Demande en ligne d’aides à l’autonomie à domicile pour les personnes âgées"
+  },
+  {
+   "cerfa": "10397*29",
+   "fiche": "SP-R69214",
+   "titre": "Allocations et prestations familiales - Déclaration de ressources 2025 par courrier",
+   "equivalent": "SP-R50504",
+   "titre_equivalent": "Allocations et prestations familiales - Déclaration de ressources en ligne"
+  },
+  {
+   "cerfa": "10071*18",
+   "fiche": "SP-R72642",
+   "titre": "Demande de bulletin n°3 du casier judiciaire",
+   "equivalent": "SP-R1264",
+   "titre_equivalent": "Demande en ligne d'extrait de casier judiciaire (bulletin n°3)"
+  },
+  {
+   "cerfa": "15296*01",
+   "fiche": "SP-R73958",
+   "titre": "Déclaration de vente d'oeufs directement par le producteur au consommateur final et exemption au classement des oeufs (formulaire papier)",
+   "equivalent": "SP-R73955",
+   "titre_equivalent": "Déclaration de vente d'oeufs directement par le producteur au consommateur final avec exemption de classement"
+  }
+ ]
+}

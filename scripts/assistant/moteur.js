@@ -332,7 +332,30 @@
     recs.forEach((r, i) => { if (r.k === "dn" && r.po === "nat" && !MODELES.test(r.o || "")) nat.set(norm(r.t), i); });
     const jumelles = new Map();
     if (nat.size) recs.forEach((r, i) => { if (r.k === "dn" && r.po !== "nat" && nat.has(norm(r.t))) jumelles.set(i, nat.get(norm(r.t))); });
-    return { recs, inv, len, avg: tot / recs.length, byId: new Map(recs.map((r, i) => [r.id, i])), jumelles };
+    // Formulaires jumeaux (donnees/assistant/formulaires_jumeaux.json, liste éditoriale reportée par build_index.py dans le
+    // champ « fj » de la fiche du cerfa) : index du cerfa → index de son équivalent en ligne ; « papier » : l'inverse. Seulement
+    // si l'équivalent est une démarche en ligne nationale et ouverte (jamais locale ni départementale) ; sinon rien ne change.
+    const byId = new Map(recs.map((r, i) => [r.id, i])), formulaires = new Map(), papier = new Map(), jour = new Date().toISOString().slice(0, 10);
+    recs.forEach((r, i) => {
+      const e = r.fj ? byId.get(r.fj.eq) : undefined; if (e === undefined || !enLigneNationale(recs[e], jour)) return;
+      formulaires.set(i, e); if (!papier.has(e)) papier.set(e, []); papier.get(e).push(i);
+    });
+    return { recs, inv, len, avg: tot / recs.length, byId, jumelles, formulaires, papier };
+  }
+  // Démarche en ligne nationale et ouverte : service en ligne de service-public (pas une fiche propre à un département,
+  // « Allier (03) : … », ni un « téléservice » qui renvoie à un document, ty_dila), ou démarche nationale de Démarche Numérique
+  // qui n'est pas close.
+  function enLigneNationale(r, jour) {
+    if (!r) return false;
+    if (r.k === "sp") return /^(Téléservice|selNG)/.test(r.ty || "") && !r.ty_dila && !/^[^:]{2,60}\((\d{2,3}|2A|2B)\)\s*:/.test(r.t);
+    return r.k === "dn" && r.po === "nat" && !(r.fe && r.fe < jour);
+  }
+  // Ligne « Formulaire papier équivalent » d'une démarche en ligne qui a un ou des formulaires jumeaux (page : cartes et
+  // « Autres pistes ») ; la remarque de couverture de la fiche du cerfa suit, s'il y en a une.
+  function formulairePapierHtml(ix, r) {
+    const L = (ix && ix.papier && r && ix.papier.get(ix.byId.get(r.id))) || []; if (!L.length) return "";
+    const cs = L.map((i) => ix.recs[i]), rq = [...new Set(cs.map((c) => c.fj.rq).filter(Boolean))];
+    return `<span class="formulaire-papier">Formulaire papier équivalent&nbsp;: ${cs.map((c) => `<a href="${echapper(c.l || c.u)}" target="_blank" rel="noopener" title="${echapper(c.t)}">cerfa n°&nbsp;${echapper(c.cerfa || c.t)}</a>`).join(", ")}${rq.length ? ` <span class="remarque">${echapper(rq.join(" "))}</span>` : ""}</span>`;
   }
 
   const PUBLIC_DN = { particulier: ["particulier", "mixte", "indetermine"], entreprise: ["entreprise", "mixte", "personne_morale", "indetermine"],
@@ -597,7 +620,7 @@
   const libelleRessource = (r) => /imulateur/i.test(r.ty) ? "Savoir si j'y ai droit (simulateur)" : /Téléservice|selNG/i.test(r.ty) ? "Faire une demande en ligne"
     : /ormulaire/i.test(r.ty) ? "Formulaire" : /echerche/i.test(r.ty) ? "Outil de recherche" : r.t;
   function search(ix, q, opt = {}) {
-    const { pub = "", dep = "", source = "", k = 10, ouvertes = true, sansJumelles = false } = opt;
+    const { pub = "", dep = "", source = "", k = 10, ouvertes = true, sansJumelles = false, sansFormulairesJumeaux = false } = opt;
     // Même titre qu'une démarche nationale : la nationale passe devant, la locale n'apparaît que si l'usager a choisi son
     // département (pas pour un lieu seulement reconnu dans la question). Ne vaut que pour les démarches de même titre.
     const jumelles = sansJumelles ? new Map() : ix.jumelles || new Map();
@@ -631,20 +654,26 @@
     const depLieu = dep ? "" : ((COMMUNES && lieux(q).lieux[0]) || {}).dep || "";
     // Région choisie par l'usager (pastille « Bretagne ? ») : filtre sur ses départements, sans département choisi.
     const depsRegion = !dep && api.region ? api.region.deps : null;
-    for (const [i, s0] of sc) {
+    // Filtres de la recherche (source, public, territoire, démarches closes) : une entrée exclue n'est jamais un résultat.
+    const exclu = (i) => {
       const r = ix.recs[i];
-      if (source && r.k !== source) continue;
+      if (source && r.k !== source) return true;
       if (r.k === "dn") {
-        if (pub && PUBLIC_DN[pub] && !PUBLIC_DN[pub].includes(r.cat)) continue;
-        if (dep && r.dep && r.dep !== dep) continue; // garde les démarches nationales (« nat ») et de département inconnu (« inc »)
-        if (jumelles.has(i) && !(dep && r.dep === dep)) continue;
-        if (depsRegion && r.dep && !depsRegion.includes(r.dep)) continue;
-        if (ouvertes && r.fe && r.fe < today) continue;
+        if (pub && PUBLIC_DN[pub] && !PUBLIC_DN[pub].includes(r.cat)) return true;
+        if (dep && r.dep && r.dep !== dep) return true; // garde les démarches nationales (« nat ») et de département inconnu (« inc »)
+        if (jumelles.has(i) && !(dep && r.dep === dep)) return true;
+        if (depsRegion && r.dep && !depsRegion.includes(r.dep)) return true;
+        if (ouvertes && r.fe && r.fe < today) return true;
       } else {
         // public choisi : la fiche le déclare, ou son titre le nomme (« Créer votre compte association », déclarée « Particuliers »)
-        if (pub && PUBLIC_SP[pub] && !(r.aud || "").includes(PUBLIC_SP[pub]) && !(TITRE_PUBLIC[pub] && TITRE_PUBLIC[pub].test(" " + norm(r.t) + " "))) continue;
-        if (pub === "collectivite") continue;
+        if (pub && PUBLIC_SP[pub] && !(r.aud || "").includes(PUBLIC_SP[pub]) && !(TITRE_PUBLIC[pub] && TITRE_PUBLIC[pub].test(" " + norm(r.t) + " "))) return true;
+        if (pub === "collectivite") return true;
       }
+      return false;
+    };
+    for (const [i, s0] of sc) {
+      const r = ix.recs[i];
+      if (exclu(i)) continue;
       let s = s0 * (0.5 + 0.5 * hit.get(i).size / nG);
       // Sans public choisi, une démarche des seuls professionnels passe après celles des particuliers, sauf si la question
       // parle d'entreprise (« attestation de vigilance », « tva », « urssaf »…).
@@ -687,6 +716,23 @@
           [out[j], out[j + 1]] = [out[j + 1], out[j]]; j++;
         }
     }
+    // Formulaire jumeau (consigne « cerfa doublés », 8 décembre 2026) : un cerfa de la liste éditoriale ne forme plus un résultat
+    // à part ; il passe sous son équivalent en ligne (champ « formulaires » du résultat, ligne « Formulaire papier équivalent »
+    // de la page). L'équivalent prend la place du cerfa s'il était plus bas ou absent des résultats (s'il passe les mêmes
+    // filtres) ; s'il était devant, le cerfa disparaît seulement de la liste. Sans équivalent en ligne national et ouvert
+    // (Moteur.build), le cerfa reste tel quel.
+    const sous = new Map();
+    if (api.FORMULAIRES_JUMEAUX && !sansFormulairesJumeaux && ix.formulaires && ix.formulaires.size)
+      for (let j = 0; j < out.length; j++) {
+        const c = out[j][1], e = ix.formulaires.get(c); if (e === undefined) continue;
+        const p = out.findIndex((x) => x[1] === e);
+        if (p < 0 && exclu(e)) continue;
+        if (!sous.has(e)) sous.set(e, []); sous.get(e).push(ix.recs[c]);
+        if (p >= 0 && p < j) { out.splice(j, 1); j--; continue; }
+        const s = p > j ? Math.max(out[j][0], out[p][0]) : out[j][0];
+        if (p > j) out.splice(p, 1);
+        out[j] = [s, e];
+      }
     // Jumelle locale gardée (département choisi) : placée juste après sa nationale si elle la précède.
     for (let j = 0; j < out.length; j++) {
       const n = jumelles.get(out[j][1]); if (n === undefined) continue;
@@ -712,7 +758,7 @@
     const top = out.slice(0, k);
     if (dep) top.sort((a, b) => (ix.recs[a[1]].po === "inc") - (ix.recs[b[1]].po === "inc") || b[0] - a[0]);
     api.regroupements = new Map(top.filter(([, i]) => autres.has(i)).map(([, i]) => [ix.recs[i].id, autres.get(i)]));
-    return top.map(([s, i]) => autres.has(i) ? { score: +s.toFixed(2), r: ix.recs[i], autres: autres.get(i) } : { score: +s.toFixed(2), r: ix.recs[i] });
+    return top.map(([s, i]) => ({ score: +s.toFixed(2), r: ix.recs[i], ...(autres.has(i) ? { autres: autres.get(i) } : {}), ...(sous.has(i) ? { formulaires: sous.get(i) } : {}) }));
   }
   // Pertinence d'un résultat pour une question, au sens de la règle France services de la page FORM (ne change ni le
   // classement ni l'affichage) : score d'au moins la moitié du meilleur score de la recherche, et soit au moins deux termes
@@ -849,7 +895,11 @@
   function motsEnPlus(q, r) { const qq = new Set(toks(q)); return new Set(toks(r.t).filter((t) => !qq.has(t))).size; }
   function sure(r, q, opt = {}, P = null) {
     const { pub = "", dep = "" } = opt, d = departementConnu(q, dep);
-    if (!r || !(P || opt.P).pertinente(r.id) || !titreSur(opt.ix, q, r) || horsTerritoire(r, q) || annexe(r, q) || casParticulierTitre(r, q)) return false;
+    // Formulaire jumeau : l'équivalent en ligne porte aussi le titre de son cerfa (« Demande de permis de visite (prison) »
+    // rangé sous « Demande en ligne de permis de visite ou de parloir ») ; le titre de l'un ou de l'autre suffit.
+    const titreJumeau = () => api.FORMULAIRES_JUMEAUX && opt.ix && opt.ix.papier && (opt.ix.papier.get(opt.ix.byId.get(r.id)) || [])
+      .some((i) => { const c = opt.ix.recs[i]; return titreSur(opt.ix, q, c) && !casParticulierTitre(c, q); });
+    if (!r || !(P || opt.P).pertinente(r.id) || !(titreSur(opt.ix, q, r) || titreJumeau()) || horsTerritoire(r, q) || annexe(r, q) || casParticulierTitre(r, q)) return false;
     // Une fiche question-réponse n'est pas une démarche : jamais en « Votre démarche », sauf si la question la nomme (annexe).
     // Exception : la fiche est en tête des résultats et son titre porte tous les mots de la question (« kbis »).
     if (/Question-réponse/.test(r.ty || "") && !annexeNommee(r, q) && !(opt.tete === r && titrePorteTout(q, r))) return false;
@@ -1170,6 +1220,6 @@
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, regroupements: new Map(), region: null, REGIONS, varianteDe };
+  const api = { chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, regroupements: new Map(), region: null, REGIONS, varianteDe };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);

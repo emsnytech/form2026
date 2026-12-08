@@ -765,6 +765,41 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
     const sg=/<a class="retours-signaler" href="([^"]+)"[^>]*>Signaler un extrait/.exec(h);
     verifie('RS7 lien « Signaler un extrait » présent dès le rendu, adresse renseignée (formulaire du dépôt, démarche et portée pré-remplies, sans le texte)',
       !!sg&&/issues\/new\?template=signaler-extrait\.yml/.test(sg[1])&&/fiche=DN-112653/.test(sg[1])&&/cible=/.test(sg[1])&&!s.extraits.some(e=>sg[1].includes(encodeURIComponent(e.texte.slice(0,30)).replace(/&/g,'&amp;'))), sg?sg[1].slice(0,120):'lien absent'); } }
+// Formulaires jumeaux (consigne « cerfa doublés », phase 2, 8 décembre 2026) : un cerfa de la liste éditoriale
+// formulaires_jumeaux.json (reportée dans l'index, champ « fj ») passe sous son équivalent en ligne national et ouvert.
+{ const FJ=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','formulaires_jumeaux.json'),'utf8')).jumeaux;
+  const TD=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','teleservices_documents.json'),'utf8')).fiches.map(x=>x.id);
+  const par=(id)=>ix.recs[ix.byId.get(id)], enIx=R.filter(r=>r.fj);
+  const valides=FJ.filter(e=>par(e.fiche)&&par(e.fiche).fj&&M.enLigneNationale(par(e.equivalent),new Date().toISOString().slice(0,10)));
+  verifie(`FJ1 liste éditoriale : ${FJ.length} jumeaux, tous reportés dans l'index (« fj ») et retenus par le moteur (équivalent en ligne national ouvert) ; aucune fiche « fj » hors de la liste`,
+    enIx.length===FJ.length&&valides.length===FJ.length&&ix.formulaires.size===FJ.length&&enIx.every(r=>FJ.some(e=>e.fiche===r.id&&e.equivalent===r.fj.eq)), `${enIx.length} dans l'index, ${valides.length} valides, ${ix.formulaires.size} au moteur`);
+  verifie(`FJ2 ${TD.length} « téléservices » qui renvoient à un document : présentés comme formulaires (ty « Formulaire », ty_dila gardé), jamais équivalents en ligne`,
+    TD.every(id=>par(id)&&par(id).ty==='Formulaire'&&par(id).ty_dila)&&![...ix.formulaires.values()].some(e=>TD.includes(ix.recs[e].id))&&TD.every(id=>!M.enLigneNationale(par(id),'2026-12-08')));
+  const C=M.choisir(ix,'permis de visite prison',{k:20}), s8=M.search(ix,'permis de visite prison',{k:8}), eq=s8.find(x=>x.r.id==='SP-R64825');
+  verifie('FJ3 « permis de visite prison » : le service en ligne SP-R64825 en « Votre démarche », le cerfa SP-R1027 rangé dessous (absent de la liste)',
+    C.principal&&C.principal.id==='SP-R64825'&&!s8.some(x=>x.r.id==='SP-R1027')&&!!eq&&(eq.formulaires||[]).some(r=>r.id==='SP-R1027'), (C.principal||{}).id+' | '+s8.map(x=>x.r.id).join(' '));
+  const h=M.formulairePapierHtml(ix,par('SP-R64825'));
+  verifie('FJ4 ligne de la page sous le jumeau : « Formulaire papier équivalent : cerfa n° 13960*02 », lien du formulaire, remarque de couverture de la fiche',
+    /^<span class="formulaire-papier">Formulaire papier équivalent&nbsp;: <a href="https:[^"]+" target="_blank" rel="noopener" title="[^"]+">cerfa n°&nbsp;13960\*02<\/a> <span class="remarque">Le service en ligne sert seulement/.test(h)&&M.formulairePapierHtml(ix,par('SP-R1027'))==='', h.slice(0,160));
+  // Équivalent local ou clos : rien ne change (copie de l'index, équivalent du 13960 rendu local, puis clos).
+  const recs2=R.map(r=>r.id==='SP-R1027'?{...r,fj:{eq:'DN-55588'}}:r), ix2=M.build(recs2), loc=par('DN-55588');
+  const recs3=R.map(r=>r.id==='SP-R1027'?{...r,fj:{eq:'DN-69348'}}:r.id==='DN-69348'?{...r,fe:'2020-01-01'}:r), ix3=M.build(recs3);
+  verifie('FJ5 équivalent local (DN-55588, portée « '+(loc&&loc.po)+' ») ou démarche nationale close : pas de regroupement, le cerfa reste affiché',
+    loc&&loc.po!=='nat'&&!ix2.formulaires.has(ix2.byId.get('SP-R1027'))&&!ix3.formulaires.has(ix3.byId.get('SP-R1027'))&&M.search(ix2,'permis de visite prison',{k:8}).some(x=>x.r.id==='SP-R1027'));
+  // Propriété, sur les questions de référence et de l'Annuaire (8 premiers) : un cerfa de la liste n'est jamais affiché à part,
+  // et un cerfa présent sans la règle n'en disparaît jamais sans que son équivalent soit affiché, avec le cerfa rangé dessous ;
+  // un cerfa sans jumeau (classe A) n'est jamais retiré.
+  const QS=[...JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','questions_reference.json'),'utf8')).questions,
+    ...JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','questions_reference_annuaire.json'),'utf8')).questions];
+  const pb=[]; let groupes=0;
+  for (const x of QS) { const o=x.options||{}, avec=M.search(ix,x.q,{...o,k:8}), sans=M.search(ix,x.q,{...o,k:8,sansFormulairesJumeaux:true});
+    for (const y of avec) if (ix.formulaires.has(ix.byId.get(y.r.id))) pb.push(`« ${x.q} » : ${y.r.id} affiché à part`);
+    for (const y of sans) { if (avec.some(z=>z.r.id===y.r.id)) continue;
+      const e=ix.formulaires.get(ix.byId.get(y.r.id));
+      if (e===undefined) { if (!avec.length||y.score>=avec[avec.length-1].score) pb.push(`« ${x.q} » : ${y.r.id} (sans jumeau) retiré`); continue; }
+      const z=avec.find(z=>z.r===ix.recs[e]); if (!z||!(z.formulaires||[]).includes(y.r)) pb.push(`« ${x.q} » : ${y.r.id} disparu, équivalent ${ix.recs[e].id} non affiché`); else groupes++; } }
+  verifie(`FJ6 ${QS.length} questions (référence et Annuaire, 8 premiers) : aucun cerfa de la liste à part, aucun cerfa disparu sans son équivalent affiché (${groupes} regroupements), aucun cerfa sans jumeau retiré`,
+    !pb.length, pb.slice(0,6).join(' | ')); }
 const enTete=M.search(ix,'inscription liste électorale',{k:5}).map(x=>x.r.id);
 console.log(`        (classement, hors fautes : « inscription liste électorale » → ${enTete.join(' ')} ; SP-R16396 en ${enTete.indexOf('SP-R16396')+1}e position)`);
 console.log(`\n${echecs?echecs+' échec(s)':'Toutes les situations de référence passent'}${attente?', '+attente+' en attente':''}.`);
