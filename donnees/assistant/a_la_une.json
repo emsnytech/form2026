@@ -19,22 +19,6 @@
    "question_lieu": "Dans quel département habitez-vous ?"
   },
   {
-   "cle": "passeport temporaire dit urgence",
-   "titre": "Demande d'un passeport temporaire dit d'urgence",
-   "organisme": "Sous-Préfecture de Nogent-sur-Seine",
-   "portee": "Aube (10)",
-   "etiquette": "Urgent",
-   "dossiers": 1,
-   "publiee": "2026-12-01",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-158219"
-   ],
-   "requete": "Demande d'un passeport temporaire dit d'urgence",
-   "question_lieu": "Dans quel département habitez-vous ?"
-  },
-  {
    "cle": "secheresse 2026",
    "titre": "Sécheresse 2026 : aides et dérogations pour les agriculteurs",
    "organisme": "11 démarches ouvertes",
@@ -61,19 +45,19 @@
    "question_lieu": "Dans quel département se trouve votre exploitation ?"
   },
   {
-   "cle": "pack crise construire resilience industrielle face stress environnementaux",
-   "titre": "Pack CRISE - Construire la Résilience Industrielle face aux Stress Environnementaux",
-   "organisme": "DIRECTION REGIONALE DE L'ECONOMIE, DE L'EMPLOI, DU TRAVAIL ET DES SOLIDARITES CENTRE-VAL DE LOIRE (DREETS)",
-   "portee": "Loiret (45)",
+   "cle": "guichet unique collectivites locales tempete inondations",
+   "titre": "2026 - Guichet unique pour les collectivités locales - tempête et inondations Pas-de-Calais",
+   "organisme": "Direction de la citoyenneté et de la légalité",
+   "portee": "Pas-de-Calais (62)",
    "etiquette": "Crise",
-   "dossiers": 6,
+   "dossiers": 4,
    "publiee": "2026-11-26",
    "echeance": null,
    "variantes": 1,
    "ids": [
-    "DN-162036"
+    "DN-162780"
    ],
-   "requete": "Pack CRISE - Construire la Résilience Industrielle face aux Stress Environnementaux",
+   "requete": "2026 - Guichet unique pour les collectivités locales - tempête et inondations Pas-de-Calais",
    "question_lieu": "Dans quel département habitez-vous ?"
   },
   {
@@ -107,9 +91,7 @@
    ],
    "requete": "Demande de copie d’acte d’état civil consulaire",
    "question_lieu": "Dans quel département habitez-vous ?"
-  }
- ],
- "suivantes": [
+  },
   {
    "cle": "informations scrutins organises cadre elections professionnelles instances representatives personnel fonction publique territoriale",
    "titre": "Informations des scrutins organisés dans le cadre des élections professionnelles aux instances représentatives du personnel de la fonction publique territoriale de 2026",
@@ -125,7 +107,9 @@
    ],
    "requete": "Informations des scrutins organisés dans le cadre des élections professionnelles aux instances représentatives du personnel de la fonction publique territoriale de 2026",
    "question_lieu": "Dans quel département habitez-vous ?"
-  },
+  }
+ ],
+ "suivantes": [
   {
    "cle": "pre inscription e carte emile s",
    "titre": "Pré inscription E-CARTE EMILE'S",
@@ -205,6 +189,22 @@
    ],
    "requete": "ENT-École : demande d'adhésion par conventionnement 2026-2027 (Académie de Toulouse)",
    "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
+   "cle": "contacter etrangers",
+   "titre": "Contacter le service étrangers de la préfecture des Alpes-Maritimes",
+   "organisme": "Préfecture - Alpes-Maritimes",
+   "portee": "Alpes-Maritimes (06)",
+   "etiquette": "Nouveau",
+   "dossiers": 612,
+   "publiee": "2026-11-30",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-158155"
+   ],
+   "requete": "Contacter le service étrangers de la préfecture des Alpes-Maritimes",
+   "question_lieu": "Dans quel département habitez-vous ?"
   }
  ],
  "source": "Démarches publiées depuis moins de 30 jours, et démarches de saison (saisons.json) ; descriptif de Démarche Numérique",
@@ -216,7 +216,9 @@
    "action clasac billets parc asterix saison",
    "aide paiement impaye energie professionnels",
    "cheque culture",
-   "actions clas bons achats multi enseignes"
+   "actions clas bons achats multi enseignes",
+   "passeport temporaire dit urgence",
+   "pack crise construire resilience industrielle face stress environnementaux"
   ],
   "etiquette": {
    "aide petites entreprises plus affectees dommages subis lors troubles urbains intervenus marge manifestations ayant eu lieu entre octobre novembre": "Urgent"
