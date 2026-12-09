@@ -3,6 +3,36 @@
  "plafond": 40,
  "corrections": [
   {
+   "siret": "22950127500015",
+   "intitule": "DDT95",
+   "identite": {
+    "siret": "13001211500015",
+    "famille": "direction départementale"
+   },
+   "remarque": "Val-d'Oise, 17 démarches (battues administratives de sanglier, louveterie ; 2 446 dossiers) : service « Service de l'environnement, de l'agriculture et de l'accompagnement des territoires » ; le SIRET est celui du Conseil départemental (Annuaire). Un seul signal (l'intitulé) contre le SIRET : la règle garde le Conseil départemental. SIRET erroné : rattachées à la DDT du Val-d'Oise (13001211500015, Annuaire).",
+   "decide": "relecture de la PR A (#146), 9 décembre 2026"
+  },
+  {
+   "siret": "22410001600019",
+   "intitule": "Préfecture de Loir-et-Cher",
+   "identite": {
+    "siret": "17410001600016",
+    "famille": "préfecture"
+   },
+   "remarque": "Loir-et-Cher, 7 démarches (« Préfecture » ou « Préfécture de Loir-et-Cher ») sous le SIRET du Conseil départemental (Annuaire). Deux ont le service « Direction de la légalité et de la citoyenneté » (la règle les rend déjà à la préfecture) ; cinq ont le service « Bureau de la cohésion et de l'aménagement des territoires », que le vocabulaire de préfecture ne reconnaît pas (un « bureau de… » peut être de DDT). Rattachées à la préfecture de Loir-et-Cher (17410001600016, Annuaire).",
+   "decide": "relecture de la PR A (#146), 9 décembre 2026"
+  },
+  {
+   "siret": "22590001801244",
+   "intitule": "Direction Départementale des Territoires et de la Mer du Nord",
+   "identite": {
+    "siret": "13000997000158",
+    "famille": "direction départementale"
+   },
+   "remarque": "Nord, 4 démarches : service « SSRC / Unité Risques et Crises / Pôle Prévention des risques » ; le SIRET est celui du Conseil départemental du Nord (Annuaire). Un seul signal (l'intitulé) contre le SIRET : la règle garde le Conseil départemental. Même cas que DDT95 : rattachées à la DDTM du Nord (13000997000158, Annuaire).",
+   "decide": "relecture de la PR A (#146), 9 décembre 2026 (contrôle des 119 lignes)"
+  },
+  {
    "siret": "13001100000010",
    "intitule": "Préfectures",
    "identite": {

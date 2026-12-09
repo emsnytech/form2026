@@ -188,6 +188,23 @@ def famille(organisme, service_nom=""):
     return AUTRE
 
 
+# Vocabulaire des bureaux et directions de préfecture, pour le seul nom du service (`service.nom`, signal de D2') : un nom
+# comme « Direction de la légalité et de la citoyenneté » ou « Bureau des Migrations… » ne nomme pas son organisme.
+# « Intégration » seul n'y est pas : les unités « accueil et intégration » des demandeurs d'asile sont souvent en DDETS.
+# « Archives départementales » non plus : elles sont au Conseil départemental.
+# « Bureau de… » seul n'y est pas non plus : « Bureau de la prévention des risques » ou « Bureau de l'éducation routière »
+# sont des bureaux de DDT(M).
+RE_NOM_PREF = re.compile(r"l[ée]galit[ée]|citoyennet[ée]|\bmigrations?\b|coordination des politiques publiques|collectivit[ée]s locales", re.I)
+
+
+def famille_nom_service(nom):
+    """Famille du nom du service : celle de famille(), sinon « préfecture » si le nom est celui d'un bureau ou d'une
+    direction de préfecture (RE_NOM_PREF)."""
+    f = famille(nom)
+    if f in (AUTRE, "collectivité : Non classé") and RE_NOM_PREF.search(nom or "") and not re.search(r"archives", nom or "", re.I): return "préfecture"
+    return f
+
+
 # Familles de l'Annuaire de l'administration (pivot type_service_local) ; administration centrale exclue ailleurs.
 PIV = {"prefecture": "préfecture", "sous_pref": "préfecture", "paris_ppp": "préfecture", "prefecture_region": "préfecture (région)",
        "sgar": "préfecture (région)", "ddt": "direction départementale", "ddpp": "direction départementale", "ddcspp": "direction départementale",

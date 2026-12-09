@@ -19,6 +19,8 @@ Règles (consigne « carte des démarches par département », phase 2, et § 7 
 - SV7 Loiret contre l'attendu corrigé de la consigne (D2') : fusions et séparations ;
 - SV8 les cinq cas de D2' (intitulé, nom du service et SIRET en conflit) ; SV8b (jeu figé) la règle seule, sans corrections ;
 - SV9 aucune adresse électronique ni aucun numéro de téléphone dans services_dn.json ;
+- SV11 intitulés de préfecture ou de DDT sous un SIRET de collectivité ou d'un autre service (relecture de la PR A) :
+  rendus à la préfecture ou à la DDT ; les Archives départementales restent au Conseil départemental ;
 - SV10 services_corrections.json : sous son plafond, chaque correction a sa remarque, sa décision et une identité complète.
 
 Sortie : « OK » ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. Lancé en CI (controle-fiches.yml) et par maj.py.
@@ -66,6 +68,19 @@ D2 = {25894: ("17450001700010", "« Préfectures » (taxis, SIRET de la DDT) →
       134291: ("22450001700013", "« Préfecture du Loiret » (Archives départementales) → Conseil départemental"),
       127084: ("17450430800076", "« Rectorat » (DRAJES, Cité Coligny) → DRAJES"),
       36513: ("13001100000010", "Bureau de l'Éducation Routière → DDT")}
+# Relecture de la PR A (#146) : intitulés de préfecture ou de DDT sous le SIRET d'une collectivité ou d'un autre service, dont
+# le nom de service n'était pas reconnu. (famille attendue, SIRET attendu ou None, SIRET interdit)
+PREF_DDT = {129287: ("préfecture", None, "22240001200019", "Dordogne, « Bureau des Migrations… » (règle)"),
+            138517: ("préfecture", None, "22030001600080", "Allier, « Direction de la coordination des politiques publiques » (règle)"),
+            157483: ("préfecture", None, "22410001600019", "Loir-et-Cher, « Direction de la légalité et de la citoyenneté » (règle)"),
+            99467: ("préfecture", None, "22410001600019", "Loir-et-Cher, « Bureau des collectivités locales » (règle)"),
+            87116: ("préfecture", "17410001600016", None, "Loir-et-Cher, « Bureau de la cohésion… » (correction)"),
+            37478: ("préfecture", None, "13000893100011", "Hautes-Pyrénées, « Direction de la citoyenneté… » sous le SIRET de la DDT (règle)"),
+            101278: ("direction départementale", "13001211500015", None, "DDT95 (louveterie) : DDT du Val-d'Oise (correction)"),
+            158594: ("direction départementale", "13000997000158", None, "DDTM du Nord (correction)")}
+ARCHIVES = {136109: "22340001100076", 139098: "22660001300016", 138856: "22950127500015", 136954: "22540001900785"}
+
+
 def controles(pub, sv, perim, adresses, ann, corr, taille=None, taille_sv=None, brut=""):
     """pub : services_dn.json ; sv : {DN-id: rang} ; perim : ids du périmètre ; adresses : {DN-id: adresse publiée}."""
     sx = pub["services"]; ou = {}
@@ -104,6 +119,16 @@ def controles(pub, sv, perim, adresses, ann, corr, taille=None, taille_sv=None, 
     dit(not err and present >= 40, f"SV7 Loiret contre l'attendu corrigé ({len(ENSEMBLE)} fusions, {len(SEPARES) + len(AILLEURS)} séparations, {present} démarches présentes)", " ; ".join(err))
     err = [quoi for n, (siret, quoi) in D2.items() if "DN-%d" % n in perim and (svc(n) is None or sx[svc(n)][5] != siret)]
     dit(not err, "SV8 les cinq cas de D2' (intitulé, nom du service et SIRET en conflit)", " ; ".join(err))
+    err = []
+    for n, (fam, siret, pas, quoi) in PREF_DDT.items():
+        i = svc(n)
+        if "DN-%d" % n not in perim: continue
+        x = sx[i] if i is not None else None
+        if x is None or pub["familles"][x[3]] != fam or (siret and x[5] != siret) or (pas and x[5] == pas): err.append(quoi)
+    err += [f"Archives DN-{n} hors du Conseil départemental" for n, s in ARCHIVES.items() if "DN-%d" % n in perim and (svc(n) is None or sx[svc(n)][5] != s)]
+    vus = sum("DN-%d" % n in perim for n in list(PREF_DDT) + list(ARCHIVES))
+    dit(not err and vus >= 10, f"SV11 intitulés de préfecture ou de DDT sous un SIRET de collectivité ou d'un autre service ({vus} démarches) ; Archives départementales au Conseil départemental",
+        " ; ".join(err))
     contact = [m.group(0) for m in ADRESSE.finditer(brut) if not AUTORISE.search(m.group(0))] + [m.group(0) for m in TELEPHONE.finditer(brut) if not _fictif(m.group(0))]
     dit(not contact, "SV9 aucune adresse électronique ni aucun numéro de téléphone dans services_dn.json", f"{len(contact)} donnée(s) de contact")
     l = corr["corrections"]

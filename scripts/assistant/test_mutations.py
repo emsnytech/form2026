@@ -386,7 +386,8 @@ MUT_SV = [("SV7", "règle NOMMES coupée (établissement nommé rangé sous le S
           ("SV2", "lieu tiré de service.departement", 'r["d4"] = dcp or r["dep"]', 'r["d4"] = r["departement_siret"] or dcp or r["dep"]'),
           ("SV5", "critère « premier département ≥ 80 % » retiré (la DRAC de la Culture, 11004601800013, repasse)", "PART_DOMINANTE, PART_DEPARTEMENT = 0.5, 0.8", "PART_DOMINANTE, PART_DEPARTEMENT = 0.5, 0.0"),
           ("SV6", "nom pris d'une fiche de l'Annuaire d'un autre département", 'c = [a for a in ann.siret[s] if a["dep"] == dep]', "c = list(ann.siret[s])"),
-          ("SV8b", "deux signaux contre le SIRET ignorés (le SGAR reste au Conseil régional)", "        if votes >= 2:", "        if votes >= 9:")]
+          ("SV8b", "deux signaux contre le SIRET ignorés (le SGAR reste au Conseil régional)", "        if votes >= 2:", "        if votes >= 9:"),
+          ("SV11", "vocabulaire de préfecture du nom du service ignoré (légalité, citoyenneté, migrations…)", 'S.famille_nom_service(r["service_nom"])', 'S.famille(r["service_nom"])')]
 with tempfile.TemporaryDirectory() as tmp:
     for regle, quoi, avant, apres in MUT_SV:
         m = Path(tmp) / "services_dn.py"; m.write_text(SVDN.replace(avant, apres, 1), encoding="utf-8")
@@ -399,11 +400,13 @@ def sv_tel(f):   # numéro construit ici, pour qu'aucun ne figure en clair dans 
     x = json.loads(f["services_dn.json"]); x["services"][0][1] += " 0" + "2 38" + " 00" * 3; f["services_dn.json"] = json.dumps(x, ensure_ascii=False)
 def sv_perdu(f): f["index.json"] = f["index.json"].replace(',"sv":0}', "}", 1).replace(',"sv":0,', ",", 1)
 def sv_sans_corr(f): x = json.loads(f["services_corrections.json"]); x["corrections"] = []; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
+def sv_sans_ddt95(f): x = json.loads(f["services_corrections.json"]); x["corrections"] = [c for c in x["corrections"] if c["intitule"] != "DDT95"]; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
 def sv_corr_vide(f): x = json.loads(f["services_corrections.json"]); x["corrections"][0]["remarque"] = ""; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
 MUT_SVD = [("SV9", "téléphone dans services_dn.json (aucune exception de retirer_contacts.py)", sv_tel, []),
            ("SV1", "démarche du périmètre sans sv", sv_perdu, []),
            ("SV8", "corrections éditoriales retirées (« Préfectures » des taxis rendues à la DDT)", sv_sans_corr, ["--jeu"]),
-           ("SV10", "correction sans remarque", sv_corr_vide, [])]
+           ("SV10", "correction sans remarque", sv_corr_vide, []),
+           ("SV11", "correction DDT95 retirée (louveterie rendue au Conseil départemental du Val-d'Oise)", sv_sans_ddt95, ["--jeu"])]
 with tempfile.TemporaryDirectory() as tmp:
     for regle, quoi, muter, opt in MUT_SVD:
         f = dict(SVF); muter(f)

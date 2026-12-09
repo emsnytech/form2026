@@ -148,7 +148,7 @@ def construire(rows, ann, sirene, corr):
     """Calcule les services : liste de dicts (clé, dep, nom, famille, échelon, SIRET, démarches, lieux) et verdicts SIRET."""
     ss, se = sirene.get("siret", {}), sirene.get("siren", {})
     for r in rows:
-        r["fam"] = S.famille(r["organisme"], r["service_nom"]); r["fam_nom"] = S.famille(r["service_nom"]) if r["service_nom"] else S.AUTRE
+        r["fam"] = S.famille(r["organisme"], r["service_nom"]); r["fam_nom"] = S.famille_nom_service(r["service_nom"]) if r["service_nom"] else S.AUTRE
         r["cnom"] = ""
         r["gestion"] = bool(r["adr"]) and S.adresse_de_gestion(r["adr"], r["dep"])
         dcp = S.dep_cp(S.cp(r["adr"])) if not r["gestion"] else None
@@ -406,6 +406,11 @@ CHAMPS_JEU = ["id", "titre", "organisme", "service_nom", "siret", "departement_s
 # SIRET ajoutés au jeu : DSDEN des Hautes-Alpes (« DSDEN04 - DSDEN05 »), dont l'Annuaire n'a qu'une fiche, dans les
 # Alpes-de-Haute-Provence (cas faux SV6 : nom pris d'une fiche d'un autre département).
 JEU_SIRET = {"17040431300018"}
+# Démarches ajoutées au jeu (relecture de la PR A) : intitulés de préfecture ou de DDT sous un SIRET de collectivité ou d'un
+# autre service, et Archives départementales qui restent au Conseil départemental (SV11). Le SIRET d'une collectivité est
+# de confiance par l'Annuaire, quelles que soient les autres démarches.
+JEU_IDS = {"DN-%d" % n for n in (129287, 138517, 140223, 157483, 102221, 99467, 127299, 87116, 87117, 66880, 66936, 87110, 37478,
+                                 101278, 101280, 104714, 158594, 158603, 136109, 139098, 138856, 136954)}
 
 
 def jeu_test(rows, meta, chemin, dep="45"):
@@ -415,7 +420,7 @@ def jeu_test(rows, meta, chemin, dep="45"):
     sys.path.insert(0, str(RACINE / "scripts")); from retirer_contacts import masquer_donnees
     pris = [r for r in rows if dep in (r["dep"], r["departement_siret"], S.dep_cp(S.cp(r["adr"])))]
     sirets = {r["siret"] for r in pris if r["siret"]} | JEU_SIRET
-    ids = {r["id"] for r in pris} | {r["id"] for r in rows if r["siret"] in sirets}
+    ids = {r["id"] for r in pris} | {r["id"] for r in rows if r["siret"] in sirets} | JEU_IDS
     jeu = [[masquer_donnees(r[k]) if isinstance(r[k], str) else r[k] for k in CHAMPS_JEU] for r in rows if r["id"] in ids]
     Path(chemin).write_text(json.dumps({"objet": "Jeu figé de test_services.py : démarches du Loiret, de tous les SIRET qu'elles emploient et de JEU_SIRET, "
                                         "lues dans l'index, le slim et les contacts publiés (services_dn.py --jeu-test). Recalcul des services "
