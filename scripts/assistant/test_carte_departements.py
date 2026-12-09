@@ -165,20 +165,20 @@ def main():
         pg.close()
         # K6 France
         pg = page("#carte")
-        pg.wait_for_selector("#p-france svg a", timeout=30000)
-        r = pg.evaluate("""() => { const a = [...document.querySelectorAll('#p-france svg a')]; const f = a.filter((x) => x.getAttribute('tabindex') !== '-1');
+        pg.wait_for_selector("#carte svg a", timeout=30000)
+        r = pg.evaluate("""() => { const a = [...document.querySelectorAll('#carte svg a')]; const f = a.filter((x) => x.getAttribute('tabindex') !== '-1');
           return { n: f.length, codes: f.map((x) => x.getAttribute('href').slice(11)), noms: f.every((x) => /: \\d/.test(x.getAttribute('aria-label') || '')) }; }""")
         attendu = 101 + 6
         verifie(f"K6a carte de France : {attendu} liens focalisables et nommés (départements, DROM, collectivités d'outre-mer), un seul par département",
                 r["n"] == attendu and len(set(r["codes"])) == attendu and r["noms"] and {"971", "976", "75", "2A", "987"} <= set(r["codes"]), r)
-        capture(pg, "france.png", "#p-france")
-        pg.click('#p-france a[href="#parcourir-45"]:not([tabindex])'); liste_prete(pg)
+        capture(pg, "france.png", "#carte")
+        pg.click('#carte a[href="#parcourir-45"]:not([tabindex])'); liste_prete(pg)
         verifie("K6b le lien du Loiret mène à #parcourir-45 et à sa liste", pg.evaluate("() => location.hash") == "#parcourir-45" and pg.input_value("#p-dep") == "45")
         pg.close()
         # K8 version avec assistant
         pg = page("#parcourir-45", sans_api=True); liste_prete(pg)
         r = pg.evaluate("""() => ({ n: document.querySelectorAll('#p-groupes > .p-groupe').length, bouton: !!document.getElementById('p-voir-carte'),
-          lien: (document.querySelector('#p-carte-lien a')||{}).href || '', cible: (document.querySelector('#p-carte-lien a')||{}).target || '', france: !document.getElementById('p-france').hidden })""")
+          lien: (document.querySelector('#p-carte-lien a')||{}).href || '', cible: (document.querySelector('#p-carte-lien a')||{}).target || '', france: !document.getElementById('carte').hidden })""")
         verifie("K8 version avec assistant : liste regroupée, aucune carte, « Voir la carte » vers la page FORM (#carte-45, nouvel onglet)",
                 r["n"] == A["45"]["services"] and not r["bouton"] and not r["france"] and r["lien"].endswith("trouver-sa-demarche.html#carte-45") and r["cible"] == "_blank", r)
         capture(pg, "artefact_loiret.png")

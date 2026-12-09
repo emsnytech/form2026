@@ -375,7 +375,7 @@ dialog ul{margin:6px 0 0 1.1rem;padding:0;font-size:15px}dialog li{margin:4px 0}
     <div class="p-carte-pied" id="p-carte-pied"></div>
   </div>
   <div id="p-groupes"></div>
-  <div class="p-france" id="p-france" hidden></div>
+  <div class="p-france" id="carte" hidden></div>
 </section>
 
 <section id="vue-reponse" hidden aria-labelledby="titre-reponse">
@@ -1870,7 +1870,7 @@ function groupeP(g, avecLieu) {
 }
 async function afficherParcours() {
   const d = $("p-dep").value;
-  $("p-outils").hidden = !d; $("p-france").hidden = !!d || !P_AVEC_CARTE;
+  $("p-outils").hidden = !d; $("carte").hidden = !!d || !P_AVEC_CARTE;
   if (!d) {
     $("p-total").textContent = ""; $("p-groupes").innerHTML = ""; $("p-carte").hidden = true;
     if (P_AVEC_CARTE) afficherFrance();
@@ -1934,7 +1934,7 @@ $("p-zone").addEventListener("change", afficherParcours);
 // #parcourir-<code>, encarts des DROM, petite couronne agrandie, vignettes des collectivités d'outre-mer. La couleur ne porte
 // aucune information : le nombre de démarches est dans le nom du lien.
 async function afficherFrance() {
-  const bloc = $("p-france"); if (bloc.dataset.ok) return;
+  const bloc = $("carte"); if (bloc.dataset.ok) return;
   const [C, S] = await Promise.all([P_FR || (P_FR = fetch(P_CARTE_FRANCE).then((r) => r.json()).catch(() => null)), chargerServices()]);
   if (!C || bloc.dataset.ok || !IX) return;   // l'index manquant : afficherParcours la redemande une fois l'index prêt
   const jour = jourP(), n = (d) => { let k = 0; for (const s of (S && S.parDep.get(d)) || []) for (const [num] of s.dem) { const i = IX ? IX.byId.get("DN-" + num) : undefined; if (i !== undefined && !(IX.recs[i].fe && IX.recs[i].fe < jour)) k++; } return k; };
