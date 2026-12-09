@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Contrôles du référentiel des services de Démarche Numérique (services_dn.json, champ `sv` de l'index).
+
+    python3 scripts/assistant/test_services.py                  # données publiées du dépôt (CI)
+    python3 scripts/assistant/test_services.py --dossier <d>    # copies faussées (test_mutations.py)
+    python3 scripts/assistant/test_services.py --jeu [--script <services_dn.py>]
+        # recalcule les services sur le jeu figé du Loiret (jeux_test/services_loiret.json, sans slim) avec le script donné
+        # (copie faussée par test_mutations.py), puis applique les mêmes contrôles
+
+Règles (consigne « carte des démarches par département », phase 2, et § 7 du rapport de phase 1) :
+- SV1 chaque démarche du périmètre (locale `po = dep`, ouverte) a un `sv` qui désigne un service qui la liste ; aucune autre ;
+- SV2 le service d'une démarche est dans le département du code postal de son adresse (D4) : jamais service.departement ;
+- SV3 chaque lieu est dans le territoire de son département (boîtes métropole, DROM, COM) ; l'adresse d'un lieu est du même
+  département que son service ;
+- SV4 tailles : services_dn.json < 600 Ko, champ `sv` < 150 Ko dans index.json ;
+- SV5 un SIRET de ministère ou de test n'est jamais le SIRET d'un service (00000000000000, 11000201100044, 11001401600015,
+  11004601800013 de la Culture, qui n'est écarté que par le critère « premier département ≥ 80 % ») ;
+- SV6 un nom de service tiré de l'Annuaire est celui d'une fiche du même SIRET et du même département ;
+- SV7 Loiret contre l'attendu corrigé de la consigne (D2') : fusions et séparations ;
+- SV8 les cinq cas de D2' (intitulé, nom du service et SIRET en conflit) ; SV8b (jeu figé) la règle seule, sans corrections ;
+- SV9 aucune adresse électronique ni aucun numéro de téléphone dans services_dn.json ;
+- SV11 intitulés de préfecture ou de DDT sous un SIRET de collectivité ou d'un autre service (relecture de la PR A) :
+  rendus à la préfecture ou à la DDT ; les Archives départementales restent au Conseil départemental ;
+- SV10 services_corrections.json : sous son plafond, chaque correction a sa remarque, sa décision et une identité complète.
+
+Sortie : « OK » ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. Lancé en CI (controle-fiches.yml) et par maj.py.
+"""
+import argparse, importlib.util, json, re, sys
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+sys.path.insert(0, str(ICI)); sys.path.insert(1, str(ICI.parent))
+import services as S  # noqa: E402
+from retirer_contacts import ADRESSE, TELEPHONE, AUTORISE, _fictif  # noqa: E402
+
+D = S.D
+compte = {"OK": 0, "ÉCHEC": 0}
+
+
+def dit(ok, phrase, detail=""):
+    n = "OK" if ok else "ÉCHEC"; compte[n] += 1
+    print(f"{n:8}{phrase}" + (f" — {detail}" if detail and not ok else ""))
+
+
+INTERDITS = {"00000000000000": "SIRET de test", "11000201100044": "ministère (Transition écologique, DDT de 29 départements)",
+             "11001401600015": "ministère de l'Intérieur", "11004601800013": "ministère de la Culture (DRAC de 19 départements)"}
+# Attendu du Loiret (consigne de phase 2, D2', « attendu du Loiret corrigé ») : numéros DN au 8 décembre 2026.
+ENSEMBLE = {
+    "ARS Centre-Val de Loire, toutes ses écritures": [40319, 48673, 49368, 60978, 80055, 93132, 100972, 112607, 136119, 151903, 153060, 156882, 160602],
+    "préfecture du Loiret (préfecture, Direction des Migrations, SCPPAT) et les 9 « Préfectures » des taxis": [25893, 25894, 25896, 25898, 25899, 25901, 27672, 152933, 153255, 28780, 59096, 65173, 86748, 110022],
+    "DDT du Loiret (quatre écritures) et le Bureau de l'Éducation Routière": [36513, 42505, 43447, 147106, 10460, 14600, 51712, 139881],
+    "DSDEN du Loiret": [104148, 136267],
+    "DREETS Centre-Val de Loire (deux SIRET)": [110233, 53545, 111037, 162036],
+    "DRAJES et les 7 « Rectorat » de la Cité Coligny": [95786, 100436, 127084, 131405, 48649, 48798, 48801, 48804, 48805],
+    "rectorat d'Orléans-Tours, rue Saint-Étienne": [103464, 93613, 97585],
+    "préfecture de région et le SGAR (« Préfecture de la région Centre-Val de Loire »)": [44173, 53949, 60541, 109274, 160312],
+    "Conseil départemental et les « Préfecture du Loiret » des Archives départementales": [134291, 134320, 11328],
+}
+SEPARES = {
+    "Collège Montesquieu, Commune de Châtenoy, Lycée Rémi Belleau, Université d'Orléans : quatre services": [122208, 21452, 163306, 156178],
+    "services régionaux (ARS, DRAAF, DREAL, DREETS, DRAJES, préfecture de région) hors de la préfecture du Loiret": [25894, 100972, 122764, 9418, 110233, 95786, 109274],
+    "rectorat (rue Saint-Étienne) et DRAJES (Cité Coligny) : deux services": [103464, 95786],
+    "Lycée Rémi Belleau hors du rectorat, dont il emploie le SIRET (établissement nommé)": [163306, 103464],
+}
+AILLEURS = {136948: "DSDEN de Loir-et-Cher (Blois) : département 41, pas 45"}
+D2 = {25894: ("17450001700010", "« Préfectures » (taxis, SIRET de la DDT) → préfecture du Loiret (correction éditoriale)"),
+      44173: ("17450000900017", "« Préfecture de la région » (SGAR, SIRET du Conseil régional) → préfecture de région"),
+      134291: ("22450001700013", "« Préfecture du Loiret » (Archives départementales) → Conseil départemental"),
+      127084: ("17450430800076", "« Rectorat » (DRAJES, Cité Coligny) → DRAJES"),
+      36513: ("13001100000010", "Bureau de l'Éducation Routière → DDT")}
+# Relecture de la PR A (#146) : intitulés de préfecture ou de DDT sous le SIRET d'une collectivité ou d'un autre service, dont
+# le nom de service n'était pas reconnu. (famille attendue, SIRET attendu ou None, SIRET interdit)
+PREF_DDT = {129287: ("préfecture", None, "22240001200019", "Dordogne, « Bureau des Migrations… » (règle)"),
+            138517: ("préfecture", None, "22030001600080", "Allier, « Direction de la coordination des politiques publiques » (règle)"),
+            157483: ("préfecture", None, "22410001600019", "Loir-et-Cher, « Direction de la légalité et de la citoyenneté » (règle)"),
+            99467: ("préfecture", None, "22410001600019", "Loir-et-Cher, « Bureau des collectivités locales » (règle)"),
+            87116: ("préfecture", "17410001600016", None, "Loir-et-Cher, « Bureau de la cohésion… » (correction)"),
+            37478: ("préfecture", None, "13000893100011", "Hautes-Pyrénées, « Direction de la citoyenneté… » sous le SIRET de la DDT (règle)"),
+            101278: ("direction départementale", "13001211500015", None, "DDT95 (louveterie) : DDT du Val-d'Oise (correction)"),
+            158594: ("direction départementale", "13000997000158", None, "DDTM du Nord (correction)")}
+ARCHIVES = {136109: "22340001100076", 139098: "22660001300016", 138856: "22950127500015", 136954: "22540001900785"}
+
+
+def controles(pub, sv, perim, adresses, ann, corr, taille=None, taille_sv=None, brut=""):
+    """pub : services_dn.json ; sv : {DN-id: rang} ; perim : ids du périmètre ; adresses : {DN-id: adresse publiée}."""
+    sx = pub["services"]; ou = {}
+    for i, x in enumerate(sx):
+        for d in x[7]: ou["DN-%d" % d[0]] = i
+    mauvais = [i for i in perim if sv.get(i) is None or ou.get(i) != sv.get(i)] + [i for i in sv if i not in perim]
+    dit(not mauvais, f"SV1 chaque démarche du périmètre ({len(perim)}) a un sv qui désigne son service, aucune autre n'en a", ", ".join(mauvais[:8]))
+    hors = []
+    for i in perim:
+        a = adresses.get(i) or ""
+        dcp = S.dep_cp(S.cp(a)) if a else None
+        if dcp and i in ou and not S.adresse_de_gestion(a, sx[ou[i]][0]) and dcp != sx[ou[i]][0]: hors.append(f"{i} (adresse {dcp}, service {sx[ou[i]][0]})")
+    dit(not hors, "SV2 le service de chaque démarche est dans le département du code postal de son adresse (D4, jamais service.departement)",
+        f"{len(hors)} : " + ", ".join(hors[:6]))
+    pts = [f"{x[0]} {x[1][:30]}" for x in sx for l in x[6] if not S.dans_boite(x[0], l[0], l[1])]
+    pts += [f"{x[0]} {x[1][:30]} ({l[2][-25:]})" for x in sx for l in x[6] if l[2] and S.dep_cp(S.cp(l[2])) not in (None, x[0]) and not S.adresse_de_gestion(l[2], x[0])]
+    dit(not pts, "SV3 chaque lieu est dans le territoire de son département, et son adresse aussi", f"{len(pts)} : " + " ; ".join(pts[:5]))
+    if taille is not None:
+        dit(taille < 600 * 1024 and taille_sv < 150 * 1024, f"SV4 tailles : services_dn.json {taille // 1024} Ko (< 600), champ sv {taille_sv // 1024} Ko (< 150)")
+    pris = [f"{x[5]} ({INTERDITS[x[5]]})" for x in sx if x[5] in INTERDITS]
+    dit(not pris, "SV5 aucun SIRET de ministère ni de test n'est le SIRET d'un service", ", ".join(sorted(set(pris))))
+    noms = [f"{x[0]} {x[1][:40]}" for x in sx if x[2] and x[1] not in {a[0] for a in ann["siret"].get(x[5], []) if a[2] == x[0]}]
+    dit(not noms, "SV6 un nom tiré de l'Annuaire est celui d'une fiche du même SIRET et du même département", f"{len(noms)} : " + " ; ".join(noms[:5]))
+    # SV7 : Loiret
+    def svc(n): return ou.get("DN-%d" % n)
+    err = []
+    for quoi, ids in ENSEMBLE.items():
+        l = {svc(n) for n in ids if "DN-%d" % n in perim}
+        if len(l) != 1 or None in l: err.append(f"{quoi} : {len(l)} services")
+    for quoi, ids in SEPARES.items():
+        l = [svc(n) for n in ids if "DN-%d" % n in perim]
+        if len(set(l)) != len(l): err.append(f"{quoi} : réunis")
+    for n, quoi in AILLEURS.items():
+        if "DN-%d" % n in perim and svc(n) is not None and sx[svc(n)][0] == "45": err.append(quoi)
+    present = sum("DN-%d" % n in perim for ids in list(ENSEMBLE.values()) + list(SEPARES.values()) for n in ids)
+    dit(not err and present >= 40, f"SV7 Loiret contre l'attendu corrigé ({len(ENSEMBLE)} fusions, {len(SEPARES) + len(AILLEURS)} séparations, {present} démarches présentes)", " ; ".join(err))
+    err = [quoi for n, (siret, quoi) in D2.items() if "DN-%d" % n in perim and (svc(n) is None or sx[svc(n)][5] != siret)]
+    dit(not err, "SV8 les cinq cas de D2' (intitulé, nom du service et SIRET en conflit)", " ; ".join(err))
+    err = []
+    for n, (fam, siret, pas, quoi) in PREF_DDT.items():
+        i = svc(n)
+        if "DN-%d" % n not in perim: continue
+        x = sx[i] if i is not None else None
+        if x is None or pub["familles"][x[3]] != fam or (siret and x[5] != siret) or (pas and x[5] == pas): err.append(quoi)
+    err += [f"Archives DN-{n} hors du Conseil départemental" for n, s in ARCHIVES.items() if "DN-%d" % n in perim and (svc(n) is None or sx[svc(n)][5] != s)]
+    vus = sum("DN-%d" % n in perim for n in list(PREF_DDT) + list(ARCHIVES))
+    dit(not err and vus >= 10, f"SV11 intitulés de préfecture ou de DDT sous un SIRET de collectivité ou d'un autre service ({vus} démarches) ; Archives départementales au Conseil départemental",
+        " ; ".join(err))
+    contact = [m.group(0) for m in ADRESSE.finditer(brut) if not AUTORISE.search(m.group(0))] + [m.group(0) for m in TELEPHONE.finditer(brut) if not _fictif(m.group(0))]
+    dit(not contact, "SV9 aucune adresse électronique ni aucun numéro de téléphone dans services_dn.json", f"{len(contact)} donnée(s) de contact")
+    l = corr["corrections"]
+    bad = [c.get("intitule", "?") for c in l if not (c.get("remarque") and c.get("decide") and c.get("siret") and c.get("intitule")
+                                                     and (c["identite"].get("siret") or c["identite"].get("intitule")) and c["identite"].get("famille"))]
+    dit(len(l) <= corr["plafond"] and not bad, f"SV10 services_corrections.json : {len(l)} corrections (plafond {corr['plafond']}), chacune complète", ", ".join(bad))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dossier", default=str(D)); ap.add_argument("--jeu", action="store_true")
+    ap.add_argument("--script", default=str(ICI / "services_dn.py"))
+    a = ap.parse_args(); dos = Path(a.dossier)
+    ann = json.loads((D / "annuaire_siret.json").read_text(encoding="utf-8"))
+    corr = json.loads((dos / "services_corrections.json").read_text(encoding="utf-8")) if (dos / "services_corrections.json").exists() else \
+        json.loads((D / "services_corrections.json").read_text(encoding="utf-8"))
+    if a.jeu:
+        spec = importlib.util.spec_from_file_location("services_dn_teste", a.script); X = importlib.util.module_from_spec(spec); spec.loader.exec_module(X)
+        jeu = json.loads((ICI / "jeux_test" / "services_loiret.json").read_text(encoding="utf-8"))
+        rows = [dict(zip(jeu["champs"], v)) for v in jeu["demarches"]]
+        sir = json.loads((D / "organismes_sirene.json").read_text(encoding="utf-8")).get("services", {})
+        services, _ = X.construire(rows, X.Annuaire(ann), sir, X.corrections(corr))
+        P = [r for r in rows if r["perim"]]
+        pub, sv = X.publier(services, P, jeu["date"], sir)
+        print(f"Jeu figé du Loiret ({len(rows)} démarches, {len(P)} du périmètre) recalculé avec {a.script} : {len(pub['services'])} services")
+        controles(pub, sv, {r["id"] for r in P}, {r["id"]: r["adr"] for r in P}, ann, corr, brut=json.dumps(pub, ensure_ascii=False))
+        # SV8b : la règle seule, sans corrections éditoriales, tranche déjà quatre des cinq cas de D2' (le cinquième,
+        # « Préfectures » des taxis, n'a qu'un signal contre le SIRET : c'est la correction qui le rattache)
+        sans, _ = X.construire([dict(zip(jeu["champs"], v)) for v in jeu["demarches"]], X.Annuaire(ann), sir, {})
+        ou = {r["id"]: x for x in sans for r in x["rows"]}
+        attendu = {"DN-44173": None, "DN-134291": "22450001700013", "DN-127084": "17450430800076", "DN-36513": "13001100000010", "DN-25894": "13001100000010"}
+        err = [f"{i} : {ou[i]['siret']} au lieu de {s}" for i, s in attendu.items() if i in ou and ou[i]["siret"] != s]
+        dit(not err, "SV8b sans correction, la règle seule (deux signaux sur trois contre le SIRET) rend l'intitulé au SGAR et garde le SIRET des trois autres",
+            " ; ".join(err))
+    else:
+        brut = (dos / "services_dn.json").read_text(encoding="utf-8"); pub = json.loads(brut)
+        ix_brut = (dos / "index.json").read_text(encoding="utf-8"); ix = json.loads(ix_brut)
+        perim = {r["id"] for r in ix if r.get("k") == "dn" and r.get("po") == "dep" and (not r.get("fe") or r["fe"] > pub["date"])}
+        sv = {r["id"]: r["sv"] for r in ix if "sv" in r}
+        adresses = {}
+        for f in sorted((D / "contacts_dn").glob("*.json")):
+            c = json.loads(f.read_text(encoding="utf-8")); k = c["champs"].index("adresse")
+            adresses.update({i: v[k] for i, v in c["demarches"].items()})
+        taille_sv = sum(len(m.group(0)) for m in re.finditer(r',"sv":\d+', ix_brut))
+        print(f"services_dn.json du {pub['date']} : {len(pub['services'])} services, {sum(len(x[6]) for x in pub['services'])} lieux")
+        controles(pub, sv, perim, adresses, ann, corr, len(brut.encode("utf-8")), taille_sv, brut)
+    print(f"\nServices : {compte['OK']} règle(s) passée(s), {compte['ÉCHEC']} échec(s).")
+    sys.exit(1 if compte["ÉCHEC"] else 0)
+
+
+if __name__ == "__main__":
+    main()

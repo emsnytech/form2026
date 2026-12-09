@@ -2,6 +2,7 @@
  "objet": "Manifeste de la chaîne de mise à jour du répertoire (scripts/maj.py, scripts/compare_maj.py ; voir scripts/assistant/MAJ.md). Pour chaque source : script de collecte, fréquence, où lire la date du dernier relevé (dans le fichier produit lui-même : aucune date n'est recopiée ici), sorties. Les seuils des contrôles sont ceux validés par l'éditeur le 29 novembre 2026.",
  "frequences_jours": {"quotidienne": 1, "hebdomadaire": 7, "mensuelle": 31, "edition": 92},
  "seuils": {
+  "services_dn": {"note": "alertes seulement, jamais de blocage (services_dn.py, consigne carte des départements phase 2) ; valeurs proposées le 9 décembre 2026, à valider par l'éditeur", "variation_services_pct": 5, "sans_point_pct": 12, "siret_fermes_nouveaux": 0, "siret_sans_nature": 20},
   "demarches_retirees_pct": {"alerte": 1, "blocage": 5},
   "demarches_ajoutees_pct": {"alerte": 3, "blocage": 10},
   "dossiers_en_baisse": {"alerte_demarches": 1, "blocage_pct": 1},
@@ -69,8 +70,12 @@
   {"id": "accessibilite", "nom": "Déclaration d'accessibilité de Démarche Numérique", "frequence": null, "mode": "local",
    "commande": ["scripts/assistant/accessibilite_plateformes.py"],
    "date": {"fichier": "donnees/assistant/accessibilite_plateformes.json", "cle": "plateformes.dn.lu_le"}, "sorties": ["donnees/assistant/accessibilite_plateformes.json"]},
-  {"id": "organismes_sirene", "nom": "Organismes des portées corrigées (Sirene)", "frequence": null, "mode": "local",
-   "commande": ["scripts/assistant/organismes_sirene.py"],
+  {"id": "annuaire_siret", "nom": "Fiches de l'Annuaire de l'administration des SIRET de Démarche Numérique, et points des familles d'organisme (DILA)", "frequence": "mensuelle", "mode": "local",
+   "commande": ["scripts/assistant/annuaire_siret.py", "--carto", "<carto>"], "duree": "~30 s (export de l'Annuaire, environ 80 Mo)",
+   "date": {"fichier": "donnees/assistant/annuaire_siret.json", "cle": "date_extraction"}, "sorties": ["donnees/assistant/annuaire_siret.json"]},
+  {"id": "organismes_sirene", "nom": "Organismes des portées corrigées ; nature juridique, état et point des SIRET des services (Sirene)", "frequence": null, "mode": "local",
+   "note": "à la demande, jamais dans la chaîne hebdomadaire : sans option, noms des portées corrigées ; --stock <dossier> (stocks Sirene du mois, data.gouv.fr, environ 4 Go, 1 min 30 de lecture) ou --nouveaux N (API, SIRET encore absents) pour le référentiel des services ; services_dn.py alerte sur les SIRET sans nature juridique",
+   "commande": ["scripts/assistant/organismes_sirene.py", "--slim", "<slim>"],
    "date": {"git": "donnees/assistant/organismes_sirene.json"}, "sorties": ["donnees/assistant/organismes_sirene.json"]}
  ],
  "preparation": [
@@ -78,6 +83,7 @@
   {"id": "codification", "commande": ["scripts/assistant/codification_regles.py", "--carto", "<carto>"], "alerte": true, "note": "champs par règle de toutes les démarches nouvelles du catalogue (en attente), avant build_index ; le public est jugé chaque mois (skill), jamais par maj.py ; démarches de test (est_demarche_test) hors codification, alertes « démarches nouvelles détectées comme tests » et « douteuses » avec leur liste ; niveau estimé (R1, R2, précision revérifiée, alerte si une règle tombe sous 95 %) et gains (administration calculé, dématérialisation estimée) dans des champs à part, hors mix et totaux (niveau_estime.py)"},
   {"id": "codification_catalogue", "commande": ["scripts/assistant/codification_catalogue.py", "--carto", "<carto>"], "note": "report du fichier de codification dans app_demarches_0..3.json et la copie de travail, démarches en attente seulement, marqueur codification ; idempotent (rien d'écrit si rien ne change), abandon si une démarche enrichie devait changer ; démarches de test : demarche_test et test_motif, champs codés remis à l'état non codé ; niveau estimé et gains reportés dans leurs champs à part, retirés s'ils ne sont plus dans le fichier"},
     {"id": "index", "commande": ["scripts/assistant/build_index.py", "--form", ".", "--carto", "<carto>", "--slim", "<slim>", "--out", "donnees/assistant/index.json"]},
+  {"id": "services_dn", "commande": ["scripts/assistant/services_dn.py", "--carto", "<carto>"], "alerte": true, "note": "référentiel des services (carte des démarches par département) : services_dn.json et champ sv de l'index, après build_index et les contacts des démarches ; aucun appel réseau ; alertes (seuils services_dn) : variation du nombre de services, part sans lieu, SIRET fermés nouveaux, SIRET sans nature juridique"},
   {"id": "details", "commande": ["scripts/assistant/details_demarches.py", "--carto", "<carto>"], "comptage": {"dossier": "donnees/assistant/details_dn", "cle": "demarches"}},
   {"id": "contacts_fiches", "commande": ["scripts/assistant/contacts_fiches.py", "--carto", "<carto>"], "comptage": {"fichier": "donnees/assistant/contacts_sp.json", "cle": "fiches"}},
   {"id": "selections", "commande": ["scripts/assistant/selections.py", "--observatoire", "<observatoire>"]},
@@ -89,7 +95,7 @@
  ],
  "controles": [
   ["node", "scripts/assistant/test_moteur.js"],
-  ["python3", "scripts/assistant/test_selections.py"], ["python3", "scripts/assistant/test_donnees.py"],
+  ["python3", "scripts/assistant/test_selections.py"], ["python3", "scripts/assistant/test_donnees.py"], ["python3", "scripts/assistant/test_services.py"],
   ["python3", "scripts/retirer_contacts.py", "--check"],
   ["python3", "scripts/assistant/assembler_page.py", "--check"],
   ["python3", "scripts/assistant/page_comment.py", "--check"],

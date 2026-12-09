@@ -1,0 +1,86 @@
+{
+ "objet": "Corrections éditoriales de l'identité d'un service de Démarche Numérique (services_dn.py, décision D2' de la consigne « carte des démarches par département », phase 2). Clé : SIRET de la démarche et intitulé de l'organisme (normalisé à la lecture) ; valeur : l'identité retenue (« siret » : celle d'un SIRET ; « intitule » : celle d'un intitulé), avec la famille si elle diffère. Pour les seuls cas que la règle (SIRET de confiance, sauf deux signaux sur trois d'accord contre lui) ne tranche pas ou tranche mal. Liste plafonnée, relue par l'éditeur ; jamais remplie par un script. Même esprit que formulaires_jumeaux.json.",
+ "plafond": 40,
+ "corrections": [
+  {
+   "siret": "22950127500015",
+   "intitule": "DDT95",
+   "identite": {
+    "siret": "13001211500015",
+    "famille": "direction départementale"
+   },
+   "remarque": "Val-d'Oise, 17 démarches (battues administratives de sanglier, louveterie ; 2 446 dossiers) : service « Service de l'environnement, de l'agriculture et de l'accompagnement des territoires » ; le SIRET est celui du Conseil départemental (Annuaire). Un seul signal (l'intitulé) contre le SIRET : la règle garde le Conseil départemental. SIRET erroné : rattachées à la DDT du Val-d'Oise (13001211500015, Annuaire).",
+   "decide": "relecture de la PR A (#146), 9 décembre 2026"
+  },
+  {
+   "siret": "22410001600019",
+   "intitule": "Préfecture de Loir-et-Cher",
+   "identite": {
+    "siret": "17410001600016",
+    "famille": "préfecture"
+   },
+   "remarque": "Loir-et-Cher, 7 démarches (« Préfecture » ou « Préfécture de Loir-et-Cher ») sous le SIRET du Conseil départemental (Annuaire). Deux ont le service « Direction de la légalité et de la citoyenneté » (la règle les rend déjà à la préfecture) ; cinq ont le service « Bureau de la cohésion et de l'aménagement des territoires », que le vocabulaire de préfecture ne reconnaît pas (un « bureau de… » peut être de DDT). Rattachées à la préfecture de Loir-et-Cher (17410001600016, Annuaire).",
+   "decide": "relecture de la PR A (#146), 9 décembre 2026"
+  },
+  {
+   "siret": "22590001801244",
+   "intitule": "Direction Départementale des Territoires et de la Mer du Nord",
+   "identite": {
+    "siret": "13000997000158",
+    "famille": "direction départementale"
+   },
+   "remarque": "Nord, 4 démarches : service « SSRC / Unité Risques et Crises / Pôle Prévention des risques » ; le SIRET est celui du Conseil départemental du Nord (Annuaire). Un seul signal (l'intitulé) contre le SIRET : la règle garde le Conseil départemental. Même cas que DDT95 : rattachées à la DDTM du Nord (13000997000158, Annuaire).",
+   "decide": "relecture de la PR A (#146), 9 décembre 2026 (contrôle des 119 lignes)"
+  },
+  {
+   "siret": "13001100000010",
+   "intitule": "Préfectures",
+   "identite": {
+    "siret": "17450001700010",
+    "famille": "préfecture"
+   },
+   "remarque": "Loiret, 9 démarches (cartes de taxi, VTC et VMDTR) : service « Bureau des taxis, VTC et VMDTR », sans adresse ; le SIRET est celui de la DDT du Loiret (Annuaire). Un seul signal (l'intitulé) contre le SIRET : la règle garde la DDT. SIRET erroné : rattachées à la préfecture du Loiret.",
+   "decide": "consigne de phase 2, D2' (9 décembre 2026)"
+  },
+  {
+   "siret": "23450002300028",
+   "intitule": "Préfecture de la région Centre-Val de Loire",
+   "identite": {
+    "siret": "17450000900017",
+    "famille": "préfecture (région)"
+   },
+   "remarque": "DN-44173, 60541, 53949 : service « SGAR », 191 rue de Bourgogne ; le SIRET est celui du Conseil régional (Annuaire). La règle (intitulé et nom du service d'accord) rend l'intitulé ; la correction le rattache au service SIRET de la préfecture de région, à une autre adresse.",
+   "decide": "consigne de phase 2, D2' (9 décembre 2026)"
+  },
+  {
+   "siret": "22450001700013",
+   "intitule": "Préfecture du Loiret",
+   "identite": {
+    "siret": "22450001700013",
+    "famille": "collectivité : Département"
+   },
+   "remarque": "DN-134291, 134320 : service « Archives départementales du Loiret » ; intitulé erroné, le SIRET (Conseil départemental) l'emporte. Confirme la règle.",
+   "decide": "consigne de phase 2, D2' (9 décembre 2026)"
+  },
+  {
+   "siret": "17450430800118",
+   "intitule": "Rectorat",
+   "identite": {
+    "siret": "17450430800118",
+    "famille": "service régional de l'État"
+   },
+   "remarque": "7 démarches « Rectorat » : service « DRAJES Centre-Val de Loire », Cité Coligny bâtiment M ; intitulé erroné, le SIRET (DRAJES dans l'Annuaire) l'emporte. Confirme la règle.",
+   "decide": "consigne de phase 2, D2' (9 décembre 2026)"
+  },
+  {
+   "siret": "13001100000010",
+   "intitule": "Bureau de l'Éducation Routière",
+   "identite": {
+    "siret": "13001100000010",
+    "famille": "direction départementale"
+   },
+   "remarque": "4 démarches : service déclaré « Direction Départementale des Territoires du Loiret » ; avec la DDT. Confirme la règle.",
+   "decide": "consigne de phase 2, D2' (9 décembre 2026)"
+  }
+ ]
+}

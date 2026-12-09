@@ -41,6 +41,8 @@ jobs:
         run: python3 scripts/assistant/test_selections.py
       - name: "Index : propriétés (identifiants, titres, liens, organismes, variation totale) et cas témoins"
         run: python3 scripts/assistant/test_donnees.py
+      - name: "Services de Démarche Numérique : sv, département du lieu, points, tailles, SIRET exclus, noms, Loiret, cas de D2' (publié et jeu figé)"
+        run: python3 scripts/assistant/test_services.py && python3 scripts/assistant/test_services.py --jeu
       - name: "Cas faux : chaque contrôle de propriété voit le défaut construit pour lui"
         run: python3 scripts/assistant/test_mutations.py
       - name: La chaîne de mise à jour (manifeste des sources, seuils, comparaison) est cohérente

@@ -378,5 +378,42 @@ with tempfile.TemporaryDirectory() as tmp:
         vu = avant in MOTEUR and p not in ("", "aucun")
         print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi} : {p[:150]})")
         rates += not vu; CAS.append(None)
+# Référentiel des services (services_dn.py, consigne « carte des démarches par département », phase 2) : règles coupées dans une
+# copie du script, recalcul sur le jeu figé du Loiret (sans slim) ; données publiées faussées. test_services.py doit voir chacun.
+SVDN = Path(__file__).with_name("services_dn.py").read_text(encoding="utf-8")
+MUT_SV = [("SV7", "règle NOMMES coupée (établissement nommé rangé sous le SIRET du rectorat)", 'if r["fam"] in S.NOMMES and S.grp(r["fam"]) != S.grp(fs):', "if False:"),
+          ("SV2", "lieu sans département dans la clé du service", 'for r in P: SV[(r["ident"], r["d4"])].append(r)', 'for r in P: SV[(r["ident"], "")].append(r)'),
+          ("SV2", "lieu tiré de service.departement", 'r["d4"] = dcp or r["dep"]', 'r["d4"] = r["departement_siret"] or dcp or r["dep"]'),
+          ("SV5", "critère « premier département ≥ 80 % » retiré (la DRAC de la Culture, 11004601800013, repasse)", "PART_DOMINANTE, PART_DEPARTEMENT = 0.5, 0.8", "PART_DOMINANTE, PART_DEPARTEMENT = 0.5, 0.0"),
+          ("SV6", "nom pris d'une fiche de l'Annuaire d'un autre département", 'c = [a for a in ann.siret[s] if a["dep"] == dep]', "c = list(ann.siret[s])"),
+          ("SV8b", "deux signaux contre le SIRET ignorés (le SGAR reste au Conseil régional)", "        if votes >= 2:", "        if votes >= 9:"),
+          ("SV11", "vocabulaire de préfecture du nom du service ignoré (légalité, citoyenneté, migrations…)", 'S.famille_nom_service(r["service_nom"])', 'S.famille(r["service_nom"])')]
+with tempfile.TemporaryDirectory() as tmp:
+    for regle, quoi, avant, apres in MUT_SV:
+        m = Path(tmp) / "services_dn.py"; m.write_text(SVDN.replace(avant, apres, 1), encoding="utf-8")
+        out = subprocess.run([sys.executable, str(Path(__file__).with_name("test_services.py")), "--jeu", "--script", str(m)], cwd=R, capture_output=True, text=True).stdout
+        vu = avant in SVDN and any(l.startswith("ÉCHEC") and l[8:].startswith(regle) for l in out.splitlines())
+        print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi})")
+        rates += not vu; CAS.append(None)
+SVF = {f: (D / f).read_text(encoding="utf-8") for f in ("services_dn.json", "index.json", "services_corrections.json")}
+def sv_tel(f):   # numéro construit ici, pour qu'aucun ne figure en clair dans ce script (retirer_contacts.py --check)
+    x = json.loads(f["services_dn.json"]); x["services"][0][1] += " 0" + "2 38" + " 00" * 3; f["services_dn.json"] = json.dumps(x, ensure_ascii=False)
+def sv_perdu(f): f["index.json"] = f["index.json"].replace(',"sv":0}', "}", 1).replace(',"sv":0,', ",", 1)
+def sv_sans_corr(f): x = json.loads(f["services_corrections.json"]); x["corrections"] = []; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
+def sv_sans_ddt95(f): x = json.loads(f["services_corrections.json"]); x["corrections"] = [c for c in x["corrections"] if c["intitule"] != "DDT95"]; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
+def sv_corr_vide(f): x = json.loads(f["services_corrections.json"]); x["corrections"][0]["remarque"] = ""; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
+MUT_SVD = [("SV9", "téléphone dans services_dn.json (aucune exception de retirer_contacts.py)", sv_tel, []),
+           ("SV1", "démarche du périmètre sans sv", sv_perdu, []),
+           ("SV8", "corrections éditoriales retirées (« Préfectures » des taxis rendues à la DDT)", sv_sans_corr, ["--jeu"]),
+           ("SV10", "correction sans remarque", sv_corr_vide, []),
+           ("SV11", "correction DDT95 retirée (louveterie rendue au Conseil départemental du Val-d'Oise)", sv_sans_ddt95, ["--jeu"])]
+with tempfile.TemporaryDirectory() as tmp:
+    for regle, quoi, muter, opt in MUT_SVD:
+        f = dict(SVF); muter(f)
+        for k, v in f.items(): (Path(tmp) / k).write_text(v, encoding="utf-8")
+        out = subprocess.run([sys.executable, str(Path(__file__).with_name("test_services.py")), "--dossier", tmp, *opt], cwd=R, capture_output=True, text=True).stdout
+        vu = any(l.startswith("ÉCHEC") and l[8:].startswith(regle + " ") for l in out.splitlines())
+        print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi})")
+        rates += not vu; CAS.append(None)
 print(f"\nCas faux : {len(CAS) - rates} vus sur {len(CAS)}.")
 sys.exit(1 if rates else 0)

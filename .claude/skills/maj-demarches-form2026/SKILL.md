@@ -56,7 +56,8 @@ Options de chemin : `--carto` (défaut `~/Documents/cartographie`), `--gabarit` 
 | `sites_collectivites` | mensuelle | ~1 min | `sites_collectivites.py` (ANCT) → `sites_collectivites/<dép>.json` |
 | `rdv_solidarites` | mensuelle | ~2 min (pause de 0,5 s) | `rdv_solidarites.py` → `rdv_solidarites.json` |
 | `contacts_dn` | mensuelle (pages de plus de 25 jours) | ~3 h 30 par défaut ; ~1 h 15 avec `--fils 4 --pause 0.3` | `contacts_demarches.py --age 25` → `contacts_dn/<nn>.json`, `limites_dn.json` |
-| `accessibilite`, `organismes_sirene` | à la demande | < 1 min | `accessibilite_plateformes.py`, `organismes_sirene.py` |
+| `annuaire_siret` | mensuelle | ~30 s | `annuaire_siret.py` (Annuaire de l'administration) → `annuaire_siret.json` |
+| `accessibilite`, `organismes_sirene` | à la demande | < 1 min (`organismes_sirene.py --stock <dossier>` : stocks Sirene du mois, 4 Go à télécharger, 1 min 30 de lecture ; jamais dans la chaîne hebdomadaire) | `accessibilite_plateformes.py`, `organismes_sirene.py` |
 
 `contacts_dn` est la seule collecte longue : la lancer à part (`python3 scripts/maj.py --source contacts_dn`, ou en tâche de fond) et le dire dans le rapport.
 
@@ -67,6 +68,7 @@ Options de chemin : `--carto` (défaut `~/Documents/cartographie`), `--gabarit` 
 - `assembler_page.py --depuis <gabarit> --check` : hygiène du gabarit (§ Artefact) ; s'il diffère de la page de `origin/main`, la préparation s'arrête avant d'assembler.
 - `codification_regles.py --carto <carto>` : champs par règle des démarches nouvelles (§ Codification des nouvelles) → `codification_nouvelles.json` ; ses alertes « N démarches nouvelles sans codification du public (M dossiers) », « N démarches nouvelles détectées comme tests » et « N démarches nouvelles douteuses » (avec leur liste) sont reprises dans le rapport, sans blocage.
 - `build_index.py --form . --carto <carto> --slim <slim> --out donnees/assistant/index.json` : `index.json`, `index_meta.json`. Il applique `portees_corrigees.json` (portées corrigées à la main par l'éditeur, liste éditoriale, jamais de règle automatique ; ne jamais y ajouter une démarche sans décision de l'utilisateur), réécrit `retours_spp.json` depuis le réservoir et les verdicts (§ SPP), et vérifie en dernier que toutes les références de `exemples.json` existent encore. Vérifier qu'il annonce quelque 12 000 démarches en ligne (« DN … »).
+- `services_dn.py --carto <carto>` : référentiel des services (carte par département), `services_dn.json` et champ `sv` de l'index, juste après `build_index.py` ; ses lignes « ALERTE » (variation du nombre de services, part sans lieu, SIRET fermés nouveaux, SIRET sans nature juridique : `organismes_sirene.py --nouveaux N`, hors chaîne) vont au rapport. Le slim doit avoir sa 10e colonne (nom du service, `extraire_slim.py` depuis le 9 décembre 2026).
 - `details_demarches.py` → `details_dn/` ; `contacts_fiches.py` → `contacts_sp.json`.
 - `selections.py --observatoire <édition>` : `plus_demandees.json`, `a_la_une.json`, en gardant les champs `editeur`.
 - `page_comment.py` → `trouver-sa-demarche-comment.html` ; `assembler_page.py --depuis <gabarit>` → `trouver-sa-demarche.html` et la version avec assistant dans `<carto>/assistant/artefact/` (§ Artefact).
@@ -75,7 +77,7 @@ Options de chemin : `--carto` (défaut `~/Documents/cartographie`), `--gabarit` 
 
 ## Contrôles
 
-**Lancés par `maj.py --etage controles`** (liste `controles` de `sources.json`) : `test_moteur.js`, `test_selections.py`, `test_donnees.py`, `retirer_contacts.py --check`, `assembler_page.py --check`, `page_comment.py --check`, `sync_nav.py --check`, `sync_cadre.py --check`, `sync_accueil.py --check`, `controle_fiches.py`, `classement_cerfa.py --check`, `verifier_liens.py --portee pages` ; puis `scripts/compare_maj.py --ref origin/main --sortie <rapport>`, qui lance lui-même `node scripts/assistant/mesure.js --index-avant origin/main` (même moteur, index de la référence puis index actuel, sur les questions de référence et celles de l'Annuaire).
+**Lancés par `maj.py --etage controles`** (liste `controles` de `sources.json`) : `test_moteur.js`, `test_selections.py`, `test_donnees.py`, `test_services.py`, `retirer_contacts.py --check`, `assembler_page.py --check`, `page_comment.py --check`, `sync_nav.py --check`, `sync_cadre.py --check`, `sync_accueil.py --check`, `controle_fiches.py`, `classement_cerfa.py --check`, `verifier_liens.py --portee pages` ; puis `scripts/compare_maj.py --ref origin/main --sortie <rapport>`, qui lance lui-même `node scripts/assistant/mesure.js --index-avant origin/main` (même moteur, index de la référence puis index actuel, sur les questions de référence et celles de l'Annuaire).
 
 **À lancer en plus avant la PR** (dans la CI, pas dans le manifeste) :
 
