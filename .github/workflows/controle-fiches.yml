@@ -55,3 +55,16 @@ jobs:
         run: python3 scripts/assistant/test_version_ia.py
       - name: "Parcours assistant ↔ recherche simple (assistant simulé, Chrome sans interface)"
         run: node scripts/assistant/test_parcours_ia.js
+
+  carte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Playwright (Chromium)
+        run: pip install playwright && python3 -m playwright install --with-deps chromium
+      - name: "Parcourir et carte par département : Loiret, Paris, département sans point, DROM, carte de France, version avec assistant (Playwright)"
+        run: python3 scripts/assistant/test_carte_departements.py
