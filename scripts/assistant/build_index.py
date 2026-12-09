@@ -96,7 +96,7 @@ corr_appliquees=[]
 for num,a in desc.items():
     s=slim.get(num)
     if not s: skipped['sans_titre']+=1; continue
-    _,state,datepub,nd,siret,org,torg,dep,titre=s
+    _,state,datepub,nd,siret,org,torg,dep,titre=s[:9]   # 10e colonne du slim (nom du service) : services_dn.py
     fr=D.get(num,{})
     cat=fr.get('categorie') or secours(fr,num,'categorie') or ('particulier' if a[3] else 'personne_morale')
     if cat=='agent_public': skipped['agent_public']+=1; continue

@@ -10,6 +10,9 @@ Données de la page `trouver-sa-demarche.html`. Production de l'auteur à partir
 - `types_guichets.json` : la table de correspondance de l'encadré « Où aller » (voir plus bas).
 - `communes.json` : les communes (nom normalisé, nom, code INSEE, département, population), produit par `scripts/assistant/communes.py` depuis l'API Géo, pour reconnaître un lieu dans la question.
 - `france_services.json` : les structures labellisées France services, avec leurs horaires, téléphones et courriels (voir plus bas).
+- `services_dn.json` : le référentiel des services de Démarche Numérique, pour la carte des démarches par département (`scripts/assistant/services_dn.py`, voir « Services et lieux » plus bas). Chaque démarche locale ouverte de l'index y renvoie par son champ `sv` (rang du service).
+- `annuaire_siret.json` : extrait de l'Annuaire de l'administration (DILA) pour ce référentiel : fiches des SIRET employés par les démarches, et point des fiches de chaque famille d'organisme, sans contact (`scripts/assistant/annuaire_siret.py`, mensuel).
+- `services_corrections.json` : corrections éditoriales de l'identité d'un service, liste plafonnée relue par l'éditeur.
 - `exemples.json` : les sept réponses préparées, chacune avec ses recherches et ses références (`DN-…`, `SP-…`). Leur texte a été vérifié contre l'index ; il ne se réécrit pas lors d'une mise à jour.
 
 ## Sources et dates
@@ -39,6 +42,18 @@ Chaque démarche en ligne porte un champ `po`, sa portée :
 - `inc` : démarche locale dont le département est inconnu. Elle est proposée pour tout département, après les démarches `nat` et `dep` retenues, sans encadré « Où aller » et avec la mention « Démarche locale : vérifiez qu'elle concerne votre commune. »
 
 `build_index.py` affiche à chaque construction le nombre de démarches de chaque portée et celui des départements déduits, par forme ; `--rapport <fichier>` écrit leur détail, avec les cas où organisme et titre divergent.
+
+## Services et lieux (carte des démarches par département, décembre 2026)
+
+`scripts/assistant/services_dn.py` regroupe les démarches locales ouvertes (`po = dep`) en **services** : un service est une identité (le SIRET de la démarche s'il est de confiance, sinon l'intitulé de l'organisme normalisé) dans un département ; il a un ou plusieurs **lieux**, marqueurs de la carte (points à moins de 80 m réunis, lieux d'une même identité à moins de 200 m réunis). Les règles d'organisme sont celles qui existent déjà dans le dépôt (fiches ministères 07, 32, 36, 40 ; `par.py` des collectivités ; `types_guichets.json`), importées par `scripts/assistant/services.py` sans changer les fiches.
+
+- **SIRET de confiance** : l'Annuaire de l'administration lui donne une seule famille, sans fiche d'administration centrale ; ou sa famille dominante fait au moins 50 % de ses démarches et son premier département au moins 80 %. Les SIRET de ministère (Transition écologique, Intérieur, Culture) et `00000000000000` n'en sont jamais.
+- **Identité** : le SIRET de confiance l'emporte, sauf si l'intitulé, le nom du service (`service.nom`) et une fiche de l'Annuaire à moins de 200 m s'accordent à deux contre lui, ou pour un établissement ou une commune nommés ; `services_corrections.json` tranche les cas restants.
+- **Département du lieu** : celui du code postal de l'adresse publiée, ou du point. **`service.departement` du descriptif n'est jamais employé comme lieu** : Démarche Numérique le calcule à partir de l'établissement du SIRET (API Entreprise, `app/jobs/api_entreprise/service_job.rb`) ; un SIRET de ministère donne 75. Le `dep` de l'index, qui le lit en premier, n'est pas changé ici (chantier séparé).
+- **Point** : contact publié, puis même adresse ailleurs, puis lieu principal du service, puis Annuaire (même département), puis Sirene (même département, établissement ouvert). Une adresse de gestion (TSA, CS d'un autre département) n'a pas de point ; un point hors du territoire de son département est écarté.
+- **Échelon** : nature juridique INSEE de l'unité légale (`organismes_sirene.json`, relevée hors de la chaîne hebdomadaire) d'abord, familles ensuite. **Périmètre** (`perimetres`) : département, région, académie, zone, ressort, commune, intercommunalité, établissement, national, défini par la démarche, indéterminé ; il ne remplace ni `dep` ni `po`.
+
+Contrôles : `scripts/assistant/test_services.py` (données publiées, et recalcul sur le jeu figé du Loiret `scripts/assistant/jeux_test/services_loiret.json`), cas faux dans `test_mutations.py`.
 
 ## Recherche
 

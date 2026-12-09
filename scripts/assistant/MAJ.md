@@ -37,7 +37,9 @@ Trois étages visés :
 | `rdv_solidarites.py` | pages publiques RDV Solidarités (101) | une fois (29 nov.) | ~2 min (pause de 0,5 s) | `rdv_solidarites.json` | local |
 | `contacts_demarches.py` | pages publiques des 12 606 démarches DN (contact, date limite, introuvables) | deux fois (29 nov.) | ~3 h 30 par défaut (2 fils, pause de 0,5 s) ; ~1 h 15 avec 4 fils | `contacts_dn/<nn>.json` (cache hors dépôt) | local |
 | `accessibilite_plateformes.py` | déclaration d'accessibilité DN | une fois (25 nov.) | < 1 min | `accessibilite_plateformes.json` | local |
-| `organismes_sirene.py` | base Sirene (API) | une fois (25 nov.) | < 1 min | `organismes_sirene.json` | local |
+| `organismes_sirene.py` | base Sirene (API) ; `--stock` : stocks Sirene du mois (data.gouv.fr) pour le référentiel des services | une fois (25 nov.) ; stock le 9 déc. | < 1 min ; stock : 1 min 30 de lecture (4 Go à télécharger) | `organismes_sirene.json` | local, à la demande |
+| `annuaire_siret.py` | Annuaire de l'administration (DILA), export des fiches avec SIRET | mensuelle (9 déc.) | ~30 s, mesuré | `annuaire_siret.json` | local |
+| `services_dn.py` (préparation) | index, slim (nom du service), contacts DN, Annuaire, Sirene | à chaque préparation | ~5 s | `services_dn.json`, champ `sv` de `index.json` | local |
 | `qualite.py` | Observatoire DINUM (ODS, par édition), Services Publics+ (`export-experiences.csv` de data.gouv.fr, gardé hors dépôt dans `~/Documents/cartographie/qualite_spp/` : pseudonymes et textes complets) | 23 et 25 nov., 3 déc. | 20 s, mesurée | `qualite.json` ; réservoir des extraits hors dépôt (`candidats_spp.json`), d'où `build_index.py` tire `retours_spp.json` selon les verdicts de `retours_spp_revue.json` (section 2.5) | local |
 | `telechargements_dila.py` | fichier DILA reçu (xlsx) | à la demande | < 1 min | `donnees/gains/telechargements_dila.csv` | local |
 
@@ -114,6 +116,7 @@ France services, communes, préfectures,   ────────────�
 justice, sites, RDV, accessibilité,
 Sirene ─────────────────────────────────► (lus tels quels par la page)
 pages DN (contacts, mensuel, local) ────► contacts (a)
+Annuaire (SIRET), Sirene (à la demande) ─► services_dn (après build_index) : services_dn.json, sv
 ```
 
 **Règles d'enchaînement**
