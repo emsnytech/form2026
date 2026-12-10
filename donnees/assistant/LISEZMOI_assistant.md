@@ -55,6 +55,15 @@ Chaque démarche en ligne porte un champ `po`, sa portée :
 
 Contrôles : `scripts/assistant/test_services.py` (données publiées, et recalcul sur le jeu figé du Loiret `scripts/assistant/jeux_test/services_loiret.json`), cas faux dans `test_mutations.py`.
 
+**Codes postaux et noms (relecture de la PR B, 10 décembre 2026).**
+- **Codes postaux** : le département d'un code postal est ses trois premiers chiffres outre-mer, sauf exceptions (`CP_COM` et `CEDEX_REUNION` dans `services.py`).
+  - Saint-Barthélemy (97133) va dans le 977, Saint-Martin (97150) dans le 978.
+  - Les codes 977xx et 978xx sont des CEDEX de La Réunion (974).
+- **Nom d'un service sans fiche de l'Annuaire dans son département** : l'intitulé le plus fréquent, après deux écartements.
+  - On écarte d'abord ceux qui nomment un autre département.
+  - Pour un service identifié par son SIRET, on écarte ensuite ceux dont la famille contredit la sienne.
+  - Ce qui reste faux se corrige dans `services_corrections.json`, liste « noms » : (SIRET, département du lieu) → nom, comptée dans le plafond.
+
 **Lu par la page** (« Parcourir les démarches de mon département », PR B) : la page charge `services_dn.json` à la première ouverture de « Parcourir », jamais avant. La liste regroupe par service, puis lieu, puis démarche. Elle ne montre que les démarches encore présentes dans l'index (après `limites_dn.json`). Les démarches de portée non déterminée (`po = inc`), hors du référentiel, sont listées à part. La carte de France (page FORM seulement) lit `donnees/fiches-ministeres/methode/fiche/carte_departements.json` (`projeter_carte.py`). La carte du département lit les lieux de `services_dn.json`, et les contacts dans `contacts_dn/` à la demande, sans les recopier. La version avec assistant charge `services_dn.json` (liste) mais aucune carte. Adresses : `#parcourir`, `#parcourir-45`, `#carte`, `#carte-45`. Test : `scripts/assistant/test_carte_departements.py` (Playwright, job « carte » de la CI).
 
 ## Recherche

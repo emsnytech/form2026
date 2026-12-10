@@ -12,8 +12,10 @@ Vérifie :
      marqueur affiche ses services dans le panneau ; « Voir les contacts publiés » les lit dans contacts_dn ; légende en formes
      et libellés ;
   K3 Paris (#parcourir-75) : bloc replié « Organismes nationaux dont le siège est dans ce département (N) », N de services_dn.json ;
-  K4 département sans point (Saint-Martin, 978) : liste, bloc « Adresse non localisée (N) », pas de bouton de carte ;
-  K5 DROM (#carte-971) : carte ouverte par l'adresse, marqueurs dans la Guadeloupe ;
+  K4 département sans point : depuis la relecture de la PR B, aucun département de la liste n'est entièrement sans point
+     (Saint-Martin a les siens, à Marigot) ; le test retire donc les lieux du 978 dans la réponse servie (services_dn.json) :
+     liste, bloc « Adresse non localisée (N) », pas de bouton de carte. K4b : la vraie carte du 978 montre Marigot ;
+  K5 DROM (#carte-971) : carte ouverte par l'adresse, marqueurs dans la Guadeloupe, aucun à Saint-Martin (97150, Marigot) ;
   K6 carte de France (#carte) : un lien focalisable par département, DROM et collectivités d'outre-mer compris ; le lien du
      Loiret mène à #parcourir-45 ;
   K7 filtre « Zone » : « Régionales » ne garde que les services régionaux ;
@@ -77,8 +79,15 @@ def main():
     with sync_playwright() as p:
         nav = p.chromium.launch()
 
-        def page(hash_, sans_api=False, largeur=1280):
+        def page(hash_, sans_api=False, largeur=1280, sans_lieux=None):
             pg = nav.new_page(viewport={"width": largeur, "height": 900})
+            if sans_lieux:   # lieux du département retirés de services_dn.json, dans la réponse servie à la page
+                def retirer(route):
+                    d = json.loads(route.fetch().text())
+                    for x in d["services"]:
+                        if x[0] == sans_lieux: x[6] = []; x[7] = [[e[0], -1, e[2]] for e in x[7]]
+                    route.fulfill(status=200, content_type="application/json", body=json.dumps(d))
+                pg.route("**/services_dn.json", retirer)
             pg.on("pageerror", lambda e: exceptions.append(str(e).split("\n")[0]))
             if sans_api: pg.add_init_script("window.FORM_SANS_API = true;")
             pg.goto(url + hash_)
@@ -140,12 +149,23 @@ def main():
                 r and not r["open"] and r["s"].replace("\u202f", " ").replace("\xa0", " ") == f"Organismes nationaux dont le siège est dans ce département ({A['75']['nat']})", r)
         capture(pg, "paris_liste.png")
         pg.close()
-        # K4 Saint-Martin, sans point
-        pg = page("#parcourir-978"); liste_prete(pg)
+        # K4 département sans point (lieux du 978 retirés dans la réponse servie)
+        pg = page("#parcourir-978", sans_lieux="978"); liste_prete(pg)
         r = pg.evaluate("""() => ({ sans: (document.querySelector('#p-sans summary')||{}).textContent || '', bouton: !!document.getElementById('p-voir-carte') && !document.getElementById('p-voir-carte').hidden,
           carte: !document.getElementById('p-carte').hidden })""")
-        verifie(f"K4 département sans point (Saint-Martin, 978) : « Adresse non localisée ({A['978']['sans']}) », pas de carte",
-                r["sans"] == f"Adresse non localisée ({A['978']['sans']})" and not r["bouton"] and not r["carte"], r)
+        n978 = sum(A["978"]["noms"].values()) - A["978"]["nat"]
+        verifie(f"K4 département sans point (978, lieux retirés) : « Adresse non localisée ({n978}) », pas de carte",
+                r["sans"] == f"Adresse non localisée ({n978})" and not r["bouton"] and not r["carte"], r)
+        capture(pg, "sans_point_978.png")
+        pg.close()
+        # K4b vraie carte de Saint-Martin : Marigot
+        pg = page("#carte-978"); liste_prete(pg)
+        try:
+            pg.wait_for_selector("#p-map .mq", timeout=20000); pg.wait_for_timeout(1500)
+            noms = pg.evaluate("() => [...document.querySelectorAll('#p-map .mq')].map((e) => e.getAttribute('aria-label'))")
+            verifie("K4b Saint-Martin (#carte-978) : ses lieux de Marigot (97150) sont sur sa carte", noms and all("97150" in n for n in noms), noms)
+        except Exception:
+            print("        K4b Leaflet injoignable : carte non vérifiée")
         capture(pg, "saint_martin.png")
         pg.close()
         # K5 Guadeloupe, carte ouverte par l'adresse
@@ -154,11 +174,12 @@ def main():
             pg.wait_for_selector("#p-map .mq", timeout=20000)
             pg.wait_for_timeout(1500)
             pts = pg.evaluate("() => P_GR.map((g) => [g.lat, g.lon])")
+            marigot = pg.evaluate("() => [...document.querySelectorAll('#p-map .mq')].map((e) => e.getAttribute('aria-label')).filter((n) => /97150|marigot|saint[- ]martin/i.test(n))")
             # Territoire du 971 tel que services.py le définit (BOITES) : la Guadeloupe, et Saint-Martin et Saint-Barthélemy, dont
             # les codes postaux (97150, 97133) commencent par 971.
             sys.path.insert(0, str(Path(__file__).parent)); import services as S
-            verifie(f"K5 Guadeloupe (#carte-971) : carte ouverte par l'adresse, {A['971']['grappes']} marqueurs, tous dans le territoire du 971 (services.BOITES)",
-                    len(pts) == A["971"]["grappes"] and all(S.dans_boite("971", la, lo) for la, lo in pts), pts[:5])
+            verifie(f"K5 Guadeloupe (#carte-971) : carte ouverte par l'adresse, {A['971']['grappes']} marqueurs, tous dans le territoire du 971 (services.BOITES), aucun à Saint-Martin (97150, Marigot)",
+                    len(pts) == A["971"]["grappes"] and all(S.dans_boite("971", la, lo) for la, lo in pts) and not marigot, [pts[:5], marigot])
             capture(pg, "guadeloupe_carte.png", "#p-carte")
         except Exception:
             print("        K5 Leaflet injoignable : carte non vérifiée")

@@ -21,6 +21,8 @@ Règles (consigne « carte des démarches par département », phase 2, et § 7 
 - SV9 aucune adresse électronique ni aucun numéro de téléphone dans services_dn.json ;
 - SV11 intitulés de préfecture ou de DDT sous un SIRET de collectivité ou d'un autre service (relecture de la PR A) :
   rendus à la préfecture ou à la DDT ; les Archives départementales restent au Conseil départemental ;
+- SV12 codes postaux dont les trois premiers chiffres ne sont pas le département (relecture de la PR B) : Saint-Martin
+  (97150) dans le 978, Saint-Barthélemy (97133) dans le 977, codes CEDEX de La Réunion (977xx, 978xx) dans le 974 ;
 - SV10 services_corrections.json : sous son plafond, chaque correction a sa remarque, sa décision et une identité complète.
 
 Sortie : « OK » ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. Lancé en CI (controle-fiches.yml) et par maj.py.
@@ -78,6 +80,10 @@ PREF_DDT = {129287: ("préfecture", None, "22240001200019", "Dordogne, « Bureau
             37478: ("préfecture", None, "13000893100011", "Hautes-Pyrénées, « Direction de la citoyenneté… » sous le SIRET de la DDT (règle)"),
             101278: ("direction départementale", "13001211500015", None, "DDT95 (louveterie) : DDT du Val-d'Oise (correction)"),
             158594: ("direction départementale", "13000997000158", None, "DDTM du Nord (correction)")}
+# Relecture de la PR B (#147) : codes postaux dont les trois premiers chiffres ne sont pas le département. Saint-Martin
+# (97150) → 978 ; codes CEDEX de La Réunion (97702, 97743, 97822) → 974. Attentes écrites ici, jamais tirées de services.py.
+TERRITOIRES = {135041: "978", 45502: "978", 161007: "978", 148226: "974", 97636: "974", 55348: "974", 132130: "974"}
+CP_ATTENDUS = {"97150": "978", "97133": "977", "97702": "974", "97743": "974", "97822": "974", "97110": "971", "97500": "975", "98713": "987"}
 ARCHIVES = {136109: "22340001100076", 139098: "22660001300016", 138856: "22950127500015", 136954: "22540001900785"}
 
 
@@ -129,12 +135,20 @@ def controles(pub, sv, perim, adresses, ann, corr, taille=None, taille_sv=None, 
     vus = sum("DN-%d" % n in perim for n in list(PREF_DDT) + list(ARCHIVES))
     dit(not err and vus >= 10, f"SV11 intitulés de préfecture ou de DDT sous un SIRET de collectivité ou d'un autre service ({vus} démarches) ; Archives départementales au Conseil départemental",
         " ; ".join(err))
+    err = [f"code postal {c} → {S.dep_cp(c)} (attendu {d})" for c, d in CP_ATTENDUS.items() if S.dep_cp(c) != d]
+    err += [f"DN-{n} dans le {sx[svc(n)][0]} (attendu {d})" for n, d in TERRITOIRES.items() if "DN-%d" % n in perim and (svc(n) is None or sx[svc(n)][0] != d)]
+    err += [f"{x[1][:40]} : lieu au nord de 17° N ({l[2][-30:]})" for x in sx if x[0] == "971" for l in x[6] if l[0] > 17]
+    vus = sum("DN-%d" % n in perim for n in TERRITOIRES)
+    dit(not err and vus >= 5, f"SV12 Saint-Martin (97150) et Saint-Barthélemy (97133) hors du 971, codes CEDEX de La Réunion (977xx, 978xx) dans le 974 ({vus} démarches) ; aucun lieu du 971 à Saint-Martin",
+        " ; ".join(err[:6]))
     contact = [m.group(0) for m in ADRESSE.finditer(brut) if not AUTORISE.search(m.group(0))] + [m.group(0) for m in TELEPHONE.finditer(brut) if not _fictif(m.group(0))]
     dit(not contact, "SV9 aucune adresse électronique ni aucun numéro de téléphone dans services_dn.json", f"{len(contact)} donnée(s) de contact")
     l = corr["corrections"]
     bad = [c.get("intitule", "?") for c in l if not (c.get("remarque") and c.get("decide") and c.get("siret") and c.get("intitule")
                                                      and (c["identite"].get("siret") or c["identite"].get("intitule")) and c["identite"].get("famille"))]
-    dit(len(l) <= corr["plafond"] and not bad, f"SV10 services_corrections.json : {len(l)} corrections (plafond {corr['plafond']}), chacune complète", ", ".join(bad))
+    nm = corr.get("noms", [])
+    bad += [c.get("nom", "?") for c in nm if not (c.get("remarque") and c.get("decide") and c.get("siret") and c.get("departement") and c.get("nom"))]
+    dit(len(l) + len(nm) <= corr["plafond"] and not bad, f"SV10 services_corrections.json : {len(l)} corrections et {len(nm)} nom(s) (plafond {corr['plafond']}), chacun complet", ", ".join(bad))
 
 
 def main():

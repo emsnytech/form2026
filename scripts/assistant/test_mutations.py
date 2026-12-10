@@ -387,7 +387,9 @@ MUT_SV = [("SV7", "règle NOMMES coupée (établissement nommé rangé sous le S
           ("SV5", "critère « premier département ≥ 80 % » retiré (la DRAC de la Culture, 11004601800013, repasse)", "PART_DOMINANTE, PART_DEPARTEMENT = 0.5, 0.8", "PART_DOMINANTE, PART_DEPARTEMENT = 0.5, 0.0"),
           ("SV6", "nom pris d'une fiche de l'Annuaire d'un autre département", 'c = [a for a in ann.siret[s] if a["dep"] == dep]', "c = list(ann.siret[s])"),
           ("SV8b", "deux signaux contre le SIRET ignorés (le SGAR reste au Conseil régional)", "        if votes >= 2:", "        if votes >= 9:"),
-          ("SV11", "vocabulaire de préfecture du nom du service ignoré (légalité, citoyenneté, migrations…)", 'S.famille_nom_service(r["service_nom"])', 'S.famille(r["service_nom"])')]
+          ("SV11", "vocabulaire de préfecture du nom du service ignoré (légalité, citoyenneté, migrations…)", 'S.famille_nom_service(r["service_nom"])', 'S.famille(r["service_nom"])'),
+          ("SV12", "codes postaux lus sur leurs trois premiers chiffres (Saint-Martin dans le 971, CEDEX de La Réunion dans le 977 et le 978)",
+           "import services as S  # noqa: E402", "import services as S  # noqa: E402\nS.CP_COM.clear(); S.CEDEX_REUNION = ()")]
 with tempfile.TemporaryDirectory() as tmp:
     for regle, quoi, avant, apres in MUT_SV:
         m = Path(tmp) / "services_dn.py"; m.write_text(SVDN.replace(avant, apres, 1), encoding="utf-8")

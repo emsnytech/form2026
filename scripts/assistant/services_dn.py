@@ -236,7 +236,7 @@ def construire(rows, ann, sirene, corr):
     for k, l in SV.items():
         fam = famk(k); s = k[0][2:] if k[0].startswith("S:") else None
         dep = k[1] or collections.Counter(r["d4"] for r in l).most_common(1)[0][0]
-        nom, src_nom = nom_service(s, fam, dep, l, ann)
+        nom, src_nom = nom_service(s, fam, dep, l, ann, corr.get("noms"))
         nj = se.get(s[:9]) if s else None
         lieux = collections.OrderedDict()
         for r in sorted(l, key=lambda r: (r["src"] != "contact", r["id"])):
@@ -262,9 +262,13 @@ def dep_tri(d):
     return (len(d or ""), d or "")
 
 
-def nom_service(s, fam, dep, l, ann):
-    """Nom : fiche de l'Annuaire du même SIRET **et du même département** (même famille, fiche institutionnelle SIL plutôt
-    que guichet, la plus proche du point) ; sinon l'intitulé le plus fréquent."""
+def nom_service(s, fam, dep, l, ann, noms=None):
+    """Nom : nom corrigé par l'éditeur (services_corrections.json, « noms ») ; sinon fiche de l'Annuaire du même SIRET **et du
+    même département** (même famille, fiche institutionnelle SIL plutôt que guichet, la plus proche du point) ; sinon
+    l'intitulé le plus fréquent, après ceux qui ne nomment pas un autre département et, pour un service identifié par son
+    SIRET, ceux dont la famille s'accorde avec celle du service (relecture de la PR B : « Direction départementale des
+    territoires de la Meuse » ne nomme plus le service parisien de la DRIEAT)."""
+    if noms and (s, dep) in noms: return noms[(s, dep)], "correction"
     if s and s in ann.siret:
         c = [a for a in ann.siret[s] if a["dep"] == dep]
         c = [a for a in c if fam in {S.PIV.get(t) for t in a["types"]}] or c
@@ -277,7 +281,13 @@ def nom_service(s, fam, dep, l, ann):
     g = collections.defaultdict(collections.Counter)
     for r in l:
         n = r.get("nom_ident") or r["organisme"]; g[S.nrm(n)][n.strip()] += 1
-    best = max(g.values(), key=lambda c: sum(c.values()))
+    def rang(c):
+        n = c.most_common(1)[0][0]
+        ailleurs = any(S.code_dep_nomme(x) not in (None, dep) for x in S.deps_du_nom(n))
+        f = S.famille(n)
+        accord = (0 if f == fam else 1 if f == S.AUTRE else 2) if s else 0
+        return (ailleurs, accord, -sum(c.values()))
+    best = min(g.values(), key=rang)
     return best.most_common(1)[0][0] or "Organisme non précisé", "intitulé"
 
 
@@ -396,8 +406,12 @@ def charger(carto, slim_chemin=None):
 
 def corrections(data):
     l = data["corrections"]
-    if len(l) > data["plafond"]: sys.exit(f"services_corrections.json : {len(l)} corrections, plafond {data['plafond']}")
-    return {(c["siret"], S.nrm(c["intitule"])): c["identite"] for c in l}
+    noms = data.get("noms", [])
+    if len(l) + len(noms) > data["plafond"]: sys.exit(f"services_corrections.json : {len(l) + len(noms)} corrections, plafond {data['plafond']}")
+    out = {(c["siret"], S.nrm(c["intitule"])): c["identite"] for c in l}
+    # Noms corrigés : (SIRET, département du lieu) → nom affiché, quand ni l'Annuaire ni les intitulés ne donnent un nom juste.
+    out["noms"] = {(c["siret"], c["departement"]): c["nom"] for c in noms}
+    return out
 
 
 CHAMPS_JEU = ["id", "titre", "organisme", "service_nom", "siret", "departement_siret", "dossiers", "dep", "po", "fe", "adr", "lat", "lon", "perim"]
@@ -410,7 +424,9 @@ JEU_SIRET = {"17040431300018"}
 # autre service, et Archives départementales qui restent au Conseil départemental (SV11). Le SIRET d'une collectivité est
 # de confiance par l'Annuaire, quelles que soient les autres démarches.
 JEU_IDS = {"DN-%d" % n for n in (129287, 138517, 140223, 157483, 102221, 99467, 127299, 87116, 87117, 66880, 66936, 87110, 37478,
-                                 101278, 101280, 104714, 158594, 158603, 136109, 139098, 138856, 136954)}
+                                 101278, 101280, 104714, 158594, 158603, 136109, 139098, 138856, 136954,
+                                 # relecture de la PR B : Saint-Martin (97150) et codes CEDEX de La Réunion (SV12)
+                                 135041, 45502, 161007, 148226, 97636, 55348, 132130)}
 
 
 def jeu_test(rows, meta, chemin, dep="45"):
