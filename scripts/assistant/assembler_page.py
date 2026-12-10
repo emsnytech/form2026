@@ -54,7 +54,8 @@ FICHIERS_IA = ["index.json", "index_meta.json", "exemples.json", "plus_demandees
                "contacts_sp.json", "limites_dn.json", "services_dn.json", "mediation_numerique.json", "details_sp.json", "retours_spp.json"] + [f"contacts_dn/{k:02d}.json" for k in range(20)] \
               + [f"details_dn/{k:02d}.json" for k in range(100)] \
               + ["voisins_departements.json"] + sorted(f"{j}/{p.name}" for j in ("france_services", "mediation_numerique")
-                                                        for p in (Path(__file__).resolve().parents[2] / "donnees" / "assistant" / j).glob("*.json"))
+                                                        for p in (Path(__file__).resolve().parents[2] / "donnees" / "assistant" / j).glob("*.json")) \
+              + ["points_numeriques_prefectures.json"]   # points d'accueil numériques des préfectures (liste de 2019), pas encore lus par la page
 # PR E2 : la table de voisinage et les fichiers par département (France services, lieux d'accompagnement, _sans_dep.json) ;
 # les fichiers complets restent (repli de « Où aller »).
 
