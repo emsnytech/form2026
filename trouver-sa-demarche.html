@@ -120,12 +120,15 @@ body{--bouton-fond:var(--accent);--bouton-fond-survol:var(--accent-fonce);--bout
 .p-note{margin:0 0 10px;font-size:14px;color:var(--muted)}
 .p-france h2,.p-carte-t{margin:8px 0 4px;font-size:18px;font-weight:600}
 .p-france svg{width:100%;max-width:640px;height:auto;display:block}
-.p-france a path{fill:#DCE9E5;stroke:#fff;stroke-width:.6}
-.p-france a.sans path,.p-france a.sans rect{fill:#F1F1F3}
-.p-france a rect{fill:#DCE9E5;stroke:#fff}
-.p-france a:hover path,.p-france a:hover rect{fill:var(--accent)}
-.p-france a:focus{outline:none}.p-france a:focus-visible path,.p-france a:focus-visible rect{fill:var(--accent);stroke:#000;stroke-width:1.6}
+.p-france a path,.p-france a rect,.p-legende-fr rect{stroke:#fff;stroke-width:.6}
+.p-france .n0 path,.p-france .n0 rect,.p-legende-fr .n0 rect{fill:url(#p-hachures);stroke:#555A60;stroke-width:.5}
+.p-france .n1 path,.p-france .n1 rect,.p-legende-fr .n1 rect{fill:#5E9E91}.p-france .n2 path,.p-france .n2 rect,.p-legende-fr .n2 rect{fill:#3F8A7B}
+.p-france .n3 path,.p-france .n3 rect,.p-legende-fr .n3 rect{fill:#1F6D5F}.p-france .n4 path,.p-france .n4 rect,.p-legende-fr .n4 rect{fill:#0B4A41}
+.p-france a:hover path,.p-france a:hover rect{fill:#F2B84B}
+.p-france a:focus{outline:none}.p-france a:focus-visible path,.p-france a:focus-visible rect{fill:#F2B84B;stroke:#000;stroke-width:1.6}
 .p-france .cadre{fill:none;stroke:var(--line2)}.p-france text{font-size:9px;fill:var(--muted)}.p-france a text{fill:var(--ink);pointer-events:none}
+.p-france .n3 text,.p-france .n4 text{fill:#fff}.p-france a:hover text,.p-france a:focus-visible text{fill:var(--ink)}
+.p-legende-fr svg{display:inline-block;width:22px;height:14px}
 .p-carte{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start}
 #p-map{height:460px;border:1px solid var(--line2);border-radius:10px}
 #p-panneau{max-height:460px;overflow:auto;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
@@ -1802,14 +1805,15 @@ const PAR_GROUPE = 50;
 const P_AVEC_CARTE = !window.FORM_SANS_API;
 const P_FORM = window.FORM_REPERTOIRE_URL || "https://emsnytech.github.io/form2026/trouver-sa-demarche.html";
 const P_CARTE_FRANCE = DATA + "../fiches-ministeres/methode/fiche/carte_departements.json";
-const P_ECH = { reg: "Service régional", multi: "Plusieurs départements" };
+const P_ECH = { reg: "Service régional", multi: "Plusieurs départements" }, P_OP = "Opérateur national";
 const P_ZONE = (e) => (e === "reg" ? "reg" : e === "multi" ? "multi" : e === "nat" ? "nat" : "dep");
 let P_SV = null, P_FR = null, P_OUVRIR_CARTE = false;
 // Référentiel des services : chargé à la première ouverture de « Parcourir » (383 Ko), jamais avant.
 const chargerServices = () => P_SV || (P_SV = fetch(DATA + "services_dn.json").then((r) => r.json()).then((d) => {
-  const parDep = new Map();
+  const parDep = new Map(), ops = new Set(d.operateurs_nationaux || []);
   const liste = d.services.map((x, i) => {
-    const s = { i, dep: x[0], nom: x[1], ech: x[4], lieux: x[6].map((l) => ({ lat: l[0], lon: l[1], adr: l[2] })), dem: x[7] };
+    // op : opérateur national (operateurs_nationaux.json, liste éditoriale) : rangé avec les organismes nationaux, hors de la carte.
+    const s = { i, dep: x[0], nom: x[1], ech: x[4], op: ops.has(i), lieux: x[6].map((l) => ({ lat: l[0], lon: l[1], adr: l[2] })), dem: x[7] };
     if (!parDep.has(s.dep)) parDep.set(s.dep, []);
     parDep.get(s.dep).push(s);
     return s;
@@ -1844,7 +1848,7 @@ function groupesDuDep(S, d) {
       if (mots.length) { const n = " " + Moteur.norm(r.t + " " + r.o + " " + s.nom) + " "; if (!mots.every((m) => n.includes(m))) continue; }
       dem.push({ r, lieu });
     }
-    const z = P_ZONE(s.ech);
+    const z = s.op ? "nat" : P_ZONE(s.ech);
     if (dem.length && (!zone || z === zone)) out.push({ s, z, dem });
   }
   out.sort((x, y) => y.dem.length - x.dem.length || x.s.nom.localeCompare(y.s.nom, "fr"));
@@ -1854,7 +1858,7 @@ function ligneDemP(r, cache) {
   return `<li${cache ? " hidden" : ""}><a href="${esc(dnUrl(r))}" target="_blank" rel="noopener">${esc(r.t)}</a>${r.n ? ` <span class="meta">· ${plP(r.n, "dossier", "dossiers")}</span>` : ""}`
     + `<span class="p-org">Intitulé d'origine&nbsp;: ${esc(r.o || "non précisé")}</span></li>`;
 }
-const pastilleP = (s) => (P_ECH[s.ech] ? ` <span class="p-pastille">${P_ECH[s.ech]}</span>` : "");
+const pastilleP = (s) => (s.op || P_ECH[s.ech] ? ` <span class="p-pastille">${s.op ? P_OP : P_ECH[s.ech]}</span>` : "");
 // Un service : son nom, ses pastilles, puis ses lieux (adresse) et leurs démarches. avecLieu : démarches placées (lieu ≥ 0) ;
 // sinon celles dont l'adresse n'est pas localisée.
 function groupeP(g, avecLieu) {
@@ -1931,23 +1935,29 @@ $("p-filtre").addEventListener("input", afficherParcours);
 $("p-zone").addEventListener("change", afficherParcours);
 
 // Carte de France (page FORM) : carte_departements.json (projeter_carte.py, fiches ministères), un lien par département vers
-// #parcourir-<code>, encarts des DROM, petite couronne agrandie, vignettes des collectivités d'outre-mer. La couleur ne porte
-// aucune information : le nombre de démarches est dans le nom du lien.
+// #parcourir-<code>, encarts des DROM, petite couronne agrandie, vignettes des collectivités d'outre-mer. Teinte unique en cinq
+// niveaux selon le nombre de démarches (P_NIVEAUX) ; la couleur ne fait que doubler le nom du lien, qui dit ce nombre, et
+// « aucune » a des hachures et un contour.
+const P_NIVEAUX = [[0, "aucune démarche"], [25, "1 à 25"], [75, "26 à 75"], [150, "76 à 150"], [Infinity, "plus de 150"]];
+const niveauP = (k) => P_NIVEAUX.findIndex(([max]) => k <= max);
 async function afficherFrance() {
   const bloc = $("carte"); if (bloc.dataset.ok) return;
   const [C, S] = await Promise.all([P_FR || (P_FR = fetch(P_CARTE_FRANCE).then((r) => r.json()).catch(() => null)), chargerServices()]);
   if (!C || bloc.dataset.ok || !IX) return;   // l'index manquant : afficherParcours la redemande une fois l'index prêt
   const jour = jourP(), n = (d) => { let k = 0; for (const s of (S && S.parDep.get(d)) || []) for (const [num] of s.dem) { const i = IX ? IX.byId.get("DN-" + num) : undefined; if (i !== undefined && !(IX.recs[i].fe && IX.recs[i].fe < jour)) k++; } return k; };
   const lien = (code, corps, cache) => { const k = n(code), nom = `${P_NOM(code)} (${code})`;
-    return `<a href="#parcourir-${code}"${k ? "" : ' class="sans"'}${cache ? ' tabindex="-1" aria-hidden="true"' : ""} aria-label="${esc(nom)} : ${esc(plP(k, "démarche", "démarches"))}"><title>${esc(nom)} : ${esc(plP(k, "démarche", "démarches"))}</title>${corps}</a>`; };
+    return `<a href="#parcourir-${code}" class="n${niveauP(k)}" data-n="${k}"${cache ? ' tabindex="-1" aria-hidden="true"' : ""} aria-label="${esc(nom)} : ${esc(plP(k, "démarche", "démarches"))}"><title>${esc(nom)} : ${esc(plP(k, "démarche", "démarches"))}</title>${corps}</a>`; };
   const ordre = Object.keys(C.deps).filter((c) => !c.endsWith("_z")).sort((a, b) => (a.length - b.length) || a.localeCompare(b));
   const pc = new Set(["75", "92", "93", "94"]);
   let svg = C.frames.map((f) => (f.h ? `<rect class="cadre" x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="4"/>` : "") + `<text x="${f.x + 4}" y="${f.y + 10}">${esc(f.l)}</text>`).join("");
   svg += ordre.map((c) => lien(c, `<path d="${C.deps[c].d}"/>`, pc.has(c))).join("");
   svg += Object.entries(C.deps).filter(([c]) => c.endsWith("_z")).sort().map(([, v]) => lien(v.ref, `<path d="${v.d}"/>`)).join("");
   svg += C.com.map((v) => lien(v.c, `<rect x="${v.x}" y="${v.y}" width="${v.s}" height="${v.s}" rx="3"/><text x="${v.x + v.s / 2}" y="${v.y + v.s / 2 + 3}" text-anchor="middle">${v.c}</text>`)).join("");
+  const parNiv = P_NIVEAUX.map(() => 0); for (const c of new Set([...ordre, ...C.com.map((v) => v.c)])) parNiv[niveauP(n(c))]++;
+  const hach = `<defs><pattern id="p-hachures" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><path d="M0 0V4" stroke="#8A8F94" stroke-width="1.2"/></pattern></defs>`;
   bloc.innerHTML = `<h2 id="p-france-t">Carte de France</h2><p class="p-note">Choisissez un département sur la carte (chaque département est un lien) ou dans la liste ci-dessus.</p>`
-    + `<svg viewBox="${esc(C.viewBox)}" role="group" aria-labelledby="p-france-t">${svg}</svg>`;
+    + `<svg viewBox="${esc(C.viewBox)}" role="group" aria-labelledby="p-france-t">${hach}${svg}</svg>`
+    + `<ul class="legende p-legende-fr" aria-label="Légende : démarches locales en ligne par département">${P_NIVEAUX.map(([, t], i) => `<li data-niveau="${i}"><svg viewBox="0 0 22 14" aria-hidden="true" focusable="false"><g class="n${i}"><rect x="1" y="1" width="20" height="12" rx="2"/></g></svg>${i ? t + " démarches" : t} (${plP(parNiv[i], "département", "départements")})</li>`).join("")}</ul>`;
   bloc.dataset.ok = "1";
 }
 
