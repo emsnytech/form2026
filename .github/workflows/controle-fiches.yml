@@ -78,3 +78,5 @@ jobs:
         run: git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
       - name: "Parcourir et carte par département : Loiret, Paris, département sans point, DROM, carte de France, version avec assistant et filtre « Ministère » (Playwright)"
         run: python3 scripts/assistant/test_carte_departements.py
+      - name: "Régimes d'accompagnement (étrangers, asile) : « Où aller », carte des points d'accueil numériques, rendez-vous, rejeu contre main (Playwright)"
+        run: python3 scripts/assistant/test_regimes.py --ref origin/main --demarches 40 --questions 40

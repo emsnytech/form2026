@@ -439,12 +439,109 @@
       + `<div class="links"><a href="${carte(v("lat"), v("lon"))}" target="_blank" rel="noopener">Voir sur la carte ↗</a>`
       + (v("fiche") ? `<a href="${esc(v("fiche"))}" target="_blank" rel="noopener">Fiche officielle ↗</a>` : "") + `</div></div>`;
   }
+  // ---------- Régimes d'accompagnement (champ « rg » de l'index, scripts/assistant/regimes.py ; décisions du 10 décembre 2026).
+  // Seules les démarches « etr » (étrangers) et « asi » (asile) changent ; toute autre démarche passe par le chemin habituel.
+  // « etr » : ni France services ni lieu d'accompagnement au numérique ; les points d'accueil numériques de la préfecture
+  // du département de l'usager (commune, sinon département choisi, sinon département de la démarche), préfecture en tête
+  // puis sous-préfectures, jamais un lieu réservé au permis ou à la carte grise (objet « permis_carte_grise ») ; le site de
+  // la préfecture (prefectures.json) ; le formulaire de contact de l'ANEF ; la mention datée. Ni horaires ni liens de 2019.
+  // Département sans point (Savoie, Mayotte) : la préfecture seulement. « asi » : la préfecture seulement, aucun autre texte.
+  const ANEF_CONTACT = "https://administration-etrangers-en-france.interieur.gouv.fr/usagers/#/contact";
+  const LIEN_ANEF = `<a href="${ANEF_CONTACT}" target="_blank" rel="noopener">Contacter l'ANEF (formulaire en ligne)</a>`;
+  const MENTION_PAN = "Points d'accueil numériques : liste du ministère de l'Intérieur du 28 mars 2019. Vérifiez les modalités d'accueil auprès de la préfecture.";
+  const TYPE_PAN = { prefecture: "Préfecture", sous_prefecture: "Sous-préfecture", maison_etat: "Maison de l'État", mairie: "Mairie" };
+  const rgDe = (r) => (r && (r.rg === "etr" || r.rg === "asi") ? r.rg : "");
+  const teteRegime = () => window.PRINCIPAL || (window.CARTES_TETE || [])[0] || LISTE[0] || null;
+  const depRegime = (r) => (COMMUNE ? COMMUNE.dep : "") || $("dep").value || (r && Moteur.depEffectif ? Moteur.depEffectif(r) || "" : "");
+  // Seul lecteur de points_numeriques_prefectures.json : pointsPAN, appelé pour une démarche « etr » seulement.
+  const chargerPAN = () => memo("pan", () => json(DATA + "points_numeriques_prefectures.json"));
+  async function pointsPAN(dep) {
+    let P; try { P = await chargerPAN(); } catch (e) { return []; }
+    const K = Object.fromEntries(P.champs.map((k, i) => [k, i])), rang = { prefecture: 0, sous_prefecture: 1 };
+    return P.lieux.map((x, i) => ({ dep: x[K.dep], ville: x[K.ville], type: x[K.type], lieu: x[K.lieu], adresse: x[K.adresse], lat: x[K.lat], lon: x[K.lon], objet: x[K.objet], i }))
+      .filter((q) => q.dep === dep && !q.objet && q.lat !== "" && q.lon !== "")
+      .sort((a, b) => ((rang[a.type] ?? 2) - (rang[b.type] ?? 2)) || a.i - b.i);
+  }
+  // Prise de rendez-vous dans un point d'accueil numérique : démarches de Démarche Numérique dont le titre le dit
+  // (« accueil numérique », « PAN » ; ni « ANEF » ni « rendez-vous » seuls : les rendez-vous « hors ANEF » ne passent pas par le
+  // point d'accueil). Département réel du lieu (Moteur.depEffectif). Signal local et à jour, qui s'ajoute à la liste de 2019
+  // sans la remplacer ni la confirmer (décision du 10 décembre 2026).
+  const estRdvPAN = (t) => /accueil num[ée]rique/i.test(t || "") || /\bPAN\b/.test(t || "");
+  const lienDN = (r) => (/^https?:/.test(r.u || "") ? r.u : "https://demarche.numerique.gouv.fr/commencer/" + encodeURIComponent(r.u || ""));
+  const rdvPAN = (dep) => (dep ? IX.recs.filter((q) => q.k === "dn" && q.u && estRdvPAN(q.t) && Moteur.depEffectif(q) === dep) : []);
+  const nomPAN = (p) => `${TYPE_PAN[p.type] || p.lieu || "Point d'accueil numérique"} — ${p.ville}`;
+  function htmlPAN(p, c) {
+    const d = c ? ` <span class="meta">à ${km(c.lat, c.lon, +p.lat, +p.lon).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km</span>` : "";
+    return `<div class="ou-s"><strong>${esc(nomPAN(p))}</strong>${d}${p.adresse ? `<div>${esc(p.adresse)}</div>` : ""}<div class="links"><a href="${carte(p.lat, p.lon)}" target="_blank" rel="noopener">Voir sur la carte ↗</a></div></div>`;
+  }
+  async function prefectureDe(dep) {
+    if (!dep) return null;
+    try { return ((await chargerPrefectures()).prefectures || []).find((q) => q.dep === dep) || null; } catch (e) { return null; }
+  }
+  const recDeLi = (li) => { const x = li.closest("ul") && li.closest("ul").querySelector("[data-id]"), i = x ? IX.byId.get(x.dataset.id) : undefined; return i === undefined ? null : IX.recs[i]; };
+  // « Se faire aider » (Avant de commencer) d'une démarche d'un régime : marquée tout de suite (le chemin France services
+  // la laisse), remplie ensuite.
+  function aidesRegime() {
+    for (const li of document.querySelectorAll("li.aide-dem")) {
+      const r = recDeLi(li), rg = rgDe(r); if (!rg) continue;
+      li.dataset.rg = rg; li.innerHTML = "";
+      if (rg !== "etr") continue;
+      const dep = depRegime(r);
+      (dep ? pointsPAN(dep) : Promise.resolve([])).then((l) => {
+        if (!li.isConnected) return;
+        li.innerHTML = `${ICO_HTML("map-pin")}<span>Se faire aider&nbsp;: ${l.length ? `point d'accueil numérique de la préfecture (${esc(l[0].ville)}, liste de 2019) · ` : ""}${LIEN_ANEF}</span>`;
+      });
+    }
+  }
+  let REGIME_N = 0;
+  async function accompagnementRegime(el, rg, tete) {
+    const n = ++REGIME_N, c = COMMUNE, dep = depRegime(tete);
+    LIEUX.fs = []; majCarte();
+    const [P, pan] = await Promise.all([prefectureDe(dep), rg === "etr" && dep ? pointsPAN(dep) : Promise.resolve([])]);
+    if (n !== REGIME_N || COMMUNE !== c) return;
+    const pref = P ? `<ul class="ou-pref">${ligneContact(P)}</ul>` : "";
+    const anef = rg === "etr" ? `<p>${LIEN_ANEF}</p>` : "";
+    if (pan.length) {
+      LIEUX.fs = c ? pan.map((p) => ({ nom: nomPAN(p), lat: +p.lat, lon: +p.lon, pan: true })) : [];
+      el.className = "fs-fort";
+      el.innerHTML = `<div class="ou-t">Un point d'accueil numérique de la préfecture peut vous aider</div>${pan.map((p) => htmlPAN(p, c)).join("")}`
+        + `<p class="ou-src">${esc(MENTION_PAN)}</p>`
+        + rdvPAN(dep).map((q) => `<p class="ou-rdv">Prendre rendez-vous&nbsp;: <a href="${esc(lienDN(q))}" target="_blank" rel="noopener">${esc(q.t)}</a> (démarche en ligne de la préfecture)</p>`).join("")
+        + (pref ? `<p class="meta">Site de la préfecture&nbsp;:</p>${pref}` : "") + anef;
+    } else if (P) {
+      el.className = "fs-fort";
+      el.innerHTML = `<div class="ou-t">Renseignez-vous auprès de votre préfecture</div>${pref}${anef}`;
+    } else {
+      // Département inconnu : la commune est demandée, sans promettre de point d'accueil numérique.
+      const champ = SANS_API ? "" : $("cp-res") ? ` <button type="button" class="lien" id="fs-vers-cp">Saisir mon code postal</button>` : ` ${CHAMP_CP("code postal&nbsp;:")}`;
+      const invite = SANS_API ? `Indiquez votre commune dans votre question (par exemple «&nbsp;… à Tours&nbsp;») pour trouver votre préfecture.`
+        : `Indiquez votre code postal pour trouver votre préfecture.${champ}`;
+      el.className = "fs-fort";
+      el.innerHTML = `<div class="ou-t">Renseignez-vous auprès de votre préfecture</div><p class="fs-invite">${invite}</p>${anef}`;
+      const b = $("fs-vers-cp"); if (b) b.addEventListener("click", () => { const f = $("cp-res"); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); } });
+      if (!SANS_API && !$("fs-vers-cp")) brancherCp();
+    }
+    majCarte(); majOu();
+    // Autres démarches de la réponse, hors régime : leur « Se faire aider » garde la France services la plus proche.
+    const autres = [...document.querySelectorAll("li.aide-dem")].filter((li) => !li.dataset.rg);
+    if (!autres.length || !c) return;
+    let F; try { F = (await chargerLieux(c, CP)).fs; } catch (e) { return; }
+    if (n !== REGIME_N || COMMUNE !== c) return;
+    FS = F; const C = Object.fromEntries(F.champs.map((k, i) => [k, i])), proches = choisirFS(F.structures, C, c, CP, km).liste;
+    if (proches.length) aidesFS(autres, proches[0][1], C, proches[0][0]);
+  }
+  function aidesFS(lis, f, C, d) {
+    lis.forEach((li) => { li.innerHTML = `${ICO_HTML("map-pin")}<span>Se faire aider&nbsp;: <a href="${esc(f[C.fiche] || carte(f[C.lat], f[C.lon]))}" target="_blank" rel="noopener">${esc(f[C.nom])}</a> (${d.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}&nbsp;km)</span>`; });
+  }
   async function franceServices(el) {
     // Public : encadré ou ligne pour un particulier ou un public non précisé ; ligne seulement pour une entreprise ;
     // rien pour une collectivité ou une association.
     const pub = $("pub").value;
-    el.className = ""; el.innerHTML = "";
+    el.className = ""; el.innerHTML = ""; REGIME_N++;
+    aidesRegime();
     if (pub === "collectivite" || pub === "association") return;
+    const teteR = teteRegime(), rgT = rgDe(teteR);
+    if (rgT) return accompagnementRegime(el, rgT, teteR);
     // « Aucune démarche en ligne pertinente » : parmi les 5 premiers résultats, aucune démarche nationale (po « nat ») ni du
     // département de l'usager (sans département connu : d'aucun département) qui soit pertinente pour la question, au sens
     // de Moteur.pertinence (moitié du meilleur score, deux termes de la question repris). Une démarche de département
@@ -486,9 +583,9 @@
     const med = await blocMed(c); if (COMMUNE !== c) return;
     // « Se faire aider » (Avant de commencer) porte la France services la plus proche ; « Où aller » ne la répète pas
     // (décision du 29 novembre). Sans cette ligne (pas de bloc « Avant de commencer »), « Où aller » la garde.
-    const aides = document.querySelectorAll("li.aide-dem");
-    if (aides.length) {
-      aides.forEach((li) => { li.innerHTML = `${ICO_HTML("map-pin")}<span>Se faire aider&nbsp;: <a href="${esc(f[C.fiche] || carte(f[C.lat], f[C.lon]))}" target="_blank" rel="noopener">${esc(f[C.nom])}</a> (${d.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}&nbsp;km)</span>`; });
+    const aides = document.querySelectorAll("li.aide-dem"), horsRegime = [...aides].filter((li) => !li.dataset.rg);
+    if (horsRegime.length) {
+      aidesFS(horsRegime, f, C, d);
       el.className = ""; el.innerHTML = toutes + med; majOu(); return;
     }
     if (enLigne) {
@@ -554,8 +651,9 @@
     fs: { forme: "hexagone", libelle: "France services", itin: "France services itinérante", un: "France services", unItin: "France services itinérante" },
     med: { forme: "etoile", libelle: "Lieux d'accompagnement au numérique", itin: "Lieux d'accompagnement au numérique itinérants",
       un: "Lieu d'accompagnement au numérique", unItin: "Lieu d'accompagnement au numérique itinérant" },
-    commune: { forme: "repere", libelle: "Centre de la commune", un: "Centre de la commune" } };
-  const coucheDe = (p) => (p.med ? "med" : p.fs ? "fs" : "service");
+    commune: { forme: "repere", libelle: "Centre de la commune", un: "Centre de la commune" },
+    pan: { forme: "maison", libelle: "Points d'accueil numérique de la préfecture (liste de 2019)", un: "Point d'accueil numérique de la préfecture (liste de 2019)" } };
+  const coucheDe = (p) => (p.pan ? "pan" : p.med ? "med" : p.fs ? "fs" : "service");
   const bulle = (p) => p.nom + (p.itin ? " — structure itinérante" : "");
   const nomMarqueur = (p) => { const c = COUCHES[coucheDe(p)]; return (p.itin ? c.unItin : c.un) + " : " + p.nom; };
   // Une ligne par couche présente, avec son nombre de points (commune comprise, si elle est sur la carte).
@@ -565,6 +663,8 @@
       const C = COUCHES[k];
       l.push({ forme: C.forme, libelle: C.libelle, n: n(k, false) }, { forme: C.forme, pointilles: true, libelle: C.itin, n: n(k, true) });
     }
+    const np = n("pan", false);   // points d'accueil numériques (régime « étrangers ») : libellé au singulier pour un seul point
+    l.push({ forme: COUCHES.pan.forme, libelle: np === 1 ? COUCHES.pan.un : COUCHES.pan.libelle, n: np });
     if (c) l.push({ forme: "repere", libelle: COUCHES.commune.libelle, n: 1 });
     return Carte.legende(l);
   }
@@ -608,7 +708,8 @@
       $("voir-carte").addEventListener("click", () => ouvrirCarte(blocCarte().hidden));
     }
     const date = FS && FS.date ? " " + FS.date.split("-").reverse().join("/") : "";
-    $("carte-lieux-src").innerHTML = legende(pts, COMMUNE) + `Distance à vol d'oiseau · fond&nbsp;: Plan IGN (Géoplateforme) · lieux&nbsp;: Annuaire de l'administration (DILA), France services (ANCT${esc(date)})`
+    const srcFs = LIEUX.fs.some((p) => p.pan) ? "points d'accueil numériques des préfectures (ministère de l'Intérieur, liste du 28 mars 2019)" : `France services (ANCT${esc(date)})`;
+    $("carte-lieux-src").innerHTML = legende(pts, COMMUNE) + `Distance à vol d'oiseau · fond&nbsp;: Plan IGN (Géoplateforme) · lieux&nbsp;: Annuaire de l'administration (DILA), ${srcFs}`
       + (LIEUX.contacts.some((p) => p.justice) ? ", ministère de la Justice" : "") + (LIEUX.fs.some((p) => p.med) ? ", lieux d'accompagnement au numérique (Cartographie nationale de la médiation numérique)" : "") + ` · <a href="${esc((window.FORM_COMMENT_URL || "trouver-sa-demarche-comment.html") + "#lieux")}">Notes</a>`;
     if (OUVRIR_CARTE && BLOCS_PRETS) { OUVRIR_CARTE = false; ouvrirCarte(true); }
     else if (CARTE_OUVERTE()) ouvrirCarte(true);
