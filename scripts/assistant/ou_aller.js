@@ -4,7 +4,7 @@
 // DATA, ajouterLien, rechercheSimple et afficherResultats.
 // Lieux de justice : justice.json (Annuaire, adresses et compétences du ministère de la Justice) ; site officiel d'une
 // collectivité : sites_collectivites/<département>.json (présence numérique des territoires, ANCT) ; parcours de prise de
-// rendez-vous du département : rdv_solidarites.json. Carte des lieux listés, à la demande : Leaflet, Plan IGN.
+// rendez-vous du département : rdv_solidarites.json. Carte des lieux listés, à la demande : carte.js (Leaflet, Plan IGN).
 // Seuls le code postal (API Géo) et le code de la commune (Annuaire) quittent le navigateur. Dans la version avec
 // assistant sur claude.ai (window.FORM_SANS_API), aucune API extérieure n'est appelée : la commune vient de la question
 // (communes.json), le code postal est masqué, et « Où aller » renvoie vers la recherche de l'Annuaire pour la commune.
@@ -495,9 +495,6 @@
   // dans un nouvel onglet, par un lien profond qui ne porte que le numéro de la démarche et le code de la commune
   // (#d=DN-69348&c=44109), construit au clic ; la page FORM affiche alors la démarche, « Contacts utiles » et la carte.
   const LIEUX = { contacts: [], fs: [], ccas: [] };
-  const LEAFLET = { js: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", css: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" };
-  const SRI = { js: "sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==", css: "sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" };
-  const IGN = "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}";
   const REPERTOIRE = window.FORM_REPERTOIRE_URL || "https://emsnytech.github.io/form2026/trouver-sa-demarche.html";
   let CARTE = null, TETE = null, OUVRIR_CARTE = false, BLOCS_PRETS = false;
   // Version avec assistant : lien profond vers la page FORM (#d=<démarche>&c=<code commune>), écrit en entier dans href dès
@@ -513,24 +510,37 @@
   // Rafraîchi encore juste avant le clic (pointeur, clavier, survol), et au clic en dernier filet.
   function armerLienCarte(a) { const f = () => { a.href = lienCarte(idLienCarte(a)); }; ["pointerdown", "focus", "mouseover", "click"].forEach((e) => a.addEventListener(e, f)); }
   const pointsCarte = () => { const vus = new Set(); return plafonner([...LIEUX.contacts, ...LIEUX.ccas, ...LIEUX.fs].filter((p) => p.lat && p.lon && !vus.has(p.nom) && vus.add(p.nom))); };
-  // Marqueurs : mêmes couleurs que la légende ; structure itinérante en pointillés, dite dans l'info-bulle.
-  const styleMarqueur = (p) => ({ radius: 8, color: p.med ? "#6b3fa0" : p.fs ? "#1f4d7a" : "#0b5d52", weight: 2, fillOpacity: p.itin ? 0.25 : 0.85, dashArray: p.itin ? "3 3" : null });
+  // Marqueurs et légende (carte.js) : une forme par couche, la couleur ne fait que la doubler ; lieu itinérant : même forme,
+  // contour en pointillés, « itinérant » dans le libellé de la légende et dans le nom du marqueur.
+  const COUCHES = {
+    // libelle, itin : légende (pluriel) ; un, unItin : nom de chaque marqueur.
+    service: { forme: "cercle", libelle: "Service (lieu de traitement)", itin: "Service itinérant", un: "Service (lieu de traitement)", unItin: "Service itinérant" },
+    fs: { forme: "hexagone", libelle: "France services", itin: "France services itinérante", un: "France services", unItin: "France services itinérante" },
+    med: { forme: "etoile", libelle: "Lieux d'accompagnement au numérique", itin: "Lieux d'accompagnement au numérique itinérants",
+      un: "Lieu d'accompagnement au numérique", unItin: "Lieu d'accompagnement au numérique itinérant" },
+    commune: { forme: "repere", libelle: "Centre de la commune", un: "Centre de la commune" } };
+  const coucheDe = (p) => (p.med ? "med" : p.fs ? "fs" : "service");
   const bulle = (p) => p.nom + (p.itin ? " — structure itinérante" : "");
-  function legende(pts) {
-    const e = [[!pts.some((p) => p.fs) || pts.some((p) => !p.fs), "pt-service", "Service (lieu de traitement)"], [pts.some((p) => p.fs && !p.med && !p.itin), "pt-fs", "France services"],
-      [pts.some((p) => p.itin), "pt-fs pt-itin", "France services itinérante"], [pts.some((p) => p.med), "pt-med", "Médiation numérique"]].filter((x) => x[0]);
-    return `<ul class="legende" aria-label="Légende de la carte">${e.map(([, k, t]) => `<li><span class="pt ${k}" aria-hidden="true"></span>${t}</li>`).join("")}</ul>`;
+  const nomMarqueur = (p) => { const c = COUCHES[coucheDe(p)]; return (p.itin ? c.unItin : c.un) + " : " + p.nom; };
+  // Une ligne par couche présente, avec son nombre de points (commune comprise, si elle est sur la carte).
+  function legende(pts, c) {
+    const n = (k, itin) => pts.filter((p) => coucheDe(p) === k && !!p.itin === itin).length, l = [];
+    for (const k of ["service", "fs", "med"]) {
+      const C = COUCHES[k];
+      l.push({ forme: C.forme, libelle: C.libelle, n: n(k, false) }, { forme: C.forme, pointilles: true, libelle: C.itin, n: n(k, true) });
+    }
+    if (c) l.push({ forme: "repere", libelle: COUCHES.commune.libelle, n: 1 });
+    return Carte.legende(l);
   }
-  const chargerLeaflet = () => memo("leaflet", () => new Promise((ok, ko) => {
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = LEAFLET.css; l.integrity = SRI.css; l.crossOrigin = "anonymous"; document.head.appendChild(l);
-    const s = document.createElement("script"); s.src = LEAFLET.js; s.integrity = SRI.js; s.crossOrigin = "anonymous";
-    s.onload = () => ok(window.L); s.onerror = () => ko(new Error("Leaflet")); document.head.appendChild(s);
-  }));
+  function poserMarqueurs(carte, pts, c) {
+    if (c) Carte.marqueur(carte, { lat: c.lat, lon: c.lon, forme: "repere", titre: COUCHES.commune.un + " : " + c.nom, bulle: c.nom });
+    for (const p of pts) Carte.marqueur(carte, { lat: p.lat, lon: p.lon, forme: COUCHES[coucheDe(p)].forme, pointilles: !!p.itin, titre: nomMarqueur(p), bulle: bulle(p) });
+  }
   function blocCarte() {
     let b = $("carte-lieux");
     if (!b) {
       b = document.createElement("div"); b.id = "carte-lieux"; b.className = "carte-lieux"; b.hidden = true;
-      b.innerHTML = `<div id="carte-lieux-map" role="img" aria-label="Carte des lieux listés dans « Contacts utiles »"></div><p class="ou-src" id="carte-lieux-src"></p>`;
+      b.innerHTML = `<div id="carte-lieux-map" role="region" aria-label="Carte des lieux listés dans « Contacts utiles »"></div><p class="ou-src" id="carte-lieux-src"></p>`;
       $("contacts").after(b);
     }
     return b;
@@ -562,8 +572,8 @@
       $("voir-carte").addEventListener("click", () => ouvrirCarte(blocCarte().hidden));
     }
     const date = FS && FS.date ? " " + FS.date.split("-").reverse().join("/") : "";
-    $("carte-lieux-src").innerHTML = legende(pts) + `Distance à vol d'oiseau · fond&nbsp;: Plan IGN (Géoplateforme) · lieux&nbsp;: Annuaire de l'administration (DILA), France services (ANCT${esc(date)})`
-      + (LIEUX.contacts.some((p) => p.justice) ? ", ministère de la Justice" : "") + (LIEUX.fs.some((p) => p.med) ? ", lieux de médiation numérique (Cartographie nationale)" : "") + ` · <a href="${esc((window.FORM_COMMENT_URL || "trouver-sa-demarche-comment.html") + "#lieux")}">Notes</a>`;
+    $("carte-lieux-src").innerHTML = legende(pts, COMMUNE) + `Distance à vol d'oiseau · fond&nbsp;: Plan IGN (Géoplateforme) · lieux&nbsp;: Annuaire de l'administration (DILA), France services (ANCT${esc(date)})`
+      + (LIEUX.contacts.some((p) => p.justice) ? ", ministère de la Justice" : "") + (LIEUX.fs.some((p) => p.med) ? ", lieux d'accompagnement au numérique (Cartographie nationale de la médiation numérique)" : "") + ` · <a href="${esc((window.FORM_COMMENT_URL || "trouver-sa-demarche-comment.html") + "#lieux")}">Notes</a>`;
     if (OUVRIR_CARTE && BLOCS_PRETS) { OUVRIR_CARTE = false; ouvrirCarte(true); }
     else if (CARTE_OUVERTE()) ouvrirCarte(true);
   }
@@ -585,16 +595,13 @@
     const el = $("contacts"); if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 300);
   };
   async function dessinerCarte() {
-    let L; try { L = await chargerLeaflet(); } catch (e) { $("carte-lieux-map").textContent = "Carte indisponible."; return; }
+    let L; try { L = await Carte.leaflet(); } catch (e) { $("carte-lieux-map").textContent = "Carte indisponible."; return; }
     const pts = pointsCarte(), c = COMMUNE; if (!pts.length || !c) return;
     if (CARTE) { CARTE.remove(); CARTE = null; }
-    CARTE = L.map("carte-lieux-map", { scrollWheelZoom: false });
-    const ign = L.tileLayer(IGN, { maxZoom: 19, attribution: "Plan IGN (Géoplateforme)" }); let erreurs = 0;
-    ign.on("tileerror", () => { if (++erreurs === 3 && CARTE) { CARTE.removeLayer(ign); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(CARTE); } });
-    ign.addTo(CARTE);
-    L.circleMarker([c.lat, c.lon], { radius: 5, color: "#555a60", weight: 2, fillOpacity: 0.2 }).bindTooltip(c.nom).addTo(CARTE);
-    for (const p of pts) L.circleMarker([p.lat, p.lon], styleMarqueur(p)).bindTooltip(bulle(p)).addTo(CARTE);
+    CARTE = Carte.creer("carte-lieux-map");
+    // Vue posée avant les marqueurs : sans elle, Leaflet ne crée leurs éléments qu'au premier cadrage.
     CARTE.fitBounds(L.latLngBounds([[c.lat, c.lon], ...pts.map((p) => [p.lat, p.lon])]), { padding: [24, 24], maxZoom: 15 });
+    poserMarqueurs(CARTE, pts, c);
   }
   // ---------- Contact dans le bloc de chaque démarche (« Votre démarche », « Démarches possibles ») : le contact publié pour la
   // démarche (a), et « Voir sur la carte » quand son adresse est géocodée. Page FORM : carte dans le bloc (le service, et,
@@ -602,16 +609,13 @@
   const CARTES_DEM = new Map();
   const ICO_HTML = (id) => `<svg class="ico" aria-hidden="true" focusable="false"><use href="#ti-${id}"/></svg>`;
   async function dessinerDans(div, pts, c) {
-    let L; try { L = await chargerLeaflet(); } catch (e) { div.textContent = "Carte indisponible."; return; }
+    let L; try { L = await Carte.leaflet(); } catch (e) { div.textContent = "Carte indisponible."; return; }
     if (CARTES_DEM.has(div)) { CARTES_DEM.get(div).remove(); }
-    const m = L.map(div, { scrollWheelZoom: false }); CARTES_DEM.set(div, m);
-    const ign = L.tileLayer(IGN, { maxZoom: 19, attribution: "Plan IGN (Géoplateforme)" }); let erreurs = 0;
-    ign.on("tileerror", () => { if (++erreurs === 3) { m.removeLayer(ign); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(m); } });
-    ign.addTo(m);
-    if (c) L.circleMarker([c.lat, c.lon], { radius: 5, color: "#555a60", weight: 2, fillOpacity: 0.2 }).bindTooltip(c.nom).addTo(m);
-    for (const p of pts) L.circleMarker([p.lat, p.lon], styleMarqueur(p)).bindTooltip(bulle(p)).addTo(m);
+    const m = Carte.creer(div); CARTES_DEM.set(div, m);
     const b = [...(c ? [[c.lat, c.lon]] : []), ...pts.map((p) => [p.lat, p.lon])];
     if (b.length === 1) m.setView(b[0], 15); else m.fitBounds(L.latLngBounds(b), { padding: [24, 24], maxZoom: 15 });
+    poserMarqueurs(m, pts, c);
+    const leg = div.parentElement && div.parentElement.querySelector(".carte-leg"); if (leg) leg.innerHTML = legende(pts, c);
   }
   // ---------- Niveau 2 (« Avant de commencer ») : durée de remplissage, public visé, liens déclarés (cadre juridique, DPO,
   // notice, site), liste exacte des pièces, description complète. details_dn/<nn>.json (Démarche Numérique) et
@@ -673,7 +677,7 @@
       if (!A.lignes.length) { el.innerHTML = ""; continue; }
       let h = `<p class="contact-l">${ICO_HTML("building")}<span>${A.compact || A.lignes.join("")}</span></p>`;
       if (SANS_API && (A.pt || COMMUNE)) h += `<a class="voir-carte" href="${esc(lienCarte(r.id))}" target="_blank" rel="noopener" data-carte-id="${esc(r.id)}">Voir sur la carte<span class="sr-only"> (nouvel onglet)</span></a>`;
-      else if (!SANS_API && A.pt) h += `<button type="button" class="voir-carte" aria-expanded="false">Voir sur la carte</button><div class="carte-dem" hidden><div class="carte-map" role="img" aria-label="${esc("Carte : " + A.pt.nom)}"></div>`
+      else if (!SANS_API && A.pt) h += `<button type="button" class="voir-carte" aria-expanded="false">Voir sur la carte</button><div class="carte-dem" hidden><div class="carte-map" role="region" aria-label="${esc("Carte : " + A.pt.nom)}"></div><div class="carte-leg"></div>`
         + `<p class="ou-src">Fond&nbsp;: Plan IGN (Géoplateforme) · adresse publiée sur Démarche Numérique, géocodée par la Géoplateforme · <a href="${esc((window.FORM_COMMENT_URL || "trouver-sa-demarche-comment.html") + "#lieux")}">Notes</a></p></div>`;
       el.innerHTML = h;
       const bt = el.querySelector("button.voir-carte"), lien = el.querySelector("a.voir-carte");
