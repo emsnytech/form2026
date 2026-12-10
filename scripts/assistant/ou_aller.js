@@ -137,10 +137,10 @@
     return `<div class="ou-s"><strong>${esc(s.nom)}</strong>${adr ? `<div>${esc(adr)}</div>` : ""}${blocHoraires(horairesAnnuaire(s.plage_ouverture))}${contacts(tels, mails, "Annuaire de l'administration (DILA)", s.url_service_public)}<div class="links">${liens}</div></div>`;
   }
   // Portée d'une démarche en ligne (champ « po » de l'index) ; un index plus ancien, sans ce champ, confond nationale et inconnue.
-  const portee = (r) => r.po || (r.dep ? "dep" : "nat");
+  const portee = (r) => r.po || (Moteur.depEffectif(r) ? "dep" : "nat");
   // Une démarche en ligne n'a de guichet local que si elle relève du département de l'usager : une démarche nationale
   // ou d'un autre département n'est pas reçue par le service de sa commune.
-  const duDepartement = (r, c) => r.k === "dn" && !!r.dep && r.dep === c.dep;
+  const duDepartement = (r, c) => r.k === "dn" && !!Moteur.depEffectif(r) && Moteur.depEffectif(r) === c.dep;
   // Sans API : lien vers la recherche officielle de l'Annuaire pour la commune (résultats classés par distance).
   const lienAnnuaireUrl = (c, quoi) => `https://lannuaire.service-public.gouv.fr/recherche?whoWhat=${encodeURIComponent(quoi || "")}&where=${encodeURIComponent(c.nom + " (" + c.dep + ")")}`;
   function lienAnnuaire(c, quoi) {
@@ -416,7 +416,7 @@
     const dep = COMMUNE ? COMMUNE.dep : $("dep").value;
     // Le seuil de pertinence ne vaut que pour la recherche simple : une démarche citée par l'assistant est déjà retenue.
     const P = origine() === "simple" ? Moteur.pertinence(IX, $("q").value, { pub, dep }) : { pertinente: () => true };
-    const enLigne = pub === "entreprise" || LISTE.slice(0, 5).some((r) => r && r.k === "dn" && (portee(r) === "nat" || (portee(r) === "dep" && (!dep || r.dep === dep))) && P.pertinente(r.id));
+    const enLigne = pub === "entreprise" || LISTE.slice(0, 5).some((r) => r && r.k === "dn" && (portee(r) === "nat" || (portee(r) === "dep" && (!dep || Moteur.depEffectif(r) === dep))) && P.pertinente(r.id));
     el.className = enLigne ? "fs-pied" : "fs-fort"; LIEUX.fs = []; majCarte();
     const c = COMMUNE;
     if (!c) {
