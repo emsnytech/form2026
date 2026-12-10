@@ -27,7 +27,8 @@ Règles vraies quelles que soient les données du jour, une phrase par ligne :
   L5 chaque règle voit son cas faux (point retiré, doublon, voisin manquant, ex aequo réordonné, NFS qui baisse) ;
 - points d'accueil numériques des préfectures (points_numeriques_prefectures.json, liste du 28 mars 2019, décision du
   10 décembre 2026) : P1 champs attendus, source, licence ODbL, date, ni horaires ni lien ni contact (aucune adresse web,
-  électronique ni téléphone) ; P2 chaque lieu a un département de communes.json, un type connu et des coordonnées dans le
+  électronique ni téléphone) ; P2 chaque lieu a un département de communes.json, un type connu, un objet réservé
+  (« permis_carte_grise ») si et seulement si la liste dit « uniquement », et des coordonnées dans le
   territoire de son département (services.BOITES) ; P3 cohérence avec prefectures.json : chaque département de la liste
   est une préfecture, chacun a un lieu de type préfecture, les seuls absents sont ceux que l'audit a relevés (976 absent,
   73 sans lieu) ; P4 aucun doublon (même point à 10 m près, même adresse) ; P5 cas faux vus ;
@@ -304,7 +305,7 @@ PAN_ABSENTS = {"976": "Mayotte, absente de la liste de 2019", "73": "Savoie, lig
 def controles_pan(P, pref, deps, boites):
     """P : points_numeriques_prefectures.json ; pref : départements de prefectures.json ; deps : départements de communes.json."""
     err = {"P1": [], "P2": [], "P3": [], "P4": []}
-    if P.get("champs") != ["dep", "ville", "precision", "type", "lieu", "adresse", "lat", "lon", "ligne"]: err["P1"].append(f"champs {P.get('champs')}")
+    if P.get("champs") != ["dep", "ville", "precision", "objet", "type", "lieu", "adresse", "lat", "lon", "ligne"]: err["P1"].append(f"champs {P.get('champs')}")
     if (P.get("licence"), P.get("date")) != ("ODbL", "2019-03-28") or not P.get("source"): err["P1"].append("source, licence ou date")
     brut = json.dumps(P.get("lieux"), ensure_ascii=False)
     if re.search(r"https?://|www\.|@|(?<!\d)0\d(?:[ .]?\d{2}){4}(?!\d)", brut): err["P1"].append("lien, adresse électronique ou téléphone dans les lieux")
@@ -315,6 +316,8 @@ def controles_pan(P, pref, deps, boites):
         d, la, lo = l[K["dep"]], l[K["lat"]], l[K["lon"]]
         if d not in deps: err["P2"].append(f"ligne {l[K['ligne']]} : département {d}")
         if l[K["type"]] not in ("prefecture", "sous_prefecture", "maison_etat", "mairie", "autre"): err["P2"].append(f"ligne {l[K['ligne']]} : type {l[K['type']]}")
+        if l[K["objet"]] not in ("", "permis_carte_grise") or bool(l[K["objet"]]) != ("uniquement" in l[K["precision"]]):
+            err["P2"].append(f"ligne {l[K['ligne']]} : objet « {l[K['objet']]} » pour la précision « {l[K['precision']]} »")
         b = boites.get(zone(d))
         if not (isinstance(la, (int, float)) and isinstance(lo, (int, float)) and b and b[0] <= la <= b[1] and b[2] <= lo <= b[3]):
             err["P2"].append(f"ligne {l[K['ligne']]} : point {la}, {lo} hors du territoire de {d}")
@@ -340,7 +343,7 @@ def points_numeriques():
     co = json.loads((D / "communes.json").read_text(encoding="utf-8")); deps = {r[co["champs"].index("departement")] for r in co["communes"]}
     err = controles_pan(P, pref, deps, BOITES)
     verifie(f"P1 points d'accueil numériques ({len(P['lieux'])} lieux, liste du {P.get('date')}, licence {P.get('licence')}) : champs attendus, ni horaires, ni lien, ni contact", not err["P1"], " ; ".join(err["P1"]))
-    verifie("P2 chaque lieu : département de communes.json, type connu, point dans le territoire de son département", not err["P2"], " ; ".join(err["P2"][:5]))
+    verifie(f"P2 chaque lieu : département de communes.json, type connu, objet réservé si et seulement si la liste dit « uniquement » ({sum(1 for l in P['lieux'] if l[P['champs'].index('objet')])} lieux « permis_carte_grise »), point dans le territoire de son département", not err["P2"], " ; ".join(err["P2"][:5]))
     verifie(f"P3 cohérence avec prefectures.json ({len(pref)} préfectures) : un lieu de type préfecture par département de la liste ; absents relevés par l'audit seulement ({' ; '.join(PAN_ABSENTS.values())})",
             not err["P3"], " ; ".join(err["P3"]))
     verifie("P4 aucun doublon (même point à 10 m près, même adresse)", not err["P4"], " ; ".join(err["P4"][:5]))
@@ -349,6 +352,8 @@ def points_numeriques():
         q = copy.deepcopy(P); f(q); return bool(controles_pan(q, pref, deps, BOITES)[regle])
     vu = {"horaires réintroduits": faux("P1", lambda q: q.__setitem__("champs", q["champs"] + ["horaires"])),
           "lien dans un lieu": faux("P1", lambda q: q["lieux"][0].__setitem__(K["adresse"], "voir https://www.ain.gouv.fr/")),
+          "objet réservé effacé": faux("P2", lambda q: [l.__setitem__(K["objet"], "") for l in q["lieux"] if l[K["objet"]]]),
+          "objet inconnu": faux("P2", lambda q: q["lieux"][0].__setitem__(K["objet"], "etrangers")),
           "point hors du territoire": faux("P2", lambda q: q["lieux"][0].__setitem__(K["lat"], 14.6)),
           "préfecture manquante": faux("P3", lambda q: q.__setitem__("lieux", [l for l in q["lieux"] if not (l[K["dep"]] == "01" and l[K["type"]] == "prefecture")])),
           "département retiré": faux("P3", lambda q: q.__setitem__("lieux", [l for l in q["lieux"] if l[K["dep"]] != "01"])),

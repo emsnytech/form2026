@@ -11,7 +11,7 @@ contient un numéro de téléphone). Lu sans dépendance (zip et XML de la bibli
 
 Sortie : donnees/assistant/points_numeriques_prefectures.json. Par lieu : département (code ; la liste écrit 201 et 204
 pour la Corse : 2A et 2B), ville (telle que la liste l'écrit, sans la précision entre parenthèses), précision (« permis de
-conduire uniquement »…), type de lieu normalisé (prefecture, sous_prefecture, maison_etat, mairie, autre), libellé de la
+conduire uniquement »…), objet réservé (« permis_carte_grise » ou vide), type de lieu normalisé (prefecture, sous_prefecture, maison_etat, mairie, autre), libellé de la
 liste, adresse (sans le préfixe « Adresse : »), lat, lon (arrondis à 6 décimales ; vides si la liste n'en donne pas),
 ligne de la feuille. Ni horaires, ni colonne « Lien », aucun contact. Une ligne sans lieu (Savoie, ligne 234) n'est pas
 un point : elle est listée dans « sans_lieu ».
@@ -30,7 +30,11 @@ NS = "urn:oasis:names:tc:opendocument:xmlns:"
 T, X, O = "{%stable:1.0}" % NS, "{%stext:1.0}" % NS, "{%soffice:1.0}" % NS
 COLONNES = ["Numéro", "Département", "Ville", "Lieu", "Adresse", "Latitude", "Longitude", "Horaires", "Lien"]
 CORSE = {"201": "2A", "204": "2B"}
-CHAMPS = ["dep", "ville", "precision", "type", "lieu", "adresse", "lat", "lon", "ligne"]
+CHAMPS = ["dep", "ville", "precision", "objet", "type", "lieu", "adresse", "lat", "lon", "ligne"]
+# Objet réservé d'un lieu (décision du 10 décembre 2026) : « permis_carte_grise » pour les sites que la liste réserve au
+# permis de conduire ou à l'immatriculation des véhicules (précision de la ville) ; vide ailleurs. Un lieu réservé ne
+# s'affiche jamais pour une démarche « étrangers ».
+OBJETS = {"permis de conduire uniquement": "permis_carte_grise", "immatriculation des véhicules uniquement": "permis_carte_grise"}
 # Corrections de la liste (audit du 10 décembre 2026), par ligne de la feuille : seulement une erreur de mise en forme
 # démontrée par la ligne elle-même. Rien n'est supprimé ; chaque correction est écrite dans le fichier produit.
 CORRECTIONS = {64: {"dep": "21", "raison": "l'en-tête « 22 Côtes d'Armor » est sur la ligne de Montbard (adresse 21500 Montbard, "
@@ -68,6 +72,13 @@ def type_lieu(lieu, ville):
     return "autre"
 
 
+def objet(precision):
+    """Objet réservé : précision connue (OBJETS), ou toute précision qui dit « uniquement » sans être connue (arrêt)."""
+    if precision in OBJETS: return OBJETS[precision]
+    if "uniquement" in precision: sys.exit(f"précision « {precision} » : objet réservé inconnu, à ajouter à OBJETS ; rien n'est écrit")
+    return ""
+
+
 def nombre(v):
     v = (v or "").strip().replace(",", ".")
     try: return round(float(v), 6)
@@ -87,7 +98,7 @@ def lire(chemin=SOURCE):
         m = re.match(r"^(.*?)\s*\((.*)\)\s*$", ville)
         v, precision = (m[1], m[2]) if m else (ville, "")
         adr = re.sub(r"^adresse\s*:\s*", "", adr, flags=re.I).rstrip(" .") if adr else ""
-        lieux.append([CORRECTIONS.get(n, {}).get("dep", dep), v, precision, type_lieu(lieu, ville), re.sub(r"\s+", " ", lieu), adr, nombre(c[5]), nombre(c[6]), n])
+        lieux.append([CORRECTIONS.get(n, {}).get("dep", dep), v, precision, objet(precision), type_lieu(lieu, ville), re.sub(r"\s+", " ", lieu), adr, nombre(c[5]), nombre(c[6]), n])
     return lieux, sans_lieu
 
 
