@@ -389,7 +389,9 @@ MUT_SV = [("SV7", "règle NOMMES coupée (établissement nommé rangé sous le S
           ("SV8b", "deux signaux contre le SIRET ignorés (le SGAR reste au Conseil régional)", "        if votes >= 2:", "        if votes >= 9:"),
           ("SV11", "vocabulaire de préfecture du nom du service ignoré (légalité, citoyenneté, migrations…)", 'S.famille_nom_service(r["service_nom"])', 'S.famille(r["service_nom"])'),
           ("SV12", "codes postaux lus sur leurs trois premiers chiffres (Saint-Martin dans le 971, CEDEX de La Réunion dans le 977 et le 978)",
-           "import services as S  # noqa: E402", "import services as S  # noqa: E402\nS.CP_COM.clear(); S.CEDEX_REUNION = ()")]
+           "import services as S  # noqa: E402", "import services as S  # noqa: E402\nS.CP_COM.clear(); S.CEDEX_REUNION = ()"),
+          ("SV15", "démarches de portée inconnue jamais admises par une correction « portee_inconnue » (ENSM hors du Jura)",
+           'if not r["perim"] and r["po"] == "inc"', 'if not r["perim"] and r["po"] == "aucune"')]
 with tempfile.TemporaryDirectory() as tmp:
     for regle, quoi, avant, apres in MUT_SV:
         m = Path(tmp) / "services_dn.py"; m.write_text(SVDN.replace(avant, apres, 1), encoding="utf-8")
@@ -406,13 +408,19 @@ def sv_sans_ddt95(f): x = json.loads(f["services_corrections.json"]); x["correct
 def sv_corr_vide(f): x = json.loads(f["services_corrections.json"]); x["corrections"][0]["remarque"] = ""; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
 def op_vide(f): x = json.loads(f["operateurs_nationaux.json"]); x["operateurs"] = []; f["operateurs_nationaux.json"] = json.dumps(x, ensure_ascii=False)
 def op_inexistant(f): x = json.loads(f["operateurs_nationaux.json"]); x["operateurs"][0]["cle"] = "9" * 14; f["operateurs_nationaux.json"] = json.dumps(x, ensure_ascii=False)
+def sv_sans_ensm(f): x = json.loads(f["services_corrections.json"]); x["corrections"] = [c for c in x["corrections"] if not c.get("portee_inconnue")]; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
+def sv_siret_vide(f): x = json.loads(f["services_corrections.json"]); x["corrections"][0]["siret"] = ""; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
+def op_sans_cnmss(f): x = json.loads(f["operateurs_nationaux.json"]); x["operateurs"] = [o for o in x["operateurs"] if o["cle"] != "18009004500014"]; f["operateurs_nationaux.json"] = json.dumps(x, ensure_ascii=False)
 MUT_SVD = [("SV9", "téléphone dans services_dn.json (aucune exception de retirer_contacts.py)", sv_tel, []),
            ("SV1", "démarche du périmètre sans sv", sv_perdu, []),
            ("SV8", "corrections éditoriales retirées (« Préfectures » des taxis rendues à la DDT)", sv_sans_corr, ["--jeu"]),
            ("SV10", "correction sans remarque", sv_corr_vide, []),
            ("SV11", "correction DDT95 retirée (louveterie rendue au Conseil départemental du Val-d'Oise)", sv_sans_ddt95, ["--jeu"]),
            ("SV13", "liste des opérateurs nationaux vide", op_vide, []),
-           ("SV13", "opérateur national au SIRET inexistant", op_inexistant, [])]
+           ("SV13", "opérateur national au SIRET inexistant", op_inexistant, []),
+           ("SV13", "opérateur arbitré retiré (Caisse nationale militaire de sécurité sociale)", op_sans_cnmss, []),
+           ("SV10", "correction au SIRET vide sans « portee_inconnue »", sv_siret_vide, []),
+           ("SV15", "correction de l'ENSM retirée (formation de Prémanon hors du référentiel)", sv_sans_ensm, ["--jeu"])]
 with tempfile.TemporaryDirectory() as tmp:
     for regle, quoi, muter, opt in MUT_SVD:
         f = dict(SVF); muter(f)

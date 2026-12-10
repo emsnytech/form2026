@@ -1,5 +1,5 @@
 {
- "objet": "Corrections éditoriales de l'identité d'un service de Démarche Numérique (services_dn.py, décision D2' de la consigne « carte des démarches par département », phase 2). Clé : SIRET de la démarche et intitulé de l'organisme (normalisé à la lecture) ; valeur : l'identité retenue (« siret » : celle d'un SIRET ; « intitule » : celle d'un intitulé), avec la famille si elle diffère. Pour les seuls cas que la règle (SIRET de confiance, sauf deux signaux sur trois d'accord contre lui) ne tranche pas ou tranche mal. Liste plafonnée, relue par l'éditeur ; jamais remplie par un script. Même esprit que formulaires_jumeaux.json. « noms » : nom affiché d'un service (SIRET, département du lieu), quand ni l'Annuaire (aucune fiche de ce SIRET dans le département) ni les intitulés ne donnent un nom juste ; comptés dans le plafond.",
+ "objet": "Corrections éditoriales de l'identité d'un service de Démarche Numérique (services_dn.py, décision D2' de la consigne « carte des démarches par département », phase 2). Clé : SIRET de la démarche et intitulé de l'organisme (normalisé à la lecture) ; valeur : l'identité retenue (« siret » : celle d'un SIRET ; « intitule » : celle d'un intitulé), avec la famille si elle diffère. Pour les seuls cas que la règle (SIRET de confiance, sauf deux signaux sur trois d'accord contre lui) ne tranche pas ou tranche mal. Liste plafonnée, relue par l'éditeur ; jamais remplie par un script. Même esprit que formulaires_jumeaux.json. « noms » : nom affiché d'un service (SIRET, département du lieu), quand ni l'Annuaire (aucune fiche de ce SIRET dans le département) ni les intitulés ne donnent un nom juste ; comptés dans le plafond. « portee_inconnue » : la correction vaut aussi pour les démarches de portée inconnue (po « inc » de l'index), qui entrent alors dans le référentiel des services (dep et po inchangés) ; seule forme admise avec un SIRET vide (démarches sans SIRET dans l'export).",
  "plafond": 40,
  "corrections": [
   {
@@ -91,6 +91,27 @@
    },
    "remarque": "4 démarches : service déclaré « Direction Départementale des Territoires du Loiret » ; avec la DDT. Confirme la règle.",
    "decide": "consigne de phase 2, D2' (9 décembre 2026)"
+  },
+  {
+   "siret": "",
+   "intitule": "ECOLE NATIONALE DES SPORTS DE MONTAGNE - CENTRE NATIONAL DE SKI NORDIQUE ET DE MOYENNE MONTAGNE",
+   "portee_inconnue": true,
+   "identite": {
+    "siret": "19740068200021",
+    "famille": "enseignement supérieur"
+   },
+   "remarque": "Jura, 5 démarches (DN-50316, 37905, 55693, 44733, 55718 : inscriptions au recyclage des accompagnateurs en moyenne montagne, 2021-2022 ; environ 1 200 dossiers), service « Département formation Accompagnateur en Moyenne Montagne », adresse 1848 route des Pessettes 39220 Prémanon ; aucun SIRET dans l'export, portée inconnue dans l'index. Le Centre national de ski nordique et de moyenne montagne est un établissement de l'ENSM (SIREN 197400682) : SIRET 19740068200021, établissement secondaire en activité (annuaire des entreprises, vérifié par l'éditeur). L'établissement de Chamonix (19740068200013, Haute-Savoie) reste un autre service. Pas d'opérateur national.",
+   "decide": "arbitrage de Philippe du 10 décembre 2026 (consigne « suite 2 », PR C2)"
+  },
+  {
+   "siret": "19740068200021",
+   "intitule": "Centre National de Ski Nordique et de Moyenne Montagne",
+   "identite": {
+    "siret": "19740068200021",
+    "famille": "enseignement supérieur"
+   },
+   "remarque": "Jura, « Service accueil » du même établissement (DN-129003, 106401, 131279, 155023, 160395 : hébergement et repas des stagiaires), même adresse. Le SIRET n'est pas de confiance (famille dominante sous 50 % : intitulés « autre » et « enseignement supérieur ») : la règle gardait l'intitulé. Rattachées au même service que les cinq démarches de formation.",
+   "decide": "arbitrage de Philippe du 10 décembre 2026 (consigne « suite 2 », PR C2)"
   }
  ],
  "noms": [
