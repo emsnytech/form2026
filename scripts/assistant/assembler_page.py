@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Recopie scripts/assistant/moteur.js et ou_aller.js dans trouver-sa-demarche.html, chacun entre ses marqueurs
-(/*moteur:début*/ … /*moteur:fin*/, /*ou_aller:début*/ … /*ou_aller:fin*/).
+"""Recopie scripts/assistant/moteur.js, carte.js et ou_aller.js dans trouver-sa-demarche.html, chacun entre ses marqueurs
+(/*moteur:début*/ … /*moteur:fin*/, /*carte:début*/ … /*carte:fin*/, /*ou_aller:début*/ … /*ou_aller:fin*/). carte.js est
+le module commun des cartes (chargeur Leaflet, fond, formes, légende) : ses marqueurs sont dans le gabarit lui-même.
 
 moteur.js est la source unique du moteur : la page n'en porte qu'une copie, produite par ce script (même principe que
 scripts/sync_nav.py). Les tests (test_moteur.js) portent donc sur le code exact que la page exécute.
@@ -37,7 +38,11 @@ RACINE = Path(__file__).resolve().parents[2]
 PAGE, MOTEUR = RACINE / "trouver-sa-demarche.html", Path(__file__).with_name("moteur.js")
 DEBUT, FIN = "/*moteur:début*/", "/*moteur:fin*/"
 # Modules recopiés dans la page, chacun entre ses marqueurs : le moteur, et « Où aller », propre à FORM.
-MODULES = [(MOTEUR, DEBUT, FIN), (Path(__file__).with_name("ou_aller.js"), "/*ou_aller:début*/", "/*ou_aller:fin*/")]
+# Carte : module commun des cartes Leaflet (« Où aller » et « Parcourir ») ; ses marqueurs sont dans le gabarit lui-même, avant
+# le script du gabarit, qui s'en sert : --depuis refuse un gabarit qui ne les a pas.
+CARTE_DEBUT, CARTE_FIN = "/*carte:début*/", "/*carte:fin*/"
+MODULES = [(MOTEUR, DEBUT, FIN), (Path(__file__).with_name("carte.js"), CARTE_DEBUT, CARTE_FIN),
+           (Path(__file__).with_name("ou_aller.js"), "/*ou_aller:début*/", "/*ou_aller:fin*/")]
 ASSISTANT_URL = "https://claude.ai/artifact/LLfjE77eNYPjiykcDdcJza"
 
 VERSION_IA = Path.home() / "Documents" / "cartographie" / "assistant" / "artefact" / "version_ia.html"
@@ -179,6 +184,8 @@ if __name__ == "__main__":
     if "--depuis" in sys.argv:
         g = Path(sys.argv[sys.argv.index("--depuis") + 1]).expanduser().read_text(encoding="utf-8")
         if sans_robots({"gabarit": g}): print(f"Gabarit : la balise {ROBOTS} manque dans <head> (non-référencement) ; rien n'est assemblé."); sys.exit(1)
+        if g.count(CARTE_DEBUT) != 1 or g.count(CARTE_FIN) != 1:
+            print(f"Gabarit : marqueurs {CARTE_DEBUT} … {CARTE_FIN} absents ou en double (carte.js) ; rien n'est assemblé."); sys.exit(1)
     if "--depuis" in sys.argv and "--check" in sys.argv:
         ref = sys.argv[sys.argv.index("--ref") + 1] if "--ref" in sys.argv else "origin/main"
         sys.exit(controle_gabarit(Path(sys.argv[sys.argv.index("--depuis") + 1]).expanduser(), ref))
@@ -214,8 +221,8 @@ if __name__ == "__main__":
     if "--check" in sys.argv and subprocess.run([sys.executable, str(Path(__file__).with_name("page_comment.py")), "--check"], cwd=RACINE).returncode:
         sys.exit(1)
     if n == t:
-        print("Moteur et « Où aller » de la page : à jour.")
+        print("Moteur, carte et « Où aller » de la page : à jour.")
     elif "--check" in sys.argv:
-        print(f"{PAGE.name} : le moteur ou « Où aller » diffère de scripts/assistant/ (lancer scripts/assistant/assembler_page.py)"); sys.exit(1)
+        print(f"{PAGE.name} : le moteur, la carte ou « Où aller » diffère de scripts/assistant/ (lancer scripts/assistant/assembler_page.py)"); sys.exit(1)
     else:
         PAGE.write_text(n, encoding="utf-8"); print(f"écrit : {PAGE.name}")

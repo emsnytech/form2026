@@ -554,8 +554,8 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   verifie('CL2 site de la collectivité (présence numérique des territoires) et RDV Solidarités : fichiers par département, règles « collectivite » et « rdv » ; le nom mène au site déclaré, à défaut à la fiche de l\'Annuaire',
     /^https:/.test(S.departement)&&Object.keys(S.communes).length>100&&T.find(r=>r.libelle==='Mairie').collectivite==='commune'&&T.find(r=>r.collectivite==='departement'&&r.rdv)&&RV.departements['62']
     &&/x\.site = sites\[i\] \|\| x\.fiche \|\| x\.site/.test(ou)&&/prendre_rdv\?departement=/.test(RV.url), Object.keys(RV.departements).length+' départements RDV');
-  verifie('CL3 carte : bouton « Voir sur la carte » à la fin de « Contacts utiles » dès qu\'une commune est connue ; le code postal demandé à un seul endroit, sous la question (aussi quand le département est connu) ; Leaflet de cdnjs avec SRI, Plan IGN puis OpenStreetMap ; lieux RDV jamais affichés ; points-justice pénitentiaires écartés',
-    /id="contacts-carte"/.test(ou)&&/>Voir sur la carte<\/button>/.test(ou)&&/aria-expanded="false"/.test(ou)&&!/cp-carte/.test(ou)&&/if \(!COMMUNE\) \{ b\.hidden = true; slot\.innerHTML = ""; return; \}/.test(ou)&&/CHAMP_CP\("votre commune&nbsp;:"\)/.test(ou)&&/integrity = SRI\.js/.test(ou)&&/PLANIGNV2/.test(ou)&&/tile\.openstreetmap\.org/.test(ou)&&!/lieux_map_data|rdv_lieux/.test(ou)&&/p\[ée\]nitentiaire/.test(ou), '');
+  verifie('CL3 carte : bouton « Voir sur la carte » à la fin de « Contacts utiles » dès qu\'une commune est connue ; le code postal demandé à un seul endroit, sous la question (aussi quand le département est connu) ; Leaflet de cdnjs avec SRI, Plan IGN puis OpenStreetMap (carte.js, PR E1) ; lieux RDV jamais affichés ; points-justice pénitentiaires écartés',
+    /id="contacts-carte"/.test(ou)&&/>Voir sur la carte<\/button>/.test(ou)&&/aria-expanded="false"/.test(ou)&&!/cp-carte/.test(ou)&&/if \(!COMMUNE\) \{ b\.hidden = true; slot\.innerHTML = ""; return; \}/.test(ou)&&/CHAMP_CP\("votre commune&nbsp;:"\)/.test(ou)&&(()=>{const CJ=fs.readFileSync(path.join(__dirname,'carte.js'),'utf8');return /integrity = SRI\.js/.test(CJ)&&/PLANIGNV2/.test(CJ)&&/tile\.openstreetmap\.org/.test(CJ)&&/await Carte\.leaflet\(\)/.test(ou)&&/Carte\.creer\("carte-lieux-map"\)/.test(ou);})()&&!/lieux_map_data|rdv_lieux/.test(ou)&&/p\[ée\]nitentiaire/.test(ou), '');
   const page=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8');
   verifie('CL4 version avec assistant : pas de carte ; « Voir sur la carte » ouvre la page FORM dans un nouvel onglet, lien profond écrit en entier dans href dès l\'affichage (pas au clic : l\'hôte peut lire href avant l\'écouteur), réécrit à chaque changement d\'état et juste avant le clic, avec le seul numéro de démarche, le code commune et, s\'il est connu, le code postal saisi (#d=…&c=…&cp=…), jamais « #d= » vide ni bouton sans démarche ; la page FORM le lit une fois l\'index prêt et ouvre la carte du bloc de la démarche, à défaut celle de « Contacts utiles »',
     /if \(SANS_API\) \{/.test(ou)&&/const lienCarte = \(id\) => !id \? REPERTOIRE : REPERTOIRE \+ "#d=" \+ encodeURIComponent\(id\) \+ \(COMMUNE && COMMUNE\.code \? "&c=" \+ encodeURIComponent\(COMMUNE\.code\) \+ \(\/\^\\d\{5\}\$\/\.test\(CP\) \? "&cp=" \+ CP : ""\) : ""\)/.test(ou)
@@ -591,9 +591,12 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
     verifie('FS7 invitation sans commune : discrète pour une démarche en ligne (fs-pied), encadrée sinon ; page FORM : le champ code postal existant (un seul), version avec assistant : la commune dans la question',
       /el\.innerHTML = enLigne \? `<p class="fs-invite">\$\{invite\}<\/p>`/.test(ou)&&/\$\("cp-res"\) \? ` <button type="button" class="lien" id="fs-vers-cp">Saisir mon code postal<\/button>` : ` \$\{CHAMP_CP\("code postal&nbsp;:"\)\}`/.test(ou)
       &&/Indiquez votre commune dans votre question \(par exemple «&nbsp;… à Tours&nbsp;»\) pour voir les France services les plus proches\./.test(ou));
-    verifie('FS8 carte : légende (service, France services, itinérante, médiation) en texte, mêmes couleurs que les marqueurs ; itinérante en pointillés et dite dans l\'info-bulle ; distance à vol d\'oiseau',
-      /function legende\(pts\)/.test(ou)&&/aria-label="Légende de la carte"/.test(ou)&&/\$\("carte-lieux-src"\)\.innerHTML = legende\(pts\) \+ `Distance à vol d'oiseau/.test(ou)&&/dashArray: p\.itin \? "3 3" : null/.test(ou)
-      &&/ — structure itinérante/.test(ou)&&(ou.match(/styleMarqueur\(p\)\)\.bindTooltip\(bulle\(p\)\)/g)||[]).length===2&&/\.legende \.pt-itin\{border-style:dashed/.test(page));
+    // PR E1 : la légende passe de la couleur seule à des formes et des libellés (carte.js).
+    verifie('FS8 carte : légende en texte, une forme par couche (service : cercle, France services : hexagone, lieux d\'accompagnement au numérique : étoile, commune : repère) et le nombre de points de chacune ; itinérante : même forme en pointillés, dite dans le libellé et l\'info-bulle ; distance à vol d\'oiseau',
+      /function legende\(pts, c\)/.test(ou)&&/return Carte\.legende\(l\);/.test(ou)&&/\$\("carte-lieux-src"\)\.innerHTML = legende\(pts, COMMUNE\) \+ `Distance à vol d'oiseau/.test(ou)
+      &&/service: \{ forme: "cercle"/.test(ou)&&/fs: \{ forme: "hexagone"/.test(ou)&&/med: \{ forme: "etoile", libelle: "Lieux d'accompagnement au numérique"/.test(ou)&&/commune: \{ forme: "repere"/.test(ou)
+      &&/pointilles: !!p\.itin/.test(ou)&&/itin: "France services itinérante"/.test(ou)&&/ — structure itinérante/.test(ou)&&(ou.match(/poserMarqueurs\((CARTE|m), pts, c\)/g)||[]).length===2
+      &&!/[Mm]édiation numérique"/.test(ou.slice(ou.indexOf('const COUCHES'),ou.indexOf('const coucheDe')))&&!/\.legende \.pt\b/.test(page));
     verifie('FS9 code postal saisi gardé en mémoire (jamais dans l\'adresse de la page), effacé quand la commune vient d\'ailleurs',
       /COMMUNE = c; CP = c \? cpSaisi : "";/.test(ou)&&/poser\(l\[0\], false, v\)/.test(ou)&&/COMMUNE = null; CP = "";/.test(ou)&&!/history\.(push|replace)State[^;]*CP/.test(ou)); }
   // Contacts utiles : (a) contact publié pour la démarche, (b) guichet de l'Annuaire, (c) lien vers l'Annuaire en dernier recours.
@@ -824,6 +827,31 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   verifie(`DL ${DLs.length} démarches avec dl : M.depEffectif(dl, dep) = dl, seule lecture du département (${lectures.length} autre) ; trouvées dans leur département du lieu, plus dans leur ancien dep ; « premiere demande titre de sejour » à Paris sans les formulaires de la préfecture de l'Indre`,
     M.depEffectif({dl:'36',dep:'75'})==='36' && M.depEffectif({dep:'75'})==='75' && M.depEffectif({})==='' && !lectures.length && DLs.length>0 && !pb.length && !indre.length,
     [...lectures, ...pb.slice(0,5), ...indre].join(' | ')); }
+// CA (PR E1) : carte.js est le seul endroit qui charge Leaflet, crée une carte ou pose un fond : dans la page assemblée, et dans
+// le gabarit et la version avec assistant quand ils sont là (hors CI). Hors du bloc /*carte:…*/, aucun L.map, L.tileLayer,
+// L.circleMarker, ni adresse de leaflet.js ou leaflet.css ; ni ancienne légende (.legende .pt), ni fond « API KEY REQUIRED ».
+// Mêmes adresses cdnjs et mêmes empreintes SRI que les deux chargeurs d'avant. Couleurs de renfort : contraste d'au moins 3:1
+// sur les douze teintes les plus fréquentes du Plan IGN (relevées sur les captures de la PR E1) et sur le blanc.
+{ const fs_=require('fs'), path_=require('path'), os_=require('os');
+  const CJ=fs_.readFileSync(path_.join(__dirname,'carte.js'),'utf8');
+  const horsCarte=(t)=>{ const i=t.indexOf('/*carte:début*/'), j=t.indexOf('/*carte:fin*/'); return i<0||j<i ? null : t.slice(0,i)+t.slice(j); };
+  const INTERDIT=/\bL\.(?:map|tileLayer|circleMarker)\((?!\(|\w+\s*=>)|leaflet(?:\.min)?\.(?:js|css)\b|\.legende \.pt\b|API KEY REQUIRED/g;
+  const fautes=(nom,t)=>{ const h=horsCarte(t); if (h===null) return [nom+' : marqueurs /*carte:…*/ absents']; return [...h.matchAll(INTERDIT)].map(m=>nom+' : '+m[0]); };
+  const pages=[['trouver-sa-demarche.html',fs_.readFileSync(path_.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8')]];
+  for (const f of ['page.html','artefact/version_ia.html']) { const g=path_.join(os_.homedir(),'Documents','cartographie','assistant',f); if (fs_.existsSync(g)) pages.push([f,fs_.readFileSync(g,'utf8')]); }
+  const err=pages.flatMap(([n,t])=>fautes(n,t));
+  const p0=pages[0][1], i0=p0.indexOf('/*carte:fin*/');
+  const faux=fautes('faux',p0.slice(0,i0+13)+'\nL.tileLayer(IGN);\n'+p0.slice(i0+13)).length===1 && fautes('faux2',p0.replace('/*carte:début*/','')).length===1;
+  const SRI_AVANT={js:'sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==',css:'sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw=='};
+  const sri=CJ.includes(SRI_AVANT.js)&&CJ.includes(SRI_AVANT.css)&&CJ.includes('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js')&&CJ.includes('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css');
+  const uns=['L.map(','L.tileLayer(IGN','L.tileLayer(OSM'].every(x=>CJ.split(x).length===2);
+  const lum=(h)=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4);return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];};
+  const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);};
+  const FONDS=['#e8e8d8','#f8f8f8','#d8e8d8','#a8d8e8','#d8d8d8','#f8f898','#e8e8c8','#f8c878','#e8d8c8','#d8d8c8','#c8c8c8','#c8c8b8','#ffffff'];
+  const COUL=[...CJ.matchAll(/(\w+): "(#[0-9A-Fa-f]{6})"/g)].filter(m=>/COULEURS/.test(CJ.slice(Math.max(0,m.index-400),m.index))).map(m=>[m[1],m[2]]);
+  const faibles=COUL.flatMap(([f,c])=>FONDS.filter(b=>ratio(c,b)<3).map(b=>f+' '+c+'/'+b));
+  verifie(`CA Leaflet seulement dans carte.js (${pages.map(p=>p[0]).join(', ')}) : aucun L.map, L.tileLayer, L.circleMarker ni chargement de Leaflet hors de son bloc, plus de « .legende .pt » ; mêmes adresses et empreintes SRI qu'avant ; ${COUL.length} couleurs de forme à 3:1 au moins sur le fond ; cas faux vus`,
+    !err.length&&faux&&sri&&uns&&COUL.length>=6&&!faibles.length, [...err.slice(0,5), faux?'':'cas faux non vu', sri?'':'SRI ou adresses changées', uns?'':'carte.js : L.map ou L.tileLayer en double', ...faibles].filter(Boolean).join(' | ')); }
 const enTete=M.search(ix,'inscription liste électorale',{k:5}).map(x=>x.r.id);
 console.log(`        (classement, hors fautes : « inscription liste électorale » → ${enTete.join(' ')} ; SP-R16396 en ${enTete.indexOf('SP-R16396')+1}e position)`);
 console.log(`\n${echecs?echecs+' échec(s)':'Toutes les situations de référence passent'}${attente?', '+attente+' en attente':''}.`);

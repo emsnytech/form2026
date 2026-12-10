@@ -38,6 +38,10 @@ Vérifie :
   K15 aucun filtre : liste du Loiret et de Paris, bandeau et carte de France identiques à la page de origin/main (même données) ;
   K16 version avec assistant : le filtre y est, et « Voir la carte » garde le filtre (#carte-45&ministere=justice) ;
   K17 mesure « Dossiers » : teinte de la carte de France selon les dossiers déposés (champ n de l'index), légende en dossiers.
+  K18 « Où aller » (PR E1, carte.js), Paris, Nord, La Réunion (#d=SP-F2882&c=…&cp=…) : chaque couche de la légende a sa
+      forme (cercle, hexagone, étoile, repère ; pointillés pour l'itinérant) et un libellé, jamais « médiation » seul ; le
+      nombre de chaque ligne est celui des marqueurs de cette forme, leur total celui des marqueurs ; chaque marqueur est
+      focalisable (Tab), nommé, et Entrée ouvre son info-bulle.
 Les tuiles (Plan IGN) et Leaflet viennent d'Internet : sans réseau, K2 et K5 ne sont pas vérifiés (dit, sans échec).
 """
 import functools, http.server, json, math, subprocess, sys, threading
@@ -354,6 +358,26 @@ def main():
                 json.dumps([r, lien], ensure_ascii=False))
         capture(pg, "artefact_justice.png")
         pg.close()
+        # K18 « Où aller » : légende en formes et libellés, comptes, marqueurs au clavier
+        for nom, h in (("Paris", "#d=SP-F2882&c=75056&cp=75015"), ("Nord (Lille)", "#d=SP-F2882&c=59350&cp=59000"), ("La Réunion (Saint-Denis)", "#d=SP-F2882&c=97411&cp=97400")):
+            pg = page(h)
+            try: pg.wait_for_selector("#carte-lieux-map .mq", timeout=40000); pg.wait_for_timeout(800)
+            except Exception:
+                print(f"        K18 {nom} : Leaflet ou API Géo injoignable, carte « Où aller » non vérifiée"); pg.close(); continue
+            r = pg.evaluate("""() => ({ m: [...document.querySelectorAll('#carte-lieux-map .mq')].map((e) => [e.tabIndex, e.getAttribute('role'), e.getAttribute('aria-label') || '', e.dataset.forme]),
+              leg: [...document.querySelectorAll('#carte-lieux-src .legende li')].map((li) => [li.dataset.forme, +li.dataset.n, li.innerText.replace(/[\\u00a0\\u202f]/g, ' ').trim(), !!li.querySelector('svg')]) })""")
+            formes = [l[0] for l in r["leg"]]
+            par = {f: sum(1 for x in r["m"] if x[3] == f) for f in formes}
+            libelles = [l[2].rsplit(" : ", 1)[0] for l in r["leg"]]
+            ok = (r["m"] and r["leg"] and len(set(formes)) == len(formes) and all(f for f in formes) and all(par[l[0]] == l[1] for l in r["leg"])
+                  and sum(l[1] for l in r["leg"]) == len(r["m"]) and all(l[3] and t for l, t in zip(r["leg"], libelles))
+                  and not any(t.lower().startswith("médiation") for t in libelles) and all(t == 0 and ro == "button" and a for t, ro, a, _ in r["m"]))
+            pg.focus("#carte-lieux-map .mq"); pg.keyboard.press("Enter"); pg.wait_for_timeout(400)
+            bulle = pg.evaluate("() => ({ focus: !!(document.activeElement && document.activeElement.classList.contains('mq')), t: (document.querySelector('#carte-lieux-map .leaflet-tooltip') || {}).textContent || '' })")
+            verifie(f"K18 « Où aller », {nom} : {len(r['m'])} marqueurs, légende {' ; '.join(libelles)} : une forme par couche, nombres égaux aux marqueurs ; marqueurs focalisables et nommés, Entrée ouvre l'info-bulle",
+                    ok and bulle["focus"] and bulle["t"], json.dumps([r, par, bulle], ensure_ascii=False))
+            capture(pg, f"ou_aller_{h[17:22]}.png", "#carte-lieux")
+            pg.close()
         if captures:   # mobile (390 px) : carte du Loiret ouverte par l'adresse, au-dessus de la liste
             pg = page("#carte-45", largeur=390); liste_prete(pg)
             try: pg.wait_for_selector("#p-map .mq", timeout=20000); pg.wait_for_timeout(1500)
