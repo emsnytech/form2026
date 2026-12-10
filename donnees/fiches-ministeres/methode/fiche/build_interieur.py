@@ -162,6 +162,7 @@ H = f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fiche Intérieur — Démarche Numérique</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -207,7 +207,7 @@ if miss: raise SystemExit(f"marqueurs sans valeur : {miss}")
 h = re.sub(r"«(\w+)»", lambda m: str(K[m.group(1)]), h)
 assert not re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}", h), "adresse électronique dans la page"
 # La fiche doit s'afficher correctement ouverte en local, sans en-tête de serveur.
-TETE = '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+TETE = '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow, noarchive">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
 open("fiche/fiche-justice.html", "w", encoding="utf-8").write(TETE + h)
 json.dump({"K": K, "EXT": EXT}, open("out/justice_chiffres_fiche.json", "w"), ensure_ascii=False, indent=0, default=str)
 print("ok fiche/fiche-justice.html", len(h)); print({k: K[k] for k in ("total", "dossiers", "rh", "rh_pct", "dsj_pct", "us_n", "us_pct", "contact_pct", "jur_n", "rdv_total", "rdv_terr", "act_2411", "act_2610", "bj_an", "contact_an", "lien_n", "lien_pct", "deps", "paris_n", "paris_base")})

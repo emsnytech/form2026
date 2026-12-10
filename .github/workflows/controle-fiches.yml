@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: "Non-référencement : balise robots noindex dans le <head> de chaque page HTML suivie, aucun robots.txt avec Disallow"
+        run: python3 scripts/test_noindex.py
       - name: Réserve, adresses, titres sensibles, intitulés
         run: python3 scripts/controle_fiches.py
       - name: L'index et les listes correspondent à ce que le script produit
