@@ -28,8 +28,8 @@ Règles (décisions D1' à D12 de la consigne de phase 2) :
     (même département, établissement ouvert). Adresse de gestion (TSA, CS d'un autre département) : aucun point ;
   - échelon (D5') : nature juridique d'abord, familles ensuite ; périmètre `pm` (D11').
 
-Sorties : donnees/assistant/services_dn.json ; champ `sv` (rang du service) des démarches du périmètre dans index.json,
-rien d'autre n'y change. Lignes « ALERTE : … » (seuils `services_dn` de sources.json) reprises par maj.py.
+Sorties : donnees/assistant/services_dn.json ; champs `sv` (rang du service) et `dl` (département du lieu, sous-ensemble
+« local », voir champ_dl) des démarches du périmètre dans index.json, rien d'autre n'y change. Lignes « ALERTE : … » (seuils `services_dn` de sources.json) reprises par maj.py.
 
     python3 scripts/assistant/services_dn.py [--carto ~/Documents/cartographie] [--slim <slim>] [--conflits <csv>]
 """
@@ -353,10 +353,67 @@ def publier(services, P, date_ref, sirene=None, ops=None):
             "services": out_s}, sv
 
 
-def ecrire_index(index, sv, chemin):
+# --- dl : département du lieu, là où il diffère de dep, sur le sous-ensemble « local » (PR D, option b ; PR F) ----------
+# Natures juridiques d'administration centrale (7172, service déconcentré, n'en est pas) ; familles nationales et régionales.
+NJ_CENTRALE = {"7111", "7112", "7113", "7120", "7150", "7160"}
+FAM_NATIONALE = {"administration centrale de l'Intérieur", "opérateurs"}
+FAM_REGIONALE = {"service régional de l'État", "rectorat ou académie", "préfecture (région)", "collectivité : Région / collectivité unique"}
+
+
+def deps_cites(texte, titre, di, dl):
+    """Départements nommés par un texte : noms sûrs (services.deps_nommes), forme reconnue par departements.py (celle de
+    build_index.py), et nom entier de dep ou du département du lieu (« CAF DE L'AIN » : le nom ambigu compte ici)."""
+    c = {S.code_dep_nomme(n) for n in S.deps_nommes(S.nrm(texte))} | {S.DEPMOD._dans(texte, titre=titre)[0]}
+    t = " " + S.nrm(texte) + " "
+    c |= {k for k in (di, dl) if k in S.DEPMOD.DEPARTEMENTS and " " + S.nrm(S.DEPMOD.DEPARTEMENTS[k]) + " " in t}
+    return c - {None}
+
+
+def dl_motif(r, x, src_lieu, nj, operateur):
+    """(dl, motif) d'une démarche r de son service x : dl = département du lieu (x["dep"]) seulement s'il diffère de dep et
+    si la démarche est du sous-ensemble « local » ; sinon (None, motif de l'exclusion). Sous-ensemble « local » (rapport_dep.md) :
+      - identité du service par un SIRET (de confiance, ou correction éditoriale) ; lieu au point propre (contact publié ou
+        même adresse) ;
+      - ni le titre ni, à défaut, l'intitulé ne nomment le département de dep sans nommer celui du lieu (« 94-Demande de
+        permis de stationnement » de la DRIEAT à Paris : dep dit le public, le lieu le bureau) ;
+      - ni service régional (famille ou échelon), de plusieurs départements ou national, ni opérateur national ;
+      - démarche déjà locale (po « dep ») : une démarche de portée inconnue entrée par une correction « portee_inconnue »
+        (ENSM de Prémanon, PR C2) n'a ni dep ni dl."""
+    di, dl = r["dep"] or "", x["dep"]
+    if dl == di: return None, "même département"
+    if r["po"] != "dep": return None, "portée inconnue (pas de dep)"
+    if not x["siret"]: return None, "identité par l'intitulé"
+    if not r["lieu"] or src_lieu not in ("contact", "adresse identique"): return None, "lieu sans point propre"
+    ct = deps_cites(r["titre"], True, di, dl)
+    codes = ct if (di in ct) != (dl in ct) else deps_cites(r["organisme"], False, di, dl)
+    if di in codes and dl not in codes: return None, "le titre ou l'intitulé nomme le département de dep"
+    national = nj in NJ_CENTRALE or x["fam"] in FAM_NATIONALE or operateur or x["ech"] == "nat"
+    if not national and (x["ech"] in ("reg", "multi") or x["fam"] in FAM_REGIONALE): return None, "service régional"
+    if x["ech"] in ("reg", "multi", "nat"): return None, "échelon régional, de plusieurs départements ou national"
+    if operateur: return None, "opérateur national"
+    return dl, "local"
+
+
+def champ_dl(services, sirene=None, ops=None):
+    """{DN-id: département du lieu} du sous-ensemble « local », et le compte des motifs (toutes les démarches dont le
+    département du service diffère de dep). ops : clés (SIRET ou SIREN) des opérateurs nationaux."""
+    se = (sirene or {}).get("siren", {}); ops = ops or set(); out, motifs = {}, collections.Counter()
+    for x in services:
+        src = {lieu: collections.Counter(r["src"] for r in x["rows"] if r["lieu"] == lieu).most_common(1)[0][0] for lieu in x["lieux"]}
+        op = est_operateur(x["siret"], ops)
+        for r in x["rows"]:
+            if (r["dep"] or "") == x["dep"]: continue
+            d, m = dl_motif(r, x, src.get(r["lieu"]), se.get((r["siret"] or "")[:9]), op)
+            motifs[m] += 1
+            if d: out[r["id"]] = d
+    return out, motifs
+
+
+def ecrire_index(index, sv, chemin, dl=None):
     for r in index:
-        r.pop("sv", None)
+        r.pop("sv", None); r.pop("dl", None)
         if r.get("id") in sv: r["sv"] = sv[r["id"]]
+        if dl and r.get("id") in dl: r["dl"] = dl[r["id"]]
     tmp = chemin.with_suffix(".tmp")
     with open(tmp, "w", encoding="utf-8") as o:   # même forme que build_index.py
         o.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in index) + "\n]\n")
@@ -489,13 +546,16 @@ def main():
     avant = json.loads(sortie.read_text(encoding="utf-8")) if sortie.exists() else None
     tmp = sortie.with_suffix(".tmp")
     tmp.write_text(json.dumps(pub, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"); tmp.replace(sortie)
-    ecrire_index(index, sv, D / "index.json")
+    dl, motifs = champ_dl(services, sir, corr["operateurs"])
+    ecrire_index(index, sv, D / "index.json", dl)
     if a.conflits: print("conflits d'identité : %d SIRET, %d lignes → %s" % (*conflits(services, conf, ann, P, a.conflits), a.conflits))
     seuils = json.loads((D / "sources.json").read_text(encoding="utf-8"))["seuils"]["services_dn"]
     ech = collections.Counter(x[4] for x in pub["services"])
     sans = sum(1 for x in pub["services"] for d in x[7] if d[1] < 0)
     print(f"services_dn : {len(P)} démarches du périmètre, {len(pub['services'])} services, {sum(len(x[6]) for x in pub['services'])} lieux ; "
           f"sans lieu {sans} ({sans / max(1, len(P)) * 100:.1f} %) ; échelons {dict(ech)} ; {sortie.stat().st_size // 1024} Ko")
+    print(f"dl (département du lieu, sous-ensemble « local ») : {len(dl)} démarches ; {sum(motifs.values())} démarches dont le service n'est pas "
+          f"dans le département de dep : " + ", ".join(f"{m} {n}" for m, n in motifs.most_common()))
     for l in alertes(pub, avant, P, services, sir, seuils): print(l)
     orphelins = sorted(c for c in corr["operateurs"] if not any(est_operateur(x[5], {c}) for x in pub["services"]))
     print(f"opérateurs nationaux : {len(pub['operateurs_nationaux'])} services ({len(corr['operateurs'])} clés de operateurs_nationaux.json)")

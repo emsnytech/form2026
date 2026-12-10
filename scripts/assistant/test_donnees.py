@@ -5,6 +5,8 @@
     python3 scripts/assistant/test_donnees.py --ref <rév. git>       # comparées à une autre révision
     python3 scripts/assistant/test_donnees.py --avant <dossier>      # comparées aux fichiers d'un dossier (index.json…)
     python3 scripts/assistant/test_donnees.py --index <fichier>      # contrôler un autre index (rejeu, mutation)
+    python3 scripts/assistant/test_donnees.py --meme-index           # et I9 : index identique à --ref hors sv et dl
+                                                                     # (PR de données sans mise à jour, PR F)
 
 Règles vraies quelles que soient les données du jour, une phrase par ligne :
 - identifiants uniques et conformes à ^(?:DN|SP)-[A-Z]?\\d+$ ; aucune entrée sans titre ni lien (adresse de la fiche, nom court
@@ -14,6 +16,8 @@ Règles vraies quelles que soient les données du jour, une phrase par ligne :
 - variation du nombre total d'entrées entre deux mises à jour : seuils de sources.json (« variation_totale_index_pct »),
   asymétriques (décision de l'éditeur du 1er décembre 2026) : alerte à 2 % dans les deux sens, blocage à 5 % pour une baisse
   nette et à 10 % pour une hausse nette (comme les ajouts de compare_maj.py, qui borne séparément retraits et ajouts) ;
+- I9, sur demande (--meme-index) : l'index est identique à celui de la référence hors `sv` et `dl` (champs de
+  services_dn.py), pour une PR qui ne touche qu'au référentiel des services ;
 - France services (france_services.json) : lat, lon, code postal à 5 chiffres, code INSEE ; sinon alerte ;
 - cas témoins (donnees/assistant/cas_temoins.json) : champs clés de chaque cas, avec la raison du choix ;
 - extraits Services Publics+ (retours_spp.json, consigne du 3 décembre 2026) : aucun texte que le filtre de qualite.py
@@ -144,6 +148,8 @@ def main():
     ap.add_argument("--ref", default="origin/main"); ap.add_argument("--avant"); ap.add_argument("--index", default=str(D / "index.json"))
     ap.add_argument("--retours", default=str(D / "retours_spp.json")); ap.add_argument("--qualite", default=str(Path(__file__).with_name("qualite.py")))
     ap.add_argument("--revue", default=str(D / "retours_spp_revue.json"))
+    ap.add_argument("--meme-index", action="store_true", help="I9 : l'index, hors sv et dl, doit être identique à celui de --ref (PR de données "
+                    "sans mise à jour : services_dn.py ; jamais lors d'une mise à jour, où l'index change par nature)")
     a = ap.parse_args()
     ix = json.loads(Path(a.index).read_text(encoding="utf-8")); par_id = {r["id"]: r for r in ix}
     avant = lire_avant("index.json", a.avant, a.ref)
@@ -174,6 +180,12 @@ def main():
         n = "ÉCHEC" if abs(v) > bloc else "ALERTE" if abs(v) > seuils["alerte"] else "OK"
         dit(n, f"I7 variation du nombre total d'entrées : {len(avant)} → {len(ix)} ({v:+.2f} % ; alerte au-delà de {seuils['alerte']} % dans les deux sens, "
                f"blocage au-delà de {seuils['blocage_baisse']} % en baisse et de {seuils['blocage_hausse']} % en hausse)")
+
+    if a.meme_index:
+        sans = lambda l: [{k: v for k, v in r.items() if k not in ("sv", "dl")} for r in l]
+        diff = [] if avant is None else [r["id"] for r, q in zip(sans(ix), sans(avant)) if r != q]
+        verifie(f"I9 index identique à {a.ref} hors sv et dl ({sum('dl' in r for r in ix)} démarches avec dl, {sum('sv' in r for r in ix)} avec sv)",
+                avant is not None and len(ix) == len(avant) and not diff, f"{len(diff)} entrées différentes : " + ", ".join(diff[:8]) if avant else "référence illisible")
 
     # ---------- France services (france_services.json, ANCT) : point, code postal et commune de chaque structure (classement
     # par code postal saisi, carte). Un manque est une alerte : la structure reste dans la liste, sans carte ni tri par code.
