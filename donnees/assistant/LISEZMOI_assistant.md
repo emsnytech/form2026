@@ -10,7 +10,7 @@ Données de la page `trouver-sa-demarche.html`. Production de l'auteur à partir
 - `types_guichets.json` : la table de correspondance de l'encadré « Où aller » (voir plus bas).
 - `communes.json` : les communes (nom normalisé, nom, code INSEE, département, population), produit par `scripts/assistant/communes.py` depuis l'API Géo, pour reconnaître un lieu dans la question.
 - `france_services.json` : les structures labellisées France services, avec leurs horaires, téléphones et courriels (voir plus bas).
-- `services_dn.json` : le référentiel des services de Démarche Numérique, pour la carte des démarches par département (`scripts/assistant/services_dn.py`, voir « Services et lieux » plus bas). Chaque démarche locale ouverte de l'index y renvoie par son champ `sv` (rang du service).
+- `services_dn.json` : le référentiel des services de Démarche Numérique, pour la carte des démarches par département (`scripts/assistant/services_dn.py`, voir « Services et lieux » plus bas). Chaque démarche locale ouverte de l'index y renvoie par son champ `sv` (rang du service). Certaines ont aussi un champ `dl`, le département de leur lieu (voir « Département du lieu (`dl`) » plus bas).
 - `annuaire_siret.json` : extrait de l'Annuaire de l'administration (DILA) pour ce référentiel : fiches des SIRET employés par les démarches, et point des fiches de chaque famille d'organisme, sans contact (`scripts/assistant/annuaire_siret.py`, mensuel).
 - `services_corrections.json` : corrections éditoriales de l'identité d'un service, liste plafonnée relue par l'éditeur.
 - `exemples.json` : les sept réponses préparées, chacune avec ses recherches et ses références (`DN-…`, `SP-…`). Leur texte a été vérifié contre l'index ; il ne se réécrit pas lors d'une mise à jour.
@@ -42,6 +42,16 @@ Chaque démarche en ligne porte un champ `po`, sa portée :
 - `inc` : démarche locale dont le département est inconnu. Elle est proposée pour tout département, après les démarches `nat` et `dep` retenues, sans encadré « Où aller » et avec la mention « Démarche locale : vérifiez qu'elle concerne votre commune. »
 
 `build_index.py` affiche à chaque construction le nombre de démarches de chaque portée et celui des départements déduits, par forme ; `--rapport <fichier>` écrit leur détail, avec les cas où organisme et titre divergent.
+
+**Département du lieu (`dl`, PR F, 10 décembre 2026).** `dep` reste le département retenu par `build_index.py`. Il vient le plus souvent de `service.departement` du descriptif, c'est-à-dire de l'établissement du SIRET : 75 pour une démarche portée par le SIRET d'un ministère. Sur un sous-ensemble sûr, `services_dn.py` écrit aussi `dl`, le département du lieu du service (code postal ou point de l'adresse publiée), **seulement quand il diffère de `dep`**.
+- Le sous-ensemble « local » (rapport de la PR D, `rapport_dep.md`) :
+  - le service est identifié par un SIRET (de confiance, ou par une correction éditoriale) ;
+  - son lieu a un point propre : le contact publié par la démarche, ou la même adresse ;
+  - ni le titre ni, à défaut, l'intitulé ne nomment le département de `dep` sans nommer celui du lieu. Dans « 94-Demande de permis de stationnement », traitée à Paris, `dep` dit le public ;
+  - ce n'est ni un service régional (famille ou échelon), ni un service de plusieurs départements, ni un service national, ni un opérateur national (`operateurs_nationaux.json`).
+- La règle est dans `champ_dl` de `services_dn.py`, et contrôlée par SV14 de `test_services.py`.
+- `po` (la portée) ne change pas : `dl` ne dit que le lieu d'une démarche déjà locale (`po = dep`).
+- **Le moteur ne lit pas `dl`** (décembre 2026) : la lecture « `dl` d'abord » est la PR G. Retirer `dl` de l'index ramène exactement à l'état précédent.
 
 ## Services et lieux (carte des démarches par département, décembre 2026)
 

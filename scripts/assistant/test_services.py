@@ -23,7 +23,11 @@ Règles (consigne « carte des démarches par département », phase 2, et § 7 
   rendus à la préfecture ou à la DDT ; les Archives départementales restent au Conseil départemental ;
 - SV12 codes postaux dont les trois premiers chiffres ne sont pas le département (relecture de la PR B) : Saint-Martin
   (97150) dans le 978, Saint-Barthélemy (97133) dans le 977, codes CEDEX de La Réunion (977xx, 978xx) dans le 974 ;
-- SV10 services_corrections.json : sous son plafond, chaque correction a sa remarque, sa décision et une identité complète.
+- SV10 services_corrections.json : sous son plafond, chaque correction a sa remarque, sa décision et une identité complète ;
+- SV14 champ `dl` (département du lieu, PR F) : seulement quand il diffère de `dep` ; égal au département du service
+  (services_dn.json) ; jamais sur un service régional, de plusieurs départements ou national, ni sur un opérateur national
+  (operateurs_nationaux.json, s'il existe) ; jamais sur une démarche dont le titre nomme le département de `dep` sans
+  nommer celui du lieu.
 
 Sortie : « OK » ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. Lancé en CI (controle-fiches.yml) et par maj.py.
 """
@@ -151,6 +155,30 @@ def controles(pub, sv, perim, adresses, ann, corr, taille=None, taille_sv=None, 
     dit(len(l) + len(nm) <= corr["plafond"] and not bad, f"SV10 services_corrections.json : {len(l)} corrections et {len(nm)} nom(s) (plafond {corr['plafond']}), chacun complet", ", ".join(bad))
 
 
+def controle_dl(pub, lignes, ops):
+    """lignes : (id, dep, titre, dl, rang du service) des démarches du périmètre."""
+    sx = pub["services"]; F = pub["familles"]; err = {"égal à dep": [], "autre que le lieu": [], "service régional ou national": [], "opérateur": [], "titre": []}
+    regionales = {"service régional de l'État", "rectorat ou académie", "préfecture (région)", "collectivité : Région / collectivité unique"}
+    for i, dep, titre, dl, k in lignes:
+        if not dl: continue
+        x = sx[k] if k is not None else None
+        if dl == dep: err["égal à dep"].append(i)
+        if x is None or dl != x[0]: err["autre que le lieu"].append(i)
+        if x is not None and (x[4] in ("reg", "multi", "nat") or F[x[3]] in regionales): err["service régional ou national"].append(i)
+        if x is not None and x[5] and (x[5] in ops or x[5][:9] in ops): err["opérateur"].append(i)
+        t = " " + S.nrm(titre) + " "
+        nomme = lambda d: S.DEPMOD._dans(titre, titre=True)[0] == d or (d in S.DEPMOD.DEPARTEMENTS and " " + S.nrm(S.DEPMOD.DEPARTEMENTS[d]) + " " in t)
+        if dep and nomme(dep) and not nomme(dl): err["titre"].append(i)
+    n = sum(1 for l in lignes if l[3])
+    dit(not any(err.values()), f"SV14 champ dl ({n} démarches) : seulement s'il diffère de dep, égal au département du lieu, jamais sur un service régional ou national, "
+        "un opérateur national, ni un titre qui nomme le département de dep", " ; ".join(f"{k} : {', '.join(v[:4])}" for k, v in err.items() if v))
+
+
+def ops_cles(dos):
+    f = dos / "operateurs_nationaux.json" if (dos / "operateurs_nationaux.json").exists() else D / "operateurs_nationaux.json"
+    return {o["cle"] for o in json.loads(f.read_text(encoding="utf-8"))["operateurs"]} if f.exists() else set()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dossier", default=str(D)); ap.add_argument("--jeu", action="store_true")
@@ -175,6 +203,9 @@ def main():
         ou = {r["id"]: x for x in sans for r in x["rows"]}
         attendu = {"DN-44173": None, "DN-134291": "22450001700013", "DN-127084": "17450430800076", "DN-36513": "13001100000010", "DN-25894": "13001100000010"}
         err = [f"{i} : {ou[i]['siret']} au lieu de {s}" for i, s in attendu.items() if i in ou and ou[i]["siret"] != s]
+        dl, _ = X.champ_dl(services, sir, ops_cles(dos))
+        rang = {r["id"]: k for k, x in enumerate(services) for r in x["rows"]}
+        controle_dl(pub, [(r["id"], r["dep"] or "", r["titre"], dl.get(r["id"]), rang.get(r["id"])) for r in P], ops_cles(dos))
         dit(not err, "SV8b sans correction, la règle seule (deux signaux sur trois contre le SIRET) rend l'intitulé au SGAR et garde le SIRET des trois autres",
             " ; ".join(err))
     else:
@@ -189,6 +220,7 @@ def main():
         taille_sv = sum(len(m.group(0)) for m in re.finditer(r',"sv":\d+', ix_brut))
         print(f"services_dn.json du {pub['date']} : {len(pub['services'])} services, {sum(len(x[6]) for x in pub['services'])} lieux")
         controles(pub, sv, perim, adresses, ann, corr, len(brut.encode("utf-8")), taille_sv, brut)
+        controle_dl(pub, [(r["id"], r.get("dep") or "", r.get("t") or "", r.get("dl"), r.get("sv")) for r in ix if r.get("k") == "dn"], ops_cles(dos))
     print(f"\nServices : {compte['OK']} règle(s) passée(s), {compte['ÉCHEC']} échec(s).")
     sys.exit(1 if compte["ÉCHEC"] else 0)
 

@@ -397,18 +397,37 @@ with tempfile.TemporaryDirectory() as tmp:
         vu = avant in SVDN and any(l.startswith("ÉCHEC") and l[8:].startswith(regle) for l in out.splitlines())
         print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi})")
         rates += not vu; CAS.append(None)
-SVF = {f: (D / f).read_text(encoding="utf-8") for f in ("services_dn.json", "index.json", "services_corrections.json")}
+SVF = {f: (D / f).read_text(encoding="utf-8") for f in ("services_dn.json", "index.json", "services_corrections.json", "operateurs_nationaux.json") if (D / f).exists()}
 def sv_tel(f):   # numéro construit ici, pour qu'aucun ne figure en clair dans ce script (retirer_contacts.py --check)
     x = json.loads(f["services_dn.json"]); x["services"][0][1] += " 0" + "2 38" + " 00" * 3; f["services_dn.json"] = json.dumps(x, ensure_ascii=False)
 def sv_perdu(f): f["index.json"] = f["index.json"].replace(',"sv":0}', "}", 1).replace(',"sv":0,', ",", 1)
 def sv_sans_corr(f): x = json.loads(f["services_corrections.json"]); x["corrections"] = []; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
 def sv_sans_ddt95(f): x = json.loads(f["services_corrections.json"]); x["corrections"] = [c for c in x["corrections"] if c["intitule"] != "DDT95"]; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
 def sv_corr_vide(f): x = json.loads(f["services_corrections.json"]); x["corrections"][0]["remarque"] = ""; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
+# SV14 (champ dl, PR F) : index faussé, une règle par cas faux
+def _ix(f, g): x = json.loads(f["index.json"]); g(x); f["index.json"] = json.dumps(x, ensure_ascii=False)
+def _premier_dl(x): return next(r for r in x if r.get("dl"))
+def dl_egal(f): _ix(f, lambda x: _premier_dl(x).update(dl=_premier_dl(x)["dep"]))
+def dl_valeur(f): _ix(f, lambda x: _premier_dl(x).update(dl="2A" if _premier_dl(x)["dl"] != "2A" else "2B"))
+def dl_regional(f):   # DREETS Auvergne-Rhône-Alpes (conseiller du salarié) : dep 69, lieu dans le Cantal
+    _ix(f, lambda x: next(r for r in x if r["id"] == "DN-42959").update(dl="15"))
+def dl_titre(f):      # « 94-Demande de permis de stationnement » (DRIEAT, bureau à Paris)
+    _ix(f, lambda x: next(r for r in x if r["id"] == "DN-66700").update(dl="75"))
+def dl_operateur(f):  # Health Data Hub déclaré opérateur national, son dl laissé dans l'index
+    x = json.loads(f.get("operateurs_nationaux.json") or '{"plafond": 60, "operateurs": []}')
+    x["operateurs"] = [o for o in x["operateurs"] if o.get("cle") != "90772288800019"] + [{"cle": "90772288800019", "nom": "Health Data Hub", "remarque": "cas faux", "decide": "cas faux"}]
+    f["operateurs_nationaux.json"] = json.dumps(x, ensure_ascii=False)
+    _ix(f, lambda ix: next(r for r in ix if r.get("sv") is not None and json.loads(f["services_dn.json"])["services"][r["sv"]][5] == "90772288800019").update(dl="75"))
 MUT_SVD = [("SV9", "téléphone dans services_dn.json (aucune exception de retirer_contacts.py)", sv_tel, []),
            ("SV1", "démarche du périmètre sans sv", sv_perdu, []),
            ("SV8", "corrections éditoriales retirées (« Préfectures » des taxis rendues à la DDT)", sv_sans_corr, ["--jeu"]),
            ("SV10", "correction sans remarque", sv_corr_vide, []),
-           ("SV11", "correction DDT95 retirée (louveterie rendue au Conseil départemental du Val-d'Oise)", sv_sans_ddt95, ["--jeu"])]
+           ("SV11", "correction DDT95 retirée (louveterie rendue au Conseil départemental du Val-d'Oise)", sv_sans_ddt95, ["--jeu"]),
+           ("SV14", "dl égal à dep", dl_egal, []),
+           ("SV14", "dl autre que le département du lieu", dl_valeur, []),
+           ("SV14", "dl sur un service régional (DREETS Auvergne-Rhône-Alpes, Cantal)", dl_regional, []),
+           ("SV14", "dl sur un titre qui nomme le département de dep (« 94-Demande de permis de stationnement »)", dl_titre, []),
+           ("SV14", "dl sur un opérateur national (Health Data Hub)", dl_operateur, [])]
 with tempfile.TemporaryDirectory() as tmp:
     for regle, quoi, muter, opt in MUT_SVD:
         f = dict(SVF); muter(f)
