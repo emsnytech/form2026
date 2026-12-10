@@ -33,6 +33,16 @@
    "decide": "relecture de la PR A (#146), 9 décembre 2026 (contrôle des 119 lignes)"
   },
   {
+   "siret": "17100001100014",
+   "intitule": "Département du Lot",
+   "identite": {
+    "siret": "22460001500511",
+    "famille": "collectivité : Département"
+   },
+   "remarque": "Lot, 3 démarches de 2018 (subventions, autorisation d'urbanisme, financement européen) : intitulé « Département du Lot », service « Préfecture de l'Aube » ; le SIRET est celui de la préfecture de l'Aube (Annuaire). Le nom affiché était juste, l'identité non : rattachées au Département du Lot (SIREN 224600015, siège 22460001500511 à Cahors, Sirene).",
+   "decide": "consigne « carte des démarches par département, la suite », C3 (10 décembre 2026)"
+  },
+  {
    "siret": "13001100000010",
    "intitule": "Préfectures",
    "identite": {

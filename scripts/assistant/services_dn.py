@@ -12,7 +12,9 @@ Entrées (aucun appel réseau) :
   - donnees/assistant/annuaire_siret.json : fiches de l'Annuaire de l'administration par SIRET, points des familles ;
   - donnees/assistant/organismes_sirene.json : nature juridique (SIREN), état et point de l'établissement (SIRET),
     relevés hors de la chaîne hebdomadaire (organismes_sirene.py --stock) ;
-  - donnees/assistant/services_corrections.json : corrections éditoriales d'identité (liste plafonnée, relue).
+  - donnees/assistant/services_corrections.json : corrections éditoriales d'identité (liste plafonnée, relue) ;
+  - donnees/assistant/operateurs_nationaux.json : opérateurs nationaux dont le siège est dans un département (liste
+    éditoriale plafonnée, PR C) : rangs des services correspondants dans « operateurs_nationaux » de services_dn.json.
 
 Règles (décisions D1' à D12 de la consigne de phase 2) :
   - SIRET de confiance : l'Annuaire lui donne une seule famille et aucune fiche d'administration centrale, OU sa famille
@@ -297,7 +299,20 @@ def adresse_lieu(l, lieu):
     return c.most_common(1)[0][0] if c else ""
 
 
-def publier(services, P, date_ref, sirene=None):
+def operateurs(data):
+    """Clés (SIRET ou SIREN) de operateurs_nationaux.json, après contrôle du plafond et de la forme."""
+    l = data["operateurs"]
+    if len(l) > data["plafond"]: sys.exit(f"operateurs_nationaux.json : {len(l)} opérateurs, plafond {data['plafond']}")
+    bad = [o.get("cle") for o in l if not re.fullmatch(r"\d{9}|\d{14}", o.get("cle") or "")]
+    if bad: sys.exit(f"operateurs_nationaux.json : clé ni SIRET ni SIREN : {bad}")
+    return {o["cle"] for o in l}
+
+
+def est_operateur(siret, cles):
+    return bool(siret) and (siret in cles or siret[:9] in cles)
+
+
+def publier(services, P, date_ref, sirene=None, ops=None):
     sys.path.insert(0, str(RACINE / "scripts")); from retirer_contacts import masquer_donnees
     fams = sorted({x["fam"] for x in services}); ss = (sirene or {}).get("siret", {})
     out_s, sv = [], {}
@@ -317,7 +332,9 @@ def publier(services, P, date_ref, sirene=None):
         out_s.append([x["dep"], masquer_donnees(x["nom"]), 1 if x["src_nom"] == "Annuaire" else 0, fams.index(x["fam"]), x["ech"], x["siret"] or "", L, dem])
     return {"objet": "Référentiel des services de Démarche Numérique pour la carte des démarches par département (scripts/assistant/services_dn.py). "
                      "Un service = une identité (SIRET de confiance, sinon intitulé) dans le département du lieu ; ses lieux sont les marqueurs de la carte. "
-                     "Le département est celui du code postal ou du point, jamais service.departement de Démarche Numérique (département de l'établissement du SIRET).",
+                     "Le département est celui du code postal ou du point, jamais service.departement de Démarche Numérique (département de l'établissement du SIRET). "
+                     "« operateurs_nationaux » : rangs des services dont le SIRET est dans operateurs_nationaux.json (liste éditoriale) ; la page les range "
+                     "avec les organismes nationaux, hors de la carte.",
             "date": date_ref,
             "sources": "index.json et slim du descriptif (Démarche Numérique, data.gouv.fr) ; contact publié par chaque démarche (contacts_dn) ; "
                        "Annuaire de l'administration (DILA, licence ouverte) ; Sirene (INSEE, nature juridique, état et point de l'établissement)",
@@ -328,6 +345,7 @@ def publier(services, P, date_ref, sirene=None):
                          "etab": "établissement", "ind": "indéterminé"},
             "familles": fams, "perimetres": PM_CODES,
             "siret_fermes": sorted({x["siret"] for x in services if x["siret"] and (ss.get(x["siret"]) or ["A"])[0] == "F"}),
+            "operateurs_nationaux": [i for i, x in enumerate(out_s) if est_operateur(x[5], ops or set())],
             "services": out_s}, sv
 
 
@@ -375,19 +393,13 @@ def champ_dl(services, sirene=None, ops=None):
     se = (sirene or {}).get("siren", {}); ops = ops or set(); out, motifs = {}, collections.Counter()
     for x in services:
         src = {lieu: collections.Counter(r["src"] for r in x["rows"] if r["lieu"] == lieu).most_common(1)[0][0] for lieu in x["lieux"]}
-        op = bool(x["siret"]) and (x["siret"] in ops or x["siret"][:9] in ops)
+        op = est_operateur(x["siret"], ops)
         for r in x["rows"]:
             if (r["dep"] or "") == x["dep"]: continue
             d, m = dl_motif(r, x, src.get(r["lieu"]), se.get((r["siret"] or "")[:9]), op)
             motifs[m] += 1
             if d: out[r["id"]] = d
     return out, motifs
-
-
-def operateurs_cles():
-    """Clés de operateurs_nationaux.json (liste éditoriale de la PR C) ; aucune tant que le fichier n'existe pas."""
-    f = D / "operateurs_nationaux.json"
-    return {o["cle"] for o in json.loads(f.read_text(encoding="utf-8"))["operateurs"]} if f.exists() else set()
 
 
 def ecrire_index(index, sv, chemin, dl=None):
@@ -461,6 +473,7 @@ def charger(carto, slim_chemin=None):
     ann = Annuaire(json.loads((D / "annuaire_siret.json").read_text(encoding="utf-8")))
     sir = json.loads((D / "organismes_sirene.json").read_text(encoding="utf-8")).get("services", {})
     corr = corrections(json.loads((D / "services_corrections.json").read_text(encoding="utf-8")))
+    corr["operateurs"] = operateurs(json.loads((D / "operateurs_nationaux.json").read_text(encoding="utf-8")))
     return meta, index, rows, ann, sir, corr
 
 
@@ -516,12 +529,12 @@ def main():
     if a.jeu_test: return jeu_test(rows, meta, a.jeu_test)
     services, conf = construire(rows, ann, sir, corr)
     P = [r for r in rows if r["perim"]]
-    pub, sv = publier(services, P, meta["date_export"], sir)
+    pub, sv = publier(services, P, meta["date_export"], sir, corr["operateurs"])
     sortie = D / "services_dn.json"
     avant = json.loads(sortie.read_text(encoding="utf-8")) if sortie.exists() else None
     tmp = sortie.with_suffix(".tmp")
     tmp.write_text(json.dumps(pub, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"); tmp.replace(sortie)
-    dl, motifs = champ_dl(services, sir, operateurs_cles())
+    dl, motifs = champ_dl(services, sir, corr["operateurs"])
     ecrire_index(index, sv, D / "index.json", dl)
     if a.conflits: print("conflits d'identité : %d SIRET, %d lignes → %s" % (*conflits(services, conf, ann, P, a.conflits), a.conflits))
     seuils = json.loads((D / "sources.json").read_text(encoding="utf-8"))["seuils"]["services_dn"]
@@ -532,6 +545,9 @@ def main():
     print(f"dl (département du lieu, sous-ensemble « local ») : {len(dl)} démarches ; {sum(motifs.values())} démarches dont le service n'est pas "
           f"dans le département de dep : " + ", ".join(f"{m} {n}" for m, n in motifs.most_common()))
     for l in alertes(pub, avant, P, services, sir, seuils): print(l)
+    orphelins = sorted(c for c in corr["operateurs"] if not any(est_operateur(x[5], {c}) for x in pub["services"]))
+    print(f"opérateurs nationaux : {len(pub['operateurs_nationaux'])} services ({len(corr['operateurs'])} clés de operateurs_nationaux.json)")
+    if orphelins: print(f"ALERTE : {len(orphelins)} clé(s) de operateurs_nationaux.json ne désignent aucun service : {', '.join(orphelins)}")
 
 
 if __name__ == "__main__":

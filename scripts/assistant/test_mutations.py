@@ -418,11 +418,15 @@ def dl_operateur(f):  # Health Data Hub déclaré opérateur national, son dl la
     x["operateurs"] = [o for o in x["operateurs"] if o.get("cle") != "90772288800019"] + [{"cle": "90772288800019", "nom": "Health Data Hub", "remarque": "cas faux", "decide": "cas faux"}]
     f["operateurs_nationaux.json"] = json.dumps(x, ensure_ascii=False)
     _ix(f, lambda ix: next(r for r in ix if r.get("sv") is not None and json.loads(f["services_dn.json"])["services"][r["sv"]][5] == "90772288800019").update(dl="75"))
+def op_vide(f): x = json.loads(f["operateurs_nationaux.json"]); x["operateurs"] = []; f["operateurs_nationaux.json"] = json.dumps(x, ensure_ascii=False)
+def op_inexistant(f): x = json.loads(f["operateurs_nationaux.json"]); x["operateurs"][0]["cle"] = "9" * 14; f["operateurs_nationaux.json"] = json.dumps(x, ensure_ascii=False)
 MUT_SVD = [("SV9", "téléphone dans services_dn.json (aucune exception de retirer_contacts.py)", sv_tel, []),
            ("SV1", "démarche du périmètre sans sv", sv_perdu, []),
            ("SV8", "corrections éditoriales retirées (« Préfectures » des taxis rendues à la DDT)", sv_sans_corr, ["--jeu"]),
            ("SV10", "correction sans remarque", sv_corr_vide, []),
            ("SV11", "correction DDT95 retirée (louveterie rendue au Conseil départemental du Val-d'Oise)", sv_sans_ddt95, ["--jeu"]),
+           ("SV13", "liste des opérateurs nationaux vide", op_vide, []),
+           ("SV13", "opérateur national au SIRET inexistant", op_inexistant, []),
            ("SV14", "dl égal à dep", dl_egal, []),
            ("SV14", "dl autre que le département du lieu", dl_valeur, []),
            ("SV14", "dl sur un service régional (DREETS Auvergne-Rhône-Alpes, Cantal)", dl_regional, []),
