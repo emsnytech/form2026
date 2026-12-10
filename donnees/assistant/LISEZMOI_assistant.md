@@ -50,7 +50,7 @@ Chaque démarche en ligne porte un champ `po`, sa portée :
   - ni le titre ni, à défaut, l'intitulé ne nomment le département de `dep` sans nommer celui du lieu. Dans « 94-Demande de permis de stationnement », traitée à Paris, `dep` dit le public ;
   - ce n'est ni un service régional (famille ou échelon), ni un service de plusieurs départements, ni un service national, ni un opérateur national (`operateurs_nationaux.json`).
 - La règle est dans `champ_dl` de `services_dn.py`, et contrôlée par SV14 de `test_services.py`.
-- `po` (la portée) ne change pas : `dl` ne dit que le lieu d'une démarche déjà locale (`po = dep`).
+- `po` (la portée) ne change pas : `dl` ne dit que le lieu d'une démarche déjà locale (`po = dep`). Une démarche de portée inconnue entrée dans le référentiel par une correction `portee_inconnue` (ENSM de Prémanon) n'a pas de `dl`.
 - **Le moteur ne lit pas `dl`** (décembre 2026) : la lecture « `dl` d'abord » est la PR G. Retirer `dl` de l'index ramène exactement à l'état précédent.
 
 ## Services et lieux (carte des démarches par département, décembre 2026)
@@ -73,6 +73,7 @@ Contrôles : `scripts/assistant/test_services.py` (données publiées, et recalc
   - On écarte d'abord ceux qui nomment un autre département.
   - Pour un service identifié par son SIRET, on écarte ensuite ceux dont la famille contredit la sienne.
   - Ce qui reste faux se corrige dans `services_corrections.json`, liste « noms » : (SIRET, département du lieu) → nom, comptée dans le plafond.
+- **Démarches sans SIRET et de portée inconnue** (`po = inc`) : une correction de `services_corrections.json` marquée `portee_inconnue` les fait entrer dans le référentiel des services, rattachées à l'identité qu'elle donne. C'est la seule correction admise avec un SIRET vide. Ni `dep` ni `po` ne changent : l'index ne gagne que leur `sv`. Exemple : l'ENSM de Prémanon (Jura), 5 démarches de formation, contrôlées par SV15 de `test_services.py`.
 
 **Lu par la page** (« Parcourir les démarches de mon département », PR B) : la page charge `services_dn.json` à la première ouverture de « Parcourir », jamais avant. La liste regroupe par service, puis lieu, puis démarche. Elle ne montre que les démarches encore présentes dans l'index (après `limites_dn.json`). Les démarches de portée non déterminée (`po = inc`), hors du référentiel, sont listées à part. La carte de France (page FORM seulement) lit `donnees/fiches-ministeres/methode/fiche/carte_departements.json` (`projeter_carte.py`). La carte du département lit les lieux de `services_dn.json`, et les contacts dans `contacts_dn/` à la demande, sans les recopier. La version avec assistant charge `services_dn.json` (liste) mais aucune carte. Adresses : `#parcourir`, `#parcourir-45`, `#carte`, `#carte-45`. Test : `scripts/assistant/test_carte_departements.py` (Playwright, job « carte » de la CI).
 

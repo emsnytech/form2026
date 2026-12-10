@@ -24,13 +24,16 @@ Règles (consigne « carte des démarches par département », phase 2, et § 7 
 - SV12 codes postaux dont les trois premiers chiffres ne sont pas le département (relecture de la PR B) : Saint-Martin
   (97150) dans le 978, Saint-Barthélemy (97133) dans le 977, codes CEDEX de La Réunion (977xx, 978xx) dans le 974 ;
 - SV10 services_corrections.json : sous son plafond, chaque correction a sa remarque, sa décision et une identité complète ;
-- SV14 champ `dl` (département du lieu, PR F) : seulement quand il diffère de `dep` ; égal au département du service
+- SV14 champ `dl` (département du lieu, PR F) : seulement sur une démarche de portée « dep », quand il diffère de `dep` ; égal au département du service
   (services_dn.json) ; jamais sur un service régional, de plusieurs départements ou national, ni sur un opérateur national
   (operateurs_nationaux.json, s'il existe) ; jamais sur une démarche dont le titre nomme le département de `dep` sans
   nommer celui du lieu ;
+- SV15 ENSM de Prémanon (PR C2) : les cinq démarches de formation sans SIRET (portée inconnue) sont dans le Jura, au service
+  du SIRET 19740068200021, avec le « Service accueil » (DN-129003) ; l'établissement de Chamonix reste un autre service ;
 - SV13 operateurs_nationaux.json (PR C) : non vide, sous son plafond, chaque entrée complète (clé SIRET ou SIREN, nom, remarque,
   décision) et désigne au moins un service ; « operateurs_nationaux » de services_dn.json est exactement l'ensemble des
-  services dont le SIRET est dans la liste (données publiées seulement : le jeu du Loiret n'a pas d'opérateur national).
+  services dont le SIRET est dans la liste (données publiées seulement : le jeu du Loiret n'a pas d'opérateur national) ;
+  chaque opérateur arbitré (OPERATEURS_ARBITRES : PR C et C2) a sa clé et un service marqué.
 
 Sortie : « OK » ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. Lancé en CI (controle-fiches.yml) et par maj.py.
 """
@@ -91,6 +94,13 @@ PREF_DDT = {129287: ("préfecture", None, "22240001200019", "Dordogne, « Bureau
 # (97150) → 978 ; codes CEDEX de La Réunion (97702, 97743, 97822) → 974. Attentes écrites ici, jamais tirées de services.py.
 TERRITOIRES = {135041: "978", 45502: "978", 161007: "978", 148226: "974", 97636: "974", 55348: "974", 132130: "974"}
 CP_ATTENDUS = {"97150": "978", "97133": "977", "97702": "974", "97743": "974", "97822": "974", "97110": "971", "97500": "975", "98713": "987"}
+# Opérateurs nationaux arbitrés par l'éditeur : PR C (trois cas connus) et PR C2 (sept ajouts, FranceAgriMer en deux SIRET)
+OPERATEURS_ARBITRES = {"90772288800019": "Health Data Hub", "18751275100020": "Agence du Numérique en Santé", "19753471200017": "Cnam-Intec",
+                       "13000636400686": "FranceAgriMer", "13000636400181": "FranceAgriMer (Corse)", "18009004500014": "Caisse nationale militaire de sécurité sociale",
+                       "18000701500019": "Office national des combattants et victimes de guerre", "18006103800014": "Institut national de sécurité routière",
+                       "18000608200077": "Agence pour l'enseignement français à l'étranger", "13002512500027": "Centre national de ressources et de résilience",
+                       "19753463900020": "Institut national du service public"}
+ENSM = {"siret": "19740068200021", "dep": "39", "formation": (50316, 37905, 55693, 44733, 55718), "accueil": 129003, "chamonix": "19740068200013"}
 ARCHIVES = {136109: "22340001100076", 139098: "22660001300016", 138856: "22950127500015", 136954: "22540001900785"}
 
 
@@ -151,19 +161,31 @@ def controles(pub, sv, perim, adresses, ann, corr, taille=None, taille_sv=None, 
     contact = [m.group(0) for m in ADRESSE.finditer(brut) if not AUTORISE.search(m.group(0))] + [m.group(0) for m in TELEPHONE.finditer(brut) if not _fictif(m.group(0))]
     dit(not contact, "SV9 aucune adresse électronique ni aucun numéro de téléphone dans services_dn.json", f"{len(contact)} donnée(s) de contact")
     l = corr["corrections"]
-    bad = [c.get("intitule", "?") for c in l if not (c.get("remarque") and c.get("decide") and c.get("siret") and c.get("intitule")
+    bad = [c.get("intitule", "?") for c in l if not (c.get("remarque") and c.get("decide") and (c.get("siret") or (c.get("siret") == "" and c.get("portee_inconnue"))) and c.get("intitule")
                                                      and (c["identite"].get("siret") or c["identite"].get("intitule")) and c["identite"].get("famille"))]
     nm = corr.get("noms", [])
     bad += [c.get("nom", "?") for c in nm if not (c.get("remarque") and c.get("decide") and c.get("siret") and c.get("departement") and c.get("nom"))]
-    dit(len(l) + len(nm) <= corr["plafond"] and not bad, f"SV10 services_corrections.json : {len(l)} corrections et {len(nm)} nom(s) (plafond {corr['plafond']}), chacun complet", ", ".join(bad))
+    dit(len(l) + len(nm) <= corr["plafond"] and not bad, f"SV10 services_corrections.json : {len(l)} corrections et {len(nm)} nom(s) (plafond {corr['plafond']}), chacun complet ; "
+        f"SIRET vide seulement avec « portee_inconnue » ({sum(1 for c in l if c.get('siret') == '')})", ", ".join(bad))
+    # SV15 : ENSM de Prémanon
+    err = []
+    vus = [n for n in ENSM["formation"] if "DN-%d" % n in perim]
+    k = {svc(n) for n in vus + [ENSM["accueil"]] if "DN-%d" % n in perim}
+    if len(vus) != len(ENSM["formation"]): err.append(f"{len(vus)} démarches de formation sur {len(ENSM['formation'])} dans le référentiel")
+    if len(k) != 1 or None in k: err.append(f"{len(k)} services pour la formation et l'accueil")
+    elif sx[next(iter(k))][5] != ENSM["siret"] or sx[next(iter(k))][0] != ENSM["dep"]: err.append(f"service {sx[next(iter(k))][5]} ({sx[next(iter(k))][0]})")
+    elif any(x[5] == ENSM["chamonix"] for x in [sx[next(iter(k))]]): err.append("réuni avec Chamonix")
+    if "DN-%d" % ENSM["accueil"] in perim:
+        dit(not err, f"SV15 ENSM de Prémanon : {len(vus)} démarches de formation sans SIRET et le « Service accueil » au service {ENSM['siret']} du Jura", " ; ".join(err))
 
 
 def controle_dl(pub, lignes, ops):
-    """lignes : (id, dep, titre, dl, rang du service) des démarches du périmètre."""
-    sx = pub["services"]; F = pub["familles"]; err = {"égal à dep": [], "autre que le lieu": [], "service régional ou national": [], "opérateur": [], "titre": []}
+    """lignes : (id, dep, titre, dl, rang du service, portée) des démarches du périmètre."""
+    sx = pub["services"]; F = pub["familles"]; err = {"portée autre que dep": [], "égal à dep": [], "autre que le lieu": [], "service régional ou national": [], "opérateur": [], "titre": []}
     regionales = {"service régional de l'État", "rectorat ou académie", "préfecture (région)", "collectivité : Région / collectivité unique"}
-    for i, dep, titre, dl, k in lignes:
+    for i, dep, titre, dl, k, po in lignes:
         if not dl: continue
+        if po != "dep": err["portée autre que dep"].append(i)
         x = sx[k] if k is not None else None
         if dl == dep: err["égal à dep"].append(i)
         if x is None or dl != x[0]: err["autre que le lieu"].append(i)
@@ -173,7 +195,7 @@ def controle_dl(pub, lignes, ops):
         nomme = lambda d: S.DEPMOD._dans(titre, titre=True)[0] == d or (d in S.DEPMOD.DEPARTEMENTS and " " + S.nrm(S.DEPMOD.DEPARTEMENTS[d]) + " " in t)
         if dep and nomme(dep) and not nomme(dl): err["titre"].append(i)
     n = sum(1 for l in lignes if l[3])
-    dit(not any(err.values()), f"SV14 champ dl ({n} démarches) : seulement s'il diffère de dep, égal au département du lieu, jamais sur un service régional ou national, "
+    dit(not any(err.values()), f"SV14 champ dl ({n} démarches) : seulement sur une démarche de portée dep, s'il diffère de dep, égal au département du lieu, jamais sur un service régional ou national, "
         "un opérateur national, ni un titre qui nomme le département de dep", " ; ".join(f"{k} : {', '.join(v[:4])}" for k, v in err.items() if v))
 
 
@@ -186,9 +208,11 @@ def operateurs(pub, ops):
     sx = pub["services"]; de = lambda c: {i for i, x in enumerate(sx) if x[5] and (x[5] == c or x[5][:9] == c)}
     bad += [f"{o['cle']} ne désigne aucun service" for o in l if o.get("cle") and not de(o["cle"])]
     attendu = set().union(*[de(o.get("cle") or "") for o in l]) if l else set()
+    cles = {o.get("cle") for o in l}; marques = set(pub.get("operateurs_nationaux", []))
+    bad += [f"{n} ({c}) : {'clé absente' if c not in cles else 'aucun service marqué'}" for c, n in OPERATEURS_ARBITRES.items() if c not in cles or not de(c) & marques]
     if set(pub.get("operateurs_nationaux", [])) != attendu: bad.append(f"operateurs_nationaux de services_dn.json : {sorted(pub.get('operateurs_nationaux', []))} au lieu de {sorted(attendu)}")
     dit(l and len(l) <= ops.get("plafond", 0) and not bad,
-        f"SV13 operateurs_nationaux.json : {len(l)} opérateur(s) (plafond {ops.get('plafond')}), chacun complet et rattaché à un service ; {len(attendu)} service(s) marqué(s) dans services_dn.json",
+        f"SV13 operateurs_nationaux.json : {len(l)} opérateur(s) (plafond {ops.get('plafond')}), chacun complet et rattaché à un service, dont les {len(OPERATEURS_ARBITRES)} arbitrés ; {len(attendu)} service(s) marqué(s) dans services_dn.json",
         " ; ".join(bad) if l else "liste vide")
 
 
@@ -218,13 +242,18 @@ def main():
         err = [f"{i} : {ou[i]['siret']} au lieu de {s}" for i, s in attendu.items() if i in ou and ou[i]["siret"] != s]
         dl, _ = X.champ_dl(services, sir, ops_cles(dos))
         rang = {r["id"]: k for k, x in enumerate(services) for r in x["rows"]}
-        controle_dl(pub, [(r["id"], r["dep"] or "", r["titre"], dl.get(r["id"]), rang.get(r["id"])) for r in P], ops_cles(dos))
+        controle_dl(pub, [(r["id"], r["dep"] or "", r["titre"], dl.get(r["id"]), rang.get(r["id"]), r["po"]) for r in P], ops_cles(dos))
         dit(not err, "SV8b sans correction, la règle seule (deux signaux sur trois contre le SIRET) rend l'intitulé au SGAR et garde le SIRET des trois autres",
             " ; ".join(err))
     else:
         brut = (dos / "services_dn.json").read_text(encoding="utf-8"); pub = json.loads(brut)
         ix_brut = (dos / "index.json").read_text(encoding="utf-8"); ix = json.loads(ix_brut)
         perim = {r["id"] for r in ix if r.get("k") == "dn" and r.get("po") == "dep" and (not r.get("fe") or r["fe"] > pub["date"])}
+        # démarches de portée inconnue entrées par une correction « portee_inconnue » : celles dont le service a le SIRET de
+        # l'identité d'une telle correction
+        inc = {c["identite"].get("siret") for c in corr["corrections"] if c.get("portee_inconnue")} - {None}
+        perim |= {r["id"] for r in ix if r.get("k") == "dn" and r.get("po") == "inc" and r.get("sv") is not None and r["sv"] < len(pub["services"])
+                  and pub["services"][r["sv"]][5] in inc and (not r.get("fe") or r["fe"] > pub["date"])}
         sv = {r["id"]: r["sv"] for r in ix if "sv" in r}
         adresses = {}
         for f in sorted((D / "contacts_dn").glob("*.json")):
@@ -236,7 +265,7 @@ def main():
         ops = json.loads((dos / "operateurs_nationaux.json").read_text(encoding="utf-8")) if (dos / "operateurs_nationaux.json").exists() else \
             json.loads((D / "operateurs_nationaux.json").read_text(encoding="utf-8"))
         operateurs(pub, ops)
-        controle_dl(pub, [(r["id"], r.get("dep") or "", r.get("t") or "", r.get("dl"), r.get("sv")) for r in ix if r.get("k") == "dn"], ops_cles(dos))
+        controle_dl(pub, [(r["id"], r.get("dep") or "", r.get("t") or "", r.get("dl"), r.get("sv"), r.get("po")) for r in ix if r.get("k") == "dn"], ops_cles(dos))
     print(f"\nServices : {compte['OK']} règle(s) passée(s), {compte['ÉCHEC']} échec(s).")
     sys.exit(1 if compte["ÉCHEC"] else 0)
 

@@ -389,7 +389,9 @@ MUT_SV = [("SV7", "règle NOMMES coupée (établissement nommé rangé sous le S
           ("SV8b", "deux signaux contre le SIRET ignorés (le SGAR reste au Conseil régional)", "        if votes >= 2:", "        if votes >= 9:"),
           ("SV11", "vocabulaire de préfecture du nom du service ignoré (légalité, citoyenneté, migrations…)", 'S.famille_nom_service(r["service_nom"])', 'S.famille(r["service_nom"])'),
           ("SV12", "codes postaux lus sur leurs trois premiers chiffres (Saint-Martin dans le 971, CEDEX de La Réunion dans le 977 et le 978)",
-           "import services as S  # noqa: E402", "import services as S  # noqa: E402\nS.CP_COM.clear(); S.CEDEX_REUNION = ()")]
+           "import services as S  # noqa: E402", "import services as S  # noqa: E402\nS.CP_COM.clear(); S.CEDEX_REUNION = ()"),
+          ("SV15", "démarches de portée inconnue jamais admises par une correction « portee_inconnue » (ENSM hors du Jura)",
+           'if not r["perim"] and r["po"] == "inc"', 'if not r["perim"] and r["po"] == "aucune"')]
 with tempfile.TemporaryDirectory() as tmp:
     for regle, quoi, avant, apres in MUT_SV:
         m = Path(tmp) / "services_dn.py"; m.write_text(SVDN.replace(avant, apres, 1), encoding="utf-8")
@@ -413,6 +415,8 @@ def dl_regional(f):   # DREETS Auvergne-Rhône-Alpes (conseiller du salarié) : 
     _ix(f, lambda x: next(r for r in x if r["id"] == "DN-42959").update(dl="15"))
 def dl_titre(f):      # « 94-Demande de permis de stationnement » (DRIEAT, bureau à Paris)
     _ix(f, lambda x: next(r for r in x if r["id"] == "DN-66700").update(dl="75"))
+def dl_ensm(f):       # ENSM de Prémanon (portée inconnue, sans dep, PR C2) : dl « 39 »
+    _ix(f, lambda x: next(r for r in x if r["id"] == "DN-50316").update(dl="39"))
 def dl_operateur(f):  # Health Data Hub déclaré opérateur national, son dl laissé dans l'index
     x = json.loads(f.get("operateurs_nationaux.json") or '{"plafond": 60, "operateurs": []}')
     x["operateurs"] = [o for o in x["operateurs"] if o.get("cle") != "90772288800019"] + [{"cle": "90772288800019", "nom": "Health Data Hub", "remarque": "cas faux", "decide": "cas faux"}]
@@ -420,6 +424,9 @@ def dl_operateur(f):  # Health Data Hub déclaré opérateur national, son dl la
     _ix(f, lambda ix: next(r for r in ix if r.get("sv") is not None and json.loads(f["services_dn.json"])["services"][r["sv"]][5] == "90772288800019").update(dl="75"))
 def op_vide(f): x = json.loads(f["operateurs_nationaux.json"]); x["operateurs"] = []; f["operateurs_nationaux.json"] = json.dumps(x, ensure_ascii=False)
 def op_inexistant(f): x = json.loads(f["operateurs_nationaux.json"]); x["operateurs"][0]["cle"] = "9" * 14; f["operateurs_nationaux.json"] = json.dumps(x, ensure_ascii=False)
+def sv_sans_ensm(f): x = json.loads(f["services_corrections.json"]); x["corrections"] = [c for c in x["corrections"] if not c.get("portee_inconnue")]; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
+def sv_siret_vide(f): x = json.loads(f["services_corrections.json"]); x["corrections"][0]["siret"] = ""; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
+def op_sans_cnmss(f): x = json.loads(f["operateurs_nationaux.json"]); x["operateurs"] = [o for o in x["operateurs"] if o["cle"] != "18009004500014"]; f["operateurs_nationaux.json"] = json.dumps(x, ensure_ascii=False)
 MUT_SVD = [("SV9", "téléphone dans services_dn.json (aucune exception de retirer_contacts.py)", sv_tel, []),
            ("SV1", "démarche du périmètre sans sv", sv_perdu, []),
            ("SV8", "corrections éditoriales retirées (« Préfectures » des taxis rendues à la DDT)", sv_sans_corr, ["--jeu"]),
@@ -431,7 +438,11 @@ MUT_SVD = [("SV9", "téléphone dans services_dn.json (aucune exception de retir
            ("SV14", "dl autre que le département du lieu", dl_valeur, []),
            ("SV14", "dl sur un service régional (DREETS Auvergne-Rhône-Alpes, Cantal)", dl_regional, []),
            ("SV14", "dl sur un titre qui nomme le département de dep (« 94-Demande de permis de stationnement »)", dl_titre, []),
-           ("SV14", "dl sur un opérateur national (Health Data Hub)", dl_operateur, [])]
+           ("SV14", "dl sur un opérateur national (Health Data Hub)", dl_operateur, []),
+           ("SV14", "dl sur une démarche de portée inconnue (ENSM de Prémanon, sans dep)", dl_ensm, []),
+           ("SV13", "opérateur arbitré retiré (Caisse nationale militaire de sécurité sociale)", op_sans_cnmss, []),
+           ("SV10", "correction au SIRET vide sans « portee_inconnue »", sv_siret_vide, []),
+           ("SV15", "correction de l'ENSM retirée (formation de Prémanon hors du référentiel)", sv_sans_ensm, ["--jeu"])]
 with tempfile.TemporaryDirectory() as tmp:
     for regle, quoi, muter, opt in MUT_SVD:
         f = dict(SVF); muter(f)
