@@ -19,6 +19,12 @@ Règles vraies quelles que soient les données du jour, une phrase par ligne :
 - I9, sur demande (--meme-index) : l'index est identique à celui de la référence hors `sv` et `dl` (champs de
   services_dn.py), pour une PR qui ne touche qu'au référentiel des services ;
 - France services (france_services.json) : lat, lon, code postal à 5 chiffres, code INSEE ; sinon alerte ;
+- lieux par département (PR E2, lieux_departements.py) : L1 pour chaque jeu (France services, lieux d'accompagnement),
+  l'union des fichiers par département et de _sans_dep.json est le fichier complet (même nombre, aucun doublon, aucune
+  perte, chaque enregistrement égal à celui de son rang) ; L2 ex aequo : dans chaque fichier, rangs croissants (ordre du
+  fichier complet) ; L3 voisins_departements.json cohérent avec communes.json (un département par département des
+  communes, R = 50 km et marge 2 km, voisins égaux au recalcul) ; L4 totaux (window.NFS) = taille des fichiers complets ;
+  L5 chaque règle voit son cas faux (point retiré, doublon, voisin manquant, ex aequo réordonné, NFS qui baisse) ;
 - cas témoins (donnees/assistant/cas_temoins.json) : champs clés de chaque cas, avec la raison du choix ;
 - extraits Services Publics+ (retours_spp.json, consigne du 3 décembre 2026) : aucun texte que le filtre de qualite.py
   écarterait (courriel, adresse web, suite de 6 chiffres, civilité suivie d'un nom, terme des listes fermées…) ; trois extraits
@@ -222,9 +228,69 @@ def main():
         verifie(f"T {titre} ({c['particularite']})", not ecarts, "; ".join(ecarts) + f". Pourquoi ce cas : {c['pourquoi']}")
 
     extraits_spp(a, par_id)
+    lieux_par_departement()
 
     print(f"\nDonnées de l'index : {compte['OK']} règle(s) passée(s), {compte['ALERTE']} alerte(s), {compte['ÉCHEC']} échec(s).")
     sys.exit(1 if compte["ÉCHEC"] else 0)
+
+
+def controles_lieux(complets, decoupes, table, recalcul):
+    """complets : jeu → fichier complet ; decoupes : jeu → {nom : contenu} ; table : voisins_departements.json ;
+    recalcul : voisins recalculés depuis communes.json. Rend {règle : [erreurs]}."""
+    import lieux_departements as LD
+    err = {"L1": [], "L2": [], "L3": [], "L4": []}
+    for jeu, cle in LD.JEUX.items():
+        full, vus = complets[jeu][cle], {}
+        for nom, c in decoupes[jeu].items():
+            if c.get("champs") != complets[jeu]["champs"] + ["rang"]: err["L1"].append(f"{jeu}/{nom} : champs")
+            rangs = [x[-1] for x in c[cle]]
+            if rangs != sorted(rangs): err["L2"].append(f"{jeu}/{nom} : ordre des rangs (ex aequo)")
+            for x in c[cle]:
+                k = x[-1]
+                if k in vus: err["L1"].append(f"{jeu} : rang {k} en double ({vus[k]}, {nom})")
+                elif not (isinstance(k, int) and 0 <= k < len(full)) or x[:-1] != full[k]: err["L1"].append(f"{jeu}/{nom} : enregistrement {k} différent du fichier complet")
+                vus.setdefault(k, nom)
+        if len(vus) != len(full): err["L1"].append(f"{jeu} : {len(full) - len(vus)} point(s) perdu(s) sur {len(full)}")
+        if table["totaux"].get(jeu) != len(full): err["L4"].append(f"{jeu} : total {table['totaux'].get(jeu)} au lieu de {len(full)}")
+        if sorted(table["fichiers"][jeu]) != sorted(n for n in decoupes[jeu] if n != LD.SANS): err["L3"].append(f"{jeu} : liste des fichiers")
+    if (table.get("R_km"), table.get("marge_km")) != (50, 2): err["L3"].append(f"R {table.get('R_km')} km, marge {table.get('marge_km')} km")
+    if table["voisins"] != recalcul:
+        diff = sorted(d for d in set(table["voisins"]) | set(recalcul) if table["voisins"].get(d) != recalcul.get(d))
+        err["L3"].append(f"voisins différents du recalcul pour {', '.join(diff[:6])}")
+    return err
+
+
+def lieux_par_departement():
+    import copy
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import lieux_departements as LD
+    complets = {jeu: LD.charger(jeu) for jeu in LD.JEUX}
+    decoupes = {jeu: {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((D / jeu).glob("*.json"))} for jeu in LD.JEUX}
+    table = json.loads(LD.VOISINS.read_text(encoding="utf-8"))
+    communes = LD.departements_communes()
+    recalcul = LD.voisins({j: {n: c for n, c in decoupes[j].items()} for j in LD.JEUX}, communes)
+    err = controles_lieux(complets, decoupes, table, recalcul)
+    n = {jeu: len(complets[jeu][LD.JEUX[jeu]]) for jeu in LD.JEUX}
+    verifie(f"L1 lieux par département : union des fichiers = fichier complet (France services {n['france_services']}, lieux d'accompagnement {n['mediation_numerique']} ; "
+            f"sans département : {len(decoupes['france_services'][LD.SANS]['structures'])} et {len(decoupes['mediation_numerique'][LD.SANS]['lieux'])}), aucun doublon ni perte", not err["L1"], " ; ".join(err["L1"][:5]))
+    verifie("L2 ex aequo : dans chaque fichier par département, l'ordre du fichier complet (rangs croissants)", not err["L2"], " ; ".join(err["L2"][:5]))
+    nv = sorted(len(v) for v in table["voisins"].values())
+    verifie(f"L3 voisins_departements.json : {len(table['voisins'])} départements (communes.json), R = {table.get('R_km')} km + {table.get('marge_km')} km, voisins égaux au recalcul "
+            f"(min {nv[0]}, médiane {nv[len(nv) // 2]}, max {nv[-1]})", not err["L3"] and set(table["voisins"]) == {d for d, _, _ in communes}, " ; ".join(err["L3"][:5]))
+    verifie(f"L4 totaux de voisins_departements.json = fichiers complets (window.NFS = {table['totaux']['france_services']})", not err["L4"], " ; ".join(err["L4"]))
+    # L5 cas faux : chaque défaut est vu par sa règle
+    def faux(regle, f):
+        c, d, t = copy.deepcopy(complets), copy.deepcopy(decoupes), copy.deepcopy(table); rc = copy.deepcopy(recalcul)
+        f(c, d, t, rc); return bool(controles_lieux(c, d, t, rc)[regle])
+    dep = next(n for n, x in decoupes["france_services"].items() if len(x["structures"]) > 3)
+    vu = {
+        "point retiré": faux("L1", lambda c, d, t, rc: d["france_services"][dep]["structures"].pop()),
+        "doublon": faux("L1", lambda c, d, t, rc: d["mediation_numerique"][dep]["lieux"].append(d["mediation_numerique"][dep]["lieux"][0])),
+        "voisin manquant": faux("L3", lambda c, d, t, rc: t["voisins"][next(k for k, v in t["voisins"].items() if v)].pop()),
+        "ex aequo réordonné": faux("L2", lambda c, d, t, rc: d["france_services"][dep]["structures"].reverse()),
+        "NFS qui baisse": faux("L4", lambda c, d, t, rc: t["totaux"].__setitem__("france_services", t["totaux"]["france_services"] - 1)),
+    }
+    verifie(f"L5 cas faux des lieux par département vus : {', '.join(k for k, v in vu.items() if v)}", all(vu.values()), ", ".join(k for k, v in vu.items() if not v))
 
 
 if __name__ == "__main__":

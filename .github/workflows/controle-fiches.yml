@@ -23,6 +23,8 @@ jobs:
           node-version: "22"
       - name: "Non-référencement : balise robots noindex dans le <head> de chaque page HTML suivie, aucun robots.txt avec Disallow"
         run: python3 scripts/test_noindex.py
+      - name: "France services et lieux d'accompagnement par département : fichiers et table de voisinage tirés des fichiers complets (PR E2)"
+        run: python3 scripts/assistant/lieux_departements.py --check
       - name: Réserve, adresses, titres sensibles, intitulés
         run: python3 scripts/controle_fiches.py
       - name: L'index et les listes correspondent à ce que le script produit

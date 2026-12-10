@@ -52,7 +52,11 @@ ARTEFACT = VERSION_IA.parent
 FICHIERS_IA = ["index.json", "index_meta.json", "exemples.json", "plus_demandees.json", "a_la_une.json", "types_guichets.json",
                "communes.json", "france_services.json", "besoins.json", "titres_identite.json", "sigles.json", "prefectures.json", "rdv_solidarites.json",
                "contacts_sp.json", "limites_dn.json", "services_dn.json", "mediation_numerique.json", "details_sp.json", "retours_spp.json"] + [f"contacts_dn/{k:02d}.json" for k in range(20)] \
-              + [f"details_dn/{k:02d}.json" for k in range(100)]
+              + [f"details_dn/{k:02d}.json" for k in range(100)] \
+              + ["voisins_departements.json"] + sorted(f"{j}/{p.name}" for j in ("france_services", "mediation_numerique")
+                                                        for p in (Path(__file__).resolve().parents[2] / "donnees" / "assistant" / j).glob("*.json"))
+# PR E2 : la table de voisinage et les fichiers par département (France services, lieux d'accompagnement, _sans_dep.json) ;
+# les fichiers complets restent (repli de « Où aller »).
 
 CSS_DIALOGUE = """dialog{max-width:36rem;width:calc(100% - 32px);border:1px solid var(--line2);border-radius:14px;padding:20px 22px;background:var(--fond);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.45)}

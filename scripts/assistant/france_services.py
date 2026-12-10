@@ -9,6 +9,10 @@ comme tels par trouver-sa-demarche.html. Il figure pour cette raison dans les ex
 
     python3 scripts/assistant/france_services.py              # télécharge la dernière liste et écrit le fichier
     python3 scripts/assistant/france_services.py <liste.csv>  # part d'un CSV déjà téléchargé
+    python3 scripts/assistant/france_services.py --check      # fichiers par département à jour ? (lieux_departements.py)
+
+Le fichier complet reste la source de vérité ; le script écrit ensuite france_services/<dép>.json et
+voisins_departements.json (scripts/assistant/lieux_departements.py, PR E2).
 
 Fiche officielle : chaque structure est rapprochée de sa fiche dans l'Annuaire de l'administration (DILA), qui recense les
 France services. D'abord par identifiant (le champ partenaire_identifiant de l'Annuaire porte l'identifiant ANCT), sinon
@@ -19,6 +23,7 @@ elles sont publiées par l'ANCT comme contact de la structure et affichées comm
 """
 import csv, io, json, math, re, sys, unicodedata, urllib.parse, urllib.request
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 RACINE = Path(__file__).resolve().parents[2]
 SORTIE = RACINE / "donnees" / "assistant" / "france_services.json"
@@ -86,6 +91,9 @@ def rapprocher(fs, par_id, toutes):
 
 
 def main():
+    if "--check" in sys.argv:   # fichiers par département et table de voisinage : ceux que donne le fichier complet ?
+        import lieux_departements
+        sys.exit(lieux_departements.main())
     if len(sys.argv) > 1:
         brut, url, date = Path(sys.argv[1]).read_bytes(), Path(sys.argv[1]).name, ""
     else:
@@ -119,6 +127,9 @@ def main():
     print(f"écrit : {SORTIE.relative_to(RACINE)} ({len(fs)} structures, {sans_coord} sans coordonnées écartées, {SORTIE.stat().st_size // 1024} Ko)")
     print(rappro)
     print(f"courriels d'allure nominative (prénom.nom@…, repérage approximatif), affichés comme les autres : {len(nominatives)}")
+    # Fichiers par département et table de voisinage (PR E2), tirés du fichier complet qui vient d'être écrit.
+    import lieux_departements
+    lieux_departements.main()
 
 
 if __name__ == "__main__":
