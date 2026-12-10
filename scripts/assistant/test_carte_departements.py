@@ -27,9 +27,20 @@ Vérifie :
   K11 carte de France : chaque département a le niveau de teinte de son nombre de démarches (services_dn.json : aucune, 1 à
      25, 26 à 75, 76 à 150, plus de 150) ; la légende donne ces cinq niveaux et le nombre de départements de chacun ; « aucune »
      a des hachures.
+  K12 filtre « Ministère » (PR H), au clavier : dans le Loiret, cocher « Justice » (Tab puis Espace) ne laisse que les services
+     qui ont au moins une démarche de ce ministère, avec leurs comptes (services_dn.json), le compte de la case, la phrase
+     d'état et l'adresse #parcourir-45&ministere=justice ; « Non renseigné » donne ses propres comptes ;
+  K13 carte de France filtrée (#carte&ministere=justice) : chaque département a le nombre de démarches distinctes du filtre et
+     le niveau de teinte qui va avec (mêmes seuils), « aucune » hachurée, légende recalculée, filtre dit sous le titre, liens
+     qui gardent le filtre ;
+  K14 lien profond à deux ministères (#parcourir-75&ministere=education,justice) : cases cochées à l'ouverture, une démarche à
+     plusieurs familles comptée une fois ; décocher met l'adresse à jour ;
+  K15 aucun filtre : liste du Loiret et de Paris, bandeau et carte de France identiques à la page de origin/main (même données) ;
+  K16 version avec assistant : le filtre y est, et « Voir la carte » garde le filtre (#carte-45&ministere=justice) ;
+  K17 mesure « Dossiers » : teinte de la carte de France selon les dossiers déposés (champ n de l'index), légende en dossiers.
 Les tuiles (Plan IGN) et Leaflet viennent d'Internet : sans réseau, K2 et K5 ne sont pas vérifiés (dit, sans échec).
 """
-import functools, http.server, json, math, sys, threading
+import functools, http.server, json, math, subprocess, sys, threading
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -43,8 +54,12 @@ def verifie(nom, ok, detail=""):
     echecs += not ok
 
 
-def attendus():
+def attendus(fil=None, dossiers=False):
+    """Attentes par département ; fil : codes de ministères cochés (None : pas de filtre) ; dossiers : poids des démarches
+    (champ n de l'index) dans « total »."""
     sv = json.load(open(D / "services_dn.json")); ops = set(sv.get("operateurs_nationaux", []))
+    codes = [m[0] for m in sv.get("ministeres", [])]
+    passe = lambda e: fil is None or bool({codes[k] for k in (e[3] if isinstance(e[3], list) else [e[3]])} & set(fil))
     ix = {r["id"]: r for r in json.load(open(D / "index.json")) if r["k"] == "dn"}
     lim = json.load(open(D / "limites_dn.json"))
     retirees = set(lim.get("introuvables", [])) | set(lim.get("closes", {}))
@@ -54,14 +69,19 @@ def attendus():
     jour = __import__("datetime").date.today().isoformat()
     A = {}
     for i, x in enumerate(sv["services"]):
-        dem = [e for e in x[7] if f"DN-{e[0]}" in ix and f"DN-{e[0]}" not in retirees and not (ix[f"DN-{e[0]}"].get("fe") and ix[f"DN-{e[0]}"]["fe"] < jour)]
+        ouv = [e for e in x[7] if f"DN-{e[0]}" in ix and f"DN-{e[0]}" not in retirees and not (ix[f"DN-{e[0]}"].get("fe") and ix[f"DN-{e[0]}"]["fe"] < jour)]
+        dem = [e for e in ouv if passe(e)]
+        a = A.setdefault(x[0], {"services": 0, "nat": 0, "sans": 0, "noms": {}, "lieux": [], "total": 0, "ops": [], "hors": [], "ouvertes": 0, "par_min": {}, "places": []})
+        a["ouvertes"] += len(ouv)
+        for e in ouv:
+            for k in (e[3] if isinstance(e[3], list) else [e[3]]): a["par_min"][codes[k]] = a["par_min"].get(codes[k], 0) + 1
         if not dem: continue
-        a = A.setdefault(x[0], {"services": 0, "nat": 0, "sans": 0, "noms": {}, "lieux": [], "total": 0, "ops": [], "hors": []})
-        a["noms"][x[1]] = len(dem); a["total"] += len(dem)
+        a["noms"][x[1]] = len(dem); a["total"] += sum(ix[f"DN-{e[0]}"].get("n") or 0 for e in dem) if dossiers else len(dem)
         if i in ops: a["ops"].append(x[1])
         elif x[4] in ("ind", "etab") and any(e[1] >= 0 for e in dem): a["hors"].append(x[1])
         if x[4] == "nat" or i in ops: a["nat"] += len(dem); continue
         a["services"] += any(e[1] >= 0 for e in dem)   # services de la liste principale (au moins une démarche placée)
+        if any(e[1] >= 0 for e in dem): a["places"].append(sum(e[1] >= 0 for e in dem))
         a["sans"] += sum(e[1] < 0 for e in dem)
         for k, l in enumerate(x[6]):
             if any(e[1] == k for e in dem): a["lieux"].append((l[0], l[1]))
@@ -241,6 +261,98 @@ def main():
         verifie("K8 version avec assistant : liste regroupée, aucune carte, « Voir la carte » vers la page FORM (#carte-45, nouvel onglet)",
                 r["n"] == A["45"]["services"] and not r["bouton"] and not r["france"] and r["lien"].endswith("trouver-sa-demarche.html#carte-45") and r["cible"] == "_blank", r)
         capture(pg, "artefact_loiret.png")
+        pg.close()
+        # ---------- PR H : filtre « Ministère » et mesure
+        etat = """() => ({ groupes: [...document.querySelectorAll('#p-groupes > .p-groupe')].map((d) => [d.querySelector('summary').childNodes[0].textContent.trim(), d.querySelectorAll('li').length]),
+          total: document.getElementById('p-total').innerText.replace(/[\u202f\xa0]/g, ' '), hash: location.hash,
+          coches: [...document.querySelectorAll('#p-min input:checked')].map((c) => c.value),
+          cases: Object.fromEntries([...document.querySelectorAll('#p-min label')].map((l) => [l.querySelector('input').value, l.innerText.replace(/[\u202f\xa0]/g, ' ')])),
+          resume: document.getElementById('p-min-resume').textContent, aide: document.getElementById('p-min-aide').textContent,
+          legendes: [...document.querySelectorAll('#p-min legend')].map((l) => l.textContent) })"""
+        J = attendus(["justice"]); NR = attendus(["non_renseigne"])
+        pg = page("#parcourir-45"); liste_prete(pg)
+        pg.click("#p-min-resume")   # ouvre le repli
+        pg.focus("#p-min-justice"); pg.keyboard.press("Space"); pg.wait_for_timeout(300); liste_prete(pg)
+        r = pg.evaluate(etat); a = J.get("45", {}); a0 = A["45"]
+        n_attendu = a.get("total", 0)
+        ok = (len(r["groupes"]) == a.get("services", 0) and len(r["groupes"]) < a0["services"] and r["hash"] == "#parcourir-45&ministere=justice" and r["coches"] == ["justice"]
+              and f"({a0['par_min'].get('justice', 0)})" in r["cases"]["justice"] and "Ministère : Justice." in r["total"]
+              and (f"{n_attendu} démarche correspond" in r["total"] or f"{n_attendu} démarches correspondent" in r["total"])
+              and sorted(n for _, n in r["groupes"]) == sorted(a.get("places", []))
+              and r["legendes"] == ["Ministères", "Autres déclarations", "Non renseigné"] and r["aide"])
+        verifie(f"K12 Loiret, « Justice » coché au clavier : {a.get('services', 0)} service(s) sur {a0['services']}, {n_attendu} démarche(s) (services_dn.json), case « ({a0['par_min'].get('justice', 0)}) », état annoncé, adresse #parcourir-45&ministere=justice ; groupes du filtre dans l'ordre ministères, autres déclarations, non renseigné",
+                ok, json.dumps([r, a.get("services"), n_attendu], ensure_ascii=False))
+        capture(pg, "loiret_justice.png")
+        pg.uncheck("#p-min-justice"); pg.check("#p-min-non_renseigne"); pg.wait_for_timeout(300); liste_prete(pg)
+        r = pg.evaluate(etat); b = NR.get("45", {})
+        verifie(f"K12b Loiret, « Non renseigné » : {b.get('services', 0)} service(s), {b.get('total', 0)} démarche(s), case « ({a0['par_min'].get('non_renseigne', 0)}) »",
+                len(r["groupes"]) == b.get("services", 0) and f"({a0['par_min'].get('non_renseigne', 0)})" in r["cases"]["non_renseigne"] and sorted(n for _, n in r["groupes"]) == sorted(b.get("places", []))
+                and r["hash"] == "#parcourir-45&ministere=non_renseigne", json.dumps(r, ensure_ascii=False))
+        pg.close()
+        # K13 carte de France filtrée
+        pg = page("#carte&ministere=justice"); pg.wait_for_selector("#carte svg a", timeout=30000); pg.wait_for_timeout(300)
+        r = pg.evaluate("""() => ({ liens: [...document.querySelectorAll('#carte svg a')].map((a) => [a.getAttribute('href'), a.getAttribute('class'), +a.dataset.n, a.getAttribute('aria-label')]),
+          leg: [...document.querySelectorAll('#carte .p-legende-fr li')].map((li) => li.textContent.replace(/[\u202f\xa0]/g, ' ')),
+          legLabel: document.querySelector('#carte .p-legende-fr').getAttribute('aria-label'), filtre: (document.getElementById('p-france-filtre') || {}).textContent || '',
+          desc: document.querySelector('#carte svg').getAttribute('aria-describedby'), coche: document.getElementById('p-min-justice').checked })""")
+        faux = [(h, k, n) for h, k, n, _ in r["liens"] if not h.endswith("&ministere=justice") or k != f"n{niv(J.get(h[11:].split('&')[0], {}).get('total', 0))}" or n != J.get(h[11:].split('&')[0], {}).get("total", 0)]
+        par = [0] * 5
+        for c in {h[11:].split("&")[0] for h, _, _, _ in r["liens"]}: par[niv(J.get(c, {}).get("total", 0))] += 1
+        leg = [f"{t} ({p} département{'s' if p > 1 else ''})" for t, p in zip(libelles, par)]
+        verifie(f"K13 carte de France filtrée sur « Justice » : démarches distinctes du filtre par département, mêmes seuils, légende {par}, filtre dit et décrit, liens qui gardent le filtre",
+                not faux and r["leg"] == leg and "Justice" in r["filtre"] and "Justice" in r["legLabel"] and r["desc"] == "p-france-filtre" and r["coche"] and par[0] > 0,
+                json.dumps([faux[:5], r["leg"], leg, r["filtre"], r["legLabel"]], ensure_ascii=False))
+        capture(pg, "france_justice.png", "#carte")
+        # K17 mesure « Dossiers » (même page)
+        pg.click("#p-min-resume")
+        pg.click("#p-min-effacer"); pg.check('input[name="p-mesure"][value="dossiers"]'); pg.wait_for_timeout(400)
+        DO = attendus(None, dossiers=True); bd = [0, 5000, 20000, 80000, float("inf")]; nivd = lambda k: next(i for i, b in enumerate(bd) if k <= b)
+        r = pg.evaluate("""() => ({ liens: [...document.querySelectorAll('#carte svg a')].map((a) => [a.getAttribute('href').slice(11), a.getAttribute('class'), +a.dataset.n]),
+          leg: [...document.querySelectorAll('#carte .p-legende-fr li')].map((li) => li.textContent.replace(/[\u202f\xa0]/g, ' ')), filtre: (document.getElementById('p-france-filtre') || {}).textContent || '', hash: location.hash })""")
+        faux = [(c, k, n) for c, k, n in r["liens"] if k != f"n{nivd(DO.get(c, {}).get('total', 0))}" or n != DO.get(c, {}).get("total", 0)]
+        verifie("K17 mesure « Dossiers » : teinte de la carte de France selon les dossiers déposés (champ n de l'index), légende en dossiers, filtre effacé",
+                not faux and r["leg"][1].startswith("1 à 5 000 dossiers") and "dossiers déposés" in r["filtre"] and r["hash"] == "#carte", json.dumps([faux[:5], r], ensure_ascii=False))
+        capture(pg, "france_dossiers.png", "#carte")
+        pg.close()
+        # K14 lien profond à deux ministères, Paris
+        EJ = attendus(["education", "justice"]); E = attendus(["education"])
+        pg = page("#parcourir-75&ministere=education,justice"); liste_prete(pg); r = pg.evaluate(etat)
+        a = EJ.get("75", {})
+        nb = lambda k: f"{k:,}".replace(",", " ")
+        ok1 = sorted(r["coches"]) == ["education", "justice"] and len(r["groupes"]) == a.get("services") and sorted(n for _, n in r["groupes"]) == sorted(a.get("places", [])) \
+            and f"{nb(a['total'])} démarches correspondent" in r["total"]
+        pg.click("#p-min-resume"); pg.uncheck("#p-min-justice"); pg.wait_for_timeout(300); liste_prete(pg); r2 = pg.evaluate(etat); b = E.get("75", {})
+        verifie(f"K14 Paris, #parcourir-75&ministere=education,justice : cases cochées à l'ouverture, {a.get('services')} services et {a.get('total')} démarches (une démarche à plusieurs familles comptée une fois) ; décocher « Justice » : adresse et liste à jour ({b.get('services')} services)",
+                ok1 and r2["hash"] == "#parcourir-75&ministere=education" and len(r2["groupes"]) == b.get("services") and sorted(n for _, n in r2["groupes"]) == sorted(b.get("places", [])),
+                json.dumps([r, r2, a.get("services"), a.get("total")], ensure_ascii=False))
+        pg.close()
+        # K15 aucun filtre : identique à la page de origin/main (mêmes données)
+        avant = subprocess.run(["git", "show", "origin/main:trouver-sa-demarche.html"], cwd=RACINE, capture_output=True, text=True).stdout
+        def page_avant(hash_):
+            pg = nav.new_page(viewport={"width": 1280, "height": 900})
+            pg.route("**/trouver-sa-demarche-avant.html", lambda route: route.fulfill(status=200, content_type="text/html; charset=utf-8", body=avant))
+            pg.goto(url.replace("trouver-sa-demarche.html", "trouver-sa-demarche-avant.html") + hash_)
+            pg.wait_for_function("() => !document.getElementById('chercher').disabled", timeout=60000); return pg
+        vue = """() => ({ g: document.getElementById('p-groupes').innerHTML, t: document.getElementById('p-total').innerHTML,
+          f: (document.querySelector('#carte svg') || {}).innerHTML || '', l: (document.querySelector('#carte .p-legende-fr') || {}).outerHTML || '' })"""
+        diff = []
+        if avant:
+            for h in ("#parcourir-45", "#parcourir-75", "#carte"):
+                vues = []
+                for f in (page, page_avant):
+                    q = f(h)
+                    if h == "#carte": q.wait_for_selector("#carte svg a", state="attached", timeout=30000)
+                    else: liste_prete(q)
+                    q.wait_for_timeout(300); vues.append(q.evaluate(vue)); q.close()
+                if vues[0] != vues[1]: diff.append(h + " : " + ", ".join(k for k in vues[0] if vues[0][k] != vues[1][k]))
+        verifie("K15 aucun filtre coché : liste et bandeau du Loiret et de Paris, carte de France et légende identiques à la page de origin/main", bool(avant) and not diff, diff or "page de origin/main introuvable")
+        # K16 version avec assistant
+        pg = page("#parcourir-45&ministere=justice", sans_api=True); liste_prete(pg); r = pg.evaluate(etat)
+        lien = (pg.evaluate("() => (document.querySelector('#p-carte-lien a')||{}).href || ''"))
+        verifie("K16 version avec assistant : filtre présent (cases, comptes), liste filtrée, « Voir la carte » garde le filtre (#carte-45&ministere=justice)",
+                r["coches"] == ["justice"] and len(r["groupes"]) == J.get("45", {}).get("services", 0) and lien.endswith("#carte-45&ministere=justice") and not pg.is_hidden("#p-min"),
+                json.dumps([r, lien], ensure_ascii=False))
+        capture(pg, "artefact_justice.png")
         pg.close()
         if captures:   # mobile (390 px) : carte du Loiret ouverte par l'adresse, au-dessus de la liste
             pg = page("#carte-45", largeur=390); liste_prete(pg)

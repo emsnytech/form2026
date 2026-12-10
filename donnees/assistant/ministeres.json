@@ -1,0 +1,193 @@
+{
+ "objet": "Table éditoriale des ministères déclarés par les administrateurs de Démarche Numérique (« ministere » du catalogue app_demarches_*.json et « zones » du descriptif, champ z de l'index), pour le filtre « Ministère » de « Parcourir par département » (PR H). Chaque famille réunit les intitulés de gouvernements successifs ; les variantes d'apostrophe (' et ’), d'espaces et de casse sont absorbées par la normalisation. L'ordre de la liste est celui du filtre : ministères, puis les déclarations qui ne sont pas des ministères (groupe « autre »), puis « Non renseigné ». Aucune déduction : une démarche sans ministère déclaré reste « Non renseigné », même quand son organisme est une collectivité. Lue par services_dn.py, qui copie la table (code, libellé, groupe) dans services_dn.json ; contrôlée par SV16 de test_services.py.",
+ "decide": "arbitrage de Philippe du 10 décembre 2026 (consigne « suite 2 », PR H, ministeres_candidats.csv)",
+ "normalisation": "apostrophe droite (') remplacée par l'apostrophe typographique (’), espaces réduits, casse ignorée",
+ "groupes": [
+  {
+   "code": "ministere",
+   "libelle": "Ministères"
+  },
+  {
+   "code": "autre",
+   "libelle": "Autres déclarations"
+  },
+  {
+   "code": "non_renseigne",
+   "libelle": "Non renseigné"
+  }
+ ],
+ "aide": "Ministère déclaré par l'administrateur de chaque démarche dans Démarche Numérique : une démarche qui en déclare plusieurs compte pour chacun, et rien n'est déduit quand il manque (« Non renseigné »).",
+ "familles": [
+  {
+   "code": "agriculture",
+   "libelle": "Agriculture",
+   "groupe": "ministere",
+   "libelles": [
+    "Ministère de l’Agriculture",
+    "Ministère de l’Agriculture, de l’Agro-alimentaire et de la Souveraineté Alimentaire"
+   ]
+  },
+  {
+   "code": "amenagement",
+   "libelle": "Aménagement du territoire et Décentralisation",
+   "groupe": "ministere",
+   "libelles": [
+    "Ministère de l’Aménagement du Territoire et de la Décentralisation"
+   ]
+  },
+  {
+   "code": "armees",
+   "libelle": "Armées",
+   "groupe": "ministere",
+   "libelles": [
+    "Ministère des Armées"
+   ]
+  },
+  {
+   "code": "culture",
+   "libelle": "Culture",
+   "groupe": "ministere",
+   "libelles": [
+    "Ministère de la Culture"
+   ]
+  },
+  {
+   "code": "economie",
+   "libelle": "Économie et Finances",
+   "groupe": "ministere",
+   "libelles": [
+    "Ministère de l’Économie et des Finances",
+    "Ministère de l’Économie, des Finances et de la Souveraineté industrielle et numérique"
+   ]
+  },
+  {
+   "code": "education",
+   "libelle": "Éducation nationale, Enseignement supérieur et Recherche",
+   "groupe": "ministere",
+   "libelles": [
+    "Ministère de l’Enseignement supérieur et de la Recherche",
+    "Ministère de l’Éducation nationale",
+    "Ministère de l’Éducation nationale, de l’Enseignement supérieur et de la Recherche"
+   ]
+  },
+  {
+   "code": "europe",
+   "libelle": "Europe et Affaires étrangères",
+   "groupe": "ministere",
+   "libelles": [
+    "Ministère de l’Europe et des Affaires étrangères"
+   ]
+  },
+  {
+   "code": "fonction_publique",
+   "libelle": "Fonction publique",
+   "groupe": "ministere",
+   "libelles": [
+    "Ministère de l’Action publique, de la Fonction publique et de la Simplification"
+   ]
+  },
+  {
+   "code": "interieur",
+   "libelle": "Intérieur",
+   "groupe": "ministere",
+   "libelles": [
+    "Ministère de l’Intérieur"
+   ]
+  },
+  {
+   "code": "justice",
+   "libelle": "Justice",
+   "groupe": "ministere",
+   "libelles": [
+    "Ministère de la Justice"
+   ]
+  },
+  {
+   "code": "outre_mer",
+   "libelle": "Outre-mer",
+   "groupe": "ministere",
+   "libelles": [
+    "Ministère des Outre-mer"
+   ]
+  },
+  {
+   "code": "premier_ministre",
+   "libelle": "Premier ministre",
+   "groupe": "ministere",
+   "libelles": [
+    "Premier ministre"
+   ]
+  },
+  {
+   "code": "sports",
+   "libelle": "Sports, Jeunesse et Vie associative",
+   "groupe": "ministere",
+   "libelles": [
+    "Ministère de la Jeunesse et des Sports",
+    "Ministère des Sports",
+    "Ministère des Sports, de la Jeunesse et de la Vie associative"
+   ]
+  },
+  {
+   "code": "transition_ecologique",
+   "libelle": "Transition écologique",
+   "groupe": "ministere",
+   "libelles": [
+    "Ministère de la Mer",
+    "Ministère de la Transition écologique",
+    "Ministère de la Transition écologique, de la Biodiversité, de la Forêt, de la Mer et de la Pêche",
+    "Ministère de la Transition énergétique",
+    "Ministère des Transports"
+   ]
+  },
+  {
+   "code": "travail_sante",
+   "libelle": "Travail, Santé et Solidarités",
+   "groupe": "ministere",
+   "libelles": [
+    "Ministère de la Santé et de la Prévention",
+    "Ministère de la Santé et des Solidarités",
+    "Ministère des Solidarités, de l’Autonomie et des personnes handicapées",
+    "Ministère du Travail, de la Santé, des Solidarités et des Familles"
+   ]
+  },
+  {
+   "code": "collectivite",
+   "libelle": "Collectivité territoriale",
+   "groupe": "autre",
+   "libelles": [
+    "Collectivité territoriale"
+   ]
+  },
+  {
+   "code": "autorite",
+   "libelle": "Autorité indépendante",
+   "groupe": "autre",
+   "libelles": [
+    "Autorité indépendante"
+   ]
+  },
+  {
+   "code": "chambre",
+   "libelle": "Chambre parlementaire",
+   "groupe": "autre",
+   "libelles": [
+    "Chambre parlementaire"
+   ]
+  },
+  {
+   "code": "autre_ministere",
+   "libelle": "Autre ministère",
+   "groupe": "autre",
+   "libelles": [
+    "Autre ministère"
+   ]
+  },
+  {
+   "code": "non_renseigne",
+   "libelle": "Non renseigné",
+   "groupe": "non_renseigne",
+   "libelles": []
+  }
+ ]
+}

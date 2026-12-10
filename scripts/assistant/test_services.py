@@ -28,6 +28,12 @@ Règles (consigne « carte des démarches par département », phase 2, et § 7 
   (services_dn.json) ; jamais sur un service régional, de plusieurs départements ou national, ni sur un opérateur national
   (operateurs_nationaux.json, s'il existe) ; jamais sur une démarche dont le titre nomme le département de `dep` sans
   nommer celui du lieu ;
+- SV16 ministères (PR H) : ministeres.json ne met aucun libellé (normalisé : apostrophe, espaces, casse) dans deux familles,
+  a des codes uniques, ses familles dans l'ordre du filtre (ministères, autres déclarations, « Non renseigné » unique, en
+  dernier) ; services_dn.json en porte la copie ; chaque démarche du référentiel a le ou les rangs de ses familles, une fois
+  chacune (rang seul, ou liste triée d'au moins deux rangs distincts), égaux au recalcul depuis le catalogue et le champ z
+  de l'index (données publiées), ou depuis les libellés du jeu figé ; sur le descriptif du 8 décembre 2026, les comptes du
+  rapport de la PR H (1 902 démarches de l'index sans ministère, 570 à plusieurs familles) sont retrouvés ;
 - SV15 ENSM de Prémanon (PR C2) : les cinq démarches de formation sans SIRET (portée inconnue) sont dans le Jura, au service
   du SIRET 19740068200021, avec le « Service accueil » (DN-129003) ; l'établissement de Chamonix reste un autre service ;
 - SV13 operateurs_nationaux.json (PR C) : non vide, sous son plafond, chaque entrée complète (clé SIRET ou SIREN, nom, remarque,
@@ -202,6 +208,45 @@ def controle_dl(pub, lignes, ops):
 def ops_cles(dos):
     f = dos / "operateurs_nationaux.json" if (dos / "operateurs_nationaux.json").exists() else D / "operateurs_nationaux.json"
     return {o["cle"] for o in json.loads(f.read_text(encoding="utf-8"))["operateurs"]} if f.exists() else set() ;
+COMPTES_PR_H = {"date": "2026-12-08", "sans": 1902, "multi": 570}   # rapport_phase2_pr_h_etape1.md (descriptif du 8 décembre 2026)
+
+
+def controle_ministeres(pub, table, labels, comptes=None):
+    """labels : {numéro de démarche: libellés déclarés} des démarches du référentiel ; comptes : (sans, multi, date) sur l'index."""
+    import services_dn as X
+    err = []
+    fam = table["familles"]; vu = {}
+    for i, f in enumerate(fam):
+        for l in f["libelles"]:
+            k = X.cle_ministere(l)
+            if k in vu and vu[k] != i: err.append(f"« {l} » dans {fam[vu[k]]['code']} et {f['code']}")
+            vu[k] = i
+    codes = [f["code"] for f in fam]
+    if len(set(codes)) != len(codes): err.append("codes en double")
+    ordre = [{"ministere": 0, "autre": 1, "non_renseigne": 2}.get(f["groupe"], 9) for f in fam]
+    if ordre != sorted(ordre) or 9 in ordre or ordre.count(2) != 1: err.append("ordre ou groupes des familles")
+    if pub.get("ministeres") != [[f["code"], f["libelle"], f["groupe"]] for f in fam]: err.append("services_dn.json n'a pas la table de ministeres.json")
+    nr = ordre.index(2) if 2 in ordre else None; mauvais = []
+    for x in pub["services"]:
+        for d in x[7]:
+            m = d[3] if len(d) > 3 else None
+            k = m if isinstance(m, list) else [m]
+            if m is None or any(not isinstance(c, int) or not 0 <= c < len(fam) for c in k) or (isinstance(m, list) and (len(m) < 2 or m != sorted(set(m)))):
+                mauvais.append(f"{d[0]} {m}"); continue
+            l = labels.get(d[0], [])
+            attendu = [nr] if not l else sorted({vu.get(X.cle_ministere(t)) for t in l})
+            if None in attendu or attendu != sorted(k): mauvais.append(f"{d[0]} {m} au lieu de {attendu}")
+    if mauvais: err.append(f"{len(mauvais)} démarches aux codes faux : {', '.join(mauvais[:4])}")
+    detail = ""
+    if comptes:
+        sans, multi, date = comptes; detail = f" ; index : {sans} sans ministère, {multi} à plusieurs familles"
+        if date == COMPTES_PR_H["date"] and (sans, multi) != (COMPTES_PR_H["sans"], COMPTES_PR_H["multi"]):
+            err.append(f"comptes de l'index {sans} et {multi} au lieu de {COMPTES_PR_H['sans']} et {COMPTES_PR_H['multi']} (rapport de la PR H)")
+    n = sum(len(x[7]) for x in pub["services"])
+    dit(not err, f"SV16 ministères : {len(fam)} familles (ministeres.json), aucun libellé dans deux familles ; {n} démarches avec leurs familles, une fois chacune{detail}",
+        " ; ".join(err))
+
+
 def operateurs(pub, ops):
     l = ops.get("operateurs", [])
     bad = [o.get("cle") or "?" for o in l if not (re.fullmatch(r"\d{9}|\d{14}", o.get("cle") or "") and o.get("nom") and o.get("remarque") and o.get("decide"))]
@@ -231,7 +276,9 @@ def main():
         sir = json.loads((D / "organismes_sirene.json").read_text(encoding="utf-8")).get("services", {})
         services, _ = X.construire(rows, X.Annuaire(ann), sir, X.corrections(corr))
         P = [r for r in rows if r["perim"]]
-        pub, sv = X.publier(services, P, jeu["date"], sir)
+        mins = json.loads((dos / "ministeres.json").read_text(encoding="utf-8")) if (dos / "ministeres.json").exists() else \
+            json.loads((D / "ministeres.json").read_text(encoding="utf-8"))
+        pub, sv, _ = X.publier(services, P, jeu["date"], sir, None, mins)
         print(f"Jeu figé du Loiret ({len(rows)} démarches, {len(P)} du périmètre) recalculé avec {a.script} : {len(pub['services'])} services")
         controles(pub, sv, {r["id"] for r in P}, {r["id"]: r["adr"] for r in P}, ann, corr, brut=json.dumps(pub, ensure_ascii=False))
         # SV8b : la règle seule, sans corrections éditoriales, tranche déjà quatre des cinq cas de D2' (le cinquième,
@@ -243,6 +290,7 @@ def main():
         dl, _ = X.champ_dl(services, sir, ops_cles(dos))
         rang = {r["id"]: k for k, x in enumerate(services) for r in x["rows"]}
         controle_dl(pub, [(r["id"], r["dep"] or "", r["titre"], dl.get(r["id"]), rang.get(r["id"]), r["po"]) for r in P], ops_cles(dos))
+        controle_ministeres(pub, mins, {int(r["id"][3:]): r.get("min") or [] for r in P})
         dit(not err, "SV8b sans correction, la règle seule (deux signaux sur trois contre le SIRET) rend l'intitulé au SGAR et garde le SIRET des trois autres",
             " ; ".join(err))
     else:
@@ -266,6 +314,14 @@ def main():
             json.loads((D / "operateurs_nationaux.json").read_text(encoding="utf-8"))
         operateurs(pub, ops)
         controle_dl(pub, [(r["id"], r.get("dep") or "", r.get("t") or "", r.get("dl"), r.get("sv"), r.get("po")) for r in ix if r.get("k") == "dn"], ops_cles(dos))
+        import services_dn as X
+        mins = json.loads((dos / "ministeres.json").read_text(encoding="utf-8")) if (dos / "ministeres.json").exists() else \
+            json.loads((D / "ministeres.json").read_text(encoding="utf-8"))
+        cat = X.lire_ministeres_catalogue(); rang = {X.cle_ministere(l): i for i, f in enumerate(mins["familles"]) for l in f["libelles"]}
+        lab = {r["id"]: sorted(set(r.get("z") or []) | ({cat[r["id"]]} if r["id"] in cat else set())) for r in ix if r.get("k") == "dn"}
+        sans = sum(1 for l in lab.values() if not l); multi = sum(1 for l in lab.values() if len({rang.get(X.cle_ministere(t)) for t in l}) > 1)
+        meta = json.loads((D / "index_meta.json").read_text(encoding="utf-8"))
+        controle_ministeres(pub, mins, {int(i[3:]): l for i, l in lab.items()}, (sans, multi, meta.get("date_export")))
     print(f"\nServices : {compte['OK']} règle(s) passée(s), {compte['ÉCHEC']} échec(s).")
     sys.exit(1 if compte["ÉCHEC"] else 0)
 

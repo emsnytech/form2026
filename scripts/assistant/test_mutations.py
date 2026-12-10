@@ -412,7 +412,7 @@ with tempfile.TemporaryDirectory() as tmp:
         vu = avant in SVDN and any(l.startswith("ÉCHEC") and l[8:].startswith(regle) for l in out.splitlines())
         print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi})")
         rates += not vu; CAS.append(None)
-SVF = {f: (D / f).read_text(encoding="utf-8") for f in ("services_dn.json", "index.json", "services_corrections.json", "operateurs_nationaux.json") if (D / f).exists()}
+SVF = {f: (D / f).read_text(encoding="utf-8") for f in ("services_dn.json", "index.json", "services_corrections.json", "operateurs_nationaux.json", "ministeres.json") if (D / f).exists()}
 def sv_tel(f):   # numéro construit ici, pour qu'aucun ne figure en clair dans ce script (retirer_contacts.py --check)
     x = json.loads(f["services_dn.json"]); x["services"][0][1] += " 0" + "2 38" + " 00" * 3; f["services_dn.json"] = json.dumps(x, ensure_ascii=False)
 def sv_perdu(f): f["index.json"] = f["index.json"].replace(',"sv":0}', "}", 1).replace(',"sv":0,', ",", 1)
@@ -440,6 +440,14 @@ def op_inexistant(f): x = json.loads(f["operateurs_nationaux.json"]); x["operate
 def sv_sans_ensm(f): x = json.loads(f["services_corrections.json"]); x["corrections"] = [c for c in x["corrections"] if not c.get("portee_inconnue")]; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
 def sv_siret_vide(f): x = json.loads(f["services_corrections.json"]); x["corrections"][0]["siret"] = ""; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
 def op_sans_cnmss(f): x = json.loads(f["operateurs_nationaux.json"]); x["operateurs"] = [o for o in x["operateurs"] if o["cle"] != "18009004500014"]; f["operateurs_nationaux.json"] = json.dumps(x, ensure_ascii=False)
+def min_variantes(f):   # « Ministère de l'Intérieur » (apostrophe droite) laissé dans une famille à part
+    x = json.loads(f["ministeres.json"]); i = next(k for k, v in enumerate(x["familles"]) if v["code"] == "interieur")
+    x["familles"].insert(i + 1, {"code": "interieur_bis", "libelle": "Intérieur", "groupe": "ministere", "libelles": ["Ministère de l'Intérieur"]})
+    f["ministeres.json"] = json.dumps(x, ensure_ascii=False)
+def min_double(f):      # démarche à plusieurs familles : une famille comptée deux fois
+    x = json.loads(f["services_dn.json"])
+    d = next(d for s in x["services"] for d in s[7] if isinstance(d[3], list)); d[3] = [d[3][0]] + d[3]
+    f["services_dn.json"] = json.dumps(x, ensure_ascii=False)
 MUT_SVD = [("SV9", "téléphone dans services_dn.json (aucune exception de retirer_contacts.py)", sv_tel, []),
            ("SV1", "démarche du périmètre sans sv", sv_perdu, []),
            ("SV8", "corrections éditoriales retirées (« Préfectures » des taxis rendues à la DDT)", sv_sans_corr, ["--jeu"]),
@@ -455,6 +463,8 @@ MUT_SVD = [("SV9", "téléphone dans services_dn.json (aucune exception de retir
            ("SV14", "dl sur une démarche de portée inconnue (ENSM de Prémanon, sans dep)", dl_ensm, []),
            ("SV13", "opérateur arbitré retiré (Caisse nationale militaire de sécurité sociale)", op_sans_cnmss, []),
            ("SV10", "correction au SIRET vide sans « portee_inconnue »", sv_siret_vide, []),
+           ("SV16", "table qui laisse deux variantes du même ministère (apostrophe droite à part)", min_variantes, []),
+           ("SV16", "démarche à ministères multiples comptée deux fois dans la même famille", min_double, []),
            ("SV15", "correction de l'ENSM retirée (formation de Prémanon hors du référentiel)", sv_sans_ensm, ["--jeu"])]
 with tempfile.TemporaryDirectory() as tmp:
     for regle, quoi, muter, opt in MUT_SVD:

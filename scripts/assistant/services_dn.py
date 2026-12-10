@@ -61,7 +61,43 @@ def _f(x):
     except (TypeError, ValueError): return None
 
 
-def lignes(index, slim, contacts, date_ref):
+def cle_ministere(l):
+    """Normalisation de ministeres.json : apostrophe droite → typographique, espaces réduits, casse ignorée."""
+    return " ".join(str(l).replace("'", "’").split()).casefold()
+
+
+def lire_ministeres_catalogue():
+    """{DN-id: ministère déclaré} du catalogue FORM (app_demarches_*.json, champ « ministere »)."""
+    out = {}
+    for f in sorted(RACINE.glob("app_demarches_*.json")):
+        for x in json.loads(f.read_text(encoding="utf-8")):
+            if x.get("ministere"): out["DN-%s" % x["demarche"]] = x["ministere"]
+    return out
+
+
+def table_ministeres(data):
+    """(familles [[code, libellé, groupe]], {libellé normalisé: rang de famille}, rang de « Non renseigné »). Arrêt si un libellé
+    est dans deux familles (deux variantes du même ministère laissées à part)."""
+    fam, rang = data["familles"], {}
+    for i, f in enumerate(fam):
+        for l in f["libelles"]:
+            k = cle_ministere(l)
+            if k in rang and rang[k] != i: sys.exit(f"ministeres.json : « {l} » dans deux familles ({fam[rang[k]]['code']}, {f['code']})")
+            rang[k] = i
+    nr = [i for i, f in enumerate(fam) if f["groupe"] == "non_renseigne"]
+    if len(nr) != 1: sys.exit("ministeres.json : une seule famille du groupe « non_renseigne » attendue")
+    return [[f["code"], f["libelle"], f["groupe"]] for f in fam], rang, nr[0]
+
+
+def codes_ministere(labels, rang, nr):
+    """Rangs des familles d'une démarche (une fois par famille, triés) ; « Non renseigné » sans libellé ; None si un libellé
+    n'est pas dans la table."""
+    if not labels: return [nr]
+    k = [rang.get(cle_ministere(l)) for l in labels]
+    return None if None in k else sorted(set(k))
+
+
+def lignes(index, slim, contacts, date_ref, mins=None):
     """Une ligne par démarche DN de l'index (le SIRET de confiance se juge sur toutes), `perim` pour le périmètre D9."""
     out = []
     for x in index:
@@ -72,7 +108,9 @@ def lignes(index, slim, contacts, date_ref):
         out.append({"id": x["id"], "titre": a[8] or x.get("t") or "", "organisme": a[5] or "", "service_nom": (a[9] if len(a) > 9 else "") or "",
                     "siret": a[4] or "", "departement_siret": a[7] or "", "dossiers": a[3] or 0, "dep": x.get("dep"), "po": x.get("po"), "fe": x.get("fe") or "",
                     "adr": c.get("adresse") or "", "lat": _f(c.get("lat")), "lon": _f(c.get("lon")),
-                    "perim": x.get("po") == "dep" and (not x.get("fe") or x["fe"] > date_ref), "ouverte": not x.get("fe") or x["fe"] > date_ref})
+                    "perim": x.get("po") == "dep" and (not x.get("fe") or x["fe"] > date_ref), "ouverte": not x.get("fe") or x["fe"] > date_ref,
+                    # ministères déclarés (PR H) : catalogue et champ z de l'index, sans doublon
+                    "min": sorted(set(x.get("z") or []) | ({(mins or {})[x["id"]]} if x["id"] in (mins or {}) else set()))})
     return out
 
 
@@ -316,10 +354,11 @@ def est_operateur(siret, cles):
     return bool(siret) and (siret in cles or siret[:9] in cles)
 
 
-def publier(services, P, date_ref, sirene=None, ops=None):
+def publier(services, P, date_ref, sirene=None, ops=None, mins=None):
     sys.path.insert(0, str(RACINE / "scripts")); from retirer_contacts import masquer_donnees
     fams = sorted({x["fam"] for x in services}); ss = (sirene or {}).get("siret", {})
-    out_s, sv = [], {}
+    out_s, sv, inconnus = [], {}, collections.Counter()
+    fam_m, rang_m, nr_m = table_ministeres(mins) if mins else ([], {}, None)
     for i, x in enumerate(services):
         lieux = list(x["lieux"])
         L = []
@@ -332,7 +371,12 @@ def publier(services, P, date_ref, sirene=None, ops=None):
         dem = []
         for r in sorted(x["rows"], key=lambda r: int(r["id"][3:])):
             li = lieux.index(r["lieu"]) if r["lieu"] else (-2 if r["gestion"] else -1)
-            dem.append([int(r["id"][3:]), li, PM_CODES.index(r["pm"])]); sv[r["id"]] = i
+            d = [int(r["id"][3:]), li, PM_CODES.index(r["pm"])]
+            if mins:
+                k = codes_ministere(r.get("min") or [], rang_m, nr_m)
+                if k is None: inconnus.update(l for l in r["min"] if cle_ministere(l) not in rang_m); k = [nr_m]
+                d.append(k[0] if len(k) == 1 else k)
+            dem.append(d); sv[r["id"]] = i
         out_s.append([x["dep"], masquer_donnees(x["nom"]), 1 if x["src_nom"] == "Annuaire" else 0, fams.index(x["fam"]), x["ech"], x["siret"] or "", L, dem])
     return {"objet": "Référentiel des services de Démarche Numérique pour la carte des démarches par département (scripts/assistant/services_dn.py). "
                      "Un service = une identité (SIRET de confiance, sinon intitulé) dans le département du lieu ; ses lieux sont les marqueurs de la carte. "
@@ -344,13 +388,14 @@ def publier(services, P, date_ref, sirene=None, ops=None):
                        "Annuaire de l'administration (DILA, licence ouverte) ; Sirene (INSEE, nature juridique, état et point de l'établissement)",
             "champs_service": ["dep", "nom", "nom_annuaire", "famille", "echelon", "siret", "lieux", "demarches"],
             "champs_lieu": ["lat", "lon", "adresse", "source_point"], "sources_point": SOURCES_POINT,
-            "champs_demarche": ["numero", "lieu (-1 sans adresse localisée, -2 adresse de gestion)", "perimetre"],
+            "champs_demarche": ["numero", "lieu (-1 sans adresse localisée, -2 adresse de gestion)", "perimetre"] + (["ministere (rang dans « ministeres », ou liste de rangs)"] if mins else []),
             "echelons": {"loc": "départemental ou local", "reg": "régional", "multi": "plusieurs départements", "nat": "national",
                          "etab": "établissement", "ind": "indéterminé"},
             "familles": fams, "perimetres": PM_CODES,
+            **({"ministeres": fam_m, "ministeres_groupes": {g["code"]: g["libelle"] for g in mins["groupes"]}, "ministeres_aide": mins["aide"]} if mins else {}),
             "siret_fermes": sorted({x["siret"] for x in services if x["siret"] and (ss.get(x["siret"]) or ["A"])[0] == "F"}),
             "operateurs_nationaux": [i for i, x in enumerate(out_s) if est_operateur(x[5], ops or set())],
-            "services": out_s}, sv
+            "services": out_s}, sv, inconnus
 
 
 # --- dl : département du lieu, là où il diffère de dep, sur le sous-ensemble « local » (PR D, option b ; PR F) ----------
@@ -476,11 +521,12 @@ def charger(carto, slim_chemin=None):
     slim = {a[0]: a for a in map(json.loads, open(slim_chemin, encoding="utf-8"))}
     if not any(len(a) > 9 for a in slim.values()): sys.exit(f"{slim_chemin} n'a pas la colonne « nom du service » : relancer extraire_slim.py")
     index = json.loads((D / "index.json").read_text(encoding="utf-8"))
-    rows = lignes(index, slim, lire_contacts(D / "contacts_dn"), meta["date_export"])
+    rows = lignes(index, slim, lire_contacts(D / "contacts_dn"), meta["date_export"], lire_ministeres_catalogue())
     ann = Annuaire(json.loads((D / "annuaire_siret.json").read_text(encoding="utf-8")))
     sir = json.loads((D / "organismes_sirene.json").read_text(encoding="utf-8")).get("services", {})
     corr = corrections(json.loads((D / "services_corrections.json").read_text(encoding="utf-8")))
     corr["operateurs"] = operateurs(json.loads((D / "operateurs_nationaux.json").read_text(encoding="utf-8")))
+    corr["ministeres"] = json.loads((D / "ministeres.json").read_text(encoding="utf-8"))
     return meta, index, rows, ann, sir, corr
 
 
@@ -497,7 +543,7 @@ def corrections(data):
     return out
 
 
-CHAMPS_JEU = ["id", "titre", "organisme", "service_nom", "siret", "departement_siret", "dossiers", "dep", "po", "fe", "adr", "lat", "lon", "perim", "ouverte"]
+CHAMPS_JEU = ["id", "titre", "organisme", "service_nom", "siret", "departement_siret", "dossiers", "dep", "po", "fe", "adr", "lat", "lon", "perim", "ouverte", "min"]
 
 
 # SIRET ajoutés au jeu : DSDEN des Hautes-Alpes (« DSDEN04 - DSDEN05 »), dont l'Annuaire n'a qu'une fiche, dans les
@@ -541,7 +587,8 @@ def main():
     if a.jeu_test: return jeu_test(rows, meta, a.jeu_test)
     services, conf = construire(rows, ann, sir, corr)
     P = [r for r in rows if r["perim"]]
-    pub, sv = publier(services, P, meta["date_export"], sir, corr["operateurs"])
+    pub, sv, inconnus = publier(services, P, meta["date_export"], sir, corr["operateurs"], corr["ministeres"])
+    if inconnus: sys.exit("ministères déclarés absents de ministeres.json (à ranger par l'éditeur) : " + " ; ".join(f"{l} ({n})" for l, n in inconnus.most_common()))
     sortie = D / "services_dn.json"
     avant = json.loads(sortie.read_text(encoding="utf-8")) if sortie.exists() else None
     tmp = sortie.with_suffix(".tmp")
@@ -556,6 +603,12 @@ def main():
           f"sans lieu {sans} ({sans / max(1, len(P)) * 100:.1f} %) ; échelons {dict(ech)} ; {sortie.stat().st_size // 1024} Ko")
     print(f"dl (département du lieu, sous-ensemble « local ») : {len(dl)} démarches ; {sum(motifs.values())} démarches dont le service n'est pas "
           f"dans le département de dep : " + ", ".join(f"{m} {n}" for m, n in motifs.most_common()))
+    cm = collections.Counter(); multi = 0
+    for x in pub["services"]:
+        for d in x[7]:
+            k = d[3] if isinstance(d[3], list) else [d[3]]; multi += len(k) > 1
+            for c in k: cm[pub["ministeres"][c][0]] += 1
+    print(f"ministères (ministeres.json, {len(pub['ministeres'])} familles) : " + ", ".join(f"{c} {n}" for c, n in cm.most_common()) + f" ; {multi} démarches à plusieurs familles")
     for l in alertes(pub, avant, P, services, sir, seuils): print(l)
     orphelins = sorted(c for c in corr["operateurs"] if not any(est_operateur(x[5], {c}) for x in pub["services"]))
     print(f"opérateurs nationaux : {len(pub['operateurs_nationaux'])} services ({len(corr['operateurs'])} clés de operateurs_nationaux.json)")
