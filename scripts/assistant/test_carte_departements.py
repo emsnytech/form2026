@@ -20,7 +20,13 @@ Vérifie :
      Loiret mène à #parcourir-45 ;
   K7 filtre « Zone » : « Régionales » ne garde que les services régionaux ;
   K8 version avec assistant (FORM_SANS_API) : liste regroupée, aucune carte, « Voir la carte » vers la page FORM (#carte-45) ;
-  K9 aucune exception JavaScript.
+  K9 aucune exception JavaScript ;
+  K10 opérateurs nationaux (operateurs_nationaux.json, PR C) : à Paris, chaque service de la liste est dans le bloc replié des
+     organismes nationaux avec la pastille « Opérateur national », ni dans la liste principale ni sur la carte ; un service
+     d'établissement ou indéterminé hors de la liste reste dans la liste principale et sur la carte ;
+  K11 carte de France : chaque département a le niveau de teinte de son nombre de démarches (services_dn.json : aucune, 1 à
+     25, 26 à 75, 76 à 150, plus de 150) ; la légende donne ces cinq niveaux et le nombre de départements de chacun ; « aucune »
+     a des hachures.
 Les tuiles (Plan IGN) et Leaflet viennent d'Internet : sans réseau, K2 et K5 ne sont pas vérifiés (dit, sans échec).
 """
 import functools, http.server, json, math, sys, threading
@@ -38,18 +44,23 @@ def verifie(nom, ok, detail=""):
 
 
 def attendus():
-    sv = json.load(open(D / "services_dn.json"))
+    sv = json.load(open(D / "services_dn.json")); ops = set(sv.get("operateurs_nationaux", []))
     ix = {r["id"]: r for r in json.load(open(D / "index.json")) if r["k"] == "dn"}
     lim = json.load(open(D / "limites_dn.json"))
     retirees = set(lim.get("introuvables", [])) | set(lim.get("closes", {}))
+    # dates limites de dépôt passées : retirées par la page (Moteur.appliquerLimites, heure locale)
+    maintenant = __import__("datetime").datetime.now().strftime("%Y-%m-%dT%H:%M")
+    retirees |= {k for k, v in lim.get("limites", {}).items() if v < maintenant}
     jour = __import__("datetime").date.today().isoformat()
     A = {}
-    for x in sv["services"]:
+    for i, x in enumerate(sv["services"]):
         dem = [e for e in x[7] if f"DN-{e[0]}" in ix and f"DN-{e[0]}" not in retirees and not (ix[f"DN-{e[0]}"].get("fe") and ix[f"DN-{e[0]}"]["fe"] < jour)]
         if not dem: continue
-        a = A.setdefault(x[0], {"services": 0, "nat": 0, "sans": 0, "noms": {}, "lieux": []})
-        a["noms"][x[1]] = len(dem)
-        if x[4] == "nat": a["nat"] += len(dem); continue
+        a = A.setdefault(x[0], {"services": 0, "nat": 0, "sans": 0, "noms": {}, "lieux": [], "total": 0, "ops": [], "hors": []})
+        a["noms"][x[1]] = len(dem); a["total"] += len(dem)
+        if i in ops: a["ops"].append(x[1])
+        elif x[4] in ("ind", "etab") and any(e[1] >= 0 for e in dem): a["hors"].append(x[1])
+        if x[4] == "nat" or i in ops: a["nat"] += len(dem); continue
         a["services"] += any(e[1] >= 0 for e in dem)   # services de la liste principale (au moins une démarche placée)
         a["sans"] += sum(e[1] < 0 for e in dem)
         for k, l in enumerate(x[6]):
@@ -148,6 +159,21 @@ def main():
         verifie(f"K3 Paris : bloc replié « Organismes nationaux dont le siège est dans ce département ({A['75']['nat']}) »",
                 r and not r["open"] and r["s"].replace("\u202f", " ").replace("\xa0", " ") == f"Organismes nationaux dont le siège est dans ce département ({A['75']['nat']})", r)
         capture(pg, "paris_liste.png")
+        # K10 opérateurs nationaux : bloc replié, pastille, hors de la liste principale et de la carte
+        r = pg.evaluate("""() => { const nom = (d) => d.querySelector('summary').childNodes[0].textContent.trim();
+          return { princ: [...document.querySelectorAll('#p-groupes > .p-groupe')].map(nom),
+            nat: [...document.querySelectorAll('#p-nat .p-groupe')].map((d) => [nom(d), (d.querySelector('summary .p-pastille') || {}).textContent || '']) }; }""")
+        nat = dict(r["nat"]); ops75 = A["75"]["ops"]; hors = A["75"]["hors"][0] if A["75"]["hors"] else None
+        ok = ops75 and all(nat.get(o) == "Opérateur national" and o not in r["princ"] for o in ops75) and hors in r["princ"] and hors not in nat
+        pg.click("#p-voir-carte")
+        try:
+            pg.wait_for_selector("#p-map .mq", timeout=20000); pg.wait_for_timeout(800)
+            carte = pg.evaluate("() => [...new Set(P_GR.flatMap((g) => g.items.map((x) => x.s.nom)))]")
+            ok = ok and not set(ops75) & set(carte) and hors in carte
+        except Exception:
+            carte = None; print("        K10 Leaflet injoignable : carte non vérifiée")
+        verifie(f"K10 opérateurs nationaux ({', '.join(ops75)}) : bloc replié, pastille « Opérateur national », ni dans la liste principale ni sur la carte ; « {hors} » (hors de la liste) reste dans la liste et sur la carte",
+                ok, json.dumps([r["nat"], hors in r["princ"], carte and len(carte)], ensure_ascii=False))
         pg.close()
         # K4 département sans point (lieux du 978 retirés dans la réponse servie)
         pg = page("#parcourir-978", sans_lieux="978"); liste_prete(pg)
@@ -193,6 +219,18 @@ def main():
         verifie(f"K6a carte de France : {attendu} liens focalisables et nommés (départements, DROM, collectivités d'outre-mer), un seul par département",
                 r["n"] == attendu and len(set(r["codes"])) == attendu and r["noms"] and {"971", "976", "75", "2A", "987"} <= set(r["codes"]), r)
         capture(pg, "france.png", "#carte")
+        # K11 niveaux de teinte et légende
+        bornes = [0, 25, 75, 150, float("inf")]; niv = lambda k: next(i for i, b in enumerate(bornes) if k <= b)
+        r = pg.evaluate("""() => ({ liens: [...document.querySelectorAll('#carte svg a')].map((a) => [a.getAttribute('href').slice(11), a.getAttribute('class'), +a.dataset.n]),
+          leg: [...document.querySelectorAll('#carte .p-legende-fr li')].map((li) => li.textContent.replace(/[\u202f\xa0]/g, ' ')),
+          hach: !!document.querySelector('#carte pattern#p-hachures') && getComputedStyle(document.querySelector('#carte a.n0 path, #carte a.n0 rect') || document.body).fill.includes('p-hachures') })""")
+        faux = [(c, k, n) for c, k, n in r["liens"] if k != f"n{niv(A.get(c, {}).get('total', 0))}" or n != A.get(c, {}).get("total", 0)]
+        codes = {c for c, _, _ in r["liens"]}; par = [0] * 5
+        for c in codes: par[niv(A.get(c, {}).get("total", 0))] += 1
+        libelles = ["aucune démarche", "1 à 25 démarches", "26 à 75 démarches", "76 à 150 démarches", "plus de 150 démarches"]
+        leg = [f"{t} ({p} département{'s' if p > 1 else ''})" for t, p in zip(libelles, par)]
+        verifie(f"K11 carte de France : niveau de teinte de chaque département selon son nombre de démarches (services_dn.json), légende en cinq niveaux {par}, hachures pour « aucune »",
+                not faux and r["leg"] == leg and (r["hach"] or not par[0]), json.dumps([faux[:5], r["leg"], leg, r["hach"]], ensure_ascii=False))
         pg.click('#carte a[href="#parcourir-45"]:not([tabindex])'); liste_prete(pg)
         verifie("K6b le lien du Loiret mène à #parcourir-45 et à sa liste", pg.evaluate("() => location.hash") == "#parcourir-45" and pg.input_value("#p-dep") == "45")
         pg.close()

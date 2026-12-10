@@ -1,0 +1,24 @@
+{
+ "objet": "Opérateurs nationaux dont le siège est dans un département (services_dn.py, consigne « carte des démarches par département, la suite », PR C, C1). Les données ne distinguent pas un opérateur national d'un service local (famille « autre », échelon indéterminé ou établissement) : cette liste le dit. Clé : SIRET (un établissement) ou SIREN (toute l'unité légale) ; un service dont le SIRET correspond porte la pastille « Opérateur national », va dans le bloc « Organismes nationaux dont le siège est dans ce département » et sort de la carte. Liste plafonnée, relue et tranchée par l'éditeur ; jamais remplie par un script (la proposition vient de operateurs_nationaux_candidats.py, en CSV dans le dossier de rapport). Même esprit que services_corrections.json.",
+ "plafond": 60,
+ "operateurs": [
+  {
+   "cle": "90772288800019",
+   "nom": "Health Data Hub (Plateforme des données de santé)",
+   "remarque": "Paris, 27 démarches (demandes d'autorisation à la CNIL, avis du CESREES, études sous méthodologie de référence) : plateforme nationale des données de santé ; ses démarches valent pour toute la France. Famille « autre », échelon indéterminé dans les données.",
+   "decide": "consigne « carte des démarches par département, la suite », C1 (10 décembre 2026) : cas connu de la PR B"
+  },
+  {
+   "cle": "18751275100020",
+   "nom": "Agence du Numérique en Santé",
+   "remarque": "Paris, 13 démarches (contrats d'adhésion, cartes et certificats des structures de santé, déclarations d'incident) : groupement d'intérêt public national (nature 7410). Famille « autre », échelon indéterminé dans les données.",
+   "decide": "consigne « carte des démarches par département, la suite », C1 (10 décembre 2026) : cas connu de la PR B"
+  },
+  {
+   "cle": "19753471200017",
+   "nom": "Cnam-Intec (Conservatoire national des arts et métiers)",
+   "remarque": "Paris, 162 démarches (inscriptions aux formations de comptabilité et gestion, DCG et DSCG, tutorat, conventions de stage) : établissement du Conservatoire national des arts et métiers, ouvert à tous. Rangé en enseignement supérieur, échelon établissement, dans les données. Clé au SIRET : les centres régionaux du Cnam restent locaux.",
+   "decide": "consigne « carte des démarches par département, la suite », C1 (10 décembre 2026) : cas connu de la PR B"
+  }
+ ]
+}

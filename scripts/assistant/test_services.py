@@ -23,7 +23,10 @@ Règles (consigne « carte des démarches par département », phase 2, et § 7 
   rendus à la préfecture ou à la DDT ; les Archives départementales restent au Conseil départemental ;
 - SV12 codes postaux dont les trois premiers chiffres ne sont pas le département (relecture de la PR B) : Saint-Martin
   (97150) dans le 978, Saint-Barthélemy (97133) dans le 977, codes CEDEX de La Réunion (977xx, 978xx) dans le 974 ;
-- SV10 services_corrections.json : sous son plafond, chaque correction a sa remarque, sa décision et une identité complète.
+- SV10 services_corrections.json : sous son plafond, chaque correction a sa remarque, sa décision et une identité complète ;
+- SV13 operateurs_nationaux.json (PR C) : non vide, sous son plafond, chaque entrée complète (clé SIRET ou SIREN, nom, remarque,
+  décision) et désigne au moins un service ; « operateurs_nationaux » de services_dn.json est exactement l'ensemble des
+  services dont le SIRET est dans la liste (données publiées seulement : le jeu du Loiret n'a pas d'opérateur national).
 
 Sortie : « OK » ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. Lancé en CI (controle-fiches.yml) et par maj.py.
 """
@@ -151,6 +154,18 @@ def controles(pub, sv, perim, adresses, ann, corr, taille=None, taille_sv=None, 
     dit(len(l) + len(nm) <= corr["plafond"] and not bad, f"SV10 services_corrections.json : {len(l)} corrections et {len(nm)} nom(s) (plafond {corr['plafond']}), chacun complet", ", ".join(bad))
 
 
+def operateurs(pub, ops):
+    l = ops.get("operateurs", [])
+    bad = [o.get("cle") or "?" for o in l if not (re.fullmatch(r"\d{9}|\d{14}", o.get("cle") or "") and o.get("nom") and o.get("remarque") and o.get("decide"))]
+    sx = pub["services"]; de = lambda c: {i for i, x in enumerate(sx) if x[5] and (x[5] == c or x[5][:9] == c)}
+    bad += [f"{o['cle']} ne désigne aucun service" for o in l if o.get("cle") and not de(o["cle"])]
+    attendu = set().union(*[de(o.get("cle") or "") for o in l]) if l else set()
+    if set(pub.get("operateurs_nationaux", [])) != attendu: bad.append(f"operateurs_nationaux de services_dn.json : {sorted(pub.get('operateurs_nationaux', []))} au lieu de {sorted(attendu)}")
+    dit(l and len(l) <= ops.get("plafond", 0) and not bad,
+        f"SV13 operateurs_nationaux.json : {len(l)} opérateur(s) (plafond {ops.get('plafond')}), chacun complet et rattaché à un service ; {len(attendu)} service(s) marqué(s) dans services_dn.json",
+        " ; ".join(bad) if l else "liste vide")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dossier", default=str(D)); ap.add_argument("--jeu", action="store_true")
@@ -189,6 +204,9 @@ def main():
         taille_sv = sum(len(m.group(0)) for m in re.finditer(r',"sv":\d+', ix_brut))
         print(f"services_dn.json du {pub['date']} : {len(pub['services'])} services, {sum(len(x[6]) for x in pub['services'])} lieux")
         controles(pub, sv, perim, adresses, ann, corr, len(brut.encode("utf-8")), taille_sv, brut)
+        ops = json.loads((dos / "operateurs_nationaux.json").read_text(encoding="utf-8")) if (dos / "operateurs_nationaux.json").exists() else \
+            json.loads((D / "operateurs_nationaux.json").read_text(encoding="utf-8"))
+        operateurs(pub, ops)
     print(f"\nServices : {compte['OK']} règle(s) passée(s), {compte['ÉCHEC']} échec(s).")
     sys.exit(1 if compte["ÉCHEC"] else 0)
 

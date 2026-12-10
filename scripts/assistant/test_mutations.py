@@ -397,18 +397,22 @@ with tempfile.TemporaryDirectory() as tmp:
         vu = avant in SVDN and any(l.startswith("ÉCHEC") and l[8:].startswith(regle) for l in out.splitlines())
         print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({quoi})")
         rates += not vu; CAS.append(None)
-SVF = {f: (D / f).read_text(encoding="utf-8") for f in ("services_dn.json", "index.json", "services_corrections.json")}
+SVF = {f: (D / f).read_text(encoding="utf-8") for f in ("services_dn.json", "index.json", "services_corrections.json", "operateurs_nationaux.json")}
 def sv_tel(f):   # numéro construit ici, pour qu'aucun ne figure en clair dans ce script (retirer_contacts.py --check)
     x = json.loads(f["services_dn.json"]); x["services"][0][1] += " 0" + "2 38" + " 00" * 3; f["services_dn.json"] = json.dumps(x, ensure_ascii=False)
 def sv_perdu(f): f["index.json"] = f["index.json"].replace(',"sv":0}', "}", 1).replace(',"sv":0,', ",", 1)
 def sv_sans_corr(f): x = json.loads(f["services_corrections.json"]); x["corrections"] = []; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
 def sv_sans_ddt95(f): x = json.loads(f["services_corrections.json"]); x["corrections"] = [c for c in x["corrections"] if c["intitule"] != "DDT95"]; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
 def sv_corr_vide(f): x = json.loads(f["services_corrections.json"]); x["corrections"][0]["remarque"] = ""; f["services_corrections.json"] = json.dumps(x, ensure_ascii=False)
+def op_vide(f): x = json.loads(f["operateurs_nationaux.json"]); x["operateurs"] = []; f["operateurs_nationaux.json"] = json.dumps(x, ensure_ascii=False)
+def op_inexistant(f): x = json.loads(f["operateurs_nationaux.json"]); x["operateurs"][0]["cle"] = "9" * 14; f["operateurs_nationaux.json"] = json.dumps(x, ensure_ascii=False)
 MUT_SVD = [("SV9", "téléphone dans services_dn.json (aucune exception de retirer_contacts.py)", sv_tel, []),
            ("SV1", "démarche du périmètre sans sv", sv_perdu, []),
            ("SV8", "corrections éditoriales retirées (« Préfectures » des taxis rendues à la DDT)", sv_sans_corr, ["--jeu"]),
            ("SV10", "correction sans remarque", sv_corr_vide, []),
-           ("SV11", "correction DDT95 retirée (louveterie rendue au Conseil départemental du Val-d'Oise)", sv_sans_ddt95, ["--jeu"])]
+           ("SV11", "correction DDT95 retirée (louveterie rendue au Conseil départemental du Val-d'Oise)", sv_sans_ddt95, ["--jeu"]),
+           ("SV13", "liste des opérateurs nationaux vide", op_vide, []),
+           ("SV13", "opérateur national au SIRET inexistant", op_inexistant, [])]
 with tempfile.TemporaryDirectory() as tmp:
     for regle, quoi, muter, opt in MUT_SVD:
         f = dict(SVF); muter(f)
