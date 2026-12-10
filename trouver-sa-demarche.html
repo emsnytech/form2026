@@ -952,13 +952,17 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
   const siglePublic = (q, pub) => { if (!SIGLES) return false; const n = " " + norm(q) + " "; return n.trim().split(" ").some((w) => SIGLES[w] && SIGLES[w].public === pub); };
   function sensSigle(sg, n) { const e = SIGLES && SIGLES[sg]; if (!e) return "";
     const c = (e.contextes || []).find((x) => x.si.some((w) => n.includes(" " + w + " "))); return (c || e).sens; }
+  // ---------- Département effectif d'une démarche en ligne (PR G, 10 décembre 2026) : « dl d'abord ». dl, le département du
+  // lieu du service (services_dn.py, sous-ensemble « local », seulement quand il diffère de dep), sinon dep. Seule lecture du
+  // département d'une démarche par le moteur, « Où aller » et la page : retirer dl de l'index ramène à l'état précédent.
+  const depEffectif = (r) => (r && (r.dl || r.dep)) || "";
   // ---------- Démarche préfectorale ou départementale sans territoire : une ligne par département qui propose en ligne une
   // démarche pertinente pour la question (titre portant un terme de la question), la mieux classée ; triées par département.
   function departementsEnLigne(ix, q, opt = {}) {
     const P = pertinence(ix, q, opt), parDep = new Map();
     for (const x of search(ix, q, { ...opt, source: "dn", k: 80 })) {
-      const r = x.r; if (!r.dep || parDep.has(r.dep) || !P.pertinente(r.id) || !termeAuTitre(q, r)) continue;
-      parDep.set(r.dep, r);
+      const r = x.r, rd = depEffectif(r); if (!rd || parDep.has(rd) || !P.pertinente(r.id) || !termeAuTitre(q, r)) continue;
+      parDep.set(rd, r);
     }
     return [...parDep].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([dep, r]) => ({ dep, r }));
   }
@@ -1097,9 +1101,9 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
       if (source && r.k !== source) return true;
       if (r.k === "dn") {
         if (pub && PUBLIC_DN[pub] && !PUBLIC_DN[pub].includes(r.cat)) return true;
-        if (dep && r.dep && r.dep !== dep) return true; // garde les démarches nationales (« nat ») et de département inconnu (« inc »)
-        if (jumelles.has(i) && !(dep && r.dep === dep)) return true;
-        if (depsRegion && r.dep && !depsRegion.includes(r.dep)) return true;
+        if (dep && depEffectif(r) && depEffectif(r) !== dep) return true; // garde les démarches nationales (« nat ») et de département inconnu (« inc »)
+        if (jumelles.has(i) && !(dep && depEffectif(r) === dep)) return true;
+        if (depsRegion && depEffectif(r) && !depsRegion.includes(depEffectif(r))) return true;
         if (ouvertes && r.fe && r.fe < today) return true;
       } else {
         // public choisi : la fiche le déclare, ou son titre le nomme (« Créer votre compte association », déclarée « Particuliers »)
@@ -1119,9 +1123,9 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
       if (casParticulierTitre(r, q)) s *= 0.7;   // cas particulier que la question ne nomme pas
       // Fiche service-public propre à un département (« Allier (03) : … ») hors du département connu : après la fiche nationale.
       if (r.k === "sp") { const md = /^[^:]{2,60}\((\d{2,3}|2A|2B)\)\s*:/.exec(r.t); if (md && md[1] !== (dep || depLieu)) s *= 0.7; }
-      if (r.k === "dn") { s *= 1 + 0.12 * Math.log10(1 + r.n); if (dep && r.dep === dep) s *= 1.15; else if (depLieu && r.dep === depLieu) s *= 1.3;
-        else if (depsRegion && r.dep && depsRegion.includes(r.dep)) s *= 1.15;
-        else if (!dep && !depLieu && !depsRegion && (r.po ? r.po !== "nat" : !!r.dep)) s *= 0.7;   // territoire inconnu : une démarche locale (département connu ou non) passe après la fiche nationale
+      if (r.k === "dn") { s *= 1 + 0.12 * Math.log10(1 + r.n); const rd = depEffectif(r); if (dep && rd === dep) s *= 1.15; else if (depLieu && rd === depLieu) s *= 1.3;
+        else if (depsRegion && rd && depsRegion.includes(rd)) s *= 1.15;
+        else if (!dep && !depLieu && !depsRegion && (r.po ? r.po !== "nat" : !!rd)) s *= 0.7;   // territoire inconnu : une démarche locale (département connu ou non) passe après la fiche nationale
         if (r.dp && r.dp >= ilYaUnAn) s *= 1.15;
         if (r.tc) s *= 0.7;   // titre qui ressemble à un identifiant interne (« Bilan_4BNaap12_… ») : rétrogradé, quelle que soit la portée
         const yrs = (r.t.match(/20[12]\d/g) || []).map(Number); if (yrs.length && Math.max(...yrs) < ANNEE - 1) s *= 0.6; }
@@ -1241,7 +1245,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
   // dans la liste (« Autres pistes »).
   function principalDe(liste, q, opt = {}) {
     const { pub = "", dep = "" } = opt, d = departementConnu(q, dep);
-    const ailleurs = (r) => !!d && r.k === "dn" && !!r.dep && r.dep !== d;
+    const ailleurs = (r) => !!d && r.k === "dn" && !!depEffectif(r) && depEffectif(r) !== d;
     const pro = (r) => (!pub || pub === "particulier") && ((RESERVEE_PROS.test(r.t + " " + (r.d || "")) || VARIANTE_EMPLOYEUR.test(r.t)));
     // Département connu : une démarche locale de département inconnu (po « inc ») passe après celles du département,
     // nationales et fiches.
@@ -1268,8 +1272,8 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     }
     return (r._dep = d);
   }
-  const porteeDe = (r) => r.k !== "dn" ? (depRessource(r) ? "dep" : "nat") : r.po || (r.dep ? "dep" : "nat");
-  const depDe = (r) => r.k === "dn" ? r.dep : depRessource(r);
+  const porteeDe = (r) => r.k !== "dn" ? (depRessource(r) ? "dep" : "nat") : r.po || (depEffectif(r) ? "dep" : "nat");
+  const depDe = (r) => r.k === "dn" ? depEffectif(r) : depRessource(r);
   // Termes trop généraux : ils ne comptent jamais pour la condition sur le titre (« démarche sûre », « Comprendre », « Aussi
   // pour vous »). Comparés aux mots de la question : un terme est écarté si tous les mots de la question qui le donnent
   // sont de la liste (« informatique » n'est pas écarté par « information », qui a la même racine).
@@ -1401,7 +1405,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     }
     // Ordre de préférence de principalDe : ni autre département, ni département inconnu quand le territoire est connu,
     // ni démarche réservée aux professionnels ; parmi les 5 premiers, la première sûre.
-    const ailleurs = (r) => !!d && r.k === "dn" && !!r.dep && r.dep !== d;
+    const ailleurs = (r) => !!d && r.k === "dn" && !!depEffectif(r) && depEffectif(r) !== d;
     const ordre = liste.filter((r) => !ailleurs(r));
     const sures = ordre.slice(0, 5).filter((r) => sure(r, q, { ...opt, ix, tete: ordre[0] }, P));
     // « Votre démarche » est d'abord une démarche : une fiche d'information sûre cède la place à un service en ligne ou à un
@@ -1451,11 +1455,11 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     if (nat.length) return { principal: nat[0], possibles: nat.slice(1, 3), fiche, question: "", message: "", recs };
     // Pas de question de lieu quand la démarche n'a qu'un territoire, ou quand elle s'adresse aux collectivités (le lieu
     // de l'usager n'y change rien).
-    const territoires = new Set(locales.map((r) => r.dep || "?"));
+    const territoires = new Set(locales.map((r) => depEffectif(r) || "?"));
     if (locales.length && !territoires.has("?") && territoires.size === 1) return { principal: locales[0], possibles: locales.slice(1, 3), fiche, question: "", message: "", recs };
     if (!dep && locales.length && locales.every(pourCollectivites)) return { principal: null, possibles: locales.slice(0, 3), fiche, question: "", message: "", recs };
     if (!dep) return { principal: null, possibles: locales, fiche, question: item.question_lieu || "Dans quel département habitez-vous ?", message: "", recs };
-    const v = locales.find((r) => r.dep === dep);
+    const v = locales.find((r) => depEffectif(r) === dep);
     if (v) return { principal: v, possibles: [], fiche, question: "", message: "", recs };
     return { principal: null, possibles: [], fiche, question: "", message: "Pas de démarche en ligne pour ce département : voici la fiche officielle et le guichet.", recs };
   }
@@ -1667,7 +1671,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
+  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);
 /*moteur:fin*/</script>
@@ -1889,7 +1893,7 @@ async function afficherParcours() {
   const { groupes, total } = groupesDuDep(S, d);
   const mots = Moteur.norm($("p-filtre").value).split(" ").filter(Boolean), zone = $("p-zone").value;
   // Démarches du département dont la portée n'est pas déterminée (po « inc ») : hors du référentiel des services, listées à part.
-  const inc = $("p-zone").value ? [] : IX.recs.filter((r) => ouverte(r) && r.dep === d && r.po === "inc" && (!mots.length || mots.every((m) => (" " + Moteur.norm(r.t + " " + r.o) + " ").includes(m))));
+  const inc = $("p-zone").value ? [] : IX.recs.filter((r) => ouverte(r) && Moteur.depEffectif(r) === d && r.po === "inc" && (!mots.length || mots.every((m) => (" " + Moteur.norm(r.t + " " + r.o) + " ").includes(m))));
   const nat = IX.recs.filter((r) => ouverte(r) && r.po === "nat").length;
   const locaux = groupes.filter((g) => g.z !== "nat"), nationaux = groupes.filter((g) => g.z === "nat");
   const nPlace = locaux.reduce((a, g) => a + g.dem.filter((x) => x.lieu >= 0).length, 0);
@@ -2208,7 +2212,7 @@ function carteDemarche(r) {
   const el = $("carte-demarche"); if (!r) { el.hidden = true; return; }
   let h = `<h2 id="h-demarche">Votre démarche</h2>${rienAFaire(r)}<p class="titre">${esc(r.t)}</p>${descDem(r)}`;
   if (r.k === "dn") {
-    const lieu = r.dep ? r.dep + " " + (DEPNAME[r.dep] || "") : r.po === "nat" ? "nationale" : "";
+    const rd = Moteur.depEffectif(r), lieu = rd ? rd + " " + (DEPNAME[rd] || "") : r.po === "nat" ? "nationale" : "";
     const L = ligneSymboles(r, `${nomOrg(r)}${lieu ? " · " + lieu : ""} · Démarche Numérique`, `${nomOrg(r)}${lieu ? " · " + lieu : ""} · en ligne sur Démarche Numérique`);
     h += `<p class="org ligne-symb">${L.ligne}</p>${L.detail}${lignePapier(r).replace(/^<span class="papier">([\s\S]*)<\/span>$/, '<p class="papier">$1</p>')}`;
     if (r.po === "inc") h += `<p class="avert">Démarche locale&nbsp;: vérifiez qu'elle concerne votre commune.</p>`;
@@ -2216,7 +2220,7 @@ function carteDemarche(r) {
     // propose de préciser le département (règle « nationale devant », Moteur.jumellesDe).
     // Département choisi qui a la sienne : elle est citée sous la nationale.
     const jum = r.po === "nat" ? Moteur.jumellesDe(IX, r).map((i) => IX.recs[i]) : [], dep = $("dep").value;
-    const sienne = dep && jum.find((x) => x.dep === dep);
+    const sienne = dep && jum.find((x) => Moteur.depEffectif(x) === dep);
     if (jum.length && !dep)
       h += `<p class="jumelles" id="jumelles">Certains départements ont leur propre démarche&nbsp;: <button type="button" class="lien-changer" id="preciser-dep">préciser le vôtre</button></p>`;
     else if (sienne) {
@@ -2295,7 +2299,7 @@ function autresPistes(reste) {
   $("autres-liste").innerHTML = reste.map((r) => {
     const g = (ORIGINE === "simple" && Moteur.regroupements && Moteur.regroupements.get(r.id)) || [];
     const lien = r.k === "dn" ? dnUrl(r) : lienSp(r);
-    const meta = r.k === "dn" ? `Démarche en ligne · ${nomOrg(r)}${r.dep ? " · " + r.dep : r.po === "nat" ? " · nationale" : " · département inconnu"}` : `${typeLib(r)} · service-public.gouv.fr`;
+    const meta = r.k === "dn" ? `Démarche en ligne · ${nomOrg(r)}${Moteur.depEffectif(r) ? " · " + Moteur.depEffectif(r) : r.po === "nat" ? " · nationale" : " · département inconnu"}` : `${typeLib(r)} · service-public.gouv.fr`;
     return `<li><a href="${esc(lien)}" target="_blank" rel="noopener">${esc(r.t)}</a><span class="meta">${esc(meta)}${r.po === "inc" ? " · démarche locale, vérifiez qu'elle concerne votre commune" : ""}</span>${lignePapier(r)}`
       + (g.length ? `<details><summary>+ ${g.length} autre${g.length > 1 ? "s" : ""} démarche${g.length > 1 ? "s" : ""} de ${esc(nomOrg(r))}</summary><ul>${g.map((x) => `<li><a href="${esc(dnUrl(x))}" target="_blank" rel="noopener">${esc(x.t)}</a> ${esc(x.dep || "")}</li>`).join("")}</ul></details>` : "") + `</li>`;
   }).join("");
@@ -2331,7 +2335,7 @@ window.majCherche = () => { if (IX && QCOUR) commentCherche(QCOUR); };
 // qui renvoie à une démarche en ligne.
 const enLigne = (r) => !!r && (r.k === "dn" || /Téléservice|selNG|ormulaire/i.test(r.ty) || (estFiche(r) && resDe(r).some((x) => /Téléservice|selNG/i.test(x.ty))));
 // Territoire d'une démarche, toujours visible dans « Démarches possibles ».
-const territoire = (r) => r.k !== "dn" ? "nationale" : r.dep ? `${DEPNAME[r.dep] || r.dep} (${r.dep})` : r.po === "nat" ? "nationale" : "département inconnu";
+const territoire = (r, rd = Moteur.depEffectif(r)) => r.k !== "dn" ? "nationale" : rd ? `${DEPNAME[rd] || rd} (${rd})` : r.po === "nat" ? "nationale" : "département inconnu";
 // Invitation à reformuler, avec trois exemples (aucun résultat pertinent, ou aucune démarche possible pertinente).
 function invitationReformuler() {
   return `<p>${esc(MESSAGES.autrement)}</p><div class="chips">${EXEMPLES.slice(0, 3).map((x, i) => `<button type="button" class="chip" data-i="${i}">${esc(x.q)}</button>`).join("")}</div>`;
@@ -2492,7 +2496,7 @@ function showPrepared(e) {
 // ---------- Outils donnés à l'assistant
 function compact(r) {
   const o = { ref: r.id, source: r.k === "dn" ? "démarche en ligne (Démarche Numérique)" : "fiche service-public.gouv.fr (" + r.ty + ")", titre: r.t, extrait: (r.d || "").slice(0, 170) };
-  if (r.k === "dn") { o.organisme = r.o; o.departement = r.dep ? r.dep + " " + (DEPNAME[r.dep] || "") : "national ou non précisé"; o.public = PUBLAB[r.cat] || r.cat; o.dossiers_deposes = r.n; if (r.fe) o.date_fermeture = r.fe; }
+  if (r.k === "dn") { o.organisme = r.o; o.departement = Moteur.depEffectif(r) ? Moteur.depEffectif(r) + " " + (DEPNAME[Moteur.depEffectif(r)] || "") : "national ou non précisé"; o.public = PUBLAB[r.cat] || r.cat; o.dossiers_deposes = r.n; if (r.fe) o.date_fermeture = r.fe; }
   else { o.public = r.aud; if (r.l) o.lien_formulaire_ou_teleservice = "oui"; }
   return o;
 }
@@ -2507,7 +2511,7 @@ function qualites(r) {
 }
 function details(r) { return { ...detailsBruts(r), ...qualites(r) }; }
 function detailsBruts(r) {
-  if (r.k === "dn") return { ref: r.id, titre: r.t, description: r.d, organisme: r.o, departement: r.dep || "national ou non précisé", public: PUBLAB[r.cat] || r.cat, dossiers_deposes: r.n, nombre_de_champs: r.ch, pieces_justificatives: r.pj, donnees_preremplies: r.pre, moment_de_vie: r.ev && r.ev !== "hors_perimetre" ? r.ev.replace(/_/g, " ") : "", fiches_service_public_liees: r.fd, date_fermeture: r.fe || "" };
+  if (r.k === "dn") return { ref: r.id, titre: r.t, description: r.d, organisme: r.o, departement: Moteur.depEffectif(r) || "national ou non précisé", public: PUBLAB[r.cat] || r.cat, dossiers_deposes: r.n, nombre_de_champs: r.ch, pieces_justificatives: r.pj, donnees_preremplies: r.pre, moment_de_vie: r.ev && r.ev !== "hors_perimetre" ? r.ev.replace(/_/g, " ") : "", fiches_service_public_liees: r.fd, date_fermeture: r.fe || "" };
   return { ref: r.id, type: r.ty, titre: r.t, description: r.d, public: r.aud, theme: r.th, documents_a_fournir: r.docs, cerfa: r.cerfa, a_un_lien_formulaire_ou_teleservice: !!r.l, demarches_en_ligne_liees: r.dn, modalite: r.m };
 }
 const TOOLS = [
@@ -2847,10 +2851,10 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     return `<div class="ou-s"><strong>${esc(s.nom)}</strong>${adr ? `<div>${esc(adr)}</div>` : ""}${blocHoraires(horairesAnnuaire(s.plage_ouverture))}${contacts(tels, mails, "Annuaire de l'administration (DILA)", s.url_service_public)}<div class="links">${liens}</div></div>`;
   }
   // Portée d'une démarche en ligne (champ « po » de l'index) ; un index plus ancien, sans ce champ, confond nationale et inconnue.
-  const portee = (r) => r.po || (r.dep ? "dep" : "nat");
+  const portee = (r) => r.po || (Moteur.depEffectif(r) ? "dep" : "nat");
   // Une démarche en ligne n'a de guichet local que si elle relève du département de l'usager : une démarche nationale
   // ou d'un autre département n'est pas reçue par le service de sa commune.
-  const duDepartement = (r, c) => r.k === "dn" && !!r.dep && r.dep === c.dep;
+  const duDepartement = (r, c) => r.k === "dn" && !!Moteur.depEffectif(r) && Moteur.depEffectif(r) === c.dep;
   // Sans API : lien vers la recherche officielle de l'Annuaire pour la commune (résultats classés par distance).
   const lienAnnuaireUrl = (c, quoi) => `https://lannuaire.service-public.gouv.fr/recherche?whoWhat=${encodeURIComponent(quoi || "")}&where=${encodeURIComponent(c.nom + " (" + c.dep + ")")}`;
   function lienAnnuaire(c, quoi) {
@@ -3126,7 +3130,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     const dep = COMMUNE ? COMMUNE.dep : $("dep").value;
     // Le seuil de pertinence ne vaut que pour la recherche simple : une démarche citée par l'assistant est déjà retenue.
     const P = origine() === "simple" ? Moteur.pertinence(IX, $("q").value, { pub, dep }) : { pertinente: () => true };
-    const enLigne = pub === "entreprise" || LISTE.slice(0, 5).some((r) => r && r.k === "dn" && (portee(r) === "nat" || (portee(r) === "dep" && (!dep || r.dep === dep))) && P.pertinente(r.id));
+    const enLigne = pub === "entreprise" || LISTE.slice(0, 5).some((r) => r && r.k === "dn" && (portee(r) === "nat" || (portee(r) === "dep" && (!dep || Moteur.depEffectif(r) === dep))) && P.pertinente(r.id));
     el.className = enLigne ? "fs-pied" : "fs-fort"; LIEUX.fs = []; majCarte();
     const c = COMMUNE;
     if (!c) {

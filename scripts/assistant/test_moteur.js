@@ -812,6 +812,18 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   const ec7=[]; for (const [q,c,e] of CAS7) { M.FORMULAIRES_JUMEAUX=false; const a=(M.choisir(ix,q,{k:20}).principal||{}).id; M.FORMULAIRES_JUMEAUX=true;
     const b=(M.choisir(ix,q,{k:20}).principal||{}).id; if (a!==c||b!==e) ec7.push(`« ${q} » : sans la règle ${a} (attendu ${c}), avec ${b} (attendu ${e})`); }
   verifie(`FJ7 ${CAS7.length} questions dont le cerfa est « Votre démarche » sans la règle : son équivalent l'est avec la règle`, !ec7.length, ec7.join(' | '));
+{ // DL (PR G, 10 décembre 2026) : le moteur lit le département du lieu « d'abord ». Une seule fonction (M.depEffectif) ; aucune
+  // autre lecture de « .dep » d'une démarche dans moteur.js et ou_aller.js ; chaque démarche à dl est trouvée par son titre
+  // avec « Dans mon département » = dl, et jamais avec son ancien dep ; Paris ne propose plus le formulaire de l'Indre.
+  // Exceptions de la recherche des lectures : communes candidates (x.dep === c[0].dep), préfectures (P.prefectures).
+  const src=['moteur.js','ou_aller.js'].map(f=>[f,require('fs').readFileSync(require('path').join(__dirname,f),'utf8')]);
+  const lectures=src.flatMap(([f,t])=>t.split('\n').map((l,i)=>[f,i+1,l]).filter(([,,l])=>/\b(?:r|x)\.dep\b/.test(l)&&!/const depEffectif|x\.dep === c\[0\]\.dep|P\.prefectures/.test(l)).map(([f,i])=>f+':'+i));
+  const DLs=ix.recs.filter(r=>r.dl), pb=[];
+  for (const r of DLs) { const l=id=>M.search(ix,r.t,{dep:id,k:20}).some(y=>y.r.id===r.id); if (!l(r.dl)) pb.push(r.id+' absent de '+r.dl); if (l(r.dep)) pb.push(r.id+' encore dans '+r.dep); }
+  const indre=M.search(ix,'premiere demande titre de sejour',{dep:'75',k:20}).map(y=>y.r.id).filter(id=>['DN-133831','DN-127406'].includes(id));
+  verifie(`DL ${DLs.length} démarches avec dl : M.depEffectif(dl, dep) = dl, seule lecture du département (${lectures.length} autre) ; trouvées dans leur département du lieu, plus dans leur ancien dep ; « premiere demande titre de sejour » à Paris sans les formulaires de la préfecture de l'Indre`,
+    M.depEffectif({dl:'36',dep:'75'})==='36' && M.depEffectif({dep:'75'})==='75' && M.depEffectif({})==='' && !lectures.length && DLs.length>0 && !pb.length && !indre.length,
+    [...lectures, ...pb.slice(0,5), ...indre].join(' | ')); }
 const enTete=M.search(ix,'inscription liste électorale',{k:5}).map(x=>x.r.id);
 console.log(`        (classement, hors fautes : « inscription liste électorale » → ${enTete.join(' ')} ; SP-R16396 en ${enTete.indexOf('SP-R16396')+1}e position)`);
 console.log(`\n${echecs?echecs+' échec(s)':'Toutes les situations de référence passent'}${attente?', '+attente+' en attente':''}.`);

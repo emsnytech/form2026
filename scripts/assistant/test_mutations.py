@@ -104,6 +104,19 @@ const l=M.choisir(ix,"je souhaite déclarer un feu d'artifice",{k:20}).liste,a=l
     print(("OK      " if vu else "RATÉ    ") + f"NL1 voit son cas faux (règle « national avant local » coupée : {p})")
     rates += not vu; CAS.append(None)
 
+# DL (PR G) : moteur qui ne lit plus dl (depEffectif réduit à dep) ; DL de test_moteur.js (même calcul) voit les démarches
+# du sous-ensemble « local » rester dans leur ancien département et manquer dans celui du lieu.
+with tempfile.TemporaryDirectory() as tmp:
+    m = Path(tmp) / "moteur.js"; m.write_text(MOTEUR.replace("const depEffectif = (r) => (r && (r.dl || r.dep)) || \"\";", "const depEffectif = (r) => (r && r.dep) || \"\";", 1), encoding="utf-8")
+    code = """const M=require(process.argv[1]),fs=require('fs'),D=process.argv[2];M.chargerSigles(JSON.parse(fs.readFileSync(D+'/sigles.json')));
+const ix=M.build(JSON.parse(fs.readFileSync(D+'/index.json')));M.chargerCommunes(JSON.parse(fs.readFileSync(D+'/communes.json')));
+const DL=ix.recs.filter(r=>r.dl),l=(r,d)=>M.search(ix,r.t,{dep:d,k:20}).some(y=>y.r.id===r.id);
+console.log(DL.filter(r=>!l(r,r.dl)||l(r,r.dep)).length+'/'+DL.length);"""
+    p = subprocess.run(["node", "-e", code, str(m), str(D)], capture_output=True, text=True).stdout.strip()
+    vu = "(r.dl || r.dep)" in MOTEUR and p.split("/")[0] not in ("", "0")
+    print(("OK      " if vu else "RATÉ    ") + f"DL voit son cas faux (moteur qui ne lit plus dl : {p} démarches hors de leur département du lieu)")
+    rates += not vu; CAS.append(None)
+
 # France services (ou_aller.js) : chaque règle de FS1, FS5 et FS6 (test_moteur.js, même calcul) voit son cas faux.
 OU = Path(__file__).with_name("ou_aller.js").read_text(encoding="utf-8")
 FS_JS = """const vm=require('vm'),fs=require('fs'),ou=fs.readFileSync(process.argv[1],'utf8'),D=process.argv[2];

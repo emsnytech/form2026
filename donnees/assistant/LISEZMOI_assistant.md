@@ -51,7 +51,7 @@ Chaque démarche en ligne porte un champ `po`, sa portée :
   - ce n'est ni un service régional (famille ou échelon), ni un service de plusieurs départements, ni un service national, ni un opérateur national (`operateurs_nationaux.json`).
 - La règle est dans `champ_dl` de `services_dn.py`, et contrôlée par SV14 de `test_services.py`.
 - `po` (la portée) ne change pas : `dl` ne dit que le lieu d'une démarche déjà locale (`po = dep`). Une démarche de portée inconnue entrée dans le référentiel par une correction `portee_inconnue` (ENSM de Prémanon) n'a pas de `dl`.
-- **Le moteur ne lit pas `dl`** (décembre 2026) : la lecture « `dl` d'abord » est la PR G. Retirer `dl` de l'index ramène exactement à l'état précédent.
+- **Le moteur lit `dl` d'abord** (PR G, 10 décembre 2026). Le département effectif d'une démarche est `dl` s'il existe, sinon `dep`, par une seule fonction, `depEffectif` de `moteur.js`, qu'appellent la recherche (« Dans mon département », bonus de lieu, région), « Votre démarche », « Où aller » (`ou_aller.js`) et la page (affichage, export). La règle DL de `test_moteur.js` vérifie qu'aucune autre lecture de `.dep` d'une démarche ne reste. Retirer `dl` de l'index ramène exactement à l'état précédent.
 
 ## Services et lieux (carte des démarches par département, décembre 2026)
 
