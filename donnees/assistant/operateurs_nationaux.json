@@ -19,6 +19,54 @@
    "nom": "Cnam-Intec (Conservatoire national des arts et métiers)",
    "remarque": "Paris, 162 démarches (inscriptions aux formations de comptabilité et gestion, DCG et DSCG, tutorat, conventions de stage) : établissement du Conservatoire national des arts et métiers, ouvert à tous. Rangé en enseignement supérieur, échelon établissement, dans les données. Clé au SIRET : les centres régionaux du Cnam restent locaux.",
    "decide": "consigne « carte des démarches par département, la suite », C1 (10 décembre 2026) : cas connu de la PR B"
+  },
+  {
+   "cle": "13000636400686",
+   "nom": "FranceAgriMer",
+   "remarque": "Finistère, 11 démarches (appels à projets et aides nationales de FranceAgriMer) ; établissement public national (nature 7389) ; (operateurs_nationaux_candidats.csv : « oui », signaux nom, nature, sans lieu, volume).",
+   "decide": "arbitrage de Philippe du 10 décembre 2026"
+  },
+  {
+   "cle": "13000636400181",
+   "nom": "FranceAgriMer (établissement de Corse)",
+   "remarque": "Haute-Corse, 1 démarche (« Plan ambition Corse, évaluation ») ; même unité légale que FranceAgriMer (SIREN 130006364) ; (operateurs_nationaux_candidats.csv : « oui », signaux nom, nature, sans lieu).",
+   "decide": "arbitrage de Philippe du 10 décembre 2026"
+  },
+  {
+   "cle": "18009004500014",
+   "nom": "Caisse nationale militaire de sécurité sociale",
+   "remarque": "Var, 6 démarches (déclaration d'un évènement de service…) : caisse nationale des militaires ; nature 7389 ; (operateurs_nationaux_candidats.csv : « oui », signaux nom, nature, sans lieu).",
+   "decide": "arbitrage de Philippe du 10 décembre 2026"
+  },
+  {
+   "cle": "18000701500019",
+   "nom": "Office national des combattants et victimes de guerre",
+   "remarque": "Paris, 1 démarche (subventions aux monuments aux morts communaux et départementaux) ; établissement public national (7389) ; (operateurs_nationaux_candidats.csv : « oui », signaux nom, nature, sans lieu).",
+   "decide": "arbitrage de Philippe du 10 décembre 2026"
+  },
+  {
+   "cle": "18006103800014",
+   "nom": "Institut national de sécurité routière et de recherches (INSERR)",
+   "remarque": "Nièvre, 1 démarche (fiche de renseignements d'entrée en formation initiale) ; GIP national (7410) ; (operateurs_nationaux_candidats.csv : « oui », signaux nom, nature, sans lieu).",
+   "decide": "arbitrage de Philippe du 10 décembre 2026"
+  },
+  {
+   "cle": "18000608200077",
+   "nom": "Agence pour l'enseignement français à l'étranger",
+   "remarque": "Paris, 1 démarche (labellisation EFE3D) ; établissement public national (7389) ; (operateurs_nationaux_candidats.csv : « oui », signaux nom, nature, sans lieu).",
+   "decide": "arbitrage de Philippe du 10 décembre 2026"
+  },
+  {
+   "cle": "13002512500027",
+   "nom": "Centre national de ressources et de résilience",
+   "remarque": "Nord, 1 démarche (référencement des structures publiques…) ; GIP national (7410) ; (operateurs_nationaux_candidats.csv : « oui », signaux nom, nature, sans lieu).",
+   "decide": "arbitrage de Philippe du 10 décembre 2026"
+  },
+  {
+   "cle": "19753463900020",
+   "nom": "Institut national du service public",
+   "remarque": "Bas-Rhin, 1 démarche (confirmation d'identité…) ; établissement public national (7384) ; (operateurs_nationaux_candidats.csv : « oui », signaux nom, nature, sans lieu).",
+   "decide": "arbitrage de Philippe du 10 décembre 2026"
   }
  ]
 }

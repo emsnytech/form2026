@@ -72,7 +72,7 @@ def lignes(index, slim, contacts, date_ref):
         out.append({"id": x["id"], "titre": a[8] or x.get("t") or "", "organisme": a[5] or "", "service_nom": (a[9] if len(a) > 9 else "") or "",
                     "siret": a[4] or "", "departement_siret": a[7] or "", "dossiers": a[3] or 0, "dep": x.get("dep"), "po": x.get("po"), "fe": x.get("fe") or "",
                     "adr": c.get("adresse") or "", "lat": _f(c.get("lat")), "lon": _f(c.get("lon")),
-                    "perim": x.get("po") == "dep" and (not x.get("fe") or x["fe"] > date_ref)})
+                    "perim": x.get("po") == "dep" and (not x.get("fe") or x["fe"] > date_ref), "ouverte": not x.get("fe") or x["fe"] > date_ref})
     return out
 
 
@@ -157,6 +157,10 @@ def construire(rows, ann, sirene, corr):
         if not dcp and not r["gestion"] and r["lat"] is not None: dcp = S.dep_point(r["lat"], r["lon"])   # point sans code postal
         r["d4"] = dcp or r["dep"]   # D4 : code postal ou point, sinon département de l'index ; jamais service.departement
     conf = confiance(rows, ann)
+    # Démarches de portée inconnue (po « inc ») qu'une correction éditoriale marquée « portee_inconnue » rattache à un service
+    # (ENSM de Prémanon, sans SIRET dans l'export) : elles entrent dans le référentiel ; dep et po ne changent pas.
+    for r in rows:
+        if not r["perim"] and r["po"] == "inc" and r.get("ouverte", True) and (r["siret"], S.nrm(r["organisme"])) in corr.get("inconnue", ()): r["perim"] = True
     P = [r for r in rows if r["perim"]]
     for r in P:
         r["nom_ident"] = None
@@ -428,24 +432,29 @@ def corrections(data):
     noms = data.get("noms", [])
     if len(l) + len(noms) > data["plafond"]: sys.exit(f"services_corrections.json : {len(l) + len(noms)} corrections, plafond {data['plafond']}")
     out = {(c["siret"], S.nrm(c["intitule"])): c["identite"] for c in l}
+    # « portee_inconnue » : la correction vaut aussi pour les démarches de portée inconnue (po « inc »), qui entrent alors dans le
+    # référentiel ; seule correction admise sans SIRET (« siret » vide : démarches sans SIRET dans l'export)
+    out["inconnue"] = {(c["siret"], S.nrm(c["intitule"])) for c in l if c.get("portee_inconnue")}
     # Noms corrigés : (SIRET, département du lieu) → nom affiché, quand ni l'Annuaire ni les intitulés ne donnent un nom juste.
     out["noms"] = {(c["siret"], c["departement"]): c["nom"] for c in noms}
     return out
 
 
-CHAMPS_JEU = ["id", "titre", "organisme", "service_nom", "siret", "departement_siret", "dossiers", "dep", "po", "fe", "adr", "lat", "lon", "perim"]
+CHAMPS_JEU = ["id", "titre", "organisme", "service_nom", "siret", "departement_siret", "dossiers", "dep", "po", "fe", "adr", "lat", "lon", "perim", "ouverte"]
 
 
 # SIRET ajoutés au jeu : DSDEN des Hautes-Alpes (« DSDEN04 - DSDEN05 »), dont l'Annuaire n'a qu'une fiche, dans les
 # Alpes-de-Haute-Provence (cas faux SV6 : nom pris d'une fiche d'un autre département).
-JEU_SIRET = {"17040431300018"}
+JEU_SIRET = {"17040431300018", "19740068200021"}   # et ENSM de Prémanon (relecture de la PR C, SV15)
 # Démarches ajoutées au jeu (relecture de la PR A) : intitulés de préfecture ou de DDT sous un SIRET de collectivité ou d'un
 # autre service, et Archives départementales qui restent au Conseil départemental (SV11). Le SIRET d'une collectivité est
 # de confiance par l'Annuaire, quelles que soient les autres démarches.
 JEU_IDS = {"DN-%d" % n for n in (129287, 138517, 140223, 157483, 102221, 99467, 127299, 87116, 87117, 66880, 66936, 87110, 37478,
                                  101278, 101280, 104714, 158594, 158603, 136109, 139098, 138856, 136954,
                                  # relecture de la PR B : Saint-Martin (97150) et codes CEDEX de La Réunion (SV12)
-                                 135041, 45502, 161007, 148226, 97636, 55348, 132130)}
+                                 135041, 45502, 161007, 148226, 97636, 55348, 132130,
+                                 # PR C2 : ENSM de Prémanon, sans SIRET, portée inconnue (SV15)
+                                 50316, 37905, 55693, 44733, 55718)}
 
 
 def jeu_test(rows, meta, chemin, dep="45"):
