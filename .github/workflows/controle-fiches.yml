@@ -25,6 +25,8 @@ jobs:
         run: python3 scripts/test_noindex.py
       - name: "France services et lieux d'accompagnement par département : fichiers et table de voisinage tirés des fichiers complets (PR E2)"
         run: python3 scripts/assistant/lieux_departements.py --check
+      - name: "Régimes d'accompagnement : champ rg de l'index égal au recalcul des règles"
+        run: python3 scripts/assistant/regimes.py --check
       - name: Réserve, adresses, titres sensibles, intitulés
         run: python3 scripts/controle_fiches.py
       - name: L'index et les listes correspondent à ce que le script produit

@@ -25,6 +25,10 @@ Règles vraies quelles que soient les données du jour, une phrase par ligne :
   fichier complet) ; L3 voisins_departements.json cohérent avec communes.json (un département par département des
   communes, R = 50 km et marge 2 km, voisins égaux au recalcul) ; L4 totaux (window.NFS) = taille des fichiers complets ;
   L5 chaque règle voit son cas faux (point retiré, doublon, voisin manquant, ex aequo réordonné, NFS qui baisse) ;
+- régimes d'accompagnement (champ rg, regimes.py, décisions du 10 décembre 2026) : G1 valeurs « etr » ou « asi », sur des
+  démarches en ligne ou des fiches seulement, et rg égal au recalcul des règles ; G2 cas témoins (régime attendu de chaque
+  démarche du rapport, dont les démarches hors régime) ; G3 cas faux vus (valeur inconnue, rg sur une démarche hors règle,
+  rg retiré d'une démarche « etr ») ;
 - points d'accueil numériques des préfectures (points_numeriques_prefectures.json, liste du 28 mars 2019, décision du
   10 décembre 2026) : P1 champs attendus, source, licence ODbL, date, ni horaires ni lien ni contact (aucune adresse web,
   électronique ni téléphone) ; P2 chaque lieu a un département de communes.json, un type connu, un objet réservé
@@ -195,9 +199,9 @@ def main():
                f"blocage au-delà de {seuils['blocage_baisse']} % en baisse et de {seuils['blocage_hausse']} % en hausse)")
 
     if a.meme_index:
-        sans = lambda l: [{k: v for k, v in r.items() if k not in ("sv", "dl")} for r in l]
+        sans = lambda l: [{k: v for k, v in r.items() if k not in ("sv", "dl", "rg")} for r in l]
         diff = [] if avant is None else [r["id"] for r, q in zip(sans(ix), sans(avant)) if r != q]
-        verifie(f"I9 index identique à {a.ref} hors sv et dl ({sum('dl' in r for r in ix)} démarches avec dl, {sum('sv' in r for r in ix)} avec sv)",
+        verifie(f"I9 index identique à {a.ref} hors sv, dl et rg ({sum('dl' in r for r in ix)} démarches avec dl, {sum('sv' in r for r in ix)} avec sv)",
                 avant is not None and len(ix) == len(avant) and not diff, f"{len(diff)} entrées différentes : " + ", ".join(diff[:8]) if avant else "référence illisible")
 
     # ---------- France services (france_services.json, ANCT) : point, code postal et commune de chaque structure (classement
@@ -237,6 +241,7 @@ def main():
     extraits_spp(a, par_id)
     lieux_par_departement()
     points_numeriques()
+    regimes_rg(ix)
 
     print(f"\nDonnées de l'index : {compte['OK']} règle(s) passée(s), {compte['ALERTE']} alerte(s), {compte['ÉCHEC']} échec(s).")
     sys.exit(1 if compte["ÉCHEC"] else 0)
@@ -332,6 +337,48 @@ def controles_pan(P, pref, deps, boites):
             if k in vus: err["P4"].append(f"lignes {vus[k]} et {l[K['ligne']]}")
             vus[k] = l[K["ligne"]]
     return err
+
+
+# Régime attendu de chaque cas témoin (rapport_regimes_accompagnement.md et arbitrages du 10 décembre 2026) ; « » : aucun.
+RG_TEMOINS = {"DN-146022": "etr", "DN-116405": "etr", "DN-31027": "etr", "DN-157067": "etr", "SP-F2213": "etr", "SP-R68987": "etr", "SP-F2208": "etr",
+              "DN-98971": "etr", "DN-157911": "etr", "DN-156750": "etr", "DN-28897": "asi", "SP-F2232": "asi",
+              "SP-F1460": "", "SP-F12118": "", "SP-F2882": "", "SP-R1476": "", "SP-F1453": "", "DN-121371": "", "DN-158119": ""}
+
+
+def controles_rg(ix, recalcul):
+    err = {"G1": [], "G2": []}
+    for r in ix:
+        if "rg" not in r: continue
+        if r["rg"] not in ("etr", "asi") or r.get("k") not in ("dn", "sp"): err["G1"].append(f"{r.get('id')} : rg « {r['rg']} »")
+    actuel = {r["id"]: r["rg"] for r in ix if "rg" in r}
+    ecarts = sorted(set(actuel.items()) ^ set(recalcul.items()))
+    if ecarts: err["G1"].append(f"{len(ecarts)} écart(s) avec le recalcul, ex. {ecarts[:3]}")
+    par = {r["id"]: r for r in ix}
+    for i, v in RG_TEMOINS.items():
+        if i in par and par[i].get("rg", "") != v: err["G2"].append(f"{i} : « {par[i].get('rg', '')} » au lieu de « {v} »")
+    return err
+
+
+def regimes_rg(ix):
+    import copy
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import regimes
+    S = json.loads((D / "services_dn.json").read_text(encoding="utf-8"))
+    rc = regimes.valeurs(copy.deepcopy(ix), S)
+    err = controles_rg(ix, rc)
+    n = {v: sum(1 for r in ix if r.get("rg") == v) for v in ("etr", "asi")}
+    verifie(f"G1 régimes d'accompagnement : {n['etr']} démarches « etr », {n['asi']} « asi », sur des démarches en ligne ou des fiches, égales au recalcul de regimes.py",
+            not err["G1"], " ; ".join(err["G1"][:5]))
+    absents = [i for i in RG_TEMOINS if not any(r["id"] == i for r in ix)]
+    verifie(f"G2 cas témoins des régimes ({len(RG_TEMOINS) - len(absents)} démarches, dont {sum(1 for v in RG_TEMOINS.values() if not v)} hors régime)", not err["G2"], " ; ".join(err["G2"]))
+    def faux(f):
+        q = copy.deepcopy(ix); f(q); e = controles_rg(q, rc); return bool(e["G1"] or e["G2"])
+    premier = lambda q, v: next(r for r in q if r.get("rg") == v)
+    vu = {"valeur inconnue": faux(lambda q: premier(q, "etr").__setitem__("rg", "pcg")),
+          "rg sur une démarche hors règle": faux(lambda q: next(r for r in q if r["id"] == "SP-F2882").__setitem__("rg", "etr")),
+          "rg retiré d'une démarche etr": faux(lambda q: next(r for r in q if r["id"] == "DN-146022").pop("rg")),
+          "asile pris pour étrangers": faux(lambda q: next(r for r in q if r["id"] == "DN-28897").__setitem__("rg", "etr"))}
+    verifie(f"G3 cas faux des régimes vus : {', '.join(k for k, v in vu.items() if v)}", all(vu.values()), ", ".join(k for k, v in vu.items() if not v))
 
 
 def points_numeriques():
