@@ -38,6 +38,10 @@ Une seule exception, écrite dans la méthode : les scripts qui lisent une sourc
 
 Toute page qui publie des chiffres tirés du descriptif ouvert des démarches porte en tête un cadre : ce qu'elle décrit (le corpus publié, pas l'activité complète) et le rattachement qu'elle retient. Il est produit par `scripts/sync_cadre.py`, jamais écrit à la main, et contrôlé à chaque PR. Une nouvelle page de ce type s'ajoute à la liste `PAGES` du script ; les fiches ministères le produisent par leurs gabarits.
 
+## Non-référencement
+
+À la demande d'un ministère (décembre 2026), chaque page HTML du site porte `<meta name="robots" content="noindex, nofollow, noarchive">` dans son `<head>` : les moteurs de recherche qui la lisent ne la mettent pas dans leurs résultats, ne suivent pas ses liens et n'en gardent pas de copie en cache. Cela ne rend rien privé : les fichiers de données (JSON, CSV) restent accessibles par leur adresse, et le dépôt GitHub reste public. Il n'y a volontairement pas de `robots.txt` avec `Disallow` : un robot qui ne lit pas la page ne voit pas le `noindex`, et un site GitHub Pages « projet » ne sert pas son `robots.txt` à la racine du domaine. Contrôle : `scripts/test_noindex.py` (CI) ; `assembler_page.py --check` le vérifie aussi pour « Où faire sa démarche ? ».
+
 ## Données de contact
 
 **Ce site analyse ce que les démarches demandent. Il n'est pas un annuaire de contacts.** Ce principe vaut pour les adresses électroniques, les numéros de téléphone et toute autre donnée de contact qui apparaîtrait dans un corpus régénéré, sans tri entre contacts de service et contacts personnels.

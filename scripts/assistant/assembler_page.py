@@ -20,7 +20,8 @@ les {{titre}}, {{sous_titre}} et {{nom_court}} du gabarit en sont remplis, et pa
   avec les données qu'elle charge à côté d'elle ; l'éditeur la republie lui-même sur claude.ai. Plus de copie hors de
   artefact/ : une page posée à côté d'anciennes données les aurait lues.
 Chaque adaptation doit trouver sa place exactement une fois, sinon rien n'est écrit : le gabarit a changé et la liste est à revoir.
---check vérifie aussi que la page « Comment ça marche » est à jour.
+--check vérifie aussi que la page « Comment ça marche » est à jour, et que les deux pages portent dans leur <head> la balise
+<meta name="robots" content="noindex, nofollow, noarchive"> (non-référencement) ; --depuis s'arrête si le gabarit ne l'a pas.
 
     python3 scripts/assistant/assembler_page.py --depuis <gabarit> --check [--ref origin/main]
 
@@ -146,6 +147,16 @@ def avec_moteur(t):
     return t
 
 
+# Non-référencement (demande d'un ministère, décembre 2026) : la page, la page « Comment ça marche » et la version avec assistant
+# portent cette balise dans leur <head> ; --check et --depuis s'arrêtent si elle manque. Voir scripts/test_noindex.py.
+ROBOTS = '<meta name="robots" content="noindex, nofollow, noarchive">'
+
+
+def sans_robots(textes):
+    """Noms des textes (nom → HTML) dont le <head> n'a pas la balise ROBOTS."""
+    return [n for n, t in textes.items() if ROBOTS not in t.split("</head>")[0]]
+
+
 def controle_gabarit(source, ref):
     """Hygiène du gabarit (hors dépôt, non versionné) : la page qu'il produirait doit être identique à celle de <ref>.
     N'écrit rien. Sort en erreur (1) avec les premières lignes qui diffèrent : le gabarit porte du code absent de <ref>."""
@@ -165,6 +176,9 @@ def controle_gabarit(source, ref):
 
 
 if __name__ == "__main__":
+    if "--depuis" in sys.argv:
+        g = Path(sys.argv[sys.argv.index("--depuis") + 1]).expanduser().read_text(encoding="utf-8")
+        if sans_robots({"gabarit": g}): print(f"Gabarit : la balise {ROBOTS} manque dans <head> (non-référencement) ; rien n'est assemblé."); sys.exit(1)
     if "--depuis" in sys.argv and "--check" in sys.argv:
         ref = sys.argv[sys.argv.index("--ref") + 1] if "--ref" in sys.argv else "origin/main"
         sys.exit(controle_gabarit(Path(sys.argv[sys.argv.index("--depuis") + 1]).expanduser(), ref))
@@ -192,6 +206,10 @@ if __name__ == "__main__":
         sys.exit(0)
 
     t = PAGE.read_text(encoding="utf-8")
+    COMMENT = RACINE / "trouver-sa-demarche-comment.html"
+    manque = sans_robots({PAGE.name: t, COMMENT.name: COMMENT.read_text(encoding="utf-8")})
+    if manque:
+        print(f"Balise {ROBOTS} absente du <head> de : {', '.join(manque)} (non-référencement)"); sys.exit(1)
     n = avec_moteur(t)
     if "--check" in sys.argv and subprocess.run([sys.executable, str(Path(__file__).with_name("page_comment.py")), "--check"], cwd=RACINE).returncode:
         sys.exit(1)

@@ -70,6 +70,7 @@ def page_fiche(f, src):
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{titre}</title>
 <meta name="description" content="{desc}">
@@ -162,7 +163,7 @@ PIED = """<h2>Règle du dépôt</h2><p>Ce qui produit une page publiée vit dans
 <p><b>Une exception.</b> Le script de comparaison à une extraction interne (n° 21) reste hors du dépôt public, parce qu'il lit une source interne que le lecteur ne peut pas consulter. Aucun chiffre publié n'en dépend : il a seulement servi à décider des réserves de méthode.</p>
 <p><a href="../LISEZMOI_fiches-ministeres.md">LISEZMOI</a> · <a href="../../index.html">Données dérivées</a></p>"""
 liste = [r for _, r in fichiers_publies(METHODE) if r != "index.html"]
-ecrire(METHODE / "index.html", '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>FORM 2026 — Fiches ministères, méthode</title></head><body><h1>Scripts et configurations des fiches ministères</h1><ul>'
+ecrire(METHODE / "index.html", '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><title>FORM 2026 — Fiches ministères, méthode</title></head><body><h1>Scripts et configurations des fiches ministères</h1><ul>'
        + "".join(f'<li><a href="{r}">{r}</a></li>' for r in liste) + "</ul>\n" + PIED + "\n</body></html>\n")
 
 p = REPO / "donnees/index.html"
