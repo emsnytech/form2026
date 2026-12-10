@@ -107,6 +107,36 @@ body{--bouton-fond:var(--accent);--bouton-fond-survol:var(--accent-fonce);--bout
 .p-groupe>summary{display:list-item;cursor:pointer;padding:10px 0;min-height:44px;font-size:16px;font-weight:500}
 .p-groupe ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:8px}
 .p-groupe li{font-size:15px}
+/* Parcourir : services, lieux, démarches (services_dn.json) ; carte de France (SVG) et carte du département (Leaflet) */
+.p-outils{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+#p-zone{font:inherit;font-size:15px;min-height:44px;padding:0 8px;border-radius:8px;border:1px solid var(--line2);background:var(--fond);color:var(--ink)}
+.p-pastille{display:inline-block;margin-left:6px;padding:1px 8px;border:1px solid var(--line2);border-radius:999px;font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap}
+.p-adr{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.p-lieu{margin:10px 0 6px;font-size:14px;font-weight:600;color:var(--muted)}
+.p-org{display:block;font-size:13.5px;color:var(--muted)}
+.p-bloc{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:0 14px}
+.p-bloc>summary{cursor:pointer;display:list-item;padding:12px 0;min-height:44px;font-size:16px;font-weight:600}
+.p-bloc .p-groupe:first-of-type{border-top:0}.p-bloc .p-groupe:last-child{border-bottom:0}
+.p-note{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.p-france h2,.p-carte-t{margin:8px 0 4px;font-size:18px;font-weight:600}
+.p-france svg{width:100%;max-width:640px;height:auto;display:block}
+.p-france a path{fill:#DCE9E5;stroke:#fff;stroke-width:.6}
+.p-france a.sans path,.p-france a.sans rect{fill:#F1F1F3}
+.p-france a rect{fill:#DCE9E5;stroke:#fff}
+.p-france a:hover path,.p-france a:hover rect{fill:var(--accent)}
+.p-france a:focus{outline:none}.p-france a:focus-visible path,.p-france a:focus-visible rect{fill:var(--accent);stroke:#000;stroke-width:1.6}
+.p-france .cadre{fill:none;stroke:var(--line2)}.p-france text{font-size:9px;fill:var(--muted)}.p-france a text{fill:var(--ink);pointer-events:none}
+.p-carte{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start}
+#p-map{height:460px;border:1px solid var(--line2);border-radius:10px}
+#p-panneau{max-height:460px;overflow:auto;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+#p-panneau h2{font-size:16px;margin:0 0 6px}#p-panneau h3{font-size:15px;margin:12px 0 4px}
+#p-panneau ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#p-panneau .adr{display:block;font-size:13.5px;color:var(--muted)}
+.p-carte-pied{grid-column:1/-1;font-size:13px;color:var(--muted);margin:0}
+.mq svg{display:block;overflow:visible}.mq:focus{outline:none}.mq:focus-visible{outline:3px solid #000;outline-offset:2px;border-radius:4px}
+.mq.actif svg *{stroke:#000;stroke-width:3}
+.legende .forme{display:inline-flex;width:18px;height:18px;align-items:center;justify-content:center}
+@media (max-width:760px){.p-carte{grid-template-columns:1fr}#p-map{height:340px}#p-panneau{max-height:none}}
 .status{font-size:14px;color:var(--muted)}.status:empty{display:none}
 .exemples summary{font-size:14px;color:var(--muted);cursor:pointer;display:list-item;padding:10px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -334,8 +364,18 @@ dialog ul{margin:6px 0 0 1.1rem;padding:0;font-size:15px}dialog li{margin:4px 0}
     <label class="sel">ou code postal <input id="p-cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ex. 58000"></label>
   </div>
   <p class="p-total" id="p-total" role="status"></p>
-  <label class="sel" id="p-filtre-l" hidden>Filtrer la liste <input id="p-filtre" type="search" placeholder="ex. subvention, chasse, école"></label>
+  <div class="p-outils" id="p-outils" hidden>
+    <label class="sel" id="p-filtre-l">Filtrer la liste <input id="p-filtre" type="search" placeholder="ex. subvention, chasse, école"></label>
+    <label class="sel">Zone <select id="p-zone"><option value="">Toutes</option><option value="dep">Départementales ou locales</option><option value="reg">Régionales</option><option value="multi">Plusieurs départements</option></select></label>
+    <span id="p-carte-lien"></span>
+  </div>
+  <div class="p-carte" id="p-carte" hidden>
+    <div id="p-map" role="region" aria-label="Carte des lieux du département : chaque lieu est un bouton (touche Tab), qui affiche ses services à côté de la carte"></div>
+    <div id="p-panneau" aria-live="polite"></div>
+    <div class="p-carte-pied" id="p-carte-pied"></div>
+  </div>
   <div id="p-groupes"></div>
+  <div class="p-france" id="carte" hidden></div>
 </section>
 
 <section id="vue-reponse" hidden aria-labelledby="titre-reponse">
@@ -1742,48 +1782,140 @@ Promise.all([fetch(DATA + "index.json").then((r) => r.json()), SIGLES_PRETS, LIM
 function vueReponse() { $("vue-accueil").hidden = true; $("parcourir").hidden = true; $("vue-reponse").hidden = false; $("lien-nouvelle").hidden = false; window.scrollTo(0, 0); $("titre-reponse").focus({ preventScroll: true }); }
 function vueAccueil() {
   if (ctrl) { try { ctrl.abort(); } catch (x) {} }
-  if (/^#parcourir/.test(location.hash)) try { window.history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  if (/^#(parcourir|carte)/.test(location.hash)) try { window.history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
   history = []; $("vue-reponse").hidden = true; $("parcourir").hidden = true; $("vue-accueil").hidden = false; $("lien-nouvelle").hidden = true; $("q").value = ""; $("q").focus();
 }
 $("lien-nouvelle").addEventListener("click", (ev) => { ev.preventDefault(); vueAccueil(); });
 $("lien-accueil").addEventListener("click", (ev) => { ev.preventDefault(); vueAccueil(); });
 
-// ---------- Parcourir le répertoire par département : démarches en ligne ouvertes du département, groupées par
-// organisme, depuis index.json seulement (aucune donnée nouvelle, aucun appel extérieur). Adresse : #parcourir ou #parcourir-58.
-$("p-dep").insertAdjacentHTML("beforeend", DEPS.map((d) => `<option value="${d.split(" ")[0]}">${esc(d)}</option>`).join(""));
+// ---------- Parcourir le répertoire par département. Liste des démarches en ligne ouvertes du département, regroupées par
+// service, puis par lieu (services_dn.json et le champ sv de l'index ; le département est celui du lieu du service, jamais
+// service.departement de Démarche Numérique). La liste est la vue principale (clavier, lecteur d'écran) ; la page FORM y ajoute
+// la carte de France (SVG, un lien par département) et, à la demande, la carte du département (Leaflet, un marqueur par lieu,
+// panneau des services du lieu, contacts publiés lus à la demande dans contacts_dn/). La version avec assistant n'a pas de
+// carte : « Voir la carte » ouvre la page FORM. Adresses : #parcourir, #parcourir-45, #carte (France), #carte-45 (carte ouverte).
+const P_COM = { "975": "Saint-Pierre-et-Miquelon", "977": "Saint-Barthélemy", "978": "Saint-Martin", "986": "Wallis-et-Futuna", "987": "Polynésie française", "988": "Nouvelle-Calédonie" };
+const P_NOM = (d) => DEPNAME[d] || P_COM[d] || d;
+$("p-dep").insertAdjacentHTML("beforeend", DEPS.map((d) => `<option value="${d.split(" ")[0]}">${esc(d)}</option>`).join("")
+  + Object.entries(P_COM).map(([c, n]) => `<option value="${c}">${c} ${esc(n)}</option>`).join(""));
 const PAR_GROUPE = 50;
+const P_AVEC_CARTE = !window.FORM_SANS_API;
+const P_FORM = window.FORM_REPERTOIRE_URL || "https://emsnytech.github.io/form2026/trouver-sa-demarche.html";
+const P_CARTE_FRANCE = DATA + "../fiches-ministeres/methode/fiche/carte_departements.json";
+const P_ECH = { reg: "Service régional", multi: "Plusieurs départements" };
+const P_ZONE = (e) => (e === "reg" ? "reg" : e === "multi" ? "multi" : e === "nat" ? "nat" : "dep");
+let P_SV = null, P_FR = null, P_OUVRIR_CARTE = false;
+// Référentiel des services : chargé à la première ouverture de « Parcourir » (383 Ko), jamais avant.
+const chargerServices = () => P_SV || (P_SV = fetch(DATA + "services_dn.json").then((r) => r.json()).then((d) => {
+  const parDep = new Map();
+  const liste = d.services.map((x, i) => {
+    const s = { i, dep: x[0], nom: x[1], ech: x[4], lieux: x[6].map((l) => ({ lat: l[0], lon: l[1], adr: l[2] })), dem: x[7] };
+    if (!parDep.has(s.dep)) parDep.set(s.dep, []);
+    parDep.get(s.dep).push(s);
+    return s;
+  });
+  return { date: d.date, liste, parDep };
+}).catch(() => null));
 function depDuCp(cp) {
   if (!/^\d{5}$/.test(cp)) return "";
-  const d = cp.startsWith("97") ? cp.slice(0, 3) : cp.startsWith("20") ? (+cp[2] <= 1 ? "2A" : "2B") : cp.slice(0, 2);
-  return DEPNAME[d] ? d : "";
+  const d = /^9[78]/.test(cp) ? cp.slice(0, 3) : cp.startsWith("20") ? (+cp[2] <= 1 ? "2A" : "2B") : cp.slice(0, 2);
+  return DEPNAME[d] || P_COM[d] ? d : "";
 }
-function vueParcourir(dep) {
+function vueParcourir(dep, carte) {
   $("vue-accueil").hidden = true; $("vue-reponse").hidden = true; $("parcourir").hidden = false; $("lien-nouvelle").hidden = false;
   window.scrollTo(0, 0); $("titre-parcourir").focus({ preventScroll: true });
-  if (dep !== undefined) $("p-dep").value = dep;
+  if (dep !== undefined) $("p-dep").value = P_NOM(dep) !== dep ? dep : "";
+  else if (carte) $("p-dep").value = "";
+  P_OUVRIR_CARTE = !!(carte && dep);
   afficherParcours();
 }
-function afficherParcours() {
+const jourP = () => new Date().toISOString().slice(0, 10);
+const plP = (n, s, p) => fmt(n) + " " + (n > 1 ? p : s);
+// Services du département et leurs démarches encore en ligne (index chargé, limites appliquées), après filtre et zone.
+function groupesDuDep(S, d) {
+  const jour = jourP(), mots = Moteur.norm($("p-filtre").value).split(" ").filter(Boolean), zone = $("p-zone").value;
+  let total = 0; const out = [];
+  for (const s of S.parDep.get(d) || []) {
+    const dem = [];
+    for (const [num, lieu] of s.dem) {
+      const i = IX.byId.get("DN-" + num); if (i === undefined) continue;
+      const r = IX.recs[i]; if (r.fe && r.fe < jour) continue;
+      total++;
+      if (mots.length) { const n = " " + Moteur.norm(r.t + " " + r.o + " " + s.nom) + " "; if (!mots.every((m) => n.includes(m))) continue; }
+      dem.push({ r, lieu });
+    }
+    const z = P_ZONE(s.ech);
+    if (dem.length && (!zone || z === zone)) out.push({ s, z, dem });
+  }
+  out.sort((x, y) => y.dem.length - x.dem.length || x.s.nom.localeCompare(y.s.nom, "fr"));
+  return { groupes: out, total };
+}
+function ligneDemP(r, cache) {
+  return `<li${cache ? " hidden" : ""}><a href="${esc(dnUrl(r))}" target="_blank" rel="noopener">${esc(r.t)}</a>${r.n ? ` <span class="meta">· ${plP(r.n, "dossier", "dossiers")}</span>` : ""}`
+    + `<span class="p-org">Intitulé d'origine&nbsp;: ${esc(r.o || "non précisé")}</span></li>`;
+}
+const pastilleP = (s) => (P_ECH[s.ech] ? ` <span class="p-pastille">${P_ECH[s.ech]}</span>` : "");
+// Un service : son nom, ses pastilles, puis ses lieux (adresse) et leurs démarches. avecLieu : démarches placées (lieu ≥ 0) ;
+// sinon celles dont l'adresse n'est pas localisée.
+function groupeP(g, avecLieu) {
+  const dem = g.dem.filter((x) => (x.lieu >= 0) === avecLieu); if (!dem.length) return "";
+  dem.sort((x, y) => (y.r.n || 0) - (x.r.n || 0));
+  let n = 0, corps = "";
+  const liste = (l) => `<ul>${l.map((x) => ligneDemP(x.r, n++ >= PAR_GROUPE)).join("")}</ul>`;
+  if (!avecLieu) corps = liste(dem);
+  else if (g.s.lieux.length === 1) corps = (g.s.lieux[0].adr ? `<p class="p-adr">${esc(g.s.lieux[0].adr)}</p>` : "") + liste(dem);
+  else corps = g.s.lieux.map((l, k) => { const d = dem.filter((x) => x.lieu === k); return d.length ? `<p class="p-lieu">${esc(l.adr || "Lieu " + (k + 1))}</p>` + liste(d) : ""; }).join("");
+  return `<details class="p-groupe" data-sv="${g.s.i}"><summary>${esc(g.s.nom)}${pastilleP(g.s)} <span class="meta">(${fmt(dem.length)})</span></summary>${corps}`
+    + `${dem.length > PAR_GROUPE ? `<button type="button" class="lien p-plus">Afficher plus (${fmt(dem.length - PAR_GROUPE)})</button>` : ""}</details>`;
+}
+async function afficherParcours() {
   const d = $("p-dep").value;
-  $("p-filtre-l").hidden = !d;
-  if (!d) { $("p-total").textContent = ""; $("p-groupes").innerHTML = ""; return; }
+  $("p-outils").hidden = !d; $("carte").hidden = !!d || !P_AVEC_CARTE;
+  if (!d) {
+    $("p-total").textContent = ""; $("p-groupes").innerHTML = ""; $("p-carte").hidden = true;
+    if (P_AVEC_CARTE) afficherFrance();
+    else $("p-groupes").innerHTML = `<p><a href="${esc(P_FORM)}#carte" target="_blank" rel="noopener">Voir la carte de France des démarches<span class="sr-only"> (site FORM, nouvel onglet)</span></a></p>`;
+    return;
+  }
   if (!IX) { $("p-total").textContent = MESSAGES.attente; return; }
-  const jour = new Date().toISOString().slice(0, 10);
-  const ouverte = (r) => r.k === "dn" && (!r.fe || r.fe >= jour);
-  const toutes = IX.recs.filter((r) => ouverte(r) && r.dep === d && r.po !== "nat");
+  const S = await chargerServices();
+  if ($("p-dep").value !== d) return;
+  if (!S) { $("p-total").textContent = MESSAGES.chargement; return; }
+  const jour = jourP(), ouverte = (r) => r.k === "dn" && (!r.fe || r.fe >= jour);
+  const { groupes, total } = groupesDuDep(S, d);
+  const mots = Moteur.norm($("p-filtre").value).split(" ").filter(Boolean), zone = $("p-zone").value;
+  // Démarches du département dont la portée n'est pas déterminée (po « inc ») : hors du référentiel des services, listées à part.
+  const inc = $("p-zone").value ? [] : IX.recs.filter((r) => ouverte(r) && r.dep === d && r.po === "inc" && (!mots.length || mots.every((m) => (" " + Moteur.norm(r.t + " " + r.o) + " ").includes(m))));
   const nat = IX.recs.filter((r) => ouverte(r) && r.po === "nat").length;
-  const mots = Moteur.norm($("p-filtre").value).split(" ").filter(Boolean);
-  const liste = mots.length ? toutes.filter((r) => { const n = " " + Moteur.norm(r.t + " " + r.o) + " "; return mots.every((m) => n.includes(m)); }) : toutes;
-  const groupes = new Map();
-  for (const r of liste) { const o = r.o || "Organisme non précisé"; if (!groupes.has(o)) groupes.set(o, []); groupes.get(o).push(r); }
-  const tri = [...groupes].sort((x, y) => y[1].length - x[1].length || x[0].localeCompare(y[0], "fr"));
-  const pl = (n, s, p) => fmt(n) + " " + (n > 1 ? p : s);
-  $("p-total").innerHTML = `<strong>${esc(DEPNAME[d])} (${esc(d)})</strong>&nbsp;: ${pl(toutes.length, "démarche en ligne ouverte", "démarches en ligne ouvertes")} du département, et ${pl(nat, "démarche nationale accessible", "démarches nationales accessibles")} partout.`
-    + (mots.length ? ` ${pl(liste.length, "démarche correspond", "démarches correspondent")} au filtre.` : "");
-  $("p-groupes").innerHTML = tri.map(([o, l], gi) => `<details class="p-groupe" data-g="${gi}"><summary>${esc(o)} <span class="meta">(${fmt(l.length)})</span></summary><ul>`
-    + l.sort((x, y) => (y.n || 0) - (x.n || 0)).map((r, i) => `<li${i >= PAR_GROUPE ? " hidden" : ""}><a href="${esc(dnUrl(r))}" target="_blank" rel="noopener">${esc(r.t)}</a>${r.n ? ` <span class="meta">· ${pl(r.n, "dossier", "dossiers")}</span>` : ""}</li>`).join("")
-    + `</ul>${l.length > PAR_GROUPE ? `<button type="button" class="lien p-plus">Afficher plus (${fmt(l.length - PAR_GROUPE)})</button>` : ""}</details>`).join("")
-    || `<p class="vide">Aucune démarche en ligne ne correspond.</p>`;
+  const locaux = groupes.filter((g) => g.z !== "nat"), nationaux = groupes.filter((g) => g.z === "nat");
+  const nPlace = locaux.reduce((a, g) => a + g.dem.filter((x) => x.lieu >= 0).length, 0);
+  const nSans = locaux.reduce((a, g) => a + g.dem.filter((x) => x.lieu < 0).length, 0);
+  const nNat = nationaux.reduce((a, g) => a + g.dem.length, 0);
+  const lieux = grappesP(locaux).length;
+  $("p-total").innerHTML = `<strong>${esc(P_NOM(d))} (${esc(d)})</strong>&nbsp;: ${plP(total + (mots.length || zone ? 0 : inc.length), "démarche en ligne ouverte", "démarches en ligne ouvertes")} du département`
+    + `, ${plP(locaux.length, "service", "services")} sur ${plP(lieux, "lieu", "lieux")}, et ${plP(nat, "démarche nationale accessible", "démarches nationales accessibles")} partout.`
+    + (mots.length || zone ? ` ${plP(nPlace + nSans + nNat + inc.length, "démarche correspond", "démarches correspondent")} au filtre.` : "");
+  let h = locaux.map((g) => groupeP(g, true)).join("");
+  if (nSans) h += `<details class="p-bloc" id="p-sans"><summary>Adresse non localisée (${fmt(nSans)})</summary><p class="p-note">Démarches dont l'adresse publiée n'a pas pu être placée (adresse de gestion, boîte postale TSA ou CS, adresse absente)&nbsp;: elles ne sont pas sur la carte.</p>`
+    + locaux.map((g) => groupeP(g, false)).join("") + `</details>`;
+  if (nNat) h += `<details class="p-bloc" id="p-nat"><summary>Organismes nationaux dont le siège est dans ce département (${fmt(nNat)})</summary><p class="p-note">Opérateurs et administrations centrales&nbsp;: leurs démarches valent pour tout le territoire. Ils ne sont pas sur la carte.</p>`
+    + nationaux.map((g) => groupeP(g, true) + groupeP(g, false)).join("") + `</details>`;
+  if (inc.length) {
+    const parOrg = new Map(); for (const r of inc) { const o = r.o || "Organisme non précisé"; if (!parOrg.has(o)) parOrg.set(o, []); parOrg.get(o).push(r); }
+    h += `<details class="p-bloc" id="p-inc"><summary>Démarches dont la portée n'est pas déterminée (${fmt(inc.length)})</summary><p class="p-note">Démarches rattachées au département sans que leur organisme ait pu être rangé dans un service&nbsp;: elles ne sont pas sur la carte.</p>`
+      + [...parOrg].sort((x, y) => y[1].length - x[1].length).map(([o, l]) => `<details class="p-groupe"><summary>${esc(o)} <span class="meta">(${fmt(l.length)})</span></summary><ul>${l.sort((x, y) => (y.n || 0) - (x.n || 0)).map((r, i) => ligneDemP(r, i >= PAR_GROUPE)).join("")}</ul>${l.length > PAR_GROUPE ? `<button type="button" class="lien p-plus">Afficher plus (${fmt(l.length - PAR_GROUPE)})</button>` : ""}</details>`).join("") + `</details>`;
+  }
+  $("p-groupes").innerHTML = h || `<p class="vide">Aucune démarche en ligne ne correspond.</p>`;
+  // Carte du département : bouton (page FORM), lien vers la page FORM (version avec assistant).
+  if (P_AVEC_CARTE) {
+    if (!$("p-voir-carte")) {
+      $("p-carte-lien").innerHTML = `<button type="button" class="lien" id="p-voir-carte" aria-controls="p-carte" aria-expanded="false">Voir la carte du département</button> <span class="sep" aria-hidden="true">·</span> <a href="#carte">Carte de France</a>`;
+      $("p-voir-carte").addEventListener("click", () => ouvrirCarteP($("p-carte").hidden));
+    }
+    $("p-voir-carte").hidden = !lieux;
+    if (P_OUVRIR_CARTE && lieux) { P_OUVRIR_CARTE = false; ouvrirCarteP(true); }
+    else if (!$("p-carte").hidden) { if (lieux) dessinerCarteP(locaux); else ouvrirCarteP(false); }
+  } else $("p-carte-lien").innerHTML = `<a href="${esc(P_FORM)}#carte-${esc(d)}" target="_blank" rel="noopener">Voir la carte<span class="sr-only"> du département (site FORM, nouvel onglet)</span></a>`;
 }
 $("p-groupes").addEventListener("click", (ev) => {
   const b = ev.target.closest(".p-plus"); if (!b) return;
@@ -1792,10 +1924,138 @@ $("p-groupes").addEventListener("click", (ev) => {
   const reste = cachees.length - PAR_GROUPE;
   if (reste > 0) b.textContent = `Afficher plus (${fmt(reste)})`; else b.remove();
 });
-$("p-dep").addEventListener("change", () => { $("p-cp").value = ""; afficherParcours(); });
-$("p-cp").addEventListener("input", () => { const d = depDuCp($("p-cp").value); if (d) { $("p-dep").value = d; afficherParcours(); } });
+const majAdresseP = () => { const d = $("p-dep").value; try { window.history.replaceState(null, "", location.pathname + location.search + (d ? "#parcourir-" + d : "#parcourir")); } catch (e) {} };
+$("p-dep").addEventListener("change", () => { $("p-cp").value = ""; majAdresseP(); afficherParcours(); });
+$("p-cp").addEventListener("input", () => { const d = depDuCp($("p-cp").value); if (d) { $("p-dep").value = d; majAdresseP(); afficherParcours(); } });
 $("p-filtre").addEventListener("input", afficherParcours);
-function routeParcourir() { const m = location.hash.match(/^#parcourir(?:-([0-9AB]{2,3}))?$/i); if (m) vueParcourir(m[1] ? m[1].toUpperCase() : undefined); }
+$("p-zone").addEventListener("change", afficherParcours);
+
+// Carte de France (page FORM) : carte_departements.json (projeter_carte.py, fiches ministères), un lien par département vers
+// #parcourir-<code>, encarts des DROM, petite couronne agrandie, vignettes des collectivités d'outre-mer. La couleur ne porte
+// aucune information : le nombre de démarches est dans le nom du lien.
+async function afficherFrance() {
+  const bloc = $("carte"); if (bloc.dataset.ok) return;
+  const [C, S] = await Promise.all([P_FR || (P_FR = fetch(P_CARTE_FRANCE).then((r) => r.json()).catch(() => null)), chargerServices()]);
+  if (!C || bloc.dataset.ok || !IX) return;   // l'index manquant : afficherParcours la redemande une fois l'index prêt
+  const jour = jourP(), n = (d) => { let k = 0; for (const s of (S && S.parDep.get(d)) || []) for (const [num] of s.dem) { const i = IX ? IX.byId.get("DN-" + num) : undefined; if (i !== undefined && !(IX.recs[i].fe && IX.recs[i].fe < jour)) k++; } return k; };
+  const lien = (code, corps, cache) => { const k = n(code), nom = `${P_NOM(code)} (${code})`;
+    return `<a href="#parcourir-${code}"${k ? "" : ' class="sans"'}${cache ? ' tabindex="-1" aria-hidden="true"' : ""} aria-label="${esc(nom)} : ${esc(plP(k, "démarche", "démarches"))}"><title>${esc(nom)} : ${esc(plP(k, "démarche", "démarches"))}</title>${corps}</a>`; };
+  const ordre = Object.keys(C.deps).filter((c) => !c.endsWith("_z")).sort((a, b) => (a.length - b.length) || a.localeCompare(b));
+  const pc = new Set(["75", "92", "93", "94"]);
+  let svg = C.frames.map((f) => (f.h ? `<rect class="cadre" x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="4"/>` : "") + `<text x="${f.x + 4}" y="${f.y + 10}">${esc(f.l)}</text>`).join("");
+  svg += ordre.map((c) => lien(c, `<path d="${C.deps[c].d}"/>`, pc.has(c))).join("");
+  svg += Object.entries(C.deps).filter(([c]) => c.endsWith("_z")).sort().map(([, v]) => lien(v.ref, `<path d="${v.d}"/>`)).join("");
+  svg += C.com.map((v) => lien(v.c, `<rect x="${v.x}" y="${v.y}" width="${v.s}" height="${v.s}" rx="3"/><text x="${v.x + v.s / 2}" y="${v.y + v.s / 2 + 3}" text-anchor="middle">${v.c}</text>`)).join("");
+  bloc.innerHTML = `<h2 id="p-france-t">Carte de France</h2><p class="p-note">Choisissez un département sur la carte (chaque département est un lien) ou dans la liste ci-dessus.</p>`
+    + `<svg viewBox="${esc(C.viewBox)}" role="group" aria-labelledby="p-france-t">${svg}</svg>`;
+  bloc.dataset.ok = "1";
+}
+
+// ---------- Carte du département (page FORM) : Leaflet, Plan IGN (OpenStreetMap si le Plan IGN ne répond pas), chargé à
+// l'ouverture. Un marqueur par lieu : les lieux à moins de 80 m sont réunis. Marqueurs focalisables (Tab, Entrée) ; la forme
+// et le libellé de la légende disent l'échelon, la couleur ne fait que doubler la forme.
+const P_LEAFLET = { js: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", css: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css",
+  sjs: "sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==", scss: "sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" };
+const P_IGN = "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}";
+let P_L = null, P_MAP = null, P_GR = [];
+const chargerLeafletP = () => P_L || (P_L = window.L ? Promise.resolve(window.L) : new Promise((ok, ko) => {
+  const l = document.createElement("link"); l.rel = "stylesheet"; l.href = P_LEAFLET.css; l.integrity = P_LEAFLET.scss; l.crossOrigin = "anonymous"; document.head.appendChild(l);
+  const s = document.createElement("script"); s.src = P_LEAFLET.js; s.integrity = P_LEAFLET.sjs; s.crossOrigin = "anonymous";
+  s.onload = () => ok(window.L); s.onerror = () => { P_L = null; ko(new Error("Leaflet")); }; document.head.appendChild(s);
+}));
+// Formes : cercle (départemental ou local), losange (régional ou plusieurs départements), triangle (établissement), carré
+// numéroté (plusieurs services au même lieu).
+const P_FORMES = {
+  dep: ["Service départemental ou local", '<circle cx="10" cy="10" r="7.5" fill="#0B5D52" stroke="#fff" stroke-width="2"/>'],
+  reg: ["Service régional ou de plusieurs départements", '<path d="M10 1.5 18.5 10 10 18.5 1.5 10Z" fill="#1F4D7A" stroke="#fff" stroke-width="2"/>'],
+  etab: ["Établissement (école, hôpital, université…)", '<path d="M10 2 18.5 17.5H1.5Z" fill="#6B3FA0" stroke="#fff" stroke-width="2"/>'],
+  plus: ["Plusieurs services au même lieu (nombre)", '<rect x="1.5" y="1.5" width="17" height="17" rx="2" fill="#A14A06" stroke="#fff" stroke-width="2"/>'] };
+const formeP = (g) => { const sv = new Set(g.items.map((x) => x.s.i)); if (sv.size > 1) return "plus"; const e = g.items[0].s.ech; return e === "reg" || e === "multi" ? "reg" : e === "etab" ? "etab" : "dep"; };
+const svgFormeP = (f, nb) => `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">${P_FORMES[f][1]}${f === "plus" && nb ? `<text x="10" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" stroke="none">${nb > 9 ? "9+" : nb}</text>` : ""}</svg>`;
+const distP = (a, b) => { const R = 6371000, r = Math.PI / 180, x = (b.lon - a.lon) * r * Math.cos((a.lat + b.lat) * r / 2), y = (b.lat - a.lat) * r; return R * Math.hypot(x, y); };
+// Lieux des services affichés (démarches placées), réunis à moins de 80 m.
+function grappesP(groupes) {
+  const gr = [];
+  for (const g of groupes) g.s.lieux.forEach((l, k) => {
+    const dem = g.dem.filter((x) => x.lieu === k); if (!dem.length) return;
+    const p = { lat: l.lat, lon: l.lon, adr: l.adr, s: g.s, dem };
+    const c = gr.find((q) => distP(q, p) < 80);
+    if (c) c.items.push(p); else gr.push({ lat: p.lat, lon: p.lon, adr: p.adr, items: [p] });
+  });
+  for (const c of gr) { c.adr = (c.items.find((p) => p.adr) || {}).adr || ""; c.n = c.items.reduce((a, p) => a + p.dem.length, 0); }
+  return gr;
+}
+function ouvrirCarteP(ouvrir) {
+  $("p-carte").hidden = !ouvrir; const b = $("p-voir-carte");
+  if (b) { b.setAttribute("aria-expanded", String(ouvrir)); b.textContent = ouvrir ? "Masquer la carte" : "Voir la carte du département"; }
+  if (ouvrir) { afficherParcoursCarte(); $("p-carte").scrollIntoView({ block: "nearest" }); }
+}
+async function afficherParcoursCarte() { const S = await chargerServices(), d = $("p-dep").value; if (!S || !d) return; dessinerCarteP(groupesDuDep(S, d).groupes.filter((g) => g.z !== "nat")); }
+async function dessinerCarteP(groupes) {
+  const box = $("p-map");
+  let L; try { L = await chargerLeafletP(); } catch (e) { box.textContent = "Carte indisponible : la liste ci-dessous donne les mêmes services."; return; }
+  P_GR = grappesP(groupes);
+  if (P_MAP) { P_MAP.remove(); P_MAP = null; }
+  if (!P_GR.length) return;
+  P_MAP = L.map(box, { scrollWheelZoom: false, keyboard: true });
+  const ign = L.tileLayer(P_IGN, { maxZoom: 19, attribution: "Plan IGN (Géoplateforme)" }); let erreurs = 0;
+  ign.on("tileerror", () => { if (++erreurs === 3 && P_MAP) { P_MAP.removeLayer(ign); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(P_MAP); } });
+  ign.addTo(P_MAP);
+  // Vue posée avant les marqueurs : sans elle, Leaflet ne crée leurs éléments qu'au premier cadrage.
+  P_MAP.fitBounds(L.latLngBounds(P_GR.map((g) => [g.lat, g.lon])), { padding: [24, 24], maxZoom: 15 });
+  // Ordre de tabulation : du nord au sud, puis d'ouest en est.
+  P_GR.sort((a, b) => b.lat - a.lat || a.lon - b.lon);
+  P_GR.forEach((g, k) => {
+    const f = formeP(g), nbS = new Set(g.items.map((x) => x.s.i)).size;
+    const nom = `${g.adr || "Lieu sans adresse publiée"} : ${nbS > 1 ? plP(nbS, "service", "services") : g.items[0].s.nom}, ${plP(g.n, "démarche", "démarches")}`;
+    const m = L.marker([g.lat, g.lon], { icon: L.divIcon({ className: "mq", html: svgFormeP(f, nbS), iconSize: [20, 20], iconAnchor: [10, 10] }), keyboard: true, title: nom, riseOnHover: true }).addTo(P_MAP);
+    const el = m.getElement();
+    if (el) {
+      el.setAttribute("role", "button"); el.setAttribute("aria-label", nom); el.dataset.k = k;
+      // Entrée ou Espace : comme un clic (Leaflet ne réagit qu'à « keypress » Entrée).
+      el.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ev.stopPropagation(); panneauP(k, true); } });
+    }
+    m.on("click", () => panneauP(k, true));
+    g.m = m;
+  });
+  const sans = groupes.reduce((a, g) => a + g.dem.filter((x) => x.lieu < 0).length, 0);
+  $("p-carte-pied").innerHTML = `<ul class="legende" aria-label="Légende de la carte">${Object.entries(P_FORMES).filter(([f]) => P_GR.some((g) => formeP(g) === f)).map(([f, [t]]) => `<li><span class="forme">${svgFormeP(f, f === "plus" ? 2 : 0)}</span>${t}</li>`).join("")}</ul>`
+    + `${plP(P_GR.length, "lieu", "lieux")} sur la carte${sans ? ` · ${plP(sans, "démarche", "démarches")} sans adresse localisée&nbsp;: voir «&nbsp;Adresse non localisée&nbsp;» sous la liste` : ""}`
+    + ` · fond&nbsp;: Plan IGN (Géoplateforme) · lieux&nbsp;: adresse publiée par chaque démarche (Démarche Numérique), Annuaire de l'administration (DILA), Sirene (INSEE) · <a href="${esc((window.FORM_COMMENT_URL || "trouver-sa-demarche-comment.html") + "#parcourir")}">Notes</a>`;
+  $("p-panneau").innerHTML = `<p class="p-note">Choisissez un lieu sur la carte (clic, ou touche Tab puis Entrée) pour voir ses services et leurs démarches.</p>`;
+}
+function panneauP(k, focus) {
+  const g = P_GR[k]; if (!g) return;
+  document.querySelectorAll("#p-map .mq.actif").forEach((e) => e.classList.remove("actif"));
+  const el = g.m && g.m.getElement(); if (el) el.classList.add("actif");
+  const parS = new Map(); for (const p of g.items) { if (!parS.has(p.s.i)) parS.set(p.s.i, { s: p.s, dem: [] }); parS.get(p.s.i).dem.push(...p.dem); }
+  $("p-panneau").innerHTML = `<h2 tabindex="-1" id="p-panneau-t">${esc(g.adr || "Lieu sans adresse publiée")}</h2>`
+    + [...parS.values()].map(({ s, dem }) => `<h3>${esc(s.nom)}${pastilleP(s)}</h3><ul>${dem.sort((x, y) => (y.r.n || 0) - (x.r.n || 0)).map((x) => ligneDemP(x.r, false)).join("")}</ul>`
+      + `<p><button type="button" class="lien p-contacts" data-ids="${esc(dem.map((x) => x.r.id).join(","))}" aria-expanded="false">Voir les contacts publiés</button></p><ul class="p-ct" hidden></ul>`).join("");
+  if (focus) $("p-panneau-t").focus();
+}
+// Contacts publiés par les démarches du service à ce lieu (contacts_dn/<nn>.json, lus à la demande, jamais recopiés).
+const P_CDN = new Map();
+const contactsDnP = (k) => P_CDN.get(k) || (P_CDN.set(k, fetch(DATA + "contacts_dn/" + k + ".json").then((r) => r.json()).catch(() => null)), P_CDN.get(k));
+$("p-panneau").addEventListener("click", async (ev) => {
+  const b = ev.target.closest(".p-contacts"); if (!b) return;
+  const ul = b.parentElement.nextElementSibling, ouvert = b.getAttribute("aria-expanded") === "true";
+  b.setAttribute("aria-expanded", String(!ouvert)); ul.hidden = ouvert; if (ouvert || ul.dataset.ok) return;
+  ul.innerHTML = `<li class="meta">${esc(MESSAGES.attente)}</li>`;
+  const vus = new Set(), lignes = [];
+  for (const id of b.dataset.ids.split(",").slice(0, 40)) {
+    const D = await contactsDnP(String(+id.slice(3) % 20).padStart(2, "0")), v = D && D.demarches[id]; if (!v) continue;
+    const x = Object.fromEntries(D.champs.map((c, i) => [c, v[i]])), cle = [x.nom, x.adresse, x.tel, x.courriel, x.contact].join("|");
+    if (vus.has(cle) || !(x.adresse || x.tel || x.courriel || x.contact)) continue; vus.add(cle);
+    lignes.push(Moteur.ligneContactHtml({ nom: x.nom || "Service gestionnaire", site: x.contact, adresse: x.adresse, tel: x.tel, courriel: x.courriel, horaires: x.horaires }));
+  }
+  ul.innerHTML = lignes.length ? lignes.join("") + `<li class="meta">Source&nbsp;: Démarche Numérique, page de chaque démarche</li>` : `<li class="meta">Aucun contact publié par ces démarches.</li>`;
+  ul.dataset.ok = "1";
+});
+function routeParcourir() {
+  const m = location.hash.match(/^#(parcourir|carte)(?:-([0-9AB]{2,3}))?$/i);
+  if (m) vueParcourir(m[2] ? m[2].toUpperCase() : undefined, m[1].toLowerCase() === "carte");
+}
 window.addEventListener("hashchange", routeParcourir);
 routeParcourir();
 

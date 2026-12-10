@@ -57,10 +57,19 @@ def cp(adresse):
     return m[-1] if m else None
 
 
+# Codes postaux dont les trois premiers chiffres ne sont pas le département (relecture de la PR B, 10 décembre 2026) :
+# Saint-Barthélemy (97133 → 977) et Saint-Martin (97150 → 978) ont gardé les codes postaux de la Guadeloupe ; à l'inverse,
+# les codes 977xx et 978xx sont des codes CEDEX de La Réunion (97702 et 97743 Saint-Denis, 97822 Le Port, 97866 Saint-Paul).
+CP_COM = {"97133": "977", "97150": "978"}
+CEDEX_REUNION = ("977", "978")
+
+
 def dep_cp(c):
     """Département d'un code postal. Outre-mer sur trois chiffres : 971 à 976, et 975, 977, 978, 986, 987, 988 (les codes
     987xx et 988xx ne sont jamais « 98 », défaut trouvé en phase 1 : 64 fausses divergences)."""
     if not c: return None
+    if c in CP_COM: return CP_COM[c]
+    if c[:3] in CEDEX_REUNION: return "974"
     if c[:2] in ("97", "98"): return c[:3]
     if c.startswith("20"): return "2A" if int(c) < 20200 else "2B"
     return c[:2]
@@ -72,7 +81,7 @@ def dep_insee(insee):
     return insee[:3] if insee[:2] in ("97", "98") else insee[:2]
 
 
-BOITES = {"metro": (41.2, 51.2, -5.3, 9.7), "971": (15.8, 18.2, -63.2, -60.9), "972": (14.3, 15, -61.3, -60.7), "973": (2, 6, -54.7, -51.5),
+BOITES = {"metro": (41.2, 51.2, -5.3, 9.7), "971": (15.8, 16.6, -61.9, -60.9), "972": (14.3, 15, -61.3, -60.7), "973": (2, 6, -54.7, -51.5),
           "974": (-21.5, -20.8, 55.1, 55.9), "976": (-13.1, -12.5, 44.9, 45.4), "975": (46.7, 47.2, -56.5, -56.1), "977": (17.8, 18, -63, -62.7),
           "978": (17.9, 18.2, -63.2, -62.9), "986": (-14.5, -13, -178.3, -176), "987": (-28, -7.8, -154.8, -134.4), "988": (-23, -19.5, 163.5, 168.2)}
 
@@ -246,6 +255,20 @@ def deps_nommes(texte):
     sur = {m for m in trouves if m not in _AMBIGUS}
     if re.search(r"pr[eé]fectures? (du|de la|des|de l)|departements? (du|de la|des|de l)", n): sur |= trouves
     return sur
+
+
+def deps_du_nom(texte):
+    """Départements nommés par un nom de service : deps_nommes, plus un nom ambigu précédé de « de la », « du », « des »,
+    « de l' » ou « d' » (« Direction départementale des territoires de la Meuse »)."""
+    n = re.sub(r"pays de la loire|iles du nord", " ", DEPMOD._n(texte or ""))
+    return deps_nommes(texte) | {m.group(2) for m in re.finditer(r"(?<![a-z])(de la|du|des|de l|d) (" + _NOMDEP.pattern[len("(?<![a-z-])("):-len(")(?![a-z-])")] + r")(?![a-z-])", n)}
+
+
+def code_dep_nomme(nom_norm):
+    """Code du département d'un nom normalisé (« meuse » → « 55 »)."""
+    for c, v in DEPMOD.DEPARTEMENTS.items():
+        if DEPMOD._n(v).strip() == nom_norm: return c
+    return None
 
 
 # Nature juridique INSEE (catégorie juridique de niveau III) → échelon (D5'). 7179 et absence de nature : familles.

@@ -1,5 +1,5 @@
 {
- "objet": "Corrections éditoriales de l'identité d'un service de Démarche Numérique (services_dn.py, décision D2' de la consigne « carte des démarches par département », phase 2). Clé : SIRET de la démarche et intitulé de l'organisme (normalisé à la lecture) ; valeur : l'identité retenue (« siret » : celle d'un SIRET ; « intitule » : celle d'un intitulé), avec la famille si elle diffère. Pour les seuls cas que la règle (SIRET de confiance, sauf deux signaux sur trois d'accord contre lui) ne tranche pas ou tranche mal. Liste plafonnée, relue par l'éditeur ; jamais remplie par un script. Même esprit que formulaires_jumeaux.json.",
+ "objet": "Corrections éditoriales de l'identité d'un service de Démarche Numérique (services_dn.py, décision D2' de la consigne « carte des démarches par département », phase 2). Clé : SIRET de la démarche et intitulé de l'organisme (normalisé à la lecture) ; valeur : l'identité retenue (« siret » : celle d'un SIRET ; « intitule » : celle d'un intitulé), avec la famille si elle diffère. Pour les seuls cas que la règle (SIRET de confiance, sauf deux signaux sur trois d'accord contre lui) ne tranche pas ou tranche mal. Liste plafonnée, relue par l'éditeur ; jamais remplie par un script. Même esprit que formulaires_jumeaux.json. « noms » : nom affiché d'un service (SIRET, département du lieu), quand ni l'Annuaire (aucune fiche de ce SIRET dans le département) ni les intitulés ne donnent un nom juste ; comptés dans le plafond.",
  "plafond": 40,
  "corrections": [
   {
@@ -81,6 +81,15 @@
    },
    "remarque": "4 démarches : service déclaré « Direction Départementale des Territoires du Loiret » ; avec la DDT. Confirme la règle.",
    "decide": "consigne de phase 2, D2' (9 décembre 2026)"
+  }
+ ],
+ "noms": [
+  {
+   "siret": "13002932500573",
+   "departement": "75",
+   "nom": "Direction régionale et interdépartementale de l'environnement, de l'aménagement et des transports (DRIEAT) - Île-de-France",
+   "remarque": "Paris, 63 démarches (transport routier : licences TRM et TRV, registre des commissionnaires, capacité professionnelle ; éducation routière ; immobilier d'entreprise) sous le SIRET de la DRIEAT, sans fiche de l'Annuaire. Les intitulés sont ceux de plusieurs DDT (Meuse, Gard, Seine-Maritime) ou d'unités (« UD 92, DRIEAT ») : aucun ne nomme le service. Nom de la DRIEAT, comme l'Annuaire l'écrit pour ses autres fiches.",
+   "decide": "relecture de la PR B (#147), 10 décembre 2026"
   }
  ]
 }

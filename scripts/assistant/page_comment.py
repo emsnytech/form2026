@@ -179,6 +179,12 @@ def page():
     # Comptes lus dans l'index (aucun chiffre écrit à la main) : cerfa, rattachements Observatoire, vigilances.
     idx = json.loads((D / "index.json").read_text(encoding="utf-8"))
     n = {"cerfa": sum(1 for r in idx if r.get("cerfa")), "obs": sum(1 for r in idx if r.get("obs")), "spp": sum(1 for r in idx if r.get("spp"))}
+    # Parcourir par département : référentiel des services (services_dn.json, services_dn.py), comptes lus dans le fichier.
+    sdn = json.loads((D / "services_dn.json").read_text(encoding="utf-8"))
+    nsv = sum(1 for x in sdn["services"] if x[4] != "nat")
+    nlx = sum(len(x[6]) for x in sdn["services"] if x[4] != "nat")
+    nsl = sum(1 for x in sdn["services"] for e in x[7] if e[1] < 0)
+    nsdem, dsdn = sum(len(x[7]) for x in sdn["services"]), sdn["date"]
     nom = {k: html.escape(v, quote=False) for k, v in nom_repertoire().items()}
     ndn, nsp, date = meta["demarches_en_ligne"], meta["fiches"], date_fr(meta["date_export"])
     date_dila = f", export du {date_fr(meta['date_export_dila'])}" if meta.get("date_export_dila") else ""
@@ -225,6 +231,7 @@ def page():
     <li><a href="#sources">Sources et limites</a></li>
     <li><a href="#symboles">Les symboles</a></li>
     <li><a href="#recherche">Comment la recherche fonctionne</a></li>
+    <li><a href="#parcourir">Parcourir par département</a></li>
     <li><a href="#ia">La version avec assistant</a></li>
     <li><a href="#donnees">Données personnelles</a></li>
     <li><a href="#contribuer">Contribuer</a></li>
@@ -313,6 +320,14 @@ def page():
     <li><strong>Rendez-vous en ligne&nbsp;:</strong> pour une démarche du département, un lien vers le parcours public de RDV Solidarités, quand le département y propose un motif qui s'y rapporte ({nrdv} départements, relevé du {date_court(drdv)}). Les lieux de RDV Service Public et de RDV Solidarités ne sont pas affichés&nbsp;: la plateforme ne publie pas les motifs reçus par chaque lieu.</li>
     <li><strong>Carte&nbsp;:</strong> bouton «&nbsp;Voir sur la carte&nbsp;» à la fin de «&nbsp;Contacts utiles&nbsp;», dès que votre commune est connue&nbsp;; votre code postal se donne sous la question, seul endroit où il est demandé. Elle reprend les lieux listés qui ont des coordonnées (guichets de l'Annuaire, lieux de justice, CCAS, France services), avec votre commune comme repère&nbsp;; le contact publié par une démarche n'y figure pas, faute de coordonnées. Fond&nbsp;: Plan IGN de la Géoplateforme (IGN), OpenStreetMap si le Plan IGN ne répond pas&nbsp;; bibliothèque Leaflet, chargée à l'ouverture de la carte. La liste reste la référence. La version avec assistant n'a pas de carte&nbsp;: son bouton «&nbsp;Voir sur la carte&nbsp;» ouvre cette page dans un nouvel onglet, avec la démarche et la commune déjà choisies. Seuls le numéro de la démarche et le code de la commune passent dans l'adresse, au clic (par exemple <code>trouver-sa-demarche.html#d=DN-69348&amp;c=44109</code>).</li>
     <li><strong>Téléphones et adresses électroniques&nbsp;:</strong> ceux que ces sources publient en données ouvertes pour chaque service, jamais écrits à la main.</li>
+  </ul>
+
+  <h2 id="parcourir">Parcourir par département, et carte des services</h2>
+  <ul>
+    <li><strong>Services&nbsp;:</strong> «&nbsp;Parcourir les démarches de mon département&nbsp;» regroupe les démarches en ligne locales ({fmt(nsdem)} démarches, descriptif du {date_court(dsdn)}) par service ({fmt(nsv)} services), puis par lieu, puis par démarche&nbsp;; l'intitulé que l'administration a saisi reste écrit sous chaque démarche. Un service, c'est l'organisme identifié par son SIRET quand celui-ci est sûr (Annuaire de l'administration, DILA&nbsp;; Sirene, INSEE), sinon par l'intitulé de la démarche, dans le département de son lieu. Quand l'intitulé, le nom du service saisi et l'adresse contredisent ensemble le SIRET, ils l'emportent&nbsp;; quelques cas sont tranchés à la main (<a href="{DEPOT}/blob/main/donnees/assistant/services_corrections.json">services_corrections.json</a>).</li>
+    <li><strong>Département&nbsp;:</strong> celui de l'adresse publiée (code postal, ou point sur la carte), jamais celui de l'établissement du SIRET&nbsp;: une démarche d'un service régional apparaît dans le département où il siège. Les pastilles «&nbsp;Service régional&nbsp;» et «&nbsp;Plusieurs départements&nbsp;» disent que le service sert un territoire plus large&nbsp;; le filtre «&nbsp;Zone&nbsp;» les isole. Les opérateurs et administrations centrales dont le siège est dans le département sont dans un bloc replié, hors de la carte. Les démarches dont la portée n'est pas déterminée sont listées à part.</li>
+    <li><strong>Lieux&nbsp;:</strong> le point vient, dans l'ordre, de l'adresse publiée par la démarche (géocodage de la Géoplateforme, IGN), de la même adresse publiée ailleurs, du lieu principal du service, de l'Annuaire de l'administration, puis de Sirene (établissement ouvert seulement). Les lieux d'un service à moins de 200&nbsp;m sont réunis&nbsp;; sur la carte, un marqueur réunit les lieux à moins de 80&nbsp;m ({fmt(nlx)} lieux de services). Une adresse de gestion (TSA, centre de traitement, boîte CS d'un autre département) n'a pas de point&nbsp;: ces démarches, et celles sans adresse, sont dans «&nbsp;Adresse non localisée&nbsp;» ({fmt(nsl)} démarches).</li>
+    <li><strong>Cartes&nbsp;:</strong> la carte de France est un dessin (un lien par département, encarts pour les outre-mer et la petite couronne). La carte du département s'ouvre à la demande&nbsp;: fond Plan IGN de la Géoplateforme, OpenStreetMap si le Plan IGN ne répond pas&nbsp;; bibliothèque Leaflet, chargée à l'ouverture. Chaque marqueur se choisit au clavier (Tab, puis Entrée) et affiche ses services et leurs démarches à côté de la carte&nbsp;; sa forme dit l'échelon (cercle&nbsp;: départemental ou local&nbsp;; losange&nbsp;: régional ou plusieurs départements&nbsp;; triangle&nbsp;: établissement&nbsp;; carré numéroté&nbsp;: plusieurs services au même lieu). Les contacts publiés par les démarches se lisent à la demande. La liste reste la référence&nbsp;; la version avec assistant n'a pas de carte et renvoie à cette page (par exemple <code>trouver-sa-demarche.html#carte-45</code>).</li>
   </ul>
 
   <h2 id="ia">La version avec assistant</h2>

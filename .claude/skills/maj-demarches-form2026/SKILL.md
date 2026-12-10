@@ -86,6 +86,7 @@ python3 scripts/assistant/test_mutations.py     # chaque contrôle de propriét�
 python3 scripts/test_maj.py                     # manifeste, seuils, ce skill
 python3 scripts/assistant/test_version_ia.py    # liens de la version avec assistant en nouvel onglet
 node scripts/assistant/test_parcours_ia.js      # parcours assistant ↔ recherche simple (Chrome sans interface)
+python3 scripts/assistant/test_carte_departements.py   # Parcourir et carte par département (Playwright)
 ```
 
 **Ce qui bloque** (rien ne se publie, le dire à l'utilisateur) — seuils validés le 29 novembre 2026, écrits dans `sources.json` (« seuils ») et appliqués par `compare_maj.py` :
