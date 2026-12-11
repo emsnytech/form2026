@@ -1,0 +1,12 @@
+{
+ "objet": "Suspension éditoriale des extraits Services Publics+ (scripts/assistant/suspensions_spp.py, lu par build_index.py) : pour chaque cible (clé de retours_spp.json), aucun extrait sous la vigilance, qui s'affiche en chiffres seulement, jusqu'à la revue A, B ou C de l'éditeur, même pour un texte déjà revu pour une autre cible. Fichier éditorial : Philippe décide, ajoute ou retire une ligne ; jamais écrit par un script. Lever la suspension : retirer la ligne, puis relancer build_index.py.",
+ "suspensions": [
+  {
+   "cible": "d:formalités des entreprises (création, modification, cessation)",
+   "fiches": ["SP-R61572"],
+   "date": "2026-12-11",
+   "decide": "Philippe",
+   "raison": "rattachement au Guichet des formalités des entreprises du 11 décembre 2026 ; un seul candidat déjà revu (B, pour la préfecture du Rhône) ; aucun extrait avant la revue du lot_01"
+  }
+ ]
+}

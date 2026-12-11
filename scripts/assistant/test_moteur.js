@@ -768,12 +768,12 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
     verifie('RS4 pas de repli sans vigilance affichée (même fiche, vigilance retirée)', M.retoursDe(sans,META)===null);
     const vide=JSON.parse(JSON.stringify(RT)); vide.cibles[RT.fiches['DN-112653']].extraits=[]; M.chargerRetours(vide);
     verifie('RS5 pas de repli si aucun texte de la cible n\'a passé le filtre', M.retoursDe(par('DN-112653'),META)===null); M.chargerRetours(RT);
-    // Cible suspendue par l'éditeur (spp_rattachement.json, « extraits_suspendus », 11 décembre 2026) : vigilance en chiffres, aucun extrait.
+    // Cible suspendue par l'éditeur (retours_spp_suspendus.json, 11 décembre 2026) : vigilance en chiffres, aucun extrait.
     const gfe='d:formalités des entreprises (création, modification, cessation)', faux=JSON.parse(JSON.stringify(RT));
     faux.fiches['SP-R61572']=gfe; faux.cibles[gfe]={portee:'Retours sur « Formalités des entreprises ».',reservoir:['x'],extraits:[{empreinte:'x',date:'2026-10',criteres:['delai'],texte:'texte construit',v:'B'}]};
     M.chargerRetours(faux); const vuFaux=M.retoursDe(par('SP-R61572'),META)!==null; M.chargerRetours(RT);
     verifie('RS5b SP-R61572 (Guichet des formalités des entreprises, extraits suspendus) : vigilance affichée, aucun extrait (cas faux : fiche et extrait ajoutés → repli vu)',
-      M.symboles(par('SP-R61572'),META).vig.length===2&&M.retoursDe(par('SP-R61572'),META)===null&&!RT.fiches['SP-R61572']&&(RT.cibles_suspendues||[]).includes(gfe)&&(RT.cibles_affichees||[]).includes(gfe)&&vuFaux);
+      M.symboles(par('SP-R61572'),META).vig.length===2&&M.retoursDe(par('SP-R61572'),META)===null&&!RT.fiches['SP-R61572']&&(RT.cibles_suspendues||{})[gfe]!==undefined&&(RT.cibles_affichees||[]).includes(gfe)&&vuFaux);
     const page=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8'), i=page.indexOf('function blocRetours(r)');
     let h='';
     if (i>=0) { const src=page.slice(i, page.indexOf('\n}\n',i)+2), esc=(x)=>String(x??'').replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

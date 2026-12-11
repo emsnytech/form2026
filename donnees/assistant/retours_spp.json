@@ -6101,7 +6101,9 @@
 "s:préfecture du var",
 "s:urssaf aquitaine"
 ],
-"cibles_suspendues": [
-"d:formalités des entreprises (création, modification, cessation)"
+"cibles_suspendues": {
+"d:formalités des entreprises (création, modification, cessation)": [
+"7385d29330eab88f"
 ]
+}
 }
