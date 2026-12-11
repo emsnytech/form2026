@@ -102,7 +102,7 @@
  ],
  "controles": [
   ["node", "scripts/assistant/test_moteur.js"],
-  ["python3", "scripts/assistant/test_selections.py"], ["python3", "scripts/assistant/test_donnees.py"], ["python3", "scripts/assistant/test_services.py"], ["python3", "scripts/assistant/lieux_departements.py", "--check"], ["python3", "scripts/assistant/regimes.py", "--check"], ["python3", "scripts/test_noindex.py"], ["python3", "scripts/assistant/test_mutations.py"], ["python3", "scripts/assistant/test_carte_departements.py"],
+  ["python3", "scripts/assistant/test_selections.py"], ["python3", "scripts/assistant/test_donnees.py"], ["python3", "scripts/assistant/test_services.py"], ["python3", "scripts/assistant/lieux_departements.py", "--check"], ["python3", "scripts/assistant/regimes.py", "--check"], ["python3", "scripts/test_noindex.py"], ["python3", "scripts/assistant/test_mutations.py"], ["python3", "scripts/assistant/test_carte_departements.py"], ["python3", "scripts/assistant/test_lieu.py"],
   ["python3", "scripts/retirer_contacts.py", "--check"],
   ["python3", "scripts/assistant/assembler_page.py", "--check"],
   ["python3", "scripts/assistant/page_comment.py", "--check"],
