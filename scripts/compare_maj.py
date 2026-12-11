@@ -12,6 +12,15 @@ Lit les seuils et les sources dans donnees/assistant/sources.json. Contrôles, c
      bloquant à toute baisse ;
   5. fraîcheur : une source plus vieille que sa fréquence donne une alerte, plus de deux fois sa fréquence un blocage ; une
      date de source qui recule par rapport à la référence est un blocage.
+  6. codification (chantier « pérennité », 11 décembre 2026 ; seuils « codification ») : pour les démarches présentes dans les
+     deux index, (a) « rg » (etr, asi) et (b) « dl » conservés, sauf titre ou organisme changé ; une perte donne une alerte
+     nominative, un blocage au-delà du seuil ; (c) nombre de démarches avec rg, avec dl, avec sv, et sans ministère (référentiel
+     des services), variation en part ; le service désigné se compare par son identité (département, nom, SIRET), jamais par
+     le numéro sv, qui bouge à chaque ajout de service ; (d) corrections de portees_corrigees.json dont la démarche a disparu
+     de l'index, par leur numéro (celles de services_corrections.json, sans numéro de démarche, sont signalées par
+     services_dn.py, lignes « ALERTE », reprises par maj.py) ; (f) démarche de préfecture ou de sous-préfecture (titre ou
+     organisme), non nationale, sans département (règle S2 étendue) : alerte nominative. (e) Un libellé de ministère inconnu
+     de ministeres.json arrête services_dn.py, donc la préparation (test_maj.py G6).
 Écrit un rapport Markdown (pour la PR) ; sort en erreur (1) s'il y a au moins un blocage. Ne modifie aucun fichier.
 """
 import argparse, datetime, json, os, re, subprocess, sys
@@ -77,6 +86,85 @@ def entrees(d, cle_):
 def comptages(sources):
     l = [(s["id"], s["comptage"]) for s in sources["collecte"] + sources["preparation"] if s.get("comptage")]
     return l
+
+
+RG_REGIMES = ("etr", "asi")
+NOMME_PREF = re.compile(r"pr[ée]f(ecture|et)\b", re.I)
+
+
+def services_par_id(svc):
+    """{démarche : (département, nom, SIRET)} du service désigné, et ensemble des démarches sans ministère, depuis services_dn.json."""
+    if not svc: return {}, set()
+    nr = next((i for i, m in enumerate(svc.get("ministeres") or []) if m[0] == "non_renseigne"), None)
+    ident, sans = {}, set()
+    for x in svc["services"]:
+        for d in x[7]:
+            ident[f"DN-{d[0]}"] = (x[0], x[1], x[5])
+            if nr is not None and len(d) > 3 and d[3] == nr: sans.add(f"DN-{d[0]}")
+    return ident, sans
+
+
+def sans_departement_pref(ix):
+    """Règle S2 étendue : démarches en ligne non nationales dont le titre ou l'organisme nomme une préfecture, une
+    sous-préfecture ou un préfet, sans département (dl, sinon dep)."""
+    return sorted(r["id"] for r in ix if r.get("k") == "dn" and r.get("po") != "nat" and not (r.get("dl") or r.get("dep"))
+                  and (NOMME_PREF.search(r.get("o") or "") or NOMME_PREF.search(r.get("t") or "")))
+
+
+def codification(avant, apres, svc_avant, svc_apres, seuils, portees, ref="référence"):
+    """Garde-fous de la codification (6). Rend (résultats [(contrôle, niveau, détail)], lignes du rapport). Fonction pure :
+    test_maj.py lui donne des cas faux."""
+    res, lignes = [], []
+    A, B = {r["id"]: r for r in avant}, {r["id"]: r for r in apres}
+    communes = set(A) & set(B)
+    stables = {i for i in communes if A[i].get("t") == B[i].get("t") and A[i].get("o") == B[i].get("o")}
+    ia, sa = services_par_id(svc_avant); ib, sb = services_par_id(svc_apres)
+    nom = lambda i: f"{i} « {B[i]['t'][:70]} »"
+
+    def pertes(champ, garde, cle_seuil, libelle):
+        p = sorted(i for i in stables if garde(A[i].get(champ)) and B[i].get(champ) != A[i].get(champ))
+        excuses = sum(1 for i in communes - stables if garde(A[i].get(champ)) and B[i].get(champ) != A[i].get(champ))
+        s = seuils[cle_seuil]
+        res.append((libelle, niveau(len(p), s["alerte"], s["blocage"]),
+                    f"{len(p)} (titre et organisme inchangés)" + (f" ; {excuses} autres dont le titre ou l'organisme change" if excuses else "")
+                    + ("" if not p else " : " + ", ".join(f"{i} {A[i].get(champ)}→{B[i].get(champ) or '—'}" for i in p[:15]))))
+        if p: lignes.append(f"\n**{libelle}**\n\n" + "\n".join(f"- {nom(i)} : {A[i].get(champ)} → {B[i].get(champ) or 'absent'}" for i in p))
+
+    pertes("rg", lambda v: v in RG_REGIMES, "rg_perdus", "codification : rg (etr, asi) perdu ou changé")
+    pertes("dl", bool, "dl_perdus", "codification : dl perdu ou changé")
+
+    # (c) comptes sur les démarches présentes dans les deux index
+    c = seuils["comptes_pct"]
+    for libelle, fa, fb in (("avec rg", lambda i: A[i].get("rg"), lambda i: B[i].get("rg")),
+                            ("avec dl", lambda i: A[i].get("dl"), lambda i: B[i].get("dl")),
+                            ("avec sv (service désigné)", lambda i: "sv" in A[i], lambda i: "sv" in B[i]),
+                            ("sans ministère (référentiel des services)", lambda i: i in sa, lambda i: i in sb)):
+        na, nb = sum(1 for i in communes if fa(i)), sum(1 for i in communes if fb(i))
+        v = pct(abs(nb - na), na) if na else (100.0 if nb else 0.0)
+        res.append((f"codification : démarches {libelle}", niveau(v, c["alerte"], c["blocage"]), f"{na} → {nb} ({v:.2f} %, démarches présentes dans les deux index)"))
+
+    # Service désigné : identité (département, nom, SIRET), jamais le numéro sv
+    if ia and ib:
+        chg = sorted(i for i in stables if i in ia and i in ib and ia[i] != ib[i])
+        perdu = sorted(i for i in stables if i in ia and i not in ib)
+        res.append(("codification : service désigné (département, nom, SIRET)", "alerte" if chg or perdu else "ok",
+                    f"{len(chg)} démarches changent de service, {len(perdu)} le perdent (titre et organisme inchangés)"))
+        if chg or perdu:
+            lignes.append("\n**Service désigné qui change** (20 premières)\n\n" + "\n".join(
+                [f"- {nom(i)} : {' / '.join(ia[i])} → {' / '.join(ib[i])}" for i in chg[:20]] + [f"- {nom(i)} : {' / '.join(ia[i])} → aucun" for i in perdu[:20]]))
+
+    # (d) portées corrigées dont la démarche a disparu
+    orph = sorted(x["id"] for x in portees if x["id"] not in B)
+    res.append(("codification : portées corrigées sans démarche dans l'index", "alerte" if orph else "ok",
+                f"{len(orph)} sur {len(portees)}" + (" : " + ", ".join(orph) if orph else "")))
+
+    # (f) préfecture ou sous-préfecture sans département
+    sd, sd_avant = sans_departement_pref(apres), set(sans_departement_pref(avant))
+    nouv = [i for i in sd if i not in sd_avant]
+    res.append(("codification : démarches de préfecture ou sous-préfecture sans département (S2)", "alerte" if sd else "ok",
+                f"{len(sd)}" + (f", dont {len(nouv)} nouvelles par rapport à {ref} : " + ", ".join(nouv[:15]) if nouv else ", aucune nouvelle")
+                + ("" if not sd else " ; " + ", ".join(sd[:15]))))
+    return res, lignes
 
 
 def main():
@@ -174,6 +262,12 @@ def main():
                               + "\n".join(f"| {m['date']} | {m['juste']} | {m['juste_ou_proche']} | {m['total']} | {m['a_revoir']} |" for m in [m for m in h["mesures"] if m["liste"] == liste][-6:]))
         r = subprocess.run(["node", "scripts/assistant/mesure.js", "--examen"], cwd=RACINE, capture_output=True, text=True)
         if not r.returncode and r.stdout.strip(): lignes.append("\n" + r.stdout.strip())
+
+    # 6. Codification
+    if avant is not None:
+        r6, l6 = codification(avant, apres, lire_ref(a.ref, "donnees/assistant/services_dn.json"), lire("donnees/assistant/services_dn.json"),
+                              SE["codification"], (lire("donnees/assistant/portees_corrigees.json") or {}).get("corrections", []), a.ref)
+        res += r6; lignes += l6
 
     # 5. Fraîcheur des sources
     auj = datetime.date.today()
