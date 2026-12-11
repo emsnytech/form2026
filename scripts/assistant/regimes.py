@@ -42,6 +42,16 @@ SEJOUR = (r"titre de s[ée]jour|titres de s[ée]jour|carte de s[ée]jour|cartes?
           r"changement de statut|remise des titres|d[ée]p[ôo]t de titre|s[ée]jour (des|d.un) [ée]tranger|droit au s[ée]jour|membre de famille de r[ée]fugi|[ée]tranger malade|"
           r"titre de voyage|document de voyage|jeune majeur|mineurs? scolaris|vie priv[ée]e (et )?famil|blocage ANEF|\bANEF\b|carte (pluriannuelle|temporaire)|titre pour [ée]trangers|"
           r"bureau (des [ée]trangers|du s[ée]jour)|service (des |de l.)?(immigration|[ée]trangers)|rendez-vous [ée]trangers|point d.accueil num[ée]rique")
+# Point d'accueil numérique (décision du 11 décembre 2026) : toute démarche en ligne d'une préfecture dont le TITRE (« accueil
+# numérique », « PAN » en majuscules, mot entier) ou le SLUG (champ « u » : « pan » entre tirets, « accueil-numerique ») nomme
+# un point d'accueil numérique est « etr », avant les autres règles. Une démarche qui n'est pas de préfecture n'entre pas.
+PAN_TITRE = re.compile(r"accueil num[ée]rique", I)
+PAN_SIGLE = re.compile(r"\bPAN\b")
+PAN_SLUG = re.compile(r"(?:^|[-_/])pan(?:[-_/]|$)|accueil-num[ée]rique", I)
+def nomme_pan(x):
+    t, u = x.get("t") or "", x.get("u") or ""
+    return x.get("k") == "dn" and bool(PAN_TITRE.search(t) or PAN_SIGLE.search(t) or PAN_SLUG.search(u))
+MOTIF_PAN = "point d'accueil numérique nommé par le titre ou le slug d'une démarche de préfecture (décision du 11 décembre 2026)"
 # (décision, motif, motif de reconnaissance dans le titre) ; décision : « etr », « asi », ou « » (aucun régime)
 REGLES = [
     ("", "destinée aux associations, collectivités, partenaires ou aux services eux-mêmes (appel à projets, subvention, concertation, comité, outil interne, hébergeur)",
@@ -87,12 +97,13 @@ def classer(ix, S):
         f = fam(x) if x["k"] == "dn" else ""
         mot = bool(MOT.search(t) or MOT.search(org))
         sejour_pref = f in FAMILLES_PREF[:2] and bool(SEJOUR_C.search(t))
-        if not (mot or ev == "je_suis_resident_etranger" or th == "Étranger - Europe" or sejour_pref): continue
-        entree = "mot-clé" if mot else "événement" if ev == "je_suis_resident_etranger" else "thème" if th == "Étranger - Europe" else "préfecture + séjour"
+        pan = nomme_pan(x)
+        if not (mot or ev == "je_suis_resident_etranger" or th == "Étranger - Europe" or sejour_pref or pan): continue
+        entree = "point d'accueil numérique" if pan else "mot-clé" if mot else "événement" if ev == "je_suis_resident_etranger" else "thème" if th == "Étranger - Europe" else "préfecture + séjour"
         pref = (f in FAMILLES_PREF or bool(PREF_ORG.search(org)) or bool(re.search(r"^\s*(PR[EÉ]F|sous-pr[ée]f)", t, I))) if x["k"] == "dn" \
             else (th == "Étranger - Europe" or ev == "je_suis_resident_etranger")
-        dec, motif = None, None
-        for d, m, p in REGLES:
+        dec, motif = ("etr", MOTIF_PAN) if pan else (None, None)
+        for d, m, p in ([] if pan else REGLES):
             if p.search(t): dec, motif = d, m; break
         if dec is None and x["k"] == "dn" and pref and ev == "je_suis_resident_etranger":
             dec, motif = "etr", "service des étrangers d'une préfecture, objet non précisé dans le titre (événement « résident étranger »)"

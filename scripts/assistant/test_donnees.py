@@ -27,7 +27,8 @@ Règles vraies quelles que soient les données du jour, une phrase par ligne :
   L5 chaque règle voit son cas faux (point retiré, doublon, voisin manquant, ex aequo réordonné, NFS qui baisse) ;
 - régimes d'accompagnement (champ rg, regimes.py, décisions du 10 décembre 2026) : G1 valeurs « etr » ou « asi », sur des
   démarches en ligne ou des fiches seulement, et rg égal au recalcul des règles ; G2 cas témoins (régime attendu de chaque
-  démarche du rapport, dont les démarches hors régime) ; G3 cas faux vus (valeur inconnue, rg sur une démarche hors règle,
+  démarche du rapport, dont les démarches hors régime) ; G4 règle « point d'accueil numérique » (titre ou slug d'une
+  démarche de préfecture, décision du 11 décembre 2026 : 3 démarches) et ses cas faux ; G3 cas faux vus (valeur inconnue, rg sur une démarche hors règle,
   rg retiré d'une démarche « etr ») ;
 - points d'accueil numériques des préfectures (points_numeriques_prefectures.json, liste du 28 mars 2019, décision du
   10 décembre 2026) : P1 champs attendus, source, licence ODbL, date, ni horaires ni lien ni contact (aucune adresse web,
@@ -342,7 +343,10 @@ def controles_pan(P, pref, deps, boites):
 # Régime attendu de chaque cas témoin (rapport_regimes_accompagnement.md et arbitrages du 10 décembre 2026) ; « » : aucun.
 RG_TEMOINS = {"DN-146022": "etr", "DN-116405": "etr", "DN-31027": "etr", "DN-157067": "etr", "SP-F2213": "etr", "SP-R68987": "etr", "SP-F2208": "etr",
               "DN-98971": "etr", "DN-157911": "etr", "DN-156750": "etr", "DN-28897": "asi", "SP-F2232": "asi",
-              "SP-F1460": "", "SP-F12118": "", "SP-F2882": "", "SP-R1476": "", "SP-F1453": "", "DN-121371": "", "DN-158119": ""}
+              "SP-F1460": "", "SP-F12118": "", "SP-F2882": "", "SP-R1476": "", "SP-F1453": "", "DN-121371": "", "DN-158119": "",
+              "DN-114206": "etr", "DN-108141": "etr", "DN-152147": "etr"}
+# Règle « point d'accueil numérique » (décision du 11 décembre 2026) : démarches de préfecture dont le titre ou le slug nomme un PAN.
+RG_PAN = {"DN-114206", "DN-108141", "DN-152147"}
 
 
 def controles_rg(ix, recalcul):
@@ -379,6 +383,20 @@ def regimes_rg(ix):
           "rg retiré d'une démarche etr": faux(lambda q: next(r for r in q if r["id"] == "DN-146022").pop("rg")),
           "asile pris pour étrangers": faux(lambda q: next(r for r in q if r["id"] == "DN-28897").__setitem__("rg", "etr"))}
     verifie(f"G3 cas faux des régimes vus : {', '.join(k for k, v in vu.items() if v)}", all(vu.values()), ", ".join(k for k, v in vu.items() if not v))
+    # G4 règle « point d'accueil numérique » : titre ou slug, démarche de préfecture, avant les autres règles
+    touches = {x["id"] for x, d, m, e, p in regimes.classer(ix, S) if m == regimes.MOTIF_PAN and d == "etr"}
+    nommes = {r["id"] for r in ix if regimes.nomme_pan(r)}
+    par = {r["id"]: r for r in ix}
+    verifie(f"G4 règle « point d'accueil numérique » (titre ou slug d'une démarche de préfecture) : {len(touches)} démarches « etr » ({', '.join(sorted(touches))})",
+            touches == RG_PAN and nommes == RG_PAN and all(par[i].get("rg") == "etr" for i in RG_PAN), f"touchées {sorted(touches)}, nommées {sorted(nommes)}")
+    fict = lambda i, t, u, o: {"k": "dn", "id": i, "t": t, "u": u, "o": o, "ev": "", "th": ""}
+    dec = lambda x: {y["id"]: d for y, d, m, e, p in regimes.classer([x], S)}.get(x["id"], "")
+    vu4 = {"slug seul (préfecture)": dec(fict("F1", "Orientation des usagers", "orientation-pan", "Préfecture du Gard")) == "etr",
+           "titre « accueil numérique » hors préfecture refusé": dec(fict("F2", "Accueil numérique de la médiathèque", "mediatheque", "Mairie de Nîmes")) == "",
+           "« pan » en minuscules dans le titre ignoré": not regimes.nomme_pan(fict("F3", "Restauration d'un pan de mur", "travaux", "Préfecture du Gard")),
+           "slug « japan », « panneau » ignorés": not regimes.nomme_pan(fict("F4", "Échanges", "japan-expo-panneau", "Préfecture du Gard")),
+           "rg retiré de DN-152147 vu": faux(lambda q: next(r for r in q if r["id"] == "DN-152147").pop("rg"))}
+    verifie(f"G4 cas faux de la règle « point d'accueil numérique » vus : {', '.join(k for k, v in vu4.items() if v)}", all(vu4.values()), ", ".join(k for k, v in vu4.items() if not v))
 
 
 def points_numeriques():
