@@ -16,6 +16,13 @@
    (chiffres_accueil.py refuse), total qui bouge, état manquant, date absente. Ici plutôt que dans test_donnees.py : le slim
    est une sortie de la collecte de maj.py, et chiffres_accueil.py une étape de sa préparation ; test_donnees.py contrôle
    l'index du répertoire.
+6. Pérennité de la codification (chantier du 11 décembre 2026) : M7 ordre de la préparation (lieux_departements.py GÉNÈRE,
+   après regimes.py et avant les contrôles) et contrôles du manifeste ; M8 chaque étape de la préparation est vue par
+   maj.py --a-sec, dans l'ordre ; M9 la source des points d'accueil numériques est figée, jamais collectée ; G1 à G6
+   garde-fous de compare_maj.py (rg, dl, comptes, service désigné par son identité et non par sv, portées corrigées
+   orphelines, préfecture sans département, libellé de ministère inconnu), chacun avec ses cas faux ; R1 et R2 preuve de
+   reconstruction (maj.py --reconstruction) : comparaison qui voit un champ retiré, un fichier par département retiré, et
+   ignore une date ; commandes rejouées.
 """
 import copy, datetime as dt, json, os, re, subprocess, sys, tempfile
 from collections import Counter
@@ -154,6 +161,118 @@ with tempfile.TemporaryDirectory() as tmp:
     faux.append(r.returncode != 0 and "aucun slim" in (r.stderr + r.stdout))   # slim absent : refusé
 verifie("A2 cas faux du bandeau : slim construit accepté ; total qui bouge, état manquant, date absente vus ; slim périmé (15 jours) et slim absent refusés par chiffres_accueil.py",
         all(faux), str(faux))
+
+# 6. Pérennité de la codification
+P = [x["id"] for x in S["preparation"]]
+ordre = ["codification", "index", "services_dn", "regimes", "lieux_departements", "details", "page_comment", "assemblage"]
+ld = next((x for x in S["preparation"] if x["id"] == "lieux_departements"), {})
+verifie("M7 préparation dans l'ordre (index, services_dn, regimes, lieux_departements qui génère, details, pages) ; contrôles : regimes --check, lieux_departements --check, test_noindex, test_mutations, test_carte_departements",
+        all(x in P for x in ordre) and [P.index(x) for x in ordre] == sorted(P.index(x) for x in ordre) and ld.get("commande") == ["scripts/assistant/lieux_departements.py"]
+        and all(c in S["controles"] for c in (["python3", "scripts/assistant/regimes.py", "--check"], ["python3", "scripts/assistant/lieux_departements.py", "--check"],
+                                              ["python3", "scripts/test_noindex.py"], ["python3", "scripts/assistant/test_mutations.py"], ["python3", "scripts/assistant/test_carte_departements.py"])),
+        str(P))
+r = subprocess.run(["python3", "scripts/maj.py", "--a-sec", "--etage", "preparation", "--observatoire", "observatoire.ods"], cwd=RACINE, capture_output=True, text=True)
+dollars = [l.strip()[2:] for l in r.stdout.splitlines() if l.strip().startswith("$ ")]
+vues = [len(dollars) == len(S["preparation"]) and all(a in l.split() for a in x["commande"] if not a.startswith("<")) for x, l in zip(S["preparation"], dollars)]
+verifie(f"M8 maj.py --a-sec voit chacune des {len(P)} étapes de la préparation, dans l'ordre du manifeste", len(vues) == len(P) and all(vues),
+        " ".join(f"{i}:{v}" for i, v in zip(P, vues)) + f" ({len(dollars)} commandes)")
+pn = next((x for x in S["collecte"] if x["id"] == "points_numeriques"), {})
+r = subprocess.run(["python3", "scripts/maj.py", "--a-sec", "--etage", "collecte", "--toutes"], cwd=RACINE, capture_output=True, text=True)
+verifie("M9 points d'accueil numériques : source figée (28 mars 2019), mode manuel, sans fréquence, jamais collectée par maj.py (même --toutes), note « décision de Philippe » et « P1 à P5 »",
+        pn.get("figee") is True and pn.get("mode") == "manuel" and pn.get("frequence") is None and date_source(pn["date"]) == "2019-03-28"
+        and "décision de Philippe" in pn.get("note", "") and "P1 à P5" in pn.get("note", "")
+        and "points_numeriques : source figée" in r.stdout and "points_numeriques.py" not in r.stdout, r.stdout[-300:])
+SC = SE.get("codification", {})
+verifie("M10 seuils de codification présents (rg perdus 1/10, dl perdus 1/10, comptes 1/5 %)",
+        SC.get("rg_perdus") == {"alerte": 1, "blocage": 10} and SC.get("dl_perdus") == {"alerte": 1, "blocage": 10} and SC.get("comptes_pct") == {"alerte": 1, "blocage": 5})
+
+import compare_maj as CM  # noqa: E402
+IX = json.loads((RACINE / "donnees/assistant/index.json").read_text(encoding="utf-8"))
+SV = json.loads((RACINE / "donnees/assistant/services_dn.json").read_text(encoding="utf-8"))
+PC = json.loads((RACINE / "donnees/assistant/portees_corrigees.json").read_text(encoding="utf-8"))["corrections"]
+
+
+def etats(apres=None, svc=None, avant=None, portees=PC):
+    res, _ = CM.codification(avant or IX, apres or IX, SV, svc or SV, SC, portees)
+    return {c.split(" : ", 1)[1]: n for c, n, _ in res}
+
+
+def modifie(ids, f):
+    """Copie de l'index où f modifie (sur une copie) chaque démarche de ids."""
+    out = []
+    for r in IX:
+        if r["id"] in ids: r = dict(r); f(r)
+        out.append(r)
+    return out
+
+
+base = etats()
+verifie("G1 index comparé à lui-même : aucune perte, comptes stables, aucune portée orpheline (seule l'alerte S2 des cas connus)",
+        all(n == "ok" for k, n in base.items() if not k.startswith("démarches de préfecture")), str(base))
+RG = sorted(r["id"] for r in IX if r.get("rg") in ("etr", "asi")); DL = sorted(r["id"] for r in IX if r.get("dl")); SVI = sorted(r["id"] for r in IX if "sv" in r)
+un_rg = etats(modifie({RG[0]}, lambda r: r.pop("rg")))["rg (etr, asi) perdu ou changé"]
+dix_rg = etats(modifie(set(RG[:10]), lambda r: r.pop("rg")))["rg (etr, asi) perdu ou changé"]
+excuse = etats(modifie({RG[0]}, lambda r: (r.pop("rg"), r.__setitem__("t", r["t"] + " (nouveau titre)"))))["rg (etr, asi) perdu ou changé"]
+change = etats(modifie({RG[0]}, lambda r: r.__setitem__("rg", "asi" if r["rg"] == "etr" else "etr")))["rg (etr, asi) perdu ou changé"]
+verifie("G2 rg : une perte alerte, dix bloquent, un changement etr↔asi alerte, une perte avec titre changé est excusée",
+        (un_rg, dix_rg, change, excuse) == ("alerte", "blocage", "alerte", "ok"), str((un_rg, dix_rg, change, excuse)))
+un_dl = etats(modifie({DL[0]}, lambda r: r.pop("dl")))["dl perdu ou changé"]
+autre_dl = etats(modifie({DL[0]}, lambda r: r.__setitem__("dl", "2A")))["dl perdu ou changé"]
+org = etats(modifie({DL[0]}, lambda r: (r.pop("dl"), r.__setitem__("o", "Autre organisme"))))["dl perdu ou changé"]
+verifie("G3 dl : une perte ou un autre département alerte ; organisme changé excusé", (un_dl, autre_dl, org) == ("alerte", "alerte", "ok"), str((un_dl, autre_dl, org)))
+c_sv = etats(modifie(set(SVI[: len(SVI) * 6 // 100]), lambda r: r.pop("sv")))
+c_rg = etats(modifie(set(RG[: len(RG) // 50 + 1]), lambda r: r.__setitem__("t", r["t"] + " bis") or r.pop("rg")))
+verifie("G4 comptes : 6 % des sv retirés bloquent ; 2 % des rg retirés (titres changés, donc excusés en G2) alertent par le compte",
+        c_sv["démarches avec sv (service désigné)"] == "blocage" and c_rg["démarches avec rg"] in ("alerte", "blocage") and c_rg["rg (etr, asi) perdu ou changé"] == "ok", str((c_sv, c_rg)))
+# Service désigné : un service ajouté en tête renumérote tous les sv sans rien changer (identité) ; un SIRET changé se voit
+decale = dict(SV, services=[["99", "Service ajouté", 0, 0, "loc", "", [], []]] + SV["services"])
+ix_decale = [dict(r, sv=r["sv"] + 1) if "sv" in r else r for r in IX]
+renum = etats(ix_decale, decale)
+autre = dict(SV, services=[list(x) for x in SV["services"]]); autre["services"][0][5] = "00000000000001"
+siret = etats(svc=autre)
+verifie("G5 service désigné comparé par son identité : tous les sv renumérotés (service ajouté en tête) → aucun changement ; un SIRET changé → alerte",
+        renum["service désigné (département, nom, SIRET)"] == "ok" and renum["démarches avec sv (service désigné)"] == "ok"
+        and siret["service désigné (département, nom, SIRET)"] == "alerte", str((renum, siret)))
+orph = etats([r for r in IX if r["id"] != PC[0]["id"]])["portées corrigées sans démarche dans l'index"]
+_, l_orph = None, CM.codification(IX, [r for r in IX if r["id"] != PC[0]["id"]], SV, SV, SC, PC)[0]
+nomme = any(PC[0]["id"] in d for c, n, d in l_orph if c.endswith("sans démarche dans l'index"))
+pref = next(r for r in IX if r.get("k") == "dn" and r.get("po") == "dep" and "Préfecture" in (r.get("o") or "") and not r.get("dl"))
+s2 = CM.codification(IX, modifie({pref["id"]}, lambda r: r.__setitem__("dep", "")), SV, SV, SC, PC)[0]
+s2_vu = any(pref["id"] in d and "nouvelles" in d for c, n, d in s2 if "sans département" in c)
+sys.path.insert(0, str(RACINE / "scripts" / "assistant"))
+import services_dn as SDN  # noqa: E402
+MIN = json.loads((RACINE / "donnees/assistant/ministeres.json").read_text(encoding="utf-8"))
+faux_svc = lambda m: [{"lieux": {}, "rows": [{"id": "DN-1", "lieu": None, "gestion": False, "pm": SDN.PM_CODES[0], "min": m}], "dep": "45", "nom": "Service", "src_nom": "",
+                       "fam": "autre", "ech": "loc", "siret": ""}]
+inc = SDN.publier(faux_svc(["Ministère des Licornes"]), [], "2026-12-11", None, set(), MIN)[2]
+conn = SDN.publier(faux_svc([MIN["familles"][0]["libelles"][0]]), [], "2026-12-11", None, set(), MIN)[2]
+verifie("G6 portée corrigée dont la démarche disparaît : nommée ; démarche de préfecture rendue sans département : nommée comme nouvelle (S2) ; libellé de ministère inconnu : relevé par services_dn.publier (qui arrête services_dn.py), libellé connu accepté",
+        orph == "alerte" and nomme and s2_vu and bool(inc) and not conn, str((orph, nomme, s2_vu, dict(inc), dict(conn))))
+
+# Preuve de reconstruction
+import maj as MAJ  # noqa: E402
+with tempfile.TemporaryDirectory() as t:
+    t = Path(t); ref, neuf = t / "ref", t / "neuf"
+    for racine in (ref, neuf):
+        (racine / "donnees/assistant/france_services").mkdir(parents=True); (racine / "donnees/assistant/mediation_numerique").mkdir(parents=True)
+        (racine / "donnees/assistant/index.json").write_text(json.dumps([{"id": "DN-1", "t": "x", "rg": "etr"}]))
+        (racine / "donnees/assistant/index_meta.json").write_text(json.dumps({"date_export": "2026-12-08"}))
+        (racine / "donnees/assistant/services_dn.json").write_text(json.dumps({"date": "2026-12-08", "services": []}))
+        (racine / "donnees/assistant/voisins_departements.json").write_text(json.dumps({"voisins": {"45": ["18"]}}))
+        (racine / "donnees/assistant/france_services/45.json").write_text("{}")
+    identique = MAJ.comparer_arbres(ref, neuf)
+    (neuf / "donnees/assistant/services_dn.json").write_text(json.dumps({"date": "2026-12-09", "services": []}))
+    date = MAJ.comparer_arbres(ref, neuf)
+    (neuf / "donnees/assistant/index.json").write_text(json.dumps([{"id": "DN-1", "t": "x"}]))
+    (neuf / "donnees/assistant/france_services/45.json").unlink()
+    faux = MAJ.comparer_arbres(ref, neuf)
+verifie("R1 comparaison de la reconstruction : arbres égaux → rien ; date seule → « dates seulement » ; rg retiré et fichier par département retiré → vus et nommés",
+        identique == [] and date == [("donnees/assistant/services_dn.json", "dates seulement")]
+        and any(f.endswith("index.json") and "DN-1" in d and "rg" in d for f, d in faux) and any(f.endswith("france_services/45.json") for f, d in faux), str((identique, date, faux)))
+r = subprocess.run(["python3", "scripts/maj.py", "--reconstruction", "--a-sec"], cwd=RACINE, capture_output=True, text=True)
+verifie("R2 maj.py --reconstruction rejoue build_index, services_dn, regimes et lieux_departements sur le slim de date_export (ou s'arrête si le slim manque)",
+        (r.returncode == 0 and all(x in r.stdout for x in ("build_index.py", "services_dn.py", "regimes.py", "lieux_departements.py", "slim_")))
+        or (r.returncode == 1 and "introuvable" in r.stdout), r.stdout[-300:])
 
 print("Chaîne de mise à jour : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
 sys.exit(1 if echecs else 0)

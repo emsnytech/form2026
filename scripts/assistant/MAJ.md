@@ -309,3 +309,70 @@ lu par `build_index.py` en secours (une démarche enrichie n'en lit jamais rien)
 Décision du 29 novembre 2026 : (a), en PR 5.
 
 **Constat de la PR 1** : `selections.py`, rejoué sur l'index actuel avec l'édition 15 de l'Observatoire, change 12 lignes de `plus_demandees.json` (organisme affiché d'une démarche à variantes, quatre fiches proposées). Le fichier n'a pas été régénéré depuis le 22 novembre, alors que l'index a changé. Ce n'est pas corrigé dans la PR 1 (aucune donnée ne change) : la prochaine mise à jour le régénérera, à valider comme toujours par l'éditeur.
+
+## 5. Pérennité de la codification (chantier du 11 décembre 2026)
+
+La codification des 9 au 11 décembre 2026 (`dl`, `sv`, `rg`, codes ministère, portées corrigées, fichiers par département, points d'accueil numériques) doit survivre aux mises à jour des bases. Principe : **tout fichier généré se régénère depuis l'export et les fichiers éditoriaux**, jamais à la main ; un conflit de fusion sur un fichier généré ne se résout pas à la main (fusionner `main`, sans rebase ni force-push, puis régénérer).
+
+### 5.1 Inventaire : où naît chaque élément, qui le lit, ce qui le réécrit
+
+| Élément | Naît dans | Lu par | Réécrit à la prochaine mise à jour par | Contrôle |
+|---|---|---|---|---|
+| `dl` (index) | `services_dn.py` (`champ_dl`) | `moteur.js` (`depEffectif` : `dl`, sinon `dep`), `ou_aller.js` | `services_dn.py` (retire puis réécrit `sv` et `dl` de chaque démarche) | SV14 ; garde-fou (b) |
+| `sv` (index) | `services_dn.py` : rang du service dans `services_dn.json` | « Parcourir » (gabarit), `regimes.py` (famille du service) | `services_dn.py` ; **le numéro change à chaque service ajouté** | SV1 ; garde-fou (c) et service désigné comparé par identité (département, nom, SIRET) |
+| `rg` (index) | `regimes.py` (règles du script, décisions des 10 et 11 décembre) | `ou_aller.js` | `regimes.py`, après `services_dn.py` (chacun réécrit son champ en fin d'enregistrement : l'ordre `build_index` → `services_dn` → `regimes` est nécessaire pour un index identique) | `regimes.py --check`, RG témoins de `test_donnees.py`, `test_regimes.py` ; garde-fous (a), (c) |
+| codes ministère (`services_dn.json`, 4e champ de chaque démarche) | `services_dn.py`, libellés déclarés (catalogue, champ `z`) rangés par `ministeres.json` | filtre « ministère » de « Parcourir », `page_comment.py` | `services_dn.py` | SV16 ; libellé inconnu : arrêt de `services_dn.py` (G6 de `test_maj.py`) ; garde-fou (c) « sans ministère » |
+| `services_corrections.json` | éditorial (Philippe) | `services_dn.py`, `page_comment.py` | jamais (éditorial) | SV10 ; `services_dn.py` signale une correction sans démarche ou sans service (« ALERTE », reprise par `maj.py`) |
+| `portees_corrigees.json` (champ « source » : Annuaire, date) | éditorial (Philippe) | `build_index.py` (portée et département), `organismes_sirene.py` | jamais (éditorial) | S1, S2 de `test_donnees.py`, SPF de `test_moteur.js` ; garde-fou (d) |
+| `operateurs_nationaux.json` | éditorial (Philippe) | `services_dn.py`, `page_comment.py` | jamais (éditorial) | SV13 ; « ALERTE » de `services_dn.py` si une clé ne désigne aucun service |
+| `ministeres.json` | éditorial (Philippe) | `services_dn.py` (copié dans `services_dn.json`), `page_comment.py` | jamais (éditorial) | SV16 |
+| `voisins_departements.json` et fichiers par département | `lieux_departements.py` (R = 50 km, marge 2 km) | `ou_aller.js` (chargés à la demande) | `lieux_departements.py`, **étape de la préparation depuis ce chantier** (avant : seulement en fin de `france_services.py` et `mediation_numerique.py`, donc pas après une collecte de `communes`) | `lieux_departements.py --check`, L1 à L5, `test_carte_departements.py` |
+| `points_numeriques_prefectures.json` | `points_numeriques.py`, liste du ministère de l'Intérieur du 28 mars 2019 (hors dépôt) | `ou_aller.js` (« etr » seulement), `regimes.py` | **rien** : source figée, mise à jour sur décision de Philippe | P1 à P5 de `test_donnees.py` ; `points_numeriques.py --check` sur le poste de l'éditeur |
+| balise `noindex` | chaque générateur de page (`assembler_page.py`, `page_comment.py`, `sync_accueil.py`…) | robots | chaque générateur | `test_noindex.py` (manifeste et CI) |
+| `carte.js` | module commun, versionné | `assembler_page.py` le recopie dans la page | `assembler_page.py` | `assembler_page.py --check`, `test_carte_departements.py` |
+
+**Ce que la chaîne ne produisait pas ou ne contrôlait pas avant ce chantier** :
+- `lieux_departements.py` ne générait qu'en fin de collecte France services ou médiation numérique (une collecte `communes` seule laissait les fichiers par département périmés jusqu'au contrôle) : c'est désormais une étape de la préparation ;
+- `test_noindex.py`, `test_mutations.py`, `test_carte_departements.py` n'étaient pas dans les contrôles de `maj.py` (seulement en CI) ;
+- aucune comparaison ne gardait `rg`, `dl`, le service désigné ni les comptes de codification d'une version à l'autre ; aucune correction orpheline n'était signalée ;
+- rien ne prouvait qu'on sait reconstruire l'index actuel depuis son export : `maj.py --reconstruction`.
+
+**Ce qui reste hors de la chaîne** (connu, non traité ici) :
+- la reconstruction exige le slim daté de `date_export` ; les autres sources hors dépôt de `build_index.py` (descriptions, champs, fiches DILA) ne sont pas datées : la reconstruction se lance **avant** la collecte ;
+- `points_numeriques.py --check` ne tourne que là où est la source (hors dépôt) ;
+- la page « Parcourir » vient du gabarit hors dépôt (`<carto>/assistant/page.html`) : seule `assembler_page.py --check` la garde ;
+- les jobs CI « fiches », « contacts », « classement », « liens » restent sur `ubuntu-latest` (seuls « carte » et « regimes » sont épinglés sur `ubuntu-24.04`) ;
+- `test_regimes.py` (lent) n'est pas dans le manifeste : CI (job « regimes », 30 min) et liste « à lancer en plus » du skill.
+
+### 5.2 Preuve de reconstruction
+
+`python3 scripts/maj.py --reconstruction` : dans une copie de travail temporaire de `HEAD` (`git worktree`, jamais le dossier de l'éditeur), rejoue `build_index.py`, `services_dn.py`, `regimes.py` et `lieux_departements.py` sur l'export de `date_export` (`index_meta.json`), puis compare `index.json`, `index_meta.json`, `services_dn.json`, `voisins_departements.json` et les fichiers par département à ceux de `HEAD` (octets, sinon JSON hors clés de date). Code 1 et liste des démarches et champs qui diffèrent sinon. Avant toute mise à jour ; si ce n'est pas identique, s'arrêter et signaler. Le 11 décembre 2026, sur l'export du 8 décembre : 210 fichiers identiques aux octets près, en 19 s.
+
+### 5.3 Garde-fous de `compare_maj.py` (contrôle 6)
+
+Voir le skill (§ Contrôles, « Garde-fous de la codification ») ; seuils « codification » de `sources.json`, proposés le 11 décembre 2026, à valider par Philippe. Cas faux : G1 à G6 de `scripts/test_maj.py`.
+
+### 5.4 Fichiers éditoriaux à préserver (liste unique)
+
+Aucun n'est écrit par un script de la chaîne. Philippe décide de chaque ligne ; Claude Code propose, dans une PR, avec la source.
+
+| Fichier | Qui décide | Relecture | Test qui le vérifie |
+|---|---|---|---|
+| `donnees/assistant/portees_corrigees.json` | Philippe | une PR par lot, chaque entrée avec motif, source (Annuaire de l'administration) et date | S1, S2 (`test_donnees.py`), SPF (`test_moteur.js`), garde-fou (d) |
+| `donnees/assistant/services_corrections.json` | Philippe (plafond) | remarque et décision par entrée | SV10 (`test_services.py`), cas faux (`test_mutations.py`), « ALERTE » orphelins (`services_dn.py`) |
+| `donnees/assistant/operateurs_nationaux.json` | Philippe (plafond) | remarque et décision par entrée | SV13, « ALERTE » clé sans service |
+| `donnees/assistant/ministeres.json` | Philippe | une ligne par libellé nouveau, quand `services_dn.py` s'arrête | SV16, G6 (`test_maj.py`) |
+| liste des points d'accueil numériques (source figée, hors dépôt) et `points_numeriques_prefectures.json` | Philippe (mise à jour seulement sur sa décision) | rapport d'audit | P1 à P5 (`test_donnees.py`) |
+| règles et cas tranchés de `scripts/assistant/regimes.py` | Philippe (décisions des 10 et 11 décembre 2026) | rapport des régimes (CSV d'audit `--audit`) | `regimes.py --check`, RG témoins (`test_donnees.py`), `test_regimes.py` |
+| `SP_CORRIGEES` et `SP_A_PART` de `test_donnees.py` | Philippe | rapport des sous-préfectures | S1, S2 |
+| `donnees/assistant/exemples.json` | Philippe | jamais réécrit ; référence disparue signalée | dernier contrôle de `build_index.py` |
+| champs `editeur` de `plus_demandees.json` et `a_la_une.json` | Philippe | candidates listées dans la PR | `test_selections.py` (P4 épinglages) |
+| `donnees/assistant/echeances.json` | Philippe | aucune date inventée ; « À valider » de `actualite.py` | relecture (pas de test automatique) |
+| champs `claude_code` et `editeur` de `codification_nouvelles.json` | Philippe (public jugé chaque mois) | skill, § Codification des nouvelles | `test_codification.py` (jamais d'écrasement) |
+| questions de référence, cas témoins, situations de `test_moteur.js` | Philippe | jamais modifiés pour passer un blocage | `mesure.js`, `compare_maj.py`, `test_donnees.py` |
+| seuils de `sources.json` | Philippe | jamais modifiés pour passer un blocage | M3, M10 (`test_maj.py`) |
+
+### 5.5 Cas ouverts (notés, non traités)
+
+- **DN-104637** : SIRET fictif 12345678911111 ; l'Annuaire la rattache à la sous-préfecture de Meaux (77). Hors de S2 (`SP_A_PART`), signalée par le garde-fou (f).
+- **7 démarches de préfecture à portée inconnue**, sans département : DN-13840, DN-14283, DN-49218, DN-141790, DN-126275, DN-5577, DN-10381 (`rapport_sous_prefectures.md` § 5). Signalées par le garde-fou (f) à chaque comparaison.
