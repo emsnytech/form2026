@@ -2,7 +2,7 @@
 """Lieu et code postal de « Où faire sa démarche ? » (consigne du 11 décembre 2026), dans Chromium (Playwright), API Géo
 simulée, Annuaire simulé (aucun résultat) et aucun autre appel extérieur.
 
-    python3 scripts/assistant/test_lieu.py [--ref origin/main]
+    python3 scripts/assistant/test_lieu.py [--ref <commit>]
 
 Défaut 1 : après une réponse, un code postal à plusieurs communes tapé dans la pastille (#cp-res) ouvrait la liste de choix
 dans la vue d'accueil, masquée : rien ne s'affichait et la recherche ne se relançait pas. La liste s'affiche maintenant dans
@@ -21,13 +21,16 @@ restait sur Paris). Règle : un lieu nommé dans la nouvelle phrase remplace le 
 - L4 cinq questions enchaînées = cinq pages neuves (même pastille, même « Où aller », mêmes démarches) ;
 - L5 artefact (window.FORM_SANS_API, sans API Géo, département seul) : un département choisi, puis une phrase qui nomme Lille
   → le département est retiré et Lille est proposée ; « Nouvelle recherche » remet le département à zéro ; aucun champ code postal ;
-- L6 cas faux : la page de la référence (--ref, défaut origin/main) montre les deux défauts (liste invisible ; Paris gardé) ;
+- L6 cas faux : la page d'avant la correction montre les deux défauts (liste invisible ; Paris gardé). Référence figée :
+  AVANT_CORRECTION, dernier commit de main avant #161 (--ref pour une autre). Pas origin/main : une fois la correction
+  mergée, main ne montre plus les défauts. Le commit est récupéré s'il manque (clone superficiel de la CI) ; introuvable = échec ;
 - L7 aucune exception JavaScript.
 """
 import functools, http.server, json, re, subprocess, sys, threading
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
+AVANT_CORRECTION = "3c0b3d0a0a0c42741a36e127986deb443b786f69"   # main juste avant #161 (#160)
 D = RACINE / "donnees" / "assistant"
 echecs = []
 
@@ -53,7 +56,9 @@ def main():
         from playwright.sync_api import sync_playwright
     except ImportError:
         print("Playwright absent : non testé."); return 1
-    ref = sys.argv[sys.argv.index("--ref") + 1] if "--ref" in sys.argv else "origin/main"
+    ref = sys.argv[sys.argv.index("--ref") + 1] if "--ref" in sys.argv else AVANT_CORRECTION
+    if subprocess.run(["git", "cat-file", "-e", f"{ref}^{{commit}}"], cwd=RACINE, capture_output=True).returncode:
+        subprocess.run(["git", "fetch", "--no-tags", "--depth=1", "origin", ref], cwd=RACINE, capture_output=True)
     co = json.loads((D / "communes.json").read_text(encoding="utf-8")); K = {k: i for i, k in enumerate(co["champs"])}
     communes = {c[K["code"]]: c for c in co["communes"]}
     CP = {"59000": "59350", "75015": "75056", "73000": "73065"}
@@ -183,7 +188,7 @@ def main():
             verifie(f"L6 cas faux : la page de {ref} montre les deux défauts (liste des communes hors de la pastille ; Paris gardé après « … à Lille »)",
                     not e["choixPastille"] and l["lieu"] == "Paris (75)", json.dumps({"choix": e["choixPastille"], "lieu": l["lieu"]}, ensure_ascii=False))
         else:
-            print(f"(L6 non lancé : {ref} introuvable)")
+            verifie(f"L6 cas faux : page de {ref} lue", False, "commit introuvable, même après git fetch")
         nav.close()
     verifie("L7 aucune exception JavaScript", not exceptions, " | ".join(sorted(set(exceptions)))[:400])
     srv.shutdown()
