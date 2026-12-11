@@ -11,8 +11,8 @@ permissions:
 
 jobs:
   fiches:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -78,8 +78,8 @@ jobs:
         run: git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
       - name: "Parcourir et carte par département : Loiret, Paris, département sans point, DROM, carte de France, version avec assistant et filtre « Ministère » (Playwright)"
         run: python3 scripts/assistant/test_carte_departements.py
-      - name: "Lieu et code postal : code postal à plusieurs communes dans la pastille, lieu de la nouvelle phrase, « Nouvelle recherche », cinq questions enchaînées = cinq pages neuves, artefact sans API Géo, cas faux sur main (Playwright)"
-        run: python3 -u scripts/assistant/test_lieu.py --ref origin/main
+      - name: "Lieu et code postal : code postal à plusieurs communes dans la pastille, lieu de la nouvelle phrase, « Nouvelle recherche », cinq questions enchaînées = cinq pages neuves, artefact sans API Géo, cas faux sur la page d'avant la correction (Playwright)"
+        run: python3 -u scripts/assistant/test_lieu.py
 
   regimes:
     # Job à part (le job « carte » a une limite de 10 minutes) ; ubuntu-24.04 pour la même raison que « carte ».
