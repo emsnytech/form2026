@@ -35,8 +35,10 @@ const Carte = (() => {
     carre: ["rect", 'x="1.5" y="1.5" width="17" height="17" rx="2"'],
     hexagone: ["path", 'd="M10 1.2 17.6 5.6V14.4L10 18.8 2.4 14.4V5.6Z"'],
     etoile: ["path", 'd="M10 .6 13.2 6.8 19.4 10 13.2 13.2 10 19.4 6.8 13.2.6 10 6.8 6.8Z"'],
-    repere: ["path", 'd="M7.6 1.8h4.8v5.8h5.8v4.8h-5.8v5.8H7.6v-5.8H1.8V7.6h5.8Z"'] };
-  const COULEURS = { cercle: "#0B5D52", losange: "#1F4D7A", triangle: "#6B3FA0", carre: "#A14A06", hexagone: "#1F4D7A", etoile: "#6B3FA0", repere: "#555A60" };
+    repere: ["path", 'd="M7.6 1.8h4.8v5.8h5.8v4.8h-5.8v5.8H7.6v-5.8H1.8V7.6h5.8Z"'],
+    // pentagone en forme de maison (pointe en haut) : points d'accueil numériques des préfectures (régime « étrangers »)
+    maison: ["path", 'd="M10 1.4 18.6 8.6V18.6H1.4V8.6Z"'] };
+  const COULEURS = { cercle: "#0B5D52", losange: "#1F4D7A", triangle: "#6B3FA0", carre: "#A14A06", hexagone: "#1F4D7A", etoile: "#6B3FA0", repere: "#555A60", maison: "#8A1C3B" };
   // o.pointilles : lieu itinérant (même forme que sa couche, contour en pointillés, intérieur blanc) ; o.nombre : chiffre dans la forme.
   function svg(forme, o = {}) {
     const [el, geo] = TRACES[forme], c = o.couleur || COULEURS[forme];

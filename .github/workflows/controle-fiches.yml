@@ -25,6 +25,8 @@ jobs:
         run: python3 scripts/test_noindex.py
       - name: "France services et lieux d'accompagnement par département : fichiers et table de voisinage tirés des fichiers complets (PR E2)"
         run: python3 scripts/assistant/lieux_departements.py --check
+      - name: "Régimes d'accompagnement : champ rg de l'index égal au recalcul des règles"
+        run: python3 scripts/assistant/regimes.py --check
       - name: Réserve, adresses, titres sensibles, intitulés
         run: python3 scripts/controle_fiches.py
       - name: L'index et les listes correspondent à ce que le script produit
@@ -76,3 +78,19 @@ jobs:
         run: git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
       - name: "Parcourir et carte par département : Loiret, Paris, département sans point, DROM, carte de France, version avec assistant et filtre « Ministère » (Playwright)"
         run: python3 scripts/assistant/test_carte_departements.py
+
+  regimes:
+    # Job à part (le job « carte » a une limite de 10 minutes) ; ubuntu-24.04 pour la même raison que « carte ».
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Playwright (Chromium)
+        run: pip install playwright && python3 -m playwright install --with-deps chromium
+      - name: "Page de main, pour le rejeu (RG8)"
+        run: git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
+      - name: "Régimes d'accompagnement (étrangers, asile) : « Où aller », carte des points d'accueil numériques, rendez-vous, rejeu contre main (Playwright)"
+        run: python3 -u scripts/assistant/test_regimes.py --ref origin/main --demarches 40 --questions 40

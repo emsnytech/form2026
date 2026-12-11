@@ -864,6 +864,23 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   const faibles=COUL.flatMap(([f,c])=>FONDS.filter(b=>ratio(c,b)<3).map(b=>f+' '+c+'/'+b));
   verifie(`CA Leaflet seulement dans carte.js (${pages.map(p=>p[0]).join(', ')}) : aucun L.map, L.tileLayer, L.circleMarker ni chargement de Leaflet hors de son bloc, plus de « .legende .pt » ; mêmes adresses et empreintes SRI qu'avant ; ${COUL.length} couleurs de forme à 3:1 au moins sur le fond ; cas faux vus`,
     !err.length&&faux&&sri&&uns&&COUL.length>=6&&!faibles.length, [...err.slice(0,5), faux?'':'cas faux non vu', sri?'':'SRI ou adresses changées', uns?'':'carte.js : L.map ou L.tileLayer en double', ...faibles].filter(Boolean).join(' | ')); }
+// PN (régimes d'accompagnement) : points_numeriques_prefectures.json n'est lu que par le chemin du régime « etr » : une seule
+// lecture (chargerPAN), appelée par pointsPAN seulement, et pointsPAN seulement derrière un test du régime « etr » ; cas faux
+// (une lecture directe ajoutée, un appel de pointsPAN sans test du régime) vus.
+{ const ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8');
+  const fautes=(t)=>{ const code=t.split('\n').filter(l=>!/^\s*\/\//.test(l)).join('\n'), e=[];
+    const lect=code.split('points_numeriques_prefectures.json').length-1; if (lect!==1) e.push(lect+' lecture(s) du fichier');
+    if (!/const chargerPAN = \(\) => memo\("pan", \(\) => json\(DATA \+ "points_numeriques_prefectures\.json"\)\)/.test(code)) e.push('chargerPAN absent');
+    const appelsC=[...code.matchAll(/chargerPAN\(\)/g)].length; if (appelsC!==1 || !/async function pointsPAN\(dep\) \{\s*let P; try \{ P = await chargerPAN\(\);/.test(code)) e.push('chargerPAN appelé hors de pointsPAN');
+    const appels=code.split('\n').filter(l=>/pointsPAN\(/.test(l) && !/async function pointsPAN/.test(l));
+    for (const l of appels) if (!/rg === "etr" && dep \? pointsPAN|\(dep \? pointsPAN\(dep\)/.test(l)) e.push('appel de pointsPAN hors régime : '+l.trim().slice(0,80));
+    const garde=/if \(rg !== "etr"\) continue;\s*const dep = depRegime\(r\);\s*\(dep \? pointsPAN/.test(code); if (!garde) e.push('« Se faire aider » sans test du régime etr');
+    return e; };
+  const err=fautes(ou);
+  const faux1=fautes(ou.replace('async function franceServices(el) {','async function franceServices(el) { json(DATA + "points_numeriques_prefectures.json");')).length>0;
+  const faux2=fautes(ou.replace('    const P = origine() === "simple"','    pointsPAN("75");\n    const P = origine() === "simple"')).length>0;
+  verifie(`PN points_numeriques_prefectures.json lu seulement par le chemin du régime « etr » (chargerPAN, pointsPAN derrière rg === "etr") ; cas faux vus`,
+    !err.length&&faux1&&faux2, [...err, faux1?'':'cas faux (lecture directe) non vu', faux2?'':'cas faux (appel hors régime) non vu'].filter(Boolean).join(' | ')); }
 // LP (PR E2) : « Où aller » lit les France services et les lieux d'accompagnement par département ; les fichiers complets ne
 // sont lus que dans le repli (complets, dans lieuxCommune), avec son cas faux (une lecture directe réintroduite est vue).
 // lieuxCommune évalué sur les vrais fichiers : Paris sans fichier complet, NFS = 3 081 (totaux) ; Wallis-et-Futuna (5e France

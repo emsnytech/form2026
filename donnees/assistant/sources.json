@@ -84,6 +84,7 @@
   {"id": "codification_catalogue", "commande": ["scripts/assistant/codification_catalogue.py", "--carto", "<carto>"], "note": "report du fichier de codification dans app_demarches_0..3.json et la copie de travail, démarches en attente seulement, marqueur codification ; idempotent (rien d'écrit si rien ne change), abandon si une démarche enrichie devait changer ; démarches de test : demarche_test et test_motif, champs codés remis à l'état non codé ; niveau estimé et gains reportés dans leurs champs à part, retirés s'ils ne sont plus dans le fichier"},
     {"id": "index", "commande": ["scripts/assistant/build_index.py", "--form", ".", "--carto", "<carto>", "--slim", "<slim>", "--out", "donnees/assistant/index.json"]},
   {"id": "services_dn", "commande": ["scripts/assistant/services_dn.py", "--carto", "<carto>"], "alerte": true, "note": "référentiel des services (carte des démarches par département) : services_dn.json et champ sv de l'index, après build_index et les contacts des démarches ; aucun appel réseau ; alertes (seuils services_dn) : variation du nombre de services, part sans lieu, SIRET fermés nouveaux, SIRET sans nature juridique"},
+  {"id": "regimes", "commande": ["scripts/assistant/regimes.py"], "note": "régimes d'accompagnement : champ rg de l'index (etr étrangers, asi asile ; règles du script, décisions du 10 décembre 2026), après services_dn (famille du service, champ sv) ; « Où aller » ne change que pour ces démarches"},
   {"id": "details", "commande": ["scripts/assistant/details_demarches.py", "--carto", "<carto>"], "comptage": {"dossier": "donnees/assistant/details_dn", "cle": "demarches"}},
   {"id": "contacts_fiches", "commande": ["scripts/assistant/contacts_fiches.py", "--carto", "<carto>"], "comptage": {"fichier": "donnees/assistant/contacts_sp.json", "cle": "fiches"}},
   {"id": "selections", "commande": ["scripts/assistant/selections.py", "--observatoire", "<observatoire>"]},
@@ -95,7 +96,7 @@
  ],
  "controles": [
   ["node", "scripts/assistant/test_moteur.js"],
-  ["python3", "scripts/assistant/test_selections.py"], ["python3", "scripts/assistant/test_donnees.py"], ["python3", "scripts/assistant/test_services.py"], ["python3", "scripts/assistant/lieux_departements.py", "--check"],
+  ["python3", "scripts/assistant/test_selections.py"], ["python3", "scripts/assistant/test_donnees.py"], ["python3", "scripts/assistant/test_services.py"], ["python3", "scripts/assistant/lieux_departements.py", "--check"], ["python3", "scripts/assistant/regimes.py", "--check"],
   ["python3", "scripts/retirer_contacts.py", "--check"],
   ["python3", "scripts/assistant/assembler_page.py", "--check"],
   ["python3", "scripts/assistant/page_comment.py", "--check"],
