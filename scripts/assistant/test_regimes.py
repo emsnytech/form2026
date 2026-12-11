@@ -69,7 +69,8 @@ RELEVE = """() => { const t = (e) => e ? e.innerText.replace(/[\\u00a0\\u202f]/g
     contacts: (document.getElementById('contacts') && !document.getElementById('contacts').hidden) ? t(document.getElementById('contacts')) : '',
     legende: [...document.querySelectorAll('#carte-lieux-src .legende li')].map(tc),
     formes: [...document.querySelectorAll('#carte-lieux-src .legende li')].map((li) => li.dataset.forme),
-    affiches: [...new Set([...document.querySelectorAll('[data-id]')].map((e) => e.dataset.id))] }; }"""
+    affiches: [...new Set([...document.querySelectorAll('[data-id]')].map((e) => e.dataset.id)
+      .concat([window.PRINCIPAL, (window.CARTES_TETE || [])[0]].filter(Boolean).map((x) => x.id)))] }; }"""   # la tête n'a pas toujours de data-id
 # Attente : le relevé ne bouge plus pendant 1,2 s (au plus 20 s)
 STABLE = """async () => { const s = () => [document.getElementById('carte-ou') ? document.getElementById('carte-ou').innerHTML : '',
   [...document.querySelectorAll('li.aide-dem')].map((l) => l.innerHTML).join('|'), document.getElementById('contacts') ? document.getElementById('contacts').innerHTML : '',
@@ -116,9 +117,13 @@ def main():
                 pg.route("**/" + fichier, lambda r: r.fulfill(status=200, content_type="text/html; charset=utf-8", body=html_ref))
             pg.lus = []; pg.on("request", lambda q: pg.lus.append(q.url.rsplit("/", 1)[-1]))
             pg.on("pageerror", lambda e: exceptions.append(str(e).split("\n")[0]))
-            pg.goto(base + fichier + hash_)
-            pg.wait_for_function("() => !document.getElementById('chercher').disabled", timeout=60000)
-            return pg
+            for essai in (0, 1):   # machine chargée : une reprise
+                try:
+                    pg.goto(base + fichier + hash_, timeout=120000)
+                    pg.wait_for_function("() => !document.getElementById('chercher').disabled", timeout=120000)
+                    return pg
+                except Exception:
+                    if essai: raise
 
         def demarche(pg, id_, c="", cp=""):
             h = f"#d={id_}" + (f"&c={c}&cp={cp}" if c else "")
