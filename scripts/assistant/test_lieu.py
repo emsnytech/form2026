@@ -14,7 +14,8 @@ restait sur Paris). Règle : un lieu nommé dans la nouvelle phrase remplace le 
 - L1 code postal à plusieurs communes dans la pastille : liste visible dans la pastille, état annoncé (role=status) ; le
   choix pose la commune et relance la recherche ;
 - L2 lieu nommé : Paris (code postal) puis « carte d'identité à Lille » → Lille, comme sur une page neuve ; une phrase sans
-  lieu garde Paris ; une phrase qui nomme Paris garde Paris ; un département nommé (Gironde) remplace Paris ;
+  lieu garde Paris ; une phrase qui nomme Paris garde Paris ; un département nommé (Gironde) remplace Paris ; un mot courant
+  qui est aussi une commune, non introduit (« refus don d'organes » : Don, 59), ne remplace pas Lille ;
 - L3 « Nouvelle recherche » : question, code postal, commune, département, public et filtres à zéro ; la question suivante
   donne la même réponse qu'une page neuve ;
 - L4 cinq questions enchaînées = cinq pages neuves (même pastille, même « Où aller », mêmes démarches) ;
@@ -138,12 +139,13 @@ def main():
         pg = page(); demander(pg, "déclarer une naissance"); paris = taper_cp(pg, "75015")
         sans = demander(pg, "permis de conduire")
         lille = demander(pg, "carte d'identité à Lille"); lille_neuve = neuve("carte d'identité à Lille")
+        pg3 = page(); demander(pg3, "déclarer une naissance"); taper_cp(pg3, "59000"); don = demander(pg3, "refus don d'organes"); pg3.close()
         pg2 = page(); demander(pg2, "déclarer une naissance"); taper_cp(pg2, "75015"); meme = demander(pg2, "acte de naissance à Paris")
         gironde = demander(pg2, "carte grise en Gironde"); gironde_neuve = neuve("carte grise en Gironde"); pg2.close()
-        verifie("L2 lieu nommé dans la nouvelle phrase : Paris (code postal) puis « carte d'identité à Lille » → Lille, comme une page neuve ; phrase sans lieu → Paris gardé ; « … à Paris » → Paris gardé ; « … en Gironde » → Gironde, comme une page neuve",
+        verifie("L2 lieu nommé dans la nouvelle phrase : Paris (code postal) puis « carte d'identité à Lille » → Lille, comme une page neuve ; phrase sans lieu → Paris gardé ; « … à Paris » → Paris gardé ; « … en Gironde » → Gironde, comme une page neuve ; Lille posé puis « refus don d'organes » (Don, 59, mot courant non introduit) → Lille gardé",
                 paris["lieu"] == "Paris (75)" and sans["lieu"] == "Paris (75)" and sans["dep"] == "75" and lille["lieu"] == "Lille (59)" and lille["cp"] == "" and lille["dep"] == ""
-                and not egal(lille, lille_neuve) and meme["lieu"] == "Paris (75)" and meme["cp"] == "75015" and gironde["dep"] == "" and gironde["cp"] == "" and not egal(gironde, gironde_neuve),
-                json.dumps({"sans": sans["lieu"], "lille": lille["lieu"], "ecart_lille": egal(lille, lille_neuve), "meme": meme["lieu"], "ecart_gironde": egal(gironde, gironde_neuve)}, ensure_ascii=False)[:600])
+                and not egal(lille, lille_neuve) and meme["lieu"] == "Paris (75)" and meme["cp"] == "75015" and gironde["dep"] == "" and gironde["cp"] == "" and not egal(gironde, gironde_neuve) and don["lieu"] == "Lille (59)" and don["cp"] == "59000",
+                json.dumps({"sans": sans["lieu"], "lille": lille["lieu"], "ecart_lille": egal(lille, lille_neuve), "meme": meme["lieu"], "ecart_gironde": egal(gironde, gironde_neuve), "don": don["lieu"]}, ensure_ascii=False)[:600])
 
         # L3 : Nouvelle recherche
         pg.evaluate("() => { const p = document.getElementById('pub'); if (p) p.value = p.options[1].value; }")

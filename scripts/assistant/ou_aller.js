@@ -978,10 +978,19 @@
   // un lieu nommé qui ne correspond pas au lieu posé le remplace. Le lieu posé est retiré AVANT la recherche (le département
   // filtre le classement) ; le lieu de la phrase est ensuite proposé par la pastille, comme sur une page neuve. Une phrase sans
   // lieu garde le lieu posé. Sans API Géo (artefact), le lieu posé est le département seul.
+  // Un lieu « nommé » est introduit (« à Lille », « en Gironde », « dans », « sur », « près de », « j'habite ») ou termine la
+  // phrase (« carte grise Lille ») : un mot courant qui est aussi une commune (« refus don d'organes » : Don, 59) ne
+  // remplace pas le lieu posé ; il reste une simple suggestion de la pastille, comme avant.
+  const INTRODUIT = /(?:^| )(?:a|au|aux|en|dans|sur|vers|pres de|habite|de la ville de)$/;
   function lieuNomme(q) {
     if (!Moteur.lieux) return null;
-    const A = Moteur.lieux(q), L = A.lieux[0], d = Moteur.departementConnu ? Moteur.departementConnu(q, "") : "";
+    const N = Moteur.norm, w = N(q).split(" ").filter(Boolean), A = Moteur.lieux(q);
+    const nomme = (mots) => { for (let i = 0; i + mots.length <= w.length; i++) if (mots.every((x, j) => w[i + j] === x)) {
+      if (i + mots.length === w.length || INTRODUIT.test(w.slice(Math.max(0, i - 4), i).join(" "))) return true; } return false; };
+    const L = A.lieux.find((l) => nomme(l.mots));
     if (L) return { codes: L.candidats.map((c) => c.code), deps: L.candidats.map((c) => c.dep) };
+    // Département : nom écrit avec sa majuscule (Moteur.departementConnu sans commune reconnue dans la phrase).
+    const d = !A.lieux.length && Moteur.departementConnu ? Moteur.departementConnu(q, "") : "";
     if (d) return { codes: [], deps: [d] };
     if (A.regions && A.regions[0]) return { codes: [], deps: A.regions[0].deps || [], region: A.regions[0].nom };
     return null;
