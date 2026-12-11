@@ -243,6 +243,7 @@ def main():
     lieux_par_departement()
     points_numeriques()
     regimes_rg(ix)
+    sous_prefectures(ix)
 
     print(f"\nDonnées de l'index : {compte['OK']} règle(s) passée(s), {compte['ALERTE']} alerte(s), {compte['ÉCHEC']} échec(s).")
     sys.exit(1 if compte["ÉCHEC"] else 0)
@@ -306,6 +307,53 @@ def lieux_par_departement():
     }
     verifie(f"L5 cas faux des lieux par département vus : {', '.join(k for k, v in vu.items() if v)}", all(vu.values()), ", ".join(k for k, v in vu.items() if not v))
 PAN_ABSENTS = {"976": "Mayotte, absente de la liste de 2019", "73": "Savoie, ligne 234 sans lieu"}   # audit du 10 décembre 2026
+
+
+# Démarches de sous-préfecture sans département (décision du 11 décembre 2026) : portées corrigées dans
+# portees_corrigees.json, département de la sous-préfecture vérifié sur l'Annuaire de l'administration.
+SP_CORRIGEES = {"DN-51035": "91", "DN-51038": "91", "DN-44184": "91", "DN-44186": "91", "DN-9939": "91",
+                "DN-84762": "10", "DN-60909": "10", "DN-60911": "10", "DN-63380": "10", "DN-67168": "10", "DN-67169": "10",
+                "DN-68291": "971", "DN-155011": "971", "DN-30012": "94", "DN-52414": "49"}
+NOMME_SP = re.compile(r"sous[- ]?pr[ée]fecture", re.I)
+# Cas à traiter à part (décision du 11 décembre 2026) : hors de S2 avec leur motif ; tout autre cas reste vu.
+SP_A_PART = {"DN-104637": "SIRET fictif 12345678911111 (contraire à la règle du SIRET de confiance) ; rattachement à la sous-préfecture de Meaux (77) par l'Annuaire, à traiter à part"}
+
+
+def controles_sp(ix, corrections):
+    """S1 : les démarches corrigées ont portée « dep », le département de la sous-préfecture et une source dans
+    portees_corrigees.json ; S2 : aucune démarche en ligne non nationale dont l'organisme ou le titre nomme une
+    sous-préfecture n'est sans département (dl, sinon dep). Rend ({règle : [erreurs]}, démarches retenues par S2)."""
+    err = {"S1": [], "S2": []}; par = {r["id"]: r for r in ix}; corr = {c["id"]: c for c in corrections}
+    for i, d in SP_CORRIGEES.items():
+        r, c = par.get(i), corr.get(i)
+        if r is None: err["S1"].append(f"{i} absente de l'index"); continue
+        if r.get("po") != "dep" or (r.get("dl") or r.get("dep")) != d: err["S1"].append(f"{i} : po « {r.get('po')} », département « {r.get('dl') or r.get('dep')} » au lieu de « {d} »")
+        if not c or c.get("portee") != "dep" or c.get("departement") != d or "Annuaire" not in (c.get("source") or ""): err["S1"].append(f"{i} : correction absente, autre ou sans source Annuaire")
+    retenues = [r for r in ix if r.get("k") == "dn" and r.get("po") != "nat" and (NOMME_SP.search(r.get("o") or "") or NOMME_SP.search(r.get("t") or ""))]
+    err["S2"] = [f"{r['id']} ({r.get('o')}) : sans département" for r in retenues if not (r.get("dl") or r.get("dep")) and r["id"] not in SP_A_PART]
+    return err, retenues
+
+
+def sous_prefectures(ix):
+    import copy
+    corrections = json.loads((D / "portees_corrigees.json").read_text(encoding="utf-8"))["corrections"]
+    err, retenues = controles_sp(ix, corrections)
+    verifie(f"S1 démarches de sous-préfecture corrigées ({len(SP_CORRIGEES)}) : portée « dep », département de la sous-préfecture, source Annuaire dans portees_corrigees.json",
+            not err["S1"], " ; ".join(err["S1"][:5]))
+    nat = [r["id"] for r in ix if r.get("k") == "dn" and r.get("po") == "nat" and (NOMME_SP.search(r.get("o") or "") or NOMME_SP.search(r.get("t") or ""))]
+    verifie(f"S2 aucune démarche de sous-préfecture (organisme ou titre) sans département : {len(retenues)} démarches non nationales, toutes localisées ; nationales hors règle : {', '.join(nat) or 'aucune'} ; à part : {', '.join(SP_A_PART)}",
+            not err["S2"] and "DN-69348" not in {r["id"] for r in retenues}, " ; ".join(err["S2"][:5]))
+    def faux(f, regle):
+        q = copy.deepcopy(ix); c = copy.deepcopy(corrections); f(q, c); return bool(controles_sp(q, c)[0][regle])
+    un = lambda q, i: next(r for r in q if r["id"] == i)
+    def fictive(q, c):
+        q.append({"k": "dn", "id": "DN-0", "t": "Rendez-vous à la sous-préfecture de Nulle-Part", "o": "Bureau des étrangers", "po": "inc", "dep": ""})
+    vu = {"département retiré (DN-51035)": faux(lambda q, c: un(q, "DN-51035").__setitem__("dep", ""), "S1") and faux(lambda q, c: un(q, "DN-51035").__setitem__("dep", ""), "S2"),
+          "mauvais département (DN-52414 en 75)": faux(lambda q, c: un(q, "DN-52414").__setitem__("dep", "75"), "S1"),
+          "source retirée": faux(lambda q, c: next(x for x in c if x["id"] == "DN-30012").pop("source"), "S1"),
+          "titre seul nommant une sous-préfecture, sans département": faux(fictive, "S2"),
+          "DN-69348 rendue locale sans département": faux(lambda q, c: un(q, "DN-69348").__setitem__("po", "inc"), "S2")}
+    verifie(f"S3 cas faux des sous-préfectures vus : {', '.join(k for k, v in vu.items() if v)}", all(vu.values()), ", ".join(k for k, v in vu.items() if not v))
 
 
 def controles_pan(P, pref, deps, boites):
