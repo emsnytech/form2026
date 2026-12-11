@@ -61,7 +61,9 @@ jobs:
         run: node scripts/assistant/test_parcours_ia.js
 
   carte:
-    runs-on: ubuntu-latest
+    # ubuntu-24.04 et non ubuntu-latest : sur l'image ubuntu-26.04 (passée en « latest » le 10 décembre 2026),
+    # « playwright install --with-deps » ne trouve pas ses polices (fonts-unifont, xfonts-cyrillic…) et échoue avant tout test.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
