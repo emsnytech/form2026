@@ -65,21 +65,40 @@
   cp.addEventListener("input", async () => {
     const v = cp.value.replace(/\D/g, "").slice(0, 5);
     if (v !== cp.value) cp.value = v;
-    choix.hidden = true; if (v.length < 5) { if (COMMUNE) poser(null); return; }
+    choix.hidden = true; if ($("commune-res")) $("commune-res").hidden = true; etatPastille("");
+    if (v.length < 5) { if (COMMUNE) poser(null); return; }
     etat.textContent = "Recherche de la commune…";
     let l;
     try { l = await json(`${GEO}?codePostal=${v}&type=arrondissement-municipal,commune-actuelle&fields=nom,code,codeDepartement,codeEpci,centre&format=json`); }
-    catch (e) { etat.textContent = "Commune introuvable pour l'instant (API Géo indisponible)."; return; }
+    catch (e) { etat.textContent = "Commune introuvable pour l'instant (API Géo indisponible)."; etatPastille(etat.textContent); return; }
     if (cp.value !== v) return;
     if (l.some((c) => !PLM.has(c.code) && /arrondissement/i.test(c.nom))) l = l.filter((c) => !PLM.has(c.code));
     l = l.map((c) => ({ nom: c.nom, code: c.code, dep: c.codeDepartement, epci: c.codeEpci || "", lon: c.centre.coordinates[0], lat: c.centre.coordinates[1] }));
-    if (!l.length) { etat.textContent = "Aucune commune pour ce code postal."; poser(null); return; }
+    if (!l.length) { etat.textContent = "Aucune commune pour ce code postal."; poser(null); etatPastille(etat.textContent); return; }
     if (l.length === 1) { poser(l[0], false, v); return; }
     choix.innerHTML = `<option value="">— choisissez votre commune —</option>` + l.map((c, i) => `<option value="${i}">${esc(c.nom)}</option>`).join("");
     choix.onchange = () => poser(choix.value === "" ? null : l[+choix.value], false, v);
     choix.hidden = false; etat.textContent = ""; COMMUNE = null; CP = "";
     if (new Set(l.map((c) => c.dep)).size === 1) $("dep").value = l[0].dep;
+    choixPastille(l, v);
   });
+  // Après une réponse, le code postal se tape dans la pastille (#cp-res) : la vue d'accueil, où sont #commune et #cp-etat,
+  // est masquée. Plusieurs communes : la liste de choix s'affiche dans la pastille, et le choix relance la recherche.
+  function choixPastille(l, v) {
+    const c2 = $("cp-res"); if (!c2 || !reponseAffichee()) return;
+    let s = $("commune-res");
+    if (!s) { s = document.createElement("select"); s.id = "commune-res"; s.className = "cp-res"; s.setAttribute("aria-label", "Votre commune"); c2.insertAdjacentElement("afterend", s); }
+    s.innerHTML = `<option value="">— choisissez votre commune —</option>` + l.map((c, i) => `<option value="${i}">${esc(c.nom)}</option>`).join("");
+    s.hidden = false;
+    s.onchange = () => { if (s.value === "") return; poser(l[+s.value], false, v); relancer(); };
+    etatPastille(`${l.length} communes pour ce code postal : choisissez la vôtre.`);
+  }
+  function etatPastille(t) {
+    const c2 = $("cp-res"); if (!c2 || !reponseAffichee()) return;
+    let e = $("cp-res-etat");
+    if (!e) { e = document.createElement("span"); e.id = "cp-res-etat"; e.className = "meta"; e.setAttribute("role", "status"); c2.parentNode.appendChild(e); }
+    e.textContent = t ? " " + t : "";
+  }
   $("dep").addEventListener("change", () => { if (COMMUNE && $("dep").value !== COMMUNE.dep) { cp.value = ""; choix.hidden = true; poser(null); } });
 
   // ---------- 2. Où aller : table de correspondance, puis Annuaire
@@ -873,9 +892,7 @@
         el.innerHTML = `<div class="question-lieu"><label for="cp-res"><b>${esc(window.DEMANDER_LIEU)}</b></label><div class="row"><input id="cp-res" class="cp-res" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="code postal"> <span class="meta">ou</span> <select id="dep-res" aria-label="Votre département">${$("dep").innerHTML}</select></div></div>`;
         $("dep-res").value = "";
         $("dep-res").addEventListener("change", () => { $("dep").value = $("dep-res").value; if ($("dep").value) relancer(); });
-        const c2 = $("cp-res");
-        c2.addEventListener("input", () => { cp.value = c2.value.replace(/\D/g, "").slice(0, 5); cp.dispatchEvent(new Event("input"));
-          if (cp.value.length === 5) setTimeout(() => { if (COMMUNE) relancer(); }, 1500); });
+        brancherCp();
       }
       return;
     }
@@ -957,10 +974,61 @@
     serviceLocal($("ou-service"), COMMUNE); ccas($("ccas-ou")); franceServices($("fs-aide")); majOu(); contactsUtiles(); remplirContactsDemarches(); remplirDetails();
     if (window.majCherche) window.majCherche();
   }
+  // Lieu posé (commune choisie, département, région) et lieu nommé dans la nouvelle phrase (décision du 11 décembre 2026) :
+  // un lieu nommé qui ne correspond pas au lieu posé le remplace. Le lieu posé est retiré AVANT la recherche (le département
+  // filtre le classement) ; le lieu de la phrase est ensuite proposé par la pastille, comme sur une page neuve. Une phrase sans
+  // lieu garde le lieu posé. Sans API Géo (artefact), le lieu posé est le département seul.
+  // Un lieu « nommé » est introduit (« à Lille », « en Gironde », « dans », « sur », « près de », « j'habite ») ou termine la
+  // phrase (« carte grise Lille ») : un mot courant qui est aussi une commune (« refus don d'organes » : Don, 59) ne
+  // remplace pas le lieu posé ; il reste une simple suggestion de la pastille, comme avant.
+  const INTRODUIT = /(?:^| )(?:a|au|aux|en|dans|sur|vers|pres de|habite|de la ville de)$/;
+  function lieuNomme(q) {
+    if (!Moteur.lieux) return null;
+    const N = Moteur.norm, w = N(q).split(" ").filter(Boolean), A = Moteur.lieux(q);
+    const nomme = (mots) => { for (let i = 0; i + mots.length <= w.length; i++) if (mots.every((x, j) => w[i + j] === x)) {
+      if (i + mots.length === w.length || INTRODUIT.test(w.slice(Math.max(0, i - 4), i).join(" "))) return true; } return false; };
+    const L = A.lieux.find((l) => nomme(l.mots));
+    if (L) return { codes: L.candidats.map((c) => c.code), deps: L.candidats.map((c) => c.dep) };
+    // Département : nom écrit avec sa majuscule (Moteur.departementConnu sans commune reconnue dans la phrase).
+    const d = !A.lieux.length && Moteur.departementConnu ? Moteur.departementConnu(q, "") : "";
+    if (d) return { codes: [], deps: [d] };
+    if (A.regions && A.regions[0]) return { codes: [], deps: A.regions[0].deps || [], region: A.regions[0].nom };
+    return null;
+  }
+  function viderLieu() {
+    cp.value = ""; choix.hidden = true; if ($("commune-res")) $("commune-res").hidden = true;
+    $("dep").value = ""; Moteur.region = null;
+    COMMUNE = null; CP = ""; window.LIEU_CONNU = ""; etat.textContent = ""; majLiensCarte();
+  }
+  function lieuDeLaPhrase(q) {
+    const n = lieuNomme(q || ""); if (!n) return;
+    const dep = $("dep").value, posee = COMMUNE && !COMMUNE.devine ? COMMUNE : null;
+    if (!posee && !dep && !Moteur.region) return;
+    const garde = posee ? n.codes.includes(posee.code) || (!n.codes.length && n.deps.includes(posee.dep))
+      : Moteur.region ? n.region === Moteur.region.nom || (!n.region && n.deps.every((d) => Moteur.region.deps.includes(d)))
+      : n.deps.includes(dep);
+    if (!garde) viderLieu();
+  }
+  // Avant toute recherche (champ principal « f », relance « ff ») : la phase de capture passe avant le gestionnaire de la page.
+  document.addEventListener("submit", (ev) => {
+    const id = ev.target && ev.target.id;
+    if (id === "f") lieuDeLaPhrase($("q").value); else if (id === "ff") lieuDeLaPhrase($("fq").value);
+  }, true);
+  // « Nouvelle recherche » (et le nom du site) : tout revient à zéro, question, lieu, public et filtres.
+  ["lien-nouvelle", "lien-accueil"].forEach((id) => { const a = $(id); if (a) a.addEventListener("click", () => {
+    viderLieu(); if ($("pub")) $("pub").value = ""; const f = $("filtres"); if (f) f.open = false;
+    window.DEMANDER_LIEU = ""; window.DEPS_EN_LIGNE = []; window.relancerReponse = null;
+    const el = $("rep-pastille"); if (el) el.innerHTML = "";
+  }); });
   const afficher = afficherResultats;
   afficherResultats = function (liste, q, ...suite) {
     // Une commune devinée dans une question précédente ne vaut pas pour la suivante.
     if (COMMUNE && COMMUNE.devine) { COMMUNE = null; window.LIEU_CONNU = ""; }
-    LISTE = liste || []; afficher(liste, q, ...suite); decorer();
+    LISTE = liste || []; afficher(liste, q, ...suite);
+    // Cinq questions enchaînées = cinq pages neuves : une carte que la nouvelle réponse masque est vidée (elle est redessinée en
+    // entier quand elle s'affiche). Sinon ses [data-id] de la réponse précédente restaient dans la page, et « Où aller »
+    // (affichee, tête des régimes), les contacts et les détails les lisaient encore.
+    for (const id of ["carte-demarche", "carte-aussi", "carte-comprendre", "carte-possibles"]) { const el = $(id); if (el && el.hidden) el.innerHTML = ""; }
+    decorer();
   };
 })();
