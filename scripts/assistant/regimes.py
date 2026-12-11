@@ -69,7 +69,8 @@ REGLES = [
     ("etr", "naturalisation ou accès à la nationalité française", r"naturalis|nationalit[ée] fran[çc]aise|d[ée]claration de nationalit|droit d.option"),
     ("etr", "regroupement familial", r"regroupement familial"),
     ("etr", "titre de séjour (toutes familles), renouvellement, duplicata, récépissé, carte de résident, APS, protection temporaire, VLS-TS, document de circulation ou de voyage, service des étrangers", SEJOUR),
-    ("etr", "prolongation d'un visa de court séjour en préfecture (décision du 10 décembre 2026)", r"prolongation.{0,30}visa|visa retour"),
+    ("etr", "prolongation d'un visa de court séjour en préfecture (décision du 10 décembre 2026)",
+     r"prolongation.{0,30}visa|visa retour|\bvisa\s*C\b.{0,60}prolongation"),   # « VISA C … prolongation de séjour » (DN-30012)
     ("", "visa hors séjour en France (visa Schengen au consulat, visa d'exploitation, French Tech Visa…)", r"\bvisa\b|investment|investissement"),
     ("", "diplôme, scolarité, études : pas du séjour", r"dipl[ôo]me|[ée]l[èe]ve|scolari|CPGE|inscription|candidat|stage|baccalaur|universit|[ée]cole|lyc[ée]e|coll[èe]ge|rectorat"),
     ("", "à l'étranger (Français hors de France, voyage, actes, facture) : pas le séjour d'un étranger en France",

@@ -344,7 +344,7 @@ def controles_pan(P, pref, deps, boites):
 RG_TEMOINS = {"DN-146022": "etr", "DN-116405": "etr", "DN-31027": "etr", "DN-157067": "etr", "SP-F2213": "etr", "SP-R68987": "etr", "SP-F2208": "etr",
               "DN-98971": "etr", "DN-157911": "etr", "DN-156750": "etr", "DN-28897": "asi", "SP-F2232": "asi",
               "SP-F1460": "", "SP-F12118": "", "SP-F2882": "", "SP-R1476": "", "SP-F1453": "", "DN-121371": "", "DN-158119": "",
-              "DN-114206": "etr", "DN-108141": "etr", "DN-152147": "etr"}
+              "DN-114206": "etr", "DN-108141": "etr", "DN-152147": "etr", "DN-30012": "etr"}
 # Règle « point d'accueil numérique » (décision du 11 décembre 2026) : démarches de préfecture dont le titre ou le slug nomme un PAN.
 RG_PAN = {"DN-114206", "DN-108141", "DN-152147"}
 
