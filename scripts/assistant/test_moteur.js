@@ -1,5 +1,7 @@
 // Douze situations de test du moteur, sur l'index publié. Depuis la racine du dépôt : node scripts/assistant/test_moteur.js
 const path=require('path');
+// Vérifications asynchrones (règle LP) : le bilan les attend.
+const ATTENTES=[];
 const M=require(path.join(__dirname,'moteur.js'));
 const R=JSON.parse(require('fs').readFileSync(path.join(__dirname,'..','..','donnees','assistant','index.json'),'utf8'));
 // Sigles (sigles.json) chargés avant l'index : leurs sens y sont indexés comme des expressions.
@@ -852,7 +854,25 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   const faibles=COUL.flatMap(([f,c])=>FONDS.filter(b=>ratio(c,b)<3).map(b=>f+' '+c+'/'+b));
   verifie(`CA Leaflet seulement dans carte.js (${pages.map(p=>p[0]).join(', ')}) : aucun L.map, L.tileLayer, L.circleMarker ni chargement de Leaflet hors de son bloc, plus de « .legende .pt » ; mêmes adresses et empreintes SRI qu'avant ; ${COUL.length} couleurs de forme à 3:1 au moins sur le fond ; cas faux vus`,
     !err.length&&faux&&sri&&uns&&COUL.length>=6&&!faibles.length, [...err.slice(0,5), faux?'':'cas faux non vu', sri?'':'SRI ou adresses changées', uns?'':'carte.js : L.map ou L.tileLayer en double', ...faibles].filter(Boolean).join(' | ')); }
+// LP (PR E2) : « Où aller » lit les France services et les lieux d'accompagnement par département ; les fichiers complets ne
+// sont lus que dans le repli (complets, dans lieuxCommune), avec son cas faux (une lecture directe réintroduite est vue).
+// lieuxCommune évalué sur les vrais fichiers : Paris sans fichier complet, NFS = 3 081 (totaux) ; Wallis-et-Futuna (5e France
+// services à plus de 50 km) : repli, fichiers complets.
+{ const fs_=require('fs'), path_=require('path'), vm=require('vm'), OU=fs_.readFileSync(path_.join(__dirname,'ou_aller.js'),'utf8'), DA=path_.join(__dirname,'..','..','donnees','assistant');
+  const lectures=(t)=>t.split('\n').filter(l=>/["'`](?:france_services|mediation_numerique)\.json["'`]/.test(l)&&!/^\s*\/\//.test(l));
+  const okLect=(t)=>{ const l=lectures(t); return l.length===1&&/const complets = async \(motif\) =>/.test(l[0]); };
+  const faux=OU.replace('const chargerLieux =','const autre = () => json(DATA + "france_services.json");\n  const chargerLieux =');
+  const src=OU.slice(OU.indexOf('  function km('),OU.indexOf('\n',OU.indexOf('    return 2 * R * Math.asin')))+'\n  }\n'+OU.slice(OU.indexOf('const LISTE_FS'),OU.indexOf('\n',OU.indexOf('const inviterFS')));
+  const cx={}; vm.runInNewContext(src+'\n;this.X={km,lieuxCommune};',cx);
+  const run=(c)=>{ const j=[]; return cx.X.lieuxCommune(c,'',(f)=>{ j.push(f); return Promise.resolve(JSON.parse(fs_.readFileSync(path_.join(DA,f),'utf8'))); },cx.X.km).then(l=>({l,j})); };
+  const V=JSON.parse(fs_.readFileSync(path_.join(DA,'voisins_departements.json'),'utf8'));
+  ATTENTES.push(Promise.all([run({nom:'Paris',code:'75056',dep:'75',lat:48.859,lon:2.347}),run({nom:'Uvea',code:'98613',dep:'986',lat:-13.28,lon:-176.17})]).then(([p,w])=>{
+    const pOk=!p.l.repli&&!p.j.some(f=>/^(france_services|mediation_numerique)\.json$/.test(f))&&p.l.nfs===3081&&p.j.includes('france_services/_sans_dep.json')&&p.j.includes('mediation_numerique/_sans_dep.json');
+    const wOk=!!w.l.repli&&w.j.includes('france_services.json')&&w.j.includes('mediation_numerique.json')&&w.l.nfs===3081;
+    verifie(`LP « Où aller » : fichiers complets lus seulement dans le repli (cas faux vu) ; Paris : ${p.j.length} fichiers par département (dont les _sans_dep.json), aucun fichier complet, NFS ${p.l.nfs} (totaux ${V.totaux.france_services}) ; Uvea (986) : repli « ${w.l.repli} »`,
+      okLect(OU)&&!okLect(faux)&&pOk&&wOk&&/window\.NFS = l\.nfs;/.test(OU)&&V.totaux.france_services===3081, JSON.stringify({lect:lectures(OU).length,faux:okLect(faux),p:p.j,w:w.j,rp:w.l.repli})); })); }
 const enTete=M.search(ix,'inscription liste électorale',{k:5}).map(x=>x.r.id);
 console.log(`        (classement, hors fautes : « inscription liste électorale » → ${enTete.join(' ')} ; SP-R16396 en ${enTete.indexOf('SP-R16396')+1}e position)`);
+Promise.all(ATTENTES).then(()=>{
 console.log(`\n${echecs?echecs+' échec(s)':'Toutes les situations de référence passent'}${attente?', '+attente+' en attente':''}.`);
-if(echecs) process.exit(1);
+if(echecs) process.exit(1); });

@@ -16,9 +16,14 @@ Règles :
   seulement (sans mention de gratuité). Ni courriel (souvent nominatif), ni horaires (format OpenStreetMap, non relu).
 
     python3 scripts/assistant/mediation_numerique.py
+    python3 scripts/assistant/mediation_numerique.py --check   # fichiers par département à jour ? (lieux_departements.py)
+
+Le fichier complet reste la source de vérité ; le script écrit ensuite mediation_numerique/<dép>.json et
+voisins_departements.json (scripts/assistant/lieux_departements.py, PR E2).
 """
 import csv, datetime, io, json, sys, urllib.request
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 RACINE = Path(__file__).resolve().parents[2]
 SORTIE = RACINE / "donnees" / "assistant" / "mediation_numerique.json"
@@ -32,6 +37,9 @@ def get(url):
 
 
 def main():
+    if "--check" in sys.argv:   # fichiers par département et table de voisinage : ceux que donne le fichier complet ?
+        import lieux_departements
+        sys.exit(lieux_departements.main())
     meta = json.loads(get(JEU))
     res = [r for r in meta["resources"] if r["format"] == "csv" and r["title"].endswith("-national.csv")]
     if not res: sys.exit("ressource CSV nationale introuvable ; rien n'est écrit")
@@ -58,6 +66,9 @@ def main():
                                   "jeu": meta.get("page", ""), "date": r["last_modified"][:10], "champs": CHAMPS, "lieux": lieux},
                                  ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{len(lieux)} lieux d'aide aux démarches gardés (hors {n_fs} France services), ressource du {r['last_modified'][:10]} ; {SORTIE.stat().st_size // 1024} Ko")
+    # Fichiers par département et table de voisinage (PR E2), tirés du fichier complet qui vient d'être écrit.
+    import lieux_departements
+    lieux_departements.main()
 
 
 if __name__ == "__main__":

@@ -3199,8 +3199,12 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
 
   // ---------- 3. France services la plus proche
   // Une fois la liste chargée, le cadre « Ce que la démo couvre » du gabarit affiche le nombre de structures.
-  const chargerFS = () => memo("fs", () => json(DATA + "france_services.json").then((d) => {
-    window.NFS = d.structures.length; if (typeof window.majCadre === "function") window.majCadre(window.NFS); return d; }));
+  // France services et lieux d'accompagnement d'une commune (PR E2) : fichiers du département de la commune et de ses voisins
+  // (lieuxCommune, plus bas), chacun lu une seule fois ; repli sur les fichiers complets si une distance utilisée dépasse R.
+  // window.NFS (nombre de France services, cadre « Ce que la démo couvre ») : total de voisins_departements.json.
+  const lire = (chemin) => memo("j|" + chemin, () => json(DATA + chemin));
+  const chargerLieux = (c, cp) => memo("lieux|" + c.code + "|" + c.lat + "|" + c.lon + "|" + cp, () => lieuxCommune(c, cp, lire, km).then((l) => {
+    window.NFS = l.nfs; if (typeof window.majCadre === "function") window.majCadre(window.NFS); return l; }));
   function km(a, b, c, d) {
     const R = 6371, r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2;
     return 2 * R * Math.asin(Math.sqrt(x));
@@ -3226,12 +3230,44 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     while (l.length > CARTE_POINTS && extra.length) l.splice(l.indexOf(extra.shift()), 1);
     return l;
   }
+  // ---------- Lieux par département (carte par département, PR E2). voisins_departements.json (lieux_departements.py) : pour
+  // chaque département D, ses voisins (un point à moins de R + 2 km d'une commune de D), R, les totaux, et les départements
+  // des France services de chaque code postal. Une commune de D lit france_services/<d>.json et mediation_numerique/<d>.json
+  // de D, de ses voisins, du département de son code INSEE et de ceux des France services du code postal saisi, plus les
+  // _sans_dep.json, réunis dans l'ordre du fichier complet (champ « rang ») : à distance égale, même ordre qu'avant.
+  // Un point non lu est à plus de R + 2 km de toute commune de D : si toutes les distances utilisées (les France services de
+  // la carte, dont celles de la liste et du code postal ; le lieu d'accompagnement le plus proche) sont d'au plus R, le
+  // résultat est celui des fichiers complets. Sinon, ou si un fichier manque : tout vient des fichiers complets (repli).
+  const depDeCode = (code) => (!code ? "" : /^9[78]/.test(code) ? code.slice(0, 3) : code.slice(0, 2));
+  function plusProcheMed(L, M, c, dist) {
+    return L.reduce((best, l) => { const d = dist(c.lat, c.lon, l[M.lat], l[M.lon]); return !best || d < best[0] ? [d, l] : best; }, null);
+  }
+  function reunir(parts, cle) {
+    const p0 = parts[0], k = p0.champs.length - 1, tous = parts.flatMap((p) => p[cle]).sort((a, b) => a[k] - b[k]).map((x) => x.slice(0, k));
+    return Object.assign({}, p0, { champs: p0.champs.slice(0, k), [cle]: tous });
+  }
+  async function lieuxCommune(c, cp, lire, dist) {
+    const complets = async (motif) => { const [fs, med] = await Promise.all([lire("france_services.json"), lire("mediation_numerique.json")]);
+      return { fs, med, repli: motif, nfs: fs.structures.length }; };
+    let V; try { V = await lire("voisins_departements.json"); } catch (e) { return complets("table de voisinage illisible"); }
+    const D = c.dep || depDeCode(c.code); if (!V.voisins[D]) return complets("département inconnu de la table");
+    const deps = new Set([D, depDeCode(c.code), ...V.voisins[D], ...(cp && V.cp_fs[cp] ? [].concat(V.cp_fs[cp]) : [])]);
+    const fichiers = (jeu) => [...V.fichiers[jeu].filter((d) => deps.has(d)).map((d) => jeu + "/" + d + ".json"), jeu + "/_sans_dep.json"];
+    let fsP, medP;
+    try { [fsP, medP] = await Promise.all([Promise.all(fichiers("france_services").map(lire)), Promise.all(fichiers("mediation_numerique").map(lire))]); }
+    catch (e) { return complets("fichier par département illisible"); }
+    const fs = reunir(fsP, "structures"), med = reunir(medP, "lieux");
+    const C = Object.fromEntries(fs.champs.map((k, i) => [k, i])), M = Object.fromEntries(med.champs.map((k, i) => [k, i]));
+    const choix = choisirFS(fs.structures, C, c, cp, dist), p = plusProcheMed(med.lieux, M, c, dist);
+    if (choix.carte.length < CARTE_FS || choix.carte.some(([d]) => d > V.R_km)) return complets("France services au-delà de R");
+    if (!p || p[0] > V.R_km) return complets("lieu d'accompagnement au-delà de R");
+    return { fs, med, repli: "", nfs: V.totaux.france_services };
+  }
   // Invitation à préciser la commune (France services), sauf collectivité, association, titre d'identité, besoins sans lieu.
   const inviterFS = ({ pub, identite, sansLieu }) => !(pub === "collectivite" || pub === "association" || identite || sansLieu);
   // Lieux d'accompagnement au numérique (libellé affiché, décision du 29 novembre : tous ne sont pas des lieux de médiation au
   // sens strict) qui aident aux démarches (mediation_numerique.json, Cartographie nationale, hors France
   // services) : le plus proche de la commune, sans filtre de département, à côté des France services.
-  const chargerMed = () => memo("med", () => json(DATA + "mediation_numerique.json"));
   function htmlMed(l, M, d) {
     const v = (k) => l[M[k]];
     const adr = [v("adresse"), [v("code_postal"), v("commune")].filter(Boolean).join(" ")].filter(Boolean).join(", ");
@@ -3243,10 +3279,10 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
       + `<div class="links"><a href="${carte(v("lat"), v("lon"))}" target="_blank" rel="noopener">Voir sur la carte ↗</a>${v("rdv") ? `<a href="${esc(v("rdv"))}" target="_blank" rel="noopener">Prendre rendez-vous ↗</a>` : ""}</div></div>`;
   }
   async function blocMed(c) {
-    let D; try { D = await chargerMed(); } catch (e) { return ""; }
+    let D; try { D = (await chargerLieux(c, CP)).med; } catch (e) { return ""; }
     if (COMMUNE !== c) return "";
     const M = Object.fromEntries(D.champs.map((k, i) => [k, i]));
-    const p = D.lieux.reduce((best, l) => { const d = km(c.lat, c.lon, l[M.lat], l[M.lon]); return !best || d < best[0] ? [d, l] : best; }, null);
+    const p = plusProcheMed(D.lieux, M, c, km);
     if (!p) return "";
     LIEUX.fs = LIEUX.fs.filter((x) => !x.med).concat([{ nom: p[1][M.nom], lat: +p[1][M.lat], lon: +p[1][M.lon], fs: true, med: true }]); majCarte();
     return `<div class="ou-t">Un lieu d'accompagnement au numérique</div>${htmlMed(p[1], M, p[0])}<p class="ou-src">Lieux de médiation numérique (Cartographie nationale, ${esc((D.date || "").split("-").reverse().join("/"))}), hors France services · distance à vol d'oiseau.</p>`;
@@ -3295,7 +3331,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
       if (!SANS_API && !$("fs-vers-cp")) brancherCp();
       majOu(); return;
     }
-    try { FS = await chargerFS(); } catch (e) { return; }
+    try { FS = (await chargerLieux(c, CP)).fs; } catch (e) { return; }
     if (COMMUNE !== c) return;
     const C = Object.fromEntries(FS.champs.map((k, i) => [k, i]));
     const choix = choisirFS(FS.structures, C, c, CP, km), proches = choix.liste;

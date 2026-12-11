@@ -47,6 +47,10 @@ EXCEPTIONS = {
     "donnees/assistant/contacts_sp.json": "« Où s'adresser » des fiches service-public.gouv.fr (DILA, licence ouverte) : centres de contact publics",
     **{f"donnees/assistant/details_dn/{k:02d}.json": "contact du DPO déclaré par chaque démarche de Démarche Numérique (dpoURL du descriptif ouvert, licence ouverte)" for k in range(100)},
     **{f"donnees/assistant/contacts_dn/{k:02d}.json": "contact du service publié sur la page publique de chaque démarche de Démarche Numérique (licence Etalab 2.0)" for k in range(20)},
+    # PR E2 : france_services.json et mediation_numerique.json découpés par département (mêmes enregistrements ;
+    # lieux_departements.py --check vérifie qu'ils ne sont que ce découpage).
+    **{f"donnees/assistant/{j}/{p.name}": f"{j}.json découpé par département (scripts/assistant/lieux_departements.py)"
+       for j in ("france_services", "mediation_numerique") for p in sorted((Path(__file__).resolve().parents[1] / "donnees" / "assistant" / j).glob("*.json"))},
 }
 SUFFIXES_BINAIRES = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".webp", ".woff", ".woff2", ".pdf", ".xlsx", ".docx", ".gz", ".zip", ".pptx"}
 

@@ -42,6 +42,9 @@ Vérifie :
       forme (cercle, hexagone, étoile, repère ; pointillés pour l'itinérant) et un libellé, jamais « médiation » seul ; le
       nombre de chaque ligne est celui des marqueurs de cette forme, leur total celui des marqueurs ; chaque marqueur est
       focalisable (Tab), nommé, et Entrée ouvre son info-bulle.
+  K19 « Où aller » par département (PR E2), Paris, Nord, La Réunion, Lozère : requêtes réseau relevées ; la table de
+      voisinage et les fichiers par département (_sans_dep.json compris) sont lus, jamais les fichiers complets ; chaque
+      fichier une seule fois. Uvea (Wallis-et-Futuna, 5e France services à plus de 50 km) : repli, fichiers complets lus.
 Les tuiles (Plan IGN) et Leaflet viennent d'Internet : sans réseau, K2 et K5 ne sont pas vérifiés (dit, sans échec).
 """
 import functools, http.server, json, math, subprocess, sys, threading
@@ -377,6 +380,27 @@ def main():
             verifie(f"K18 « Où aller », {nom} : {len(r['m'])} marqueurs, légende {' ; '.join(libelles)} : une forme par couche, nombres égaux aux marqueurs ; marqueurs focalisables et nommés, Entrée ouvre l'info-bulle",
                     ok and bulle["focus"] and bulle["t"], json.dumps([r, par, bulle], ensure_ascii=False))
             capture(pg, f"ou_aller_{h[17:22]}.png", "#carte-lieux")
+            pg.close()
+        # K19 « Où aller » : fichiers par département, repli seulement au-delà de R
+        for nom, h, repli in (("Paris", "#d=SP-F2882&c=75056&cp=75015", False), ("Nord (Lille)", "#d=SP-F2882&c=59350&cp=59000", False),
+                              ("La Réunion (Saint-Denis)", "#d=SP-F2882&c=97411&cp=97400", False), ("Lozère (Mende)", "#d=SP-F2882&c=48095&cp=48000", False),
+                              ("Uvea (Wallis-et-Futuna)", "#d=SP-F2882&c=98613", True)):
+            req = []
+            pg = nav.new_page(viewport={"width": 1280, "height": 900})
+            pg.on("pageerror", lambda e: exceptions.append(str(e).split("\n")[0]))
+            pg.on("request", lambda q: req.append(q.url.split("/donnees/assistant/")[1]) if "/donnees/assistant/" in q.url else None)
+            pg.goto(url + h); pg.wait_for_function("() => !document.getElementById('chercher').disabled", timeout=60000)
+            try: pg.wait_for_function("() => window.NFS", timeout=40000); pg.wait_for_timeout(1500)
+            except Exception:
+                print(f"        K19 {nom} : API Géo injoignable, « Où aller » non vérifié"); pg.close(); continue
+            lieux = [x for x in req if x.startswith(("france_services", "mediation_numerique", "voisins_departements"))]
+            complets = [x for x in lieux if x in ("france_services.json", "mediation_numerique.json")]
+            par_dep = [x for x in lieux if "/" in x]
+            nfs = pg.evaluate("() => window.NFS")
+            ok = ("voisins_departements.json" in lieux and len(lieux) == len(set(lieux)) and nfs == 3081
+                  and (sorted(complets) == ["france_services.json", "mediation_numerique.json"] if repli else not complets and "france_services/_sans_dep.json" in par_dep and "mediation_numerique/_sans_dep.json" in par_dep))
+            verifie(f"K19 « Où aller », {nom} : {len(par_dep)} fichier(s) par département, {'repli : fichiers complets lus' if repli else 'aucun fichier complet'}, chaque fichier une fois, NFS {nfs}",
+                    ok, json.dumps(lieux, ensure_ascii=False))
             pg.close()
         if captures:   # mobile (390 px) : carte du Loiret ouverte par l'adresse, au-dessus de la liste
             pg = page("#carte-45", largeur=390); liste_prete(pg)
