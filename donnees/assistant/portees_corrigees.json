@@ -148,14 +148,6 @@
       "motif": "démarche de la sous-préfecture de Cholet (organisme « Sous-préfecture de Cholet (Maine et Loire) ») ; déclarée sans département (portée inconnue)",
       "source": "Annuaire de l'administration (DILA) : « Sous-préfecture - Cholet », fiche 66765611-f4c3-40a6-9d0b-63914d10c550, commune 49099 (communes.json : département 49), extrait du 10 décembre 2026",
       "date": "2026-12-11"
-    },
-    {
-      "id": "DN-104637",
-      "portee": "dep",
-      "departement": "77",
-      "motif": "démarche de la sous-préfecture de Meaux : le titre et la description nomment la seule « Sous-préfecture de Meaux » (organisme « Bureau des étrangers ») ; déclarée sans département (portée inconnue)",
-      "source": "Annuaire de l'administration (DILA) : « Sous-préfecture - Meaux », fiche ad841ddb-e0df-4818-b9f1-3551a33b3851, commune 77284 (communes.json : département 77), extrait du 10 décembre 2026",
-      "date": "2026-12-11"
     }
   ]
 }

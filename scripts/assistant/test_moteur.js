@@ -820,7 +820,7 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
 { // SPF (11 décembre 2026) : démarches de sous-préfecture sans département, portées corrigées (portees_corrigees.json) :
   // le moteur lit le département de la sous-préfecture (M.depEffectif) et trouve la démarche par son titre dans ce département.
   const SPF={"DN-51035":"91","DN-51038":"91","DN-44184":"91","DN-44186":"91","DN-9939":"91","DN-84762":"10","DN-60909":"10","DN-60911":"10",
-    "DN-63380":"10","DN-67168":"10","DN-67169":"10","DN-68291":"971","DN-155011":"971","DN-30012":"94","DN-52414":"49","DN-104637":"77"};
+    "DN-63380":"10","DN-67168":"10","DN-67169":"10","DN-68291":"971","DN-155011":"971","DN-30012":"94","DN-52414":"49"};
   const pb=[];
   for (const [id,d] of Object.entries(SPF)) { const i=ix.byId.get(id), r=i===undefined?null:ix.recs[i];
     if (!r) { pb.push(id+' absente'); continue; }
