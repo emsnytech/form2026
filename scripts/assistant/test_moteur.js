@@ -817,6 +817,16 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   const ec7=[]; for (const [q,c,e] of CAS7) { M.FORMULAIRES_JUMEAUX=false; const a=(M.choisir(ix,q,{k:20}).principal||{}).id; M.FORMULAIRES_JUMEAUX=true;
     const b=(M.choisir(ix,q,{k:20}).principal||{}).id; if (a!==c||b!==e) ec7.push(`« ${q} » : sans la règle ${a} (attendu ${c}), avec ${b} (attendu ${e})`); }
   verifie(`FJ7 ${CAS7.length} questions dont le cerfa est « Votre démarche » sans la règle : son équivalent l'est avec la règle`, !ec7.length, ec7.join(' | '));
+{ // SPF (11 décembre 2026) : démarches de sous-préfecture sans département, portées corrigées (portees_corrigees.json) :
+  // le moteur lit le département de la sous-préfecture (M.depEffectif) et trouve la démarche par son titre dans ce département.
+  const SPF={"DN-51035":"91","DN-51038":"91","DN-44184":"91","DN-44186":"91","DN-9939":"91","DN-84762":"10","DN-60909":"10","DN-60911":"10",
+    "DN-63380":"10","DN-67168":"10","DN-67169":"10","DN-68291":"971","DN-155011":"971","DN-30012":"94","DN-52414":"49","DN-104637":"77"};
+  const pb=[];
+  for (const [id,d] of Object.entries(SPF)) { const i=ix.byId.get(id), r=i===undefined?null:ix.recs[i];
+    if (!r) { pb.push(id+' absente'); continue; }
+    if (M.depEffectif(r)!==d) pb.push(id+' : depEffectif '+M.depEffectif(r)+' au lieu de '+d);
+    if (!M.search(ix,r.t,{dep:d,k:20}).some(y=>y.r.id===id)) pb.push(id+' introuvable par son titre dans '+d); }
+  verifie(`SPF ${Object.keys(SPF).length} démarches de sous-préfecture corrigées : M.depEffectif = département de la sous-préfecture ; trouvées par leur titre dans ce département`, !pb.length, pb.slice(0,5).join(' | ')); }
 { // DL (PR G, 10 décembre 2026) : le moteur lit le département du lieu « d'abord ». Une seule fonction (M.depEffectif) ; aucune
   // autre lecture de « .dep » d'une démarche dans moteur.js et ou_aller.js ; chaque démarche à dl est trouvée par son titre
   // avec « Dans mon département » = dl, et jamais avec son ancien dep ; Paris ne propose plus le formulaire de l'Indre.
