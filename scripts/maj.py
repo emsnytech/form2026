@@ -7,6 +7,7 @@
     python3 scripts/maj.py --etage controles      # contrôles du dépôt et comparaison avec --ref (rapport Markdown)
     python3 scripts/maj.py --source justice       # une source, puis préparation et contrôles
     python3 scripts/maj.py --a-sec                # dit ce qui serait fait, n'exécute rien
+    python3 scripts/maj.py --reconstruction       # preuve de reconstruction, AVANT toute mise à jour (voir plus bas)
 
 Chef d'orchestre seulement : il appelle les scripts existants, dans l'ordre et avec les arguments de
 donnees/assistant/sources.json, sans changer aucune règle. Voir scripts/assistant/MAJ.md.
@@ -20,11 +21,20 @@ donnees/assistant/sources.json, sans changer aucune règle. Voir scripts/assista
 - Contrôles : tous les contrôles de sources.json, puis scripts/compare_maj.py (seuils validés). Sort en erreur (1) si un
   contrôle échoue ou s'il y a un blocage ; rien n'est publié par ce script.
 
+- Reconstruction (chantier « pérennité », 11 décembre 2026) : dans une copie de travail temporaire de HEAD (git worktree,
+  jamais le dossier de l'éditeur), rejoue build_index.py, services_dn.py, regimes.py et lieux_departements.py sur l'export qui
+  a construit l'index (date_export de index_meta.json : <carto>/assistant/slim_AAAAMMJJ.jsonl), puis compare index.json,
+  index_meta.json, services_dn.json, voisins_departements.json et les fichiers par département à ceux de HEAD (octets, sinon
+  JSON hors clés de date). Code 1 s'ils diffèrent : la codification ne survivrait pas à la mise à jour ; s'arrêter et
+  signaler ce qui diffère. Les autres sources hors dépôt de build_index.py (descriptions, champs, fiches DILA) ne sont pas
+  datées : la lancer avant la collecte.
+- Points d'accueil numériques (source « figée » de sources.json) : jamais collectés ; mise à jour sur décision de Philippe.
+
 Chemins hors dépôt (sources volumineuses) : --carto (défaut ~/Documents/cartographie), --gabarit (défaut
 <carto>/assistant/page.html), --observatoire (défaut : le fichier ODS de la dernière édition trouvé dans <carto> ou
 ~/Downloads).
 """
-import argparse, datetime, glob, json, os, re, subprocess, sys, tempfile, time, urllib.request
+import argparse, datetime, glob, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -81,7 +91,9 @@ class Maj:
         t = time.time(); r = subprocess.run(c, cwd=RACINE, capture_output=True, text=True); self.sortie = r.stdout
         fin = (r.stdout.strip().splitlines() or [""])[-1][:160]
         dire(f"    {'ok' if r.returncode == 0 else 'ÉCHEC'} en {time.time() - t:.0f} s{' — ' + fin if fin else ''}")
-        if r.returncode: dire("    " + (r.stderr.strip() or r.stdout.strip())[-600:].replace("\n", "\n    ")); self.erreurs.append(etape)
+        if r.returncode:   # lignes « ÉCHEC » du test d'abord (la sortie d'erreur d'un test Playwright est le journal du serveur)
+            ech = "\n".join(l for l in r.stdout.splitlines() if l.startswith("ÉCHEC"))
+            dire("    " + (ech[-1500:] or r.stderr.strip()[-600:] or r.stdout.strip()[-600:]).replace("\n", "\n    ")); self.erreurs.append(etape)
         return r.returncode == 0
 
     def due(self, s):
@@ -98,6 +110,8 @@ class Maj:
         for s in self.S["collecte"]:
             if self.a.source and s["id"] != self.a.source: continue
             due, d, quoi = self.due(s)
+            if s.get("figee"):
+                dire(f"- {s['id']} : source figée ({d}), jamais collectée ; mise à jour sur décision de Philippe seulement"); continue
             if s["mode"] in ("manuel", "actions"):
                 if due: self.signalees.append(f"{s['id']} ({s['mode']}) : dû ({quoi}, dernier relevé {d}) — {s.get('note', '')}")
                 dire(f"- {s['id']} : {s['mode']}, {'DÛ' if due else 'à jour'} ({quoi})"); continue
@@ -163,6 +177,91 @@ class Maj:
         if self.signalees: Path(sortie).write_text(Path(sortie).read_text(encoding="utf-8") + "\n**Signalé par la collecte et la préparation**\n\n" + "\n".join(f"- {x}" for x in self.signalees) + "\n", encoding="utf-8")
 
 
+RECONSTRUITS = ["donnees/assistant/index.json", "donnees/assistant/index_meta.json", "donnees/assistant/services_dn.json",
+               "donnees/assistant/voisins_departements.json", "donnees/assistant/france_services", "donnees/assistant/mediation_numerique"]
+
+
+def sans_dates(x):
+    """JSON sans ses clés de date (date, date_*, genere*), à tout niveau des objets."""
+    if isinstance(x, dict): return {k: sans_dates(v) for k, v in x.items() if not re.match(r"(date|genere)", k)}
+    if isinstance(x, list): return [sans_dates(v) for v in x]
+    return x
+
+
+def ecarts_index(a, b):
+    """Démarches et champs qui diffèrent entre deux index (liste de lignes)."""
+    A, B = {r["id"]: r for r in a}, {r["id"]: r for r in b}
+    out = [f"retirée : {i}" for i in sorted(set(A) - set(B))] + [f"ajoutée : {i}" for i in sorted(set(B) - set(A))]
+    for i in sorted(set(A) & set(B)):
+        ch = sorted(k for k in set(A[i]) | set(B[i]) if A[i].get(k) != B[i].get(k))
+        if ch: out.append(f"{i} : " + ", ".join(f"{k} {json.dumps(A[i].get(k), ensure_ascii=False)[:40]} → {json.dumps(B[i].get(k), ensure_ascii=False)[:40]}" for k in ch))
+    return out
+
+
+def comparer_arbres(ref, neuf):
+    """Fichiers de RECONSTRUITS qui diffèrent entre deux racines : [(chemin, détail)]."""
+    out = []
+    for c in RECONSTRUITS:
+        pa, pb = ref / c, neuf / c
+        fa = sorted(x.relative_to(ref).as_posix() for x in pa.rglob("*.json")) if pa.is_dir() else [c]
+        fb = sorted(x.relative_to(neuf).as_posix() for x in pb.rglob("*.json")) if pb.is_dir() else [c]
+        out += [(f, "absent de la reconstruction") for f in fa if f not in fb] + [(f, "en plus dans la reconstruction") for f in fb if f not in fa]
+        for f in (f for f in fa if f in fb):
+            xa, xb = (ref / f).read_bytes(), (neuf / f).read_bytes()
+            if xa == xb: continue
+            ja, jb = json.loads(xa), json.loads(xb)
+            if sans_dates(ja) == sans_dates(jb): out.append((f, "dates seulement")); continue
+            d = ecarts_index(ja, jb) if f.endswith("index.json") else []
+            out.append((f, f"{len(d)} démarches diffèrent : " + " ; ".join(d[:20]) if d else "contenu différent"))
+    return out
+
+
+def reconstruction(a):
+    """Preuve de reconstruction (voir l'en-tête). Rend le code de sortie."""
+    meta = json.loads((RACINE / "donnees" / "assistant" / "index_meta.json").read_text(encoding="utf-8"))
+    slim = Path(a.carto) / "assistant" / f"slim_{meta['date_export'].replace('-', '')}.jsonl"
+    dire(f"# Preuve de reconstruction : export du {meta['date_export']} ({slim}), comparé à HEAD")
+    if not slim.exists(): dire(f"ARRÊT : {slim} introuvable ; la reconstruction exige l'export qui a construit l'index."); return 1
+    sale = subprocess.run(["git", "status", "--porcelain", "--", *RECONSTRUITS], cwd=RACINE, capture_output=True, text=True).stdout.strip()
+    if sale: dire("Attention : fichiers modifiés et non commités (la comparaison se fait avec HEAD) :\n  " + sale.replace("\n", "\n  "))
+    etapes = [["python3", "scripts/assistant/build_index.py", "--form", ".", "--carto", a.carto, "--slim", str(slim), "--out", "donnees/assistant/index.json"],
+              ["python3", "scripts/assistant/services_dn.py", "--carto", a.carto, "--slim", str(slim)],
+              ["python3", "scripts/assistant/regimes.py"],
+              ["python3", "scripts/assistant/lieux_departements.py"]]
+    if a.a_sec:
+        for c in etapes: dire(f"  $ {' '.join(c)}")
+        return 0
+    tmp = Path(tempfile.mkdtemp(prefix="reconstruction-")) / "depot"
+    r = subprocess.run(["git", "worktree", "add", "--detach", str(tmp), "HEAD"], cwd=RACINE, capture_output=True, text=True)
+    if r.returncode: dire("ARRÊT : git worktree add a échoué : " + r.stderr.strip()); return 1
+    try:
+        ref = Path(tempfile.mkdtemp(prefix="reconstruction-ref-"))
+        for c in RECONSTRUITS:   # état de HEAD, avant de rejouer
+            src = tmp / c
+            if src.is_dir(): shutil.copytree(src, ref / c)
+            elif src.exists(): (ref / c).parent.mkdir(parents=True, exist_ok=True); shutil.copy2(src, ref / c)
+        for c in etapes:
+            dire(f"  $ {' '.join(c)}")
+            t = time.time(); r = subprocess.run(c, cwd=tmp, capture_output=True, text=True)
+            dire(f"    {'ok' if r.returncode == 0 else 'ÉCHEC'} en {time.time() - t:.0f} s")
+            if r.returncode: dire("    " + (r.stderr.strip() or r.stdout.strip())[-800:].replace("\n", "\n    ")); return 1
+        ecarts = comparer_arbres(ref, tmp)
+        dates = [f for f, d in ecarts if d == "dates seulement"]; ecarts = [(f, d) for f, d in ecarts if d != "dates seulement"]
+        autres = [l[3:] for l in subprocess.run(["git", "status", "--porcelain"], cwd=tmp, capture_output=True, text=True).stdout.splitlines()
+                  if not any(l[3:].startswith(c) for c in RECONSTRUITS)]
+        if autres: dire("Autres fichiers réécrits par la reconstruction (hors preuve) : " + ", ".join(autres[:20]))
+        if ecarts:
+            dire(f"\nNON IDENTIQUE : {len(ecarts)} fichier(s) diffèrent. S'arrêter et signaler à Philippe ce qui diffère :")
+            for f, d in ecarts[:50]: dire(f"- {f} : {d}")
+            return 1
+        n = sum(1 for c in RECONSTRUITS for _ in ((ref / c).rglob("*.json") if (ref / c).is_dir() else [c]))
+        dire(f"\nIDENTIQUE : {n} fichiers (index, méta, services, voisinage, fichiers par département) reconstruits à l'identique"
+             + (f", hors dates ({len(dates)} fichier(s) : {', '.join(dates)})." if dates else ", aux octets près."))
+        return 0
+    finally:
+        subprocess.run(["git", "worktree", "remove", "--force", str(tmp)], cwd=RACINE, capture_output=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--etage", choices=["collecte", "preparation", "controles"])
@@ -174,8 +273,10 @@ def main():
     ap.add_argument("--observatoire", default=None)
     ap.add_argument("--ref", default="origin/main", help="référence de la comparaison (défaut : origin/main)")
     ap.add_argument("--sortie", help="rapport Markdown (défaut : <carto>/assistant/rapports/maj_AAAAMMJJ.md)")
+    ap.add_argument("--reconstruction", action="store_true", help="preuve de reconstruction de l'index actuel depuis son export (avant toute mise à jour)")
     a = ap.parse_args()
     a.gabarit = a.gabarit or os.path.join(a.carto, "assistant", "page.html")
+    if a.reconstruction: sys.exit(reconstruction(a))
     if a.source and a.source not in {s["id"] for s in json.loads((RACINE / "donnees" / "assistant" / "sources.json").read_text(encoding="utf-8"))["collecte"]}:
         sys.exit(f"source inconnue : {a.source}")
     m = Maj(a)

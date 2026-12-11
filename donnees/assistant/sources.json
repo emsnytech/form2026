@@ -3,6 +3,7 @@
  "frequences_jours": {"quotidienne": 1, "hebdomadaire": 7, "mensuelle": 31, "edition": 92},
  "seuils": {
   "services_dn": {"note": "alertes seulement, jamais de blocage (services_dn.py, consigne carte des départements phase 2) ; valeurs proposées le 9 décembre 2026, à valider par l'éditeur", "variation_services_pct": 5, "sans_point_pct": 12, "siret_fermes_nouveaux": 0, "siret_sans_nature": 20},
+  "codification": {"note": "garde-fous de la codification (compare_maj.py, 6), sur les démarches présentes dans l'index de référence et le nouveau, hors démarches dont le titre ou l'organisme change ; valeurs proposées le 11 décembre 2026, à valider par Philippe ; jamais modifiées pour faire passer un blocage", "rg_perdus": {"alerte": 1, "blocage": 10}, "dl_perdus": {"alerte": 1, "blocage": 10}, "comptes_pct": {"alerte": 1, "blocage": 5}},
   "demarches_retirees_pct": {"alerte": 1, "blocage": 5},
   "demarches_ajoutees_pct": {"alerte": 3, "blocage": 10},
   "dossiers_en_baisse": {"alerte_demarches": 1, "blocage_pct": 1},
@@ -76,7 +77,11 @@
   {"id": "organismes_sirene", "nom": "Organismes des portées corrigées ; nature juridique, état et point des SIRET des services (Sirene)", "frequence": null, "mode": "local",
    "note": "à la demande, jamais dans la chaîne hebdomadaire : sans option, noms des portées corrigées ; --stock <dossier> (stocks Sirene du mois, data.gouv.fr, environ 4 Go, 1 min 30 de lecture) ou --nouveaux N (API, SIRET encore absents) pour le référentiel des services ; services_dn.py alerte sur les SIRET sans nature juridique",
    "commande": ["scripts/assistant/organismes_sirene.py", "--slim", "<slim>"],
-   "date": {"git": "donnees/assistant/organismes_sirene.json"}, "sorties": ["donnees/assistant/organismes_sirene.json"]}
+   "date": {"git": "donnees/assistant/organismes_sirene.json"}, "sorties": ["donnees/assistant/organismes_sirene.json"]},
+  {"id": "points_numeriques", "nom": "Points d'accueil numériques des préfectures et sous-préfectures (ministère de l'Intérieur, liste du 28 mars 2019)", "frequence": null, "mode": "manuel", "figee": true,
+   "note": "SOURCE FIGÉE : liste du 28 mars 2019, copie de travail hors dépôt (<carto>/assistant/sources/points-numeriques-pref-28-03-2019.ods, sa colonne « Horaires » contient un numéro de téléphone) ; jamais rafraîchie par maj.py ; on ne la met à jour (scripts/assistant/points_numeriques.py) que sur décision de Philippe ; la cohérence du fichier reste vérifiée à chaque contrôle par test_donnees.py (P1 à P5)",
+   "commande": ["scripts/assistant/points_numeriques.py"],
+   "date": {"fichier": "donnees/assistant/points_numeriques_prefectures.json", "cle": "date"}, "sorties": ["donnees/assistant/points_numeriques_prefectures.json"]}
  ],
  "preparation": [
   {"id": "gabarit", "commande": ["scripts/assistant/assembler_page.py", "--depuis", "<gabarit>", "--check"]},
@@ -85,6 +90,7 @@
     {"id": "index", "commande": ["scripts/assistant/build_index.py", "--form", ".", "--carto", "<carto>", "--slim", "<slim>", "--out", "donnees/assistant/index.json"]},
   {"id": "services_dn", "commande": ["scripts/assistant/services_dn.py", "--carto", "<carto>"], "alerte": true, "note": "référentiel des services (carte des démarches par département) : services_dn.json et champ sv de l'index, après build_index et les contacts des démarches ; aucun appel réseau ; alertes (seuils services_dn) : variation du nombre de services, part sans lieu, SIRET fermés nouveaux, SIRET sans nature juridique"},
   {"id": "regimes", "commande": ["scripts/assistant/regimes.py"], "note": "régimes d'accompagnement : champ rg de l'index (etr étrangers, asi asile ; règles du script, décisions du 10 décembre 2026), après services_dn (famille du service, champ sv) ; « Où aller » ne change que pour ces démarches"},
+  {"id": "lieux_departements", "commande": ["scripts/assistant/lieux_departements.py"], "note": "France services et lieux d'accompagnement au numérique par département (france_services/<dép>.json, mediation_numerique/<dép>.json, _sans_dep.json) et voisins_departements.json (R = 50 km, marge 2 km), GÉNÉRÉS à chaque préparation depuis les fichiers complets et communes.json, après les collectes france_services, mediation_numerique et communes ; contrôlés par lieux_departements.py --check"},
   {"id": "details", "commande": ["scripts/assistant/details_demarches.py", "--carto", "<carto>"], "comptage": {"dossier": "donnees/assistant/details_dn", "cle": "demarches"}},
   {"id": "contacts_fiches", "commande": ["scripts/assistant/contacts_fiches.py", "--carto", "<carto>"], "comptage": {"fichier": "donnees/assistant/contacts_sp.json", "cle": "fiches"}},
   {"id": "selections", "commande": ["scripts/assistant/selections.py", "--observatoire", "<observatoire>"]},
@@ -96,7 +102,7 @@
  ],
  "controles": [
   ["node", "scripts/assistant/test_moteur.js"],
-  ["python3", "scripts/assistant/test_selections.py"], ["python3", "scripts/assistant/test_donnees.py"], ["python3", "scripts/assistant/test_services.py"], ["python3", "scripts/assistant/lieux_departements.py", "--check"], ["python3", "scripts/assistant/regimes.py", "--check"],
+  ["python3", "scripts/assistant/test_selections.py"], ["python3", "scripts/assistant/test_donnees.py"], ["python3", "scripts/assistant/test_services.py"], ["python3", "scripts/assistant/lieux_departements.py", "--check"], ["python3", "scripts/assistant/regimes.py", "--check"], ["python3", "scripts/test_noindex.py"], ["python3", "scripts/assistant/test_mutations.py"], ["python3", "scripts/assistant/test_carte_departements.py"],
   ["python3", "scripts/retirer_contacts.py", "--check"],
   ["python3", "scripts/assistant/assembler_page.py", "--check"],
   ["python3", "scripts/assistant/page_comment.py", "--check"],

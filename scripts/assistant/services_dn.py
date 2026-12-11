@@ -613,6 +613,15 @@ def main():
     orphelins = sorted(c for c in corr["operateurs"] if not any(est_operateur(x[5], {c}) for x in pub["services"]))
     print(f"opérateurs nationaux : {len(pub['operateurs_nationaux'])} services ({len(corr['operateurs'])} clés de operateurs_nationaux.json)")
     if orphelins: print(f"ALERTE : {len(orphelins)} clé(s) de operateurs_nationaux.json ne désignent aucun service : {', '.join(orphelins)}")
+    # Chantier « pérennité » (11 décembre 2026) : une correction éditoriale qui ne trouve plus sa démarche (SIRET et intitulé
+    # absents de l'export) ou son service (nom corrigé : SIRET et département) est signalée, jamais retirée par un script.
+    cles = {(r["siret"], S.nrm(r["organisme"])) for r in rows}
+    sans_dem = [k for k in corr if isinstance(k, tuple) and k not in cles]
+    sans_svc = [k for k in corr["noms"] if not any(x[5] == k[0] and x[0] == k[1] for x in pub["services"])]
+    if sans_dem: print(f"ALERTE : {len(sans_dem)} correction(s) de services_corrections.json sans démarche dans l'export (SIRET / intitulé) : "
+                       + " ; ".join(f"{a or 'sans SIRET'} / {b}" for a, b in sans_dem))
+    if sans_svc: print(f"ALERTE : {len(sans_svc)} nom(s) corrigé(s) de services_corrections.json sans service (SIRET / département) : "
+                       + " ; ".join(f"{a} / {b}" for a, b in sans_svc))
 
 
 if __name__ == "__main__":

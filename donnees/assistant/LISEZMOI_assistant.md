@@ -163,6 +163,25 @@ La page elle-même repart du gabarit de l'auteur, `<cartographie>/assistant/page
 
 L'index publié le 19 novembre 2026 a été reconstruit à l'identique par ces commandes, à partir de l'export du 3 novembre 2026. Celui du 20 novembre 2026 y ajoute la portée des démarches en ligne (champ `po`) et les départements déduits, sans rien changer d'autre : 1 798 démarches `nat`, 9 934 `dep` (dont 327 au département déduit) et 738 `inc`. L'index du 20 novembre 2026 (deuxième version) part de l'export du 20 novembre 2026 : 12 624 démarches en ligne (397 ajouts, 243 retraits, dont 231 fermées), 7 082 fiches ; 12 594 après l'exclusion des démarches de recette (30 écartées, 16 de plus de 10 dossiers gardées et signalées). L'index du 22 novembre 2026 part de l'export du 22 novembre 2026 : 12 606 démarches en ligne (35 ajouts, 23 retraits, 5 modifiées), 7 082 fiches ; portée : 1 546 `nat`, 10 302 `dep`, 758 `inc` (une portée corrigée par l'éditeur, voir `portees_corrigees.json`) ; 30 démarches de recette écartées, 16 gardées et signalées. Le 23 novembre 2026, la partie DILA est reconstruite sur les exports du jour (même descriptif du 22 novembre, démarches en ligne identiques) : 7 071 fiches (44 nouvelles, 55 disparues, 487 modifiées).
 
+**Preuve de reconstruction** (11 décembre 2026) : `python3 scripts/maj.py --reconstruction` rejoue `build_index.py`, `services_dn.py`, `regimes.py` et `lieux_departements.py` sur l'export de `date_export` (`index_meta.json`), dans une copie temporaire de `HEAD`, et vérifie que `index.json`, `index_meta.json`, `services_dn.json`, `voisins_departements.json` et les fichiers par département sortent identiques (hors dates). À lancer avant toute mise à jour ; si ce n'est pas identique, s'arrêter et signaler ce qui diffère. Le 11 décembre 2026 : 210 fichiers identiques aux octets près, sur l'export du 8 décembre.
+
+## Pérennité de la codification (11 décembre 2026)
+
+Inventaire complet (où naît chaque élément, qui le lit, ce qui le réécrit) et liste des fichiers éditoriaux : `scripts/assistant/MAJ.md` § 5. En bref :
+
+- **`dl`** (département du lieu) : écrit par `services_dn.py` ; la page lit `dl`, sinon `dep`.
+- **`sv`** (service désigné) : rang dans `services_dn.json`, écrit par `services_dn.py`. Il change à chaque service ajouté : deux versions se comparent par l'identité du service (département, nom, SIRET), jamais par `sv` (`compare_maj.py`).
+- **`rg` et régimes** : écrit par `regimes.py`, après `services_dn.py`. « etr » (étrangers) : points d'accueil numériques de la préfecture, lien de la préfecture, formulaire de l'ANEF, mention datée ; ni France services ni lieu d'accompagnement. « asi » (asile) : la préfecture seule.
+- **Codes ministère** : rangs de `ministeres.json` (table éditoriale) dans `services_dn.json`. Un libellé déclaré inconnu arrête `services_dn.py` : on ajoute une ligne à `ministeres.json`, sur décision de l'éditeur.
+- **Points d'accueil numériques** : source figée (liste du ministère de l'Intérieur du 28 mars 2019, hors dépôt), jamais rafraîchie par `maj.py` ; mise à jour seulement sur décision de l'éditeur ; cohérence vérifiée par P1 à P5 de `test_donnees.py`.
+- **Fichiers par département et voisinage** : `lieux_departements.py` (R = 50 km, marge 2 km), étape de la préparation de `maj.py`, contrôlée par `--check`.
+- **`carte.js`** : module commun des cartes (« Où aller », « Parcourir »), formes et couleurs des marqueurs, recopié dans la page par `assembler_page.py`.
+- **`noindex`** : toute page HTML suivie, toute nouvelle page et tout générateur de page portent `<meta name="robots" content="noindex, nofollow, noarchive">` ; `test_noindex.py`.
+- **CI** : jobs « carte » et « regimes » épinglés sur `ubuntu-24.04` ; « regimes » (`test_regimes.py`) est un job à part de 30 min.
+- **Artefact** : 348 fichiers ; 256 au plus par publication ; republication partielle possible (seuls les fichiers changés).
+
+**Ce qu'il ne faut jamais faire** : retirer `rg`, `dl`, `sv`, les codes ministère ou les fichiers par département pour faire passer une comparaison ; supprimer une balise `noindex` ; résoudre à la main un conflit d'un fichier généré (on fusionne `main`, puis on régénère depuis l'export).
+
 ## Interface sobre (novembre 2026) : accueil, « Comment ça marche », version avec assistant
 
 - **`index_meta.json`** : date de l'export et nombres (démarches en ligne, fiches), écrits par `build_index.py`. La page les lit pour la ligne des volumes et « Comment j'ai cherché » ; `page_comment.py` pour le schéma des sources.

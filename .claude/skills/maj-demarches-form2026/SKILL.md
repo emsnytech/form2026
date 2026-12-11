@@ -11,6 +11,7 @@ description: "Mise à jour des données FORM 2026 : le répertoire « Où faire 
 Depuis `form2026-site/` (toutes les commandes ci-dessous en partent ; `<carto>` = `~/Documents/cartographie`).
 
 1. **Branche** : `git checkout main && git pull --ff-only && git checkout -b maj-AAAAMMJJ` ; puis hygiène du gabarit : `python3 scripts/assistant/assembler_page.py --depuis <carto>/assistant/page.html --check` doit dire « identique » (sinon arrêter, voir § Artefact).
+1 bis. **Preuve de reconstruction, avant toute mise à jour** : `python3 scripts/maj.py --reconstruction`. Elle rejoue `build_index.py`, `services_dn.py`, `regimes.py` et `lieux_departements.py` sur l'export qui a construit l'index actuel (`date_export` de `index_meta.json`), dans une copie temporaire de `HEAD`, et compare `index.json`, `index_meta.json`, `services_dn.json`, `voisins_departements.json` et les fichiers par département à ceux du dépôt (hors dates). **Si ce n'est pas identique, arrête-toi et signale ce qui diffère** à Philippe : la codification ne survivrait pas à la mise à jour. La lancer avant la collecte : les descriptions, champs et fiches DILA de `<carto>` ne sont pas datés et seront remplacés.
 2. **À sec** : `python3 scripts/maj.py --a-sec` : lire quelles sources sont dues, et celles qui sont « manuel » (catalogue, Observatoire, Services Publics+) ou « actions » (compteur).
 3. **Collecte** : `python3 scripts/maj.py --etage collecte` ; puis, s'ils sont dus, le catalogue (§ Catalogue) et Services Publics+ (§ SPP), à la main.
 4. **Préparation** : `python3 scripts/maj.py --etage preparation` (index, détails, contacts des fiches, sélections, pages, mesure du jour).
@@ -69,6 +70,8 @@ Options de chemin : `--carto` (défaut `~/Documents/cartographie`), `--gabarit` 
 - `codification_regles.py --carto <carto>` : champs par règle des démarches nouvelles (§ Codification des nouvelles) → `codification_nouvelles.json` ; ses alertes « N démarches nouvelles sans codification du public (M dossiers) », « N démarches nouvelles détectées comme tests » et « N démarches nouvelles douteuses » (avec leur liste) sont reprises dans le rapport, sans blocage.
 - `build_index.py --form . --carto <carto> --slim <slim> --out donnees/assistant/index.json` : `index.json`, `index_meta.json`. Il applique `portees_corrigees.json` (portées corrigées à la main par l'éditeur, liste éditoriale, jamais de règle automatique ; ne jamais y ajouter une démarche sans décision de l'utilisateur), réécrit `retours_spp.json` depuis le réservoir et les verdicts (§ SPP), et vérifie en dernier que toutes les références de `exemples.json` existent encore. Vérifier qu'il annonce quelque 12 000 démarches en ligne (« DN … »).
 - `services_dn.py --carto <carto>` : référentiel des services (carte par département), `services_dn.json` et champ `sv` de l'index, juste après `build_index.py` ; ses lignes « ALERTE » (variation du nombre de services, part sans lieu, SIRET fermés nouveaux, SIRET sans nature juridique : `organismes_sirene.py --nouveaux N`, hors chaîne) vont au rapport. Le slim doit avoir sa 10e colonne (nom du service, `extraire_slim.py` depuis le 9 décembre 2026). La ligne « ALERTE : … clé(s) de operateurs_nationaux.json ne désignent aucun service » (liste éditoriale, PR C) va aussi au rapport, pour que l'éditeur corrige la liste.
+- `regimes.py` : champ `rg` de l'index (« etr » étrangers, « asi » asile), juste après `services_dn.py` (il lit la famille du service désigné). Contrôlé par `regimes.py --check`.
+- `lieux_departements.py` : **génère** les fichiers par département (`france_services/<dép>.json`, `mediation_numerique/<dép>.json`, `_sans_dep.json`) et `voisins_departements.json` depuis les fichiers complets et `communes.json`, à chaque préparation (après les collectes `france_services`, `mediation_numerique`, `communes`). Contrôlé par `lieux_departements.py --check`.
 - `details_demarches.py` → `details_dn/` ; `contacts_fiches.py` → `contacts_sp.json`.
 - `selections.py --observatoire <édition>` : `plus_demandees.json`, `a_la_une.json`, en gardant les champs `editeur`.
 - `page_comment.py` → `trouver-sa-demarche-comment.html` ; `assembler_page.py --depuis <gabarit>` → `trouver-sa-demarche.html` et la version avec assistant dans `<carto>/assistant/artefact/` (§ Artefact).
@@ -77,17 +80,18 @@ Options de chemin : `--carto` (défaut `~/Documents/cartographie`), `--gabarit` 
 
 ## Contrôles
 
-**Lancés par `maj.py --etage controles`** (liste `controles` de `sources.json`) : `test_moteur.js`, `test_selections.py`, `test_donnees.py`, `test_services.py`, `retirer_contacts.py --check`, `assembler_page.py --check`, `page_comment.py --check`, `sync_nav.py --check`, `sync_cadre.py --check`, `sync_accueil.py --check`, `controle_fiches.py`, `classement_cerfa.py --check`, `verifier_liens.py --portee pages` ; puis `scripts/compare_maj.py --ref origin/main --sortie <rapport>`, qui lance lui-même `node scripts/assistant/mesure.js --index-avant origin/main` (même moteur, index de la référence puis index actuel, sur les questions de référence et celles de l'Annuaire).
+**Lancés par `maj.py --etage controles`** (liste `controles` de `sources.json`) : `test_moteur.js`, `test_selections.py`, `test_donnees.py`, `test_services.py`, `lieux_departements.py --check`, `regimes.py --check`, `test_noindex.py`, `test_mutations.py` (~5 min), `test_carte_departements.py` (~1 min 30, Playwright), `retirer_contacts.py --check`, `assembler_page.py --check`, `page_comment.py --check`, `sync_nav.py --check`, `sync_cadre.py --check`, `sync_accueil.py --check`, `controle_fiches.py`, `classement_cerfa.py --check`, `verifier_liens.py --portee pages` ; puis `scripts/compare_maj.py --ref origin/main --sortie <rapport>`, qui lance lui-même `node scripts/assistant/mesure.js --index-avant origin/main` (même moteur, index de la référence puis index actuel, sur les questions de référence et celles de l'Annuaire).
 
 **À lancer en plus avant la PR** (dans la CI, pas dans le manifeste) :
 
 ```
-python3 scripts/assistant/test_mutations.py     # chaque contrôle de propriété voit son cas faux
-python3 scripts/test_maj.py                     # manifeste, seuils, ce skill
+python3 scripts/test_maj.py                     # manifeste, seuils, garde-fous, reconstruction, ce skill
 python3 scripts/assistant/test_version_ia.py    # liens de la version avec assistant en nouvel onglet
 node scripts/assistant/test_parcours_ia.js      # parcours assistant ↔ recherche simple (Chrome sans interface)
-python3 scripts/assistant/test_carte_departements.py   # Parcourir et carte par département (Playwright)
+python3 -u scripts/assistant/test_regimes.py --ref origin/main --demarches 40 --questions 40   # régimes (Playwright)
 ```
+
+`test_regimes.py` n'est pas dans le manifeste parce qu'il est **lent** : ~9 min en CI (job « regimes » à part, 30 min), davantage avec `--demarches 300 --questions 244` (rejeu complet, à lancer quand une PR touche `ou_aller.js`, `regimes.py` ou l'index des démarches de régime). Il rejoue « Où aller » contre `origin/main` dans Chromium.
 
 **Ce qui bloque** (rien ne se publie, le dire à l'utilisateur) — seuils validés le 29 novembre 2026, écrits dans `sources.json` (« seuils ») et appliqués par `compare_maj.py` :
 
@@ -106,6 +110,37 @@ Bloquent aussi : tout test en échec (`test_moteur.js` doit afficher « Toutes l
 **Ce qui alerte** : à reporter dans la PR, avec une explication (ex. variantes sorties, démarches closes).
 
 **Ce qu'on ne fait jamais** : modifier un seuil (`sources.json`, protégé par `test_maj.py` M3), une situation de référence, un cas témoin ou une attente de test pour faire passer un blocage ; réécrire soi-même le texte des réponses préparées (`exemples.json`) ; publier malgré un blocage. Un blocage se signale, avec les chiffres, et la décision revient à Philippe.
+
+### Garde-fous de la codification (`compare_maj.py`, contrôle 6 ; seuils « codification » de `sources.json`)
+
+Valeurs proposées le 11 décembre 2026, à valider par Philippe ; jamais modifiées pour faire passer un blocage (`test_maj.py` M10). Sur les démarches présentes dans l'index de référence **et** dans le nouveau :
+
+| Garde-fou | Alerte | Blocage |
+|---|---|---|
+| (a) `rg` « etr » ou « asi » perdu ou changé, titre et organisme inchangés (liste nominative) | 1 démarche | 10 |
+| (b) `dl` perdu ou changé, même règle | 1 démarche | 10 |
+| (c) nombre de démarches avec `rg`, avec `dl`, avec `sv`, sans ministère | 1 % | 5 % |
+| service désigné changé : comparé par son **identité (département, nom, SIRET)**, jamais par le numéro `sv`, qui bouge à chaque ajout de service | dès 1 | — |
+| (d) correction de `portees_corrigees.json` dont la démarche a disparu (par numéro) ; correction de `services_corrections.json` sans démarche ou sans service (lignes « ALERTE » de `services_dn.py`) | dès 1 | — |
+| (e) libellé de ministère absent de `ministeres.json` | — | arrête `services_dn.py`, donc la préparation : ajouter une ligne à `ministeres.json`, sur décision de Philippe |
+| (f) démarche de préfecture ou de sous-préfecture (titre ou organisme), non nationale, sans département (règle S2 étendue) ; les nouvelles sont nommées | dès 1 | — |
+
+Une démarche dont le titre ou l'organisme change n'est pas une perte : elle est comptée à part, et passe par (c).
+
+## Pérennité de la codification (11 décembre 2026)
+
+Ce qui a été codifié du 9 au 11 décembre 2026 doit survivre aux mises à jour des bases. Tout se **régénère** depuis l'export et les fichiers éditoriaux ; rien ne se corrige à la main dans un fichier généré. Inventaire et fichiers éditoriaux : `scripts/assistant/MAJ.md` § 5.
+
+- **`dl`** (département du lieu, sous-ensemble « local ») : écrit par `services_dn.py` (`champ_dl`) ; la page lit `dl`, sinon `dep` (`Moteur.depEffectif`).
+- **`sv`** (service désigné) : rang du service dans `services_dn.json`, écrit par `services_dn.py`. Ce numéro change à chaque service ajouté : ne jamais comparer deux versions par `sv`, toujours par l'identité du service (département, nom, SIRET).
+- **`rg` et régimes** : écrit par `regimes.py` après `services_dn.py` ; « etr » : points d'accueil numériques de la préfecture, lien de la préfecture, formulaire de l'ANEF, mention datée, ni France services ni lieu d'accompagnement ; « asi » : préfecture seule. L'ordre `build_index` → `services_dn` → `regimes` est nécessaire : chacun réécrit son champ en fin d'enregistrement.
+- **Codes ministère** : `services_dn.json` porte, pour chaque démarche du référentiel, le ou les rangs de sa famille dans `ministeres.json` (table éditoriale). Un libellé déclaré inconnu arrête `services_dn.py` : ajouter une ligne à `ministeres.json` (décision de Philippe), jamais retirer le contrôle.
+- **Points d'accueil numériques (PAN)** : source **figée**, liste du ministère de l'Intérieur du 28 mars 2019, copie hors dépôt (`<carto>/assistant/sources/points-numeriques-pref-28-03-2019.ods`). `maj.py` ne la rafraîchit jamais (source `points_numeriques`, « figee » dans `sources.json`). On ne la met à jour (`scripts/assistant/points_numeriques.py`) que sur décision de Philippe ; la cohérence de `points_numeriques_prefectures.json` reste vérifiée par `test_donnees.py` P1 à P5.
+- **Fichiers par département et voisinage** : `lieux_departements.py`, R = 50 km, marge 2 km ; générés à chaque préparation, contrôlés par `lieux_departements.py --check`, L1 à L5 de `test_donnees.py` et `test_carte_departements.py`.
+- **`carte.js`** : module commun des cartes Leaflet (« Où aller », « Parcourir ») ; formes et couleurs des marqueurs (dont la maison #8A1C3B des points d'accueil numériques), recopié dans la page par `assembler_page.py` (contrôle `assembler_page.py --check`).
+- **Non-référencement** : toute page HTML suivie porte `<meta name="robots" content="noindex, nofollow, noarchive">` dans son `<head>`. Toute nouvelle page et tout générateur de page (`assembler_page.py`, `page_comment.py`, `sync_accueil.py`…) la porte ; `test_noindex.py` le vérifie (manifeste et CI).
+- **CI** : les jobs « carte » et « regimes » sont épinglés sur `ubuntu-24.04` (Playwright) ; « regimes » est un job à part, 30 min (le job « carte » est limité à 10 min). Les autres jobs restent sur `ubuntu-latest`.
+- **Artefact** : 348 fichiers ; une publication en envoie 256 au plus ; la republication peut être partielle (seuls les fichiers changés). Toujours sur demande de Philippe.
 
 ## Catalogue (mensuel, manuel)
 
@@ -184,7 +219,7 @@ Deux sources distinctes dans `sources.json` : `spp` (mensuelle, date `spp.date` 
 
 - **Chemin** : `~/Documents/cartographie/assistant/artefact/version_ia.html`, écrit par `assembler_page.py --depuis`, avec à côté les fichiers qu'il charge, sous les mêmes noms (liste `FICHIERS_IA` de `scripts/assistant/assembler_page.py`) : `index.json`, `index_meta.json`, `exemples.json`, `plus_demandees.json`, `a_la_une.json`, `types_guichets.json`, `communes.json`, `france_services.json`, `besoins.json`, `titres_identite.json`, `sigles.json`, `prefectures.json`, `rdv_solidarites.json`, `contacts_sp.json`, `limites_dn.json`, `services_dn.json`, `mediation_numerique.json`, `details_sp.json`, `retours_spp.json`, `contacts_dn/00.json` à `19.json`, `details_dn/00.json` à `99.json`. Le script écrit aussi `artefact/LISEZMOI.txt` (tailles).
 - **Hygiène du gabarit** : le gabarit `<carto>/assistant/page.html` n'est pas versionné et peut contenir du code en cours (le 3 décembre 2026, le chargement de `reformulations.json`, qui n'était pas sur `main`). Avant tout assemblage ou build d'artefact : `python3 scripts/assistant/assembler_page.py --depuis <carto>/assistant/page.html --check` doit dire que la page produite est **identique** à `trouver-sa-demarche.html` de `origin/main` (`--ref` pour une autre référence). Sinon : ne rien assembler, ne rien publier, et le dire à Philippe avec les lignes affichées. `maj.py` fait ce contrôle en tête de la préparation.
-- **Publication** : seulement sur demande explicite de Philippe, après le merge ; c'est lui qui publie le dossier `artefact/` sur claude.ai. Depuis le 10 décembre 2026, ce dossier contient aussi `services_dn.json` (liste « Parcourir ») : à republier avec le reste quand une mise à jour l'a changé. Claude Code ne republie jamais l'artefact de lui-même.
+- **Publication** : seulement sur demande explicite de Philippe, après le merge ; c'est lui qui publie le dossier `artefact/` sur claude.ai. Depuis le 10 décembre 2026, ce dossier contient aussi `services_dn.json` (liste « Parcourir ») : à republier avec le reste quand une mise à jour l'a changé. Le dossier compte 348 fichiers ; une publication en accepte 256 au plus : publier en deux fois, ou republier seulement les fichiers changés (republication partielle). Claude Code ne republie jamais l'artefact de lui-même.
 
 ## Vérification en ligne
 
@@ -201,6 +236,10 @@ Attendre le build GitHub Pages (`gh api repos/emsnytech/form2026/pages/builds -q
 - Ne jamais pousser sur `main`, ni fusionner, ni force-pousser ; ne jamais pousser sans revue du diff.
 - Ne jamais mettre dans le dépôt un export de Services Publics+, un pseudonyme ou un texte non revu ; ni adresse ni téléphone hors des exceptions documentées (`retirer_contacts.py --check`).
 - Ne jamais republier l'artefact sans demande explicite.
+- Ne jamais retirer `rg`, `dl`, `sv`, les codes ministère ni les fichiers par département pour faire passer une comparaison.
+- Ne jamais supprimer une balise `noindex`.
+- Ne jamais résoudre à la main un conflit d'un fichier généré (`index.json`, `services_dn.json`, fichiers par département, `voisins_departements.json`, pages assemblées) : fusionner `main` (jamais de rebase ni de force-push sur une PR ouverte), puis régénérer depuis l'export.
+- Ne jamais lancer une mise à jour si `maj.py --reconstruction` n'est pas identique.
 
 ## Nommage à connaître
 
@@ -212,6 +251,10 @@ Attendre le build GitHub Pages (`gh api repos/emsnytech/form2026/pages/builds -q
 
 a. `nb_dossiers` est rafraîchi chaque passage, mais pas les `gain_*` qui en dérivent (gain admin = coût unitaire × nombre de dossiers, voir `donnees/gains/LISEZMOI_gains.md`) : ces gains dérivés se décalent donc progressivement du vrai volume de dossiers. `app_organismes_gains.json` et les données embarquées dans `explorer.html` ne sont pas régénérés par ce script non plus.
 b. Mix : le site affiche aujourd'hui `11139/34185` (figé dans le CSV v8 publié), alors que ce script recalcule le mix sur le catalogue courant (34 172 démarches enrichies au 11 octobre) et écrasera cette valeur au prochain passage réel. À clarifier : faut-il republier le CSV v8 en même temps, ou geler le mix affiché indépendamment du script ?
+
+**Cas ouverts de la codification** (11 décembre 2026, à trancher par Philippe, rien à faire sans décision) :
+- DN-104637 : service au SIRET fictif 12345678911111 ; l'Annuaire la rattache à la sous-préfecture de Meaux (77). Hors de la règle S2 (`SP_A_PART` de `test_donnees.py`), signalée par le garde-fou (f).
+- 7 démarches de préfecture à portée inconnue, sans département (garde-fou (f)) : DN-13840 (91 ?), DN-14283 (34 ?), DN-49218 (75 ?, action sociale des agents), DN-141790 (Nouvelle-Aquitaine), DN-126275 (Île-de-France), DN-5577 (Pays de la Loire, pas la Loire), DN-10381 (inconnu). Détail : `<carto>/assistant/rapports/rapport_sous_prefectures.md` § 5.
 
 ## Périmètre — ce que ce skill ne couvre pas (encore)
 
