@@ -324,6 +324,10 @@ if qual:
     f_ret=os.path.join(os.path.dirname(OUT),'retours_spp.json'); f_rev=os.path.join(os.path.dirname(OUT),'retours_spp_revue.json')
     cands=sorted(glob.glob(os.path.join(UP,'qualite_spp','*','candidats_spp.json')))
     affiche=lambda i: par_id[i]['spp'][0]>=20 and par_id[i]['spp'][2]
+    # Cibles dont l'éditeur a suspendu les extraits (retours_spp_suspendus.json, suspensions_spp.py) : vigilance en chiffres
+    # seulement ; la cible reste dans « cibles_affichees » pour que revue_spp.py propose ses candidats à la revue.
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import suspensions_spp
+    susp=suspensions_spp.charger(os.path.join(os.path.dirname(OUT),'retours_spp_suspendus.json'))
     if cands:
         C=json.load(open(cands[-1],encoding='utf-8')); V=(json.load(open(f_rev,encoding='utf-8')) if os.path.exists(f_rev) else {}).get('verdicts',{})
         fiches={i:k for i,k in sorted(cible.items()) if k in C['cibles'] and affiche(i)}
@@ -349,6 +353,8 @@ if qual:
         ret['cibles_affichees']=sorted(set(fiches.values()))   # toutes les cibles d'une vigilance affichée, même sans extrait revu
         ret['cibles']={k:v for k,v in ret['cibles'].items() if v['extraits']}
         ret['fiches']={i:k for i,k in fiches.items() if k in ret['cibles']}
+        ret,al=suspensions_spp.appliquer(ret,susp)
+        for x in al: print('ALERTE :',x)
         open(f_ret,'w',encoding='utf-8').write(json.dumps(ret,ensure_ascii=False,indent=0)+'\n')
         print(f"extraits Services Publics + ({os.path.relpath(cands[-1],UP)}) : {len(ret['cibles'])} cibles avec extraits sur {len(set(fiches.values()))} affichées, "
               f"{len(ret['fiches'])} fiches ; {dict(n_ab)} ; {len(a_revoir)} candidats à revoir (revue_spp.py lots){' : ils ne s’affichent pas tant qu’ils ne sont pas revus' if a_revoir else ''}")
@@ -356,6 +362,8 @@ if qual:
         ret=json.load(open(f_ret,encoding='utf-8'))
         ret['fiches']={i:k for i,k in sorted(cible.items()) if k in ret['cibles'] and affiche(i)}
         ret['cibles']={k:v for k,v in ret['cibles'].items() if k in set(ret['fiches'].values())}
+        ret,al=suspensions_spp.appliquer(ret,susp)
+        for x in al: print('ALERTE :',x)
         open(f_ret,'w',encoding='utf-8').write(json.dumps(ret,ensure_ascii=False,indent=0)+'\n')
         print(f"extraits Services Publics + : pas de candidats dans {UP}/qualite_spp/ ; choix publié gardé ({len(ret['cibles'])} cibles)")
 # Nom d'organisme écrit entièrement en capitales (« DIRECTION DEPARTEMENTALE DE L'EMPLOI… ») : forme en casse normale pour

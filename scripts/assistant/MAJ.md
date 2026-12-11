@@ -365,6 +365,7 @@ Aucun n'est écrit par un script de la chaîne. Philippe décide de chaque ligne
 | liste des points d'accueil numériques (source figée, hors dépôt) et `points_numeriques_prefectures.json` | Philippe (mise à jour seulement sur sa décision) | rapport d'audit | P1 à P5 (`test_donnees.py`) |
 | règles et cas tranchés de `scripts/assistant/regimes.py` | Philippe (décisions des 10 et 11 décembre 2026) | rapport des régimes (CSV d'audit `--audit`) | `regimes.py --check`, RG témoins (`test_donnees.py`), `test_regimes.py` |
 | `SP_CORRIGEES` et `SP_A_PART` de `test_donnees.py` | Philippe | rapport des sous-préfectures | S1, S2 |
+| `donnees/assistant/retours_spp_suspendus.json` | Philippe : il ajoute une cible, et la retire après sa revue A, B ou C | ligne datée, avec raison et décision ; levée = retirer la ligne, puis relancer `build_index.py` | GF1 à GF3 (`test_donnees.py`), RS5b (`test_moteur.js`) ; ALERTE de `build_index.py` pour une cible inconnue |
 | `donnees/assistant/exemples.json` | Philippe | jamais réécrit ; référence disparue signalée | dernier contrôle de `build_index.py` |
 | champs `editeur` de `plus_demandees.json` et `a_la_une.json` | Philippe | candidates listées dans la PR | `test_selections.py` (P4 épinglages) |
 | `donnees/assistant/echeances.json` | Philippe | aucune date inventée ; « À valider » de `actualite.py` | relecture (pas de test automatique) |

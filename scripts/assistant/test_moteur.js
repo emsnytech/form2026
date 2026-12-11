@@ -138,6 +138,12 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   verifie(`Y5 jamais plus de 3 voies ni de 2 vigilances (${ix.recs.length} démarches)`, !trop.length, trop.slice(0,3).map(r=>r.id).join(' ')||'aucune');
   const vigDn=S('DN-13583').vig;
   verifie('Y6 vigilance par organisme : l\'infobulle donne l\'effectif, la source, le périmètre et la limite', vigDn.length&&vigDn.every(v=>/\d+ retours négatifs le signalent, sur \d+ retours sur Services Publics \+/.test(v.detail)&&/organisme « Préfecture de l'Isère »/.test(v.detail)&&/spontané, non représentatif/.test(v.detail)), vigDn.map(v=>v.detail)[0]||'aucune');
+  // Guichet des formalités des entreprises (rattachement Services Publics+ du 11 décembre 2026) : la vigilance dit la période et la source.
+  { const g=S('SP-R61572').vig, re=/^\d+ retours négatifs le signalent, sur 670 retours sur Services Publics \+ depuis le 03\/12\/2024, pour cette démarche ; échantillon spontané, non représentatif$/;
+    const sansDebut=M.symboles(B('SP-R61572'),{...META,spp:{}}).vig, sansSpp=M.symboles({...B('SP-R61572'),spp:undefined},META).vig;
+    verifie('Y7b SP-R61572 (Guichet des formalités des entreprises) : vigilance « explication » puis « délai », période (depuis le 03/12/2024) et source (Services Publics +) ; e-Soleau et e-procédures sans vigilance ; cas faux : sans date de début, sans spp',
+      g.length===2&&g[0].motif==='explication'&&g[0].k===231&&g.every(v=>re.test(v.detail))&&!S('SP-R60526').vig.length&&!S('SP-R71475').vig.length
+      &&sansDebut.length&&!sansDebut.some(v=>re.test(v.detail))&&!sansSpp.length, g.map(v=>v.detail).join(' | ')); }
   // Vigilances Services Publics + hors Démarche Numérique (suite de la PR 94) : portée dans l'infobulle.
   const avecSpp=(f)=>ix.recs.filter(r=>r.spp&&f(r)), dom=(r)=>M.siteLisible(r.l)&&(/^https?:\/\/([^\/]+)/.exec(r.l)||[])[1];
   const ants=avecSpp(r=>r.k==='sp'&&/ants\.gouv\.fr/.test(r.lc||r.l||'')&&r.spp[4]), anef=avecSpp(r=>/administration-etrangers-en-france\.interieur\.gouv\.fr/.test(r.lc||r.l||''));
@@ -762,6 +768,12 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
     verifie('RS4 pas de repli sans vigilance affichée (même fiche, vigilance retirée)', M.retoursDe(sans,META)===null);
     const vide=JSON.parse(JSON.stringify(RT)); vide.cibles[RT.fiches['DN-112653']].extraits=[]; M.chargerRetours(vide);
     verifie('RS5 pas de repli si aucun texte de la cible n\'a passé le filtre', M.retoursDe(par('DN-112653'),META)===null); M.chargerRetours(RT);
+    // Cible suspendue par l'éditeur (retours_spp_suspendus.json, 11 décembre 2026) : vigilance en chiffres, aucun extrait.
+    const gfe='d:formalités des entreprises (création, modification, cessation)', faux=JSON.parse(JSON.stringify(RT));
+    faux.fiches['SP-R61572']=gfe; faux.cibles[gfe]={portee:'Retours sur « Formalités des entreprises ».',reservoir:['x'],extraits:[{empreinte:'x',date:'2026-10',criteres:['delai'],texte:'texte construit',v:'B'}]};
+    M.chargerRetours(faux); const vuFaux=M.retoursDe(par('SP-R61572'),META)!==null; M.chargerRetours(RT);
+    verifie('RS5b SP-R61572 (Guichet des formalités des entreprises, extraits suspendus) : vigilance affichée, aucun extrait (cas faux : fiche et extrait ajoutés → repli vu)',
+      M.symboles(par('SP-R61572'),META).vig.length===2&&M.retoursDe(par('SP-R61572'),META)===null&&!RT.fiches['SP-R61572']&&(RT.cibles_suspendues||{})[gfe]!==undefined&&(RT.cibles_affichees||[]).includes(gfe)&&vuFaux);
     const page=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8'), i=page.indexOf('function blocRetours(r)');
     let h='';
     if (i>=0) { const src=page.slice(i, page.indexOf('\n}\n',i)+2), esc=(x)=>String(x??'').replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

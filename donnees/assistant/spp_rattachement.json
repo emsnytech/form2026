@@ -36,6 +36,12 @@
    "id": "SP-R1448",
    "titre": "Demande d'allocation de soutien familial (ASF)",
    "raison": "nom quasi identique (0.925), un seul candidat"
+  },
+  {
+   "spp": "Formalités des entreprises (création, modification, cessation)",
+   "id": "SP-R61572",
+   "titre": "Guichet des formalités des entreprises",
+   "raison": "nom Services Publics+ quasi identique au titre de la fiche (« Formalités des entreprises » et « Guichet des formalités des entreprises ») ; décision éditoriale du 11 décembre 2026, malgré l'adresse de portail commun (procedures.inpi.fr) ; ni SP-R60526 (e-Soleau) ni SP-R71475 (Portail e-procédures)"
   }
  ]
 }

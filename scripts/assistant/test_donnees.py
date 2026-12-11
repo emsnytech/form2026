@@ -244,6 +244,7 @@ def main():
     points_numeriques()
     regimes_rg(ix)
     sous_prefectures(ix)
+    guichet_formalites(ix)
 
     print(f"\nDonnées de l'index : {compte['OK']} règle(s) passée(s), {compte['ALERTE']} alerte(s), {compte['ÉCHEC']} échec(s).")
     sys.exit(1 if compte["ÉCHEC"] else 0)
@@ -445,6 +446,74 @@ def regimes_rg(ix):
            "slug « japan », « panneau » ignorés": not regimes.nomme_pan(fict("F4", "Échanges", "japan-expo-panneau", "Préfecture du Gard")),
            "rg retiré de DN-152147 vu": faux(lambda q: next(r for r in q if r["id"] == "DN-152147").pop("rg"))}
     verifie(f"G4 cas faux de la règle « point d'accueil numérique » vus : {', '.join(k for k, v in vu4.items() if v)}", all(vu4.values()), ", ".join(k for k, v in vu4.items() if not v))
+
+
+# Rattachement Services Publics+ du Guichet des formalités des entreprises (décision de l'éditeur du 11 décembre 2026) : la
+# démarche nommée « Formalités des entreprises (création, modification, cessation) » va à SP-R61572 seulement, jamais aux deux
+# autres fiches du portail commun procedures.inpi.fr (e-Soleau, Portail e-procédures).
+GFE = {"spp": "Formalités des entreprises (création, modification, cessation)", "id": "SP-R61572", "exclues": ("SP-R60526", "SP-R71475")}
+
+
+def controles_gfe(ix, table, spp, ret=None, susp=None):
+    """Erreurs du rattachement GFE : table (spp_rattachement.json), index (champ spp), démarche nommée de qualite.json et, si
+    la cible est suspendue (retours_spp_suspendus.json), retours_spp.json : aucun extrait pour la fiche, cible gardée pour la revue."""
+    err, par = [], {r["id"]: r for r in ix}
+    k = "d:" + " ".join(GFE["spp"].split()).casefold()
+    if ret is not None and susp is not None and k in susp:
+        if GFE["id"] in ret.get("fiches", {}) or k in ret.get("cibles", {}): err.append("extraits suspendus, mais la fiche a des extraits dans retours_spp.json")
+        if k not in ret.get("cibles_affichees", []) or k not in ret.get("cibles_suspendues", []): err.append("cible suspendue absente de cibles_affichees ou de cibles_suspendues")
+    lignes = [t for t in table if t["spp"] == GFE["spp"]]
+    if [t["id"] for t in lignes] != [GFE["id"]]: err.append(f"table : {[t['id'] for t in lignes]} au lieu de [{GFE['id']}]")
+    if any(t["id"] in GFE["exclues"] for t in table): err.append("table : e-Soleau ou e-procédures rattachée")
+    v = spp.get(" ".join(GFE["spp"].split()).casefold())
+    r = par.get(GFE["id"])
+    if not v: err.append("démarche nommée absente de qualite.json")
+    elif not r or r.get("spp") != [v["n"], v["neg"], v["motifs"], ""]: err.append(f"{GFE['id']} : spp {r and r.get('spp')} au lieu de {[v['n'], v['neg'], v['motifs'], '']}")
+    err += [f"{i} porte spp" for i in GFE["exclues"] if (par.get(i) or {}).get("spp")]
+    return err
+
+
+def guichet_formalites(ix):
+    import copy, suspensions_spp as SU
+    table = json.loads((D / "spp_rattachement.json").read_text(encoding="utf-8"))["rattachements"]
+    spp = json.loads((D / "qualite.json").read_text(encoding="utf-8"))["spp"]["demarche"]
+    ret = json.loads((D / "retours_spp.json").read_text(encoding="utf-8"))
+    susp = SU.charger()
+    err = controles_gfe(ix, table, spp, ret, susp)
+    r = next((x for x in ix if x["id"] == GFE["id"]), {})
+    verifie(f"GF1 Guichet des formalités des entreprises : {GFE['id']} porte la vigilance de « {GFE['spp'][:26]}… » ({(r.get('spp') or ['?'])[0]} retours), seule ; "
+            f"e-Soleau et Portail e-procédures sans vigilance ; extraits suspendus (retours_spp_suspendus.json) : aucun dans retours_spp.json", not err, " ; ".join(err))
+    def faux(f):
+        q, t, rt, su = [dict(x) for x in ix], copy.deepcopy(table), copy.deepcopy(ret), copy.deepcopy(susp); f(q, t, rt, su); return bool(controles_gfe(q, t, spp, rt, su))
+    un = lambda q, i: next(x for x in q if x["id"] == i)
+    k = "d:" + " ".join(GFE["spp"].split()).casefold()
+    vu = {"spp retiré": faux(lambda q, t, rt, su: un(q, GFE["id"]).pop("spp")),
+          "e-Soleau avec spp": faux(lambda q, t, rt, su: un(q, "SP-R60526").__setitem__("spp", un(q, GFE["id"])["spp"])),
+          "e-procédures rattachée": faux(lambda q, t, rt, su: t.append({"spp": GFE["spp"], "id": "SP-R71475", "titre": "Portail e-procédures", "raison": "x"})),
+          "rattachement retiré de la table": faux(lambda q, t, rt, su: t.__setitem__(slice(None), [x for x in t if x["id"] != GFE["id"]])),
+          "chiffres faux": faux(lambda q, t, rt, su: un(q, GFE["id"]).__setitem__("spp", [1, 1, [], ""])),
+          "extrait sous une cible suspendue": faux(lambda q, t, rt, su: rt["fiches"].__setitem__(GFE["id"], k)),
+          "cible suspendue retirée de la revue": faux(lambda q, t, rt, su: rt.__setitem__("cibles_affichees", [c for c in rt["cibles_affichees"] if c != k]))}
+    verifie(f"GF2 cas faux du rattachement vus : {', '.join(x for x, v in vu.items() if v)}", all(vu.values()), ", ".join(x for x, v in vu.items() if not v))
+    # GF3 suspension (suspensions_spp.appliquer) : chaque ligne du fichier est complète et désigne une cible affichée ; une cible
+    # non suspendue garde ses extraits ; cas faux : suspension retirée → l'extrait B déjà revu (préfecture du Rhône) réapparaît
+    # sous la fiche ; cible inconnue → alerte.
+    lignes = json.loads(SU.FICHIER.read_text(encoding="utf-8"))["suspensions"]
+    incompletes = [x.get("cible") for x in lignes if not all(x.get(c) for c in ("cible", "date", "decide", "raison"))]
+    _, al = SU.appliquer(ret, susp)
+    # L'extrait B déjà revu (préfecture du Rhône) : retenu par la sélection, noté sans texte dans « cibles_suspendues ».
+    retenus = (ret.get("cibles_suspendues") or {}).get(k, [])
+    verdicts = json.loads((D / "retours_spp_revue.json").read_text(encoding="utf-8"))["verdicts"]
+    B_ = {"empreinte": "7385d29330eab88f", "v": "B"} if "7385d29330eab88f" in retenus and verdicts.get("7385d29330eab88f", {}).get("v") == "B" else None
+    sans = copy.deepcopy(ret); sans["cibles"][k] = {"portee": "Retours sur « " + GFE["spp"] + " ».", "reservoir": [], "extraits": [B_] if B_ else []}; sans["fiches"][GFE["id"]] = k
+    leve, _ = SU.appliquer(sans, {}); garde, _ = SU.appliquer(sans, susp)
+    _, al_faux = SU.appliquer(ret, dict(susp, **{"d:démarche qui n'existe pas": {}}))
+    autres = all(garde["cibles"].get(c) == v for c, v in ret["cibles"].items()) and all(garde["fiches"].get(i) == c for i, c in ret["fiches"].items())
+    ok = not incompletes and not al and B_ is not None and autres and any(e["empreinte"] == B_["empreinte"] for e in leve["cibles"][k]["extraits"]) \
+        and leve["fiches"].get(GFE["id"]) == k and k not in garde["cibles"] and GFE["id"] not in garde["fiches"] and len(al_faux) == 1
+    verifie(f"GF3 suspension des extraits : {len(lignes)} cible(s) suspendue(s), chacune affichée, datée, avec raison et décision ; les autres cibles gardent leurs extraits ; "
+            "cas faux : suspension retirée → l'extrait B (préfecture du Rhône) réapparaît sous SP-R61572 ; cible inconnue → alerte",
+            ok, f"incomplètes {incompletes}, alertes {al}, B retenu et revu {B_ is not None} ({retenus}), autres {autres}, alerte du cas faux {al_faux}")
 
 
 def points_numeriques():
