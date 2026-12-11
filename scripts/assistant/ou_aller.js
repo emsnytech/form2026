@@ -451,7 +451,10 @@
   const MENTION_PAN = "Points d'accueil numériques : liste du ministère de l'Intérieur du 28 mars 2019. Vérifiez les modalités d'accueil auprès de la préfecture.";
   const TYPE_PAN = { prefecture: "Préfecture", sous_prefecture: "Sous-préfecture", maison_etat: "Maison de l'État", mairie: "Mairie" };
   const rgDe = (r) => (r && (r.rg === "etr" || r.rg === "asi") ? r.rg : "");
-  const teteRegime = () => window.PRINCIPAL || (window.CARTES_TETE || [])[0] || LISTE[0] || null;
+  // Tête de la réponse : PRINCIPAL ou première carte ; sinon la première démarche de la liste, seulement si elle est affichée
+  // (une liste écartée par la pertinence ne doit pas faire changer « Où aller » : cas « RECE » du rejeu).
+  const affichee = (r) => !!(r && r.id && document.querySelector(`[data-id="${CSS.escape(r.id)}"]`));
+  const teteRegime = () => window.PRINCIPAL || (window.CARTES_TETE || [])[0] || (affichee(LISTE[0]) ? LISTE[0] : null);
   const depRegime = (r) => (COMMUNE ? COMMUNE.dep : "") || $("dep").value || (r && Moteur.depEffectif ? Moteur.depEffectif(r) || "" : "");
   // Seul lecteur de points_numeriques_prefectures.json : pointsPAN, appelé pour une démarche « etr » seulement.
   const chargerPAN = () => memo("pan", () => json(DATA + "points_numeriques_prefectures.json"));

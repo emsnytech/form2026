@@ -23,7 +23,8 @@ la commune) ; Leaflet et le fond de carte restent en ligne (sans eux, les contr�
   RG10 prise de rendez-vous dans un point d'accueil numérique (démarches DN dont le titre dit « accueil numérique » ou
       « PAN », département réel du lieu) : pour « etr », sous la liste datée, « Prendre rendez-vous : <titre> (démarche en
       ligne de la préfecture) » avec le lien de la démarche à Caen (DN-114206, classée en 75 et dl 14), Évry (DN-108141),
-      Rouen (DN-152147) ; aucune ligne à Lille (aucune démarche), ni pour « asi » au Havre (76), ni hors régime à Rouen.
+      Rouen (DN-152147) ; aucune ligne à Lille (aucune démarche), ni pour « asi » au Havre (76), ni hors régime à Rouen ;
+      ni pour une question dont aucune démarche n'est affichée (« RECE » : première de la liste « etr », écartée).
 
     python3 scripts/assistant/test_regimes.py [--ref origin/main] [--demarches 40] [--questions 40] [--sortie rejeu.json]
 """
@@ -121,10 +122,18 @@ def main():
 
         def demarche(pg, id_, c="", cp=""):
             h = f"#d={id_}" + (f"&c={c}&cp={cp}" if c else "")
-            pg.evaluate("(h) => { location.hash = h; }", h)
-            pg.evaluate("async () => { await window.ouvrirLienProfond(); }")
-            pg.evaluate(STABLE)
-            return pg.evaluate(RELEVE)
+            for essai in (0, 1):   # contexte détruit par une navigation (course avec hashchange) : page rechargée, une fois
+                try:
+                    if essai:
+                        pg.goto(pg.url.split("#")[0] + h); pg.wait_for_function("() => !document.getElementById('chercher').disabled", timeout=60000)
+                    else:
+                        pg.evaluate("(h) => { location.hash = h; }", h)
+                    pg.evaluate("async () => { await window.ouvrirLienProfond(); }")
+                    pg.evaluate(STABLE)
+                    return pg.evaluate(RELEVE)
+                except Exception as e:
+                    if essai or "context was destroyed" not in str(e): raise
+                    print(f"        (rechargement : {id_})")
 
         # RG1, RG2 : règle sur toutes les « asi » et un échantillon de « etr », avec (Lille) et sans commune
         etr = sorted(r["id"] for r in ix if r.get("rg") == "etr"); asi = sorted(r["id"] for r in ix if r.get("rg") == "asi")
@@ -201,22 +210,28 @@ def main():
             for i in dem:
                 a, b = demarche(pa, i, "59350", "59000"), demarche(pb, i, "59350", "59000")
                 if any(a[k] != b[k] for k in cle):   # relevé repris une fois (chargements asynchrones) : seul un écart qui reste compte
-                    reprises.append(i); a, b = demarche(pa, i, "59350", "59000"), demarche(pb, i, "59350", "59000")
+                    reprises.append(i); n1, n2 = page(), page("trouver-sa-demarche-ref.html")   # pages neuves
+                    a, b = demarche(n1, i, "59350", "59000"), demarche(n2, i, "59350", "59000"); n1.close(); n2.close()
                 if any(a[k] != b[k] for k in cle): ecarts.append(i)
                 res.append({"type": "démarche", "id": i, "identique": not any(a[k] != b[k] for k in cle)})
             pa.close(); pb.close(); pa, pb = page(), page("trouver-sa-demarche-ref.html")
             for pgq in (pa, pb):   # commune Lille pour les questions (champ code postal, API Géo simulée)
                 pgq.evaluate("() => { const c = document.getElementById('cp'); c.value = '59000'; c.dispatchEvent(new Event('input')); }"); pgq.wait_for_timeout(800)
-            def question(q):
+            def lille(pgq):
+                pgq.evaluate("() => { const c = document.getElementById('cp'); c.value = '59000'; c.dispatchEvent(new Event('input')); }"); pgq.wait_for_timeout(800)
+                return pgq
+            def question(q, pages=None):
                 rr = []
-                for pgq in (pa, pb):
+                for pgq in (pages or (pa, pb)):
                     pgq.evaluate("(q) => { document.getElementById('q').value = q; document.getElementById('chercher').click(); }", q)
                     pgq.evaluate(STABLE); rr.append(pgq.evaluate(RELEVE))
                 return rr
             for q in Q:
                 a, b = question(q)
                 if any(a[k] != b[k] for k in cle):
-                    reprises.append("« " + q + " »"); a, b = question(q)
+                    # repris sur deux pages neuves (une longue suite de questions laisse parfois une page incomplète)
+                    reprises.append("« " + q + " »"); neuves = (lille(page()), lille(page("trouver-sa-demarche-ref.html")))
+                    a, b = question(q, neuves); [x.close() for x in neuves]
                 if set(a["affiches"]) & regime:
                     ignorees.append(q); res.append({"type": "question", "q": q, "regime": True, "identique": all(a[k] == b[k] for k in ("ou", "aider", "contacts", "legende"))}); continue
                 same = all(a[k] == b[k] for k in ("ou", "aider", "contacts", "legende"))
@@ -242,7 +257,13 @@ def main():
         for i, c, cp in (("SP-F2208", "59350", "59000"), ("DN-135965", "76351", "76600"), ("SP-F1460", "76540", "76000")):
             pg.close(); pg = page(); r = demarche(pg, i, c, cp)
             if "Prendre rendez-vous" in r["ou"]: pb10.append(f"{i} {c} : ligne de rendez-vous affichée")
-        verifie("RG10 « Prendre rendez-vous » (point d'accueil numérique) sous la liste datée, lien de la démarche : Caen (DN-114206, dl 14), Évry (DN-108141), Rouen (DN-152147) ; aucune à Lille, ni pour l'asile au Havre, ni hors régime à Rouen",
+        pg.close(); pg = page()
+        pg.evaluate("() => { const c = document.getElementById('cp'); c.value = '59000'; c.dispatchEvent(new Event('input')); }"); pg.wait_for_timeout(800)
+        pg.evaluate("(q) => { document.getElementById('q').value = q; document.getElementById('chercher').click(); }", "RECE"); pg.evaluate(STABLE)
+        r = pg.evaluate(RELEVE)
+        if "point d'accueil numérique" in r["ou"].lower() or "ANEF" in r["ou"]:
+            pb10.append("« RECE » (aucune démarche affichée, première de la liste « etr ») : chemin du régime pris")
+        verifie("RG10 « Prendre rendez-vous » (point d'accueil numérique) sous la liste datée, lien de la démarche : Caen (DN-114206, dl 14), Évry (DN-108141), Rouen (DN-152147) ; aucune à Lille, ni pour l'asile au Havre, ni hors régime à Rouen ; « RECE » (aucune démarche affichée) sans régime",
                 not pb10, " | ".join(pb10[:3]))
         pg.close(); nav.close()
     verifie("RG9 aucune exception JavaScript", not exceptions, " ; ".join(exceptions[:3]))
