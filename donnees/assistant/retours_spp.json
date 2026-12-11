@@ -5992,6 +5992,7 @@
 "d:demander l'ouverture des droits à l'assurance maladie",
 "d:demander une carte vitale",
 "d:etablissement d'une procuration de vote (maprocuration)",
+"d:formalités des entreprises (création, modification, cessation)",
 "d:inscription en ligne à l'examen du permis de conduire",
 "d:mon espace santé",
 "d:rechercher des offres d'emploi (france travail)",
@@ -6099,5 +6100,8 @@
 "s:préfecture du val-de-marne",
 "s:préfecture du var",
 "s:urssaf aquitaine"
+],
+"cibles_suspendues": [
+"d:formalités des entreprises (création, modification, cessation)"
 ]
 }

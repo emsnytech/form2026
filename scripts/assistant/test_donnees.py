@@ -244,6 +244,7 @@ def main():
     points_numeriques()
     regimes_rg(ix)
     sous_prefectures(ix)
+    guichet_formalites(ix)
 
     print(f"\nDonnées de l'index : {compte['OK']} règle(s) passée(s), {compte['ALERTE']} alerte(s), {compte['ÉCHEC']} échec(s).")
     sys.exit(1 if compte["ÉCHEC"] else 0)
@@ -445,6 +446,53 @@ def regimes_rg(ix):
            "slug « japan », « panneau » ignorés": not regimes.nomme_pan(fict("F4", "Échanges", "japan-expo-panneau", "Préfecture du Gard")),
            "rg retiré de DN-152147 vu": faux(lambda q: next(r for r in q if r["id"] == "DN-152147").pop("rg"))}
     verifie(f"G4 cas faux de la règle « point d'accueil numérique » vus : {', '.join(k for k, v in vu4.items() if v)}", all(vu4.values()), ", ".join(k for k, v in vu4.items() if not v))
+
+
+# Rattachement Services Publics+ du Guichet des formalités des entreprises (décision de l'éditeur du 11 décembre 2026) : la
+# démarche nommée « Formalités des entreprises (création, modification, cessation) » va à SP-R61572 seulement, jamais aux deux
+# autres fiches du portail commun procedures.inpi.fr (e-Soleau, Portail e-procédures).
+GFE = {"spp": "Formalités des entreprises (création, modification, cessation)", "id": "SP-R61572", "exclues": ("SP-R60526", "SP-R71475")}
+
+
+def controles_gfe(ix, table, spp, ret=None):
+    """Erreurs du rattachement GFE : table (spp_rattachement.json), index (champ spp), démarche nommée de qualite.json et, si
+    la table suspend les extraits, retours_spp.json (aucun extrait pour la fiche, cible gardée pour la revue)."""
+    err, par = [], {r["id"]: r for r in ix}
+    k = "d:" + " ".join(GFE["spp"].split()).casefold()
+    if ret is not None and any(t["spp"] == GFE["spp"] and t.get("extraits_suspendus") for t in table):
+        if GFE["id"] in ret.get("fiches", {}) or k in ret.get("cibles", {}): err.append("extraits suspendus, mais la fiche a des extraits dans retours_spp.json")
+        if k not in ret.get("cibles_affichees", []) or k not in ret.get("cibles_suspendues", []): err.append("cible suspendue absente de cibles_affichees ou de cibles_suspendues")
+    lignes = [t for t in table if t["spp"] == GFE["spp"]]
+    if [t["id"] for t in lignes] != [GFE["id"]]: err.append(f"table : {[t['id'] for t in lignes]} au lieu de [{GFE['id']}]")
+    if any(t["id"] in GFE["exclues"] for t in table): err.append("table : e-Soleau ou e-procédures rattachée")
+    v = spp.get(" ".join(GFE["spp"].split()).casefold())
+    r = par.get(GFE["id"])
+    if not v: err.append("démarche nommée absente de qualite.json")
+    elif not r or r.get("spp") != [v["n"], v["neg"], v["motifs"], ""]: err.append(f"{GFE['id']} : spp {r and r.get('spp')} au lieu de {[v['n'], v['neg'], v['motifs'], '']}")
+    err += [f"{i} porte spp" for i in GFE["exclues"] if (par.get(i) or {}).get("spp")]
+    return err
+
+
+def guichet_formalites(ix):
+    import copy
+    table = json.loads((D / "spp_rattachement.json").read_text(encoding="utf-8"))["rattachements"]
+    spp = json.loads((D / "qualite.json").read_text(encoding="utf-8"))["spp"]["demarche"]
+    ret = json.loads((D / "retours_spp.json").read_text(encoding="utf-8"))
+    err = controles_gfe(ix, table, spp, ret)
+    r = next((x for x in ix if x["id"] == GFE["id"]), {})
+    verifie(f"GF1 Guichet des formalités des entreprises : {GFE['id']} porte la vigilance de « {GFE['spp'][:26]}… » ({(r.get('spp') or ['?'])[0]} retours), seule ; "
+            f"e-Soleau et Portail e-procédures sans vigilance ; extraits suspendus jusqu'à la revue de l'éditeur (aucun dans retours_spp.json)", not err, " ; ".join(err))
+    def faux(f, table=table):
+        q, t, rt = [dict(x) for x in ix], copy.deepcopy(table), copy.deepcopy(ret); f(q, t, rt) if f.__code__.co_argcount == 3 else f(q, t); return bool(controles_gfe(q, t, spp, rt))
+    un = lambda q, i: next(x for x in q if x["id"] == i)
+    vu = {"spp retiré": faux(lambda q, t: un(q, GFE["id"]).pop("spp")),
+          "e-Soleau avec spp": faux(lambda q, t: un(q, "SP-R60526").__setitem__("spp", un(q, GFE["id"])["spp"])),
+          "e-procédures rattachée": faux(lambda q, t: t.append({"spp": GFE["spp"], "id": "SP-R71475", "titre": "Portail e-procédures", "raison": "x"})),
+          "rattachement retiré de la table": faux(lambda q, t: t.__setitem__(slice(None), [x for x in t if x["id"] != GFE["id"]])),
+          "chiffres faux": faux(lambda q, t: un(q, GFE["id"]).__setitem__("spp", [1, 1, [], ""])),
+          "extrait sous une cible suspendue": faux(lambda q, t, rt: rt["fiches"].__setitem__(GFE["id"], "d:" + GFE["spp"].casefold())),
+          "cible suspendue retirée de la revue": faux(lambda q, t, rt: rt.__setitem__("cibles_affichees", [c for c in rt["cibles_affichees"] if "formalités des entreprises" not in c]))}
+    verifie(f"GF2 cas faux du rattachement vus : {', '.join(k for k, v in vu.items() if v)}", all(vu.values()), ", ".join(k for k, v in vu.items() if not v))
 
 
 def points_numeriques():

@@ -324,6 +324,9 @@ if qual:
     f_ret=os.path.join(os.path.dirname(OUT),'retours_spp.json'); f_rev=os.path.join(os.path.dirname(OUT),'retours_spp_revue.json')
     cands=sorted(glob.glob(os.path.join(UP,'qualite_spp','*','candidats_spp.json')))
     affiche=lambda i: par_id[i]['spp'][0]>=20 and par_id[i]['spp'][2]
+    # Cibles dont l'éditeur a suspendu les extraits (spp_rattachement.json, « extraits_suspendus ») : la vigilance s'affiche en
+    # chiffres seulement ; la cible reste dans « cibles_affichees » pour que revue_spp.py propose ses candidats à la revue.
+    susp={'d:'+' '.join(t['spp'].replace('’',"'").split()).casefold() for t in json.load(open(os.path.join(os.path.dirname(OUT),'spp_rattachement.json')))['rattachements'] if t.get('extraits_suspendus')}
     if cands:
         C=json.load(open(cands[-1],encoding='utf-8')); V=(json.load(open(f_rev,encoding='utf-8')) if os.path.exists(f_rev) else {}).get('verdicts',{})
         fiches={i:k for i,k in sorted(cible.items()) if k in C['cibles'] and affiche(i)}
@@ -347,14 +350,15 @@ if qual:
             n_ab.update(x['v'] for x in ex); n_ab[f'{len(ex)} extrait(s)']+=1
             ret['cibles'][k]={'portee':c['portee'],'reservoir':[x['empreinte'] for x in R],'extraits':ex}
         ret['cibles_affichees']=sorted(set(fiches.values()))   # toutes les cibles d'une vigilance affichée, même sans extrait revu
-        ret['cibles']={k:v for k,v in ret['cibles'].items() if v['extraits']}
+        ret['cibles']={k:v for k,v in ret['cibles'].items() if v['extraits'] and k not in susp}
         ret['fiches']={i:k for i,k in fiches.items() if k in ret['cibles']}
+        if susp: ret['cibles_suspendues']=sorted(susp & set(fiches.values()))
         open(f_ret,'w',encoding='utf-8').write(json.dumps(ret,ensure_ascii=False,indent=0)+'\n')
         print(f"extraits Services Publics + ({os.path.relpath(cands[-1],UP)}) : {len(ret['cibles'])} cibles avec extraits sur {len(set(fiches.values()))} affichées, "
               f"{len(ret['fiches'])} fiches ; {dict(n_ab)} ; {len(a_revoir)} candidats à revoir (revue_spp.py lots){' : ils ne s’affichent pas tant qu’ils ne sont pas revus' if a_revoir else ''}")
     elif os.path.exists(f_ret):
         ret=json.load(open(f_ret,encoding='utf-8'))
-        ret['fiches']={i:k for i,k in sorted(cible.items()) if k in ret['cibles'] and affiche(i)}
+        ret['fiches']={i:k for i,k in sorted(cible.items()) if k in ret['cibles'] and affiche(i) and k not in susp}
         ret['cibles']={k:v for k,v in ret['cibles'].items() if k in set(ret['fiches'].values())}
         open(f_ret,'w',encoding='utf-8').write(json.dumps(ret,ensure_ascii=False,indent=0)+'\n')
         print(f"extraits Services Publics + : pas de candidats dans {UP}/qualite_spp/ ; choix publié gardé ({len(ret['cibles'])} cibles)")

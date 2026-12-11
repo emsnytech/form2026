@@ -1,5 +1,5 @@
 {
- "objet": "Rattachements validés par l'éditeur le 25/11/2026 : démarche nommée de Services Publics + (« Démarches modérées ») → fiche de l'index. Repris des propositions « sûres » de spp_rattachement_propositions.json (qualite.py --proposer-spp) ; lus par build_index.py. Table éditoriale : à modifier à la main seulement après relecture.",
+ "objet": "Rattachements validés par l'éditeur le 25/11/2026 : démarche nommée de Services Publics + (« Démarches modérées ») → fiche de l'index. Repris des propositions « sûres » de spp_rattachement_propositions.json (qualite.py --proposer-spp) ; lus par build_index.py. Table éditoriale : à modifier à la main seulement après relecture. « extraits_suspendus » (raison) : la vigilance s'affiche, sans aucun extrait de retours, jusqu'à ce que l'éditeur retire le champ après sa revue.",
  "rattachements": [
   {
    "spp": "Inscription en ligne à l'examen du permis de conduire",
@@ -36,6 +36,13 @@
    "id": "SP-R1448",
    "titre": "Demande d'allocation de soutien familial (ASF)",
    "raison": "nom quasi identique (0.925), un seul candidat"
+  },
+  {
+   "spp": "Formalités des entreprises (création, modification, cessation)",
+   "id": "SP-R61572",
+   "titre": "Guichet des formalités des entreprises",
+   "raison": "nom Services Publics+ quasi identique au titre de la fiche (« Formalités des entreprises » et « Guichet des formalités des entreprises ») ; décision éditoriale du 11 décembre 2026, malgré l'adresse de portail commun (procedures.inpi.fr) ; ni SP-R60526 (e-Soleau) ni SP-R71475 (Portail e-procédures)",
+   "extraits_suspendus": "aucun extrait sous la vigilance avant la revue A, B ou C de l'éditeur (décision du 11 décembre 2026) ; retirer ce champ pour lever la suspension"
   }
  ]
 }
