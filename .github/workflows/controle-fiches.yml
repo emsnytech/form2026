@@ -80,6 +80,8 @@ jobs:
         run: python3 scripts/assistant/test_carte_departements.py
       - name: "Lieu et code postal : code postal à plusieurs communes dans la pastille, lieu de la nouvelle phrase, « Nouvelle recherche », cinq questions enchaînées = cinq pages neuves, artefact sans API Géo, cas faux sur la page d'avant la correction (Playwright)"
         run: python3 -u scripts/assistant/test_lieu.py
+      - name: "Réponses préparées : accroche puis liste, références inchangées, largeur de lecture, cas faux sur les textes d'avant (Playwright)"
+        run: python3 -u scripts/assistant/test_reponses_preparees.py
 
   regimes:
     # Job à part (le job « carte » a une limite de 10 minutes) ; ubuntu-24.04 pour la même raison que « carte ».

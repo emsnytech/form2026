@@ -298,6 +298,24 @@ details.desc .desc-txt{white-space:pre-line;color:var(--ink)}p.desc{font-size:15
   .besoins li>.b-btn,.besoins .b-liens{margin-left:38px}.besoins .b-liens{align-items:flex-start}
 }
 @media (max-width:720px){#ff.ff-bas{flex-wrap:nowrap}#ff.ff-bas .perso{display:none}#ff.ff-bas .btn{width:auto;min-height:48px;padding:0 16px}#ff.ff-bas input{min-height:48px}}
+/* Échelle d'espacement (13 décembre 2026) : --esp-1 à --esp-4. Ce qui appartient au champ lui reste collé (--esp-1) ;
+   le bloc des trois rangées de commandes s'en détache (--esp-3), ses rangées sont à --esp-1 l'une de l'autre ; les sections
+   de l'accueil s'en détachent plus encore (--esp-4). Les marges des enfants de #f sont remises à zéro : seules ces règles
+   font l'espace. Réponse : un même --esp-3 entre ses blocs, sans compter les blocs vides ; la mention « Réponse préparée »
+   reste à --esp-1 de son texte. Lecture : le texte de la réponse en 29em au plus (environ 65 signes par ligne ; 89 avant, en 712 px). */
+:root{--esp-1:8px;--esp-2:16px;--esp-3:24px;--esp-4:40px}
+.question{gap:var(--esp-3)}
+.ask{display:flex;flex-direction:column}
+.ask>*{margin-top:0;margin-bottom:0}
+.ask>.q-aide{margin-bottom:var(--esp-1)}
+.ask>.perso,.ask>.avis-ia,.ask>#ligne-simple{margin-top:var(--esp-1)}
+.ask>#filtres{margin-top:var(--esp-3)}
+.ask>.promesse,.ask>.status,.ask>#exemples{margin-top:var(--esp-1)}
+.colonnes{margin-top:var(--esp-4)}
+#vue-reponse{gap:var(--esp-3)}
+#vue-reponse>div:empty{display:none}
+.texte-ia .prep{margin:0 0 var(--esp-1)}
+.texte-ia{max-width:29em}
 dialog{max-width:36rem;width:calc(100% - 32px);border:1px solid var(--line2);border-radius:14px;padding:20px 22px;background:var(--fond);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog h2{font-size:20px;margin:0 0 8px;font-weight:600}
@@ -2729,7 +2747,8 @@ RÈGLES
 - Quand une information manquante changerait vraiment la réponse (département, statut : particulier, entreprise, association ou collectivité, nature exacte du projet, montant), termine par UNE seule question courte. Mets alors sur la toute dernière ligne 2 à 4 réponses possibles, au format exact : « Choix : réponse 1 | réponse 2 | réponse 3 ». Pas de question si la réponse est déjà claire.
 - Quand tu énumères des démarches, des départements ou des organismes : une phrase d'introduction qui nomme la démarche une seule fois, puis une ligne par élément commençant par « - », qui ne contient que le nom de l'élément portant sa référence, au format [[DN-12345|Calvados]] (le nom après la barre). Ne répète pas le titre de la démarche sur chaque ligne. Départements par ordre alphabétique.
 - Département et commune : si la démarche relève de la préfecture ou du département, ne demande pas la commune ; si le département est déjà connu, ne demande rien. Pour demander le département, « Choix : » ne propose que des départements de ta liste et « Un autre département », ou bien « Votre département » seul.
-- Réponds en français simple, en vouvoyant, en 2 à 5 puces courtes (lignes commençant par « - »), une à deux lignes chacune, dans l'ordre de l'action : où commencer (en ligne, et sur quel site), sinon à quel guichet ; puis ce qu'il faut savoir (pièces, délais constatés quand le lien existe). Ni titre, ni introduction, ni conclusion.
+- Réponds en français simple, en vouvoyant, dans l'ordre de l'action : où commencer (en ligne, et sur quel site), sinon à quel guichet ; puis ce qu'il faut savoir (pièces, délais constatés quand le lien existe). Ni titre ni conclusion.
+- Forme : quand la réponse comporte plusieurs choses à faire, ou plusieurs voies possibles, écris une phrase d'accroche qui dit l'essentiel, puis une ligne par action commençant par « - », verbe en tête, une seule action par ligne, 4 lignes au plus. Quand il n'y a qu'une chose à faire, réponds en une ou deux phrases, sans liste. La question finale et la ligne « Choix : … » viennent après la liste, chacune sur sa propre ligne, sans « - ». Si la consigne « PLUSIEURS BESOINS » s'ajoute à celle-ci, c'est elle qui s'applique : deux phrases au plus, sans liste.
 - Les liens sont dans les phrases : une démarche par sa référence [[…]] ; le lien des délais constatés au format [délais constatés](adresse donnée par « details »). Aucune autre adresse.
 - Si « details » donne « rien_a_faire », la page affiche cette phrase en tête de ta réponse : ne la répète pas et ne la reformule pas.
 
