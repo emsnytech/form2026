@@ -298,6 +298,23 @@ details.desc .desc-txt{white-space:pre-line;color:var(--ink)}p.desc{font-size:15
   .besoins li>.b-btn,.besoins .b-liens{margin-left:38px}.besoins .b-liens{align-items:flex-start}
 }
 @media (max-width:720px){#ff.ff-bas{flex-wrap:nowrap}#ff.ff-bas .perso{display:none}#ff.ff-bas .btn{width:auto;min-height:48px;padding:0 16px}#ff.ff-bas input{min-height:48px}}
+/* Échelle d'espacement (13 décembre 2026) : --esp-1 à --esp-4. Ce qui appartient au champ lui reste collé (--esp-1) ;
+   le bloc des trois rangées de commandes s'en détache (--esp-3), ses rangées sont à --esp-1 l'une de l'autre ; les sections
+   de l'accueil s'en détachent plus encore (--esp-4). Les marges des enfants de #f sont remises à zéro : seules ces règles
+   font l'espace. Réponse : un même --esp-3 entre ses blocs, sans compter les blocs vides ; la mention « Réponse préparée »
+   reste à --esp-1 de son texte. */
+:root{--esp-1:8px;--esp-2:16px;--esp-3:24px;--esp-4:40px}
+.question{gap:var(--esp-3)}
+.ask{display:flex;flex-direction:column}
+.ask>*{margin-top:0;margin-bottom:0}
+.ask>.q-aide{margin-bottom:var(--esp-1)}
+.ask>.perso,.ask>.avis-ia,.ask>#ligne-simple{margin-top:var(--esp-1)}
+.ask>#filtres{margin-top:var(--esp-3)}
+.ask>.promesse,.ask>.status,.ask>#exemples{margin-top:var(--esp-1)}
+.colonnes{margin-top:var(--esp-4)}
+#vue-reponse{gap:var(--esp-3)}
+#vue-reponse>div:empty{display:none}
+.texte-ia .prep{margin:0 0 var(--esp-1)}
 dialog{max-width:36rem;width:calc(100% - 32px);border:1px solid var(--line2);border-radius:14px;padding:20px 22px;background:var(--fond);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog h2{font-size:20px;margin:0 0 8px;font-weight:600}
