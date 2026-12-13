@@ -302,7 +302,7 @@ details.desc .desc-txt{white-space:pre-line;color:var(--ink)}p.desc{font-size:15
    le bloc des trois rangées de commandes s'en détache (--esp-3), ses rangées sont à --esp-1 l'une de l'autre ; les sections
    de l'accueil s'en détachent plus encore (--esp-4). Les marges des enfants de #f sont remises à zéro : seules ces règles
    font l'espace. Réponse : un même --esp-3 entre ses blocs, sans compter les blocs vides ; la mention « Réponse préparée »
-   reste à --esp-1 de son texte. */
+   reste à --esp-1 de son texte. Lecture : le texte de la réponse en 29em au plus (environ 65 signes par ligne ; 89 avant, en 712 px). */
 :root{--esp-1:8px;--esp-2:16px;--esp-3:24px;--esp-4:40px}
 .question{gap:var(--esp-3)}
 .ask{display:flex;flex-direction:column}
@@ -315,6 +315,7 @@ details.desc .desc-txt{white-space:pre-line;color:var(--ink)}p.desc{font-size:15
 #vue-reponse{gap:var(--esp-3)}
 #vue-reponse>div:empty{display:none}
 .texte-ia .prep{margin:0 0 var(--esp-1)}
+.texte-ia{max-width:29em}
 dialog{max-width:36rem;width:calc(100% - 32px);border:1px solid var(--line2);border-radius:14px;padding:20px 22px;background:var(--fond);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog h2{font-size:20px;margin:0 0 8px;font-weight:600}
