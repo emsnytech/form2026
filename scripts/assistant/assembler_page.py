@@ -59,13 +59,11 @@ FICHIERS_IA = ["index.json", "index_meta.json", "exemples.json", "plus_demandees
 # PR E2 : la table de voisinage et les fichiers par département (France services, lieux d'accompagnement, _sans_dep.json) ;
 # les fichiers complets restent (repli de « Où aller »).
 
-CSS_DIALOGUE = """dialog{max-width:36rem;width:calc(100% - 32px);border:1px solid var(--line2);border-radius:14px;padding:20px 22px;background:var(--fond);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
+CSS_DIALOGUE = """dialog{max-width:36rem;width:calc(100% - 32px);border:1px solid var(--line2);border-radius:14px;padding:20px 22px;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:color-mix(in srgb,var(--ink) 45%,transparent)}
 dialog h2{font-size:20px;margin:0 0 8px;font-weight:600}
 dialog ul{margin:6px 0 0 1.1rem;padding:0;font-size:15px}dialog li{margin:4px 0}
 .dlg-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.dlg-actions a.btn-lien{color:#fff}
-.ghost{min-height:48px;padding:0 20px;font-size:16px;border:1px solid var(--line2);border-radius:10px;background:var(--fond);color:var(--ink)}
 """
 DIALOGUE = """<dialog id="dlg-ia" aria-labelledby="dlg-ia-t">
   <h2 id="dlg-ia-t">Avant d'ouvrir la version avec assistant</h2>
@@ -77,8 +75,8 @@ DIALOGUE = """<dialog id="dlg-ia" aria-labelledby="dlg-ia-t">
     <li>Le nombre de questions libres est limité par visite. La recherche simple et les exemples préparés restent disponibles sans IA, ici comme là-bas.</li>
   </ul>
   <div class="dlg-actions">
-    <a class="btn-lien" id="ia-go" href="#" autofocus target="_blank" rel="noopener">J'ai compris, ouvrir l'assistant</a>
-    <button type="button" class="ghost" id="ia-annuler">Annuler</button>
+    <a class="bouton" id="ia-go" href="#" autofocus target="_blank" rel="noopener">J'ai compris, ouvrir l'assistant</a>
+    <button type="button" class="bouton secondaire" id="ia-annuler">Annuler</button>
   </div>
 </dialog>
 """
@@ -102,15 +100,27 @@ COMMUNES = [
 ]
 # Page FORM : chemins des données et des pages du site, lien vers la version avec assistant et fenêtre de ses conditions.
 ADAPTATIONS = COMMUNES + [
-    # Style commun du site (boutons) : servi par le site, absent de la version avec assistant, qui n'a pas de bouton vers elle-même.
+    # Feuille de fondations du site (commun.css) : liée ici ; injectée dans la version avec assistant (ADAPTATIONS_IA).
     (r"\n<style>", lambda m: '\n<link rel="stylesheet" href="commun.css">\n<style>'),
     (r"\n</style>", lambda m: "\n" + CSS_DIALOGUE.rstrip("\n") + "\n</style>"),
     (r"\n</main>\n", lambda m: "\n</main>\n" + DIALOGUE),
     (r"<script>/\*MOTEUR\*/</script>", lambda m: CONFIG_FORM + f"<script>{DEBUT}\n{FIN}</script>"),
     (r"(\n)(</script>\n<script>/\*ou_aller)", lambda m: m[1] + JS_AVIS + m[2]),
 ]
+# Feuille de fondations (charte, police, focus, bouton unique) : une seule source, commun.css. La page FORM la lie (ADAPTATIONS) ;
+# la version avec assistant, publiée seule sur claude.ai, ne peut lire aucun fichier du site : elle la porte dans un <style>,
+# juste avant le <style> du gabarit, à la même place que le lien de la page FORM (même ordre de cascade).
+COMMUN = RACINE / "commun.css"
+STYLE_COMMUN_DEBUT, STYLE_COMMUN_FIN = "<style>/*commun.css:début*/", "/*commun.css:fin*/</style>"
+
+
+def style_commun():
+    return STYLE_COMMUN_DEBUT + "\n" + COMMUN.read_text(encoding="utf-8").rstrip("\n") + "\n" + STYLE_COMMUN_FIN
+
+
 # Version avec assistant (artefact claude.ai) : données servies à côté de la page, pages FORM par leur adresse publique.
 ADAPTATIONS_IA = COMMUNES + [
+    (r"\n<style>", lambda m: "\n" + style_commun() + "\n<style>"),
     # Les artefacts claude.ai ne peuvent appeler aucune API extérieure : ni API Géo ni Annuaire (ou_aller.js, FORM_SANS_API).
     (r"<script>/\*MOTEUR\*/</script>", lambda m: f"<script>window.FORM_SANS_API = true;</script>\n<script>{DEBUT}\n{FIN}</script>"),
 ]

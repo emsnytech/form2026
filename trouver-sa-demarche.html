@@ -10,14 +10,14 @@
 <script type="application/json" id="nom-repertoire">{"titre": "Où faire sa démarche ?", "sous_titre": "Le répertoire des démarches administratives en ligne et des guichets où les faire.", "nom_court": "Où faire sa démarche — FORM 2026"}</script>
 <link rel="stylesheet" href="commun.css">
 <style>
-:root{--accent:#0B5D52;--accent-fonce:#08463E;--ink:#1A1A1A;--muted:#555A60;--line:#E5E5E5;--line2:#D4D4D8;--fond:#FFFFFF;--doux:#F4F4F5;
-  --urgent-fond:#FDF0E7;--urgent:#8A3B12;--saison-fond:#EAF1F8;--saison:#1F4D7A;--focus:#0B5D52}
+/* Palette, échelles, police, anneau de focus et bouton unique (.bouton) : commun.css, la charte FORM 2026 du 13 décembre 2026.
+   La page FORM la lie, la version avec assistant la porte dans un <style> (assembler_page.py). Aucune couleur en dur hors de
+   la charte, aucun bouton redéfini ici (scripts/assistant/test_charte.py). Fond de page : paper ; champs et cartes : surface. */
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{background:var(--fond)}
-body{margin:0;background:var(--fond);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--police)}
 a{color:var(--accent)}a:hover{color:var(--accent-fonce)}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 button{font:inherit;cursor:pointer}
 .l{max-width:1120px;margin:0 auto;padding:0 24px}
@@ -38,15 +38,13 @@ h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.15;font-weight:600;lett
 .q-label{font-size:17px;font-weight:500}
 .q-aide{margin:0;font-size:15px;color:var(--muted)}
 .saisie{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
-#q{flex:1 1 420px;min-width:0;min-height:80px;padding:14px 18px;font:inherit;font-size:17px;line-height:1.4;border:2px solid var(--ink);border-radius:10px;background:var(--fond);color:var(--ink);resize:vertical}
-.btn{min-height:56px;padding:0 28px;font-size:17px;font-weight:600;color:#fff;background:var(--accent);border:0;border-radius:10px}
-.btn:hover{background:var(--accent-fonce)}.btn:disabled{opacity:.55;cursor:default}
+#q{flex:1 1 420px;min-width:0;min-height:80px;padding:14px 18px;font:inherit;font-size:17px;line-height:1.4;border:2px solid var(--ink);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
 .lien{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;font-size:15px;min-height:44px}
 .perso,.avis-ia{margin:0;font-size:14px;color:var(--muted)}
 .filtres summary{font-size:15px;font-weight:500;color:var(--accent);display:list-item;padding:10px 0;cursor:pointer}
 .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:6px}
 label.sel{font-size:15px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-select{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:var(--fond);color:var(--ink);max-width:16rem}
+select{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--muted);background:var(--surface);color:var(--ink);max-width:16rem}
 .ligne-stats{margin:0;font-size:14px;color:var(--muted)}
 .avant{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:15px}
 .avant summary{cursor:pointer;color:var(--accent);font-weight:500;min-height:44px;display:list-item;padding:10px 0}
@@ -56,7 +54,7 @@ select{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:
 /* Symboles (Moteur.symboles) : « comment faire » en gris ; après un filet, l'accessibilité (couleur et texte, jamais la
    couleur seule) et la vigilance (orange, jamais rouge). Icônes Tabler (MIT), sprite #icones. Contrastes sur fond blanc :
    gris 6,9:1, vert 6,6:1, orange 5,6:1, rouge 6,5:1 (icônes 3:1 et textes 4,5:1 au moins). */
-:root{--sym:#555A60;--acc-tc:#1B6B36;--acc-pc:#A14A06;--acc-nc:#B42318;--vig:#A14A06}
+:root{--sym:var(--muted);--acc-tc:#1B6B36;--acc-pc:#A14A06;--acc-nc:#B42318;--vig:#A14A06}
 .ligne-symb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 .ico{width:20px;height:20px;flex:none}
 .ligne-symb .u{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
@@ -70,7 +68,7 @@ a.mode.cerfa{color:var(--accent);text-decoration:underline;text-underline-offset
 .filet{display:inline-block;width:1px;height:20px;background:var(--line2);margin:0 2px}
 .acc{font-weight:500}.acc-tc{color:var(--acc-tc)}.acc-pc{color:var(--acc-pc)}.acc-nc{color:var(--acc-nc)}
 .vig{color:var(--vig);font-weight:500}
-.symb-q{flex:none;width:28px;height:28px;margin:-2px 0;border:1px solid var(--line2);border-radius:50%;background:var(--fond);color:var(--muted);font-size:14px;font-weight:600;line-height:1;padding:0;position:relative}
+.symb-q{flex:none;width:28px;height:28px;margin:-2px 0;border:1px solid var(--muted);border-radius:50%;background:var(--surface);color:var(--muted);font-size:14px;font-weight:600;line-height:1;padding:0;position:relative}
 .symb-q::after{content:"";position:absolute;inset:-8px}
 .symb-q[aria-expanded="true"]{background:var(--doux);color:var(--ink)}
 .symb-det{margin:0;padding:8px 12px;border-left:3px solid var(--line2);font-size:14px;color:var(--ink)}
@@ -96,14 +94,13 @@ a.mode.cerfa{color:var(--accent);text-decoration:underline;text-underline-offset
 .promesse{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.promesse .ligne-stats{flex:1 1 22rem}.ligne-ia{margin:0}
 /* Boutons : style commun du site (commun.css), dans la couleur du répertoire. */
 body{--bouton-fond:var(--accent);--bouton-fond-survol:var(--accent-fonce);--bouton-contour:var(--accent)}
-.ligne-ia .bouton{font-size:15px}
 .sous-titre{margin:0;font-size:15px;color:var(--muted)}
 /* Parcourir le répertoire par département */
 .parcourir-lien{margin:40px 0 0;font-size:16px}.parcourir-lien a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 #parcourir{max-width:860px;padding-top:40px;display:flex;flex-direction:column;gap:14px}
 #parcourir h1{font-size:clamp(26px,4vw,34px)}
 .p-total{margin:0;font-size:16px}.p-total:empty{display:none}
-#p-filtre{font:inherit;font-size:15px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);width:18rem;max-width:100%}
+#p-filtre{font:inherit;font-size:15px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--muted);background:var(--surface);color:var(--ink);width:18rem;max-width:100%}
 .p-groupe{border-top:1px solid var(--line)}.p-groupe:last-child{border-bottom:1px solid var(--line)}
 .p-groupe>summary{display:list-item;cursor:pointer;padding:10px 0;min-height:44px;font-size:16px;font-weight:500}
 .p-groupe ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -117,10 +114,10 @@ body{--bouton-fond:var(--accent);--bouton-fond-survol:var(--accent-fonce);--bout
 .p-min legend{font-size:14px;font-weight:600;color:var(--muted);padding:0;margin:6px 0}
 .p-min-cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 16px}
 .p-min label,.p-mesure label{display:flex;gap:8px;align-items:center;min-height:40px;font-size:15px;cursor:pointer}
-.p-min input,.p-mesure input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent,#0B5D52)}
+.p-min input,.p-mesure input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
 .p-mesure{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;border:0;margin:0;padding:0;min-width:0}
 .p-mesure legend{float:left;margin-right:10px;font-size:15px;color:var(--muted);padding:0}
-#p-zone{font:inherit;font-size:15px;min-height:44px;padding:0 8px;border-radius:8px;border:1px solid var(--line2);background:var(--fond);color:var(--ink)}
+#p-zone{font:inherit;font-size:15px;min-height:44px;padding:0 8px;border-radius:8px;border:1px solid var(--muted);background:var(--surface);color:var(--ink)}
 .p-pastille{display:inline-block;margin-left:6px;padding:1px 8px;border:1px solid var(--line2);border-radius:999px;font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap}
 .p-adr{margin:0 0 8px;font-size:14px;color:var(--muted)}
 .p-lieu{margin:10px 0 6px;font-size:14px;font-weight:600;color:var(--muted)}
@@ -131,14 +128,14 @@ body{--bouton-fond:var(--accent);--bouton-fond-survol:var(--accent-fonce);--bout
 .p-note{margin:0 0 10px;font-size:14px;color:var(--muted)}
 .p-france h2,.p-carte-t{margin:8px 0 4px;font-size:18px;font-weight:600}
 .p-france svg{width:100%;max-width:640px;height:auto;display:block}
-.p-france a path,.p-france a rect,.p-legende-fr rect{stroke:#fff;stroke-width:.6}
-.p-france .n0 path,.p-france .n0 rect,.p-legende-fr .n0 rect{fill:url(#p-hachures);stroke:#555A60;stroke-width:.5}
-.p-france .n1 path,.p-france .n1 rect,.p-legende-fr .n1 rect{fill:#5E9E91}.p-france .n2 path,.p-france .n2 rect,.p-legende-fr .n2 rect{fill:#3F8A7B}
-.p-france .n3 path,.p-france .n3 rect,.p-legende-fr .n3 rect{fill:#1F6D5F}.p-france .n4 path,.p-france .n4 rect,.p-legende-fr .n4 rect{fill:#0B4A41}
-.p-france a:hover path,.p-france a:hover rect{fill:#F2B84B}
-.p-france a:focus{outline:none}.p-france a:focus-visible path,.p-france a:focus-visible rect{fill:#F2B84B;stroke:#000;stroke-width:1.6}
+.p-france a path,.p-france a rect,.p-legende-fr rect{stroke:var(--surface);stroke-width:.6}
+.p-france .n0 path,.p-france .n0 rect,.p-legende-fr .n0 rect{fill:url(#p-hachures);stroke:var(--carte-vide);stroke-width:.5}
+.p-france .n1 path,.p-france .n1 rect,.p-legende-fr .n1 rect{fill:var(--carte-n1)}.p-france .n2 path,.p-france .n2 rect,.p-legende-fr .n2 rect{fill:var(--carte-n2)}
+.p-france .n3 path,.p-france .n3 rect,.p-legende-fr .n3 rect{fill:var(--carte-n3)}.p-france .n4 path,.p-france .n4 rect,.p-legende-fr .n4 rect{fill:var(--carte-n4)}
+.p-france a:hover path,.p-france a:hover rect{fill:var(--carte-survol)}
+.p-france a:focus{outline:none}.p-france a:focus-visible path,.p-france a:focus-visible rect{fill:var(--carte-survol);stroke:#000;stroke-width:1.6}
 .p-france .cadre{fill:none;stroke:var(--line2)}.p-france text{font-size:9px;fill:var(--muted)}.p-france a text{fill:var(--ink);pointer-events:none}
-.p-france .n3 text,.p-france .n4 text{fill:#fff}.p-france a:hover text,.p-france a:focus-visible text{fill:var(--ink)}
+.p-france .n3 text,.p-france .n4 text{fill:var(--surface)}.p-france a:hover text,.p-france a:focus-visible text{fill:var(--ink)}
 .p-legende-fr svg{display:inline-block;width:22px;height:14px}
 .p-carte{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start}
 #p-map{height:460px;border:1px solid var(--line2);border-radius:10px}
@@ -147,14 +144,14 @@ body{--bouton-fond:var(--accent);--bouton-fond-survol:var(--accent-fonce);--bout
 #p-panneau ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 #p-panneau .adr{display:block;font-size:13.5px;color:var(--muted)}
 .p-carte-pied{grid-column:1/-1;font-size:13px;color:var(--muted);margin:0}
-.mq svg{display:block;overflow:visible}.mq:focus{outline:none}.mq:focus-visible{outline:3px solid #000;outline-offset:2px;border-radius:4px}
+.mq svg{display:block;overflow:visible}.mq:focus{outline:none}.mq:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px;border-radius:var(--radius-xs)}
 .mq.actif svg *{stroke:#000;stroke-width:3}
 .legende .forme{display:inline-flex;width:18px;height:18px;align-items:center;justify-content:center}
 @media (max-width:760px){.p-carte{grid-template-columns:1fr}#p-map{height:340px}#p-panneau{max-height:none}}
 .status{font-size:14px;color:var(--muted)}.status:empty{display:none}
 .exemples summary{font-size:14px;color:var(--muted);cursor:pointer;display:list-item;padding:10px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 14px;font-size:14px;border:1px solid var(--line2);border-radius:999px;background:var(--fond);color:var(--ink)}
+.chip{min-height:44px;padding:0 14px;font-size:14px;border:1px solid var(--muted);border-radius:999px;background:var(--surface);color:var(--ink)}
 .colonnes{margin-top:64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
 .colonnes h2{margin:0 0 8px;font-size:20px;font-weight:600}
 .sur-titre{margin:14px 0 2px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
@@ -174,9 +171,9 @@ body{--bouton-fond:var(--accent);--bouton-fond-survol:var(--accent-fonce);--bout
 .extrait{margin:0;font-size:16px;color:var(--muted)}
 .choix{display:flex;flex-direction:column;gap:10px}.choix p{margin:0;font-size:15px;font-weight:500}
 .choix .boutons{display:flex;gap:8px;flex-wrap:wrap}
-.choix button{min-height:44px;padding:0 18px;font-size:15px;border:1px solid var(--ink);border-radius:999px;background:var(--fond);color:var(--ink)}
+.choix button{min-height:44px;padding:0 18px;font-size:15px;border:1px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink)}
 .choix button:disabled{opacity:.5}
-.carte{border:1px solid var(--line2);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.carte{border:1px solid var(--line2);border-radius:12px;background:var(--surface);padding:20px 22px;display:flex;flex-direction:column;gap:10px}
 .carte h2,.comprendre h2{margin:0;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .carte .titre{margin:0;font-size:20px;font-weight:600;line-height:1.35}
 .carte .titre.p{font-size:18px}
@@ -186,14 +183,12 @@ body{--bouton-fond:var(--accent);--bouton-fond-survol:var(--accent-fonce);--bout
 .carte .jumelles{margin:8px 0 0;font-size:15px}.carte .jumelles select{margin-left:4px}
 .papier{margin:6px 0 0;font-size:15px}.papier .remarque{display:block;color:var(--muted);font-size:14px}
 .carte .liens{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:15px}
-.btn-lien{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;font-size:17px;font-weight:600;color:#fff;background:var(--accent);border-radius:10px;text-decoration:none;align-self:flex-start}
-.btn-lien:hover{color:#fff;background:var(--accent-fonce)}
+.carte .bouton{align-self:flex-start}
 .besoins{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .besoins li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.besoins li:first-child{border-top:0}
 .besoins .ico{width:26px;height:26px;flex:none;color:var(--sym)}
 .besoins .b-txt{flex:1;display:flex;flex-direction:column;line-height:1.35}.besoins .b-act{font-size:15px;color:var(--muted)}
-.besoins .b-btn{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-size:15px;font-weight:600;color:#fff;background:var(--accent);border-radius:8px;text-decoration:none}
-.besoins .b-btn:hover{color:#fff;background:var(--accent-fonce)}
+.besoins .bouton{flex:none}
 .besoins .b-liens{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}.besoins .b-liens .lien-cx{font-size:14px}
 .ensuite{margin:0;font-size:15px}.ensuite .lien-cx{margin-left:12px}
 .boutons-cx{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:0}.lien-cx{font-size:15px;color:var(--muted)}
@@ -203,10 +198,9 @@ details.pli>summary{font-size:16px;font-weight:500;display:list-item;padding:10p
 .pistes{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
 .pistes li{display:flex;flex-direction:column;gap:2px}.pistes .meta{font-size:14px;color:var(--muted)}
 .pistes details{font-size:14px}.pistes details ul{margin:4px 0 0 1.1em;padding:0}
-.cherche{margin-top:8px;display:flex;flex-direction:column;gap:8px;font-size:15px;color:#3F4349}
+.cherche{margin-top:8px;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--muted)}
 #ff{display:flex;gap:8px;flex-wrap:wrap}
 #fq{flex:1 1 360px;min-width:0;min-height:52px;padding:0 16px;font:inherit;font-size:16px;border:2px solid var(--ink);border-radius:10px}
-#ff .btn{min-height:52px;padding:0 22px;font-size:16px}
 /* Réponse de l'assistant : pastille de source, deux questions de suite, « Signaler une erreur » ; champ fixé en bas */
 .rep-suite{display:flex;flex-direction:column;gap:10px}
 .rep-suite .source{display:inline-flex;align-self:flex-start;padding:2px 10px;font-size:13px;color:var(--muted);border:1px solid var(--line2);border-radius:999px}
@@ -215,12 +209,12 @@ details.pli>summary{font-size:16px;font-weight:500;display:list-item;padding:10p
 .autre-mode{margin:0;font-size:15px}.autre-mode .lien{min-height:44px}
 .ext{font-size:.8em;margin-left:2px}
 .bulle .corrige{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
-#ff.ff-bas{position:sticky;bottom:0;z-index:5;background:var(--fond);padding:10px 0 12px;border-top:1px solid var(--line);align-items:center}
+#ff.ff-bas{position:sticky;bottom:0;z-index:5;background:var(--paper);padding:10px 0 12px;border-top:1px solid var(--line);align-items:center}
 #ff.ff-bas{flex-wrap:wrap}#ff.ff-bas input{flex:1 1 0;min-width:0}
 #ff.ff-bas .perso{flex-basis:100%;font-size:13px}
 .vide{color:var(--muted);font-style:italic}
 .autrement{display:flex;flex-direction:column;gap:10px;font-size:17px}.autrement p{margin:0}
-.manque{margin:0;font-size:15px;color:#3F4349}
+.manque{margin:0;font-size:15px;color:var(--muted)}
 .possibles .avert-v{margin:0;font-size:15px;font-weight:600;color:var(--urgent)}
 .possibles > ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .possibles > ul > li{display:flex;flex-direction:column;gap:2px}.possibles > ul > li > a{font-size:17px}
@@ -228,13 +222,13 @@ details.pli>summary{font-size:16px;font-weight:500;display:list-item;padding:10p
 .question-lieu{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:2px solid var(--accent);border-radius:12px;width:100%}
 .question-lieu b{font-size:17px}.question-lieu .row{margin:0}
 /* « Où aller » et pastilles (ou_aller.js) */
-input#cp,input#p-cp,.cp-res{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:var(--fond);color:var(--ink);width:7.5rem}
+input#cp,input#p-cp,.cp-res{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--muted);background:var(--surface);color:var(--ink);width:7.5rem}
 .cp-etat{font-size:15px;font-weight:600;color:var(--accent)}
 
 .pastilles{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:15px}
 .pastilles:empty{display:none}
 .meta{color:var(--muted);font-size:14px}
-.pastille{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:15px;border-radius:999px;background:#E6F0EE;color:var(--accent-fonce);border:1px solid var(--accent)}
+.pastille{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:15px;border-radius:999px;background:var(--pastille-fond);color:var(--accent-fonce);border:1px solid var(--accent)}
 .pastille-fixe{font-weight:600;min-height:36px}
 .lien-changer{background:none;border:0;padding:0 4px;min-height:44px;font:inherit;font-size:15px;color:var(--accent);text-decoration:underline}
 .ou-t{font-weight:600;margin:4px 0 2px}
@@ -247,12 +241,12 @@ input#cp,input#p-cp,.cp-res{font:inherit;font-size:15px;min-height:44px;padding:
   .l{padding:0 16px}
   #vue-accueil{padding:32px 16px 24px}
   .colonnes{grid-template-columns:1fr;gap:32px;margin-top:40px}
-  .btn{width:100%}
+  .saisie .bouton,#ff .bouton{width:100%}
   #vue-reponse{padding:20px 16px 0}
   .bulle{max-width:300px;font-size:15px}
   .texte-ia{font-size:16px}
   .carte{padding:16px}
-  .btn-lien{align-self:stretch;justify-content:center}
+  .carte .bouton{align-self:stretch}
   .boutons-cx{flex-direction:column;align-items:stretch;text-align:center}
 }
 /* Téléphone (moins de 600 px) : une marge de 16 px partout ; en-tête sur une ligne (titre et pastille) ; « Comment ça marche »
@@ -295,9 +289,9 @@ details.desc .desc-txt{white-space:pre-line;color:var(--ink)}p.desc{font-size:15
   #parcourir{padding-left:16px;padding-right:16px}
   /* « Vos démarches » : le bouton passe sous le nom du papier, aligné sur le texte */
   .besoins li{flex-wrap:wrap;row-gap:8px}.besoins .b-txt{flex:1 1 calc(100% - 38px)}
-  .besoins li>.b-btn,.besoins .b-liens{margin-left:38px}.besoins .b-liens{align-items:flex-start}
+  .besoins li>.bouton,.besoins .b-liens{margin-left:38px}.besoins .b-liens{align-items:flex-start}
 }
-@media (max-width:720px){#ff.ff-bas{flex-wrap:nowrap}#ff.ff-bas .perso{display:none}#ff.ff-bas .btn{width:auto;min-height:48px;padding:0 16px}#ff.ff-bas input{min-height:48px}}
+@media (max-width:720px){#ff.ff-bas{flex-wrap:nowrap}#ff.ff-bas .perso{display:none}#ff.ff-bas .bouton{width:auto}#ff.ff-bas input{min-height:48px}}
 /* Échelle d'espacement (13 décembre 2026) : --esp-1 à --esp-4. Ce qui appartient au champ lui reste collé (--esp-1) ;
    le bloc des trois rangées de commandes s'en détache (--esp-3), ses rangées sont à --esp-1 l'une de l'autre ; les sections
    de l'accueil s'en détachent plus encore (--esp-4). Les marges des enfants de #f sont remises à zéro : seules ces règles
@@ -316,13 +310,11 @@ details.desc .desc-txt{white-space:pre-line;color:var(--ink)}p.desc{font-size:15
 #vue-reponse>div:empty{display:none}
 .texte-ia .prep{margin:0 0 var(--esp-1)}
 .texte-ia{max-width:29em}
-dialog{max-width:36rem;width:calc(100% - 32px);border:1px solid var(--line2);border-radius:14px;padding:20px 22px;background:var(--fond);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog{max-width:36rem;width:calc(100% - 32px);border:1px solid var(--line2);border-radius:14px;padding:20px 22px;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:color-mix(in srgb,var(--ink) 45%,transparent)}
 dialog h2{font-size:20px;margin:0 0 8px;font-weight:600}
 dialog ul{margin:6px 0 0 1.1rem;padding:0;font-size:15px}dialog li{margin:4px 0}
 .dlg-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.dlg-actions a.btn-lien{color:#fff}
-.ghost{min-height:48px;padding:0 20px;font-size:16px;border:1px solid var(--line2);border-radius:10px;background:var(--fond);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -348,7 +340,7 @@ dialog ul{margin:6px 0 0 1.1rem;padding:0;font-size:15px}dialog li{margin:4px 0}
       <p class="q-aide" id="q-aide">Décrivez votre situation, avec votre commune.</p>
       <div class="saisie">
         <textarea id="q" rows="2" aria-describedby="q-aide q-perso" placeholder="Ex. : Je n'arrive plus à payer ma facture d'électricité, j'habite à Rezé"></textarea>
-        <button type="submit" class="btn" id="chercher" disabled>Chercher</button>
+        <button type="submit" class="bouton grand" id="chercher" disabled>Chercher</button>
       </div>
       <p class="perso" id="q-perso" hidden>Sans nom, numéro, adresse ni information de santé&nbsp;: une commune suffit.</p>
       <p class="avis-ia" id="avis-ia" hidden>Version de test avec IA · <a class="lien-comment" data-ancre="ia" href="https://emsnytech.github.io/form2026/trouver-sa-demarche-comment.html#ia">En savoir plus</a></p>
@@ -437,7 +429,7 @@ dialog ul{margin:6px 0 0 1.1rem;padding:0;font-size:15px}dialog li{margin:4px 0}
   <form id="ff" class="ff-bas">
     <label for="fq" class="sr-only">Une autre question</label>
     <input id="fq" type="text" placeholder="Une autre question ?" aria-describedby="ff-perso">
-    <button type="submit" class="btn" id="fgo">Envoyer</button>
+    <button type="submit" class="bouton" id="fgo">Envoyer</button>
     <p class="perso" id="ff-perso" hidden>Sans donnée personnelle.</p>
   </form>
 </section>
@@ -452,8 +444,8 @@ dialog ul{margin:6px 0 0 1.1rem;padding:0;font-size:15px}dialog li{margin:4px 0}
     <li>Le nombre de questions libres est limité par visite. La recherche simple et les exemples préparés restent disponibles sans IA, ici comme là-bas.</li>
   </ul>
   <div class="dlg-actions">
-    <a class="btn-lien" id="ia-go" href="#" autofocus target="_blank" rel="noopener">J'ai compris, ouvrir l'assistant</a>
-    <button type="button" class="ghost" id="ia-annuler">Annuler</button>
+    <a class="bouton" id="ia-go" href="#" autofocus target="_blank" rel="noopener">J'ai compris, ouvrir l'assistant</a>
+    <button type="button" class="bouton secondaire" id="ia-annuler">Annuler</button>
   </div>
 </dialog>
 
@@ -2393,7 +2385,7 @@ function carteDemarche(r) {
       h += `<p class="jumelles">${esc(DEPNAME[dep] || dep)} (${esc(dep)}) a aussi sa propre démarche&nbsp;: <a href="${esc(dnUrl(sienne))}" target="_blank" rel="noopener">${esc(sienne.t)}</a> <span class="meta">(${esc(nomOrg(sienne))})</span></p>`;
       ajouterLien(sienne.t, dnUrl(sienne), "Démarche Numérique");
     }
-    h += `<a class="btn-lien" href="${esc(dnUrl(r))}" target="_blank" rel="noopener">Faire la démarche</a>`;
+    h += `<a class="bouton" href="${esc(dnUrl(r))}" target="_blank" rel="noopener">Faire la démarche</a>`;
     h += blocLimiteContact(r) + blocAvant(r);
     ajouterLien(r.t, dnUrl(r), "Démarche Numérique");
   } else {
@@ -2402,9 +2394,9 @@ function carteDemarche(r) {
     const L = ligneSymboles(r, "service-public.gouv.fr", `${typeLib(r)} · service-public.gouv.fr`, ts ? (ts.ls || ts.l) : (r.ls || r.l));
     h += `<p class="org ligne-symb">${L.ligne}</p>${L.detail}${lignePapier(r).replace(/^<span class="papier">([\s\S]*)<\/span>$/, '<p class="papier">$1</p>')}`;
     const cx = Moteur.boutonsConnexion(ts || r);   // lien d'origine vers une page de connexion : un bouton, un lien discret à côté
-    h += cx ? `<p class="boutons-cx"><a class="btn-lien" href="${esc(cx.bouton.url)}" target="_blank" rel="noopener">${esc(cx.bouton.texte)}</a>`
+    h += cx ? `<p class="boutons-cx"><a class="bouton" href="${esc(cx.bouton.url)}" target="_blank" rel="noopener">${esc(cx.bouton.texte)}</a>`
         + ` <a class="lien-cx" href="${esc(cx.lien.url)}" target="_blank" rel="noopener">${esc(cx.lien.texte)}<span class="sr-only"> (nouvel onglet)</span></a></p>`
-      : `<a class="btn-lien" href="${esc(cible)}" target="_blank" rel="noopener">${ts || r.l ? "Faire la démarche" : "Lire la fiche"}</a>`;
+      : `<a class="bouton" href="${esc(cible)}" target="_blank" rel="noopener">${ts || r.l ? "Faire la démarche" : "Lire la fiche"}</a>`;
     if (Moteur.titreIdentite(r) || (ts && Moteur.titreIdentite(ts))) h += ligneEnsuite();
     h += blocLimiteContact(r) + blocAvant(r);
     ajouterLien(ts ? ts.t : r.t, cible, "service-public.gouv.fr");
@@ -2436,9 +2428,9 @@ function carteBesoins(B) {
     const quoi = b.action || b.note || (r ? "" : "");
     return `<li>${b.ico ? ico(b.ico) : ico("file-text")}<span class="b-txt"><b>${esc(b.nom)}</b>${quoi ? `<span class="b-act">${esc(quoi)}</span>` : ""}</span>`
       // Titre d'identité (table, « pre_demande ») : bouton « Faire la pré-demande » vers l'ANTS, « Lire la fiche » en lien discret (modèle de la PR 100).
-      + (b.pre ? `<span class="b-liens"><a class="b-btn" href="${esc(lienSp(b.pre))}" target="_blank" rel="noopener" title="${esc(b.pre.t)}">Faire la pré-demande<span class="sr-only"> : ${esc(b.nom)} (nouvel onglet)</span></a>`
+      + (b.pre ? `<span class="b-liens"><a class="bouton" href="${esc(lienSp(b.pre))}" target="_blank" rel="noopener" title="${esc(b.pre.t)}">Faire la pré-demande<span class="sr-only"> : ${esc(b.nom)} (nouvel onglet)</span></a>`
           + (r ? `<a class="lien-cx" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(r.t)}">Lire la fiche<span class="sr-only"> : ${esc(b.nom)} (nouvel onglet)</span></a>` : "") + `</span>`
-        : r ? `<a class="b-btn" href="${esc(u)}" target="_blank" rel="noopener"${r.t !== b.nom ? ` title="${esc(r.t)}"` : ""}>${r.k === "dn" || /^SP-R/.test(r.id) ? "Faire la démarche" : "Lire la fiche"}<span class="sr-only"> : ${esc(b.nom)} (nouvel onglet)</span></a>` : "") + `</li>`;
+        : r ? `<a class="bouton" href="${esc(u)}" target="_blank" rel="noopener"${r.t !== b.nom ? ` title="${esc(r.t)}"` : ""}>${r.k === "dn" || /^SP-R/.test(r.id) ? "Faire la démarche" : "Lire la fiche"}<span class="sr-only"> : ${esc(b.nom)} (nouvel onglet)</span></a>` : "") + `</li>`;
   }).join("") + `</ul>` + (B.some((b) => b.rec && Moteur.titreIdentite(b.rec)) ? ligneEnsuite() : "");
   el.hidden = false;
 }
