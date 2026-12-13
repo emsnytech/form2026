@@ -108,12 +108,14 @@ def chiffres():
     return meta, nfs, aides, vers_dn
 
 
-CSS = """:root{--accent:#0B5D52;--accent-fonce:#08463E;--ink:#1A1A1A;--muted:#555A60;--line:#E5E5E5;--line2:#D4D4D8;--fond:#FFFFFF;--doux:#F4F4F5;--surface:#FFFFFF}
+# Palette, police, anneau de focus et bouton unique : commun.css (charte FORM 2026), liée dans le <head>. Aucune couleur en dur
+# hors de la charte, aucun bouton redéfini (scripts/assistant/test_charte.py). Accessibilité : les trois couleurs de la page
+# du répertoire (--acc-*, --vig), gardées hors charte par décision du 13 décembre 2026.
+CSS = """:root{--acc-tc:#1B6B36;--acc-pc:#A14A06;--acc-nc:#B42318;--vig:#A14A06}
 *,*::before,*::after{box-sizing:border-box}
-html{background:var(--fond)}
-body{margin:0;background:var(--fond);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--police)}
 a{color:var(--accent)}a:hover{color:var(--accent-fonce)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .l{max-width:1120px;margin:0 auto;padding:0 24px}
 .tete{border-bottom:1px solid var(--line)}
@@ -128,7 +130,7 @@ main.l{max-width:820px;padding-top:40px}
 h1{margin:0 0 12px;font-size:clamp(28px,4.5vw,40px);line-height:1.2;font-weight:600}
 h2{margin:44px 0 10px;font-size:22px;font-weight:600}
 h3{margin:22px 0 6px;font-size:17px;font-weight:600}
-.chapo{font-size:18px;color:#3F4349;margin:0}
+.chapo{font-size:18px;color:var(--muted);margin:0}
 .retour{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
 ul{padding-left:1.2em}li{margin:.35em 0}
 .sommaire{margin:20px 0 0;padding:14px 18px;border:1px solid var(--line2);border-radius:12px;font-size:15px}
@@ -140,21 +142,19 @@ ul{padding-left:1.2em}li{margin:.35em 0}
 .sc-tag{font-size:13px;color:var(--muted)}
 .sc-box{background:var(--surface);border:1px solid var(--line2);border-left:4px solid var(--line2);border-radius:6px;padding:7px 9px;font-size:14px;line-height:1.35}
 .sc-box b{display:block}.sc-box span{color:var(--muted)}
-.sc-box.adm{border-left-color:#1F4D7A}.sc-box.usa{border-left-color:var(--accent)}.sc-box.acc{border-left-color:#8A3B12}.sc-box.out{border-left-color:var(--ink)}
+.sc-box.adm{border-left-color:var(--admin)}.sc-box.usa{border-left-color:var(--accent)}.sc-box.acc{border-left-color:var(--warn)}.sc-box.out{border-left-color:var(--ink)}
 .sc-box.sc-avenir{border-style:dashed;border-left-style:dashed;opacity:.85}
 .sc-arrow{font-size:22px;color:var(--muted)}
 .sc-legende{font-size:13px;color:var(--muted);margin:3px 0 10px}
 .sc-avenir-ex{display:inline-block;width:1.4rem;height:.8rem;border:1px dashed var(--muted);border-radius:3px;vertical-align:middle;margin-right:.3rem}
-.avert{border-left:4px solid #8A3B12;background:#FDF0E7;padding:12px 16px;border-radius:0 8px 8px 0}
-.btn-lien{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-weight:600;color:#fff;background:var(--accent);border-radius:10px;text-decoration:none}
-.btn-lien:hover{color:#fff;background:var(--accent-fonce)}
+.avert{border-left:4px solid var(--warn);background:var(--warn-doux);padding:12px 16px;border-radius:0 8px 8px 0}
 .pied{border-top:1px solid var(--line);margin-top:56px}
 .pied .l{display:flex;gap:8px 24px;flex-wrap:wrap;padding-top:20px;padding-bottom:28px;font-size:13px;color:var(--muted)}
 .ico{width:22px;height:22px;vertical-align:-5px;color:var(--muted)}
 .symb-l{list-style:none;padding:0}.symb-l li{margin:.5em 0}
 .ou{font-size:12px;color:var(--muted)}
-.acc{font-weight:500}.acc .ico{color:currentColor}.acc-tc{color:#1B6B36}.acc-pc{color:#A14A06}.acc-nc{color:#B42318}.acc-inconnue{color:var(--muted)}
-.vig .ico{color:#A14A06}
+.acc{font-weight:500}.acc .ico{color:currentColor}.acc-tc{color:var(--acc-tc)}.acc-pc{color:var(--acc-pc)}.acc-nc{color:var(--acc-nc)}.acc-inconnue{color:var(--muted)}
+.vig .ico{color:var(--vig)}
 @media (max-width:720px){.l{padding:0 16px}main.l{padding-top:24px}.sources{grid-template-columns:1fr}.sc-arrow{transform:rotate(90deg);justify-self:center}.sommaire ul{columns:1}}
 """
 
@@ -198,6 +198,7 @@ def page():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comment ça marche — {nom['nom_court']}</title>
 <meta name="description" content="{nom['sous_titre']} Ce que fait le répertoire, sources, limites, version avec assistant et données personnelles.">
+<link rel="stylesheet" href="commun.css">
 <style>
 {CSS}</style>
 </head>
@@ -358,7 +359,7 @@ def page():
 
   <h2 id="contribuer">Contribuer</h2>
   <p>Le répertoire est ouvert&nbsp;: le code, l'index et les listes de l'accueil sont publiés dans le dépôt du projet. Une démarche mal classée, un guichet erroné, une démarche de saison oubliée, une situation que la recherche ne comprend pas&nbsp;: signalez-le, ou proposez une correction.</p>
-  <p><a class="btn-lien" href="{DEPOT}/issues" target="_blank" rel="noopener">Signaler ou proposer une correction</a></p>
+  <p><a class="bouton" href="{DEPOT}/issues" target="_blank" rel="noopener">Signaler ou proposer une correction</a></p>
   <p><a href="{NOTE_PROJET}">Note de projet (PDF)</a></p>
   <p>Une démarche en ligne manque&nbsp;? <a href="{DEPOT}/issues/new?template=signaler-demarche.yml" target="_blank" rel="noopener">Signalez-la</a>&nbsp;: nom de la démarche, organisme et lien suffisent.</p>
   <p>Pour un service, le contact affiché sous un guichet a son propre lien «&nbsp;Signaler une erreur&nbsp;», vers la source officielle qui le publie.</p>

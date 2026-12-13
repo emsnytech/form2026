@@ -6,6 +6,21 @@ description: "Mise à jour des données FORM 2026 : le répertoire « Où faire 
 <!-- Copie de référence : form2026-site/.claude/skills/maj-demarches-form2026/SKILL.md (versionnée). La copie de
      ~/Documents/cartographie/.claude/skills/ doit lui rester identique : scripts/test_maj.py le vérifie (diff) quand elle existe. -->
 
+## Contrat de PR (13 décembre 2026)
+
+Règles que **toute** PR du dépôt suit, mise à jour des données ou non, sans que Philippe ait à les redire :
+
+1. **Pas de force-push, pas de rebase.** La branche part de `main` à jour ; une PR ouverte se met à jour par `git merge origin/main`. Jamais de push sur `main`, jamais de merge : Philippe merge.
+2. **Fichiers générés régénérés**, jamais écrits ni résolus à la main : l'index et les fichiers de données depuis l'export (`build_index.py`, `services_dn.py`, `regimes.py`, `lieux_departements.py`…), les pages assemblées depuis le gabarit (`assembler_page.py --depuis`, `page_comment.py`, `sync_*.py`).
+3. **Aucun contact** : ni adresse électronique, ni téléphone, ni adresse hors des exceptions documentées (`retirer_contacts.py --check` vert) ; aucun texte de Services Publics+ non revu, les rapports n'en portent que les empreintes.
+4. **`noindex` sur toute page nouvelle** : `<meta name="robots" content="noindex, nofollow, noarchive">` dans son `<head>` (`scripts/test_noindex.py`).
+5. **Captures avant/après** de tout changement visible, en 1280 et 390 px, jointes au rapport.
+6. **Rapport** en Markdown dans `<carto>/assistant/rapports/<thème>/` : ce qui change, comment c'est vérifié, ce que Philippe doit décider.
+7. **CI verte** (tous les jobs) avant de rendre le numéro de la PR.
+8. **Pas de republication de l'artefact** : seulement sur demande explicite de Philippe, après le merge (§ Artefact).
+9. **Aucun seuil ni attente de test modifié pour faire passer un blocage** : un blocage se signale, chiffres à l'appui.
+10. **Charte** : aucune couleur en dur hors de la charte, aucun bouton redéfini (`.bouton` de `commun.css`, seule source, injectée dans l'artefact) ; `scripts/assistant/test_charte.py`.
+
 ## Déroulé court
 
 Depuis `form2026-site/` (toutes les commandes ci-dessous en partent ; `<carto>` = `~/Documents/cartographie`).
@@ -80,7 +95,7 @@ Options de chemin : `--carto` (défaut `~/Documents/cartographie`), `--gabarit` 
 
 ## Contrôles
 
-**Lancés par `maj.py --etage controles`** (liste `controles` de `sources.json`) : `test_moteur.js`, `test_selections.py`, `test_donnees.py`, `test_services.py`, `lieux_departements.py --check`, `regimes.py --check`, `test_noindex.py`, `test_mutations.py` (~5 min), `test_carte_departements.py` (~1 min 30, Playwright), `retirer_contacts.py --check`, `assembler_page.py --check`, `page_comment.py --check`, `sync_nav.py --check`, `sync_cadre.py --check`, `sync_accueil.py --check`, `controle_fiches.py`, `classement_cerfa.py --check`, `verifier_liens.py --portee pages` ; puis `scripts/compare_maj.py --ref origin/main --sortie <rapport>`, qui lance lui-même `node scripts/assistant/mesure.js --index-avant origin/main` (même moteur, index de la référence puis index actuel, sur les questions de référence et celles de l'Annuaire).
+**Lancés par `maj.py --etage controles`** (liste `controles` de `sources.json`) : `test_moteur.js`, `test_selections.py`, `test_donnees.py`, `test_services.py`, `lieux_departements.py --check`, `regimes.py --check`, `test_noindex.py`, `test_mutations.py` (~5 min), `test_carte_departements.py` (~1 min 30, Playwright), `test_charte.py` (charte, ~1 min, Playwright), `retirer_contacts.py --check`, `assembler_page.py --check`, `page_comment.py --check`, `sync_nav.py --check`, `sync_cadre.py --check`, `sync_accueil.py --check`, `controle_fiches.py`, `classement_cerfa.py --check`, `verifier_liens.py --portee pages` ; puis `scripts/compare_maj.py --ref origin/main --sortie <rapport>`, qui lance lui-même `node scripts/assistant/mesure.js --index-avant origin/main` (même moteur, index de la référence puis index actuel, sur les questions de référence et celles de l'Annuaire).
 
 **À lancer en plus avant la PR** (dans la CI, pas dans le manifeste) :
 

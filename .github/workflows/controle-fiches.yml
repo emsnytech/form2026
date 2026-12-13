@@ -82,6 +82,8 @@ jobs:
         run: python3 -u scripts/assistant/test_lieu.py
       - name: "Réponses préparées : accroche puis liste, références inchangées, largeur de lecture, cas faux sur les textes d'avant (Playwright)"
         run: python3 -u scripts/assistant/test_reponses_preparees.py
+      - name: "Charte FORM 2026 : commun.css porte la charte, aucune couleur en dur hors charte, aucun bouton redéfini, mêmes boutons sur le site et dans la version avec assistant, contours à 3:1, cas faux (Playwright)"
+        run: python3 -u scripts/assistant/test_charte.py
 
   regimes:
     # Job à part (le job « carte » a une limite de 10 minutes) ; ubuntu-24.04 pour la même raison que « carte ».
