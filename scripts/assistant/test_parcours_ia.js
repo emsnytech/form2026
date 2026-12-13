@@ -16,6 +16,11 @@
 //   P8 à P11 France services (consigne du 1er décembre 2026) : version avec assistant, département seul → invitation à dire sa
 //      commune dans la question ; commune dans la question (démarche locale en ligne, démarche nationale) → France services dans
 //      « Où aller » et liens « Voir sur la carte » en #d=…&c=… ; page FORM sans commune → invitation, un seul champ code postal.
+//   P13 à P17 forme de la réponse de l'assistant (consigne du 13 décembre 2026, volet 3), chacun avec son cas faux :
+//      P13 réponse en puces → une liste (ul), pas des paragraphes ; P14 question finale après une liste : paragraphe à part, après
+//      la liste ; P15 « Choix : … » après une liste : boutons des réponses proposées ; P16 une seule phrase : pas de liste à un
+//      élément ; P17 consigne envoyée : règle de forme présente, et la consigne « PLUSIEURS BESOINS » (deux phrases, sans liste)
+//      vient après elle et prime quand les deux s'appliquent.
 //   P12 extraits Services Publics+ (consigne du 3 décembre 2026) : fiche DN-112653 (Raincy), repli fermé sous la vigilance, portée
 //      « préfecture de la Seine-Saint-Denis », 44 px au moins ; un clic l'ouvre.
 // Chrome : variable CHROME, sinon l'emplacement habituel (macOS) ou google-chrome / chromium dans le PATH. Node 22 ou plus
@@ -39,9 +44,11 @@ function chrome() {
   return null;
 }
 
-// Assistant simulé : cite la démarche des troubles urbains ; compte ses appels.
+// Assistant simulé : cite la démarche des troubles urbains ; compte ses appels. window.__reponse remplace son texte (P13 à P17),
+// window.__consigne garde le premier message reçu (consigne de la page).
 const STUB = `window.__appels = 0; window.claude = { use: async () => async (history, opts) => { window.__appels++;
-  const t = "Pour cette aide, faites la démarche [[DN-161645|Aide pour les petites entreprises]].";
+  if (!window.__consigne) window.__consigne = history[0] && history[0].content;
+  const t = window.__reponse || "Pour cette aide, faites la démarche [[DN-161645|Aide pour les petites entreprises]].";
   if (opts && opts.onText) opts.onText({ text: t }); return { text: t }; } };`;
 
 async function session(port, url, avecAssistant, sansApi) {
@@ -92,6 +99,39 @@ const ETAT = `JSON.stringify({ origine: window.ORIGINE_RESULTATS, reponse: !docu
   e = JSON.parse(await S.ev(ETAT));
   verifie("P3b un clic redemande à l'assistant la même question", e.origine === "citee" && e.ia && e.appels === 2 && e.autre === "Voir la recherche simple, sans IA", JSON.stringify(e));
   const exA = S.exceptions.slice(); S.fin();
+
+  // P13 à P17 : forme de la réponse de l'assistant. Chaque détecteur est d'abord appliqué à la bonne réponse, puis à son cas faux.
+  const F = await session(serveur.address().port, url, true);
+  const repondre = async (texte, q) => { await F.ev(`(()=>{ window.__reponse = ${JSON.stringify(texte)}; window.__consigne = null; const a = document.getElementById("lien-nouvelle"); if (a && !a.hidden) a.click(); })()`);
+    await att(300); await F.ev(`(()=>{ const q=document.getElementById("q"); q.value=${JSON.stringify(q || Q)}; document.getElementById("f").requestSubmit(); })()`); await att(3500);
+    return JSON.parse(await F.ev(`(()=>{ const t=document.querySelector("#rep-texte .texte-ia"); if (!t) return "null"; const k=[...t.children];
+      return JSON.stringify({ balises: k.map((e)=>e.tagName), li: [...t.querySelectorAll("li")].map((e)=>e.textContent.trim()), p: [...t.querySelectorAll("p")].map((e)=>e.textContent.trim()),
+        boutons: [...document.querySelectorAll("#rep-choix button")].map((b)=>b.textContent.trim()), texte: t.textContent }); })()`)); };
+  const liste = (r, n) => !!r && r.balises.filter((b) => b === "UL").length === 1 && r.li.length === n && !r.p.some((x) => /^[-•*]\s/.test(x));
+  const questionApres = (r) => !!r && r.balises.indexOf("UL") >= 0 && r.balises.lastIndexOf("P") > r.balises.indexOf("UL") && /\?$/.test(r.p[r.p.length - 1]) && !r.li.some((x) => /\?$/.test(x));
+  const choixLu = (r, attendus) => !!r && JSON.stringify(r.boutons) === JSON.stringify(attendus) && !/Choix\s*:/.test(r.texte);
+  const sansListe = (r) => !!r && !r.balises.includes("UL") && r.p.length >= 1;
+  const R13 = "Pour cette aide, la demande se fait en ligne.\n- Faites la demande sur [[DN-161645|la démarche en ligne]]\n- Préparez vos justificatifs de pertes\n- Vérifiez les conditions dans la fiche";
+  let a = await repondre(R13), b = await repondre(R13.replace(/\n- /g, " - "));
+  verifie("P13 réponse en puces : une liste (ul) de 3 lignes, pas des paragraphes ; cas faux (puces sur une seule ligne) refusé", liste(a, 3) && !liste(b, 3), JSON.stringify({ a, b }).slice(0, 400));
+  const R14 = "Pour cette aide, la demande se fait en ligne.\n- Faites la demande sur [[DN-161645|la démarche en ligne]]\n- Préparez vos justificatifs de pertes\nVotre entreprise a-t-elle moins de 10 salariés ?\nChoix : Oui | Non | Pas encore";
+  a = await repondre(R14); b = await repondre(R14.replace("\nVotre entreprise", "\n- Votre entreprise"));
+  verifie("P14 question finale après une liste : paragraphe à part, après la liste ; cas faux (question écrite en puce) refusé", questionApres(a) && liste(a, 2) && !questionApres(b), JSON.stringify({ a, b }).slice(0, 400));
+  const c = await repondre(R14.replace("\nChoix :", "\n- Choix :"));
+  verifie("P15 « Choix : … » après une liste : trois boutons (Oui, Non, Pas encore), ligne retirée du texte ; cas faux (« - Choix : … ») refusé",
+    choixLu(a, ["Oui", "Non", "Pas encore"]) && !choixLu(c, ["Oui", "Non", "Pas encore"]), JSON.stringify({ a: a && a.boutons, c: c && c.boutons }));
+  const R16 = "Vous pouvez faire votre demande en ligne sur [[DN-161645|la démarche en ligne]].";
+  a = await repondre(R16); b = await repondre("- " + R16);
+  verifie("P16 une seule phrase : un paragraphe, pas de liste à un seul élément ; cas faux (une seule puce) refusé", sansListe(a) && !sansListe(b), JSON.stringify({ a, b }).slice(0, 300));
+  await repondre(R16, "on m'a volé mon sac : carte bancaire et carte d'identité");
+  const cons = (await F.ev("window.__consigne")) || "";
+  const prime = (k) => { const f = k.indexOf("phrase d'accroche qui dit l'essentiel"), pb = k.indexOf("PLUSIEURS BESOINS", f + 1);
+    return f > 0 && /4 lignes au plus/.test(k) && /une ou deux phrases, sans liste/.test(k) && pb > f && /consigne « PLUSIEURS BESOINS » s'ajoute à celle-ci, c'est elle qui s'applique/.test(k)
+      && /Réponds en deux phrases au plus, sans liste/.test(k.slice(pb)); };
+  const sansPriorite = cons.replace(/ Si la consigne « PLUSIEURS BESOINS »[^\n]*/, ""), sansBesoins = cons.slice(0, cons.indexOf("\n\nPLUSIEURS BESOINS"));
+  verifie("P17 consigne envoyée (« on m'a volé mon sac : carte bancaire et carte d'identité », deux besoins) : règle de forme, puis « PLUSIEURS BESOINS » (deux phrases au plus, sans liste), qui prime ; cas faux (phrase de priorité retirée ; consigne des besoins absente) refusés",
+    prime(cons) && !prime(sansPriorite) && !prime(sansBesoins), cons.slice(-600));
+  exA.push(...F.exceptions); F.fin();
 
   const N = await session(serveur.address().port, url, false);
   await N.ev(`(()=>{ const q=document.getElementById("q"); q.value=${JSON.stringify(Q)}; document.getElementById("f").requestSubmit(); })()`); await att(3000);
