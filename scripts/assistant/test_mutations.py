@@ -47,6 +47,13 @@ def b_avec_trois_a(d):   # un B choisi alors que la cible a trois A : le premier
     raise SystemExit("aucune cible avec trois A et un B : cas faux R12 impossible")
 
 
+def b_avant_a(d):   # ordre d'affichage : le B d'une cible qui a des A et un B passe en tête
+    for c in d["retours_spp.json"]["cibles"].values():
+        v = [e["v"] for e in c["extraits"]]
+        if "A" in v and "B" in v: c["extraits"].insert(0, c["extraits"].pop(v.index("B"))); return
+    raise SystemExit("aucune cible avec un A et un B : cas faux R5 impossible")
+
+
 CAS = [  # (règle attendue, niveau attendu, script, mutation)
     ("I1", "ÉCHEC", "test_donnees.py", lambda d: ix(d).append(dict(ix(d)[0]))),
     ("I2", "ÉCHEC", "test_donnees.py", lambda d: ix(d)[0].update(id="DN-12a")),
@@ -69,6 +76,7 @@ CAS = [  # (règle attendue, niveau attendu, script, mutation)
     ("R9", "ÉCHEC", "test_donnees.py", lambda d: d["retours_spp_revue.json"]["verdicts"][premier_extrait(d)[1]["empreinte"]].update(v="C")),
     ("R11", "ÉCHEC", "test_donnees.py", lambda d: (lambda c, e: c["reservoir"].remove(e["empreinte"]))(*premier_extrait(d))),
     ("R12", "ÉCHEC", "test_donnees.py", b_avec_trois_a),
+    ("R5", "ÉCHEC", "test_donnees.py", b_avant_a),
     ("R10", "ÉCHEC", "test_donnees.py", lambda d: d["retours_spp_revue.json"]["verdicts"][premier_extrait(d)[1]["empreinte"]].update(texte=premier_extrait(d)[1]["texte"])),
     ("P1", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["suivantes"].append(copy.deepcopy(d["a_la_une.json"]["retenues"][1]))),
     ("P1", "ÉCHEC", "test_selections.py", lambda d: d["plus_demandees.json"]["candidates_nationales"][9].update(fiche_proposee=d["plus_demandees.json"]["candidates_nationales"][4]["fiche_proposee"])),

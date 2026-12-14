@@ -198,6 +198,7 @@ s'affiche jamais. Les verdicts (`donnees/assistant/retours_spp_revue.json`) sont
    verdict A, B ou C par texte avec une raison générale ; `revue_spp.py verdicts <fichier>` les verse (refus si une raison cite le
    texte) ; relancer `build_index.py`, puis `lots`, jusqu'à « Rien à revoir ». Un texte déjà jugé n'est jamais rejugé. Charge
    mesurée au 3 décembre 2026 (première revue, rien en cache) : 931 textes, 16 tours, 30 lots de 50 au plus.
+   Verdicts de l'éditeur (son fichier de lot : `{lot, revu_le, verdicts: [{empreinte, verdict}]}`, empreintes et niveaux, sans texte) : même commande ; raison générale du niveau, lot et date au journal « revues » du fichier (14 décembre 2026, lot_01). Ordre d'affichage : A d'abord, puis B, chacun du plus récent au plus ancien (`revue_spp.selection`, contrôles R5 et R13).
 4. **Contrôle par l'éditeur** : 10 extraits affichés tirés au hasard (graine notée), relus avant le merge.
 5. **Signalement** : un extrait signalé (formulaire « Signaler un extrait », étiquette `signalement-extrait`) reçoit le verdict C
    (`revue_spp.py verdicts`, avec `"remplace": true`) et sort à la mise à jour suivante au plus tard.

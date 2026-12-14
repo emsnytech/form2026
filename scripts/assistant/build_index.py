@@ -326,7 +326,7 @@ if qual:
     affiche=lambda i: par_id[i]['spp'][0]>=20 and par_id[i]['spp'][2]
     # Cibles dont l'éditeur a suspendu les extraits (retours_spp_suspendus.json, suspensions_spp.py) : vigilance en chiffres
     # seulement ; la cible reste dans « cibles_affichees » pour que revue_spp.py propose ses candidats à la revue.
-    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import suspensions_spp
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import suspensions_spp, revue_spp
     susp=suspensions_spp.charger(os.path.join(os.path.dirname(OUT),'retours_spp_suspendus.json'))
     if cands:
         C=json.load(open(cands[-1],encoding='utf-8')); V=(json.load(open(f_rev,encoding='utf-8')) if os.path.exists(f_rev) else {}).get('verdicts',{})
@@ -346,8 +346,7 @@ if qual:
                 v=V.get(x['empreinte'],{}).get('v')
                 if v=='A': a+=1
                 elif v is None: a_revoir.add(x['empreinte'])
-            A_=[x for x in R if V.get(x['empreinte'],{}).get('v')=='A']; B_=[x for x in R if V.get(x['empreinte'],{}).get('v')=='B']
-            pris=set(x['empreinte'] for x in (A_+B_)[:3]); ex=[dict(x,v=V[x['empreinte']]['v']) for x in R if x['empreinte'] in pris]
+            ex=revue_spp.selection(R,V)   # A d'abord, puis B, chacun du plus récent au plus ancien ; jamais C ni un texte non revu
             n_ab.update(x['v'] for x in ex); n_ab[f'{len(ex)} extrait(s)']+=1
             ret['cibles'][k]={'portee':c['portee'],'reservoir':[x['empreinte'] for x in R],'extraits':ex}
         ret['cibles_affichees']=sorted(set(fiches.values()))   # toutes les cibles d'une vigilance affichée, même sans extrait revu
