@@ -3,6 +3,8 @@
 
     python3 scripts/assistant/revue_spp.py lots [--taille 40]     # prépare les lots de candidats à revoir (hors dépôt)
     python3 scripts/assistant/revue_spp.py verdicts <fichier.json>  # verse des verdicts dans retours_spp_revue.json
+        (format de Claude Code : {empreinte: {v, raison}} ; ou fichier de l'éditeur : {lot, revu_le, verdicts: [{empreinte,
+        verdict}]}, lot et date gardés au journal « revues » : empreintes et niveaux, sans texte)
     python3 scripts/assistant/revue_spp.py etat                    # où en est la revue, par catégorie de cible
 
 Deux couches : le filtre automatique de qualite.py (texte_publiable) constitue le réservoir de candidats ; chaque candidat qui
@@ -44,6 +46,10 @@ RAISONS_C = {"date_tiers_lieu": "date précise jointe à un tiers ou à un lieu"
              "tiers_situation": "proche ou tiers associé à une situation personnelle",
              "detail_rare": "détail rare permettant de reconnaître la personne"}
 
+# Raison versée pour un verdict de l'éditeur (son fichier n'en porte pas) : phrase générale du niveau, jamais tirée du texte.
+RAISON_EDITEUR = {"A": "revue de l'éditeur : rien d'identifiant", "B": "revue de l'éditeur : un détail isolé non identifiant, sans combinaison d'indices",
+                  "C": "revue de l'éditeur : écarté, combinaison d'indices ou détail rare"}
+
 
 def candidats():
     f = sorted(glob.glob(str(CARTO / "qualite_spp" / "*" / "candidats_spp.json")))
@@ -79,6 +85,14 @@ def a_revoir(C, V, affichees):
     return out
 
 
+def selection(R, V, n=3):
+    """Extraits affichés pour une cible (build_index.py) : parmi les candidats R (du plus récent au plus ancien), les A d'abord,
+    puis les B, n au plus, chacun dans l'ordre de R ; jamais un C ni un texte non revu. L'ordre rendu est l'ordre d'affichage
+    (décision du 14 décembre 2026 : un extrait A passe avant un extrait B)."""
+    niv = lambda x: V.get(x["empreinte"], {}).get("v")
+    return [dict(x, v=niv(x)) for x in ([x for x in R if niv(x) == "A"] + [x for x in R if niv(x) == "B"])[:n]]
+
+
 def raison_valide(r, textes):
     """Phrase générale : moins de RAISON_MAX caractères, sans guillemets, sans suite de 4 mots d'un texte candidat."""
     if not r or len(r) >= RAISON_MAX or re.search(r"[«»\"“”]", r): return False
@@ -105,7 +119,13 @@ def main():
             (dossier / f"lot_{n // A.taille + 1:02d}.json").write_text(json.dumps({"question": QUESTION, "niveaux": NIVEAUX, "candidats": lot}, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"{len(items)} candidats à revoir, en {-(-len(items) // A.taille)} lot(s) dans {dossier}" if items else "Rien à revoir : chaque cible affichée a trois A, ou un réservoir entièrement revu.")
     elif A.action == "verdicts":
-        nv = json.loads(Path(A.fichier).read_text(encoding="utf-8"))
+        nv = json.loads(Path(A.fichier).read_text(encoding="utf-8")); journal = None
+        if isinstance(nv.get("verdicts"), list):
+            # Fichier de l'éditeur (revue A/B/C d'un lot, page_revue.py) : {lot, revu_le, verdicts: [{empreinte, verdict}]}, sans
+            # texte ni raison. La raison versée est la phrase générale du niveau ; le lot et la date vont au journal « revues ».
+            if not (nv.get("lot") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", nv.get("revu_le") or "")): sys.exit("ARRÊT : fichier de l'éditeur sans lot ni date de revue (revu_le AAAA-MM-JJ)")
+            journal = {"lot": nv["lot"], "revu_le": nv["revu_le"], "revu_par": "éditeur", "verdicts": {x["empreinte"]: x.get("verdict") for x in nv["verdicts"]}}
+            nv = {x["empreinte"]: {"v": x.get("verdict"), "raison": RAISON_EDITEUR.get(x.get("verdict"), "")} for x in nv["verdicts"]}
         textes = {x["empreinte"]: x["texte"].lower() for c in C["cibles"].values() for x in c["reservoir"]}
         erreurs = []
         for e, d in nv.items():
@@ -116,6 +136,8 @@ def main():
         if erreurs: sys.exit("ARRÊT, aucun verdict versé :\n" + "\n".join(erreurs[:20]))
         for e, d in nv.items(): V[e] = {"v": d["v"], "raison": d["raison"]}
         R["verdicts"] = dict(sorted(V.items()))
+        if journal:
+            R["revues"] = [j for j in R.get("revues", []) if j["lot"] != journal["lot"]] + [journal]
         REVUE.write_text(json.dumps(R, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
         print(f"{len(nv)} verdicts versés ; {len(V)} au total ({dict(collections.Counter(v['v'] for v in V.values()))}). Relancer build_index.py.")
     else:

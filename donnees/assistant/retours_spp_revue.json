@@ -331,6 +331,10 @@
 "v": "B",
 "raison": "situation personnelle ou professionnelle générale, sans autre indice"
 },
+"156a4c78e4bc6429": {
+"v": "A",
+"raison": "revue de l'éditeur : rien d'identifiant"
+},
 "157ebe6707a6ffa4": {
 "v": "C",
 "raison": "combinaison de dates précises et de détails du dossier"
@@ -522,6 +526,10 @@
 "240deaa0323f9acb": {
 "v": "B",
 "raison": "situation personnelle ou professionnelle générale, sans autre indice"
+},
+"257dc4fa66f004d6": {
+"v": "B",
+"raison": "revue de l'éditeur : un détail isolé non identifiant, sans combinaison d'indices"
 },
 "25ba435d1344bc3d": {
 "v": "A",
@@ -1214,6 +1222,10 @@
 "500a05259c2eca9f": {
 "v": "B",
 "raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
+},
+"506a4ea3c9fa3b86": {
+"v": "A",
+"raison": "revue de l'éditeur : rien d'identifiant"
 },
 "509edb6b120f05c8": {
 "v": "B",
@@ -2007,6 +2019,10 @@
 "v": "A",
 "raison": "plainte générale sur le service, sans détail personnel"
 },
+"84c5fc5519178e9b": {
+"v": "A",
+"raison": "revue de l'éditeur : rien d'identifiant"
+},
 "852c7171c8304588": {
 "v": "B",
 "raison": "situation personnelle ou professionnelle générale, sans autre indice"
@@ -2635,6 +2651,10 @@
 "v": "B",
 "raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
 },
+"b10a114bd7e40606": {
+"v": "A",
+"raison": "revue de l'éditeur : rien d'identifiant"
+},
 "b1163e68a225be2a": {
 "v": "A",
 "raison": "plainte générale sur le service, sans détail personnel"
@@ -2694,6 +2714,10 @@
 "b64ab687c6db74d1": {
 "v": "A",
 "raison": "plainte générale sur le service, sans détail personnel"
+},
+"b65d94fd6db2ead8": {
+"v": "B",
+"raison": "revue de l'éditeur : un détail isolé non identifiant, sans combinaison d'indices"
 },
 "b6b1be3d6701b035": {
 "v": "C",
@@ -3759,5 +3783,20 @@
 "v": "B",
 "raison": "un détail isolé (mois, durée, montant usuel ou démarche), sans tiers ni lieu précis"
 }
+},
+"revues": [
+{
+"lot": "lot_01",
+"revu_le": "2026-12-14",
+"revu_par": "éditeur",
+"verdicts": {
+"506a4ea3c9fa3b86": "A",
+"b65d94fd6db2ead8": "B",
+"84c5fc5519178e9b": "A",
+"b10a114bd7e40606": "A",
+"156a4c78e4bc6429": "A",
+"257dc4fa66f004d6": "B"
 }
+}
+]
 }

@@ -56,6 +56,15 @@
 "v": "A"
 },
 {
+"empreinte": "973d5bc04abbd0c6",
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, Je souhaite déposer ma demande de renouvellement de titre de séjour sur la plateforme ANEF, mais mon dossier est totalement bloqué par une erreur technique. Le système affiche le message suivant : « L'administration n'a pas connaissance de la date de remise de votre…",
+"v": "A"
+},
+{
 "empreinte": "ea5b41ecff6c5849",
 "date": "2026-11",
 "criteres": [
@@ -64,15 +73,6 @@
 ],
 "texte": "Bonjour, Mon titre de séjour est fabriqué et disponible à la préfecture des Bouches-du-Rhône (Marseille), ce que vos services m’ont confirmé par courriel le [10 novembre2026], bien que mon compte ANEF affiche toujours « en fabrication ». Malgré plusieurs relances par e-mail…",
 "v": "B"
-},
-{
-"empreinte": "973d5bc04abbd0c6",
-"date": "2026-11",
-"criteres": [
-"delai"
-],
-"texte": "Bonjour, Je souhaite déposer ma demande de renouvellement de titre de séjour sur la plateforme ANEF, mais mon dossier est totalement bloqué par une erreur technique. Le système affiche le message suivant : « L'administration n'a pas connaissance de la date de remise de votre…",
-"v": "A"
 }
 ]
 },
@@ -296,15 +296,6 @@
 "v": "A"
 },
 {
-"empreinte": "a0b3d9f1bb74da59",
-"date": "2026-04",
-"criteres": [
-"delai"
-],
-"texte": "Bonjour, je constaste que le service de l'ARIPA met aussi en difficultés les parents qui sont censés percevoir la pension alimentaire de manière régulière pour éviter les manquements à leur obligations. N'était-ce pas ça l'objectif de l'ARIPA? Je m'explique : à ce jour je n'ai…",
-"v": "B"
-},
-{
 "empreinte": "f0d42d9bf0e5d871",
 "date": "2026-04",
 "criteres": [
@@ -312,6 +303,15 @@
 ],
 "texte": "Je suis parfois contactée sans en avoir fait la demande, et à l’inverse, lorsque je sollicite un appel, celui-ci n’arrive pas. De plus, les informations fournies par les agents de la CAF sont souvent contradictoires, ce qui m’amène à perdre du temps à compléter des démarches…",
 "v": "A"
+},
+{
+"empreinte": "a0b3d9f1bb74da59",
+"date": "2026-04",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, je constaste que le service de l'ARIPA met aussi en difficultés les parents qui sont censés percevoir la pension alimentaire de manière régulière pour éviter les manquements à leur obligations. N'était-ce pas ça l'objectif de l'ARIPA? Je m'explique : à ce jour je n'ai…",
+"v": "B"
 }
 ]
 },
@@ -384,15 +384,6 @@
 ],
 "extraits": [
 {
-"empreinte": "ea5ad3c24f33849f",
-"date": "2026-11",
-"criteres": [
-"explication"
-],
-"texte": "Je ne suis plus étudiant mais salarié, comme déclaré sur mon profil CAF. Cependant, le site me refuse ma demande de prime d'activité car je suis étudiant et que je ne gagne pas assez ? Cela ne fait aucun sens, réglez ce problème !",
-"v": "B"
-},
-{
 "empreinte": "26783b19ea74ae6d",
 "date": "2026-10",
 "criteres": [
@@ -410,6 +401,15 @@
 ],
 "texte": "je ne peut faire une demande de prime d'activité pour un changement de revenus professionnels, apparemment j'aurais deja droit a la prime d’activité, cependant, il est indiqué : Prime d'activité due aux +25ans Ressources trimestrielles non fournies Tout d'abord, ou fournir ces…",
 "v": "A"
+},
+{
+"empreinte": "ea5ad3c24f33849f",
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Je ne suis plus étudiant mais salarié, comme déclaré sur mon profil CAF. Cependant, le site me refuse ma demande de prime d'activité car je suis étudiant et que je ne gagne pas assez ? Cela ne fait aucun sens, réglez ce problème !",
+"v": "B"
 }
 ]
 },
@@ -556,6 +556,70 @@
 ],
 "texte": "Sur le papier il est écrit choisissez \"Pour l'élection\" ou \"Jusqu'au\" mais, apparemment, en pratique ce n'est pas suffisant et il faut cocher les deux. C'est ce que j'ai compris à mon détriment quand je me suis fait hurler dessus au commissariat. Pour le bien-être de chaque…",
 "v": "A"
+}
+]
+},
+"d:formalités des entreprises (création, modification, cessation)": {
+"portee": "Retours sur « Formalités des entreprises (création, modification, cessation) ». Retours négatifs des deux dernières années.",
+"reservoir": [
+"506a4ea3c9fa3b86",
+"b65d94fd6db2ead8",
+"84c5fc5519178e9b",
+"3305aee1982ba2cb",
+"0c7650f1b2574b74",
+"0f2445268f5fe4e2",
+"2fb19ea2864dd961",
+"40cf126026133230",
+"a6bef599383bb1b5",
+"4286da5dccd7a480",
+"4a45753803a38dbb",
+"2c5dcacb0c5f02c8",
+"24c1699187e92a38",
+"26a610b5e97ea97d",
+"457de6fd2a54f1e6",
+"9dd36dc7aa8341e7",
+"7385d29330eab88f",
+"af5171f29ccf8ac2",
+"9b67f2fe215dbed1",
+"4eedf85b42ffade3",
+"ff04135cb0a770f3",
+"b8603134baf0856f",
+"bf04d2a3a3375103",
+"1cb29c6289c90db8",
+"fd377be30d5cf563",
+"b783f4684d0057b3",
+"3becf9ab2c2dcc1b",
+"8eb878012151bc56",
+"8bbb9209fdf7aaef",
+"31cbf202ebd95562"
+],
+"extraits": [
+{
+"empreinte": "506a4ea3c9fa3b86",
+"date": "2026-12",
+"criteres": [
+"explication"
+],
+"texte": "Une navette incessante de demandes de correction de données sur l'espace de modification. Les seuls interlocuteurs vivants et parlant au téléphone ne sont formés qu'à l'aide à la navigation, pas au contenu. Je regrette mon greffe du TC.",
+"v": "A"
+},
+{
+"empreinte": "84c5fc5519178e9b",
+"date": "2026-12",
+"criteres": [
+"explication"
+],
+"texte": "Bienvenue dans la jungle de l'absurde et de la complexité. Je me suis connecté pour changer l'activité de mon entreprise : avant on allait au greffe (tellement simple). Après plusieurs heures à galérer, je demande le rappel (très rapide). On vous envoie le mode d'emploi (Aussi…",
+"v": "A"
+},
+{
+"empreinte": "b65d94fd6db2ead8",
+"date": "2026-12",
+"criteres": [
+"explication"
+],
+"texte": "Avec l'INPI : une catastrophe, ils raccrochent systématiquement. Ils refusent une aide réelle. Ils nous mettent sur une voie erronée... Une galère. Par contre, le greffe : super génial ! Félicitations ! Greffe de Sens : médaille de platine de l'amabilité, du service. Ça fait du…",
+"v": "B"
 }
 ]
 },
@@ -765,16 +829,6 @@
 "v": "A"
 },
 {
-"empreinte": "cd8a8afcdddcceec",
-"date": "2026-08",
-"criteres": [
-"delai",
-"explication"
-],
-"texte": "Bonjour, La gestion de mon dossier a été catastrophique. Un dossier complet déposé le 8 juin 2026, des relances par tel, messagerie 'mails non lus\", plusieurs relances par mails. Enfin une énième relance a porté ses fruits puisque le dossier a enfin été traité ce jour, le 25…",
-"v": "B"
-},
-{
 "empreinte": "4380709634521fff",
 "date": "2026-03",
 "criteres": [
@@ -783,6 +837,16 @@
 ],
 "texte": "Madame, Monsieur, Je me permets de vous écrire afin de vous exprimer toute mon admiration pour la rareté devenue presque mythologique de vos rendez-vous. Il est en effet fascinant de constater qu’en 2026, obtenir un simple créneau auprès de vos services relève davantage de…",
 "v": "A"
+},
+{
+"empreinte": "cd8a8afcdddcceec",
+"date": "2026-08",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour, La gestion de mon dossier a été catastrophique. Un dossier complet déposé le 8 juin 2026, des relances par tel, messagerie 'mails non lus\", plusieurs relances par mails. Enfin une énième relance a porté ses fruits puisque le dossier a enfin été traité ce jour, le 25…",
+"v": "B"
 }
 ]
 },
@@ -794,16 +858,6 @@
 "ee4e799bda8d95a6"
 ],
 "extraits": [
-{
-"empreinte": "7ff4cdd9cbea49b1",
-"date": "2025-08",
-"criteres": [
-"explication",
-"delai"
-],
-"texte": "Bonjour, j’ai effectué deux demandes de passeport et de pièces d’identité pour mes deux garçons une en renouvellement et une en première demande depuis juin. Cela fait huit semaines que le statut est le même en instruction. J’appelle la préfecture, ils me disent d’appeler la…",
-"v": "B"
-},
 {
 "empreinte": "336aec159ebd2e08",
 "date": "2025-07",
@@ -821,6 +875,16 @@
 ],
 "texte": "Les délais des traitements indiqués sur le site sont très longs et personne ne répond aux messages sur le site.",
 "v": "A"
+},
+{
+"empreinte": "7ff4cdd9cbea49b1",
+"date": "2025-08",
+"criteres": [
+"explication",
+"delai"
+],
+"texte": "Bonjour, j’ai effectué deux demandes de passeport et de pièces d’identité pour mes deux garçons une en renouvellement et une en première demande depuis juin. Cela fait huit semaines que le statut est le même en instruction. J’appelle la préfecture, ils me disent d’appeler la…",
+"v": "B"
 }
 ]
 },
@@ -848,15 +912,6 @@
 "v": "A"
 },
 {
-"empreinte": "c3d6baccf179e182",
-"date": "2025-11",
-"criteres": [
-"explication"
-],
-"texte": "Après avoir rempli les différents champs concernant ces modifications, je suis arrivée sur la page \"récapitulatif\". Les renseignements concernant la présidente et la trésorière sont apparus alors qu'il n'y avait pas eu de modification les concernant. Par contre, je n'ai pas eu…",
-"v": "B"
-},
-{
 "empreinte": "534feace734cc6ad",
 "date": "2025-08",
 "criteres": [
@@ -864,6 +919,15 @@
 ],
 "texte": "On me refuse mon dossier, qui n'est certes pas dans le bon département, et cela je l'ai constaté, après avoir terminé de le transmettre, et de plus, on ne m'indique même pas une orientation vers la bonne page pour le transmettre au bon endroit, ce qui n'est déjà pas très…",
 "v": "A"
+},
+{
+"empreinte": "c3d6baccf179e182",
+"date": "2025-11",
+"criteres": [
+"explication"
+],
+"texte": "Après avoir rempli les différents champs concernant ces modifications, je suis arrivée sur la page \"récapitulatif\". Les renseignements concernant la présidente et la trésorière sont apparus alors qu'il n'y avait pas eu de modification les concernant. Par contre, je n'ai pas eu…",
+"v": "B"
 }
 ]
 },
@@ -1144,15 +1208,6 @@
 "v": "A"
 },
 {
-"empreinte": "9e6b55f78975a4cb",
-"date": "2026-07",
-"criteres": [
-"explication"
-],
-"texte": "La Préfecture de la Manche m'indique que c'est au ministère d'envoyer la lettre 44 et non la Préfecture. Permis déposé en Préfecture il y a 4 mois et enregistré que ce jour au ministère.",
-"v": "B"
-},
-{
 "empreinte": "398e6c6467078e34",
 "date": "2025-01",
 "criteres": [
@@ -1160,6 +1215,15 @@
 ],
 "texte": "J'ai essayé de contacter via le numéro dédié de l'ANTS (3400) pour avoir un correspondant après avoir suivi le 1-1-3-1-2. Au bout de 25 minutes d'attente j'ai raccroché, ai contacté la préfecture qui m'a dirigé vers une maison France service qui n'a pas pu répondre à ma…",
 "v": "A"
+},
+{
+"empreinte": "9e6b55f78975a4cb",
+"date": "2026-07",
+"criteres": [
+"explication"
+],
+"texte": "La Préfecture de la Manche m'indique que c'est au ministère d'envoyer la lettre 44 et non la Préfecture. Permis déposé en Préfecture il y a 4 mois et enregistré que ce jour au ministère.",
+"v": "B"
 }
 ]
 },
@@ -1284,6 +1348,15 @@
 ],
 "extraits": [
 {
+"empreinte": "c13dec870e0030c1",
+"date": "2025-10",
+"criteres": [
+"explication"
+],
+"texte": "Cela fait maintenant plusieurs jours que le site e-creation d'association n'est pas fonctionnel sans explication ni estimation de la durée de la panne.",
+"v": "A"
+},
+{
 "empreinte": "3ea4022c8db1ece9",
 "date": "2026-08",
 "criteres": [
@@ -1300,15 +1373,6 @@
 ],
 "texte": "Bonjour, J'ai envoyé tous les éléments demandés pour l'obtention de mon autorisation de détention d'armes et, après plus d'un mois, je n'ai toujours rien reçu. Je ne demande pas à obtenir l’autorisation aussi rapidement, mais au moins à être informé de l'état d'avancement de ma…",
 "v": "B"
-},
-{
-"empreinte": "c13dec870e0030c1",
-"date": "2025-10",
-"criteres": [
-"explication"
-],
-"texte": "Cela fait maintenant plusieurs jours que le site e-creation d'association n'est pas fonctionnel sans explication ni estimation de la durée de la panne.",
-"v": "A"
 }
 ]
 },
@@ -1430,15 +1494,6 @@
 ],
 "extraits": [
 {
-"empreinte": "0f7fcfd5169854db",
-"date": "2026-11",
-"criteres": [
-"delai"
-],
-"texte": "Le 28 septembre, réponse de la préfecture : mon dossier est refusé parce que ce n'est pas le bon formulaire. J'ai rempli celui des salariés et non celui des salariés agricoles. Il a fallu 6 mois pour me dire ça. Je recommence donc le dossier... qui est le même... Depuis.. pas…",
-"v": "B"
-},
-{
 "empreinte": "b889a624f4374b63",
 "date": "2026-03",
 "criteres": [
@@ -1447,6 +1502,15 @@
 ],
 "texte": "Des mois d’instruction sans réponse claire. Des attestations provisoires à répétition. Aucun interlocuteur réel. Mon dossier est complet, déposé dans les délais, pourtant il reste bloqué dans un silence administratif total. Impossible d’obtenir une explication précise…",
 "v": "A"
+},
+{
+"empreinte": "0f7fcfd5169854db",
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Le 28 septembre, réponse de la préfecture : mon dossier est refusé parce que ce n'est pas le bon formulaire. J'ai rempli celui des salariés et non celui des salariés agricoles. Il a fallu 6 mois pour me dire ça. Je recommence donc le dossier... qui est le même... Depuis.. pas…",
+"v": "B"
 },
 {
 "empreinte": "3db3e8b98c379d97",
@@ -1605,15 +1669,6 @@
 ],
 "extraits": [
 {
-"empreinte": "d85a50ef4ec67f8e",
-"date": "2026-03",
-"criteres": [
-"explication"
-],
-"texte": "la secrétaire qui vérifie le dossier en mairie, refuse SYSTEMATIQUEMENT les phots du photomaton (pourtant agréé ci) et donne le dépliant du photographe professionnel (qui vous prendra en urgence si on vient de sa part)! Pendant l'attente de mon tour , j'ai vu le même scenario…",
-"v": "B"
-},
-{
 "empreinte": "f229fb7db6163db2",
 "date": "2026-02",
 "criteres": [
@@ -1631,6 +1686,15 @@
 ],
 "texte": "Des délais d’attente pour des rdv stratosphériques et instructions pas claires, tout pour décourager les gens.",
 "v": "A"
+},
+{
+"empreinte": "d85a50ef4ec67f8e",
+"date": "2026-03",
+"criteres": [
+"explication"
+],
+"texte": "la secrétaire qui vérifie le dossier en mairie, refuse SYSTEMATIQUEMENT les phots du photomaton (pourtant agréé ci) et donne le dépliant du photographe professionnel (qui vous prendra en urgence si on vient de sa part)! Pendant l'attente de mon tour , j'ai vu le même scenario…",
+"v": "B"
 }
 ]
 },
@@ -1654,6 +1718,15 @@
 ],
 "extraits": [
 {
+"empreinte": "153d0def423478c2",
+"date": "2026-11",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, Pour commencer, je voudrais remercier le bureau pour le courrier reçu m'invitant à récupérer l'objet trouvé. Ceci dit, la démarche à faire sur le site lui-même s'est trouvée être bien peu pratique. En effet, le courrier reçu indique \"Connectez-vous en utilisant votre…",
+"v": "A"
+},
+{
 "empreinte": "10c54539e54f333c",
 "date": "2026-11",
 "criteres": [
@@ -1662,15 +1735,6 @@
 ],
 "texte": "La préfecture de Créteil me bloque depuis 6 mois juste pour un changement d'adresse et toujours aucune nouvelle, c'est triste. Prefacture ma même pense service de adresse",
 "v": "B"
-},
-{
-"empreinte": "153d0def423478c2",
-"date": "2026-11",
-"criteres": [
-"explication"
-],
-"texte": "Bonjour, Pour commencer, je voudrais remercier le bureau pour le courrier reçu m'invitant à récupérer l'objet trouvé. Ceci dit, la démarche à faire sur le site lui-même s'est trouvée être bien peu pratique. En effet, le courrier reçu indique \"Connectez-vous en utilisant votre…",
-"v": "A"
 },
 {
 "empreinte": "1d00c3cd6aecec15",
@@ -1702,16 +1766,6 @@
 ],
 "extraits": [
 {
-"empreinte": "6e394003bbe5fd00",
-"date": "2026-01",
-"criteres": [
-"delai",
-"explication"
-],
-"texte": "Plusieurs demande, toujours la même réponse, résultat je perds mon travail...., situation précaire, un enfant à entretenir, un loyer à payer.",
-"v": "B"
-},
-{
 "empreinte": "7212f8e7a1a06f7b",
 "date": "2025-06",
 "criteres": [
@@ -1720,6 +1774,16 @@
 ],
 "texte": "Bonjour J'ai effectué une pré-demande de CNI ensuite j'ai eu rdv a la mairie pour donner tout mes documents Le statut sur le site de l'ANTS le statut du suivi n'a pas bougé depuis des semaines toujours en instruction et ce ,depuis le premier jour . J'ai appelé la mairie de…",
 "v": "A"
+},
+{
+"empreinte": "6e394003bbe5fd00",
+"date": "2026-01",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Plusieurs demande, toujours la même réponse, résultat je perds mon travail...., situation précaire, un enfant à entretenir, un loyer à payer.",
+"v": "B"
 },
 {
 "empreinte": "493272b970169008",
@@ -1933,15 +1997,6 @@
 "v": "A"
 },
 {
-"empreinte": "dd69bea174bc59af",
-"date": "2025-10",
-"criteres": [
-"explication"
-],
-"texte": "Depuis le mois d’avril 2025, j’ai signalé deux erreurs commises par la Carsat sur mon attestation de paiement d’août 2024 et de février 2025, concernant le montant net social et le prélèvement à la source. J’ai reçu une première fois ma retraite le 9 du mois, chose normale…",
-"v": "B"
-},
-{
 "empreinte": "9bcede3391a316f4",
 "date": "2024-12",
 "criteres": [
@@ -1949,6 +2004,15 @@
 ],
 "texte": "J’ai une adresse mais elle n’est pas enregistrée dans la base de données de la CAF. Il n’y a pas d’actualisation ou alors une fois tous les 2 ans. Donc l’adresse de mon profil est partielle. La CAF ne se met pas à jour sur le cadastre mais par contre pour fouiller vos…",
 "v": "A"
+},
+{
+"empreinte": "dd69bea174bc59af",
+"date": "2025-10",
+"criteres": [
+"explication"
+],
+"texte": "Depuis le mois d’avril 2025, j’ai signalé deux erreurs commises par la Carsat sur mon attestation de paiement d’août 2024 et de février 2025, concernant le montant net social et le prélèvement à la source. J’ai reçu une première fois ma retraite le 9 du mois, chose normale…",
+"v": "B"
 }
 ]
 },
@@ -2106,15 +2170,6 @@
 "v": "A"
 },
 {
-"empreinte": "c3dece5a91f9e344",
-"date": "2026-01",
-"criteres": [
-"delai"
-],
-"texte": "Je suis simple particulier, propriétaire bailleur dans le département d'habitation de la famille et dans un autre département. La CAF impose au propriétaire de déclarer le loyer versé par les locataires en juillet de l'année en cours - en conseillant de le faire en ligne. Mais…",
-"v": "B"
-},
-{
 "empreinte": "000af101b465c427",
 "date": "2025-12",
 "criteres": [
@@ -2122,6 +2177,15 @@
 ],
 "texte": "On me demande de transmettre des documents complémentaires afin de traiter mon dossier. Cependant, l’application continue d’indiquer qu’un incident technique s’est produit, ce qui rend l’envoi des documents impossible. Cette situation est particulièrement problématique…",
 "v": "A"
+},
+{
+"empreinte": "c3dece5a91f9e344",
+"date": "2026-01",
+"criteres": [
+"delai"
+],
+"texte": "Je suis simple particulier, propriétaire bailleur dans le département d'habitation de la famille et dans un autre département. La CAF impose au propriétaire de déclarer le loyer versé par les locataires en juillet de l'année en cours - en conseillant de le faire en ligne. Mais…",
+"v": "B"
 }
 ]
 },
@@ -2337,6 +2401,44 @@
 }
 ]
 },
+"s:caf de la haute-vienne": {
+"portee": "Retours sur la CAF de la HAUTE-VIENNE, toutes démarches confondues. Retours négatifs des deux dernières années.",
+"reservoir": [
+"b10a114bd7e40606",
+"156a4c78e4bc6429",
+"257dc4fa66f004d6",
+"9ba3a21497fba13f"
+],
+"extraits": [
+{
+"empreinte": "b10a114bd7e40606",
+"date": "2025-03",
+"criteres": [
+"delai"
+],
+"texte": "Huit appels pour obtenir la même réponse : \"Je ne sais pas.\" Sans ressources depuis janvier, RSA refusé sous prétexte que j’ai travaillé en novembre, décembre et janvier. On me dit d’attendre avril pour la déclaration trimestrielle. J’ai vu une assistante sociale qui me…",
+"v": "A"
+},
+{
+"empreinte": "156a4c78e4bc6429",
+"date": "2025-02",
+"criteres": [
+"delai"
+],
+"texte": "Sur une période de 5 mois, j'ai à deux reprises transmis mon attestation RQTH afin que mes droits soient abondés. Or, à ce jour, je n'ai toujours rien reçu et aucune réponse. Je vais avoir besoin de mes droits en fin d'année, et cet abondement serait le bienvenu...",
+"v": "A"
+},
+{
+"empreinte": "257dc4fa66f004d6",
+"date": "2025-02",
+"criteres": [
+"delai"
+],
+"texte": "C'est la deuxième fois qu'il oublie d'envoyer les papiers nécessaires, à la fin de mes droits donc je n'ai pas étais payé ce mois-ci. Il y a environ 6 ans j'ai attendu presque 10 mois avant que l'anpe admette qu'il avait fait une erreur et mon envoyez un chèque de plus de 4500…",
+"v": "B"
+}
+]
+},
 "s:caf de la loire": {
 "portee": "Retours sur la CAF de la LOIRE, toutes démarches confondues. Retours négatifs des deux dernières années.",
 "reservoir": [
@@ -2349,15 +2451,6 @@
 ],
 "extraits": [
 {
-"empreinte": "6eb39078dddaf4fa",
-"date": "2026-09",
-"criteres": [
-"delai"
-],
-"texte": "Trois mois que mon appartement est loué... Malgré mes démarches par téléphone et par mail, aucune réponse utile. Ma locataire a transmis le dossier de son côté, mais impossible de recevoir les éléments pour créer l'espace bailleur. 3 mois, pour l'instant, où il manque 2/3 de…",
-"v": "B"
-},
-{
 "empreinte": "1c2e1389cf45a610",
 "date": "2025-12",
 "criteres": [
@@ -2365,6 +2458,15 @@
 ],
 "texte": "impossible d'avoir une personne au téléphone , temps d'attente annoncé moins de 15 mn , 3o mn après toujours rien le matin entre 9h30 et 10 h ; ceci 2 fois par semaine pendant 4 semaine . Essais changement de mail : impossible. Comment fait on pour avoir des nouvelles d'un…",
 "v": "A"
+},
+{
+"empreinte": "6eb39078dddaf4fa",
+"date": "2026-09",
+"criteres": [
+"delai"
+],
+"texte": "Trois mois que mon appartement est loué... Malgré mes démarches par téléphone et par mail, aucune réponse utile. Ma locataire a transmis le dossier de son côté, mais impossible de recevoir les éléments pour créer l'espace bailleur. 3 mois, pour l'instant, où il manque 2/3 de…",
+"v": "B"
 }
 ]
 },
@@ -2380,15 +2482,6 @@
 ],
 "extraits": [
 {
-"empreinte": "64b388d01aea414e",
-"date": "2026-01",
-"criteres": [
-"delai"
-],
-"texte": "Déclaré depuis 2 ans, tentative de saisie que depuis 1 mois car j'ai moi-même donné le nom de l'employeur, et toujours rien...le service est d'une lenteur incroyable et inefficace.",
-"v": "B"
-},
-{
 "empreinte": "a117911892890c0b",
 "date": "2025-02",
 "criteres": [
@@ -2396,6 +2489,15 @@
 ],
 "texte": "Lors des appels téléphoniques l'attente est trop longue, et l'entretien avec un conseiller n'est pas toujours très clair.",
 "v": "A"
+},
+{
+"empreinte": "64b388d01aea414e",
+"date": "2026-01",
+"criteres": [
+"delai"
+],
+"texte": "Déclaré depuis 2 ans, tentative de saisie que depuis 1 mois car j'ai moi-même donné le nom de l'employeur, et toujours rien...le service est d'une lenteur incroyable et inefficace.",
+"v": "B"
 }
 ]
 },
@@ -2409,6 +2511,15 @@
 "408bfd1aed1e4b0f"
 ],
 "extraits": [
+{
+"empreinte": "5f92a2c2fa9a52e5",
+"date": "2025-08",
+"criteres": [
+"explication"
+],
+"texte": "J'ai déjà reçu des coups de fil de la CAF, de divers départements de métropole. Quand un intervenant de la CAF m'appelle, je demande comme préalable à tout échange de pouvoir moi aussi l'appeler sur un numéro bien précis et direct. Cette possibilité que je demande serait une…",
+"v": "A"
+},
 {
 "empreinte": "9ee1e17198217264",
 "date": "2026-01",
@@ -2427,15 +2538,6 @@
 ],
 "texte": "Changement de la CAF à la MSA au mois de mars 2025. La MSA a fait mon changement de dossier pour la sécurité sociale en 48h. Demande d'apl au mois de mai suite à déménagement. Demande de la MSA à la CAF d'un certificat de mutation au mois de mai puis relance au mois de juillet…",
 "v": "B"
-},
-{
-"empreinte": "5f92a2c2fa9a52e5",
-"date": "2025-08",
-"criteres": [
-"explication"
-],
-"texte": "J'ai déjà reçu des coups de fil de la CAF, de divers départements de métropole. Quand un intervenant de la CAF m'appelle, je demande comme préalable à tout échange de pouvoir moi aussi l'appeler sur un numéro bien précis et direct. Cette possibilité que je demande serait une…",
-"v": "A"
 }
 ]
 },
@@ -2452,6 +2554,15 @@
 "a09a427223a1b516"
 ],
 "extraits": [
+{
+"empreinte": "17e52d73e4c02317",
+"date": "2026-07",
+"criteres": [
+"delai"
+],
+"texte": "Encore les mêmes demandes, encore et encore des papiers à fournir et cela rallonge les délais encore une fois !",
+"v": "A"
+},
 {
 "empreinte": "980968e1665d4c3b",
 "date": "2026-08",
@@ -2471,15 +2582,6 @@
 ],
 "texte": "Je passe de la MSA à la CAF. Je fais mes demandes d'aides à la CAF. Il y a un problème avec la MSA tout ça en 2025. La CAF fait une demande janvier 2026 à la MSA. J'essaie de contacter la CAF la MSA il y a un problème avec mon dossier je viens de tout perdre mon emploi m'a…",
 "v": "B"
-},
-{
-"empreinte": "17e52d73e4c02317",
-"date": "2026-07",
-"criteres": [
-"delai"
-],
-"texte": "Encore les mêmes demandes, encore et encore des papiers à fournir et cela rallonge les délais encore une fois !",
-"v": "A"
 }
 ]
 },
@@ -2584,15 +2686,6 @@
 ],
 "extraits": [
 {
-"empreinte": "4a937fe5ce41a372",
-"date": "2026-09",
-"criteres": [
-"explication"
-],
-"texte": "Je n'arrive pas à changer mon adresse et je suis en attente d'une réponse de ma demande d'APL me mettant dans une situation financière critique en temps qu'étudiant",
-"v": "B"
-},
-{
 "empreinte": "2c300ef9ec3e2f96",
 "date": "2026-03",
 "criteres": [
@@ -2609,6 +2702,15 @@
 ],
 "texte": "Bonjour, Suite à la fermeture de nombreux guichets, avoir des détails pour nous aider sur notre dossier CAF devient très compliqué (il y a par téléphone ou par contact mail, mais les délais de traitement sont très aléatoires). Pouvoir échanger physiquement avec une personne est…",
 "v": "A"
+},
+{
+"empreinte": "4a937fe5ce41a372",
+"date": "2026-09",
+"criteres": [
+"explication"
+],
+"texte": "Je n'arrive pas à changer mon adresse et je suis en attente d'une réponse de ma demande d'APL me mettant dans une situation financière critique en temps qu'étudiant",
+"v": "B"
 }
 ]
 },
@@ -2627,15 +2729,6 @@
 ],
 "extraits": [
 {
-"empreinte": "9843b55213413696",
-"date": "2026-01",
-"criteres": [
-"explication"
-],
-"texte": "Il y a trois mois j’avais déjà déclarer mon changement de situation pro. Donc en 2025. Aujourd’hui je reçois un message pour demander de déclarer ma situation pro car ils ne savent pas depuis le 1 janvier 2026 ? Donc après 3 mois et même après avoir confirmer le changement lors…",
-"v": "B"
-},
-{
 "empreinte": "402d26054d506433",
 "date": "2025-09",
 "criteres": [
@@ -2643,6 +2736,15 @@
 ],
 "texte": "1/ accès au service trop complexe 2/ quelle incidence pour le propriétaire s'il ne déclare pas son locataire ? 3/ pourquoi la déclaration doit-elle se faire sur une présence en juillet ? 4/ impossible de déclarer la présence d'un seul locataire (= loyer total identique au loyer…",
 "v": "A"
+},
+{
+"empreinte": "9843b55213413696",
+"date": "2026-01",
+"criteres": [
+"explication"
+],
+"texte": "Il y a trois mois j’avais déjà déclarer mon changement de situation pro. Donc en 2025. Aujourd’hui je reçois un message pour demander de déclarer ma situation pro car ils ne savent pas depuis le 1 janvier 2026 ? Donc après 3 mois et même après avoir confirmer le changement lors…",
+"v": "B"
 },
 {
 "empreinte": "8563daf0f13b5588",
@@ -2892,6 +2994,16 @@
 ],
 "extraits": [
 {
+"empreinte": "79713c73e40c81e8",
+"date": "2025-02",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Depuis 2 années à me battre par téléphone par mail en physique pour avoir mes droits ! Mais parce que la caf, depuis la nouvelle réforme n'a soi-disant plus la main sur les ressources récupérées auprès des différents organismes. Impossible de faire quoi que ce soit. J'ai…",
+"v": "A"
+},
+{
 "empreinte": "6fcf656ad3a80da1",
 "date": "2026-08",
 "criteres": [
@@ -2908,16 +3020,6 @@
 ],
 "texte": "2 appels, 33 et 35 minutes d'attente. 2 personnes donc 2 versions : dossier bloqué car CMG demandée trop tard( de 4 semaines?!), puis bloquée car déclarée trop tôt (de 3 jours)??! A moi de payer le salaire entier de ma nounou car pas de cmg ce mois ci ! Aucune solution !…",
 "v": "B"
-},
-{
-"empreinte": "79713c73e40c81e8",
-"date": "2025-02",
-"criteres": [
-"delai",
-"explication"
-],
-"texte": "Depuis 2 années à me battre par téléphone par mail en physique pour avoir mes droits ! Mais parce que la caf, depuis la nouvelle réforme n'a soi-disant plus la main sur les ressources récupérées auprès des différents organismes. Impossible de faire quoi que ce soit. J'ai…",
-"v": "A"
 }
 ]
 },
@@ -2933,6 +3035,15 @@
 "055051905a5c066d"
 ],
 "extraits": [
+{
+"empreinte": "055051905a5c066d",
+"date": "2024-12",
+"criteres": [
+"delai"
+],
+"texte": "3230 raccroche après saisie des informations personnelles. Sur place, les personnes vous recoivent, mais ne veulent pas traiter les demandes. Par mail, jamais de réponse ou réponse incompréhensible. Les documents que nous voulons fournir, comme des fiches de paies, ne sont pas…",
+"v": "A"
+},
 {
 "empreinte": "974eabe74eb87aca",
 "date": "2026-04",
@@ -2950,15 +3061,6 @@
 ],
 "texte": "J’ai un compte Caf en commun avec mon compagnon et à ma grande surprise j’ai été limité à l’accès sans même le savoir donc plus de possibilité de faire de démarches. Peut-on appeler ça une usurpation d’identité ? Sachant que mes coordonnées y figures ?",
 "v": "B"
-},
-{
-"empreinte": "055051905a5c066d",
-"date": "2024-12",
-"criteres": [
-"delai"
-],
-"texte": "3230 raccroche après saisie des informations personnelles. Sur place, les personnes vous recoivent, mais ne veulent pas traiter les demandes. Par mail, jamais de réponse ou réponse incompréhensible. Les documents que nous voulons fournir, comme des fiches de paies, ne sont pas…",
-"v": "A"
 }
 ]
 },
@@ -2971,6 +3073,15 @@
 "60a53fc2e020efa9"
 ],
 "extraits": [
+{
+"empreinte": "60a53fc2e020efa9",
+"date": "2025-03",
+"criteres": [
+"explication"
+],
+"texte": "Je ne sais pas où la CAF a récupéré les informations, mais bien sûr, tout est faux et non adapté aux personnes employées par plusieurs employeurs. Déjà, avec les impôts, c'est une catastrophe. La CAF en plus, non merci !",
+"v": "A"
+},
 {
 "empreinte": "525180e68440c061",
 "date": "2026-04",
@@ -2988,15 +3099,6 @@
 ],
 "texte": "Bonjour, on nous avait dit de faire une demande caf pour l'allocation maternité(prepare) a la fin du congé maternité. Or le délai de traitement des dossiers retourner par la caf est de plus de 4 mois pendant lesquels nous n'avons pas de rentré d'argent. Je ne comprends pas ce…",
 "v": "B"
-},
-{
-"empreinte": "60a53fc2e020efa9",
-"date": "2025-03",
-"criteres": [
-"explication"
-],
-"texte": "Je ne sais pas où la CAF a récupéré les informations, mais bien sûr, tout est faux et non adapté aux personnes employées par plusieurs employeurs. Déjà, avec les impôts, c'est une catastrophe. La CAF en plus, non merci !",
-"v": "A"
 }
 ]
 },
@@ -4128,15 +4230,6 @@
 "v": "A"
 },
 {
-"empreinte": "72a876f2e3e2939b",
-"date": "2026-11",
-"criteres": [
-"delai"
-],
-"texte": "Bonjour, J'ai déposé ma demande le 5 avril. Je n'ai pas eu de nouvelles jusqu'à ce jour pour m'informer du refus de mon dossier. Très long pour un tel aboutissement. Cordialement.",
-"v": "B"
-},
-{
 "empreinte": "f67b89e4a95c2141",
 "date": "2026-06",
 "criteres": [
@@ -4145,6 +4238,15 @@
 ],
 "texte": "Bonjour, j'ai envoyé une dizaine de mail au support, les robots m'ont répondu en disant que je devais envoyer mon ancien mail et le nouveau pour lequel je voulais récupérer mon compte, on m'a confondu avec quelqu'un d'autres, j'ai fourni les informations nécessaires puis plus…",
 "v": "A"
+},
+{
+"empreinte": "72a876f2e3e2939b",
+"date": "2026-11",
+"criteres": [
+"delai"
+],
+"texte": "Bonjour, J'ai déposé ma demande le 5 avril. Je n'ai pas eu de nouvelles jusqu'à ce jour pour m'informer du refus de mon dossier. Très long pour un tel aboutissement. Cordialement.",
+"v": "B"
 }
 ]
 },
@@ -4224,15 +4326,6 @@
 ],
 "extraits": [
 {
-"empreinte": "4964cef41d9fc9bb",
-"date": "2026-06",
-"criteres": [
-"explication"
-],
-"texte": "Bonjour, en avril j'ai créé une demande en ligne pour modifier l'adresse postale d'une association (action simple a priori) Outre le mail automatique contenant l'accusé de réception initial je n'ai reçu aucune autre information et, à ce jour, la demande n'est pas traitée. J'ai…",
-"v": "B"
-},
-{
 "empreinte": "89dc7ad46550aca2",
 "date": "2026-02",
 "criteres": [
@@ -4249,6 +4342,15 @@
 ],
 "texte": "J'avais envoyé une demande de renouvellement de carte de séjour par voie postale en lettre recommandée, et en retour j'ai reçu un mail m'indiquant qu'il fallait la déposer via le système numérique. Mais le système numérique n'accepte pas tous les documents demandés, car à la…",
 "v": "A"
+},
+{
+"empreinte": "4964cef41d9fc9bb",
+"date": "2026-06",
+"criteres": [
+"explication"
+],
+"texte": "Bonjour, en avril j'ai créé une demande en ligne pour modifier l'adresse postale d'une association (action simple a priori) Outre le mail automatique contenant l'accusé de réception initial je n'ai reçu aucune autre information et, à ce jour, la demande n'est pas traitée. J'ai…",
+"v": "B"
 }
 ]
 },
@@ -4413,15 +4515,6 @@
 "v": "A"
 },
 {
-"empreinte": "30ab7c69b0f4d4cf",
-"date": "2026-07",
-"criteres": [
-"explication"
-],
-"texte": "J’ai même pas les mots pour les préfectures qui traitent les demandes des étrangers , ma situation se retrouve dans une impasse et pas moyen d’avoir un rendez-vous physique ou téléphonique, on est livré à nous même face à nos questionnements, les réponses à nos demandes n’ont…",
-"v": "B"
-},
-{
 "empreinte": "df620b2420f1fc7c",
 "date": "2024-12",
 "criteres": [
@@ -4429,6 +4522,15 @@
 ],
 "texte": "Bonjour, Lors de ma connexion à mon compte ANEF, un message m’informe que l’administration n’a pas connaissance de la date de remise de mon dernier titre de séjour. Cette situation m’empêche de déclarer un changement de situation ou de formuler une demande de renouvellement…",
 "v": "A"
+},
+{
+"empreinte": "30ab7c69b0f4d4cf",
+"date": "2026-07",
+"criteres": [
+"explication"
+],
+"texte": "J’ai même pas les mots pour les préfectures qui traitent les demandes des étrangers , ma situation se retrouve dans une impasse et pas moyen d’avoir un rendez-vous physique ou téléphonique, on est livré à nous même face à nos questionnements, les réponses à nos demandes n’ont…",
+"v": "B"
 }
 ]
 },
@@ -4481,16 +4583,6 @@
 ],
 "extraits": [
 {
-"empreinte": "68f881020cfe1a06",
-"date": "2026-09",
-"criteres": [
-"delai",
-"explication"
-],
-"texte": "Bonjour à tous, Je souhaite partager ma situation concernant mon renouvellement de titre de séjour auprès de la préfecture de Moselle. J’ai déposé ma demande de renouvellement il y a maintenant 13 mois et, depuis, je n’ai toujours reçu aucune réponse concernant l’avancement de…",
-"v": "B"
-},
-{
 "empreinte": "0480194dcf9d42ae",
 "date": "2025-11",
 "criteres": [
@@ -4507,6 +4599,16 @@
 ],
 "texte": "Aujourd'hui vendre ou acheter une voiture c'est la croix et la banière. Autrefois, c'était beaucoup plus simple. Carte grise barrée avec la date de vente du véhicule, certificat de cession, envoi d'une copie à la sous-préfecture. Il est impossible de joindre une personne par…",
 "v": "A"
+},
+{
+"empreinte": "68f881020cfe1a06",
+"date": "2026-09",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Bonjour à tous, Je souhaite partager ma situation concernant mon renouvellement de titre de séjour auprès de la préfecture de Moselle. J’ai déposé ma demande de renouvellement il y a maintenant 13 mois et, depuis, je n’ai toujours reçu aucune réponse concernant l’avancement de…",
+"v": "B"
 }
 ]
 },
@@ -4926,6 +5028,16 @@
 ],
 "extraits": [
 {
+"empreinte": "b889a624f4374b63",
+"date": "2026-03",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Des mois d’instruction sans réponse claire. Des attestations provisoires à répétition. Aucun interlocuteur réel. Mon dossier est complet, déposé dans les délais, pourtant il reste bloqué dans un silence administratif total. Impossible d’obtenir une explication précise…",
+"v": "A"
+},
+{
 "empreinte": "0f7fcfd5169854db",
 "date": "2026-11",
 "criteres": [
@@ -4942,16 +5054,6 @@
 ],
 "texte": "Ayant déposé ma demande de renouvellement de titre de séjour 4 mois en avance, comme le veut la procédure, je suis toujours en attente d’une simple attestation de prolongation. C’est un enfer, un système infernal. J’ai perdu mon emploi, car je ne dispose d’aucun document…",
 "v": "B"
-},
-{
-"empreinte": "b889a624f4374b63",
-"date": "2026-03",
-"criteres": [
-"delai",
-"explication"
-],
-"texte": "Des mois d’instruction sans réponse claire. Des attestations provisoires à répétition. Aucun interlocuteur réel. Mon dossier est complet, déposé dans les délais, pourtant il reste bloqué dans un silence administratif total. Impossible d’obtenir une explication précise…",
-"v": "A"
 }
 ]
 },
@@ -5303,16 +5405,6 @@
 ],
 "extraits": [
 {
-"empreinte": "6e394003bbe5fd00",
-"date": "2026-01",
-"criteres": [
-"delai",
-"explication"
-],
-"texte": "Plusieurs demande, toujours la même réponse, résultat je perds mon travail...., situation précaire, un enfant à entretenir, un loyer à payer.",
-"v": "B"
-},
-{
 "empreinte": "7212f8e7a1a06f7b",
 "date": "2025-06",
 "criteres": [
@@ -5321,6 +5413,16 @@
 ],
 "texte": "Bonjour J'ai effectué une pré-demande de CNI ensuite j'ai eu rdv a la mairie pour donner tout mes documents Le statut sur le site de l'ANTS le statut du suivi n'a pas bougé depuis des semaines toujours en instruction et ce ,depuis le premier jour . J'ai appelé la mairie de…",
 "v": "A"
+},
+{
+"empreinte": "6e394003bbe5fd00",
+"date": "2026-01",
+"criteres": [
+"delai",
+"explication"
+],
+"texte": "Plusieurs demande, toujours la même réponse, résultat je perds mon travail...., situation précaire, un enfant à entretenir, un loyer à payer.",
+"v": "B"
 },
 {
 "empreinte": "493272b970169008",
@@ -5672,6 +5774,7 @@
 "DN-160379": "p:préfecture du rhône",
 "DN-160428": "p:préfecture du bas-rhin",
 "DN-160593": "s:ambassade de france au japon",
+"DN-160635": "s:caf de la haute-vienne",
 "DN-160716": "p:préfecture des bouches-du-rhône",
 "DN-160842": "p:préfecture du var",
 "DN-160845": "p:préfecture du var",
@@ -5960,6 +6063,7 @@
 "SP-R60692": "d:mon espace santé",
 "SP-R60781": "anef",
 "SP-R60835": "anef",
+"SP-R61572": "d:formalités des entreprises (création, modification, cessation)",
 "SP-R62483": "ants:passeport et carte d'identité",
 "SP-R62484": "ants:passeport et carte d'identité",
 "SP-R62504": "anef",
@@ -6101,9 +6205,5 @@
 "s:préfecture du var",
 "s:urssaf aquitaine"
 ],
-"cibles_suspendues": {
-"d:formalités des entreprises (création, modification, cessation)": [
-"7385d29330eab88f"
-]
-}
+"cibles_suspendues": {}
 }

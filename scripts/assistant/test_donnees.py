@@ -128,8 +128,14 @@ def extraits_spp(a, par_id):
             " ; ".join(f"{k} : {m}" for k, m in sales[:5]))
     trop = [k for k, v in C.items() if len(v.get("extraits", [])) > Q.EXTRAITS_MAX]
     verifie(f"R4 au plus {Q.EXTRAITS_MAX} extraits par cible", not trop, ", ".join(f"{k} ({len(C[k]['extraits'])})" for k in trop[:5]))
-    desordre = [k for k, v in C.items() if [e["date"] for e in v.get("extraits", [])] != sorted((e["date"] for e in v.get("extraits", [])), reverse=True)]
-    verifie("R5 extraits du plus récent au plus ancien", not desordre, ", ".join(desordre[:5]))
+    # Ordre d'affichage (décision du 14 décembre 2026) : un extrait A passe avant un extrait B ; dans chaque niveau, du plus récent
+    # au plus ancien. Le niveau est lu dans retours_spp_revue.json, pas dans le champ v de l'extrait.
+    pr_ = Path(a.revue); V_ = json.loads(pr_.read_text(encoding="utf-8")).get("verdicts", {}) if pr_.exists() else {}
+    def en_ordre(ex):
+        n = [V_.get(e.get("empreinte"), {}).get("v") for e in ex]
+        return n == sorted(n, key=lambda v: v != "A") and all([e["date"] for e, w in zip(ex, n) if w == x] == sorted((e["date"] for e, w in zip(ex, n) if w == x), reverse=True) for x in ("A", "B"))
+    desordre = [k for k, v in C.items() if not en_ordre(v.get("extraits", []))]
+    verifie("R5 extraits A d'abord, puis B ; dans chaque niveau, du plus récent au plus ancien", not desordre, ", ".join(desordre[:5]))
     longs = [k for k, v in C.items() for e in v.get("extraits", []) if len(e["texte"].rstrip("…")) > Q.TEXTE_COUPE]
     verifie(f"R6 chaque extrait fait au plus {Q.TEXTE_COUPE} caractères, plus la marque de troncature", not longs, ", ".join(longs[:5]))
     vig = lambda r: bool(r and r.get("spp") and r["spp"][0] >= 20 and r["spp"][2])
@@ -156,6 +162,7 @@ def extraits_spp(a, par_id):
         As = [x for x in v.get("reservoir", []) if V.get(x, {}).get("v") == "A"]
         if len(As) >= 3 and [e["empreinte"] for e in v.get("extraits", [])] != As[:3]: mauvais.append(k)
     verifie("R12 sélection : trois A disponibles → les trois A les plus récents, sans B", not mauvais, ", ".join(mauvais[:5]))
+    selection_spp()
     suivis = subprocess.run(["git", "ls-files"], cwd=RACINE, capture_output=True, text=True).stdout.splitlines()
     exp = [f for f in suivis if "qualite_spp/" in f or re.search(r"export-experiences", f)]
     verifie("R8 l'export de Services Publics+ (pseudonymes, textes complets) n'est pas suivi par git", not exp, ", ".join(exp[:5]))
@@ -448,6 +455,29 @@ def regimes_rg(ix):
     verifie(f"G4 cas faux de la règle « point d'accueil numérique » vus : {', '.join(k for k, v in vu4.items() if v)}", all(vu4.values()), ", ".join(k for k, v in vu4.items() if not v))
 
 
+def selection_spp():
+    """R13 sélection des extraits (revue_spp.selection, appelée par build_index.py) sur un réservoir inventé, sans texte : un
+    extrait non revu ne s'affiche jamais, un extrait revu C non plus ; A avant B. Cas faux : une sélection qui prend les non
+    revus, une qui prend les C, une qui garde l'ordre des dates, chacune vue."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import revue_spp as RS
+    R = [{"empreinte": e, "date": d} for e, d in [("b1", "2026-11"), ("n1", "2026-10"), ("a1", "2026-09"), ("c1", "2026-08"), ("a2", "2026-07"), ("c2", "2026-06")]]
+    V = {"a1": {"v": "A"}, "a2": {"v": "A"}, "b1": {"v": "B"}, "c1": {"v": "C"}, "c2": {"v": "C"}}   # n1 : non revu
+    def defauts(sel):
+        d, e = set(), [x["empreinte"] for x in sel(R, V)]
+        if "n1" in e or sel([R[1]], V): d.add("non revu")
+        if {"c1", "c2"} & set(e) or sel([R[3], R[5]], V): d.add("C")
+        if [x for x in e if x in ("a1", "a2", "b1")] != ["a1", "a2", "b1"]: d.add("ordre")
+        return d
+    niv = lambda x, V: V.get(x["empreinte"], {}).get("v")
+    faux = {"non revu": lambda R, V: [dict(x, v=niv(x, V)) for x in R if niv(x, V) != "C"][:3],
+            "C": lambda R, V: [dict(x, v=niv(x, V)) for x in R if niv(x, V)][:3],
+            "ordre": lambda R, V: [dict(x, v=niv(x, V)) for x in R if niv(x, V) in ("A", "B")][:3]}
+    vus = [k for k, f in faux.items() if k in defauts(f)]
+    d = defauts(RS.selection)
+    verifie(f"R13 sélection des extraits (revue_spp.selection) : un extrait non revu ne s'affiche jamais, un extrait revu C non plus, A avant B ; "
+            f"cas faux vus : {', '.join(vus)}", not d and len(vus) == len(faux), f"défauts {sorted(d)}, cas faux vus {vus}")
+
+
 # Rattachement Services Publics+ du Guichet des formalités des entreprises (décision de l'éditeur du 11 décembre 2026) : la
 # démarche nommée « Formalités des entreprises (création, modification, cessation) » va à SP-R61572 seulement, jamais aux deux
 # autres fiches du portail commun procedures.inpi.fr (e-Soleau, Portail e-procédures).
@@ -482,38 +512,46 @@ def guichet_formalites(ix):
     err = controles_gfe(ix, table, spp, ret, susp)
     r = next((x for x in ix if x["id"] == GFE["id"]), {})
     verifie(f"GF1 Guichet des formalités des entreprises : {GFE['id']} porte la vigilance de « {GFE['spp'][:26]}… » ({(r.get('spp') or ['?'])[0]} retours), seule ; "
-            f"e-Soleau et Portail e-procédures sans vigilance ; extraits suspendus (retours_spp_suspendus.json) : aucun dans retours_spp.json", not err, " ; ".join(err))
-    def faux(f):
-        q, t, rt, su = [dict(x) for x in ix], copy.deepcopy(table), copy.deepcopy(ret), copy.deepcopy(susp); f(q, t, rt, su); return bool(controles_gfe(q, t, spp, rt, su))
-    un = lambda q, i: next(x for x in q if x["id"] == i)
+            f"e-Soleau et Portail e-procédures sans vigilance ; si la cible est suspendue (retours_spp_suspendus.json), aucun extrait dans retours_spp.json", not err, " ; ".join(err))
     k = "d:" + " ".join(GFE["spp"].split()).casefold()
+    # Base des cas faux de suspension : l'état réel si la cible est suspendue ; sinon (suspension levée le 14 décembre 2026)
+    # une suspension remise pour le test, appliquée par suspensions_spp.appliquer, qui doit d'abord passer sans erreur.
+    ligne = {"cible": k, "fiches": [GFE["id"]], "date": "2026-12-11", "decide": "test", "raison": "cas faux du test"}
+    ret_s, susp_s = (ret, susp) if k in susp else (SU.appliquer(ret, dict(susp, **{k: ligne}))[0], dict(susp, **{k: ligne}))
+    base_ok = not controles_gfe(ix, table, spp, ret_s, susp_s)
+    def faux(f, suspendu=False):
+        q, t = [dict(x) for x in ix], copy.deepcopy(table)
+        rt, su = (copy.deepcopy(ret_s), copy.deepcopy(susp_s)) if suspendu else (copy.deepcopy(ret), copy.deepcopy(susp))
+        f(q, t, rt, su); return bool(controles_gfe(q, t, spp, rt, su))
+    un = lambda q, i: next(x for x in q if x["id"] == i)
     vu = {"spp retiré": faux(lambda q, t, rt, su: un(q, GFE["id"]).pop("spp")),
           "e-Soleau avec spp": faux(lambda q, t, rt, su: un(q, "SP-R60526").__setitem__("spp", un(q, GFE["id"])["spp"])),
           "e-procédures rattachée": faux(lambda q, t, rt, su: t.append({"spp": GFE["spp"], "id": "SP-R71475", "titre": "Portail e-procédures", "raison": "x"})),
           "rattachement retiré de la table": faux(lambda q, t, rt, su: t.__setitem__(slice(None), [x for x in t if x["id"] != GFE["id"]])),
           "chiffres faux": faux(lambda q, t, rt, su: un(q, GFE["id"]).__setitem__("spp", [1, 1, [], ""])),
-          "extrait sous une cible suspendue": faux(lambda q, t, rt, su: rt["fiches"].__setitem__(GFE["id"], k)),
-          "cible suspendue retirée de la revue": faux(lambda q, t, rt, su: rt.__setitem__("cibles_affichees", [c for c in rt["cibles_affichees"] if c != k]))}
+          "extrait sous une cible suspendue": base_ok and faux(lambda q, t, rt, su: rt["fiches"].__setitem__(GFE["id"], k), True),
+          "cible suspendue retirée de la revue": base_ok and faux(lambda q, t, rt, su: rt.__setitem__("cibles_affichees", [c for c in rt["cibles_affichees"] if c != k]), True)}
     verifie(f"GF2 cas faux du rattachement vus : {', '.join(x for x, v in vu.items() if v)}", all(vu.values()), ", ".join(x for x, v in vu.items() if not v))
-    # GF3 suspension (suspensions_spp.appliquer) : chaque ligne du fichier est complète et désigne une cible affichée ; une cible
-    # non suspendue garde ses extraits ; cas faux : suspension retirée → l'extrait B déjà revu (préfecture du Rhône) réapparaît
-    # sous la fiche ; cible inconnue → alerte.
+    # GF3 suspension (suspensions_spp.appliquer) : chaque ligne du fichier est complète et désigne une cible affichée. Suspension
+    # de SP-R61572 levée le 14 décembre 2026 (revue du lot_01) : la fiche a ses extraits. Cas faux : suspension remise → aucun
+    # extrait sous SP-R61572, empreintes notées dans « cibles_suspendues », les autres cibles gardent les leurs ; cible inconnue → alerte.
     lignes = json.loads(SU.FICHIER.read_text(encoding="utf-8"))["suspensions"]
     incompletes = [x.get("cible") for x in lignes if not all(x.get(c) for c in ("cible", "date", "decide", "raison"))]
     _, al = SU.appliquer(ret, susp)
-    # L'extrait B déjà revu (préfecture du Rhône) : retenu par la sélection, noté sans texte dans « cibles_suspendues ».
-    retenus = (ret.get("cibles_suspendues") or {}).get(k, [])
-    verdicts = json.loads((D / "retours_spp_revue.json").read_text(encoding="utf-8"))["verdicts"]
-    B_ = {"empreinte": "7385d29330eab88f", "v": "B"} if "7385d29330eab88f" in retenus and verdicts.get("7385d29330eab88f", {}).get("v") == "B" else None
-    sans = copy.deepcopy(ret); sans["cibles"][k] = {"portee": "Retours sur « " + GFE["spp"] + " ».", "reservoir": [], "extraits": [B_] if B_ else []}; sans["fiches"][GFE["id"]] = k
-    leve, _ = SU.appliquer(sans, {}); garde, _ = SU.appliquer(sans, susp)
     _, al_faux = SU.appliquer(ret, dict(susp, **{"d:démarche qui n'existe pas": {}}))
-    autres = all(garde["cibles"].get(c) == v for c, v in ret["cibles"].items()) and all(garde["fiches"].get(i) == c for i, c in ret["fiches"].items())
-    ok = not incompletes and not al and B_ is not None and autres and any(e["empreinte"] == B_["empreinte"] for e in leve["cibles"][k]["extraits"]) \
-        and leve["fiches"].get(GFE["id"]) == k and k not in garde["cibles"] and GFE["id"] not in garde["fiches"] and len(al_faux) == 1
-    verifie(f"GF3 suspension des extraits : {len(lignes)} cible(s) suspendue(s), chacune affichée, datée, avec raison et décision ; les autres cibles gardent leurs extraits ; "
-            "cas faux : suspension retirée → l'extrait B (préfecture du Rhône) réapparaît sous SP-R61572 ; cible inconnue → alerte",
-            ok, f"incomplètes {incompletes}, alertes {al}, B retenu et revu {B_ is not None} ({retenus}), autres {autres}, alerte du cas faux {al_faux}")
+    if k in susp:   # suspendue : GF1 vérifie déjà qu'aucun extrait n'est affiché
+        etat, leve_ok, remise_ok, autres = "suspendue", True, True, True
+    else:
+        ex = [e["empreinte"] for e in ret.get("cibles", {}).get(k, {}).get("extraits", [])]
+        leve_ok = ret.get("fiches", {}).get(GFE["id"]) == k and bool(ex)
+        garde, _ = SU.appliquer(ret, {k: ligne})
+        remise_ok = k not in garde["cibles"] and GFE["id"] not in garde["fiches"] and garde["cibles_suspendues"].get(k) == ex
+        autres = all(garde["cibles"].get(c) == v for c, v in ret["cibles"].items() if c != k) and all(garde["fiches"].get(i) == c for i, c in ret["fiches"].items() if c != k)
+        etat = f"levée, {len(ex)} extrait(s) sous {GFE['id']}"
+    ok = not incompletes and not al and leve_ok and remise_ok and autres and len(al_faux) == 1
+    verifie(f"GF3 suspension des extraits : {len(lignes)} cible(s) suspendue(s), chacune affichée, datée, avec raison et décision ; {GFE['id']} : {etat} ; "
+            "cas faux : suspension remise → aucun extrait sous la fiche, les autres cibles gardent les leurs ; cible inconnue → alerte",
+            ok, f"incomplètes {incompletes}, alertes {al}, levée {leve_ok}, remise {remise_ok}, autres {autres}, alerte du cas faux {al_faux}")
 
 
 def points_numeriques():
