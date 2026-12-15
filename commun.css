@@ -87,6 +87,12 @@ body{font-family:var(--police)}
    Couleur : le vert FORM par défaut ; une page peut poser la sienne avec --bouton-fond, --bouton-fond-survol et
    --bouton-contour (sur body). Le défaut est écrit en valeurs, pas en var(--accent) : une page qui donne à --accent un autre
    sens (l'accueil du site : l'orange de vigilance) ne change pas la couleur de ses boutons. */
+/* Boutons de mode (décision du 15 décembre 2026, trouver-sa-demarche) : les deux modes forment une paire, toujours dans cet ordre,
+   la recherche simple d'abord (mode par défaut, le plus sûr) : « Recherche simple (sans IA) » avec une loupe, « Assistant IA (test) »
+   avec une étoile à quatre branches. Même .bouton secondaire, sans variante ni pastille (rayon radius-md) ; seul le mode que l'on
+   peut rejoindre est affiché. L'icône est décorative (SVG dans la page, 18 px, aria-hidden, currentColor, aucune fonte ni requête) ;
+   le libellé nomme le bouton ; la mention « (test) » est obligatoire. « Chercher » reste seul en .bouton grand. Contrôle CH7 de
+   scripts/assistant/test_charte.py. */
 :root{--bouton-fond:#0B5D52;--bouton-fond-survol:#08463E;--bouton-contour:#0B5D52}
 .bouton{display:inline-flex;align-items:center;justify-content:center;gap:var(--esp-1);min-height:48px;padding:0 var(--esp-3);
   border:2px solid var(--bouton-fond);border-radius:var(--radius-md);background:var(--bouton-fond);color:var(--surface);

@@ -6,9 +6,9 @@
 // Sans assistant, ce parcours n'est jamais exercé : le test simule l'assistant (window.claude.use renvoie une fonction
 // « sample » factice, qui cite une démarche), dans Chrome sans interface (protocole DevTools), sur la page du dépôt servie
 // par un petit serveur local. Vérifie :
-//   P1 réponse de l'assistant (origine « citee ») : « Voir la recherche simple, sans IA » est affiché ;
+//   P1 réponse de l'assistant (origine « citee ») : « Recherche simple (sans IA) » est affiché ;
 //   P2 un clic donne la recherche simple de la question initiale, sans repasser par l'accueil ;
-//   P3 sous la recherche simple, « Demander à l'assistant » ; un clic redemande à l'assistant la même question ;
+//   P3 sous la recherche simple, « Assistant IA (test) » ; un clic redemande à l'assistant la même question ;
 //   P4 sans assistant, aucun de ces liens ;
 //   P5 aucune exception JavaScript ;
 //   P6 version avec assistant (FORM_SANS_API) : « Voir sur la carte » porte son lien profond complet dans href dès le rendu,
@@ -90,14 +90,14 @@ const ETAT = `JSON.stringify({ origine: window.ORIGINE_RESULTATS, reponse: !docu
   const S = await session(serveur.address().port, url, true);
   await S.ev(`(()=>{ const q=document.getElementById("q"); q.value=${JSON.stringify(Q)}; document.getElementById("f").requestSubmit(); })()`); await att(4000);
   let e = JSON.parse(await S.ev(ETAT));
-  verifie("P1 réponse de l'assistant (origine « citee ») : « Voir la recherche simple, sans IA » affiché", e.origine === "citee" && e.ia && e.autre === "Voir la recherche simple, sans IA" && e.appels === 1, JSON.stringify(e));
+  verifie("P1 réponse de l'assistant (origine « citee ») : « Recherche simple (sans IA) » affiché", e.origine === "citee" && e.ia && e.autre === "Recherche simple (sans IA)" && e.appels === 1, JSON.stringify(e));
   await S.ev(`document.getElementById("vers-simple").click()`); await att(3000);
   e = JSON.parse(await S.ev(ETAT));
   verifie("P2 un clic donne la recherche simple de la même question, sans repasser par l'accueil", e.origine === "simple" && e.reponse && !e.accueil && e.q === Q && !e.ia && e.appels === 1, JSON.stringify(e));
-  verifie("P3a sous la recherche simple, « Demander à l'assistant »", e.autre === "Demander à l'assistant", JSON.stringify(e));
+  verifie("P3a sous la recherche simple, « Assistant IA (test) »", e.autre === "Assistant IA (test)", JSON.stringify(e));
   await S.ev(`document.getElementById("vers-ia").click()`); await att(4000);
   e = JSON.parse(await S.ev(ETAT));
-  verifie("P3b un clic redemande à l'assistant la même question", e.origine === "citee" && e.ia && e.appels === 2 && e.autre === "Voir la recherche simple, sans IA", JSON.stringify(e));
+  verifie("P3b un clic redemande à l'assistant la même question", e.origine === "citee" && e.ia && e.appels === 2 && e.autre === "Recherche simple (sans IA)", JSON.stringify(e));
   const exA = S.exceptions.slice(); S.fin();
 
   // P13 à P17 : forme de la réponse de l'assistant. Chaque détecteur est d'abord appliqué à la bonne réponse, puis à son cas faux.

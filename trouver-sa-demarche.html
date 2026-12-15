@@ -206,7 +206,7 @@ details.pli>summary{font-size:16px;font-weight:500;display:list-item;padding:10p
 .rep-suite .source{display:inline-flex;align-self:flex-start;padding:2px 10px;font-size:13px;color:var(--muted);border:1px solid var(--line2);border-radius:999px}
 .rep-suite .suites{display:flex;gap:8px;flex-wrap:wrap}
 .rep-suite .signaler{margin:0;font-size:13px}.rep-suite .signaler a{color:var(--muted)}
-.autre-mode{margin:0;font-size:15px}.autre-mode .lien{min-height:44px}
+.autre-mode{margin:0;font-size:15px}
 .ext{font-size:.8em;margin-left:2px}
 .bulle .corrige{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
 #ff.ff-bas{position:sticky;bottom:0;z-index:5;background:var(--paper);padding:10px 0 12px;border-top:1px solid var(--line);align-items:center}
@@ -344,7 +344,7 @@ dialog ul{margin:6px 0 0 1.1rem;padding:0;font-size:15px}dialog li{margin:4px 0}
       </div>
       <p class="perso" id="q-perso" hidden>Sans nom, numéro, adresse ni information de santé&nbsp;: une commune suffit.</p>
       <p class="avis-ia" id="avis-ia" hidden>Version de test avec IA · <a class="lien-comment" data-ancre="ia" href="https://emsnytech.github.io/form2026/trouver-sa-demarche-comment.html#ia">En savoir plus</a></p>
-      <p id="ligne-simple" hidden><button type="button" class="lien" id="simple">Recherche simple, sans IA</button></p>
+      <p id="ligne-simple" hidden><button type="button" class="bouton secondaire" id="simple"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 20 20"/></svg>Recherche simple (sans IA)</button></p>
       <details class="filtres" id="filtres"><summary>Préciser le public ou le lieu</summary>
     <div class="row">
       <label class="sel">Vous êtes
@@ -1877,6 +1877,11 @@ Promise.all([fetch(DATA + "index.json").then((r) => r.json()), SIGLES_PRETS, LIM
 }).catch(() => { $("st").textContent = MESSAGES.chargement; });
 
 // ---------- Assistant (version avec IA seulement)
+// Boutons de mode (décision du 15 décembre 2026) : une paire, même .bouton secondaire, libellés en miroir, « Recherche simple (sans IA) »
+// avec une loupe, « Assistant IA (test) » avec une étoile à quatre branches ; seul le mode que l'on peut rejoindre est affiché.
+// Icônes dessinées pour la charte, dans la page (aucune fonte ni requête), décoratives : le libellé nomme le bouton.
+const ICONE_LOUPE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 20 20"/></svg>';
+const ICONE_ETOILE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 3.5c.7 4.6 1.4 5.3 6 6-4.6.7-5.3 1.4-6 6-.7-4.6-1.4-5.3-6-6 4.6-.7 5.3-1.4 6-6Z"/><path d="M18.5 14c.3 1.9.6 2.2 2.5 2.5-1.9.3-2.2.6-2.5 2.5-.3-1.9-.6-2.2-2.5-2.5 1.9-.3 2.2-.6 2.5-2.5Z"/></svg>';
 (async () => {
   try { sample = await claude.use("sample"); } catch (e) { sample = null; }
   if (sample) {
@@ -1884,7 +1889,7 @@ Promise.all([fetch(DATA + "index.json").then((r) => r.json()), SIGLES_PRETS, LIM
     document.title = "Où faire sa démarche — FORM 2026 · version avec assistant";
   } else {
     $("ff").hidden = true;
-    if (window.FORM_ASSISTANT_URL) { $("ligne-ia").hidden = false; $("ligne-ia").innerHTML = `<button type="button" class="bouton secondaire" id="ia">Essayer avec un assistant d'IA (test)</button>`; }
+    if (window.FORM_ASSISTANT_URL) { $("ligne-ia").hidden = false; $("ligne-ia").innerHTML = `<button type="button" class="bouton secondaire" id="ia">${ICONE_ETOILE}Assistant IA (test)</button>`; }
   }
 })();
 
@@ -2585,13 +2590,13 @@ function poserQuestion(q, html) { $("fil").innerHTML = `<div class="bulle">${esc
 
 // ---------- Recherche simple (sans IA) : mêmes cartes, pastilles et liens ; une phrase tirée de la fiche, jamais inventée.
 // Passer d'un mode à l'autre sur la même question, sans repasser par l'accueil (consigne du 30 novembre) : sous une réponse de
-// l'assistant (« citee »), « Voir la recherche simple, sans IA » ; sous une recherche simple, si l'assistant est disponible et
-// qu'il reste des questions, « Demander à l'assistant ».
+// l'assistant (« citee »), « Recherche simple (sans IA) » ; sous une recherche simple, si l'assistant est disponible et
+// qu'il reste des questions, « Assistant IA (test) » (boutons de mode, 15 décembre 2026).
 function majAutreMode() {
   const el = $("autre-mode"), qi = ORIGINE === "citee" ? QUESTION_INITIALE : ORIGINE === "simple" ? QCOUR : "";
   const versSimple = ORIGINE === "citee" && sample && qi, versIa = ORIGINE === "simple" && sample && qi && used() < MAX_LIBRES;
-  el.innerHTML = versSimple ? `<button type="button" class="lien" id="vers-simple">Voir la recherche simple, sans IA</button>`
-    : versIa ? `<button type="button" class="lien" id="vers-ia">Demander à l'assistant</button>` : "";
+  el.innerHTML = versSimple ? `<button type="button" class="bouton secondaire" id="vers-simple">${ICONE_LOUPE}Recherche simple (sans IA)</button>`
+    : versIa ? `<button type="button" class="bouton secondaire" id="vers-ia">${ICONE_ETOILE}Assistant IA (test)</button>` : "";
   el.hidden = !el.innerHTML;
 }
 $("autre-mode").addEventListener("click", (ev) => {

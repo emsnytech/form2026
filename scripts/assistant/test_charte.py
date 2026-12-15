@@ -18,10 +18,13 @@ charte, aucun bouton redéfini, mêmes règles de bouton sur le site et dans la 
   celles qui lient commun.css, et la version avec assistant.
 - CH4 la version avec assistant porte commun.css dans un <style> (assembler_page.py, ADAPTATIONS_IA), à la place du lien de
   la page du site : mêmes règles de bouton, et, rendus dans Chromium, mêmes styles calculés pour « Chercher » (.bouton
-  grand), « Envoyer » (.bouton) et « Essayer avec un assistant d'IA » (.bouton secondaire). Sur ce poste, version_ia.html
+  grand), « Envoyer » (.bouton) et « Assistant IA (test) » (.bouton secondaire). Sur ce poste, version_ia.html
   elle-même est vérifiée (à jour de commun.css, mêmes styles calculés).
 - CH5 contours : un champ ou un bouton dont le contour est le seul indice (sélecteurs, codes postaux, filtres, exemples,
   « ? ») a un contour d'au moins 3:1 sur paper (line2, 1,4:1, ne suffit pas).
+- CH7 boutons de mode (décision du 15 décembre 2026) : #simple, #vers-simple (« Recherche simple (sans IA) », loupe) et #ia,
+  #vers-ia (« Assistant IA (test) », étoile) sont des .bouton secondaire, icône SVG décorative (aria-hidden, currentColor, 18 px) ;
+  « Chercher » reste seul en .bouton grand ; aucun bouton de mode en .lien. Cas faux : le balisage d'avant (.lien) est refusé.
 - CH6 cas faux : une couleur hors charte, un bouton .btn, une règle .bouton qui change le fond, un thème sombre, une version
   avec assistant sans le <style> commun, un contour line2 : chacun est refusé.
 """
@@ -146,7 +149,7 @@ def avec_style_commun(page_site, adaptations=None):
 PROPS = ["background-color", "color", "border-top-color", "border-top-width", "border-top-style", "border-radius", "min-height",
          "padding-left", "padding-right", "font-family", "font-size", "font-weight", "line-height"]
 CALCULES = f"""() => {{ window.FORM_ASSISTANT_URL = window.FORM_ASSISTANT_URL || '#'; const ia = document.getElementById('ligne-ia');
-  if (ia && !document.getElementById('ia')) {{ ia.hidden = false; ia.innerHTML = '<button type="button" class="bouton secondaire" id="ia">Essayer avec un assistant d\\'IA (test)</button>'; }}
+  if (ia && !document.getElementById('ia')) {{ ia.hidden = false; ia.innerHTML = '<button type="button" class="bouton secondaire" id="ia">Assistant IA (test)</button>'; }}
   const r = {{}}; for (const id of ['chercher', 'fgo', 'ia']) {{ const e = document.getElementById(id); if (!e) {{ r[id] = null; continue; }}
     const s = getComputedStyle(e); r[id] = Object.fromEntries({PROPS!r}.map((p) => [p, s.getPropertyValue(p)])); }}
   return r; }}"""
@@ -159,6 +162,31 @@ CONTOURS = """() => { const lum = (c) => { const m = c.match(/[\\d.]+/g).map(Num
     if (!e) { e = document.createElement(s.startsWith('.') ? 'button' : s.replace(/#.*/, '')); if (s.startsWith('.')) e.className = s.slice(1); else if (s.includes('#')) e.id = s.split('#')[1]; document.body.appendChild(e); }
     out[n] = Math.round(rap(getComputedStyle(e).borderTopColor, fond) * 100) / 100; }
   return out; }"""
+
+
+MODES = {"simple": ("Recherche simple (sans IA)", "loupe"), "vers-simple": ("Recherche simple (sans IA)", "loupe"),
+         "ia": ("Assistant IA (test)", "etoile"), "vers-ia": ("Assistant IA (test)", "etoile")}
+
+
+def boutons_modes(html):
+    """Erreurs du balisage des boutons de mode dans la page (ou le gabarit) : classe, libellé, icône."""
+    err = []
+    icones = {n: re.search(r"const ICONE_%s = '(<svg[^']*</svg>)'" % n.upper(), html) for n in ("loupe", "etoile")}
+    for n, m in icones.items():
+        if not m: err.append(f"ICONE_{n.upper()} absente"); continue
+        sv = m.group(1)
+        if not ('aria-hidden="true"' in sv and 'stroke="currentColor"' in sv and 'width="18"' in sv and 'height="18"' in sv): err.append(f"icône {n} : aria-hidden, currentColor ou 18 px manquant")
+    for i, (lib, ic) in MODES.items():
+        m = re.search(r'<button type="button" class="([^"]+)" id="%s">(.*?)</button>' % re.escape(i), html)
+        if not m: err.append(f"#{i} introuvable"); continue
+        cl, corps = m.groups()
+        if cl != "bouton secondaire": err.append(f"#{i} : classe « {cl} »")
+        texte = re.sub(r"<svg.*?</svg>|\$\{ICONE_\w+\}", "", corps).strip()
+        if texte != lib: err.append(f"#{i} : libellé « {texte} »")
+        if not (corps.startswith("${ICONE_%s}" % ic.upper()) or (icones.get(ic) and corps.startswith(icones[ic].group(1)))): err.append(f"#{i} : icône {ic} absente ou pas en tête")
+    grands = re.findall(r'<button[^>]*class="bouton grand"[^>]*id="([^"]+)"', html)
+    if grands != ["chercher"]: err.append(f".bouton grand : {grands}")
+    return err
 
 
 def main():
@@ -264,7 +292,7 @@ def main():
         site, e1 = rendu(base + A.PAGE.name)
         art, e2 = rendu(base + "__version_ia.html", html=reco)
         ecarts = {i: {k: (site[i][k], (art[i] or {}).get(k)) for k in PROPS if (site[i] or {}).get(k) != (art[i] or {}).get(k)} for i in site}
-        verifie("CH4d rendus : « Chercher », « Envoyer » et « Essayer avec un assistant d'IA » ont les mêmes styles calculés sur le site et dans la version avec assistant",
+        verifie("CH4d rendus : « Chercher », « Envoyer » et « Assistant IA (test) » ont les mêmes styles calculés sur le site et dans la version avec assistant",
                 all(site.values()) and not any(ecarts.values()) and not e1 and not e2, str({k: v for k, v in ecarts.items() if v})[:400] + " ".join(e1 + e2)[:200])
         verifie("CH4e « Chercher » est un bouton grand (56 px), fond vert FORM, texte blanc ; « Essayer… » est secondaire (sans fond, contour vert)",
                 site["chercher"]["min-height"] == "56px" and site["chercher"]["background-color"] == "rgb(11, 93, 82)" and site["chercher"]["color"] == "rgb(255, 255, 255)"
@@ -284,6 +312,12 @@ def main():
         nav.close()
     srv.shutdown()
     if srv2: srv2.shutdown()
+    # CH7 boutons de mode
+    e = boutons_modes(page)
+    verifie("CH7 boutons de mode : « Recherche simple (sans IA) » (loupe) et « Assistant IA (test) » (étoile), même .bouton secondaire, "
+            "icône décorative ; « Chercher » seul en .bouton grand", not e, " ; ".join(e))
+    ancien = page.replace('class="bouton secondaire" id="simple"', 'class="lien" id="simple"').replace('class="bouton secondaire" id="vers-ia"', 'class="lien" id="vers-ia"')
+    verifie("CH7 cas faux : un bouton de mode en .lien (balisage d'avant) est refusé", len(boutons_modes(ancien)) >= 2, str(boutons_modes(ancien)))
 
 
 if __name__ == "__main__":

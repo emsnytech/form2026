@@ -19,7 +19,7 @@ Règles que **toute** PR du dépôt suit, mise à jour des données ou non, sans
 7. **CI verte** (tous les jobs) avant de rendre le numéro de la PR.
 8. **Pas de republication de l'artefact** : seulement sur demande explicite de Philippe, après le merge (§ Artefact).
 9. **Aucun seuil ni attente de test modifié pour faire passer un blocage** : un blocage se signale, chiffres à l'appui.
-10. **Charte** : aucune couleur en dur hors de la charte, aucun bouton redéfini (`.bouton` de `commun.css`, seule source, injectée dans l'artefact) ; `scripts/assistant/test_charte.py`.
+10. **Charte** : aucune couleur en dur hors de la charte, aucun bouton redéfini (`.bouton` de `commun.css`, seule source, injectée dans l'artefact) ; `scripts/assistant/test_charte.py`. Boutons de mode (15 décembre 2026) : toujours en paire et dans cet ordre, « Recherche simple (sans IA) » (loupe) puis « Assistant IA (test) » (étoile), même `.bouton secondaire`, seul le mode que l'on peut rejoindre affiché ; icône décorative, le libellé nomme le bouton, mention « (test) » obligatoire ; « Chercher » seul en `.bouton grand` (CH7 de `test_charte.py`).
 
 ## Déroulé court
 
