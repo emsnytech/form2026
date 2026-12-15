@@ -367,6 +367,41 @@
   }
   .btn-primary:hover{filter:brightness(1.1)}
 
+/* tableau de bord : début — trois zones de l'onglet Statistiques (journal des publications, 15 décembre 2026). Tokens de la
+   charte (copie du :root de commun.css, contrôlée par test_tableau_de_bord.py), limités à #tdb : le reste de la page garde les siens. */
+#tdb{--accent:#0B5D52; --accent-fonce:#08463E; --focus:#0B5D52; --paper:#fbf9f5; --surface:#ffffff; --ink:#1e2022; --muted:#5c6066; --doux:#f1eee7; --line:#e2dfd7; --line2:#d6d3cb; --admin:#1d4ed8; --admin-doux:#eff6ff; --usager:#15803d; --usager-doux:#f0fdf4; --warn:#b45309; --warn-doux:#fffbeb; --bad:#b91c1c; --bad-doux:#fef2f2; --min:#0e7490; --min-doux:#ecfeff; --urgent:#8A3B12; --urgent-fond:#FDF0E7; --saison:#1F4D7A; --saison-fond:#EAF1F8; --pastille-fond:#E6F0EE; --carte-n1:#5E9E91; --carte-n2:#3F8A7B; --carte-n3:#1F6D5F; --carte-n4:#0B4A41; --carte-survol:#F2B84B; --carte-vide:#5c6066; --esp-1:8px; --esp-2:16px; --esp-3:24px; --esp-4:40px; --radius-xs:4px; --radius-sm:8px; --radius-md:10px; --radius-lg:12px; --radius-pastille:999px; --cible-tactile:44px; --bouton-hauteur:56px; --focus-anneau:3px; --largeur-page:1120px; --largeur-lecture:29em; --police:Arial, Helvetica, "Liberation Sans", sans-serif;}
+#tdb{font-family:var(--police);color:var(--ink);background:var(--paper);border:1px solid var(--line2);border-radius:var(--radius-lg);
+  padding:var(--esp-3);margin:0 0 var(--esp-4);line-height:1.5}
+#tdb h2{font-family:var(--police);font-weight:700;font-size:1.25rem;color:var(--ink);margin:0 0 var(--esp-1)}
+#tdb h3{font-family:var(--police);font-weight:700;font-size:1.05rem;color:var(--ink);margin:0 0 var(--esp-1)}
+#tdb h4{font-family:var(--police);font-weight:700;font-size:.95rem;color:var(--ink);margin:var(--esp-3) 0 var(--esp-1)}
+#tdb .tdb-zone{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius-lg);padding:var(--esp-3);margin-top:var(--esp-3)}
+#tdb .tdb-intro,#tdb .tdb-methode{color:var(--muted);max-width:var(--largeur-lecture);margin:0 0 var(--esp-1)}
+#tdb .tdb-methode{max-width:none;background:var(--min-doux);border-left:4px solid var(--min);color:var(--ink);padding:var(--esp-1) var(--esp-3);border-radius:var(--radius-sm)}
+#tdb .tdb-chiffres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--esp-1);margin:var(--esp-3) 0 0}
+#tdb .tdb-chiffre{border:1px solid var(--line2);border-radius:var(--radius-sm);padding:var(--esp-1) var(--esp-3)}
+#tdb .tdb-chiffre .v{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+#tdb .tdb-chiffre .e{font-weight:700;font-variant-numeric:tabular-nums}
+#tdb .tdb-chiffre .l{color:var(--muted)}
+#tdb .hausse{color:var(--usager)} #tdb .baisse{color:var(--bad)} #tdb .stable{color:var(--muted)}
+#tdb .tdb-deux{display:grid;grid-template-columns:1fr 1fr;gap:var(--esp-3)}
+#tdb ol,#tdb ul{margin:0;padding-left:1.4em}
+#tdb li{padding:2px 0;border-bottom:1px solid var(--line)}
+#tdb .n{font-variant-numeric:tabular-nums;color:var(--muted)}
+#tdb .tdb-table{overflow-x:auto}
+#tdb table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+#tdb th,#tdb td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+#tdb th:first-child,#tdb td:first-child{text-align:left}
+#tdb thead th{text-transform:none;letter-spacing:normal;font-size:.85rem;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line2);white-space:normal;vertical-align:bottom}
+#tdb .court{color:var(--warn)}
+#tdb .tdb-point{border:1px solid var(--line2);border-left:4px solid var(--warn);border-radius:var(--radius-sm);padding:var(--esp-1) var(--esp-3);margin:var(--esp-1) 0;background:var(--surface)}
+#tdb .tdb-regle{display:inline-block;background:var(--warn-doux);color:var(--warn);font-weight:700;border-radius:var(--radius-xs);padding:0 6px;margin-right:6px}
+#tdb .tdb-point .chiffres{color:var(--muted);font-size:.9rem;margin-top:2px}
+#tdb details{margin-top:var(--esp-3)} #tdb summary{cursor:pointer;color:var(--accent);font-weight:700}
+#tdb :focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
+@media (max-width:700px){ #tdb{padding:var(--esp-1)} #tdb .tdb-zone{padding:var(--esp-1) 12px}
+  #tdb .tdb-chiffres{grid-template-columns:repeat(2,minmax(0,1fr))} #tdb .tdb-deux{grid-template-columns:1fr} }
+/* tableau de bord : fin */
 </style>
 
 <p class="topnav" data-rubrique="donnees"><!-- nav:début --><a href="index.html">FORM 2026</a> · <a href="index.html#mesurer">Mesurer</a> · <a href="index.html#concevoir">Concevoir</a> · <a href="index.html#situer">Situer</a> · <a href="index.html#donnees" aria-current="page">Données</a><!-- nav:fin --></p>
@@ -3175,6 +3210,75 @@
   }
 
   /* ================= STATISTIQUES ================= */
+  
+  /* tableau de bord : début — journal des publications (donnees/assistant/journal_publications.json, écrit par
+     journal_publications.py) ; trois zones en tête de l'onglet Statistiques. Les points à retenir viennent du journal
+     (règles A à F), jamais rédigés ici. */
+  let JOURNAL = null;
+  const TDB_TYPES = {service_deconcentre_de_l_etat:"Services déconcentrés de l'État", administration_centrale:'Administrations centrales',
+    operateur_d_etat:"Opérateurs de l'État", collectivite_territoriale:'Collectivités territoriales', etablissement_enseignement:"Établissements d'enseignement",
+    association:'Associations', autre:'Autres', 'non renseigné':'Type non renseigné'};
+  const TDB_MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  function tdbDate(d){ const [a,m,j] = d.split('-').map(Number); return `${j===1?'1er':j} ${TDB_MOIS[m-1]} ${a}`; }
+  function tdbSigne(n, dec){ if(n===null||n===undefined) return '—'; const v = dec ? Math.abs(n).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1}) : Math.abs(n).toLocaleString('fr-FR');
+    return n>0 ? '+'+v : (n<0 ? '−'+v : '0'); }
+  function tdbSens(n){ return n>0 ? 'hausse' : (n<0 ? 'baisse' : 'stable'); }
+  function tdbEsc(x){ return String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  function tdbHtml(J){
+    const R = J.releves, D = R[R.length-1], P = R[R.length-2];
+    if(!D || !P || D.precedent!==P.date) return '<p>Journal des publications : pas encore deux relevés comparables.</p>';
+    const ind = [['total','démarches'],['publiees','publiées'],['dossiers','dossiers déposés (cumul)'],['organismes','organismes (SIRET distincts)']];
+    const z1 = `<section class="tdb-zone" id="tdb-depuis" aria-labelledby="tdb-h1">
+      <h3 id="tdb-h1">Depuis la dernière publication</h3>
+      <p class="tdb-intro" id="tdb-dates">Export du <b>${tdbDate(D.date)}</b> comparé à celui du <b>${tdbDate(P.date)}</b>, ${D.jours} jours plus tôt : ${fmtInt(D.ajoutees)} démarches ajoutées, ${fmtInt(D.retirees)} retirées.</p>
+      <div class="tdb-chiffres">${ind.map(([k,l])=>{ const e = D[k]-P[k];
+        return `<div class="tdb-chiffre"><div class="v">${fmtInt(D[k])}</div><div class="e ${tdbSens(e)}">${tdbSigne(e)}</div><div class="l">${l}</div></div>`; }).join('')}</div>
+      <div class="tdb-deux">
+        <div><h4>Ajouts par type d'organisme</h4><ul>${Object.entries(D.ajouts_par_type||{}).map(([t,n])=>`<li>${tdbEsc(TDB_TYPES[t]||t)} <span class="n">${fmtInt(n)}</span></li>`).join('')}</ul></div>
+        <div><h4>Les cinq organismes qui en ont le plus ajouté</h4><ol>${(D.ajouts_top_organismes||[]).map(([o,n])=>`<li>${tdbEsc(o)} <span class="n">${fmtInt(n)}</span></li>`).join('')}</ol></div>
+      </div></section>`;
+    const suivis = R.filter(r=>r.precedent);
+    const jours = suivis.map(r=>r.jours);
+    const listeJ = jours.length>1 ? jours.slice(0,-1).join(', ')+' et '+jours[jours.length-1] : String(jours[0]);
+    const col = [['ajoutees','Ajoutées'],['retirees','Retirées'],['total','Démarches (solde)'],['publiees','Publiées (solde)'],['dossiers','Dossiers'],['organismes','Organismes']];
+    const z2 = `<section class="tdb-zone" id="tdb-tendances" aria-labelledby="tdb-h2">
+      <h3 id="tdb-h2">Tendances</h3>
+      <p class="tdb-methode" id="tdb-methode"><b>Règle de méthode.</b> Les publications ne sont pas régulières : de ${Math.min(...jours)} à ${Math.max(...jours)} jours entre deux relevés
+        (${listeJ} jours, dans l'ordre ; ${jours[0]} jours entre les deux premiers, ${jours[1]} entre le deuxième et le troisième). Les écarts bruts ne se comparent donc pas entre eux :
+        chaque écart est ramené à la semaine (écart × 7 ÷ nombre de jours), et l'intervalle réel de chaque relevé est indiqué.
+        Sur un intervalle court, le rythme hebdomadaire amplifie les variations : à lire avec prudence.</p>
+      <div class="tdb-table"><table id="tdb-rythme"><caption class="tdb-intro" style="text-align:left;caption-side:top">Rythme hebdomadaire, par relevé</caption>
+        <thead><tr><th scope="col">Relevé</th><th scope="col">Intervalle réel</th>${col.map(([,l])=>`<th scope="col">${l} par semaine</th>`).join('')}</tr></thead>
+        <tbody>${R.slice().reverse().map(r=>`<tr><th scope="row">${tdbDate(r.date)}</th>${r.precedent
+          ? `<td class="${r.jours<7?'court':''}">${r.jours} jours${r.jours<7?' (court)':''}</td>`+col.map(([k])=>`<td>${k==='ajoutees'||k==='retirees' ? (r.par_semaine[k]).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1}) : tdbSigne(r.par_semaine[k],true)}</td>`).join('')
+          : `<td colspan="${col.length+1}" style="text-align:left">premier relevé : ${fmtInt(r.total)} démarches, ${fmtInt(r.publiees)} publiées</td>`}</tr>`).join('')}</tbody></table></div>
+      <details><summary>Valeurs brutes de chaque relevé</summary><div class="tdb-table"><table>
+        <thead><tr><th scope="col">Relevé</th><th scope="col">Démarches</th><th scope="col">Publiées</th><th scope="col">Dépubliées</th><th scope="col">Closes</th><th scope="col">Dossiers</th><th scope="col">Organismes</th><th scope="col">Ajoutées</th><th scope="col">Retirées</th></tr></thead>
+        <tbody>${R.slice().reverse().map(r=>`<tr><th scope="row">${tdbDate(r.date)}</th>${['total','publiees','depubliees','closes','dossiers','organismes'].map(k=>`<td>${fmtInt(r[k])}</td>`).join('')}<td>${r.precedent?fmtInt(r.ajoutees):'—'}</td><td>${r.precedent?fmtInt(r.retirees):'—'}</td></tr>`).join('')}</tbody></table></div></details>
+      </section>`;
+    const avec = R.slice().reverse().filter(r=>(r.points||[]).length);
+    const TDB_CH = {avant:'avant', apres:'après', ecart:'écart', jours:'intervalle (jours)', pct_semaine:'% par semaine', colonnes_avant:'colonnes avant',
+      colonnes_apres:'colonnes après', apparus:'apparus', disparus:'disparus', type:'type', demarches:'démarches', organisme:'organisme', demarche:'démarche',
+      dossiers:'dossiers', publiees_avant:'publiées avant', publiees_apres:'publiées après', total_avant:'total avant', total_apres:'total après', closes_ecart:'écart des closes'};
+    const ch = (o)=>Object.entries(o).filter(([,v])=>!(Array.isArray(v)&&!v.length)).map(([k,v])=>`${tdbEsc(TDB_CH[k]||k)} : ${tdbEsc(Array.isArray(v)?v.join(', '):(typeof v==='number'?v.toLocaleString('fr-FR'):(TDB_TYPES[v]||v)))}`).join(' · ');
+    const z3 = `<section class="tdb-zone" id="tdb-points" aria-labelledby="tdb-h3">
+      <h3 id="tdb-h3">Points à retenir</h3>
+      <p class="tdb-intro">Produits par des règles, jamais rédigés à la main : chaque point affiche la règle qui l'a déclenché et ses chiffres.</p>
+      ${avec.length ? avec.map(r=>`<h4>Export du ${tdbDate(r.date)} (comparé au ${tdbDate(r.precedent)})</h4>`+r.points.map(p=>`<div class="tdb-point" data-regle="${p.regle}"><span class="tdb-regle">Règle ${p.regle}</span>${tdbEsc(p.libelle)}<div class="chiffres">${ch(p.chiffres)}</div></div>`).join('')).join('') : '<p>Aucun point pour les relevés du journal.</p>'}
+      <details><summary>Les six règles et leurs seuils</summary><ul>${Object.entries(J.regles).map(([k,v])=>`<li><b>${k}</b> : ${tdbEsc(v)}</li>`).join('')}</ul>
+        <p class="tdb-intro">Seuils (sources.json, à valider) : variation hebdomadaire ${Object.entries(J.seuils.variation_hebdo_pct).map(([k,v])=>`${k} ${String(v).replace('.',',')} %`).join(', ')} ; organisme entrant : plus de ${J.seuils.organisme_entrant_demarches} démarches ; démarche arrivée : plus de ${fmtInt(J.seuils.demarche_arrivee_dossiers)} dossiers.</p></details>
+      </section>`;
+    return `<h2>Tableau de bord des publications</h2><p class="tdb-intro">Ce qui a changé d'un export à l'autre du descriptif des démarches (data.gouv.fr), relevé à chaque mise à jour.</p>${z1}${z2}${z3}`;
+  }
+  function remplirTableauDeBord(){
+    const el = document.getElementById('tdb'); if(!el) return;
+    if(JOURNAL){ el.innerHTML = tdbHtml(JOURNAL); return; }
+    fetch('donnees/assistant/journal_publications.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(J=>{ JOURNAL = J; const e = document.getElementById('tdb'); if(e) e.innerHTML = tdbHtml(J); })
+      .catch(()=>{ const e = document.getElementById('tdb'); if(e) e.innerHTML = '<p>Journal des publications indisponible.</p>'; });
+  }
+  /* tableau de bord : fin */
+
   function renderStatsTab(){
     // --- Bloc A : volumétrie brute/nette à l'échelle de l'écosystème connu ---
     const dilaLoaded = DILA.length; // univers DILA déjà net (doublons avec démarche numérique retirés)
@@ -3248,6 +3352,7 @@
     }
 
     content.innerHTML = `
+      <section id="tdb" aria-live="polite"><p>Chargement du journal des publications…</p></section>
       <h2 style="font-size:1.2rem;margin-bottom:4px">Statistiques — vue d'ensemble de l'écosystème connu</h2>
       <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px;max-width:80ch">
         Cette page combine trois échelles de calcul, à ne pas mélanger : <b>brut/net</b> et <b>répartition par public
@@ -3343,6 +3448,7 @@
         <p style="font-size:.76rem;color:var(--muted);margin-top:10px">Chiffres arrondis, à toujours lire avec leur fourchette (bas/haut pour le CERFA, 30 %/60 % FranceConnect pour la démarche numérique) — jamais un seul scénario isolé. CERFA déjà dématérialisés ailleurs (ex. via un portail sectoriel ou une démarche numérique locale déjà identifiée) exclus de leur total quand repéré.</p>
       </div>
     `;
+    remplirTableauDeBord();
   }
 
   /* ================= FICHE ================= */
