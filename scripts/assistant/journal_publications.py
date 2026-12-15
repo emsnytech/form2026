@@ -17,8 +17,10 @@ de dossiers, ajouts par type d'organisme, cinq organismes ayant le plus ajouté,
 précédent export) et démarches arrivées avec le plus de dossiers, puis le rythme ramené à la semaine. Une date déjà
 relevée est remplacée, jamais doublée.
 
-Le nombre de colonnes d'une ligne slim varie selon l'export (9 jusqu'au 1er décembre 2026, 10 depuis le 8 décembre : nom
-du service) : chaque ligne est complétée à la longueur de COLONNES, jamais indexée en aveugle.
+Le nombre de colonnes d'une ligne slim varie selon le relevé (9 jusqu'au 1er décembre 2026, 10 depuis le 8 décembre : nom
+du service, que extraire_slim.py garde depuis le 9 décembre ; il existait déjà dans l'export) : chaque ligne est complétée à
+la longueur de COLONNES, jamais indexée en aveugle. Une colonne inconnue donne une ALERTE, jamais un arrêt (le script est la
+dernière étape de la préparation et ne bloque pas la mise à jour) : ses valeurs sont ignorées et la règle B la nomme.
 
 Points à retenir : règles A à F, seuils dans donnees/assistant/sources.json (« seuils » → « journal_publications »). Chaque
 point porte sa règle et ses chiffres ; aucun n'est rédigé à la main.
@@ -54,16 +56,22 @@ def slims(carto):
 
 
 def lire(chemin):
-    """Lignes du slim en dictionnaires, chacune complétée à la longueur de COLONNES ; rend (lignes, colonnes présentes)."""
+    """Lignes du slim en dictionnaires, chacune complétée à la longueur de COLONNES ; rend (lignes, colonnes présentes).
+    Une ligne plus longue que les colonnes connues ne bloque rien (le script tourne en fin de préparation, jamais de blocage) :
+    ALERTE, les champs en trop sont ignorés (jamais lus en aveugle), et la colonne inconnue est nommée dans « colonnes »
+    (« colonne 11 (inconnue) »), où la règle B la signale."""
     lignes, n_max = [], 0
     with open(chemin, encoding="utf-8") as f:
         for l in f:
             if not l.strip(): continue
             r = json.loads(l)
-            if len(r) > len(COLONNES): sys.exit(f"ARRÊT : {chemin} a une ligne de {len(r)} colonnes, plus que les {len(COLONNES)} connues")
             n_max = max(n_max, len(r))
-            lignes.append(dict(zip(COLONNES, list(r) + [None] * (len(COLONNES) - len(r)))))
-    return lignes, COLONNES[:n_max]
+            lignes.append(dict(zip(COLONNES, list(r[:len(COLONNES)]) + [None] * (len(COLONNES) - len(r)))))
+    inconnues = [f"colonne {k} (inconnue)" for k in range(len(COLONNES) + 1, n_max + 1)]
+    if inconnues:
+        print(f"ALERTE : {chemin} a des lignes de {n_max} colonnes, plus que les {len(COLONNES)} connues : {', '.join(inconnues)} ignorée(s) ; "
+              "relevé écrit avec les colonnes connues (règle B) ; ajouter la colonne à COLONNES de journal_publications.py et à extraire_slim.py")
+    return lignes, COLONNES[:n_max] + inconnues
 
 
 def nb(n):
@@ -120,8 +128,8 @@ def points(releves, seuils):
                           "chiffres": {"avant": P[k], "apres": R[k], "ecart": d, "jours": R["jours"], "pct_semaine": round(pct, 2)}})
         apparus = [c for c in R["colonnes"] if c not in P["colonnes"]]; disparus = [c for c in P["colonnes"] if c not in R["colonnes"]]
         if apparus or disparus:   # B : champ apparu ou disparu
-            L.append({"regle": "B", "libelle": "champ de l'export " + " ; ".join(x for x in (f"apparu : {', '.join(apparus)}" if apparus else "",
-                                                                                         f"disparu : {', '.join(disparus)}" if disparus else "") if x),
+            L.append({"regle": "B", "libelle": " ; ".join(x for x in (f"colonne apparue dans le relevé : {', '.join(apparus)}" if apparus else "",
+                                                                     f"colonne disparue du relevé : {', '.join(disparus)}" if disparus else "") if x),
                       "chiffres": {"colonnes_avant": len(P["colonnes"]), "colonnes_apres": len(R["colonnes"]), "apparus": apparus, "disparus": disparus}})
         for t in R["par_type"]:   # C : type d'organisme jamais vu
             if t not in vus:
@@ -144,7 +152,7 @@ def points(releves, seuils):
 
 
 REGLES = {"A": "variation d'un indicateur, ramenée à la semaine, au-delà de son seuil",
-          "B": "champ qui apparaît ou disparaît dans l'export",
+          "B": "colonne qui apparaît ou disparaît dans le relevé (le slim lu, produit par extraire_slim.py : la cause peut être notre extraction autant que l'export de data.gouv.fr)",
           "C": "type d'organisme jamais vu",
           "D": "organisme qui entre avec plus de N démarches d'un coup",
           "E": "démarche qui arrive avec plus de N dossiers",

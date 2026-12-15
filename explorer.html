@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>FORM 2026 — Explorer</title>
 <meta name="description" content="Tout ce que l'on sait déjà des démarches administratives : public cible et potentiel API — adaptation 2026 de l'application FORM (FileMaker, 2015)." />
@@ -401,6 +402,11 @@
 #tdb :focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
 @media (max-width:700px){ #tdb{padding:var(--esp-1)} #tdb .tdb-zone{padding:var(--esp-1) 12px}
   #tdb .tdb-chiffres{grid-template-columns:repeat(2,minmax(0,1fr))} #tdb .tdb-deux{grid-template-columns:1fr} }
+/* Mode sombre : explorer.html a un thème sombre (automatique et manuel), la charte non. En sombre, #tdb reprend les valeurs du :root
+   sombre d'explorer.html pour les tokens qu'il redéfinit (line2 ← line-strong, *-doux ← *-soft), dans deux blocs qui imitent les
+   siens ; contrôlé par test_tableau_de_bord.py (TB5, TB6). Le bloc de méthode prend le fond de la page (min-doux n'a pas d'équivalent). */
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #tdb{--paper:#18181b; --surface:#27272a; --ink:#f3f4f6; --muted:#9ca3af; --line:#3f3f46; --line2:#3f3f46; --accent:#60a5fa; --admin:#60a5fa; --admin-doux:#1e3a8a; --usager:#4ade80; --usager-doux:#14532d; --warn:#f59e0b; --warn-doux:#451a03; --bad:#f87171;} :root:not([data-theme="light"]) #tdb .tdb-methode{background:var(--paper)} }
+:root[data-theme="dark"] #tdb{--paper:#18181b; --surface:#27272a; --ink:#f3f4f6; --muted:#9ca3af; --line:#3f3f46; --line2:#3f3f46; --accent:#60a5fa; --admin:#60a5fa; --admin-doux:#1e3a8a; --usager:#4ade80; --usager-doux:#14532d; --warn:#f59e0b; --warn-doux:#451a03; --bad:#f87171;} :root[data-theme="dark"] #tdb .tdb-methode{background:var(--paper)}
 /* tableau de bord : fin */
 </style>
 
@@ -3210,6 +3216,7 @@
   }
 
   /* ================= STATISTIQUES ================= */
+  
   
   /* tableau de bord : début — journal des publications (donnees/assistant/journal_publications.json, écrit par
      journal_publications.py) ; trois zones en tête de l'onglet Statistiques. Les points à retenir viennent du journal

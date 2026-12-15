@@ -2,7 +2,7 @@
  "objet": "Journal des publications : un relevé d'indicateurs par export du descriptif des démarches (data.gouv.fr), lu dans le slim de l'export. Écrit par scripts/assistant/journal_publications.py (préparation de maj.py), fichier produit : il se régénère (--reconstruire depuis les slims archivés). Lu par l'onglet « Statistiques » d'explorer.html. « points » : points à retenir produits par les règles A à F, seuils de sources.json.",
  "regles": {
   "A": "variation d'un indicateur, ramenée à la semaine, au-delà de son seuil",
-  "B": "champ qui apparaît ou disparaît dans l'export",
+  "B": "colonne qui apparaît ou disparaît dans le relevé (le slim lu, produit par extraire_slim.py : la cause peut être notre extraction autant que l'export de data.gouv.fr)",
   "C": "type d'organisme jamais vu",
   "D": "organisme qui entre avec plus de N démarches d'un coup",
   "E": "démarche qui arrive avec plus de N dossiers",
@@ -12,7 +12,7 @@
   "variation_hebdo_pct": {
    "total": 0.5,
    "publiees": 0.5,
-   "dossiers": 1,
+   "dossiers": 0.6,
    "organismes": 0.5
   },
   "organisme_entrant_demarches": 10,
@@ -559,7 +559,7 @@
     },
     {
      "regle": "B",
-     "libelle": "champ de l'export apparu : service",
+     "libelle": "colonne apparue dans le relevé : service",
      "chiffres": {
       "colonnes_avant": 9,
       "colonnes_apres": 10,
