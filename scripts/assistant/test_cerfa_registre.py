@@ -11,8 +11,10 @@ R1  effectifs : 2 055 VersionCerfa, 2 035 codes distincts, 19 codes à plusieurs
 R2  une seule racine="true" par code, la version la plus haute (structurel).
 R3  taux de remplissage des champs retenus.
 R4  valeurs de type : static, dynamic, specimen, absent.
-R5  AUCUNE balise ni attribut, ni dans le XML ni dans son schéma XSD, ne décrit les champs, rubriques ou questions du
-    formulaire (structurel) : s'il en apparaît, c'est une nouvelle majeure, le test échoue pour qu'on ne la manque pas.
+R5  inventaire FIGÉ (structurel) : la liste exacte, par leurs noms, des 18 balises XML, des 18 éléments XSD et des attributs
+    (XML et XSD) de l'instantané du 16 décembre 2026. Toute balise, tout élément ou attribut nouveau, quel que soit son nom,
+    fait échouer le test : c'est le filet. Le motif des noms (champ, rubrique, question…) qualifie le diagnostic « NOUVELLE
+    MAJEURE ». Mettre à jour l'inventaire est une décision, pas une correction de test.
 R6  la collecte ne bloque jamais : archive illisible, XML d'une autre forme, source injoignable → ALERTE, code 0, fichier
     précédent gardé ; balise de champ ajoutée → ALERTE « nouvelle majeure », fichier écrit.
 """
@@ -81,13 +83,44 @@ def r4(d):
     c = types(d); return set(c) <= set(TYPES) and all(proche(c.get(k, 0), n) for k, n in TYPES.items())
 
 
+# Inventaire FIGÉ de l'instantané du 16 décembre 2026 (2 h 30), par les noms. C'est le filet : toute balise, tout élément ou
+# tout attribut nouveau, quel que soit son nom, fait échouer R5. Le motif CHAMPS_FORMULAIRE n'est que le diagnostic (alerte
+# « NOUVELLE MAJEURE » quand le nom est parlant). Mettre à jour ces listes est une DÉCISION, pas une correction de test :
+# on regarde d'abord pourquoi elles ont changé (LISEZMOI_cerfa_registre.md).
+BALISES_XML = ["Annexe", "AnnexeRefCerfa", "AttributionMinisterielle", "CerfaGuide", "CouvertureGeographique", "DateCreation", "DateEffet",
+               "DateHomologation", "DemarcheEnLigne", "Emetteur", "FondementsJuridiques", "Legifrance", "Notice", "NumeroEmetteur", "Odl", "Titre",
+               "VersionCerfa", "p"]
+ELEMENTS_XSD = ["Annexe", "AnnexeRefCerfa", "AttributionMinisterielle", "CerfaGuide", "Cerfas", "CouvertureGeographique", "DateCreation", "DateEffet",
+                "DateHomologation", "DemarcheEnLigne", "Emetteur", "FondementsJuridiques", "Legifrance", "Notice", "NumeroEmetteur", "Odl", "Titre",
+                "VersionCerfa"]
+ATTRIBUTS_XML = ["Annexe@numero", "Annexe@url", "Annexe@urlPage", "Annexe@urlRacine", "AnnexeRefCerfa@url", "AnnexeRefCerfa@urlRacine", "CerfaGuide@url",
+                 "DemarcheEnLigne@url", "Emetteur@ministere", "Emetteur@service", "Legifrance@url", "Notice@code", "Notice@url", "Notice@urlPage",
+                 "Notice@urlRacine", "Notice@version", "VersionCerfa@ID", "VersionCerfa@code", "VersionCerfa@racine", "VersionCerfa@type",
+                 "VersionCerfa@url", "VersionCerfa@urlPage", "VersionCerfa@urlRacine", "VersionCerfa@version"]
+ATTRIBUTS_XSD = ["ID", "code", "ministere", "numero", "racine", "service", "type", "url", "version"]
+
+
+def ecarts_inventaire(d):
+    """Écarts à l'inventaire figé : {liste: (ajoutés, retirés)}, vide si identique."""
+    vu = {"balises XML": sorted(d["balises"]), "éléments XSD": sorted(d["schema"]["elements"]),
+          "attributs XML": sorted(d["attributs"]), "attributs XSD": sorted(d["schema"]["attributs"])}
+    fige = {"balises XML": BALISES_XML, "éléments XSD": ELEMENTS_XSD, "attributs XML": ATTRIBUTS_XML, "attributs XSD": ATTRIBUTS_XSD}
+    return {k: (sorted(set(vu[k]) - set(fige[k])), sorted(set(fige[k]) - set(vu[k]))) for k in fige if vu[k] != sorted(fige[k])}
+
+
 def de_formulaire(d):
     noms = list(d["balises"]) + [k.split("@")[1] for k in d["attributs"]] + d["schema"]["elements"] + d["schema"]["attributs"]
     return sorted({x for x in noms if CHAMPS_FORMULAIRE.search(x)})
 
 
 def r5(d):
-    return not de_formulaire(d) and "VersionCerfa" in d["balises"] and "Titre" in d["schema"]["elements"]
+    return not ecarts_inventaire(d) and not de_formulaire(d)
+
+
+def diagnostic_r5(d):
+    e = ecarts_inventaire(d); f = de_formulaire(d)
+    return ("NOUVELLE MAJEURE, noms qui évoquent les champs du formulaire : " + ", ".join(f) + " ; " if f else "") + \
+        " ; ".join(f"{k} : ajout {a or '—'}, retrait {r or '—'}" for k, (a, r) in e.items()) + (" (décision à prendre : voir LISEZMOI_cerfa_registre.md)" if e else "")
 
 
 def main():
@@ -127,13 +160,19 @@ def main():
     faux("200 types perdus", not r4(m))
     m = copy.deepcopy(d); m["versions"][0]["type"] = "interactif"; faux("valeur de type inconnue", not r4(m))
 
-    verifie(f"R5 aucune balise ni attribut (XML : {len(d['balises'])} balises ; XSD : {len(d['schema']['elements'])} éléments) ne décrit les champs, "
-            "rubriques ou questions du formulaire", r5(d), str(de_formulaire(d)))
-    for nom, f in {"balise <Champ> dans le XML": lambda m: m["balises"].update({"Champ": 12}),
+    verifie(f"R5 inventaire figé au 16 décembre 2026, par les noms : balises XML {', '.join(BALISES_XML)} ; éléments XSD {', '.join(ELEMENTS_XSD)} ; "
+            f"et les {len(ATTRIBUTS_XML)} attributs XML et {len(ATTRIBUTS_XSD)} attributs XSD listés dans le test. Rien de plus, rien de moins ; "
+            "et aucun nom qui évoque les champs, rubriques ou questions du formulaire", r5(d), diagnostic_r5(d))
+    for nom, f in {"balise <Libelle> ajoutée (nom muet : passait avant l'inventaire figé)": lambda m: m["balises"].update({"Libelle": 40}),
+                   "élément <Intitule> déclaré dans le XSD (nom muet)": lambda m: m["schema"]["elements"].append("Intitule"),
+                   "attribut Annexe@bloc (nom muet)": lambda m: m["attributs"].update({"Annexe@bloc": 3}),
+                   "balise Odl disparue": lambda m: m["balises"].pop("Odl"),
+                   "balise <Champ> dans le XML": lambda m: m["balises"].update({"Champ": 12}),
                    "élément <Rubrique> déclaré dans le XSD": lambda m: m["schema"]["elements"].append("Rubrique"),
-                   "attribut question= sur une balise": lambda m: m["attributs"].update({"Annexe@question": 3}),
                    "balise <FormField> (anglais)": lambda m: m["balises"].update({"FormField": 1})}.items():
         m = copy.deepcopy(d); f(m); faux(nom, not r5(m))
+    m = copy.deepcopy(d); m["balises"]["Libelle"] = 1; m["balises"]["Champ"] = 1; dg = diagnostic_r5(m)
+    faux("diagnostic : <Champ> qualifié de NOUVELLE MAJEURE, <Libelle> nommé comme ajout", "NOUVELLE MAJEURE" in dg and "Champ" in dg.split(";")[0] and "Libelle" in dg)
 
     r6()
     print(f"\nCas faux : {faux_vus} vus sur {faux_total}.")
