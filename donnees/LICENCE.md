@@ -77,9 +77,24 @@ Le descriptif de Démarche Numérique, dont plusieurs de ces productions dérive
 index.json étant une base dérivée du descriptif de Démarche Numérique, c'est vraisemblablement le second cas qui
 s'applique. Lecture à faire confirmer par un juriste avant d'être tenue pour acquise.
 
-**Cas à part : `assistant/index.json`.** S'il relève de l'article 4.2.a, il ne peut pas être proposé « sous Licence
-Ouverte 2.0 ou CC BY 4.0 au choix » comme les productions propres du projet. Il est donc listé à part, avec cette réserve,
-sans que la question soit tranchée ici.
+**Cas à part : `assistant/index.json` et cinq familles de fichiers.** Couverture mesurée, en démarches, sur les 12 512
+de `assistant/index.json` :
+
+| Fichiers | Démarches couvertes |
+|---|---|
+| `assistant/details_dn/*` | 12 439 (99 %) |
+| `assistant/contacts_dn/*` | 11 948 (95 %) |
+| `gains/demarches_gains_v8.csv` | 11 299 (90 %) |
+| `base-juridique/juridique_niveau1.csv` | 11 292 (90 %) |
+| `assistant/services_dn.json` | 10 332 (83 %) |
+
+S'ils relèvent de l'article 4.2.a, `assistant/index.json` et ces cinq familles ne peuvent pas être proposés « sous Licence
+Ouverte 2.0 ou CC BY 4.0 au choix » comme les productions propres du projet. Ils sont donc listés à part, avec cette
+réserve, sans que la question soit tranchée ici.
+
+Question à poser au juriste : « contacts_dn et details_dn tirent leurs colonnes des pages publiques des démarches, et non
+du fichier descriptif ; seule la liste des démarches vient du descriptif. Une base dont l'ensemble des lignes provient du
+descriptif, mais dont les colonnes viennent d'ailleurs, est-elle une base dérivée au sens de l'article 4.2.a ? »
 
 **Point ouvert, non traité ici.** `assistant/points_numeriques_prefectures.json` (ODbL) est copié dans l'artefact par
 `scripts/assistant/assembler_page.py`, et la page de l'artefact ne porte aucune mention de l'ODbL. Une base ODbL y est
