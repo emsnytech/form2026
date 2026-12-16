@@ -69,9 +69,21 @@ plus de leurs propres calculs. C'est le cas d'`assistant/index.json`, d'`assista
 « Licence Ouverte / Open Licence »). Leurs sources sont nommées dans le LISEZMOI de chaque sous-dossier.
 
 Le descriptif de Démarche Numérique, dont plusieurs de ces productions dérivent, figure au catalogue de data.gouv.fr sous
-« Open Data Commons Attribution License » (odc-by), et non sous l'ODbL. L'ODC-By demande l'attribution et la mention des
-modifications, sans partage à l'identique : il ne contraint donc pas la licence de nos travaux dérivés. Cette lecture reste à
-faire confirmer par un juriste avant d'être tenue pour acquise.
+« Open Data Commons Attribution License » (odc-by), et non sous l'ODbL. L'ODC-By distingue deux cas :
+- **une œuvre produite à partir de la base** (une page, une analyse, un graphique) demande seulement une mention de la
+  source (art. 4.3) ;
+- **une base dérivée que l'on diffuse publiquement** doit, elle, l'être sous cette même licence (art. 4.2.a).
+
+index.json étant une base dérivée du descriptif de Démarche Numérique, c'est vraisemblablement le second cas qui
+s'applique. Lecture à faire confirmer par un juriste avant d'être tenue pour acquise.
+
+**Cas à part : `assistant/index.json`.** S'il relève de l'article 4.2.a, il ne peut pas être proposé « sous Licence
+Ouverte 2.0 ou CC BY 4.0 au choix » comme les productions propres du projet. Il est donc listé à part, avec cette réserve,
+sans que la question soit tranchée ici.
+
+**Point ouvert, non traité ici.** `assistant/points_numeriques_prefectures.json` (ODbL) est copié dans l'artefact par
+`scripts/assistant/assembler_page.py`, et la page de l'artefact ne porte aucune mention de l'ODbL. Une base ODbL y est
+donc diffusée sans sa notice. C'est à régler quand l'artefact recevra son bloc d'attribution.
 
 ## Ce que ce dossier ne contient pas
 
