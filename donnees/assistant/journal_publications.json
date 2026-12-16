@@ -1,0 +1,575 @@
+{
+ "objet": "Journal des publications : un relevé d'indicateurs par export du descriptif des démarches (data.gouv.fr), lu dans le slim de l'export. Écrit par scripts/assistant/journal_publications.py (préparation de maj.py), fichier produit : il se régénère (--reconstruire depuis les slims archivés). Lu par l'onglet « Statistiques » d'explorer.html. « points » : points à retenir produits par les règles A à F, seuils de sources.json.",
+ "regles": {
+  "A": "variation d'un indicateur, ramenée à la semaine, au-delà de son seuil",
+  "B": "colonne qui apparaît ou disparaît dans le relevé (le slim lu, produit par extraire_slim.py : la cause peut être notre extraction autant que l'export de data.gouv.fr)",
+  "C": "type d'organisme jamais vu",
+  "D": "organisme qui entre avec plus de N démarches d'un coup",
+  "E": "démarche qui arrive avec plus de N dossiers",
+  "F": "publiées en baisse alors que le total monte (fermetures plus nombreuses que les ouvertures)"
+ },
+ "seuils": {
+  "variation_hebdo_pct": {
+   "total": 0.5,
+   "publiees": 0.5,
+   "dossiers": 0.6,
+   "organismes": 0.5
+  },
+  "organisme_entrant_demarches": 10,
+  "demarche_arrivee_dossiers": 1000
+ },
+ "releves": [
+  {
+   "date": "2026-11-03",
+   "colonnes": [
+    "numero",
+    "etat",
+    "date_publication",
+    "dossiers",
+    "siret",
+    "organisme",
+    "type_organisme",
+    "departement",
+    "titre"
+   ],
+   "total": 44537,
+   "publiees": 13526,
+   "depubliees": 694,
+   "closes": 30317,
+   "dossiers": 20046260,
+   "organismes": 1956,
+   "par_type": {
+    "service_deconcentre_de_l_etat": 21093,
+    "administration_centrale": 6710,
+    "autre": 5585,
+    "etablissement_enseignement": 4189,
+    "collectivite_territoriale": 4056,
+    "operateur_d_etat": 2087,
+    "non renseigné": 693,
+    "association": 124
+   },
+   "points": []
+  },
+  {
+   "date": "2026-11-20",
+   "colonnes": [
+    "numero",
+    "etat",
+    "date_publication",
+    "dossiers",
+    "siret",
+    "organisme",
+    "type_organisme",
+    "departement",
+    "titre"
+   ],
+   "total": 44918,
+   "publiees": 13660,
+   "depubliees": 693,
+   "closes": 30565,
+   "dossiers": 20257051,
+   "organismes": 1973,
+   "par_type": {
+    "service_deconcentre_de_l_etat": 21271,
+    "administration_centrale": 6784,
+    "autre": 5640,
+    "etablissement_enseignement": 4223,
+    "collectivite_territoriale": 4082,
+    "operateur_d_etat": 2099,
+    "non renseigné": 694,
+    "association": 125
+   },
+   "precedent": "2026-11-03",
+   "jours": 17,
+   "ajoutees": 410,
+   "retirees": 29,
+   "dossiers_delta": 210791,
+   "ajouts_par_type": {
+    "service_deconcentre_de_l_etat": 196,
+    "administration_centrale": 82,
+    "autre": 53,
+    "etablissement_enseignement": 34,
+    "collectivite_territoriale": 31,
+    "operateur_d_etat": 12,
+    "non renseigné": 1,
+    "association": 1
+   },
+   "ajouts_top_organismes": [
+    [
+     "Ministère de la Culture",
+     8
+    ],
+    [
+     "Rectorat de région académique Pays de la Loire",
+     6
+    ],
+    [
+     "IHEMI, Secrétariat général, ministère de l'Intérieur",
+     4
+    ],
+    [
+     "Lycée Paul Cezanne, Académie d'Aix-Marseille, Ministère de l'éducation nationale",
+     4
+    ],
+    [
+     "Ministère de l'Intérieur",
+     4
+    ]
+   ],
+   "organismes_entrants": [
+    [
+     "Lycée Paul Cezanne, Académie d'Aix-Marseille, Ministère de l'éducation nationale",
+     4
+    ],
+    [
+     "Pôle vie de l'élève et des établissements",
+     2
+    ],
+    [
+     "CENTRE HOSPITALIER LA ROCHELLE-ROCHEFORT-OCEAN",
+     1
+    ],
+    [
+     "COLLEGE JEAN-FRANCOIS CHAMPOLLION",
+     1
+    ],
+    [
+     "CONSEIL DEP DE L'ACCES AU DROIT (CDAD)",
+     1
+    ]
+   ],
+   "ajouts_plus_de_dossiers": [
+    [
+     "DN-161112",
+     1366,
+     "DIRECTION DEPARTEMENTALE TERRITOIRES MARNE (DDT)"
+    ],
+    [
+     "DN-159584",
+     780,
+     "MINISTERE DE L'INTERIEUR"
+    ],
+    [
+     "DN-160412",
+     765,
+     "Ministere de l'Intérieur"
+    ],
+    [
+     "DN-160893",
+     553,
+     "SGAR Aura "
+    ],
+    [
+     "DN-160783",
+     421,
+     "CNC "
+    ]
+   ],
+   "par_semaine": {
+    "ajoutees": 168.8,
+    "retirees": 11.9,
+    "total": 156.9,
+    "publiees": 55.2,
+    "dossiers": 86796.3,
+    "organismes": 7.0
+   },
+   "points": [
+    {
+     "regle": "E",
+     "libelle": "démarche arrivée avec 1 366 dossiers (seuil : plus de 1 000)",
+     "chiffres": {
+      "demarche": "DN-161112",
+      "dossiers": 1366,
+      "organisme": "DIRECTION DEPARTEMENTALE TERRITOIRES MARNE (DDT)"
+     }
+    }
+   ]
+  },
+  {
+   "date": "2026-11-22",
+   "colonnes": [
+    "numero",
+    "etat",
+    "date_publication",
+    "dossiers",
+    "siret",
+    "organisme",
+    "type_organisme",
+    "departement",
+    "titre"
+   ],
+   "total": 44947,
+   "publiees": 13672,
+   "depubliees": 693,
+   "closes": 30582,
+   "dossiers": 20279292,
+   "organismes": 1973,
+   "par_type": {
+    "service_deconcentre_de_l_etat": 21290,
+    "administration_centrale": 6785,
+    "autre": 5642,
+    "etablissement_enseignement": 4228,
+    "collectivite_territoriale": 4084,
+    "operateur_d_etat": 2099,
+    "non renseigné": 694,
+    "association": 125
+   },
+   "precedent": "2026-11-20",
+   "jours": 2,
+   "ajoutees": 34,
+   "retirees": 5,
+   "dossiers_delta": 22241,
+   "ajouts_par_type": {
+    "service_deconcentre_de_l_etat": 20,
+    "etablissement_enseignement": 5,
+    "autre": 5,
+    "collectivite_territoriale": 2,
+    "administration_centrale": 2
+   },
+   "ajouts_top_organismes": [
+    [
+     "Unité Certification des Professions Paramédicales et Sociales (UCPPS)",
+     3
+    ],
+    [
+     "ARS Centre-Val de Loire",
+     1
+    ],
+    [
+     "Agence Régionale de Santé Hauts-de-France",
+     1
+    ],
+    [
+     "BPDR - Préfecture du Nord - Ministère de l'Intérieur",
+     1
+    ],
+    [
+     "CEZ - Bergerie nationale",
+     1
+    ]
+   ],
+   "organismes_entrants": [],
+   "ajouts_plus_de_dossiers": [
+    [
+     "DN-162152",
+     120,
+     "Rectorat de l'académie de Nantes, Ministère de l'Éducation nationale et de la jeunesse"
+    ],
+    [
+     "DN-161645",
+     14,
+     "Préfecture de région"
+    ],
+    [
+     "DN-162089",
+     9,
+     "Lycée Viollet-le-Duc"
+    ],
+    [
+     "DN-162201",
+     8,
+     "Première compagnie d'instruction"
+    ],
+    [
+     "DN-161220",
+     6,
+     "Pôle RH, SGCD, Préfecture des Hauts-de-Seine, ministère de l'Intérieur"
+    ]
+   ],
+   "par_semaine": {
+    "ajoutees": 119.0,
+    "retirees": 17.5,
+    "total": 101.5,
+    "publiees": 42.0,
+    "dossiers": 77843.5,
+    "organismes": 0.0
+   },
+   "points": []
+  },
+  {
+   "date": "2026-12-01",
+   "colonnes": [
+    "numero",
+    "etat",
+    "date_publication",
+    "dossiers",
+    "siret",
+    "organisme",
+    "type_organisme",
+    "departement",
+    "titre"
+   ],
+   "total": 45128,
+   "publiees": 13646,
+   "depubliees": 693,
+   "closes": 30789,
+   "dossiers": 20391423,
+   "organismes": 1979,
+   "par_type": {
+    "service_deconcentre_de_l_etat": 21365,
+    "administration_centrale": 6779,
+    "autre": 5710,
+    "etablissement_enseignement": 4248,
+    "collectivite_territoriale": 4098,
+    "operateur_d_etat": 2108,
+    "non renseigné": 694,
+    "association": 126
+   },
+   "precedent": "2026-11-22",
+   "jours": 9,
+   "ajoutees": 185,
+   "retirees": 4,
+   "dossiers_delta": 112131,
+   "ajouts_par_type": {
+    "service_deconcentre_de_l_etat": 76,
+    "autre": 33,
+    "administration_centrale": 32,
+    "etablissement_enseignement": 19,
+    "collectivite_territoriale": 15,
+    "operateur_d_etat": 9,
+    "association": 1
+   },
+   "ajouts_top_organismes": [
+    [
+     "ENS Paris-Saclay",
+     4
+    ],
+    [
+     "Préfecture de la Charente-Maritime",
+     4
+    ],
+    [
+     "SGC",
+     4
+    ],
+    [
+     "CEREMA",
+     3
+    ],
+    [
+     "DREETS de Bretagne",
+     3
+    ]
+   ],
+   "organismes_entrants": [
+    [
+     "Beaune Agro Viti Campus",
+     1
+    ],
+    [
+     "DGALN ",
+     1
+    ],
+    [
+     "DIRECTION REGIONALE ALIMENTATION AGRICULTURE FORET AUVERGNE-RHONE-ALPES (DRAAF)",
+     1
+    ],
+    [
+     "EPLE",
+     1
+    ],
+    [
+     "INSTITUT NATIONAL DE SECURITE ROUTIERE ET DE RECHERCHES (INSERR)",
+     1
+    ]
+   ],
+   "ajouts_plus_de_dossiers": [
+    [
+     "DN-162022",
+     231,
+     "PREFECTURE DE LA SARTHE"
+    ],
+    [
+     "DN-162283",
+     188,
+     "Direction départementale des territoires"
+    ],
+    [
+     "DN-162700",
+     152,
+     "MEF agents travaillant à Paris"
+    ],
+    [
+     "DN-162553",
+     87,
+     "Direction départementale des territoires (DDT) - Loiret"
+    ],
+    [
+     "DN-162127",
+     74,
+     "ARS ARA, Ministère de la santé"
+    ]
+   ],
+   "par_semaine": {
+    "ajoutees": 143.9,
+    "retirees": 3.1,
+    "total": 140.8,
+    "publiees": -20.2,
+    "dossiers": 87213.0,
+    "organismes": 4.7
+   },
+   "points": [
+    {
+     "regle": "F",
+     "libelle": "publiées en baisse alors que le total monte : plus de fermetures que d'ouvertures",
+     "chiffres": {
+      "publiees_avant": 13672,
+      "publiees_apres": 13646,
+      "total_avant": 44947,
+      "total_apres": 45128,
+      "closes_ecart": 207
+     }
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "colonnes": [
+    "numero",
+    "etat",
+    "date_publication",
+    "dossiers",
+    "siret",
+    "organisme",
+    "type_organisme",
+    "departement",
+    "titre",
+    "service"
+   ],
+   "total": 45310,
+   "publiees": 13741,
+   "depubliees": 693,
+   "closes": 30876,
+   "dossiers": 20485936,
+   "organismes": 1984,
+   "par_type": {
+    "service_deconcentre_de_l_etat": 21451,
+    "administration_centrale": 6798,
+    "autre": 5738,
+    "etablissement_enseignement": 4268,
+    "collectivite_territoriale": 4116,
+    "operateur_d_etat": 2118,
+    "non renseigné": 694,
+    "association": 127
+   },
+   "precedent": "2026-12-01",
+   "jours": 7,
+   "ajoutees": 188,
+   "retirees": 6,
+   "dossiers_delta": 94513,
+   "ajouts_par_type": {
+    "service_deconcentre_de_l_etat": 88,
+    "autre": 28,
+    "administration_centrale": 23,
+    "etablissement_enseignement": 20,
+    "collectivite_territoriale": 18,
+    "operateur_d_etat": 10,
+    "association": 1
+   },
+   "ajouts_top_organismes": [
+    [
+     "DGOS, BUREAU DES POLITIQUES SOCIALES, DU DIALOGUE SOCIAL ET DE LA QVT",
+     4
+    ],
+    [
+     "Direction Départementale des Territoires et de la Mer du Nord",
+     4
+    ],
+    [
+     "SDIS 17",
+     4
+    ],
+    [
+     "Cerema Centre-Est",
+     3
+    ],
+    [
+     "DRAAF Occitanie",
+     3
+    ]
+   ],
+   "organismes_entrants": [
+    [
+     "COLLEGE DUGUAY TROUIN",
+     1
+    ],
+    [
+     "Conseil Départemental de l'Ain",
+     1
+    ],
+    [
+     "ETS PUB LOCAL ENS FORMATION PRO AGRI... (EPLEFPA)",
+     1
+    ],
+    [
+     "MSA MAINE ET LOIRE",
+     1
+    ],
+    [
+     "SECRETARIAT GENERAL COMMUN DEPARTEMENTAL TARN (SGCD)",
+     1
+    ]
+   ],
+   "ajouts_plus_de_dossiers": [
+    [
+     "DN-162941",
+     737,
+     "."
+    ],
+    [
+     "DN-161565",
+     143,
+     "SGC 69"
+    ],
+    [
+     "DN-161971",
+     118,
+     "Ministère de l'Éducation Nationale, Rectorat de l'académie de Nantes, Direction des Examens et Concours"
+    ],
+    [
+     "DN-155643",
+     74,
+     "Préfecture - Manche"
+    ],
+    [
+     "DN-163817",
+     66,
+     "service de santé des armées"
+    ]
+   ],
+   "par_semaine": {
+    "ajoutees": 188.0,
+    "retirees": 6.0,
+    "total": 182.0,
+    "publiees": 95.0,
+    "dossiers": 94513.0,
+    "organismes": 5.0
+   },
+   "points": [
+    {
+     "regle": "A",
+     "libelle": "publiées : variation de +0,70 % par semaine, au-delà du seuil de 0,5 %",
+     "chiffres": {
+      "avant": 13646,
+      "apres": 13741,
+      "ecart": 95,
+      "jours": 7,
+      "pct_semaine": 0.7
+     }
+    },
+    {
+     "regle": "B",
+     "libelle": "colonne apparue dans le relevé : service",
+     "chiffres": {
+      "colonnes_avant": 9,
+      "colonnes_apres": 10,
+      "apparus": [
+       "service"
+      ],
+      "disparus": []
+     }
+    }
+   ]
+  }
+ ]
+}
