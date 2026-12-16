@@ -71,6 +71,7 @@ Options de chemin : `--carto` (défaut `~/Documents/cartographie`), `--gabarit` 
 | `justice` | mensuelle | ~3 min | `justice.py` (Annuaire et deux jeux du ministère) → `justice.json` |
 | `sites_collectivites` | mensuelle | ~1 min | `sites_collectivites.py` (ANCT) → `sites_collectivites/<dép>.json` |
 | `rdv_solidarites` | mensuelle | ~2 min (pause de 0,5 s) | `rdv_solidarites.py` → `rdv_solidarites.json` |
+| `cerfa_registre` | hebdomadaire | < 10 s | `cerfa_registre.py` (registre CERFA de la DILA, chargé, joint à rien ; jamais de blocage : ALERTE, fichier précédent gardé) → `cerfa_registre.json` |
 | `contacts_dn` | mensuelle (pages de plus de 25 jours) | ~3 h 30 par défaut ; ~1 h 15 avec `--fils 4 --pause 0.3` | `contacts_demarches.py --age 25` → `contacts_dn/<nn>.json`, `limites_dn.json` |
 | `annuaire_siret` | mensuelle | ~30 s | `annuaire_siret.py` (Annuaire de l'administration) → `annuaire_siret.json` |
 | `accessibilite`, `organismes_sirene` | à la demande | < 1 min (`organismes_sirene.py --stock <dossier>` : stocks Sirene du mois, 4 Go à télécharger, 1 min 30 de lecture ; jamais dans la chaîne hebdomadaire) | `accessibilite_plateformes.py`, `organismes_sirene.py` |

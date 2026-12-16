@@ -35,6 +35,7 @@ Trois étages visés :
 | `justice.py` | Annuaire DILA et deux jeux du ministère de la Justice | une fois (29 nov.) | ~3 min, estimée | `justice.json` | local |
 | `sites_collectivites.py` | Présence numérique des territoires, ANCT (quotidien) | une fois (29 nov.) | ~1 min, estimée | `sites_collectivites/<dép>.json` | local |
 | `rdv_solidarites.py` | pages publiques RDV Solidarités (101) | une fois (29 nov.) | ~2 min (pause de 0,5 s) | `rdv_solidarites.json` | local |
+| `cerfa_registre.py` | registre CERFA du co-marquage (DILA, `cerfas.xml`, régénéré chaque nuit) | hebdomadaire (depuis le 16 déc.) | < 10 s | `cerfa_registre.json` (attribution en en-tête ; LISEZMOI_cerfa_registre.md) | local |
 | `contacts_demarches.py` | pages publiques des 12 606 démarches DN (contact, date limite, introuvables) | deux fois (29 nov.) | ~3 h 30 par défaut (2 fils, pause de 0,5 s) ; ~1 h 15 avec 4 fils | `contacts_dn/<nn>.json` (cache hors dépôt) | local |
 | `accessibilite_plateformes.py` | déclaration d'accessibilité DN | une fois (25 nov.) | < 1 min | `accessibilite_plateformes.json` | local |
 | `organismes_sirene.py` | base Sirene (API) ; `--stock` : stocks Sirene du mois (data.gouv.fr) pour le référentiel des services | une fois (25 nov.) ; stock le 9 déc. | < 1 min ; stock : 1 min 30 de lecture (4 Go à télécharger) | `organismes_sirene.json` | local, à la demande |

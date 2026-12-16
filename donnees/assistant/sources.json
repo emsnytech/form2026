@@ -53,6 +53,7 @@
    "commande": ["scripts/assistant/rdv_solidarites.py"],
    "date": {"fichier": "donnees/assistant/rdv_solidarites.json", "cle": "date_extraction"},
    "sorties": ["donnees/assistant/rdv_solidarites.json"], "comptage": {"fichier": "donnees/assistant/rdv_solidarites.json", "cle": "departements"}},
+  {"id": "cerfa_registre", "nom": "Registre des formulaires CERFA homologués (DILA, co-marquage de service-public.gouv.fr)", "frequence": "hebdomadaire", "mode": "local", "commande": ["scripts/assistant/cerfa_registre.py"], "duree": "< 10 s (archive de 229 Ko)", "note": "PR A du chantier CERFA (16 décembre 2026) : chargée, jointe à rien. Source régénérée chaque nuit ; jamais de blocage (source injoignable ou forme inattendue : ALERTE, fichier précédent gardé). Attribution obligatoire (Licence Ouverte 2.0) en en-tête du fichier. Contrôle : test_cerfa_registre.py ; documentation : donnees/assistant/LISEZMOI_cerfa_registre.md", "date": {"fichier": "donnees/assistant/cerfa_registre.json", "cle": "date_extraction"}, "sorties": ["donnees/assistant/cerfa_registre.json"], "comptage": {"fichier": "donnees/assistant/cerfa_registre.json", "cle": "versions"}},
   {"id": "contacts_dn", "nom": "Contact du service, date limite de dépôt et démarches introuvables, page publique de chaque démarche (Démarche Numérique)", "frequence": "mensuelle", "mode": "local",
    "commande": ["scripts/assistant/contacts_demarches.py", "--age", "25"], "duree": "~3 h 30 par défaut (2 fils, pause de 0,5 s) ; ~1 h 15 avec --fils 4 --pause 0.3",
    "date": {"fichier": "donnees/assistant/contacts_dn/00.json", "cle": "date_extraction"},
@@ -103,7 +104,7 @@
  ],
  "controles": [
   ["node", "scripts/assistant/test_moteur.js"],
-  ["python3", "scripts/assistant/test_selections.py"], ["python3", "scripts/assistant/test_donnees.py"], ["python3", "scripts/assistant/test_services.py"], ["python3", "scripts/assistant/lieux_departements.py", "--check"], ["python3", "scripts/assistant/regimes.py", "--check"], ["python3", "scripts/test_noindex.py"], ["python3", "scripts/assistant/test_mutations.py"], ["python3", "scripts/assistant/test_carte_departements.py"], ["python3", "scripts/assistant/test_lieu.py"], ["python3", "scripts/assistant/test_reponses_preparees.py"], ["python3", "scripts/assistant/test_charte.py"], ["python3", "scripts/assistant/test_tableau_de_bord.py"],
+  ["python3", "scripts/assistant/test_selections.py"], ["python3", "scripts/assistant/test_donnees.py"], ["python3", "scripts/assistant/test_services.py"], ["python3", "scripts/assistant/lieux_departements.py", "--check"], ["python3", "scripts/assistant/regimes.py", "--check"], ["python3", "scripts/test_noindex.py"], ["python3", "scripts/assistant/test_mutations.py"], ["python3", "scripts/assistant/test_carte_departements.py"], ["python3", "scripts/assistant/test_lieu.py"], ["python3", "scripts/assistant/test_reponses_preparees.py"], ["python3", "scripts/assistant/test_charte.py"], ["python3", "scripts/assistant/test_tableau_de_bord.py"], ["python3", "scripts/assistant/test_cerfa_registre.py"],
   ["python3", "scripts/retirer_contacts.py", "--check"],
   ["python3", "scripts/assistant/assembler_page.py", "--check"],
   ["python3", "scripts/assistant/page_comment.py", "--check"],
