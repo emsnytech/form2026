@@ -51,7 +51,7 @@ La DILA ajoute ses propres exigences, données dans le tableau.
 | `assistant/retours_spp.json` (extraits revus) | Direction interministérielle de la transformation publique, « Liste des expériences partagées par les usagers » (Services Publics+) | Licence Ouverte / Open Licence version 2.0 | clause de paternité |
 | `fiches-ministeres/methode/sources/insee_populations_reference_2023_departements.csv` | Insee, « Populations de référence » | Licence Ouverte / Open Licence version 2.0 | clause de paternité |
 | `fiches-ministeres/methode/data/nb_dossiers_deposes_par_mois.csv` | demarche.numerique.gouv.fr, « Utilisation du service demarche.numerique.gouv.fr » | Licence Ouverte / Open Licence version 2.0 | clause de paternité |
-| `assistant/points_numeriques_prefectures.json` | Ministère de l'intérieur, « DEMARCHES EN LIGNE: L'ETAT VOUS AIDE AVEC LES POINTS D'ACCUEIL NUMERIQUES » (liste du 28 mars 2019) | **Open Data Commons Open Database License (ODbL) v1.0** (https://opendatacommons.org/licenses/odbl/1-0/) | ODbL 4.2 et 4.4 : base redistribuée sous ODbL seulement, avec la licence ou son URI ; partage à l'identique des bases dérivées |
+| `assistant/points_numeriques_prefectures.json` | Ministère de l'intérieur, « DEMARCHES EN LIGNE: L'ETAT VOUS AIDE AVEC LES POINTS D'ACCUEIL NUMERIQUES » (liste du 28 mars 2019) | **Open Data Commons Open Database License (ODbL) v1.0** (https://opendatacommons.org/licenses/odbl/1-0/) | ODbL 4.2 et 4.4 : base redistribuée sous ODbL seulement, avec la licence ou son URI ; partage à l'identique des bases dérivées. Dans FORM, cette liste ne sert qu'à poser un indicateur (le régime etr) ; index.json n'en redistribue pas le contenu. |
 | `assistant/contacts_dn/`, `assistant/limites_dn.json`, `assistant/accessibilite_plateformes.json` | pages publiques de demarche.numerique.gouv.fr (DINUM) | pied de page du site : « Sauf mention contraire, les données publiques de ce site sont sous licence etalab 2.0 » | clause de paternité de la Licence Ouverte 2.0 |
 | `assistant/details_dn/` | descriptif des démarches publiées sur data.gouv.fr, et pages publiques de demarche.numerique.gouv.fr | **Open Data Commons Attribution License (ODC-By) v1.0** pour le descriptif (https://opendatacommons.org/licenses/by/1-0/) ; licence etalab 2.0 pour les pages | ODC-By 4.2 : redistribuer la base sous cette licence, avec la licence ou son URI ; ODC-By 4.3 pour une production publiée |
 
@@ -69,7 +69,9 @@ plus de leurs propres calculs. C'est le cas d'`assistant/index.json`, d'`assista
 « Licence Ouverte / Open Licence »). Leurs sources sont nommées dans le LISEZMOI de chaque sous-dossier.
 
 Le descriptif de Démarche Numérique, dont plusieurs de ces productions dérivent, figure au catalogue de data.gouv.fr sous
-« Open Data Commons Attribution License ». Ce point est en examen.
+« Open Data Commons Attribution License » (odc-by), et non sous l'ODbL. L'ODC-By demande l'attribution et la mention des
+modifications, sans partage à l'identique : il ne contraint donc pas la licence de nos travaux dérivés. Cette lecture reste à
+faire confirmer par un juriste avant d'être tenue pour acquise.
 
 ## Ce que ce dossier ne contient pas
 
