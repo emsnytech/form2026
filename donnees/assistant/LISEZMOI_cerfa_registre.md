@@ -98,9 +98,25 @@ masquée. Les autres valeurs sont reprises telles quelles.
 formulaires. Le registre décrit le formulaire (son numéro, son titre, son émetteur, ses dates, ses liens), jamais son
 contenu.
 
-Le test R5 vérifie cette absence sur l'inventaire des balises et des attributs, et sur le schéma. Il **échoue** s'il en
-apparaît une : ce serait une nouvelle majeure pour le projet, et il ne faut pas la manquer. La collecte le signale aussi
-par une ALERTE « NOUVELLE MAJEURE ».
+Le test R5 vérifie cette absence de deux façons :
+- **Le filet : un inventaire figé.** R5 compare la liste exacte, par leurs noms, de ce que contenait l'instantané du
+  16 décembre 2026 :
+  - les 18 balises du XML : `Annexe`, `AnnexeRefCerfa`, `AttributionMinisterielle`, `CerfaGuide`,
+    `CouvertureGeographique`, `DateCreation`, `DateEffet`, `DateHomologation`, `DemarcheEnLigne`, `Emetteur`,
+    `FondementsJuridiques`, `Legifrance`, `Notice`, `NumeroEmetteur`, `Odl`, `Titre`, `VersionCerfa` et `p` ;
+  - les 18 éléments du XSD : les mêmes, sans `p` et avec `Cerfas` ;
+  - les attributs du XML et du XSD.
+
+  Toute balise, tout élément et tout attribut nouveau **fait échouer le test, quel que soit son nom**. Ainsi `<Libelle>`,
+  `<Intitule>`, `<Donnee>` ou `<Bloc>` sont attrapés, alors qu'un motif de noms les laissait passer.
+- **Le diagnostic : un motif de noms** (champ, rubrique, question, field, saisie, input, zone, cadre, case). Il qualifie
+  l'écart de « NOUVELLE MAJEURE » quand le nom est parlant. La collecte donne alors la même ALERTE. Le motif complète
+  l'inventaire, il ne le remplace pas.
+
+**Mettre à jour l'inventaire figé est une DÉCISION, pas une correction de test.** La liste changera un jour, et
+légitimement. Quand R5 échoue sur un écart, on regarde d'abord pourquoi : on lit la balise nouvelle dans `cerfas.xml` et
+son schéma, et on vérifie si elle décrit le contenu du formulaire. C'est seulement ensuite, et sur décision de Philippe,
+qu'on ajuste les listes `BALISES_XML`, `ELEMENTS_XSD`, `ATTRIBUTS_XML` et `ATTRIBUTS_XSD` de `test_cerfa_registre.py`.
 
 Le périmètre ne contient pas non plus, d'après la page du jeu de données :
 - les formulaires archivés ;
@@ -125,5 +141,5 @@ Les effectifs et les taux ont une tolérance, parce qu'ils bougeront :
 - 5 % relatifs, et au moins 5 unités, sur les effectifs ;
 - 3 points sur les taux.
 
-Deux règles sont structurelles, et vérifiées à l'égalité stricte : une racine par code (la plus haute), et l'absence de
-champs de formulaire.
+Deux règles sont structurelles, et vérifiées à l'égalité stricte : une racine par code (la plus haute), et l'inventaire
+figé des balises, éléments et attributs, avec l'absence de champs de formulaire.
