@@ -119,6 +119,7 @@ class Maj:
                 dire(f"- {s['id']} : à jour ({quoi}, {d})"); continue
             dire(f"- {s['id']} : collecte ({quoi}, dernier relevé {d})")
             ok = getattr(self, "etape_" + s["id"])() if s.get("etapes") else self.lancer(self.commande(s["commande"]), s["id"])
+            if not self.a.a_sec and not s.get("etapes"): self.signalees += alertes(s["id"], self.sortie)   # source distante : ALERTE, jamais d'arrêt
             if not ok: self.signalees.append(f"{s['id']} : collecte en échec, fichiers précédents gardés")
 
     def etape_descriptif_dn(self):
