@@ -20,6 +20,7 @@ Règles que **toute** PR du dépôt suit, mise à jour des données ou non, sans
 8. **Pas de republication de l'artefact** : seulement sur demande explicite de Philippe, après le merge (§ Artefact).
 9. **Aucun seuil ni attente de test modifié pour faire passer un blocage** : un blocage se signale, chiffres à l'appui.
 10. **Charte** : aucune couleur en dur hors de la charte, aucun bouton redéfini (`.bouton` de `commun.css`, seule source, injectée dans l'artefact) ; `scripts/assistant/test_charte.py`. Boutons de mode (15 décembre 2026) : toujours en paire et dans cet ordre, « Recherche simple (sans IA) » (loupe) puis « Assistant IA (test) » (étoile), même `.bouton secondaire`, seul le mode que l'on peut rejoindre affiché ; icône décorative, le libellé nomme le bouton, mention « (test) » obligatoire ; « Chercher » seul en `.bouton grand` (CH7 de `test_charte.py`).
+11. **Vérifier la prémisse avant d'implémenter, et s'arrêter si elle ne tient pas** (17 décembre 2026). « Ne remesure pas mes chiffres » vaut pour les nombres, jamais pour le raisonnement qui les entoure : avant d'écrire, confronter le pourquoi de la consigne aux données (le champ existe-t-il déjà, la clé tient-elle, le fichier dit-il ce que la consigne suppose) ; si la prémisse ne tient pas, rien n'est écrit, et Philippe reçoit les chiffres qui la contredisent.
 
 ## Déroulé court
 

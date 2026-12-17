@@ -49,6 +49,8 @@ jobs:
         run: python3 scripts/assistant/test_donnees.py
       - name: "Registre CERFA (DILA) chargé : effectifs, une racine par code (la plus haute), taux de remplissage, types, aucune balise de champ de formulaire, collecte sans blocage, cas faux"
         run: python3 scripts/assistant/test_cerfa_registre.py
+      - name: "Ministères : codes AttributionMinisterielle du registre CERFA rattachés aux familles de ministeres.json, une fois et une seule, en attente sinon ; alerte d'un code nouveau sans blocage ; cas faux"
+        run: python3 scripts/assistant/test_ministeres_registre.py
       - name: "Services de Démarche Numérique : sv, département du lieu, points, tailles, SIRET exclus, noms, Loiret, cas de D2' (publié et jeu figé)"
         run: python3 scripts/assistant/test_services.py && python3 scripts/assistant/test_services.py --jeu
       - name: "Cas faux : chaque contrôle de propriété voit le défaut construit pour lui"
