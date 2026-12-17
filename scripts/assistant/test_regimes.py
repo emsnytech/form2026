@@ -24,10 +24,13 @@ Leaflet reste en ligne (cdnjs : sans lui, les contrôles de carte sont dits « N
   RG8 rejeu : démarches hors régime (échantillon fixe) et questions de référence (dont aucune démarche affichée n'a de
       régime) : « Où aller », « Se faire aider », « Contacts utiles » et légende identiques à la page de --ref (défaut
       origin/main), servie avec les mêmes données ;
-      Avant chaque relevé, la page attend aussi les requêtes à l'Annuaire en attente (au plus 30 s). Un écart qui reste alors
-      que l'Annuaire n'a pas tout rendu sur l'une des pages, et qui ne porte que sur « Contacts utiles » ou la légende (qui
-      en dépendent), est « NON VÉRIFIÉ » sur sa propre ligne, jamais compté ; tout autre écart reste un échec. Chaque écart
-      qui reste est décrit (champs, état de l'Annuaire de chaque page). Cas faux de la classification, sans réseau ;
+      Avant chaque relevé, la page attend aussi les requêtes à l'Annuaire en attente (au plus 30 s). Classement d'un écart
+      qui reste (classe_ecart) : une requête EN ÉCHEC sur la page testée dont la même adresse a abouti sur la référence est
+      un échec, décrit par l'adresse (régression de notre appel, pas un symptôme de temps) ; une requête encore EN ATTENTE
+      sur l'une ou l'autre page, ou en échec sans réponse de référence, rend « NON VÉRIFIÉ » (sa propre ligne, jamais
+      compté) un écart limité à « Contacts utiles » ou à la légende ; tout autre écart reste un échec. L'asymétrie seule n'est
+      jamais un échec (en lenteur ordinaire, une page peut finir dans le délai et l'autre non). Chaque écart qui reste est
+      décrit (champs, état de l'Annuaire de chaque page, motif). Cas faux de la classification, sans réseau ;
   RG9 aucune exception JavaScript ;
   RG10 prise de rendez-vous dans un point d'accueil numérique (démarches DN dont le titre dit « accueil numérique » ou
       « PAN », département réel du lieu) : pour « etr », sous la liste datée, « Prendre rendez-vous : <titre> (démarche en
@@ -35,7 +38,10 @@ Leaflet reste en ligne (cdnjs : sans lui, les contrôles de carte sont dits « N
       Rouen (DN-152147) ; aucune ligne à Lille (aucune démarche), ni pour « asi » au Havre (76), ni hors régime à Rouen ;
       ni pour une question dont aucune démarche n'est affichée (« RECE » : première de la liste « etr », écartée) ;
   RG11 relevé de l'Annuaire réel, JAMAIS BLOQUANT (sa propre ligne, jamais compté comme échec) : les requêtes que la page a
-      faites dans RG4 sont rejouées contre l'API réelle. « OK » si la réponse a la forme que simule ANNUAIRE_AJACCIO ;
+      faites dans RG4 sont rejouées contre l'API réelle. RG11 contrôle la FORME de la réponse, pas ses valeurs : un nom changé
+      (« Mairie d'Ajaccio »), un identifiant changé ou des coordonnées déplacées à Paris passent tous en « OK » (mesuré le
+      17 décembre 2026). Son « OK » dit que le gabarit de RG4 est encore bien formé, pas qu'il est encore vrai.
+      « OK » si la réponse a la forme que simule ANNUAIRE_AJACCIO ;
       sinon « NON VÉRIFIÉ », avec deux états séparés : « l'Annuaire n'a pas répondu » et « l'Annuaire a répondu mais pas
       dans la forme attendue ». Le second dirait que le gabarit de RG4 est périmé ; il ne deviendra un échec qu'après avoir
       été vu se produire pour de vrai (décision de Philippe du 17 décembre 2026).
@@ -140,17 +146,29 @@ def stable(pg, limite=30):
     return set(pg.ann_att)
 
 
-def annuaire_muet(*pages):
-    """Vrai si l'Annuaire n'a pas tout rendu sur l'une des pages (requête en attente ou en échec depuis la dernière remise à zéro)."""
-    return any(p.ann_att or p.ann_ech for p in pages)
+def etat_annuaire(testee, ref):
+    """État de l'Annuaire pour un relevé RG8 : attente (requête encore en attente après l'attente, sur l'une ou l'autre page),
+    échecs de la page testée dont la même adresse a abouti sur la page de référence, autres échecs (des deux côtés, ou de la
+    référence seule, ou d'une adresse que la référence n'a pas obtenue)."""
+    propres = sorted(u for u in testee.ann_ech if u in ref.ann_ok)
+    autres = sorted(set(testee.ann_ech) - set(propres)) + sorted(ref.ann_ech)
+    return {"attente": bool(testee.ann_att or ref.ann_att), "echecs_testee": propres, "autres_echecs": autres}
 
 
-def classe_ecart(champs, muet):
-    """RG8 : None si aucun champ ne diffère ; « non vérifié » si l'Annuaire n'a pas tout rendu (muet) et que seuls « Contacts
-    utiles » et la légende, qui en dépendent, diffèrent ; « écart » sinon (un écart d'« Où aller » ou de « Se faire aider »
-    reste un écart, Annuaire muet ou non)."""
-    if not champs: return None
-    return "non vérifié" if muet and set(champs) <= {"contacts", "legende"} else "écart"
+def classe_ecart(champs, etat):
+    """RG8 : (classe, motif). None si aucun champ ne diffère. « écart » si une requête de la page testée a échoué alors que la
+    même adresse a abouti sur la page de référence : ce n'est pas un symptôme de temps, c'est le premier motif examiné, et
+    il est décrit par l'adresse. « non vérifié » si seuls « Contacts utiles » et la légende (qui dépendent de l'Annuaire)
+    diffèrent et qu'une requête est encore en attente sur l'une des pages, ou a échoué sans que la référence l'ait obtenue
+    (Annuaire en panne des deux côtés, ou référence seule). « écart » sinon : un écart d'« Où aller » ou de « Se faire
+    aider » reste un écart, quel que soit l'Annuaire. L'asymétrie seule (une page qui finit dans le délai, l'autre non)
+    n'est jamais un échec."""
+    if not champs: return None, ""
+    if etat["echecs_testee"]:
+        return "écart", "requête de la page en échec, aboutie sur la référence : " + urllib.parse.unquote(etat["echecs_testee"][0])[len(ANNUAIRE):][:160]
+    if set(champs) <= {"contacts", "legende"} and (etat["attente"] or etat["autres_echecs"]):
+        return "non vérifié", "requête à l'Annuaire en attente" if etat["attente"] else "requête à l'Annuaire en échec sans réponse de référence"
+    return "écart", ""
 
 
 def controle_rg4(r):
@@ -249,9 +267,11 @@ def main():
             if pan is not None:
                 pg.route("**/points_numeriques_prefectures.json", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(pan(json.loads(r.fetch().text())))))
             pg.lus = []; pg.on("request", lambda q: pg.lus.append(q.url.rsplit("/", 1)[-1]))
-            pg.ann_att, pg.ann_ech = set(), []   # requêtes à l'Annuaire en attente, en échec (RG8 : écart non vérifié)
+            # requêtes à l'Annuaire : en attente, en échec depuis le dernier relevé, abouties depuis l'ouverture de la page (une
+            # requête déjà aboutie est gardée en cache par la page et n'est pas redemandée)
+            pg.ann_att, pg.ann_ech, pg.ann_ok = set(), [], set()
             pg.on("request", lambda q: pg.ann_att.add(q.url) if q.url.startswith(ANNUAIRE) else None)
-            pg.on("requestfinished", lambda q: pg.ann_att.discard(q.url))
+            pg.on("requestfinished", lambda q: (pg.ann_att.discard(q.url), pg.ann_ok.add(q.url)) if q.url.startswith(ANNUAIRE) else None)
             pg.on("requestfailed", lambda q: (pg.ann_att.discard(q.url), pg.ann_ech.append(q.url)) if q.url.startswith(ANNUAIRE) else None)
             pg.on("pageerror", lambda e: exceptions.append(str(e).split("\n")[0]))
             for essai in (0, 1):   # machine chargée : une reprise
@@ -360,15 +380,13 @@ def main():
             pa, pb = page(), page("trouver-sa-demarche-ref.html")
             ecarts, ignorees, res = [], [], []
             cle = ("ou", "aider", "contacts", "legende"); reprises = []; non_verifies = []
-            def diag(nom, a, b, pages):
-                """Ligne de diagnostic d'un écart qui reste : champs qui diffèrent, état de l'Annuaire de chaque page."""
-                print(f"        écart {nom} : champs {[k for k in cle if a[k] != b[k]]} ; Annuaire en attente {[len(p.ann_att) for p in pages]}, en échec {[len(p.ann_ech) for p in pages]}")
             def classe(nom, a, b, pages):
-                """Un écart qui reste est non vérifié si l'Annuaire n'a pas tout rendu sur l'une des pages et que seuls « Contacts
-                utiles » et la légende (qui en dépendent) diffèrent ; sinon c'est un écart."""
-                c = classe_ecart([k for k in cle if a[k] != b[k]], annuaire_muet(*pages))
+                """Classe un relevé qui diffère encore (classe_ecart) et le décrit : champs, état de l'Annuaire de chaque page, motif."""
+                c, motif = classe_ecart([k for k in cle if a[k] != b[k]], etat_annuaire(*pages))
                 if not c: return
-                diag(nom, a, b, pages); (non_verifies if c == "non vérifié" else ecarts).append(nom)
+                print(f"        {c} {nom} : champs {[k for k in cle if a[k] != b[k]]} ; Annuaire (page, référence) en attente {[len(p.ann_att) for p in pages]}, "
+                      f"en échec {[len(p.ann_ech) for p in pages]}{' ; ' + motif if motif else ''}")
+                (non_verifies if c == "non vérifié" else ecarts).append(nom)
             for i in dem:
                 a, b = demarche(pa, i, "59350", "59000"), demarche(pb, i, "59350", "59000"); pp = (pa, pb)
                 if any(a[k] != b[k] for k in cle):   # relevé repris une fois (chargements asynchrones) : seul un écart qui reste compte
@@ -432,9 +450,20 @@ def main():
         pg.close(); nav.close()
     verifie("RG9 aucune exception JavaScript", not exceptions, " ; ".join(exceptions[:3]))
     # RG8 cas faux (sans réseau) : la classification ne requalifie jamais un vrai écart
-    cf = [classe_ecart(["contacts"], True), classe_ecart(["contacts", "legende"], True), classe_ecart(["contacts"], False), classe_ecart(["ou"], True), classe_ecart(["ou", "contacts"], True), classe_ecart([], True)]
-    verifie("RG8 cas faux (sans réseau) : « Contacts utiles » ou légende différents, Annuaire muet → non vérifié ; Annuaire qui a répondu, ou « Où aller » différent → écart, même Annuaire muet",
-            cf == ["non vérifié", "non vérifié", "écart", "écart", "écart", None], json.dumps(cf, ensure_ascii=False))
+    class Pg:   # page factice : requêtes à l'Annuaire en attente, en échec, abouties
+        def __init__(self, att=(), ech=(), ok=()): self.ann_att, self.ann_ech, self.ann_ok = set(att), list(ech), set(ok)
+    u = ANNUAIRE + "api-lannuaire-administration/records?where=id%3D%22x%22"
+    cas = {"échec de la page seule, aboutie sur la référence, écart de contacts → écart": (["contacts"], Pg(ech=[u]), Pg(ok=[u]), "écart"),
+           "même échec, la page testée ayant aussi une requête en attente → écart": (["contacts"], Pg(att=["v"], ech=[u]), Pg(ok=[u]), "écart"),
+           "attente des deux côtés, écart de contacts → non vérifié": (["contacts"], Pg(att=[u]), Pg(att=[u]), "non vérifié"),
+           "attente sur la référence seule (lenteur ordinaire), contacts et légende → non vérifié": (["contacts", "legende"], Pg(ok=[u]), Pg(att=[u]), "non vérifié"),
+           "échec des deux côtés (Annuaire en panne), contacts → non vérifié": (["contacts"], Pg(ech=[u]), Pg(ech=[u]), "non vérifié"),
+           "Annuaire complet des deux côtés, contacts → écart": (["contacts"], Pg(ok=[u]), Pg(ok=[u]), "écart"),
+           "« Où aller » différent, Annuaire en attente → écart": (["ou"], Pg(att=[u]), Pg(att=[u]), "écart"),
+           "aucun champ différent → rien": ([], Pg(ech=[u]), Pg(ok=[u]), None)}
+    faux = [n for n, (ch, a, b, att) in cas.items() if classe_ecart(ch, etat_annuaire(a, b))[0] != att]
+    verifie(f"RG8 cas faux (sans réseau) : {len(cas)} cas, dont requête en échec d'un seul côté (aboutie sur la référence) avec un écart de contacts → écart, et attente des deux côtés avec le même écart → non vérifié",
+            not faux, " ; ".join(faux))
     # RG11 cas faux (sans réseau) : le gabarit a sa propre forme ; un champ retiré, une adresse sans coordonnées, une réponse
     # sans « results » sont vus comme « pas dans la forme attendue » ; une adresse injoignable comme « n'a pas répondu ».
     import copy
@@ -445,7 +474,7 @@ def main():
     verifie("RG11 cas faux (sans réseau) : gabarit conforme à sa propre forme ; champ retiré, adresse sans coordonnées, réponse sans « results » → « pas dans la forme attendue » ; serveur injoignable → « n'a pas répondu »",
             not any(forme_annuaire(j, x) for j, x in gab.items()) and all(vus) and muet == "muet", json.dumps([vus, muet]))
     etat, detail = releve_annuaire(appels)   # RG11 : jamais compté comme échec
-    print({"ok": f"OK      RG11 Annuaire réel (relevé, jamais bloquant) : a répondu dans la forme que simule RG4 ({detail})",
+    print({"ok": f"OK      RG11 Annuaire réel (relevé, jamais bloquant) : a répondu dans la forme que simule RG4 — forme seulement, valeurs non comparées ({detail})",
            "muet": f"NON VÉRIFIÉ RG11 Annuaire réel (relevé, jamais bloquant) : l'Annuaire n'a pas répondu ({detail})",
            "forme": f"NON VÉRIFIÉ RG11 Annuaire réel (relevé, jamais bloquant) : l'Annuaire a répondu mais pas dans la forme attendue — gabarit de RG4 à revoir ({detail})"}[etat])
     srv.shutdown()
