@@ -45,10 +45,14 @@ Vérifie :
   K19 « Où aller » par département (PR E2), Paris, Nord, La Réunion, Lozère : requêtes réseau relevées ; la table de
       voisinage et les fichiers par département (_sans_dep.json compris) sont lus, jamais les fichiers complets ; chaque
       fichier une seule fois. Uvea (Wallis-et-Futuna, 5e France services à plus de 50 km) : repli, fichiers complets lus.
-Les tuiles (Plan IGN) et Leaflet viennent d'Internet : sans réseau, K2 et K5 ne sont pas vérifiés (dit, sans échec).
+Leaflet vient d'Internet (cdnjs) : sans lui, K2 et K5 ne sont pas vérifiés (dit, sans échec). Les tuiles (Plan IGN, OpenStreetMap) sont
+servies sans réseau par tuiles_simulees.py : aucun contrôle ne lit le fond de carte.
 """
 import functools, http.server, json, math, subprocess, sys, threading
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tuiles_simulees as TS  # noqa: E402  (fond de carte servi sans réseau)
 
 RACINE = Path(__file__).resolve().parents[2]
 D = RACINE / "donnees" / "assistant"
@@ -118,7 +122,7 @@ def main():
         nav = p.chromium.launch()
 
         def page(hash_, sans_api=False, largeur=1280, sans_lieux=None):
-            pg = nav.new_page(viewport={"width": largeur, "height": 900})
+            pg = TS.intercepter(nav.new_page(viewport={"width": largeur, "height": 900}))
             if sans_lieux:   # lieux du département retirés de services_dn.json, dans la réponse servie à la page
                 def retirer(route):
                     d = json.loads(route.fetch().text())
@@ -336,7 +340,7 @@ def main():
         # K15 aucun filtre : identique à la page de origin/main (mêmes données)
         avant = subprocess.run(["git", "show", "origin/main:trouver-sa-demarche.html"], cwd=RACINE, capture_output=True, text=True).stdout
         def page_avant(hash_):
-            pg = nav.new_page(viewport={"width": 1280, "height": 900})
+            pg = TS.intercepter(nav.new_page(viewport={"width": 1280, "height": 900}))
             pg.route("**/trouver-sa-demarche-avant.html", lambda route: route.fulfill(status=200, content_type="text/html; charset=utf-8", body=avant))
             pg.goto(url.replace("trouver-sa-demarche.html", "trouver-sa-demarche-avant.html") + hash_)
             pg.wait_for_function("() => !document.getElementById('chercher').disabled", timeout=60000); return pg
@@ -386,7 +390,7 @@ def main():
                               ("La Réunion (Saint-Denis)", "#d=SP-F2882&c=97411&cp=97400", False), ("Lozère (Mende)", "#d=SP-F2882&c=48095&cp=48000", False),
                               ("Uvea (Wallis-et-Futuna)", "#d=SP-F2882&c=98613", True)):
             req = []
-            pg = nav.new_page(viewport={"width": 1280, "height": 900})
+            pg = TS.intercepter(nav.new_page(viewport={"width": 1280, "height": 900}))
             pg.on("pageerror", lambda e: exceptions.append(str(e).split("\n")[0]))
             pg.on("request", lambda q: req.append(q.url.split("/donnees/assistant/")[1]) if "/donnees/assistant/" in q.url else None)
             pg.goto(url + h); pg.wait_for_function("() => !document.getElementById('chercher').disabled", timeout=60000)
