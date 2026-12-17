@@ -25,6 +25,9 @@
    "libelles": [
     "Ministère de l’Agriculture",
     "Ministère de l’Agriculture, de l’Agro-alimentaire et de la Souveraineté Alimentaire"
+   ],
+   "codes_registre_dila": [
+    "agricultureEtPeche"
    ]
   },
   {
@@ -33,7 +36,8 @@
    "groupe": "ministere",
    "libelles": [
     "Ministère de l’Aménagement du Territoire et de la Décentralisation"
-   ]
+   ],
+   "codes_registre_dila": []
   },
   {
    "code": "armees",
@@ -41,6 +45,9 @@
    "groupe": "ministere",
    "libelles": [
     "Ministère des Armées"
+   ],
+   "codes_registre_dila": [
+    "defense"
    ]
   },
   {
@@ -49,6 +56,9 @@
    "groupe": "ministere",
    "libelles": [
     "Ministère de la Culture"
+   ],
+   "codes_registre_dila": [
+    "cultureEtCom"
    ]
   },
   {
@@ -58,6 +68,9 @@
    "libelles": [
     "Ministère de l’Économie et des Finances",
     "Ministère de l’Économie, des Finances et de la Souveraineté industrielle et numérique"
+   ],
+   "codes_registre_dila": [
+    "economieFinancesIndustrie"
    ]
   },
   {
@@ -68,6 +81,9 @@
     "Ministère de l’Enseignement supérieur et de la Recherche",
     "Ministère de l’Éducation nationale",
     "Ministère de l’Éducation nationale, de l’Enseignement supérieur et de la Recherche"
+   ],
+   "codes_registre_dila": [
+    "educationEnseignementSupRech"
    ]
   },
   {
@@ -76,6 +92,9 @@
    "groupe": "ministere",
    "libelles": [
     "Ministère de l’Europe et des Affaires étrangères"
+   ],
+   "codes_registre_dila": [
+    "affairesEtrangeres"
    ]
   },
   {
@@ -84,6 +103,9 @@
    "groupe": "ministere",
    "libelles": [
     "Ministère de l’Action publique, de la Fonction publique et de la Simplification"
+   ],
+   "codes_registre_dila": [
+    "fonctionPublique"
    ]
   },
   {
@@ -92,6 +114,9 @@
    "groupe": "ministere",
    "libelles": [
     "Ministère de l’Intérieur"
+   ],
+   "codes_registre_dila": [
+    "interieur"
    ]
   },
   {
@@ -100,6 +125,9 @@
    "groupe": "ministere",
    "libelles": [
     "Ministère de la Justice"
+   ],
+   "codes_registre_dila": [
+    "justice"
    ]
   },
   {
@@ -108,7 +136,8 @@
    "groupe": "ministere",
    "libelles": [
     "Ministère des Outre-mer"
-   ]
+   ],
+   "codes_registre_dila": []
   },
   {
    "code": "premier_ministre",
@@ -116,7 +145,8 @@
    "groupe": "ministere",
    "libelles": [
     "Premier ministre"
-   ]
+   ],
+   "codes_registre_dila": []
   },
   {
    "code": "sports",
@@ -126,6 +156,9 @@
     "Ministère de la Jeunesse et des Sports",
     "Ministère des Sports",
     "Ministère des Sports, de la Jeunesse et de la Vie associative"
+   ],
+   "codes_registre_dila": [
+    "jeunesseSportsVieAsso"
    ]
   },
   {
@@ -138,7 +171,8 @@
     "Ministère de la Transition écologique, de la Biodiversité, de la Forêt, de la Mer et de la Pêche",
     "Ministère de la Transition énergétique",
     "Ministère des Transports"
-   ]
+   ],
+   "codes_registre_dila": []
   },
   {
    "code": "travail_sante",
@@ -149,7 +183,8 @@
     "Ministère de la Santé et des Solidarités",
     "Ministère des Solidarités, de l’Autonomie et des personnes handicapées",
     "Ministère du Travail, de la Santé, des Solidarités et des Familles"
-   ]
+   ],
+   "codes_registre_dila": []
   },
   {
    "code": "collectivite",
@@ -189,5 +224,38 @@
    "groupe": "non_renseigne",
    "libelles": []
   }
- ]
+ ],
+ "registre_dila": {
+  "objet": "Rattachement des codes AttributionMinisterielle du registre CERFA de la DILA (donnees/assistant/cerfa_registre.json) aux familles ci-dessus : chaque famille du groupe « ministere » liste, dans « codes_registre_dila », les codes du registre qu'elle absorbe. Le pivot est la famille, le registre s'y rattache. Chaque code est rattaché une fois et une seule, ou figure dans « en_attente » ; un code du registre qui n'est ni l'un ni l'autre donne une ALERTE (scripts/assistant/ministeres_registre.py), jamais un blocage. Contrôlé par scripts/assistant/test_ministeres_registre.py.",
+  "decide": "rattachements donnés par Philippe le 17 décembre 2026 (consigne « Ministères, PR 1 ») ; les codes de « en_attente » attendent son arbitrage",
+  "en_attente": [
+   {
+    "codes": [
+     "santeSolidarites",
+     "travailEmploiFormationPro"
+    ],
+    "options": [
+     "les deux vers travail_sante"
+    ]
+   },
+   {
+    "codes": [
+     "ecologieDevDurable",
+     "transportEquiptLogtTourismeMer"
+    ],
+    "options": [
+     "les deux vers transition_ecologique",
+     "ecologieDevDurable vers transition_ecologique, transportEquiptLogtTourismeMer vers amenagement"
+    ]
+   },
+   {
+    "codes": [
+     "immigration"
+    ],
+    "options": [
+     "vers interieur"
+    ]
+   }
+  ]
+ }
 }
