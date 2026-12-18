@@ -13,6 +13,4 @@ dans le `CLAUDE.md` du répertoire de travail `cartographie`, hors de ce dépôt
 
 - Ce qui produit une page publiée vit dans le dépôt (exceptions écrites dans la méthode).
 - Le cadre d'entrée des pages chiffrées est produit par `scripts/sync_cadre.py`, jamais à la main.
-- Chaque page porte le `meta robots noindex` (`scripts/test_noindex.py`).
-- Aucune donnée de contact : `scripts/retirer_contacts.py --check`.
-- Liens : `python3 scripts/verifier_liens.py`.
+- Contrôles propres au dépôt : `scripts/test_noindex.py`, `scripts/retirer_contacts.py --check`, `python3 scripts/verifier_liens.py`.
