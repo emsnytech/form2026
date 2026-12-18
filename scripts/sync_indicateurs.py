@@ -270,7 +270,8 @@ RESIDUS = [re.compile(_NB + p) for p in (
     r"\s*/\s*\d+\s+services", r"\s+autres\b(?=\s*[,.:;)])", r"\s+indicateurs\s+attendus", r"\s*%\s+de\s+cases\s+vertes",
     r"\s*%\s+pour\s+les\b")]
 # Chiffres qui ne sont pas des décomptes de la source, avec leur raison.
-EXCEPTIONS_I4 = {"280 services": "réseau beta.gouv.fr (« des 280 services du réseau »), chiffre externe"}
+EXCEPTIONS_I4 = {"280 services": "réseau beta.gouv.fr (« des 280 services du réseau »), chiffre externe",
+                 "cinq services": "mention datée d'un ajout (« cinq services de la Caisse des Dépôts ajoutés le 18 décembre 2026 »), texte éditorial"}
 
 
 def residus(html):
