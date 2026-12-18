@@ -116,7 +116,8 @@
     "Ministère de l’Intérieur"
    ],
    "codes_registre_dila": [
-    "interieur"
+    "interieur",
+    "immigration"
    ]
   },
   {
@@ -166,13 +167,26 @@
    "libelle": "Transition écologique",
    "groupe": "ministere",
    "libelles": [
-    "Ministère de la Mer",
     "Ministère de la Transition écologique",
     "Ministère de la Transition écologique, de la Biodiversité, de la Forêt, de la Mer et de la Pêche",
-    "Ministère de la Transition énergétique",
-    "Ministère des Transports"
+    "Ministère de la Transition énergétique"
    ],
-   "codes_registre_dila": []
+   "codes_registre_dila": [
+    "ecologieDevDurable"
+   ]
+  },
+  {
+   "code": "transports",
+   "libelle": "Transports et Mer",
+   "groupe": "ministere",
+   "libelles": [
+    "Ministère des Transports",
+    "Ministère de la Mer"
+   ],
+   "codes_registre_dila": [
+    "transportEquiptLogtTourismeMer"
+   ],
+   "note": "Écart de nomenclature, pas une mesure de dématérialisation. Le code DILA transportEquiptLogtTourismeMer réunit transports, équipement, logement, tourisme et mer : 335 formulaires au registre CERFA du 16 décembre 2026. Côté Démarche Numérique, la famille ne réunit que les déclarations « Ministère des Transports » et « Ministère de la Mer » : 23 démarches au catalogue (champ ministere, 37 119 démarches), 17 dans le référentiel des services (démarches publiées du 8 décembre 2026), parce que les administrateurs rangent presque tout ce périmètre sous le ministère composite de la Transition écologique. Une comparaison « formulaires papier / démarches en ligne » de cette famille mesure cet écart de libellés, pas un taux de dématérialisation (décision de l'éditeur du 17 décembre 2026)."
   },
   {
    "code": "travail_sante",
@@ -184,7 +198,10 @@
     "Ministère des Solidarités, de l’Autonomie et des personnes handicapées",
     "Ministère du Travail, de la Santé, des Solidarités et des Familles"
    ],
-   "codes_registre_dila": []
+   "codes_registre_dila": [
+    "santeSolidarites",
+    "travailEmploiFormationPro"
+   ]
   },
   {
    "code": "collectivite",
@@ -227,35 +244,7 @@
  ],
  "registre_dila": {
   "objet": "Rattachement des codes AttributionMinisterielle du registre CERFA de la DILA (donnees/assistant/cerfa_registre.json) aux familles ci-dessus : chaque famille du groupe « ministere » liste, dans « codes_registre_dila », les codes du registre qu'elle absorbe. Le pivot est la famille, le registre s'y rattache. Chaque code est rattaché une fois et une seule, ou figure dans « en_attente » ; un code du registre qui n'est ni l'un ni l'autre donne une ALERTE (scripts/assistant/ministeres_registre.py), jamais un blocage. Contrôlé par scripts/assistant/test_ministeres_registre.py.",
-  "decide": "rattachements donnés par Philippe le 17 décembre 2026 (consigne « Ministères, PR 1 ») ; les codes de « en_attente » attendent son arbitrage",
-  "en_attente": [
-   {
-    "codes": [
-     "santeSolidarites",
-     "travailEmploiFormationPro"
-    ],
-    "options": [
-     "les deux vers travail_sante"
-    ]
-   },
-   {
-    "codes": [
-     "ecologieDevDurable",
-     "transportEquiptLogtTourismeMer"
-    ],
-    "options": [
-     "les deux vers transition_ecologique",
-     "ecologieDevDurable vers transition_ecologique, transportEquiptLogtTourismeMer vers amenagement"
-    ]
-   },
-   {
-    "codes": [
-     "immigration"
-    ],
-    "options": [
-     "vers interieur"
-    ]
-   }
-  ]
+  "decide": "rattachements donnés par Philippe le 17 décembre 2026 (consigne « Ministères, PR 1 », dix codes ; décision de l'éditeur du 17 décembre 2026 pour les cinq codes restants, avec la famille « transports ») ; « en_attente » vide : tout nouveau code du registre est signalé par une ALERTE",
+  "en_attente": []
  }
 }
