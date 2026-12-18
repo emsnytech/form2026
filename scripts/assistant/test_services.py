@@ -33,7 +33,8 @@ Règles (consigne « carte des démarches par département », phase 2, et § 7 
   dernier) ; services_dn.json en porte la copie ; chaque démarche du référentiel a le ou les rangs de ses familles, une fois
   chacune (rang seul, ou liste triée d'au moins deux rangs distincts), égaux au recalcul depuis le catalogue et le champ z
   de l'index (données publiées), ou depuis les libellés du jeu figé ; sur le descriptif du 8 décembre 2026, les comptes du
-  rapport de la PR H (1 902 démarches de l'index sans ministère, 570 à plusieurs familles) sont retrouvés ;
+  rapport de la PR H (1 902 démarches de l'index sans ministère, 570 à plusieurs familles, 574 depuis la famille « transports »
+  du 17 décembre 2026) sont retrouvés ;
 - SV15 ENSM de Prémanon (PR C2) : les cinq démarches de formation sans SIRET (portée inconnue) sont dans le Jura, au service
   du SIRET 19740068200021, avec le « Service accueil » (DN-129003) ; l'établissement de Chamonix reste un autre service ;
 - SV13 operateurs_nationaux.json (PR C) : non vide, sous son plafond, chaque entrée complète (clé SIRET ou SIREN, nom, remarque,
@@ -208,7 +209,9 @@ def controle_dl(pub, lignes, ops):
 def ops_cles(dos):
     f = dos / "operateurs_nationaux.json" if (dos / "operateurs_nationaux.json").exists() else D / "operateurs_nationaux.json"
     return {o["cle"] for o in json.loads(f.read_text(encoding="utf-8"))["operateurs"]} if f.exists() else set() ;
-COMPTES_PR_H = {"date": "2026-12-08", "sans": 1902, "multi": 570}   # rapport_phase2_pr_h_etape1.md (descriptif du 8 décembre 2026)
+COMPTES_PR_H = {"date": "2026-12-08", "sans": 1902, "multi": 574}   # rapport_phase2_pr_h_etape1.md (descriptif du 8 décembre 2026) : 570 à
+# plusieurs familles ; 574 depuis la famille « transports » (décision de l'éditeur du 17 décembre 2026) : DN-1491, DN-46795, DN-144242 et
+# DN-153352 déclarent les Transports ou la Mer avec l'écologie, et comptent désormais pour deux familles ; aucune n'en perd
 
 
 def controle_ministeres(pub, table, labels, comptes=None):
