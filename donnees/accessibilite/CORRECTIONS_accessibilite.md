@@ -1,10 +1,10 @@
-# Accessibilité des 40 services : relevé et corrections
+# Accessibilité des 45 services : relevé et corrections
 
 Colonne « Accessibilité déclarée » de la page [Indicateurs d'activité des services publics en ligne](../../indicateurs-services-en-ligne.html).
 
 - **Relevé** : [`accessibilite_services_form2026.csv`](accessibilite_services_form2026.csv) (séparateur point-virgule). Une ligne par service : statut (TC conforme, PC partiellement conforme, NC non conforme, ND non trouvé), taux, périmètre et commentaire, date de la déclaration, source.
-- **Version** : recontrôlée le 15 novembre 2026. Chaque déclaration a été relue sur la page d'accessibilité du service, dans un navigateur sans interface pour les pages dynamiques.
-- **Totaux de cette version** : 4 conformes, 21 partiellement conformes, 7 non conformes (dont 4 faute d'audit), 8 non trouvés, soit 32 services sur 40 avec un niveau établi.
+- **Version** : recontrôlée le 15 novembre 2026 ; Mon Compte Formation mis à jour et cinq services de la Caisse des Dépôts ajoutés le 18 décembre 2026 (source : `donnees/indicateurs/services.csv`, dont ce relevé est produit par `scripts/sync_indicateurs.py`). Chaque déclaration a été relue sur la page d'accessibilité du service, dans un navigateur sans interface pour les pages dynamiques.
+- **Totaux de cette version** : 5 conformes, 24 partiellement conformes, 8 non conformes (dont 4 faute d'audit), 8 non trouvés, soit 37 services sur 45 avec un niveau établi.
 
 ## Règles de lecture
 
@@ -58,6 +58,22 @@ Correction intégrée avant publication : le Compte Asso passe de NC à ND (cons
 ### Vérifiés sans changement le 15 novembre 2026
 
 service-public.gouv.fr, data.gouv.fr, Assurance retraite (espace personnel), France Travail, Parcoursup (dossier candidat), ANTS (par démarche, observatoire), État civil des Français nés à l'étranger, Permis de construire (AD'AU), Démarche Numérique, Acceslibre, Le Compte Asso. Chorus Pro et PLACE gardent leur source du relevé initial. Tchap, Docs, Grist, Resana, seLEXpert et DORA restent « non trouvé ».
+
+### 18 décembre 2026 : Mon Compte Formation, statut inchangé, commentaire complété
+
+Statut et taux inchangés : partiellement conforme, 91,94 %, celui de « Mon compte formation (Grand Public) – Espace connecté », le téléservice (règle 1). Le commentaire reprend le bilan semestriel de la Caisse des Dépôts (chiffres clés de l'accessibilité numérique, 2e semestre 2026, et liste des services ouverts aux utilisateurs externes) : +1,54 pt par rapport au taux initial ; sept autres périmètres audités, de 26,09 % (espace connecté des organismes de formation, sous le seuil de 50 %) à 90,7 % (portail éditorial des organismes de formation) ; application mobile : déclaration « à venir », non conforme. Date : 2e semestre 2026 (juin 2026 auparavant).
+
+### 18 décembre 2026 : cinq services de la Caisse des Dépôts ajoutés
+
+Source : Caisse des Dépôts, chiffres clés de l'accessibilité numérique de l'Établissement public, 2e semestre 2026, et liste des services ouverts aux utilisateurs externes.
+
+| Service | Statut | Périmètre |
+|---|---|---|
+| Ciclade | non conforme 45,61 % | espace privé, où se fait la demande de restitution ; le site public ciclade.caissedesdepots.fr est partiellement conforme à 93,22 % |
+| Ma Retraite Publique | partiel 74,63 % | espace personnel maretraitepublique.caissedesdepots.fr ; « Finaliser ma demande de retraite complémentaire Ircantec » 93,62 %, « Mes aides sociales » 78,85 % ; dix autres services de l'espace sans déclaration conforme, donc non conformes |
+| PEP's (employeurs publics) | partiel 74,24 % | plateforme ; services audités de 54,55 % (simulation de retraite CNRACL) à 100 % (aides et conventions FIPHFP) ; 28 services (carrière, contrats, cotisations, déclarations…) sans déclaration conforme, donc non conformes |
+| SOLTéA | partiel 91,07 % | espace connecté des employeurs ; portail d'information 89,09 % |
+| Mon Parcours Handicap | conforme 100 % | site et espace personnel |
 
 ## Signaler une erreur
 

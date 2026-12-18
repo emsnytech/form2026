@@ -1,0 +1,160 @@
+{
+ "grille": [
+  [
+   "S",
+   "Socle, pour tout service"
+  ],
+  [
+   "S1",
+   "Visites",
+   "Sessions sur le mois, coupure après 30 min d'inactivité, robots exclus"
+  ],
+  [
+   "S2",
+   "Visiteurs uniques",
+   "Navigateurs distincts sur le mois ; non additionnables d'un mois à l'autre, fiabilité limitée par le consentement aux traceurs exigé par la CNIL"
+  ],
+  [
+   "S3",
+   "Part mobile et application",
+   "Visites depuis smartphone ou appli, en %"
+  ],
+  [
+   "S4",
+   "Disponibilité",
+   "Temps de service ouvert / temps total, hors maintenances annoncées"
+  ],
+  [
+   "S5",
+   "Satisfaction",
+   "Note moyenne (MonAvis ou équivalent) et nombre d'avis"
+  ],
+  [
+   "A",
+   "Information"
+  ],
+  [
+   "A1",
+   "Pages vues",
+   "Pages affichées sur le mois"
+  ],
+  [
+   "A2",
+   "Durée médiane de visite",
+   "Médiane et non moyenne ; à lire avec prudence"
+  ],
+  [
+   "A3",
+   "Orientation vers une démarche",
+   "Visites ayant cliqué vers un service transactionnel, en %"
+  ],
+  [
+   "B",
+   "Démarche"
+  ],
+  [
+   "B1",
+   "Dossiers commencés",
+   "Brouillons créés sur le mois"
+  ],
+  [
+   "B2",
+   "Dossiers déposés",
+   "Dossiers soumis à l'administration sur le mois"
+  ],
+  [
+   "B3",
+   "Taux d'abandon",
+   "1 − déposés / commencés, sur une cohorte de 30 jours"
+  ],
+  [
+   "B4",
+   "Recours au numérique",
+   "Demandes en ligne / demandes tous canaux"
+  ],
+  [
+   "C",
+   "Compte usager"
+  ],
+  [
+   "C1",
+   "Comptes activés",
+   "Comptes ayant fait leur première connexion (distincts des comptes ouverts d'office)"
+  ],
+  [
+   "C2",
+   "Utilisateurs actifs mensuels",
+   "Comptes distincts connectés au moins une fois dans le mois"
+  ],
+  [
+   "C3",
+   "Connexions par identité fédérée",
+   "Part FranceConnect ou ProConnect, en %"
+  ],
+  [
+   "D",
+   "Back office"
+  ],
+  [
+   "D1",
+   "Agents actifs mensuels",
+   "Agents distincts connectés au moins une fois dans le mois"
+  ],
+  [
+   "D2",
+   "Dossiers traités",
+   "Décisions rendues sur le mois"
+  ],
+  [
+   "D3",
+   "Délai médian de traitement",
+   "Dépôt → décision, en jours calendaires"
+  ]
+ ],
+ "colonnes": [
+  [
+   "S1",
+   "Visites"
+  ],
+  [
+   "S2",
+   "Uniques"
+  ],
+  [
+   "S5",
+   "Satisfaction"
+  ],
+  [
+   "B1-B3",
+   "Commencés, abandon"
+  ],
+  [
+   "B2",
+   "Déposés"
+  ],
+  [
+   "B4",
+   "Recours numérique"
+  ],
+  [
+   "C1",
+   "Comptes activés"
+  ],
+  [
+   "C2",
+   "Actifs mensuels"
+  ],
+  [
+   "D1",
+   "Agents actifs"
+  ],
+  [
+   "D3",
+   "Délais"
+  ],
+  [
+   "",
+   "Série ouverte"
+  ]
+ ]
+}

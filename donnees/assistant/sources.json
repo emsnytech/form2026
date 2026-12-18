@@ -111,6 +111,7 @@
   ["python3", "scripts/assistant/page_comment.py", "--check"],
   ["python3", "scripts/sync_nav.py", "--check"],
   ["python3", "scripts/sync_cadre.py", "--check"],
+  ["python3", "scripts/sync_indicateurs.py", "--check"],
   ["python3", "scripts/sync_accueil.py", "--check"],
   ["python3", "scripts/controle_fiches.py"],
   ["python3", "scripts/classement_cerfa.py", "--check"],

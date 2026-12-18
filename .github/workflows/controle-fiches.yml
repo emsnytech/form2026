@@ -33,6 +33,10 @@ jobs:
         run: python3 donnees/fiches-ministeres/methode/integration/integrer_fiches.py --verifier
       - name: Le cadre d'entrée est produit par le script, à jour sur chaque page
         run: python3 scripts/sync_cadre.py --check
+      - name: "Indicateurs des services en ligne : page, jeu d'accessibilité publié, accueil et journal produits depuis donnees/indicateurs/, aucun chiffre recopié"
+        run: python3 scripts/sync_indicateurs.py --check
+      - name: "Indicateurs des services en ligne : forme, jointures, statut et taux, chiffres en dur, valeurs lues par le navigateur, cas faux (I1 à I6)"
+        run: python3 scripts/test_indicateurs.py
       - name: La navigation est synchronisée
         run: python3 scripts/sync_nav.py --check
       - name: L'accueil et « Toutes les publications » sont produits par le script, depuis ressources.json
