@@ -57,6 +57,8 @@ jobs:
         run: python3 scripts/assistant/test_ministeres_registre.py
       - name: "Services de Démarche Numérique : sv, département du lieu, points, tailles, SIRET exclus, noms, Loiret, cas de D2' (publié et jeu figé)"
         run: python3 scripts/assistant/test_services.py && python3 scripts/assistant/test_services.py --jeu
+      - name: "Gisement DILA (six balises des ressources R, rien d'affiché) : PivotLocal hors liste signalé, étapes non numériques gardées en texte, silence par liste fermée seulement, aucune donnée de contact, --check, fichier committé (G1 à G7)"
+        run: python3 scripts/assistant/test_gisement_dila.py
       - name: "Cas faux : chaque contrôle de propriété voit le défaut construit pour lui"
         run: python3 scripts/assistant/test_mutations.py
       - name: La chaîne de mise à jour (manifeste des sources, seuils, comparaison) est cohérente

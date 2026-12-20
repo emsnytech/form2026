@@ -270,8 +270,8 @@ verifie("R1 comparaison de la reconstruction : arbres égaux → rien ; date seu
         identique == [] and date == [("donnees/assistant/services_dn.json", "dates seulement")]
         and any(f.endswith("index.json") and "DN-1" in d and "rg" in d for f, d in faux) and any(f.endswith("france_services/45.json") for f, d in faux), str((identique, date, faux)))
 r = subprocess.run(["python3", "scripts/maj.py", "--reconstruction", "--a-sec"], cwd=RACINE, capture_output=True, text=True)
-verifie("R2 maj.py --reconstruction rejoue build_index, services_dn, regimes et lieux_departements sur le slim de date_export (ou s'arrête si le slim manque)",
-        (r.returncode == 0 and all(x in r.stdout for x in ("build_index.py", "services_dn.py", "regimes.py", "lieux_departements.py", "slim_")))
+verifie("R2 maj.py --reconstruction rejoue build_index, services_dn, regimes, lieux_departements et gisement_dila sur le slim de date_export (ou s'arrête si le slim manque)",
+        (r.returncode == 0 and all(x in r.stdout for x in ("build_index.py", "services_dn.py", "regimes.py", "lieux_departements.py", "gisement_dila.py", "slim_")))
         or (r.returncode == 1 and "introuvable" in r.stdout), r.stdout[-300:])
 
 print("Chaîne de mise à jour : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
