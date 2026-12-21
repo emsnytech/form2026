@@ -22,9 +22,10 @@ donnees/assistant/sources.json, sans changer aucune règle. Voir scripts/assista
   contrôle échoue ou s'il y a un blocage ; rien n'est publié par ce script.
 
 - Reconstruction (chantier « pérennité », 11 décembre 2026) : dans une copie de travail temporaire de HEAD (git worktree,
-  jamais le dossier de l'éditeur), rejoue build_index.py, services_dn.py, regimes.py et lieux_departements.py sur l'export qui
-  a construit l'index (date_export de index_meta.json : <carto>/assistant/slim_AAAAMMJJ.jsonl), puis compare index.json,
-  index_meta.json, services_dn.json, voisins_departements.json et les fichiers par département à ceux de HEAD (octets, sinon
+  jamais le dossier de l'éditeur), rejoue build_index.py, services_dn.py, regimes.py, lieux_departements.py et gisement_dila.py sur
+  l'export qui a construit l'index (date_export de index_meta.json : <carto>/assistant/slim_AAAAMMJJ.jsonl ; fiches DILA de
+  <carto>/dila/raw/ pour gisement_dila.py), puis compare index.json, index_meta.json, services_dn.json,
+  voisins_departements.json, les fichiers par département et gisement_dila.json à ceux de HEAD (octets, sinon
   JSON hors clés de date). Code 1 s'ils diffèrent : la codification ne survivrait pas à la mise à jour ; s'arrêter et
   signaler ce qui diffère. Les autres sources hors dépôt de build_index.py (descriptions, champs, fiches DILA) ne sont pas
   datées : la lancer avant la collecte.
@@ -179,7 +180,8 @@ class Maj:
 
 
 RECONSTRUITS = ["donnees/assistant/index.json", "donnees/assistant/index_meta.json", "donnees/assistant/services_dn.json",
-               "donnees/assistant/voisins_departements.json", "donnees/assistant/france_services", "donnees/assistant/mediation_numerique"]
+               "donnees/assistant/voisins_departements.json", "donnees/assistant/france_services", "donnees/assistant/mediation_numerique",
+               "donnees/assistant/gisement_dila.json"]
 
 
 def sans_dates(x):
@@ -204,8 +206,8 @@ def comparer_arbres(ref, neuf):
     out = []
     for c in RECONSTRUITS:
         pa, pb = ref / c, neuf / c
-        fa = sorted(x.relative_to(ref).as_posix() for x in pa.rglob("*.json")) if pa.is_dir() else [c]
-        fb = sorted(x.relative_to(neuf).as_posix() for x in pb.rglob("*.json")) if pb.is_dir() else [c]
+        fa = sorted(x.relative_to(ref).as_posix() for x in pa.rglob("*.json")) if pa.is_dir() else [c] if pa.exists() else []
+        fb = sorted(x.relative_to(neuf).as_posix() for x in pb.rglob("*.json")) if pb.is_dir() else [c] if pb.exists() else []
         out += [(f, "absent de la reconstruction") for f in fa if f not in fb] + [(f, "en plus dans la reconstruction") for f in fb if f not in fa]
         for f in (f for f in fa if f in fb):
             xa, xb = (ref / f).read_bytes(), (neuf / f).read_bytes()
@@ -228,7 +230,8 @@ def reconstruction(a):
     etapes = [["python3", "scripts/assistant/build_index.py", "--form", ".", "--carto", a.carto, "--slim", str(slim), "--out", "donnees/assistant/index.json"],
               ["python3", "scripts/assistant/services_dn.py", "--carto", a.carto, "--slim", str(slim)],
               ["python3", "scripts/assistant/regimes.py"],
-              ["python3", "scripts/assistant/lieux_departements.py"]]
+              ["python3", "scripts/assistant/lieux_departements.py"],
+              ["python3", "scripts/assistant/gisement_dila.py", "--carto", a.carto]]
     if a.a_sec:
         for c in etapes: dire(f"  $ {' '.join(c)}")
         return 0
@@ -255,8 +258,8 @@ def reconstruction(a):
             dire(f"\nNON IDENTIQUE : {len(ecarts)} fichier(s) diffèrent. S'arrêter et signaler à Philippe ce qui diffère :")
             for f, d in ecarts[:50]: dire(f"- {f} : {d}")
             return 1
-        n = sum(1 for c in RECONSTRUITS for _ in ((ref / c).rglob("*.json") if (ref / c).is_dir() else [c]))
-        dire(f"\nIDENTIQUE : {n} fichiers (index, méta, services, voisinage, fichiers par département) reconstruits à l'identique"
+        n = sum(1 for c in RECONSTRUITS for _ in ((ref / c).rglob("*.json") if (ref / c).is_dir() else [c] if (ref / c).exists() else []))
+        dire(f"\nIDENTIQUE : {n} fichiers (index, méta, services, voisinage, fichiers par département, gisement DILA) reconstruits à l'identique"
              + (f", hors dates ({len(dates)} fichier(s) : {', '.join(dates)})." if dates else ", aux octets près."))
         return 0
     finally:

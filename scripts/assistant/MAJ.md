@@ -350,7 +350,7 @@ La codification des 9 au 11 décembre 2026 (`dl`, `sv`, `rg`, codes ministère, 
 
 ### 5.2 Preuve de reconstruction
 
-`python3 scripts/maj.py --reconstruction` : dans une copie de travail temporaire de `HEAD` (`git worktree`, jamais le dossier de l'éditeur), rejoue `build_index.py`, `services_dn.py`, `regimes.py` et `lieux_departements.py` sur l'export de `date_export` (`index_meta.json`), puis compare `index.json`, `index_meta.json`, `services_dn.json`, `voisins_departements.json` et les fichiers par département à ceux de `HEAD` (octets, sinon JSON hors clés de date). Code 1 et liste des démarches et champs qui diffèrent sinon. Avant toute mise à jour ; si ce n'est pas identique, s'arrêter et signaler. Le 11 décembre 2026, sur l'export du 8 décembre : 210 fichiers identiques aux octets près, en 19 s.
+`python3 scripts/maj.py --reconstruction` : dans une copie de travail temporaire de `HEAD` (`git worktree`, jamais le dossier de l'éditeur), rejoue `build_index.py`, `services_dn.py`, `regimes.py`, `lieux_departements.py` et `gisement_dila.py` sur l'export de `date_export` (`index_meta.json`), puis compare `index.json`, `index_meta.json`, `services_dn.json`, `voisins_departements.json`, les fichiers par département et `gisement_dila.json` à ceux de `HEAD` (octets, sinon JSON hors clés de date). Code 1 et liste des démarches et champs qui diffèrent sinon. Avant toute mise à jour ; si ce n'est pas identique, s'arrêter et signaler. Le 11 décembre 2026, sur l'export du 8 décembre : 210 fichiers identiques aux octets près, en 19 s.
 
 ### 5.3 Garde-fous de `compare_maj.py` (contrôle 6)
 
