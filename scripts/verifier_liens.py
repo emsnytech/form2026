@@ -30,7 +30,8 @@ HORS_SITE = {"Claude outputs", "_fiches-ministeres", ".git", ".github"}
 DONNEES_TIERS = {"explorer.html", "cadrage-dematerialisation.html"}
 HOTES_IGNORES = {"www.w3.org", "fonts.googleapis.com", "fonts.gstatic.com", "localhost", "127.0.0.1", "example.com", "www.example.com"}
 PREFIXES = {"https://demarche.numerique.gouv.fr/commencer/"}  # début d'adresse complété par le code de la page
-ATTR = re.compile(r"""(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
+# href, src, et poster (vignette d'une vidéo : sans lui, une vignette absente passerait inaperçue).
+ATTR = re.compile(r"""(?:href|src|poster)\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
 URL = re.compile(r"""https?://[^\s"'<>\\`)\]}|]+""")
 MD_LIEN = re.compile(r"\]\(([^)\s]+)\)")
 ANCRE = re.compile(r"""\b(?:id|name)\s*=\s*["']([^"']+)["']""")
