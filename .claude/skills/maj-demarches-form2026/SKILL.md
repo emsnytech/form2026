@@ -13,7 +13,7 @@ Règles que **toute** PR du dépôt suit, mise à jour des données ou non, sans
 1. **Pas de force-push, pas de rebase.** La branche part de `main` à jour ; une PR ouverte se met à jour par `git merge origin/main`. Jamais de push sur `main`, jamais de merge : Philippe merge.
 2. **Fichiers générés régénérés**, jamais écrits ni résolus à la main : l'index et les fichiers de données depuis l'export (`build_index.py`, `services_dn.py`, `regimes.py`, `lieux_departements.py`…), les pages assemblées depuis le gabarit (`assembler_page.py --depuis`, `page_comment.py`, `sync_*.py`).
 3. **Aucun contact** : ni adresse électronique, ni téléphone, ni adresse hors des exceptions documentées (`retirer_contacts.py --check` vert) ; aucun texte de Services Publics+ non revu, les rapports n'en portent que les empreintes.
-4. **`noindex` sur toute page nouvelle** : `<meta name="robots" content="noindex, nofollow, noarchive">` dans son `<head>` (`scripts/test_noindex.py`).
+4. **`noindex` sur toute page nouvelle** : `<meta name="robots" content="noindex, nofollow, noarchive">` dans son `<head>` (`scripts/test_noindex.py`). Seules exceptions : celles que l'éditeur a décidées, nommées avec leur raison dans `EXCEPTIONS` de `test_noindex.py` (`dematia/index.html`, 21 décembre 2026).
 5. **Captures avant/après** de tout changement visible, en 1280 et 390 px, jointes au rapport.
 6. **Rapport** en Markdown dans `<carto>/assistant/rapports/<thème>/` : ce qui change, comment c'est vérifié, ce que Philippe doit décider.
 7. **CI verte** (tous les jobs) avant de rendre le numéro de la PR.
@@ -257,7 +257,7 @@ Attendre le build GitHub Pages (`gh api repos/emsnytech/form2026/pages/builds -q
 - Ne jamais mettre dans le dépôt un export de Services Publics+, un pseudonyme ou un texte non revu ; ni adresse ni téléphone hors des exceptions documentées (`retirer_contacts.py --check`).
 - Ne jamais republier l'artefact sans demande explicite.
 - Ne jamais retirer `rg`, `dl`, `sv`, les codes ministère ni les fichiers par département pour faire passer une comparaison.
-- Ne jamais supprimer une balise `noindex`.
+- Ne jamais supprimer une balise `noindex`, sauf exception décidée par l'éditeur et inscrite dans `EXCEPTIONS` de `test_noindex.py`.
 - Ne jamais résoudre à la main un conflit d'un fichier généré (`index.json`, `services_dn.json`, fichiers par département, `voisins_departements.json`, pages assemblées) : fusionner `main` (jamais de rebase ni de force-push sur une PR ouverte), puis régénérer depuis l'export.
 - Ne jamais lancer une mise à jour si `maj.py --reconstruction` n'est pas identique.
 
