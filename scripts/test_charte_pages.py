@@ -8,7 +8,7 @@ scripts/assistant/test_charte.py ne regarde que les pages qui lient commun.css (
 démarche » (couleurs). Ce contrôle couvre toutes les pages, en trois groupes :
 
 - STRICTES : la charte s'applique. Jetons --paper, --surface, --ink, --accent du premier :root égaux à ceux de
-  commun.css ; famille unique Arial (toute famille déclarée est Arial, Helvetica, Liberation Sans, sans-serif, inherit ou
+  commun.css (un jeton absent et jamais employé n'est pas un écart ; absent mais employé, si) ; famille unique Arial (toute famille déclarée est Arial, Helvetica, Liberation Sans, sans-serif, inherit ou
   une variable qui vaut cela) ; aucune police chargée (ni Google Fonts, ni @font-face, ni hôte tiers) ; tout autre jeton
   du premier :root est un jeton de commun.css avec la même valeur, ou un ajout déclaré dans EXCEPTIONS_PAGES (nom,
   raison, date), et lui seul.
@@ -39,10 +39,6 @@ EXCEPTIONS_PAGES = {
     "trouver-sa-demarche.html": {k: _ACC for k in ("acc-tc", "acc-pc", "acc-nc", "vig")},
     "trouver-sa-demarche-comment.html": {k: _ACC for k in ("acc-tc", "acc-pc", "acc-nc", "vig")},
     "dematia/index.html": {
-        "admin-soft": "fond du bouton de téléchargement, sens « administration » (valeur de --admin-doux) ; décision de l'éditeur du 22 décembre 2026",
-        "usager-soft": "sens « usager » propre à la page (valeur de --usager-doux) ; décision de l'éditeur du 22 décembre 2026",
-        "warn-soft": "sens « vigilance » propre à la page (valeur de --warn-doux) ; décision de l'éditeur du 22 décembre 2026",
-        "line-2": "filet entre les sections, plus clair que --line (#efece5, hors palette) ; à trancher par l'éditeur, relevé le 22 décembre 2026",
         "f-body": "alias de la famille de la charte (Arial), gardé pour ne pas réécrire les règles ; 22 décembre 2026",
         "f-data": "alias de la famille de la charte (Arial) pour les légendes, monospace retiré ; 22 décembre 2026",
     },
@@ -118,6 +114,8 @@ def mesure(page, ch, atteintes):
         "polices_chargees": chargees,
         "lie_commun_css": lie,
         "theme_sombre": bool(re.search(r"prefers-color-scheme:\s*dark|data-theme=.dark", html)),
+        # Jeton de la charte absent du :root mais employé (var(--x)) : la page s'appuie sur une valeur indéfinie.
+        "absents_utilises": sorted(k for k in JETONS if vu[k] is None and f"var(--{k})" in html),
         "jetons_hors_charte": ajoutes,
         "atteignable": page in atteintes,
     }
@@ -126,7 +124,10 @@ def mesure(page, ch, atteintes):
 def ecarts(m, page, ch):
     """Écarts à la charte d'une page mesurée (liste de chaînes), exceptions déclarées déduites."""
     e = []
-    if m["accent"] != ch["accent"]: e.append(f"--accent {m['accent']} (charte {ch['accent']})")
+    # Un jeton de la charte absent et inutilisé n'est pas un écart (rien ne s'affiche avec lui) ; absent mais employé, si.
+    if m["accent"] not in (ch["accent"], "absent") or "accent" in m.get("absents_utilises", []):
+        e.append(f"--accent {m['accent']} (charte {ch['accent']})")
+    e += [f"--{k} employé mais non défini" for k in m.get("absents_utilises", []) if k != "accent"]
     e += [f"--{k} différent" for k in m["neutres_differents"]]
     if m["polices_hors_charte"]: e.append("polices hors charte : " + ", ".join(m["polices_hors_charte"]))
     if m["polices_chargees"]: e.append("polices chargées : " + ", ".join(m["polices_chargees"]))
@@ -222,9 +223,9 @@ def main():
             mesure.__globals__["RACINE"] = orig
             for f in sorted(tmp.rglob("*"), reverse=True): f.unlink() if f.is_file() else f.rmdir()
             tmp.rmdir()
-    f1 = avec(vrai.replace("--accent:#0B5D52", "--accent:#0B5D53", 1))
+    f1 = avec(vrai.replace("--paper:#fbf9f5;", "--paper:#fbf9f5; --accent:#0B5D53;", 1))
     verifie("CP4 cas faux : --accent changé d'un chiffre échoue en nommant le jeton", any("--accent #0b5d53" in x for x in f1), str(f1))
-    f2 = avec(vrai.replace("--warn-soft:#fffbeb;", "--warn-soft:#fffbeb; --rose:#ff00aa;", 1))
+    f2 = avec(vrai.replace("--paper:#fbf9f5;", "--paper:#fbf9f5; --rose:#ff00aa;", 1))
     verifie("CP5 cas faux : un jeton ajouté hors liste échoue", any("--rose" in x for x in f2), str(f2))
     f3 = avec(vrai.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter">\n<style>h2{font-family:"Inter",sans-serif}</style>\n</head>', 1))
     verifie("CP6 cas faux : une police Google Fonts échoue", any("fonts.googleapis.com" in x for x in f3) and any("inter" in x for x in f3), str(f3))
@@ -237,6 +238,8 @@ def main():
     verifie("CP9 cas faux : une page de l'inventaire dont l'écart s'aggrave (police chargée) échoue", any("aggravé" in x for x in f6), str(f6))
     f7 = avec(vrai, inventaire={"dematia/index.html": {"ecarts": ["--accent #b45309 (charte #0b5d52)"], "atteignable": True}}, stricts=[])
     verifie("CP10 cas faux : une page de l'inventaire devenue conforme échoue tant qu'elle n'en est pas retirée", any("périmée" in x for x in f7), str(f7))
+    f8 = avec(vrai.replace("--paper:#fbf9f5;", "", 1))
+    verifie("CP11 cas faux : un jeton de la charte employé (var(--paper)) mais absent du :root échoue", any("--paper employé mais non défini" in x for x in f8), str(f8))
     sys.exit(0 if ok else 1)
 
 

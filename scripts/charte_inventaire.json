@@ -208,7 +208,6 @@
   "lie_commun_css": false,
   "theme_sombre": true,
   "ecarts": [
-   "--accent absent (charte #0b5d52)",
    "polices hors charte : -apple-system, segoe ui, system-ui"
   ]
  },
@@ -224,7 +223,6 @@
   "lie_commun_css": false,
   "theme_sombre": true,
   "ecarts": [
-   "--accent absent (charte #0b5d52)",
    "polices hors charte : -apple-system, segoe ui, system-ui"
   ]
  },
@@ -260,7 +258,6 @@
   "lie_commun_css": false,
   "theme_sombre": false,
   "ecarts": [
-   "--accent absent (charte #0b5d52)",
    "polices hors charte : aucune famille déclarée (police par défaut du navigateur)"
   ]
  },
@@ -298,7 +295,6 @@
   "lie_commun_css": false,
   "theme_sombre": true,
   "ecarts": [
-   "--accent absent (charte #0b5d52)",
    "polices hors charte : -apple-system, segoe ui, system-ui"
   ]
  },
@@ -312,7 +308,6 @@
   "lie_commun_css": false,
   "theme_sombre": true,
   "ecarts": [
-   "--accent absent (charte #0b5d52)",
    "polices hors charte : system-ui"
   ]
  },
@@ -328,7 +323,6 @@
   "lie_commun_css": false,
   "theme_sombre": true,
   "ecarts": [
-   "--accent absent (charte #0b5d52)",
    "polices hors charte : -apple-system, segoe ui, system-ui"
   ]
  },
