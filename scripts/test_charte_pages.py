@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""Charte FORM 2026 (13 décembre 2026) sur TOUTES les pages HTML du dépôt (décision du 22 décembre 2026).
+
+    python3 scripts/test_charte_pages.py            # contrôle
+    python3 scripts/test_charte_pages.py --mesure   # écart mesuré page par page (pour tenir l'inventaire)
+
+scripts/assistant/test_charte.py ne regarde que les pages qui lient commun.css (boutons) et la page « Où faire sa
+démarche » (couleurs). Ce contrôle couvre toutes les pages, en trois groupes :
+
+- STRICTES : la charte s'applique. Jetons --paper, --surface, --ink, --accent du premier :root égaux à ceux de
+  commun.css ; famille unique Arial (toute famille déclarée est Arial, Helvetica, Liberation Sans, sans-serif, inherit ou
+  une variable qui vaut cela) ; aucune police chargée (ni Google Fonts, ni @font-face, ni hôte tiers) ; tout autre jeton
+  du premier :root est un jeton de commun.css avec la même valeur, ou un ajout déclaré dans EXCEPTIONS_PAGES (nom,
+  raison, date), et lui seul.
+- INVENTAIRE : pages hors charte constatées le 22 décembre 2026, chacune avec son écart MESURÉ (accent constaté,
+  polices chargées, autres écarts) et le fait qu'elle soit atteignable depuis index.html (publiée et lue) ou interne.
+  Le contrôle échoue si l'écart d'une page s'aggrave (nouvel écart, nouvelle police, autre accent), et si une page de
+  l'inventaire devient conforme sans en être retirée (inventaire périmé, comme N4 pour le noindex).
+- Toute page nouvelle doit être stricte et conforme, ou inscrite à l'inventaire : aucune page n'échappe au contrôle.
+
+Le thème sombre n'est pas évalué (la charte n'en a pas) ; il est seulement relevé dans la mesure.
+Cas faux (vus en échec à chaque lancement) : un --accent changé d'un chiffre (le jeton est nommé), un jeton ajouté hors
+liste, une police Google Fonts, une entrée d'inventaire sans page, une page nouvelle non listée, une page de l'inventaire qui
+s'aggrave, une page de l'inventaire devenue conforme.
+"""
+import json, re, subprocess, sys
+from collections import deque
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parents[1]
+JETONS = ("paper", "surface", "ink", "accent")
+FAMILLES_CHARTE = {"arial", "helvetica", "liberation sans", "sans-serif", "inherit"}
+
+STRICTES = ["dematia/index.html", "trouver-sa-demarche.html", "trouver-sa-demarche-comment.html"]
+_ACC = "couleurs d'accessibilité et de vigilance gardées par décision du 13 décembre 2026 (EXCEPTIONS de scripts/assistant/test_charte.py)"
+
+# Ajouts à la charte déclarés, page par page : jeton → raison et date. Rien d'autre n'est accepté.
+EXCEPTIONS_PAGES = {
+    "trouver-sa-demarche.html": {k: _ACC for k in ("acc-tc", "acc-pc", "acc-nc", "vig")},
+    "trouver-sa-demarche-comment.html": {k: _ACC for k in ("acc-tc", "acc-pc", "acc-nc", "vig")},
+    "dematia/index.html": {
+        "admin-soft": "fond du bouton de téléchargement, sens « administration » (valeur de --admin-doux) ; décision de l'éditeur du 22 décembre 2026",
+        "usager-soft": "sens « usager » propre à la page (valeur de --usager-doux) ; décision de l'éditeur du 22 décembre 2026",
+        "warn-soft": "sens « vigilance » propre à la page (valeur de --warn-doux) ; décision de l'éditeur du 22 décembre 2026",
+        "line-2": "filet entre les sections, plus clair que --line (#efece5, hors palette) ; à trancher par l'éditeur, relevé le 22 décembre 2026",
+        "f-body": "alias de la famille de la charte (Arial), gardé pour ne pas réécrire les règles ; 22 décembre 2026",
+        "f-data": "alias de la famille de la charte (Arial) pour les légendes, monospace retiré ; 22 décembre 2026",
+    },
+}
+
+# Pages hors charte constatées le 22 décembre 2026 (python3 scripts/test_charte_pages.py --mesure). Écart mesuré :
+# accent (valeur constatée, ou « absent »), polices (familles hors charte ou chargées), autres (lien commun.css absent,
+# jetons hors charte, couleurs de neutres différentes), atteignable depuis index.html ou interne.
+INVENTAIRE = {k: v for k, v in json.loads((Path(__file__).with_name("charte_inventaire.json")).read_text(encoding="utf-8")).items() if not k.startswith("_")}
+
+
+def pages():
+    out = subprocess.run(["git", "ls-files", "*.html"], cwd=RACINE, capture_output=True, text=True).stdout.split()
+    return [p for p in out if re.search(r"<!doctype html|<html", (RACINE / p).read_text(encoding="utf-8", errors="ignore")[:3000], re.I)]
+
+
+def sans_commentaires(t):
+    return re.sub(r"/\*.*?\*/", "", t, flags=re.S)
+
+
+def racine(css):
+    m = re.search(r":root\s*\{(.*?)\}", css, re.S)
+    return dict((k, v.strip()) for k, v in re.findall(r"--([\w-]+)\s*:\s*([^;}]+)", sans_commentaires(m[1]))) if m else {}
+
+
+def charte():
+    return {k: v.lower() for k, v in racine((RACINE / "commun.css").read_text(encoding="utf-8")).items()}
+
+
+def familles(html, jetons):
+    """Familles de police déclarées dans les <style> (font-family et font), variables résolues dans le :root de la page."""
+    css = sans_commentaires("\n".join(re.findall(r"<style[^>]*>(.*?)</style>", html, re.S)))
+    out = set()
+    def resoudre(v, profondeur=0):
+        for nom in re.findall(r"var\(--([\w-]+)\)", v):
+            if nom in jetons and profondeur < 3: resoudre(jetons[nom], profondeur + 1)
+            elif nom == "police": pass
+        v = re.sub(r"var\([^)]*\)", "", v)
+        for f in v.split(","):
+            f = f.strip().strip('"\'').lower()
+            if f: out.add(f)
+    GENERIQUES = r"(?<![\w-])(?:serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-monospace|ui-sans-serif|ui-serif|-apple-system|blinkmacsystemfont|arial|helvetica|menlo|monaco|consolas|courier|georgia|times|verdana|tahoma|inherit)(?![\w-])"
+    for decl, v in re.findall(r"(font-family|font)\s*:\s*([^;}]+)", css):
+        if decl == "font":
+            # Raccourci (« 800 clamp(2rem,4.6vw,3.1rem)/1.15 var(--f-body) ») : les tailles ne sont pas des familles ;
+            # on garde les noms entre guillemets, les variables et les familles génériques ou système connues.
+            noms = re.findall(r'"([^"]+)"|\'([^\']+)\'', v)
+            v = ", ".join([a or b for a, b in noms] + re.findall(r"var\(--[\w-]+\)", v) + re.findall(GENERIQUES, v, re.I))
+        resoudre(v)
+    for nom in ("f-body", "f-data", "police"):
+        if nom in jetons: resoudre(jetons[nom])
+    return out
+
+
+def mesure(page, ch, atteintes):
+    html = (RACINE / page).read_text(encoding="utf-8", errors="ignore")
+    j = racine(html)
+    lie = "commun.css" in html
+    vu = {k: (j.get(k, ch[k] if lie else None) or "").lower() or None for k in JETONS}
+    fam = familles(html, j)
+    hors_familles = sorted(f for f in fam if f not in FAMILLES_CHARTE)
+    # Aucune famille déclarée et pas de commun.css : police par défaut du navigateur (souvent à empattements).
+    if not fam and not lie: hors_familles = ["aucune famille déclarée (police par défaut du navigateur)"]
+    chargees = sorted(set(re.findall(r"https?://(fonts\.(?:googleapis|gstatic)\.com|use\.typekit\.net|fonts\.bunny\.net)", html))
+                      | ({"@font-face"} if "@font-face" in html else set()))
+    # Un alias vers un jeton de la charte (« --sym: var(--muted) ») n'ajoute aucune couleur : il n'est pas hors charte.
+    alias = lambda v: re.fullmatch(r"var\(--([\w-]+)\)", v.strip()) and re.fullmatch(r"var\(--([\w-]+)\)", v.strip())[1] in ch
+    ajoutes = sorted(k for k, v in j.items() if (k not in ch or ch[k] != v.lower()) and not alias(v))
+    return {
+        "accent": vu["accent"] or "absent",
+        "neutres_differents": sorted(k for k in ("paper", "surface", "ink") if vu[k] and vu[k] != ch[k]),
+        "polices_hors_charte": hors_familles,
+        "polices_chargees": chargees,
+        "lie_commun_css": lie,
+        "theme_sombre": bool(re.search(r"prefers-color-scheme:\s*dark|data-theme=.dark", html)),
+        "jetons_hors_charte": ajoutes,
+        "atteignable": page in atteintes,
+    }
+
+
+def ecarts(m, page, ch):
+    """Écarts à la charte d'une page mesurée (liste de chaînes), exceptions déclarées déduites."""
+    e = []
+    if m["accent"] != ch["accent"]: e.append(f"--accent {m['accent']} (charte {ch['accent']})")
+    e += [f"--{k} différent" for k in m["neutres_differents"]]
+    if m["polices_hors_charte"]: e.append("polices hors charte : " + ", ".join(m["polices_hors_charte"]))
+    if m["polices_chargees"]: e.append("polices chargées : " + ", ".join(m["polices_chargees"]))
+    declares = EXCEPTIONS_PAGES.get(page, {})
+    hors = [k for k in m["jetons_hors_charte"] if k not in declares and k not in JETONS]
+    if hors: e.append("jetons hors charte non déclarés : " + ", ".join("--" + k for k in hors))
+    return e
+
+
+def atteignables():
+    """Pages HTML atteintes depuis index.html en suivant les liens href internes (publiées et lues)."""
+    vues, file = set(), deque(["index.html"])
+    tous = set(pages())
+    while file:
+        p = file.popleft()
+        if p in vues or p not in tous: continue
+        vues.add(p)
+        html = (RACINE / p).read_text(encoding="utf-8", errors="ignore")
+        for h in re.findall(r'href\s*=\s*"([^"#?]+)', html):
+            if re.match(r"[a-z]+:", h) or h.startswith("//"): continue
+            cible = (Path(p).parent / h).as_posix()
+            parts = []
+            for x in cible.split("/"):
+                if x == "..": parts and parts.pop()
+                elif x not in ("", "."): parts.append(x)
+            cible = "/".join(parts)
+            if cible == "" or cible.endswith("/"): cible += "index.html"
+            if not cible.endswith(".html") and (RACINE / cible).is_dir(): cible += "/index.html"
+            if cible in tous and cible not in vues: file.append(cible)
+    return vues
+
+
+def controle(ps, ch, atteintes, exceptions, inventaire, stricts):
+    """Échecs (liste de chaînes) pour un état donné ; sert aussi aux cas faux."""
+    echecs = []
+    for p in ps:
+        m = mesure(p, ch, atteintes)
+        e = ecarts(m, p, ch)
+        if p in inventaire:
+            d = inventaire[p]
+            nouveaux = [x for x in e if x not in d["ecarts"]]
+            if nouveaux: echecs.append(f"{p} : écart aggravé depuis l'inventaire : " + " ; ".join(nouveaux))
+            if not e: echecs.append(f"{p} : conforme, à retirer de l'inventaire (entrée périmée)")
+        else:
+            if e: echecs.append(f"{p} : " + " ; ".join(e) + ("" if p in stricts else " (page ni stricte ni inscrite à l'inventaire)"))
+            for k in exceptions.get(p, {}):
+                if k not in m["jetons_hors_charte"]: echecs.append(f"{p} : exception --{k} périmée (le jeton n'est plus hors charte)")
+    for p in inventaire:
+        if p not in ps: echecs.append(f"{p} : dans l'inventaire mais absent du dépôt (entrée périmée)")
+    return echecs
+
+
+def main():
+    ch = charte()
+    ps = pages()
+    atteintes = atteignables()
+    if "--mesure" in sys.argv:
+        out = {}
+        for p in ps:
+            if p in STRICTES: continue
+            m = mesure(p, ch, atteintes)
+            e = ecarts(m, p, ch)
+            if e: out[p] = {"atteignable": m["atteignable"], "accent": m["accent"], "polices_chargees": m["polices_chargees"],
+                            "polices_hors_charte": m["polices_hors_charte"], "lie_commun_css": m["lie_commun_css"],
+                            "theme_sombre": m["theme_sombre"], "ecarts": e}
+        print(json.dumps(out, ensure_ascii=False, indent=1))
+        return
+    ok = True
+    def verifie(nom, cond, detail=""):
+        nonlocal ok
+        print(("OK      " if cond else "ÉCHEC   ") + nom + (f" — {detail}" if detail and not cond else ""))
+        ok &= cond
+    conformes = [p for p in ps if p not in INVENTAIRE]
+    verifie(f"CP1 {len(ps)} pages HTML : {len(conformes)} contrôlées strictement, {len(INVENTAIRE)} à l'inventaire "
+            f"({sum(INVENTAIRE[p]['atteignable'] for p in INVENTAIRE)} atteignables depuis index.html, "
+            f"{sum(not INVENTAIRE[p]['atteignable'] for p in INVENTAIRE)} internes)", True)
+    e = controle(ps, ch, atteintes, EXCEPTIONS_PAGES, INVENTAIRE, STRICTES)
+    verifie("CP2 pages strictes conformes ; inventaire ni aggravé ni périmé ; aucune page hors contrôle", not e, " | ".join(e))
+    verifie("CP3 l'atteignabilité inscrite à l'inventaire est celle mesurée",
+            all(INVENTAIRE[p]["atteignable"] == (p in atteintes) for p in INVENTAIRE if p in ps),
+            ", ".join(p for p in INVENTAIRE if p in ps and INVENTAIRE[p]["atteignable"] != (p in atteintes)))
+    # Cas faux, sur une copie de dematia/index.html servie à la place de l'original.
+    vrai = (RACINE / "dematia/index.html").read_text(encoding="utf-8")
+    def avec(texte, inventaire=None, stricts=STRICTES):
+        orig = mesure.__globals__["RACINE"]
+        tmp = Path(__file__).with_name("_cas_faux_charte")
+        (tmp / "dematia").mkdir(parents=True, exist_ok=True)
+        (tmp / "commun.css").write_text((RACINE / "commun.css").read_text(encoding="utf-8"), encoding="utf-8")
+        (tmp / "dematia/index.html").write_text(texte, encoding="utf-8")
+        mesure.__globals__["RACINE"] = tmp
+        try: return controle(["dematia/index.html"], ch, {"dematia/index.html"}, EXCEPTIONS_PAGES, inventaire or {}, stricts)
+        finally:
+            mesure.__globals__["RACINE"] = orig
+            for f in sorted(tmp.rglob("*"), reverse=True): f.unlink() if f.is_file() else f.rmdir()
+            tmp.rmdir()
+    f1 = avec(vrai.replace("--accent:#0B5D52", "--accent:#0B5D53", 1))
+    verifie("CP4 cas faux : --accent changé d'un chiffre échoue en nommant le jeton", any("--accent #0b5d53" in x for x in f1), str(f1))
+    f2 = avec(vrai.replace("--warn-soft:#fffbeb;", "--warn-soft:#fffbeb; --rose:#ff00aa;", 1))
+    verifie("CP5 cas faux : un jeton ajouté hors liste échoue", any("--rose" in x for x in f2), str(f2))
+    f3 = avec(vrai.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter">\n<style>h2{font-family:"Inter",sans-serif}</style>\n</head>', 1))
+    verifie("CP6 cas faux : une police Google Fonts échoue", any("fonts.googleapis.com" in x for x in f3) and any("inter" in x for x in f3), str(f3))
+    f4 = controle([], ch, set(), EXCEPTIONS_PAGES, {"disparue.html": {"ecarts": [], "atteignable": False}}, STRICTES)
+    verifie("CP7 cas faux : une entrée d'inventaire sans page échoue (périmée)", any("disparue.html" in x for x in f4), str(f4))
+    fonte = vrai.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter">\n</head>', 1)
+    f5 = avec(fonte, stricts=[])
+    verifie("CP8 cas faux : une page ni stricte ni inscrite à l'inventaire, hors charte, échoue", any("ni stricte ni inscrite" in x for x in f5), str(f5))
+    f6 = avec(fonte, inventaire={"dematia/index.html": {"ecarts": [], "atteignable": True}}, stricts=[])
+    verifie("CP9 cas faux : une page de l'inventaire dont l'écart s'aggrave (police chargée) échoue", any("aggravé" in x for x in f6), str(f6))
+    f7 = avec(vrai, inventaire={"dematia/index.html": {"ecarts": ["--accent #b45309 (charte #0b5d52)"], "atteignable": True}}, stricts=[])
+    verifie("CP10 cas faux : une page de l'inventaire devenue conforme échoue tant qu'elle n'en est pas retirée", any("périmée" in x for x in f7), str(f7))
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    main()

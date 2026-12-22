@@ -67,6 +67,8 @@ jobs:
         run: python3 scripts/test_catalogue.py
       - name: "Explorateur : règle casier judiciaire du rapprochement des pièces justificatives (libellés réels)"
         run: python3 scripts/test_pj_casier.py
+      - name: "Charte sur toutes les pages : pages strictes conformes, inventaire des pages hors charte ni aggravé ni périmé"
+        run: python3 scripts/test_charte_pages.py
       - name: "Codification des démarches nouvelles : forme du fichier, règles, jamais d'écrasement, lecture en secours"
         run: python3 scripts/assistant/test_codification.py
       - name: "Version avec assistant (artefact claude.ai) : les liens vers le site FORM s'ouvrent dans un nouvel onglet"

@@ -16,17 +16,15 @@
 <meta property="og:image:alt" content="Tsunam'IA. Ce que l'administration n'a pas vu venir : la fin du formulaire. DÉMAT'IA, livre blanc et démonstrations.">
 <meta property="og:url" content="https://emsnytech.github.io/form2026/dematia/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Charte FORM 2026, reprise de la page « Pour et par les collectivités » : Source Sans 3 + IBM Plex Mono, fond papier,
-   bleu « admin », vert « usager », ambre « accent ». Page d'actualité sur une colonne de lecture. */
+/* Charte FORM 2026 (13 décembre 2026) : famille unique Arial (police système, rien à charger), fond papier, accent vert FORM.
+   Bleu « admin », vert « usager » et ambre « vigilance » encodent un sens propre à la page : ajouts déclarés dans
+   EXCEPTIONS_PAGES de scripts/test_charte_pages.py (décision du 22 décembre 2026). Page d'actualité sur une colonne de lecture. */
 :root{
   --ink:#1e2022; --muted:#5c6066; --paper:#fbf9f5; --surface:#ffffff; --line:#e2dfd7; --line-2:#efece5;
-  --admin:#1d4ed8; --admin-soft:#eff6ff; --usager:#15803d; --usager-soft:#f0fdf4; --accent:#b45309; --warn:#b45309; --warn-soft:#fffbeb;
-  --f-body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-data:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --admin:#1d4ed8; --admin-soft:#eff6ff; --usager:#15803d; --usager-soft:#f0fdf4; --accent:#0B5D52; --warn:#b45309; --warn-soft:#fffbeb;
+  --f-body:Arial, Helvetica, "Liberation Sans", sans-serif;
+  --f-data:Arial, Helvetica, "Liberation Sans", sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -83,11 +81,12 @@ footer{margin-top:2.8rem;border-top:1px solid var(--line);padding-top:1rem;font-
 
 <section id="scenarios">
   <h2>Les quatre scénarios</h2>
+  <p class="col">Les vidéos sont sans son : le texte qui accompagne chacune décrit ce qu'elle montre.</p>
 
   <h3>1. Le courriel et les PDF</h3>
-  <p class="col">L'IA lit l'annonce, rassemble les informations demandées et prépare le CV, la lettre et le courriel. La candidate relit et envoie. Rapide pour l'usager, mais côté service tout reste à ressaisir.</p>
+  <p class="col" id="desc-s1">L'IA lit l'annonce, rassemble les informations demandées et prépare le CV, la lettre et le courriel. La candidate relit et envoie. Rapide pour l'usager, mais côté service tout reste à ressaisir.</p>
   <figure class="media">
-    <video controls preload="none" playsinline poster="DEMATIA_scenario1_courriel_vignette.jpg" width="1080" height="1350">
+    <video controls preload="none" playsinline poster="DEMATIA_scenario1_courriel_vignette.jpg" aria-describedby="desc-s1" width="1080" height="1350">
       <source src="DEMATIA_scenario1_courriel.mp4" type="video/mp4">
       <a href="DEMATIA_scenario1_courriel.mp4">Vidéo · scénario 1 · 1 min 07</a>
     </video>
@@ -101,9 +100,9 @@ footer{margin-top:2.8rem;border-top:1px solid var(--line);padding-top:1rem;font-
   </figure>
 
   <h3>3. Le préremplissage sur Démarche Numérique</h3>
-  <p class="col">L'IA prépare le dossier par l'API de préremplissage de Démarche Numérique. La candidate se connecte elle-même, relit, coche « Je m'engage » et dépose. Côté agent, un back office construit avec l'IA et branché sur l'API de la plateforme affiche des contrôles automatiques, chacun avec sa source. La décision reste humaine.</p>
+  <p class="col" id="desc-s3">L'IA prépare le dossier par l'API de préremplissage de Démarche Numérique. La candidate se connecte elle-même, relit, coche « Je m'engage » et dépose. Côté agent, un back office construit avec l'IA et branché sur l'API de la plateforme affiche des contrôles automatiques, chacun avec sa source. La décision reste humaine.</p>
   <figure class="media">
-    <video controls preload="none" playsinline poster="DEMATIA_scenario3_preremplissage_vignette.jpg" width="1080" height="1350">
+    <video controls preload="none" playsinline poster="DEMATIA_scenario3_preremplissage_vignette.jpg" aria-describedby="desc-s3" width="1080" height="1350">
       <source src="DEMATIA_scenario3_preremplissage.mp4" type="video/mp4">
       <a href="DEMATIA_scenario3_preremplissage.mp4">Vidéo · scénario 3 · 1 min 53</a>
     </video>
@@ -111,10 +110,10 @@ footer{margin-top:2.8rem;border-top:1px solid var(--line);padding-top:1rem;font-
   </figure>
 
   <h3>4. MA, l'espace de l'usager (vision prospective)</h3>
-  <p class="col">Une application où l'usager réunit son identité, ses justificatifs et ses dossiers, et les prépare à plusieurs : une présidente d'association invite son trésorier à compléter le budget, avec un droit limité et révocable. MA ne stocke pas les dossiers, elle détient les droits sur eux. Le dossier, lui, est déposé et instruit sur Démarche Numérique.</p>
-  <p class="col">La vidéo suit un dossier de bout en bout. Samia reçoit le courriel « Retrouvez votre brouillon » et ouvre son dossier prérempli. Elle invite Marc : le lien d'invitation est nominatif, il est refusé depuis un autre compte, et Marc se connecte par FranceConnect. Il ajoute 150 € de matériel au budget, qui passe à 2 650 €, puis clique sur « Prévenir le titulaire ». Samia dépose le dossier. Le back office affiche ses contrôles : le contrôle du SIRET sort « non conforme », car le SIRET de la démonstration est fictif. L'agent décide, et le dossier revient « accepté ».</p>
+  <p class="col" id="desc-s4">Une application où l'usager réunit son identité, ses justificatifs et ses dossiers, et les prépare à plusieurs : une présidente d'association invite son trésorier à compléter le budget, avec un droit limité et révocable. MA ne stocke pas les dossiers, elle détient les droits sur eux. Le dossier, lui, est déposé et instruit sur Démarche Numérique.</p>
+  <p class="col" id="desc-s4-video">La vidéo suit un dossier de bout en bout. Samia reçoit le courriel « Retrouvez votre brouillon » et ouvre son dossier prérempli. Elle invite Marc : le lien d'invitation est nominatif, il est refusé depuis un autre compte, et Marc se connecte par FranceConnect. Il ajoute 150 € de matériel au budget, qui passe à 2 650 €, puis clique sur « Prévenir le titulaire ». Samia dépose le dossier. Le back office affiche ses contrôles : le contrôle du SIRET sort « non conforme », car le SIRET de la démonstration est fictif. L'agent décide, et le dossier revient « accepté ».</p>
   <figure class="media">
-    <video controls preload="none" playsinline poster="DEMATIA_scenario4_MA_vignette.jpg" width="1080" height="1350">
+    <video controls preload="none" playsinline poster="DEMATIA_scenario4_MA_vignette.jpg" aria-describedby="desc-s4-video desc-s4" width="1080" height="1350">
       <source src="DEMATIA_scenario4_MA.mp4" type="video/mp4">
       <a href="DEMATIA_scenario4_MA.mp4">Vidéo · scénario 4 · 2 min 37</a>
     </video>
