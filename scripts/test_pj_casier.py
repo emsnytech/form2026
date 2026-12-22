@@ -54,7 +54,20 @@ CAS = {
     "Déclaration sur l'honneur : casier judiciaire": "honneur",
     # Formulaire de demande d'extrait : listé à part.
     "Formulaire de demande d'extrait de casier judiciaire": "formulaire_demande",
-    # Hors règle : ni « casier judiciaire », ni n° 3 / B3 avec « casier ».
+    # Fautes de frappe et formes courtes (ajustement du 22 décembre 2026), libellés réels.
+    "9 . Extrait du casier judicaire": "retenu",
+    "Joindre un extrait de casier": "retenu",
+    "Extrait judiciaire B3 des intervenants": "retenu",
+    "Casier judicaire étranger": "etranger",
+    "Bulletin n°2 du casier judiciare": "b2_seul",
+    # Casier français demandé, équivalent prévu pour les étrangers : retenu (exemples de l'éditeur).
+    "Extrait de casier judiciaire (ou équivalent pour les étrangers)": "retenu",
+    "Bulletin n°3 du casier judiciaire ; pour les ressortissants étrangers, document équivalent du pays d'origine": "retenu",
+    "Casier judiciaire B3 français et étranger": "retenu",
+    # Extrait ou attestation : retenu ; attestation seule : à part (exemple de l'éditeur).
+    "Extrait de casier judiciaire ou attestation sur l'honneur": "retenu",
+    # Hors règle : ni « casier judiciaire », ni n° 3 / B3 avec « casier » ; jamais le casier viticole.
+    "Extrait du casier viticole informatisé": None,  # construit : « extrait de casier » sans « judiciaire »
     "Nouvel(le) apprenant(e) : bulletin n°3 de l'année précédente": None,  # bulletin scolaire (faux positif vu)
     "Fiche Casier Viticole Informatisé (CVI)": None,
     "Attestation de réussite de la formation - Arme d'épaule et arme de poing - B3": None,

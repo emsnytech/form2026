@@ -9,15 +9,18 @@ lu par ce script ; il vit dans le dépôt parce qu'il produit un chiffre publié
 
     categorie(libelle) -> "retenu" | "b2_seul" | "etranger" | "honneur" | "formulaire_demande" | None
 
-- candidat : le libellé contient « casier judiciaire », ou « bulletin n° 3 », « extrait n° 3 » ou « B3 » avec
-  le mot « casier » (accents, casse, ponctuation et variantes de « n° » ignorés) ;
-- « honneur » : attestation ou déclaration sur l'honneur (listée à part, non comptée) ;
+- candidat : le libellé contient « casier judiciaire » (fautes « judicaire », « judiciare » comprises), « extrait
+  de casier » sans « judiciaire », « extrait judiciaire » avec « B3 », ou « bulletin n° 3 », « extrait n° 3 » ou
+  « B3 » avec le mot « casier » (accents, casse, ponctuation et variantes de « n° » ignorés) ; jamais le casier
+  viticole ;
+- « honneur » : attestation ou déclaration sur l'honneur seule (listée à part, non comptée) ; « extrait de casier
+  judiciaire ou attestation sur l'honneur » est retenu ;
 - « formulaire_demande » : formulaire de demande d'extrait (listé à part, non compté) ;
 - « b2_seul » : cite le bulletin n° 2 sans citer le n° 3. Listé à part comme anomalie : l'usager ne peut pas
   obtenir lui-même le bulletin n° 2 ;
 - « etranger » : casier étranger seul (pays d'origine, de résidence, équivalent étranger, demande réservée aux
-  personnes de nationalité étrangère), listé à part ; un libellé qui demande le casier français ou étranger
-  (« casier judiciaire ou document équivalent ») est retenu ;
+  personnes de nationalité étrangère), listé à part ; un libellé qui demande le casier français et prévoit un
+  équivalent pour les étrangers est retenu ;
 - « retenu » : compté dans la ligne « Extrait casier judiciaire ».
 
     python3 scripts/pj_casier.py "Bulletin n°3 du casier judiciaire"   # catégorie d'un libellé
@@ -35,28 +38,43 @@ def normaliser(s):
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", s)).strip()
 
 
+# « judiciaire » et ses fautes de frappe vues dans les libellés (judicaire, judiciare).
+_JUD = r"judici?ai?res?"
 # Variantes de « n° » après normalisation : « n 3 », « no 3 », « numero 3 », « n3 », « 3 » seul.
 _NUM = r"(?:n|no|num|numero)? ?"
-N3 = re.compile(rf"\b(?:bulletin|extrait)s? (?:du casier judiciaire )?{_NUM}3\b|\bb ?3\b|\bn ?3\b")
-N2 = re.compile(rf"\b(?:bulletin|extrait)s? (?:du casier judiciaire )?{_NUM}b? ?2\b|\bb ?2\b|\bn ?2\b")
-CASIER_JUDICIAIRE = re.compile(r"\bcasiers? judiciaires?\b")
-HONNEUR = re.compile(r"\b(?:attestation|declaration|atteste|declare)s?\b.*\bsur l honneur\b|\bsur l honneur\b")
+N3 = re.compile(rf"\b(?:bulletin|extrait)s? (?:du casier {_JUD} )?{_NUM}3\b|\bb ?3\b|\bn ?3\b")
+N2 = re.compile(rf"\b(?:bulletin|extrait)s? (?:du casier {_JUD} )?{_NUM}b? ?2\b|\bb ?2\b|\bn ?2\b")
+# Candidat : « casier judiciaire » (fautes comprises), « extrait de casier » sans « judiciaire », « extrait
+# judiciaire » avec B3, ou n° 3 / B3 avec « casier ». Le casier viticole (CVI) n'est jamais un casier judiciaire.
+CASIER_JUDICIAIRE = re.compile(rf"\bcasiers? {_JUD}\b|\bextraits? (?:de |du )?casier\b")
+EXTRAIT_JUDICIAIRE = re.compile(rf"\bextraits? {_JUD}\b")
+CASIER_VITICOLE = re.compile(r"\bcasier viticole\b")
+# L'extrait lui-même est demandé (et non seulement une attestation ou un casier étranger).
+EXTRAIT_DEMANDE = re.compile(rf"\b(?:extrait|bulletin|copie|original)s?\b.*\bcasier\b|\bcasiers? {_JUD} (?:b ?3|n ?3|francais)\b|^(?:le |un |joindre |deposer )?casiers? {_JUD}\b")
+HONNEUR = re.compile(r"\bsur l honneur\b")
 FORMULAIRE = re.compile(r"\bformulaire (?:de )?demande d (?:un )?extrait\b|\bdemande d (?:un )?extrait (?:de |du )?casier\b")
 # Casier étranger : pays d'origine ou de résidence, « équivalent du casier », demande réservée aux personnes de
-# nationalité étrangère. « casier judiciaire ou document équivalent » sans condition de nationalité = français
-# ou étranger : retenu.
+# nationalité étrangère.
 ETRANGER = re.compile(
     r"\betrangers?\b|\bpays d origine\b|\bpays de residence\b|\bpays dont\b|\bhors ue\b|\bhors de france\b"
     r"|\bequivalent (?:du|au) (?:bulletin|casier)\b|\bne possed\w* pas la nationalite\b|\bnationalite etrangere\b"
 )
-FRANCAIS_OU_ETRANGER = re.compile(r"\bfrancais\w* ou etrangers?\b|\betrangers? ou francais\w*\b|\bnational ou etrangers?\b")
+# Casier français demandé, avec un équivalent prévu pour les étrangers : retenu (décision du 22 décembre 2026).
+FRANCAIS_ET_ETRANGER = re.compile(
+    r"\bfrancais\w* (?:et|ou) etrangers?\b|\betrangers? (?:et|ou) francais\w*\b|\bnational (?:et|ou) etrangers?\b"
+    r"|\bequivalent pour les (?:etrangers|ressortissants|personnes etrangeres)\b|\bpour les ressortissants etrangers\b"
+)
 
 
 def categorie(libelle):
     n = normaliser(libelle)
-    if not (CASIER_JUDICIAIRE.search(n) or (N3.search(n) and "casier" in n)):
+    if CASIER_VITICOLE.search(n):
         return None
-    if HONNEUR.search(n):
+    if not (CASIER_JUDICIAIRE.search(n) or (EXTRAIT_JUDICIAIRE.search(n) and re.search(r"\bb ?3\b", n))
+            or (N3.search(n) and "casier" in n)):
+        return None
+    # Attestation sur l'honneur seule : à part ; « extrait ou attestation sur l'honneur » : retenu.
+    if HONNEUR.search(n) and not (" ou " in n and EXTRAIT_DEMANDE.search(n)):
         return "honneur"
     if FORMULAIRE.search(n):
         return "formulaire_demande"
@@ -64,7 +82,7 @@ def categorie(libelle):
     # le n° 2 au Français, ce qui reste une anomalie.
     if N2.search(n) and not N3.search(n):
         return "b2_seul"
-    if ETRANGER.search(n) and not FRANCAIS_OU_ETRANGER.search(n):
+    if ETRANGER.search(n) and not FRANCAIS_ET_ETRANGER.search(n):
         return "etranger"
     return "retenu"
 
