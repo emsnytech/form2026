@@ -59,3 +59,5 @@ Le même jour, les adresses électroniques ont été retirées des fichiers publ
 ## Sources de `explorer.html`
 
 `explorer.html` est maintenu directement : ne pas le régénérer depuis un ancien gabarit. Les données du classement CERFA viennent de `donnees/gains/` et de `scripts/classement_cerfa.py`. À chaque modification, `classement_cerfa.py --check` échoue si la page s'en écarte ou si un texte de méthode a disparu.
+
+Ligne « Extrait casier judiciaire » de l'onglet des pièces justificatives (bloc `data-pj`) : règle propre `scripts/pj_casier.py` (décision du 22 décembre 2026), lue par le script de rapprochement du répertoire de travail ; la ligne recalculée est reportée par `python3 scripts/pj_casier.py --maj-explorateur <pj_champs_match.jsonl>`, les autres lignes ne changent pas. Tests : `scripts/test_pj_casier.py`.
