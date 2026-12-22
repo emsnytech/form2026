@@ -1,0 +1,624 @@
+{
+ "_objet": "Pages hors charte FORM 2026 (13 décembre 2026) constatées le 22 décembre 2026, écart mesuré par python3 scripts/test_charte_pages.py --mesure ; lu par ce contrôle. Une page conforme en est retirée ; une page qui s'aggrave fait échouer le contrôle.",
+ "_date": "2026-12-22",
+ "agent-public.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "segoe ui",
+   "source sans 3",
+   "system-ui"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "--surface différent",
+   "polices hors charte : -apple-system, segoe ui, source sans 3, system-ui",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --usager-soft, --warn-soft"
+  ]
+ },
+ "atelier-lego.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "ibm plex mono",
+   "monospace",
+   "segoe ui",
+   "source sans 3",
+   "system-ui",
+   "ui-monospace"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, ibm plex mono, monospace, segoe ui, source sans 3, system-ui, ui-monospace",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --b1, --b2, --b3, --b4, --b5, --b6, --b7, --b8, --b9, --board, --dn, --f-body, --f-mono, --stud, --usager-soft, --warn-soft"
+  ]
+ },
+ "cadrage-dematerialisation.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "segoe ui",
+   "source sans 3",
+   "system-ui"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, segoe ui, source sans 3, system-ui",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --usager-soft, --warn-soft"
+  ]
+ },
+ "collectivites/etat-demande-imprimable.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "ibm plex mono",
+   "menlo",
+   "monospace",
+   "segoe ui",
+   "sf mono",
+   "source sans 3",
+   "system-ui",
+   "ui-monospace"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, ibm plex mono, menlo, monospace, segoe ui, sf mono, source sans 3, system-ui, ui-monospace",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --f-body, --f-data, --f-display, --line-2, --q0, --q1, --q2, --q3, --q4, --q5, --rule-2, --s1, --s2, --s3, --s4, --usager-soft, --warn-bg, --warn-soft"
+  ]
+ },
+ "collectivites/etat-demande.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "ibm plex mono",
+   "menlo",
+   "monospace",
+   "segoe ui",
+   "sf mono",
+   "source sans 3",
+   "system-ui",
+   "ui-monospace"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, ibm plex mono, menlo, monospace, segoe ui, sf mono, source sans 3, system-ui, ui-monospace",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --f-body, --f-data, --f-display, --line-2, --q0, --q1, --q2, --q3, --q4, --q5, --rule-2, --s1, --s2, --s3, --s4, --usager-soft, --warn-bg, --warn-soft"
+  ]
+ },
+ "collectivites/index.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "ibm plex mono",
+   "menlo",
+   "monospace",
+   "segoe ui",
+   "sf mono",
+   "source sans 3",
+   "system-ui",
+   "ui-monospace"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, ibm plex mono, menlo, monospace, segoe ui, sf mono, source sans 3, system-ui, ui-monospace",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --f-body, --f-data, --f-display, --line-2, --q0, --q1, --q2, --q3, --q4, --q5, --rule-2, --s1, --s2, --s3, --s4, --usager-soft, --warn-bg, --warn-soft"
+  ]
+ },
+ "comparer-cadre-fonctionnel.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "segoe ui",
+   "source sans 3",
+   "system-ui"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, segoe ui, source sans 3, system-ui",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --usager-soft, --warn-soft"
+  ]
+ },
+ "compteur-roi.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "segoe ui",
+   "source sans 3",
+   "system-ui"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, segoe ui, source sans 3, system-ui",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --usager-soft, --warn-soft"
+  ]
+ },
+ "donnees/collectivites/index.html": {
+  "atteignable": true,
+  "accent": "absent",
+  "polices_chargees": [],
+  "polices_hors_charte": [
+   "-apple-system",
+   "segoe ui",
+   "system-ui"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "polices hors charte : -apple-system, segoe ui, system-ui"
+  ]
+ },
+ "donnees/collectivites/methode/index.html": {
+  "atteignable": true,
+  "accent": "absent",
+  "polices_chargees": [],
+  "polices_hors_charte": [
+   "-apple-system",
+   "segoe ui",
+   "system-ui"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "polices hors charte : -apple-system, segoe ui, system-ui"
+  ]
+ },
+ "donnees/fiches-ministeres/methode/fiche/gabarit_index.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "segoe ui",
+   "source sans 3",
+   "system-ui"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, segoe ui, source sans 3, system-ui",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --min-soft"
+  ]
+ },
+ "donnees/fiches-ministeres/methode/index.html": {
+  "atteignable": true,
+  "accent": "absent",
+  "polices_chargees": [],
+  "polices_hors_charte": [
+   "aucune famille déclarée (police par défaut du navigateur)"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": false,
+  "ecarts": [
+   "polices hors charte : aucune famille déclarée (police par défaut du navigateur)"
+  ]
+ },
+ "donnees/index.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "segoe ui",
+   "source sans 3",
+   "system-ui"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, segoe ui, source sans 3, system-ui",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --usager-soft, --warn-soft"
+  ]
+ },
+ "donnees/obligations-sva/index.html": {
+  "atteignable": true,
+  "accent": "absent",
+  "polices_chargees": [],
+  "polices_hors_charte": [
+   "-apple-system",
+   "segoe ui",
+   "system-ui"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "polices hors charte : -apple-system, segoe ui, system-ui"
+  ]
+ },
+ "donnees/obligations-sva/methode-outillage/index.html": {
+  "atteignable": true,
+  "accent": "absent",
+  "polices_chargees": [],
+  "polices_hors_charte": [
+   "system-ui"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "polices hors charte : system-ui"
+  ]
+ },
+ "donnees/obligations-sva/methode/index.html": {
+  "atteignable": true,
+  "accent": "absent",
+  "polices_chargees": [],
+  "polices_hors_charte": [
+   "-apple-system",
+   "segoe ui",
+   "system-ui"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "polices hors charte : -apple-system, segoe ui, system-ui"
+  ]
+ },
+ "fiches-ministeres/education.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "ibm plex mono",
+   "menlo",
+   "monospace",
+   "segoe ui",
+   "sf mono",
+   "source sans 3",
+   "system-ui",
+   "ui-monospace"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, ibm plex mono, menlo, monospace, segoe ui, sf mono, source sans 3, system-ui, ui-monospace",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --f-body, --f-data, --f-display, --line-2, --q0, --q1, --q2, --q3, --q4, --q5, --rule-2, --s1, --s2, --s3, --s4, --usager-soft, --warn-bg, --warn-soft"
+  ]
+ },
+ "fiches-ministeres/index.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "segoe ui",
+   "source sans 3",
+   "system-ui"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, segoe ui, source sans 3, system-ui",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --min-soft"
+  ]
+ },
+ "fiches-ministeres/interieur.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "ibm plex mono",
+   "menlo",
+   "monospace",
+   "segoe ui",
+   "sf mono",
+   "source sans 3",
+   "system-ui",
+   "ui-monospace"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, ibm plex mono, menlo, monospace, segoe ui, sf mono, source sans 3, system-ui, ui-monospace",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --f-body, --f-data, --f-display, --line-2, --q0, --q1, --q2, --q3, --q4, --q5, --rule-2, --s1, --s2, --s3, --s4, --usager-soft, --warn-bg, --warn-soft"
+  ]
+ },
+ "fiches-ministeres/justice.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "ibm plex mono",
+   "menlo",
+   "monospace",
+   "segoe ui",
+   "sf mono",
+   "source sans 3",
+   "system-ui",
+   "ui-monospace"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, ibm plex mono, menlo, monospace, segoe ui, sf mono, source sans 3, system-ui, ui-monospace",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --f-body, --f-data, --f-display, --line-2, --q0, --q1, --q2, --q3, --q4, --q5, --rule-2, --s1, --s2, --s3, --s4, --usager-soft, --warn-bg, --warn-soft"
+  ]
+ },
+ "index.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "segoe ui",
+   "source sans 3",
+   "system-ui"
+  ],
+  "lie_commun_css": true,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, segoe ui, source sans 3, system-ui",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --min-soft, --usager-soft, --warn-soft"
+  ]
+ },
+ "indicateurs-services-en-ligne.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "ibm plex mono",
+   "monospace",
+   "segoe ui",
+   "source sans 3",
+   "system-ui",
+   "ui-monospace"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, ibm plex mono, monospace, segoe ui, source sans 3, system-ui, ui-monospace",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --bad-soft, --ko, --min-soft, --na, --ok, --part, --track, --usager-soft, --warn-soft"
+  ]
+ },
+ "instances-ds.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "ibm plex mono",
+   "monospace",
+   "segoe ui",
+   "source sans 3",
+   "system-ui",
+   "ui-monospace"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, ibm plex mono, monospace, segoe ui, source sans 3, system-ui, ui-monospace",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --min-soft, --rose, --track, --usager-soft, --violet, --warn-soft"
+  ]
+ },
+ "matrice-gains-ftap.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "ibm plex mono",
+   "menlo",
+   "monospace",
+   "segoe ui",
+   "sfmono-regular",
+   "source sans 3",
+   "source sans pro",
+   "system-ui",
+   "ui-monospace"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, ibm plex mono, menlo, monospace, segoe ui, sfmono-regular, source sans 3, source sans pro, system-ui, ui-monospace",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --accent-soft, --admin-soft, --bad-soft, --g0, --g1, --h0, --h1, --h2, --min-soft, --mono, --sans, --usager-soft"
+  ]
+ },
+ "note/index.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "segoe ui",
+   "source sans 3",
+   "system-ui"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "--surface différent",
+   "polices hors charte : -apple-system, segoe ui, source sans 3, system-ui",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --usager-soft, --warn-soft"
+  ]
+ },
+ "obligations-sva/index.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "ibm plex mono",
+   "monospace",
+   "segoe ui",
+   "source sans 3",
+   "system-ui",
+   "ui-monospace"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, ibm plex mono, monospace, segoe ui, source sans 3, system-ui, ui-monospace",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --bad-soft, --min-soft, --usager-soft, --warn-soft"
+  ]
+ },
+ "publications.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "segoe ui",
+   "source sans 3",
+   "system-ui"
+  ],
+  "lie_commun_css": true,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, segoe ui, source sans 3, system-ui",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --min-soft, --usager-soft, --warn-soft"
+  ]
+ },
+ "simulateur-gains-dematerialisation.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "segoe ui",
+   "source sans 3",
+   "system-ui"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, segoe ui, source sans 3, system-ui",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --usager-soft, --warn-soft"
+  ]
+ }
+}
