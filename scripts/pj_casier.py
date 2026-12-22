@@ -13,15 +13,23 @@ lu par ce script ; il vit dans le dépôt parce qu'il produit un chiffre publié
   de casier » sans « judiciaire », « extrait judiciaire » avec « B3 », ou « bulletin n° 3 », « extrait n° 3 » ou
   « B3 » avec le mot « casier » (accents, casse, ponctuation et variantes de « n° » ignorés) ; jamais le casier
   viticole ;
-- « honneur » : attestation ou déclaration sur l'honneur seule (listée à part, non comptée) ; « extrait de casier
-  judiciaire ou attestation sur l'honneur » est retenu ;
+- « honneur » : attestation ou déclaration sur l'honneur seule (listée à part, non comptée) ; un libellé qui
+  demande aussi l'extrait (« extrait ou attestation », « extrait et attestation ») est retenu ;
 - « formulaire_demande » : formulaire de demande d'extrait (listé à part, non compté) ;
-- « b2_seul » : cite le bulletin n° 2 sans citer le n° 3. Listé à part comme anomalie : l'usager ne peut pas
+- « b2_seul » : cite le bulletin n° 2 sans citer le n° 3 ; un numéro n'est lu comme celui du bulletin que s'il
+  suit « bulletin », « extrait » ou « casier judiciaire », jamais comme rang de pièce (« pièce n°2 »). Listé à part comme anomalie : l'usager ne peut pas
   obtenir lui-même le bulletin n° 2 ;
 - « etranger » : casier étranger seul (pays d'origine, de résidence, équivalent étranger, demande réservée aux
   personnes de nationalité étrangère), listé à part ; un libellé qui demande le casier français et prévoit un
   équivalent pour les étrangers est retenu ;
 - « retenu » : compté dans la ligne « Extrait casier judiciaire ».
+
+Limite de construction : la règle ne lit que le NOM de la pièce justificative, jamais sa description. Une pièce
+dont le nom ne cite pas le casier (« Pièce attestant que le futur directeur n'est pas frappé d'une des
+incapacités… ») mais dont la description demande le bulletin n° 3 n'est pas comptée. Mesure sur l'export open
+data du 22 décembre 2026, démarches publiées : 27 des 148 démarches qui citent le casier dans le nom OU la
+description d'une pièce ne le citent que dans la description, soit 18 %. Le chiffre de la ligne est donc un
+minimum.
 
     python3 scripts/pj_casier.py "Bulletin n°3 du casier judiciaire"   # catégorie d'un libellé
     python3 scripts/pj_casier.py --maj-explorateur <pj_champs_match.jsonl> [explorer.html]
@@ -42,8 +50,12 @@ def normaliser(s):
 _JUD = r"judici?ai?res?"
 # Variantes de « n° » après normalisation : « n 3 », « no 3 », « numero 3 », « n3 », « 3 » seul.
 _NUM = r"(?:n|no|num|numero)? ?"
-N3 = re.compile(rf"\b(?:bulletin|extrait)s? (?:du casier {_JUD} )?{_NUM}3\b|\bb ?3\b|\bn ?3\b")
-N2 = re.compile(rf"\b(?:bulletin|extrait)s? (?:du casier {_JUD} )?{_NUM}b? ?2\b|\bb ?2\b|\bn ?2\b")
+# Un numéro ne désigne le bulletin que s'il suit immédiatement « bulletin », « extrait » ou « casier
+# judiciaire » (« bulletin n° 2 », « extrait N° 2 », « casier judiciaire B2 ») ; jamais un rang de pièce
+# (« pièce n°2 », « annexe n°2 », « document 2 », « point 2 »), qui ne suit aucun de ces mots.
+_CTX = rf"(?:(?:bulletin|extrait)s?(?: (?:du|de) casier {_JUD})?|casiers? {_JUD}|extraits? {_JUD})"
+N3 = re.compile(rf"\b{_CTX} {_NUM}b? ?3\b")
+N2 = re.compile(rf"\b{_CTX} {_NUM}b? ?2\b")
 # Candidat : « casier judiciaire » (fautes comprises), « extrait de casier » sans « judiciaire », « extrait
 # judiciaire » avec B3, ou n° 3 / B3 avec « casier ». Le casier viticole (CVI) n'est jamais un casier judiciaire.
 CASIER_JUDICIAIRE = re.compile(rf"\bcasiers? {_JUD}\b|\bextraits? (?:de |du )?casier\b")
@@ -73,8 +85,9 @@ def categorie(libelle):
     if not (CASIER_JUDICIAIRE.search(n) or (EXTRAIT_JUDICIAIRE.search(n) and re.search(r"\bb ?3\b", n))
             or (N3.search(n) and "casier" in n)):
         return None
-    # Attestation sur l'honneur seule : à part ; « extrait ou attestation sur l'honneur » : retenu.
-    if HONNEUR.search(n) and not (" ou " in n and EXTRAIT_DEMANDE.search(n)):
+    # Attestation sur l'honneur seule : à part. Dès que l'extrait est demandé, en alternative (« ou ») ou en plus
+    # (« et ») de l'attestation, le libellé est retenu.
+    if HONNEUR.search(n) and not EXTRAIT_DEMANDE.search(n):
         return "honneur"
     if FORMULAIRE.search(n):
         return "formulaire_demande"

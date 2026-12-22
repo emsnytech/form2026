@@ -64,8 +64,13 @@ CAS = {
     "Extrait de casier judiciaire (ou équivalent pour les étrangers)": "retenu",
     "Bulletin n°3 du casier judiciaire ; pour les ressortissants étrangers, document équivalent du pays d'origine": "retenu",
     "Casier judiciaire B3 français et étranger": "retenu",
-    # Extrait ou attestation : retenu ; attestation seule : à part (exemple de l'éditeur).
+    # Extrait ou attestation, extrait et attestation : retenu ; attestation seule : à part (exemples de l'éditeur).
     "Extrait de casier judiciaire ou attestation sur l'honneur": "retenu",
+    "Extrait de casier judiciaire et attestation sur l'honneur": "retenu",
+    # Rang de pièce, pas bulletin n° 2 (exemples de l'éditeur, cas faux mesurés sur la première règle).
+    "Extrait de casier judiciaire (pièce n°2)": "retenu",
+    "Casier judiciaire (bulletin n°3) - annexe n°2": "retenu",
+    "Pièce n°3 : bulletin n°2 du casier judiciaire": "b2_seul",  # construit : rang n°3, bulletin n°2
     # Hors règle : ni « casier judiciaire », ni n° 3 / B3 avec « casier » ; jamais le casier viticole.
     "Extrait du casier viticole informatisé": None,  # construit : « extrait de casier » sans « judiciaire »
     "Nouvel(le) apprenant(e) : bulletin n°3 de l'année précédente": None,  # bulletin scolaire (faux positif vu)
