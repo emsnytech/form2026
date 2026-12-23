@@ -1,0 +1,254 @@
+{
+ "code": "11543",
+ "identite": {
+  "millesime_lu": "05",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "05"
+  ],
+  "titre": "Récépissé de déclaration d'ouverture, de mutation, de translation d'un débit de boisson à consommer sur place",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/11543/05",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "interieur"
+  ],
+  "familles": [
+   "interieur"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'intérieur et de l'aménagement du territoire"
+  },
+  "ressources_dila": [
+   "R21288"
+  ],
+  "fiches_dila": [
+   "F17452",
+   "F22379",
+   "F33794",
+   "F36831"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2016-10-20",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2016-10-25",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2016-10-20",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R19133",
+    "selNG"
+   ],
+   [
+    "R44572",
+    "Téléservice"
+   ],
+   [
+    "R52221",
+    "Téléservice"
+   ],
+   [
+    "R55115",
+    "Téléservice"
+   ],
+   [
+    "R58912",
+    "Téléservice"
+   ],
+   [
+    "R60432",
+    "Téléservice"
+   ],
+   [
+    "R60433",
+    "Téléservice"
+   ],
+   [
+    "R60437",
+    "Téléservice"
+   ],
+   [
+    "R60453",
+    "Téléservice"
+   ],
+   [
+    "R60912",
+    "Téléservice"
+   ],
+   [
+    "R60977",
+    "Téléservice"
+   ],
+   [
+    "R61572",
+    "selNG"
+   ],
+   [
+    "R67149",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 58646,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 89,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "mairie",
+   "prefecture"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R21288"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 52,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "11543*05",
+   "titre": "Récépissé de déclaration d'ouverture / mutation / translation d'un débit de boissons",
+   "administration": "Mairie / Préfecture",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_11543.do",
+   "type_pdf": "non interactif (formulaire imprimé, champs en pointillés)",
+   "n_pages": 3,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune pièce jointe nommément listée -- le récépissé lui-même est l'aboutissement de la déclaration, sans annexe PJ structurée dans le document extrait.",
+   "champs": [
+    {
+     "libelle": "Nom de naissance / Nom d'usage / Prénom (déclarant 1, personne physique)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date-lieu-département de naissance / Nationalité (déclarant 1)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches. Nationalité non référencée."
+    },
+    {
+     "libelle": "Domicile / Téléphone / Email (déclarant 1)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": "Adresse API-isable ; téléphone/email non référencés."
+    },
+    {
+     "libelle": "Identité et coordonnées (déclarants 2 et 3, si co-déclarants)",
+     "occurrences": 2,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Co-déclarants, tiers du point de vue du déposant authentifié."
+    },
+    {
+     "libelle": "Propriétaire du fonds de commerce -- personne(s) physique(s) (nom/prénom/profession/adresse, jusqu'à 3)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Peut être distinct du déclarant ; traité comme tiers par défaut."
+    },
+    {
+     "libelle": "Dénomination sociale / Adresse du siège (personne morale propriétaire)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee",
+     "commentaire": null
+    },
+    {
+     "libelle": "Enseigne / Adresse du débit de boissons / Type et catégorie de licence",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée propre à la démarche."
+    },
+    {
+     "libelle": "Qualité du déclarant (propriétaire exploitant / locataire gérant / représentant légal)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Choix propre à la démarche."
+    },
+    {
+     "libelle": "Nature de la déclaration (ouverture/mutation/translation) et dates",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée propre à la démarche."
+    }
+   ],
+   "n_champs": 9,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 2,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 0,
+   "n_champs_non_concerne": 5,
+   "n_champs_restants_si_dn": 0,
+   "pct_reduction_si_dn": 100,
+   "n_champs_prerempli": 4,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 58646,
+   "n_pj_estime": 0,
+   "score": 9,
+   "niveau": "simple",
+   "for_individual": false,
+   "gain_admin_bas": 398211,
+   "gain_admin_central": 525473,
+   "gain_admin_haut": 627506,
+   "gain_usagers_demat": 1310735,
+   "gain_usagers_preremplissage_bas": 131071,
+   "gain_usagers_preremplissage_central": 131071,
+   "gain_usagers_preremplissage_haut": 218452,
+   "total_bas": 1840017,
+   "total_central": 1967279,
+   "total_haut": 2156693,
+   "classement": {
+    "statut": "retire",
+    "categorie": "A",
+    "motif": "Récépissé délivré par l'administration à la suite de la déclaration : acte de l'administration, pas une démarche accomplie par un usager."
+   }
+  }
+ }
+}

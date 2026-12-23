@@ -1,0 +1,206 @@
+{
+ "code": "15651",
+ "identite": {
+  "millesime_lu": "01",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "01"
+  ],
+  "titre": "Déclaration de mise en location de logement",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/15651/01",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère du Logement et de l'Habitat durable",
+   "service": "Direction de l'habitat, de l'urbanisme et des paysages - Bureau des rapports locatifs"
+  },
+  "ressources_dila": [
+   "R47392"
+  ],
+  "fiches_dila": [
+   "F34210"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2016-12-12",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2017-04-06",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2016-12-12",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "E",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "E2",
+    "date": "2026-12-23",
+    "verdict": "partiel",
+    "service_trouve": "démarches DN ou téléservices de certaines communes et EPCI",
+    "url": "https://demarche.numerique.gouv.fr/commencer/declaration-location-acso/dossier_vide",
+    "note": "local seulement",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ],
+  "marque": "partiel"
+ },
+ "volumetrie": {
+  "telechargements": 32262,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 140,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "epci",
+   "mairie"
+  ],
+  "nb_etapes": [
+   "6"
+  ],
+  "ressources": [
+   "R47392"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 58,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "15651*01",
+   "titre": "Déclaration de mise en location de logement (permis de louer)",
+   "administration": "Commune / EPCI",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_15651.do",
+   "type_pdf": "non interactif (formulaire imprimé, cases à cocher)",
+   "n_pages": 6,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune liste de PJ distincte extraite du corps du formulaire -- les caractéristiques techniques du logement (surface, équipements, diagnostics) constituent l'essentiel du contenu déclaratif plutôt que des pièces à joindre nommées.",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom du bailleur (personne physique)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Dénomination / SIRET / forme juridique (bailleur personne morale)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nom / Prénom / Qualité du représentant de la personne morale",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir.",
+     "commentaire": "Oui seulement si ce représentant est le déposant authentifié."
+    },
+    {
+     "libelle": "Nom / Activité / Carte professionnelle (mandataire, le cas échéant)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Tiers (mandataire professionnel), distinct du bailleur."
+    },
+    {
+     "libelle": "Adresse / Téléphone / Email du bailleur",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": "Adresse API-isable ; téléphone/email non référencés."
+    },
+    {
+     "libelle": "Adresse / Téléphone / Email du mandataire",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Tiers."
+    },
+    {
+     "libelle": "Localisation, type, régime juridique, période de construction de l'immeuble",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée technique propre à la démarche."
+    },
+    {
+     "libelle": "Caractéristiques du logement (surface, pièces, équipements cuisine/salle de bain/WC, diagnostics)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée technique propre à la démarche."
+    }
+   ],
+   "n_champs": 8,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 2,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 0,
+   "n_champs_non_concerne": 4,
+   "n_champs_restants_si_dn": 0,
+   "pct_reduction_si_dn": 100,
+   "n_champs_prerempli": 4,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 32262,
+   "n_pj_estime": 1,
+   "score": 11,
+   "niveau": "simple",
+   "for_individual": true,
+   "gain_admin_bas": 219063,
+   "gain_admin_central": 289071,
+   "gain_admin_haut": 345201,
+   "gain_usagers_demat": 117436,
+   "gain_usagers_preremplissage_bas": 7835,
+   "gain_usagers_preremplissage_central": 7835,
+   "gain_usagers_preremplissage_haut": 19559,
+   "total_bas": 344334,
+   "total_central": 414342,
+   "total_haut": 482196,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_proche",
+    "mention": "Une démarche en ligne proche existe (démarche intercommunale sur Démarche Numérique, dans le sud de l'Oise). Même objet non établi : le formulaire reste au classement."
+   }
+  }
+ }
+}

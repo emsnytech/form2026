@@ -1,0 +1,212 @@
+{
+ "code": "13971",
+ "identite": {
+  "millesime_lu": "04",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "03"
+  ],
+  "titre": "Déclaration de la liste des personnes chargées de l'administration d'une association",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/13971/03",
+  "type": "dynamic",
+  "hors_registre": false,
+  "ecart_millesime": "millésime analysé 04 ; registre 03"
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "interieur"
+  ],
+  "familles": [
+   "interieur"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'intérieur",
+   "service": "DLPAJ/SDLP/Bureau des associations et fondations"
+  },
+  "ressources_dila": [
+   "R20991"
+  ],
+  "fiches_dila": [
+   "F1119",
+   "F3109",
+   "F34797"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2010-10-14",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2012-06-26",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2010-10-14",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R1757",
+    "Téléservice"
+   ],
+   [
+    "R37933",
+    "Téléservice"
+   ],
+   [
+    "R64069",
+    "Téléservice"
+   ],
+   [
+    "R70935",
+    "Téléservice"
+   ]
+  ],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C1",
+    "date": "2026-12-23",
+    "verdict": "erreur",
+    "source": "rapport_C1_20261223.md"
+   }
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 329248,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 21,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "prefecture_greffe_associations"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R20991"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 16,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "13971*04",
+   "titre": "Déclaration de la liste des personnes chargées de l'administration d'une association",
+   "administration": "Préfecture (greffe des associations)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_13971.do",
+   "type_pdf": "interactif (AcroForm)",
+   "n_pages": 7,
+   "methode_extraction": "extraction des champs AcroForm (pypdf) -- tooltips exploitables (25 libellés distincts utiles)",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune PJ nommément listée dans les tooltips extraits.",
+   "champs": [
+    {
+     "libelle": "Titre complet de l'association",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET/SIREN est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "N° SIREN/SIRET de l'association (si déjà attribué)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee",
+     "commentaire": null
+    },
+    {
+     "libelle": "Numéro de dossier de l'association",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Identifiant préfectoral interne, pas de donnée référencée."
+    },
+    {
+     "libelle": "Adresse du siège social (voie, complément, code postal, commune)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nom / Prénom / fonction / profession / nationalité (personne chargée de l'administration)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir.",
+     "commentaire": "Champ répété pour chaque dirigeant déclaré -- oui seulement pour celui des dirigeants qui est effectivement le déposant authentifié, non_concerne pour les autres."
+    },
+    {
+     "libelle": "Date et lieu de la décision de l'organe délibérant / date et lieu de signature de la déclaration",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Métadonnées de la déclaration elle-même, pas une donnée personnelle."
+    },
+    {
+     "libelle": "Nom et qualité du déclarant",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "Le déclarant signataire est généralement le déposant lui-même."
+    }
+   ],
+   "n_champs": 7,
+   "n_champs_oui": 4,
+   "n_champs_partiel": 1,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 1,
+   "n_champs_restants_si_dn": 1,
+   "pct_reduction_si_dn": 83,
+   "n_champs_prerempli": 5,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 329248,
+   "n_pj_estime": 0,
+   "score": 7,
+   "niveau": "simple",
+   "for_individual": false,
+   "gain_admin_bas": 2235594,
+   "gain_admin_central": 2950062,
+   "gain_admin_haut": 3522954,
+   "gain_usagers_demat": 7358693,
+   "gain_usagers_preremplissage_bas": 735869,
+   "gain_usagers_preremplissage_central": 735869,
+   "gain_usagers_preremplissage_haut": 1226449,
+   "total_bas": 10330156,
+   "total_central": 11044624,
+   "total_haut": 12108096,
+   "classement": {
+    "statut": "mention",
+    "categorie": "plusieurs_voies",
+    "mention": "Plusieurs voies coexistent (formulaire en ligne, cerfa déposé en pièce jointe, courrier). Le formulaire reste au classement."
+   }
+  }
+ }
+}

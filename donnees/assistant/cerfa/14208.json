@@ -1,0 +1,116 @@
+{
+ "code": "14208",
+ "identite": {
+  "millesime_lu": "01",
+  "millesime_lu_source": "registre (version racine)",
+  "millesimes_registre": [
+   "01"
+  ],
+  "titre": "Déclaration trimestrielle AAH",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/14208/01",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "santeSolidarites"
+  ],
+  "familles": [
+   "travail_sante"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère du travail, de la solidarité et de la fonction publique",
+   "service": "Direction générale de la cohésion sociale"
+  },
+  "ressources_dila": [
+   "R14412"
+  ],
+  "fiches_dila": [
+   "F12242",
+   "F14199",
+   "F21615",
+   "F219"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2010-11-09",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2010-11-09",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2010-11-09",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R1165",
+    "selNG"
+   ],
+   [
+    "R1361",
+    "selNG"
+   ],
+   [
+    "R18438",
+    "selNG"
+   ],
+   [
+    "R48844",
+    "Téléservice"
+   ],
+   [
+    "R50217",
+    "Téléservice"
+   ],
+   [
+    "R50504",
+    "Téléservice"
+   ],
+   [
+    "R67285",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 27809,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 158,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "caf",
+   "msa"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R14412"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "non analysée"
+}

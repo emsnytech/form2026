@@ -1,0 +1,79 @@
+{
+ "code": "14581",
+ "identite": {
+  "millesime_lu": "05",
+  "millesime_lu_source": "registre (version racine)",
+  "millesimes_registre": [
+   "05"
+  ],
+  "titre": "Demande d'agrément pour la distribution, l'application en prestation de service et le conseil à l'utilisation de produits phytopharmaceutiques",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/14581/05",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "agricultureEtPeche"
+  ],
+  "familles": [
+   "agriculture"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": null,
+  "ressources_dila": [
+   "R22206",
+   "R57828"
+  ],
+  "fiches_dila": [],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2012-11-12",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2012-11-12",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2012-11-12",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "D",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 2884,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 501,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "draf"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R22206"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": true,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "non analysée"
+}

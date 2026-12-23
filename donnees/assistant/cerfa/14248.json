@@ -1,0 +1,125 @@
+{
+ "code": "14248",
+ "identite": {
+  "millesime_lu": "06",
+  "millesime_lu_source": "registre (version racine)",
+  "millesimes_registre": [
+   "06"
+  ],
+  "titre": "Déclaration d'un local à usage professionnel",
+  "url_pdf": "https://www.impots.gouv.fr/sites/default/files/formulaires/6660-rev/2022/6660-rev_4021.pdf",
+  "type": null,
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "economieFinancesIndustrie"
+  ],
+  "familles": [
+   "economie"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'Économie, des Finances et de la Souveraineté industrielle, énergétique et numérique",
+   "service": "DGFIP"
+  },
+  "ressources_dila": [
+   "R36862"
+  ],
+  "fiches_dila": [
+   "F31046",
+   "F31227",
+   "F33794",
+   "F35742",
+   "F38138",
+   "F39670"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": null,
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": null,
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": null,
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R14668",
+    "Téléservice"
+   ],
+   [
+    "R3120",
+    "selNG"
+   ],
+   [
+    "R44572",
+    "Téléservice"
+   ],
+   [
+    "R52221",
+    "Téléservice"
+   ],
+   [
+    "R55115",
+    "Téléservice"
+   ],
+   [
+    "R60453",
+    "Téléservice"
+   ],
+   [
+    "R60977",
+    "Téléservice"
+   ],
+   [
+    "R61572",
+    "selNG"
+   ],
+   [
+    "R66389",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 0,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": null,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "sie"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R36862"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "non analysée"
+}

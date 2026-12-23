@@ -1,0 +1,219 @@
+{
+ "code": "10330",
+ "identite": {
+  "millesime_lu": "30",
+  "millesime_lu_source": "registre (version racine)",
+  "millesimes_registre": [
+   "30"
+  ],
+  "titre": "Déclaration de revenus 2025",
+  "url_pdf": "https://www.impots.gouv.fr/sites/default/files/formulaires/2042/2026/2042_5535.pdf",
+  "type": null,
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "economieFinancesIndustrie"
+  ],
+  "familles": [
+   "economie"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'Économie, des Finances et de la Souveraineté industrielle, énergétique et numérique",
+   "service": "DGFIP"
+  },
+  "ressources_dila": [
+   "R1281"
+  ],
+  "fiches_dila": [
+   "F1",
+   "F1057",
+   "F10752",
+   "F11249",
+   "F12",
+   "F1225",
+   "F1226",
+   "F1228",
+   "F1234",
+   "F1245",
+   "F13216",
+   "F138",
+   "F1419",
+   "F14709",
+   "F18",
+   "F1989",
+   "F1991",
+   "F2",
+   "F21618",
+   "F22414",
+   "F22449",
+   "F2329",
+   "F23468",
+   "F2613",
+   "F2617",
+   "F2633",
+   "F2661",
+   "F2702",
+   "F2705",
+   "F2971",
+   "F3085",
+   "F31130",
+   "F31151",
+   "F31442",
+   "F31443",
+   "F31444",
+   "F3152",
+   "F3153",
+   "F3169",
+   "F3170",
+   "F3173",
+   "F3178",
+   "F32105",
+   "F32744",
+   "F32829",
+   "F32919",
+   "F33885",
+   "F34064",
+   "F34088",
+   "F34115",
+   "F34175",
+   "F35011",
+   "F35120",
+   "F35127",
+   "F357",
+   "F35777",
+   "F35778",
+   "F358",
+   "F359",
+   "F362",
+   "F36203",
+   "F36401",
+   "F369",
+   "F383",
+   "F38564",
+   "F387",
+   "F388",
+   "F408",
+   "F410",
+   "F415",
+   "F426",
+   "F427",
+   "F444",
+   "F446",
+   "F476",
+   "F487",
+   "F5",
+   "F562",
+   "F62",
+   "F8",
+   "F823",
+   "F9",
+   "F99"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2025-10-07",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2025-10-07",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2025-10-07",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "A",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R11193",
+    "Téléservice"
+   ],
+   [
+    "R1280",
+    "selNG"
+   ],
+   [
+    "R14668",
+    "Téléservice"
+   ],
+   [
+    "R18165",
+    "Téléservice"
+   ],
+   [
+    "R18364",
+    "selNG"
+   ],
+   [
+    "R2771",
+    "selNG"
+   ],
+   [
+    "R3120",
+    "selNG"
+   ],
+   [
+    "R49831",
+    "Téléservice"
+   ],
+   [
+    "R54159",
+    "Téléservice"
+   ],
+   [
+    "R61495",
+    "Téléservice"
+   ],
+   [
+    "R61572",
+    "selNG"
+   ],
+   [
+    "R62087",
+    "selNG"
+   ],
+   [
+    "R70307",
+    "selNG"
+   ]
+  ],
+  "alt": [
+   [
+    "R1280",
+    "selNG"
+   ]
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 0,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": null,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "non analysée"
+}

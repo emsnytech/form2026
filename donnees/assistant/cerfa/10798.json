@@ -1,0 +1,218 @@
+{
+ "code": "10798",
+ "identite": {
+  "millesime_lu": "04",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "04"
+  ],
+  "titre": "Specimen - Attestation d'accueil",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/10798/04",
+  "type": "specimen",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "interieur"
+  ],
+  "familles": [
+   "interieur"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'intérieur et de l'aménagement du territoire"
+  },
+  "ressources_dila": [
+   "R10751"
+  ],
+  "fiches_dila": [
+   "F2191"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2018-10-10",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2019-07-26",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2018-10-10",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "E (journal)",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "journal : aucun équivalent en ligne (verdict « aucun »)",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R52645",
+    "Téléservice"
+   ],
+   [
+    "R57169",
+    "Téléservice"
+   ]
+  ],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C1",
+    "date": "2026-12-23",
+    "verdict": "aucun",
+    "source": "rapport_C1_20261223.md"
+   }
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 275806,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 25,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "mairie"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R10751"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 19,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "10798*04",
+   "titre": "Demande d'attestation d'accueil",
+   "administration": "Mairie",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_10798.do",
+   "type_pdf": "non interactif (formulaire imprimé, spécimen)",
+   "n_pages": 2,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm, texte partiellement dégradé par l'OCR mais lisible",
+   "dila_fiche_ids": [
+    "R10751"
+   ],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Justificatifs du domicile (principal ou secondaire) de l'hébergeant et documents permettant d'apprécier la capacité d'hébergement et les ressources, attestation de souscription d'assurance médicale, timbre fiscal -- mentionnés en texte libre, non structurés en cases PJ individuelles dans le formulaire lui-même.",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom (hébergeant, déclarant)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date et lieu de naissance (hébergeant)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Nationalité (hébergeant)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "La nationalité ne fait pas partie du socle d'identité pivot référencé dans ce projet, aucune donnée référentiel correspondante à ce jour."
+    },
+    {
+     "libelle": "Adresse complète (hébergeant)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Document d'identité ou titre de séjour (hébergeant)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Aucune API de fourniture de pièce d'identité/titre de séjour."
+    },
+    {
+     "libelle": "Nom / Prénom / Date-lieu de naissance / Nationalité / Passeport / Adresse (étranger accueilli, conjoint, enfants mineurs)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité de tiers (la ou les personnes accueillies), pas le déposant."
+    },
+    {
+     "libelle": "Caractéristiques du logement d'accueil (adresse secondaire éventuelle, surface, occupants, statut propriétaire/locataire)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Description du logement, propre à cette attestation."
+    },
+    {
+     "libelle": "Engagement d'hébergement, durée, assurance médicale de l'hébergé",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Déclaration d'engagement propre à cette démarche."
+    },
+    {
+     "libelle": "Attestation sur l'honneur et signature",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 9,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 1,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 4,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 60,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA"
+   ],
+   "volumetrie_dila": 275806,
+   "n_pj_estime": 4,
+   "score": 21,
+   "niveau": "complexe",
+   "for_individual": true,
+   "gain_admin_bas": 1872723,
+   "gain_admin_central": 2471222,
+   "gain_admin_haut": 2951124,
+   "gain_usagers_demat": 1003934,
+   "gain_usagers_preremplissage_bas": 66929,
+   "gain_usagers_preremplissage_central": 669289,
+   "gain_usagers_preremplissage_haut": 669289,
+   "total_bas": 2943586,
+   "total_central": 4144445,
+   "total_haut": 4624347,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_proche",
+    "mention": "Une démarche en ligne proche existe (achat en ligne du timbre fiscal de l'attestation d'accueil). Même objet non établi : le formulaire reste au classement."
+   }
+  }
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "code": "15824",
+ "identite": {
+  "millesime_lu": "03",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "03"
+  ],
+  "titre": "Déclaration des manifestations sportives sur la voie publique (compétitions)",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/15824/03",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "santeSolidarites"
+  ],
+  "familles": [
+   "travail_sante"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère des sports",
+   "service": "Direction des sports"
+  },
+  "ressources_dila": [
+   "R49744"
+  ],
+  "fiches_dila": [
+   "F34326",
+   "F34667"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2018-05-04",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2018-05-04",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2018-05-04",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R70556",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 13295,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 232,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "mairie",
+   "paris_ppp",
+   "prefecture"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R49744"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 61,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "15824*03",
+   "titre": "Déclaration des manifestations sportives (hors cyclisme) sur voie publique ou ouverte à la circulation",
+   "administration": "Préfecture (ministère des Sports)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_15824.do",
+   "type_pdf": "non interactif (formulaire imprimé)",
+   "n_pages": 7,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Tableau récapitulatif des voies empruntées/régime de circulation à joindre en cas de cumul de régimes -- non structuré en case PJ individuelle dans le corps du formulaire.",
+   "champs": [
+    {
+     "libelle": "Nom(s) et prénom(s) du déclarant",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Adresse / Téléphone / Email du déclarant",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": "Adresse API-isable ; téléphone/email non référencés."
+    },
+    {
+     "libelle": "Organisateur (personne physique/morale) / Fédération d'affiliation",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Peut être une structure distincte du déclarant individuel."
+    },
+    {
+     "libelle": "Nom(s), prénom(s), adresse, téléphone, email du coordonnateur sécurité",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Tiers, distinct du déclarant."
+    },
+    {
+     "libelle": "Intitulé, lieu, dates, discipline, nombre de participants de la manifestation",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée propre à la démarche."
+    },
+    {
+     "libelle": "Régime de circulation demandé / voies empruntées",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée technique propre à la démarche."
+    }
+   ],
+   "n_champs": 6,
+   "n_champs_oui": 1,
+   "n_champs_partiel": 1,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 0,
+   "n_champs_non_concerne": 4,
+   "n_champs_restants_si_dn": 0,
+   "pct_reduction_si_dn": 100,
+   "n_champs_prerempli": 2,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 13295,
+   "n_pj_estime": 0,
+   "score": 6,
+   "niveau": "simple",
+   "for_individual": false,
+   "gain_admin_bas": 90267,
+   "gain_admin_central": 119129,
+   "gain_admin_haut": 142264,
+   "gain_usagers_demat": 297147,
+   "gain_usagers_preremplissage_bas": 29707,
+   "gain_usagers_preremplissage_central": 29707,
+   "gain_usagers_preremplissage_haut": 49518,
+   "total_bas": 417121,
+   "total_central": 445983,
+   "total_haut": 488929,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_fiche",
+    "mention": "La fiche service-public cite une voie en ligne ; même objet non établi."
+   }
+  }
+ }
+}

@@ -1,0 +1,247 @@
+{
+ "code": "13408",
+ "identite": {
+  "millesime_lu": "14",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "14"
+  ],
+  "titre": "Déclaration attestant l'achèvement et la conformité des travaux",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/13408/14",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère du logement et de la ville",
+   "service": "DGALN/DHUP/UP5"
+  },
+  "ressources_dila": [
+   "R1978"
+  ],
+  "fiches_dila": [
+   "F17578",
+   "F17665",
+   "F17669",
+   "F19450",
+   "F1986",
+   "F1997",
+   "F31404",
+   "F31687",
+   "F32873",
+   "F34671",
+   "F36762",
+   "F36768",
+   "F36798",
+   "F36961",
+   "F37924",
+   "F76"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2026-06-23",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2026-07-01",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2026-07-01",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R3120",
+    "selNG"
+   ],
+   [
+    "R46960",
+    "Téléservice"
+   ],
+   [
+    "R50694",
+    "selNG"
+   ],
+   [
+    "R52221",
+    "Téléservice"
+   ],
+   [
+    "R62399",
+    "Téléservice"
+   ],
+   [
+    "R62401",
+    "Téléservice"
+   ],
+   [
+    "R64376",
+    "Téléservice"
+   ],
+   [
+    "R66455",
+    "Téléservice"
+   ],
+   [
+    "R76869",
+    "selNG"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 7695,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 308,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "mairie"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R1978"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 32,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "13408*14",
+   "titre": "Déclaration attestant l'achèvement et la conformité des travaux (DAACT)",
+   "administration": "Mairie (ministère en charge de l'urbanisme)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_13408.do",
+   "type_pdf": "interactif (AcroForm) mais tooltips = codes internes -- extraction par texte intégral",
+   "n_pages": 5,
+   "methode_extraction": "extraction texte intégral (pypdf) -- tooltips AcroForm inexploitables (repères de cellule, ex. N1FCA_formulaire)",
+   "dila_fiche_ids": [
+    "R1978"
+   ],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Pièces à joindre selon le projet (attestations cochées, listées AT.1 à AT.6) : respect des règles d'accessibilité, de la réglementation thermique ou de performance énergétique, des règles parasismiques ou liées au retrait-gonflement des argiles, des règles d'acoustique, et garantie d'achèvement pour un lotissement par tranches -- bordereau à cocher explicite, contrairement à la plupart des CERFA analysés dans ce projet. Comme pour le CERFA 13407 (ouverture de chantier) et 13410 (certificat d'urbanisme), la notice rappelle que depuis le 1er janvier 2022 toutes les communes doivent pouvoir recevoir cette déclaration par voie dématérialisée -- complétant la famille CERFA du cycle de vie d'un projet de construction (permis/déclaration préalable -> ouverture de chantier -> achèvement/conformité).",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom (déclarant particulier)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Dénomination / Raison sociale / N° SIRET (déclarant personne morale)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nom / Prénom (représentant de la personne morale)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "Le représentant agissant est généralement le déposant lui-même (ProConnect)."
+    },
+    {
+     "libelle": "Adresse du demandeur (coordonnées)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Adresse électronique",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond à la donnée référentiel \"Courriel\", non API-isable."
+    },
+    {
+     "libelle": "Désignation du permis ou de la déclaration préalable concerné(e) (numéro)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Référence d'autorisation d'urbanisme antérieure, pas de donnée référencée correspondante."
+    },
+    {
+     "libelle": "Achèvement des travaux : date, changement de destination, aménagements achevés, surface créée, nombre/type de logements, financement",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Données techniques du projet, propres à cette déclaration."
+    },
+    {
+     "libelle": "Signature (déclarant et architecte)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 8,
+   "n_champs_oui": 4,
+   "n_champs_partiel": 0,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 2,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 67,
+   "n_champs_prerempli": 4,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA"
+   ],
+   "volumetrie_dila": 7695,
+   "n_pj_estime": 0,
+   "score": 8,
+   "niveau": "simple",
+   "for_individual": true,
+   "gain_admin_bas": 52249,
+   "gain_admin_central": 68947,
+   "gain_admin_haut": 82336,
+   "gain_usagers_demat": 28010,
+   "gain_usagers_preremplissage_bas": 1867,
+   "gain_usagers_preremplissage_central": 1867,
+   "gain_usagers_preremplissage_haut": 4668,
+   "total_bas": 82126,
+   "total_central": 98824,
+   "total_haut": 115014,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_proche",
+    "mention": "Une démarche en ligne proche existe (démarche sur Démarche Numérique portant le même titre, 1 dossier). Même objet non établi : le formulaire reste au classement."
+   }
+  }
+ }
+}

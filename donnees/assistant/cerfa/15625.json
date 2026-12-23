@@ -1,0 +1,177 @@
+{
+ "code": "15625",
+ "identite": {
+  "millesime_lu": "04",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "05"
+  ],
+  "titre": "Demande d'autorisation individuelle de transport exceptionnel",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/15625/05",
+  "type": "static",
+  "hors_registre": false,
+  "ecart_millesime": "millésime analysé 04 ; registre 05"
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'intérieur",
+   "service": "Délégation à la sécurité et à la circulation routières / Bureau AI4"
+  },
+  "ressources_dila": [
+   "R19000"
+  ],
+  "fiches_dila": [
+   "F23661"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2026-11-26",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": null,
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2026-11-26",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R68149",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 907,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 823,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "paris_ppp_gesvres",
+   "prefecture"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R19000"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 63,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "15625*04",
+   "titre": "Demande d'autorisation individuelle de transport exceptionnel",
+   "administration": "Préfecture / DREAL",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_15625.do",
+   "type_pdf": "non interactif (formulaire imprimé)",
+   "n_pages": 9,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm ; grande majorité du contenu = spécifications techniques du convoi (dimensions, poids, itinéraire), pas des données personnelles",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune liste de PJ distincte extraite -- carte grise, assurance et autres justificatifs du convoi vraisemblablement détaillés dans une notice séparée non jointe à ce PDF.",
+   "champs": [
+    {
+     "libelle": "Raison sociale ou nom-prénom / SIREN-SIRET (transporteur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee",
+     "commentaire": "Si personne physique agissant comme particulier, FranceConnect s'applique à la place."
+    },
+    {
+     "libelle": "Adresse / Téléphone / Fax / Email (transporteur)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": "Adresse API-isable ; téléphone/fax/email non référencés."
+    },
+    {
+     "libelle": "Raison sociale ou nom-prénom / SIREN-SIRET / Adresse (mandataire, le cas échéant)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Tiers, distinct du transporteur déposant."
+    },
+    {
+     "libelle": "Catégorie, type et caractéristiques dimensionnelles du convoi (longueur, largeur, hauteur, poids, vitesse)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée technique propre à la démarche."
+    },
+    {
+     "libelle": "Nature et durée de l'autorisation demandée / itinéraire",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée propre à la démarche."
+    }
+   ],
+   "n_champs": 5,
+   "n_champs_oui": 1,
+   "n_champs_partiel": 1,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 0,
+   "n_champs_non_concerne": 3,
+   "n_champs_restants_si_dn": 0,
+   "pct_reduction_si_dn": 100,
+   "n_champs_prerempli": 2,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 907,
+   "n_pj_estime": 0,
+   "score": 5,
+   "niveau": "simple",
+   "for_individual": false,
+   "gain_admin_bas": 6158,
+   "gain_admin_central": 8127,
+   "gain_admin_haut": 9705,
+   "gain_usagers_demat": 20271,
+   "gain_usagers_preremplissage_bas": 2027,
+   "gain_usagers_preremplissage_central": 2027,
+   "gain_usagers_preremplissage_haut": 3378,
+   "total_bas": 28456,
+   "total_central": 30425,
+   "total_haut": 33354,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_proche",
+    "mention": "Une démarche en ligne proche existe (« Mon transport exceptionnel », ministère de l'intérieur). Même objet non établi : le formulaire reste au classement."
+   }
+  }
+ }
+}

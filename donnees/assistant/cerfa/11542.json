@@ -1,0 +1,290 @@
+{
+ "code": "11542",
+ "identite": {
+  "millesime_lu": "05",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "05"
+  ],
+  "titre": "Déclaration d'ouverture, de mutation, de translation d'un débit de boisson à consommer sur place",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/11542/05",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "interieur"
+  ],
+  "familles": [
+   "interieur"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'intérieur et de l'aménagement du territoire",
+   "service": "DGE/INPI"
+  },
+  "ressources_dila": [
+   "R15902"
+  ],
+  "fiches_dila": [
+   "F17452",
+   "F22379",
+   "F33794",
+   "F36831"
+  ],
+  "demarches_dn": [
+   116099,
+   45893
+  ],
+  "candidats_dn": {
+   "note": "Numéro cité explicitement par une démarche DN publiée (export du 22 décembre 2026) : candidat à vérifier à la main, pas un critère (décision du 23 décembre 2026)",
+   "demarches": [
+    109482,
+    116070,
+    116078,
+    116099,
+    125928
+   ]
+  }
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2016-09-14",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2016-10-25",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2016-09-14",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R19133",
+    "selNG"
+   ],
+   [
+    "R44572",
+    "Téléservice"
+   ],
+   [
+    "R52221",
+    "Téléservice"
+   ],
+   [
+    "R55115",
+    "Téléservice"
+   ],
+   [
+    "R58912",
+    "Téléservice"
+   ],
+   [
+    "R60432",
+    "Téléservice"
+   ],
+   [
+    "R60433",
+    "Téléservice"
+   ],
+   [
+    "R60437",
+    "Téléservice"
+   ],
+   [
+    "R60453",
+    "Téléservice"
+   ],
+   [
+    "R60912",
+    "Téléservice"
+   ],
+   [
+    "R60977",
+    "Téléservice"
+   ],
+   [
+    "R61572",
+    "selNG"
+   ],
+   [
+    "R67149",
+    "Téléservice"
+   ]
+  ],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C2",
+    "date": "2026-12-23",
+    "verdict": "partiel",
+    "service_trouve": "dépôt sur Démarche Numérique dans certaines communes (Limoges, Paris)",
+    "url": "https://demarche.numerique.gouv.fr/commencer/debit-de-boissons-permanent",
+    "note": "aucun téléservice national",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ],
+  "marque": "partiel"
+ },
+ "volumetrie": {
+  "telechargements": 146092,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 52,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "mairie",
+   "prefecture"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R15902"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 31,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "11542*05",
+   "titre": "Déclaration d'un restaurant ou d'un débit de boissons à consommer sur place ou à emporter",
+   "administration": "Mairie (préfecture de police à Paris)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_11542.do",
+   "type_pdf": "non interactif (formulaire imprimé)",
+   "n_pages": 3,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm",
+   "dila_fiche_ids": [
+    "R15902"
+   ],
+   "demarche_numerique_ids": [
+    116099,
+    45893
+   ],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune PJ nommément identifiée dans les 3 pages extraites (formulaire de déclaration seul, sans notice de pièces à joindre incluse dans ce PDF). Ce CERFA est aussi dématérialisé sur démarche numérique par la Préfecture de police de Paris : la démarche 116099 (\"PP/DUPA - Déclaration d'ouverture d'un restaurant ou d'une vente à emporter\", publiée, 93 champs/12 PJ/2 infos API-isables/1 PJ API-isable, 3 188 dossiers) a remplacé sa devancière fermée 45893 (même titre sous le sigle \"PP/DTPP\", 56 champs/11 PJ/1 info API-isable/1 PJ API-isable, 7 377 dossiers) -- fait notable, la démarche fermée avait cumulé plus de dossiers que sa remplaçante malgré moins de champs.",
+   "champs": [
+    {
+     "libelle": "Adresse de l'établissement",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Numéro de téléphone de l'établissement",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond à la donnée référentiel \"Téléphone\", non API-isable."
+    },
+    {
+     "libelle": "Propriétaire(s) personne(s) physique(s) du fonds de commerce (nom/prénom/profession/adresse/téléphone/email, jusqu'à 3)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir, comme pour les autres mentions de tiers déjà exclues du référentiel Nom/Prénom.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Personne morale propriétaire (dénomination sociale, adresse du siège, téléphone)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Identité de l'exploitant (nom/nom d'usage/prénom/date-lieu de naissance/nationalité), jusqu'à 2",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir, comme pour les autres mentions de tiers déjà exclues du référentiel Nom/Prénom.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Téléphone / Email (exploitant)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Téléphone\"/\"Courriel\", non API-isables."
+    },
+    {
+     "libelle": "Qualité de l'exploitant (propriétaire exploitant / locataire-gérant / représentant légal)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Choix propre à la démarche."
+    },
+    {
+     "libelle": "Dates d'obtention des permis d'exploitation et de vente de boissons alcooliques la nuit",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Références de permis spécifiques, pas de donnée référencée correspondante."
+    },
+    {
+     "libelle": "Catégorie de licence et nature de la déclaration (ouverture / mutation / translation)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Choix propre à la démarche."
+    },
+    {
+     "libelle": "Signature",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 10,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 2,
+   "n_champs_non": 2,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 3,
+   "n_champs_restants_si_dn": 3,
+   "pct_reduction_si_dn": 57,
+   "n_champs_prerempli": 4,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA",
+    "Démarche numérique"
+   ],
+   "volumetrie_dila": 146092,
+   "n_pj_estime": 1,
+   "score": 13,
+   "niveau": "modere",
+   "for_individual": false,
+   "gain_admin_bas": 991965,
+   "gain_admin_central": 1308984,
+   "gain_admin_haut": 1563184,
+   "gain_usagers_demat": 3265156,
+   "gain_usagers_preremplissage_bas": 326516,
+   "gain_usagers_preremplissage_central": 544193,
+   "gain_usagers_preremplissage_haut": 3265156,
+   "total_bas": 4583637,
+   "total_central": 5118333,
+   "total_haut": 8093496
+  }
+ }
+}

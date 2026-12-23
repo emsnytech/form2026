@@ -1,0 +1,187 @@
+{
+ "code": "15186",
+ "identite": {
+  "millesime_lu": "03",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "03"
+  ],
+  "titre": "Demande d'autorisation de travail pour conclure un contrat de travail avec un salarié étranger résidant en France",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/15186/03",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "interieur"
+  ],
+  "familles": [
+   "interieur"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l 'intérieur",
+   "service": "DGEF/DIMM/SDST"
+  },
+  "ressources_dila": [
+   "R18894",
+   "R46092"
+  ],
+  "fiches_dila": [
+   "F16053"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2018-04-27",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2018-05-31",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2018-04-27",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B (journal)",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "journal : un équivalent en ligne existe (verdict « erreur »)",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C2",
+    "date": "2026-12-23",
+    "verdict": "erreur",
+    "service_trouve": "ANEF : demande d'autorisation de travail par l'employeur (depuis le 6 avril 2021)",
+    "url": "https://paca.dreets.gouv.fr/Autorisation-de-travail-pour-les-salaries-etrangers-ouverture-d-un-service-en",
+    "note": "",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 202699,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 38,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 10,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "15186*03",
+   "titre": "Demande d'autorisation de travail pour embaucher un étranger résidant en France",
+   "administration": "DREETS / Préfecture",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.gouv.fr/gf/cerfa_15186.do",
+   "type_pdf": "interactif (AcroForm)",
+   "n_pages": 4,
+   "methode_extraction": "extraction des champs AcroForm (pypdf) -- tooltips majoritairement des consignes de saisie plutôt que des libellés de champ ; 38 libellés distincts exploités sur 237 champs",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune PJ nommément identifiable dans les tooltips extraits -- la notice associée liste les pièces à joindre (titre de séjour, contrat de travail...), non reprises comme champs du formulaire.",
+   "champs": [
+    {
+     "libelle": "Raison sociale associée au n° SIRET (employeur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nom de naissance / nom utilisé (salarié étranger)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir, comme pour les autres mentions de tiers déjà exclues du référentiel Nom/Prénom.",
+     "commentaire": "Oui seulement si le salarié étranger est lui-même le déposant authentifié (ProConnect côté employeur sinon)."
+    },
+    {
+     "libelle": "Code postal de l'adresse de résidence en France du salarié",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Adresse d'un tiers potentiel (le salarié), pas systématiquement le déposant -- pas de correspondance directe assurée."
+    },
+    {
+     "libelle": "Pays dont le salarié est ressortissant / Nationalité",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Aucune donnée référencée correspondante."
+    },
+    {
+     "libelle": "N° de l'autorisation de travail à renouveler / date de la précédente autorisation",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Identifiant administratif spécifique, pas de donnée référencée."
+    },
+    {
+     "libelle": "Classification de la convention collective ou de l'accord collectif applicable",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée contractuelle propre à l'emploi proposé."
+    },
+    {
+     "libelle": "Motif du recours au contrat à durée déterminée / type de contrat",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Choix propre à la démarche."
+    }
+   ],
+   "n_champs": 7,
+   "n_champs_oui": 1,
+   "n_champs_partiel": 1,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 3,
+   "n_champs_non_concerne": 2,
+   "n_champs_restants_si_dn": 3,
+   "pct_reduction_si_dn": 40,
+   "n_champs_prerempli": 2,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 202699,
+   "n_pj_estime": 3,
+   "score": 16,
+   "niveau": "complexe",
+   "for_individual": false,
+   "gain_admin_bas": 1376326,
+   "gain_admin_central": 1816183,
+   "gain_admin_haut": 2168879,
+   "gain_usagers_demat": 4530323,
+   "gain_usagers_preremplissage_bas": 453032,
+   "gain_usagers_preremplissage_central": 4530323,
+   "gain_usagers_preremplissage_haut": 4530323,
+   "total_bas": 6359681,
+   "total_central": 10876829,
+   "total_haut": 11229525
+  }
+ }
+}

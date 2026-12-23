@@ -1,0 +1,214 @@
+{
+ "code": "11203",
+ "identite": {
+  "millesime_lu": "03",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "03"
+  ],
+  "titre": "Demande de document de circulation pour étranger mineur (DCEM)",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/11203/03",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "interieur"
+  ],
+  "familles": [
+   "interieur"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'intérieur et de l'aménagement du territoire"
+  },
+  "ressources_dila": [
+   "R1457"
+  ],
+  "fiches_dila": [
+   "F2718"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2019-03-11",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2019-05-16",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2019-03-11",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R57169",
+    "Téléservice"
+   ],
+   [
+    "R64360",
+    "Téléservice"
+   ],
+   [
+    "R64681",
+    "Téléservice"
+   ]
+  ],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C2",
+    "date": "2026-12-23",
+    "verdict": "erreur",
+    "service_trouve": "ANEF : demande de document de voyage",
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2718",
+    "note": "",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 96760,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 67,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "prefecture"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R1457"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 3,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "11203*03",
+   "titre": "Demande de document de circulation pour étranger mineur (DCEM)",
+   "administration": "Préfecture (Ministère de l'Intérieur)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.gouv.fr/gf/cerfa_11203.do",
+   "type_pdf": "interactif (AcroForm) mais tooltips non exploitables -- extraction par texte intégral",
+   "n_pages": 2,
+   "methode_extraction": "extraction texte intégral (pypdf) -- les tooltips AcroForm de ce PDF ne contiennent que des noms de champs génériques (Champ_de_texte1...), inutilisables tels quels",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Photographie du mineur et justificatif d'achat du timbre fiscal identifiés en texte libre, hors cases PJ structurées.",
+   "champs": [
+    {
+     "libelle": "Nom de famille / Prénom(s) / Sexe / Né(e) le-à-Pays / Nationalité / Domicile (mineur bénéficiaire)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité d'un tiers (le mineur, pas le déposant) -- exclue par construction."
+    },
+    {
+     "libelle": "Nom de famille / Prénom(s) / Sexe / Né(e) le-à-Pays / Nationalité / Domicile (Parent 1)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir, comme pour les autres mentions de tiers déjà exclues du référentiel Nom/Prénom.",
+     "commentaire": "Oui seulement si Parent 1 est effectivement le signataire coché en section 3."
+    },
+    {
+     "libelle": "Nom de famille / Prénom(s) / Sexe / Né(e) le-à-Pays / Nationalité / Domicile (Parent 2)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir, comme pour les autres mentions de tiers déjà exclues du référentiel Nom/Prénom.",
+     "commentaire": "Oui seulement si Parent 2 est effectivement le signataire coché en section 3."
+    },
+    {
+     "libelle": "Section 3 : qualité du demandeur (Parent 1 / Parent 2 / Autre délégataire / Mandataire)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Case à cocher, désigne lequel des blocs ci-dessus est le signataire."
+    },
+    {
+     "libelle": "Document autorisant le séjour en France (n°)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Aucune donnée référencée pour ce document spécifique."
+    },
+    {
+     "libelle": "Adresse électronique / Téléphone (signataire)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Courriel\"/\"Téléphone\", non API-isables."
+    },
+    {
+     "libelle": "Photographie du mineur",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Aucune API de fourniture de photo d'identité côté administration."
+    },
+    {
+     "libelle": "Justificatif de l'achat du timbre fiscal",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Le paiement du timbre fiscal se fait déjà en ligne (timbres.impots.gouv.fr) mais la preuve d'achat n'est pas vérifiable par API dans ce formulaire."
+    }
+   ],
+   "n_champs": 8,
+   "n_champs_oui": 0,
+   "n_champs_partiel": 2,
+   "n_champs_non": 3,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 2,
+   "n_champs_restants_si_dn": 4,
+   "pct_reduction_si_dn": 33,
+   "n_champs_prerempli": 2,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 96760,
+   "n_pj_estime": 2,
+   "score": 14,
+   "niveau": "modere",
+   "for_individual": true,
+   "gain_admin_bas": 657001,
+   "gain_admin_central": 866970,
+   "gain_admin_haut": 1035332,
+   "gain_usagers_demat": 352206,
+   "gain_usagers_preremplissage_bas": 23480,
+   "gain_usagers_preremplissage_central": 58701,
+   "gain_usagers_preremplissage_haut": 234804,
+   "total_bas": 1032687,
+   "total_central": 1277877,
+   "total_haut": 1622342,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_proche",
+    "mention": "Une démarche en ligne proche existe (démarche préfectorale sur Démarche Numérique, en Meurthe-et-Moselle). Même objet non établi : le formulaire reste au classement."
+   }
+  }
+ }
+}

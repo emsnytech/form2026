@@ -1,0 +1,210 @@
+{
+ "code": "14024",
+ "identite": {
+  "millesime_lu": "01",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "01"
+  ],
+  "titre": "Demande d'arrêté de police de la circulation",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/14024/01",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'écologie, de l'énergie, du développement durable et de l'aménagement du territoire",
+   "service": "DGITM/DIT/GRT3"
+  },
+  "ressources_dila": [
+   "R10216"
+  ],
+  "fiches_dila": [
+   "F23509"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2010-02-05",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2010-04-02",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2010-02-05",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "E",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "E2",
+    "date": "2026-12-23",
+    "verdict": "aucun",
+    "service_trouve": null,
+    "url": "https://entreprendre.service-public.gouv.fr/vosdroits/R10216",
+    "note": "formulaire remplissable puis adressé au gestionnaire de voirie ; aucun téléservice national",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 81324,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 74,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "cg",
+   "mairie",
+   "prefecture"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R10216"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 37,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "14024*01",
+   "titre": "Demande d'arrêté de police de la circulation",
+   "administration": "Gestionnaire des réseaux routiers (ministère chargé des transports)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_14024.do",
+   "type_pdf": "non interactif (formulaire imprimé)",
+   "n_pages": 2,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm. Ce CERFA remplace dans ce batch le CERFA 15699 (questionnaire de santé pour le renouvellement d'une licence sportive), dont le PDF est introuvable (\"Le formulaire que vous demandez n'existe pas\") et qui ne correspond plus à aucune fiche DILA -- vraisemblablement retiré à la suite du décret n°2021-564 de 2021, qui a supprimé l'obligation d'un certificat médical pour la plupart des renouvellements de licence sportive au profit d'un simple questionnaire d'auto-évaluation sans CERFA papier.",
+   "dila_fiche_ids": [
+    "R10216"
+   ],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Dossier à joindre : notice détaillée avec évaluation de la gêne occasionnée aux usagers, plan de situation, plan des travaux, schéma de signalisation, itinéraire de déviation -- bordereau à cocher explicite.",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom (demandeur particulier) ou Dénomination / Représenté par (demandeur personne morale)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Adresse du demandeur",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Téléphone / Courriel (demandeur)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Téléphone\"/\"Courriel\", non API-isables."
+    },
+    {
+     "libelle": "Nom / Prénom / Adresse / Téléphone / Courriel (bénéficiaire, si différent du demandeur)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir, comme pour les autres mentions de tiers déjà exclues du référentiel Nom/Prénom.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Localisation du site concerné (voie, point de repère, adresse)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Localisation du projet, pas une donnée d'identité du demandeur."
+    },
+    {
+     "libelle": "Nature et date des travaux (permission antérieure, description, dates)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Données techniques du projet, propres à cette demande."
+    },
+    {
+     "libelle": "Réglementation souhaitée (durée, sens de circulation, restrictions, interdictions, vitesse, itinéraire de déviation, prescriptions)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Description technique de la mesure demandée."
+    },
+    {
+     "libelle": "Nom / Prénom / Dénomination (personne ou entreprise posant la signalisation)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Peut être le demandeur ou une entreprise spécialisée tierce ; non distingué de façon fiable dans le formulaire."
+    },
+    {
+     "libelle": "Signature (nom, prénom, qualité)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 9,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 1,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 0,
+   "n_champs_non_concerne": 5,
+   "n_champs_restants_si_dn": 1,
+   "pct_reduction_si_dn": 75,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA"
+   ],
+   "volumetrie_dila": 81324,
+   "n_pj_estime": 4,
+   "niveau": null,
+   "for_individual": null,
+   "gain_admin_bas": null,
+   "gain_admin_central": null,
+   "gain_admin_haut": null,
+   "gain_usagers_demat": null,
+   "gain_usagers_preremplissage_bas": null,
+   "gain_usagers_preremplissage_central": null,
+   "gain_usagers_preremplissage_haut": null,
+   "total_bas": null,
+   "total_central": null,
+   "total_haut": null,
+   "score": null
+  }
+ }
+}

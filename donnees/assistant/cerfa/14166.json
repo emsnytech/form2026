@@ -1,0 +1,73 @@
+{
+ "code": "14166",
+ "identite": {
+  "millesime_lu": "02",
+  "millesime_lu_source": "registre (version racine)",
+  "millesimes_registre": [
+   "02"
+  ],
+  "titre": "Formulaire de notification prealable a utiliser par les navires de pêche de pays tiers",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/14166/02",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'Agriculture",
+   "service": "diection des pêches maritimes et de l'aquaculture"
+  },
+  "ressources_dila": [],
+  "fiches_dila": [],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2011-03-28",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2011-03-28",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2011-03-28",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "aucune ressource DILA",
+  "regle": "aucune ressource de l'export DILA ne porte ce numéro (NumeroCerfa)",
+  "decidee_par": "export DILA",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  }
+ },
+ "volumetrie": {
+  "telechargements": 84,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 1493,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": true,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": true,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "non analysée"
+}

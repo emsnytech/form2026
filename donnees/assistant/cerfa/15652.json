@@ -1,0 +1,205 @@
+{
+ "code": "15652",
+ "identite": {
+  "millesime_lu": "01",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "01"
+  ],
+  "titre": "Demande d'autorisation préalable de mise en location de logement",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/15652/01",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère du Logement et de l'Habitat durable",
+   "service": "Direction de l'habitat, de l'urbanisme et des paysages - Bureau des rapports locatifs"
+  },
+  "ressources_dila": [
+   "R47394"
+  ],
+  "fiches_dila": [
+   "F34210"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2016-12-19",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2017-04-06",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2016-12-19",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "E",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C2",
+    "date": "2026-12-23",
+    "verdict": "partiel",
+    "service_trouve": "dépôt sur Démarche Numérique dans certains EPCI (ACSO, LACALI)",
+    "url": "https://www.demarches-simplifiees.fr/commencer/autorisation-prealable-de-mise-en-location-lacali/dossier_vide",
+    "note": "local seulement",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ],
+  "marque": "partiel"
+ },
+ "volumetrie": {
+  "telechargements": 61418,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 87,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "mairie"
+  ],
+  "nb_etapes": [
+   "6"
+  ],
+  "ressources": [
+   "R47394"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 12,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "15652*01",
+   "titre": "Demande d'autorisation préalable de mise en location de logement",
+   "administration": "Mairie ou EPCI (zones soumises à autorisation préalable)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.gouv.fr/gf/cerfa_15652.do",
+   "type_pdf": "non interactif (formulaire imprimé, cases à cocher)",
+   "n_pages": 6,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune PJ nommément listée dans le corps du formulaire -- les pièces à joindre sont mentionnées dans une notice séparée.",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom(s) (bailleur particulier)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Dénomination ou raison sociale / N° SIRET / forme juridique (bailleur personne morale)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nom / Prénom (représentant de la personne morale)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "Le représentant agissant est généralement le déposant lui-même (ProConnect)."
+    },
+    {
+     "libelle": "Nom, Prénom ou raison sociale (mandataire du bailleur, si applicable)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir, comme pour les autres mentions de tiers déjà exclues du référentiel Nom/Prénom.",
+     "commentaire": "Rubrique explicitement réservée à un tiers mandaté (ex. agence immobilière) -- oui seulement si ce tiers est lui-même l'authentifié déposant."
+    },
+    {
+     "libelle": "Activité exercée / N° et lieu de délivrance de la carte professionnelle (mandataire)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Carte professionnelle immobilière (loi Hoguet) -- pas de donnée référencée correspondante à ce jour."
+    },
+    {
+     "libelle": "Adresse / Code postal (bailleur et mandataire)",
+     "occurrences": 2,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Téléphone / Adresse électronique (bailleur et mandataire)",
+     "occurrences": 2,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Téléphone\"/\"Courriel\", non API-isables."
+    },
+    {
+     "libelle": "Renseignements sur l'immeuble et le logement (localisation, type d'habitat, équipements, période de construction...)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Caractéristiques techniques du bien, hors périmètre du référentiel de données personnelles/entreprise."
+    }
+   ],
+   "n_champs": 8,
+   "n_champs_oui": 4,
+   "n_champs_partiel": 1,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 1,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 71,
+   "n_champs_prerempli": 5,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 61418,
+   "n_pj_estime": 1,
+   "score": 11,
+   "niveau": "simple",
+   "for_individual": true,
+   "gain_admin_bas": 417028,
+   "gain_admin_central": 550305,
+   "gain_admin_haut": 657173,
+   "gain_usagers_demat": 223562,
+   "gain_usagers_preremplissage_bas": 14904,
+   "gain_usagers_preremplissage_central": 14904,
+   "gain_usagers_preremplissage_haut": 37260,
+   "total_bas": 655494,
+   "total_central": 788771,
+   "total_haut": 917995,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_proche",
+    "mention": "Une démarche en ligne proche existe (démarche intercommunale sur Démarche Numérique, dans le Libournais). Même objet non établi : le formulaire reste au classement."
+   }
+  }
+ }
+}

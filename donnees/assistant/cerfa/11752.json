@@ -1,0 +1,153 @@
+{
+ "code": "11752",
+ "identite": {
+  "millesime_lu": "02",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "02"
+  ],
+  "titre": "Déclaration sur l'honneur",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/11752/02",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "economieFinancesIndustrie"
+  ],
+  "familles": [
+   "economie"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Premier ministre"
+  },
+  "ressources_dila": [],
+  "fiches_dila": [],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2002-10-24",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2008-09-25",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2002-10-24",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "aucune ressource DILA",
+  "regle": "aucune ressource de l'export DILA ne porte ce numéro (NumeroCerfa)",
+  "decidee_par": "export DILA",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  }
+ },
+ "volumetrie": {
+  "telechargements": 58767,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 88,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": true,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": true,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 46,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "11752*02",
+   "titre": "Déclaration sur l'honneur de son domicile",
+   "administration": "Administration destinataire (variable selon la démarche jointe)",
+   "date_maj": "décret n°2000-1277 du 26 décembre 2000",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_11752.do",
+   "type_pdf": "interactif (AcroForm) mais tooltips = codes génériques (\"Texte1\", \"Texte2\"...) -- extraction par texte intégral",
+   "n_pages": 1,
+   "methode_extraction": "extraction texte intégral (pypdf) -- 31 champs AcroForm présents mais noms de contrôle génériques inexploitables",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune pièce justificative nommément identifiée -- le formulaire est lui-même une attestation sur l'honneur, sans pièce annexe listée.",
+   "champs": [
+    {
+     "libelle": "Civilité / Nom de naissance / Nom d'usage / Prénoms",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date de naissance",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Confirmation de l'adresse figurant sur un document, ou déclaration d'une autre adresse",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Signature",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 4,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 1,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 0,
+   "n_champs_non_concerne": 1,
+   "n_champs_restants_si_dn": 0,
+   "pct_reduction_si_dn": 100,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 58767,
+   "n_pj_estime": 0,
+   "score": 4,
+   "niveau": "simple",
+   "for_individual": true,
+   "gain_admin_bas": 399028,
+   "gain_admin_central": 526552,
+   "gain_admin_haut": 628807,
+   "gain_usagers_demat": 213912,
+   "gain_usagers_preremplissage_bas": 14261,
+   "gain_usagers_preremplissage_central": 14261,
+   "gain_usagers_preremplissage_haut": 35652,
+   "total_bas": 627201,
+   "total_central": 754725,
+   "total_haut": 878371,
+   "classement": {
+    "statut": "mention",
+    "categorie": "B",
+    "parent_au_classement": null,
+    "mention": "Pièce jointe à des démarches variables : sans démarche parente identifiable, le double compte ne peut être ni établi ni écarté."
+   }
+  }
+ }
+}

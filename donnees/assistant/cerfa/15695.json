@@ -1,0 +1,248 @@
+{
+ "code": "15695",
+ "identite": {
+  "millesime_lu": "01",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "01"
+  ],
+  "titre": "Certificat médical destiné à joindre à une demande auprès de la MDPH",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/15695/01",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "santeSolidarites"
+  ],
+  "familles": [
+   "travail_sante"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère des affires sociales et de la santé, Direction générale de la cohésion sociale",
+   "service": "Sous-direction de l'autonomie des personnes handicapées et des personnes âgées"
+  },
+  "ressources_dila": [
+   "R19996",
+   "R47850",
+   "R47851"
+  ],
+  "fiches_dila": [
+   "F10468",
+   "F12242",
+   "F12903",
+   "F14202",
+   "F14809",
+   "F15234",
+   "F15255",
+   "F1650",
+   "F1654",
+   "F1868",
+   "F2005",
+   "F2006",
+   "F211",
+   "F212",
+   "F31448",
+   "F32392",
+   "F33865",
+   "F34049",
+   "F34063",
+   "F35575"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2017-04-19",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2018-05-18",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2017-04-19",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "E (journal)",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "journal : aucun équivalent en ligne (verdict « aucun »)",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R1165",
+    "selNG"
+   ],
+   [
+    "R18438",
+    "selNG"
+   ],
+   [
+    "R48844",
+    "Téléservice"
+   ],
+   [
+    "R49549",
+    "Téléservice"
+   ],
+   [
+    "R67285",
+    "Téléservice"
+   ]
+  ],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C2",
+    "date": "2026-12-23",
+    "verdict": "aucun",
+    "service_trouve": "MDPH en ligne (la demande) ; le certificat reste papier signé, joint à la demande",
+    "url": "https://www.monparcourshandicap.gouv.fr/demarches/certificat-medical-formulaire-cerfa-ndeg-1569501",
+    "note": "le téléservice de la fiche ne remplace pas ce formulaire",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 1302220,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 4,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "maison_handicapees"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R19996",
+   "R47850",
+   "R47851"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 5,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "15695*01",
+   "titre": "Certificat médical à joindre à une demande à la Maison Départementale des Personnes Handicapées (MDPH)",
+   "administration": "MDPH",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.gouv.fr/gf/cerfa_15695.do",
+   "type_pdf": "interactif (AcroForm) mais sans tooltips -- extraction par texte intégral",
+   "n_pages": 8,
+   "methode_extraction": "extraction texte intégral (pypdf) -- 0 tooltip AcroForm exploitable ; les pages 2-8 sont un contenu médical libre rempli par le médecin, non repris ici (hors périmètre données/PJ standard)",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Le certificat lui-même, avec ses éventuelles pièces médicales complémentaires (comptes-rendus, hospitalisations), constitue la PJ jointe au dossier MDPH -- non détaillé nommément au-delà de \"documents complémentaires\".",
+   "champs": [
+    {
+     "libelle": "Nom de naissance",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nom d'usage",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Mandataires sociaux - Infogreffe (hors contexte ici) -- côté particulier, correspond au socle FranceConnect au même titre que le nom de naissance.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Prénom",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date de naissance",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- corrigé le 2026-09-19 (voir ligne référentiel dédiée, statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches)."
+    },
+    {
+     "libelle": "Adresse (patient)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "N° d'immatriculation sécurité sociale (NIR)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Pas de donnée référencée correspondante."
+    },
+    {
+     "libelle": "N° de dossier auprès de la MDPH",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Identifiant interne MDPH, pas de donnée référencée."
+    },
+    {
+     "libelle": "Contenu médical (pages 2-8 : éléments cliniques, retentissement fonctionnel)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Texte médical libre rédigé par le médecin, hors périmètre données/PJ du référentiel."
+    }
+   ],
+   "n_champs": 8,
+   "n_champs_oui": 4,
+   "n_champs_partiel": 1,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 2,
+   "n_champs_non_concerne": 1,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 71,
+   "n_champs_prerempli": 5,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 1302220,
+   "n_pj_estime": 1,
+   "score": 11,
+   "niveau": "simple",
+   "for_individual": true,
+   "gain_admin_bas": 8842074,
+   "gain_admin_central": 11667891,
+   "gain_admin_haut": 13933754,
+   "gain_usagers_demat": 4740081,
+   "gain_usagers_preremplissage_bas": 316005,
+   "gain_usagers_preremplissage_central": 316005,
+   "gain_usagers_preremplissage_haut": 790013,
+   "total_bas": 13898160,
+   "total_central": 16723977,
+   "total_haut": 19463848,
+   "classement": {
+    "statut": "mention",
+    "categorie": "B",
+    "parent_cerfa": "15692*01",
+    "parent_au_classement": false,
+    "mention": "Pièce à joindre à la demande à la MDPH (Cerfa 15692), absente du classement. Rempli par un médecin : le modèle valorise pourtant un temps d'usager. Ce gain unitaire reste à revoir, avec une règle commune aux formulaires remplis par un professionnel."
+   }
+  }
+ }
+}

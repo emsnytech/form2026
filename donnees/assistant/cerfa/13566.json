@@ -1,0 +1,105 @@
+{
+ "code": "13566",
+ "identite": {
+  "millesime_lu": "03",
+  "millesime_lu_source": "registre (version racine)",
+  "millesimes_registre": [
+   "03"
+  ],
+  "titre": "Déclaration en mairie de location de chambre d'hôte",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/13566/03",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "economieFinancesIndustrie"
+  ],
+  "familles": [
+   "economie"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'économie, des finances et de l'emploi",
+   "service": "DGE"
+  },
+  "ressources_dila": [
+   "R76415"
+  ],
+  "fiches_dila": [
+   "F17452"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2019-06-26",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2019-02-28",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2019-06-26",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R19133",
+    "selNG"
+   ],
+   [
+    "R58912",
+    "Téléservice"
+   ],
+   [
+    "R61572",
+    "selNG"
+   ]
+  ],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C1",
+    "date": "2026-12-23",
+    "verdict": "à revoir",
+    "source": "rapport_C1_20261223.md"
+   }
+  ],
+  "marque": "à revoir"
+ },
+ "volumetrie": {
+  "telechargements": 82105,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 73,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "mairie"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R76415"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "non analysée"
+}

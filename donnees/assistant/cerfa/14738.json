@@ -1,0 +1,207 @@
+{
+ "code": "14738",
+ "identite": {
+  "millesime_lu": "01",
+  "millesime_lu_source": "registre (version racine)",
+  "millesimes_registre": [
+   "01"
+  ],
+  "titre": "Déclaration préalable à l'embauche (DPAE)",
+  "url_pdf": "https://travail-emploi.gouv.fr/IMG/pdf/cerfa_14738_01.pdf",
+  "type": null,
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "travailEmploiFormationPro"
+  ],
+  "familles": [
+   "travail_sante"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère travail emploi santé",
+   "service": "DSS"
+  },
+  "ressources_dila": [
+   "R57098"
+  ],
+  "fiches_dila": [
+   "F23107",
+   "F36829",
+   "F38214",
+   "F38231",
+   "F38232",
+   "F38442",
+   "F38497",
+   "F38552",
+   "F38895",
+   "F39033",
+   "F39034",
+   "F39037",
+   "F39038",
+   "F39039",
+   "F39041",
+   "F39042",
+   "F39043",
+   "F39044",
+   "F39046",
+   "F39047",
+   "F39048",
+   "F39049",
+   "F39050",
+   "F39051",
+   "F39052",
+   "F39053",
+   "F39055",
+   "F39056",
+   "F39075",
+   "F39078",
+   "F39080",
+   "F39127",
+   "F39468",
+   "F39610",
+   "F39749"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2012-04-27",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2012-04-27",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2012-04-27",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "A",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R14267",
+    "selNG"
+   ],
+   [
+    "R14530",
+    "Téléservice"
+   ],
+   [
+    "R14534",
+    "Téléservice"
+   ],
+   [
+    "R17835",
+    "Téléservice"
+   ],
+   [
+    "R17919",
+    "selNG"
+   ],
+   [
+    "R18364",
+    "selNG"
+   ],
+   [
+    "R35676",
+    "Téléservice"
+   ],
+   [
+    "R40438",
+    "Téléservice"
+   ],
+   [
+    "R44379",
+    "Téléservice"
+   ],
+   [
+    "R44572",
+    "Téléservice"
+   ],
+   [
+    "R44797",
+    "Téléservice"
+   ],
+   [
+    "R45324",
+    "selNG"
+   ],
+   [
+    "R50384",
+    "Téléservice"
+   ],
+   [
+    "R55115",
+    "Téléservice"
+   ],
+   [
+    "R59669",
+    "Téléservice"
+   ],
+   [
+    "R60828",
+    "Téléservice"
+   ],
+   [
+    "R61572",
+    "selNG"
+   ],
+   [
+    "R68752",
+    "Téléservice"
+   ],
+   [
+    "R69161",
+    "Téléservice"
+   ],
+   [
+    "R69575",
+    "Téléservice"
+   ],
+   [
+    "R69905",
+    "Téléservice"
+   ],
+   [
+    "R77938",
+    "selNG"
+   ]
+  ],
+  "alt": [
+   [
+    "R14530",
+    "Téléservice"
+   ]
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 0,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": null,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "non analysée"
+}

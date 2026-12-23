@@ -1,0 +1,236 @@
+{
+ "code": "15973",
+ "identite": {
+  "millesime_lu": "01",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "01"
+  ],
+  "titre": "Convention conclue entre le jeune au pair et la famille d'accueil",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/15973/01",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "interieur"
+  ],
+  "familles": [
+   "interieur"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'intérieur",
+   "service": "DGEF/DIMM/SDST"
+  },
+  "ressources_dila": [
+   "R18919"
+  ],
+  "fiches_dila": [
+   "F13348",
+   "F15813"
+  ],
+  "demarches_dn": [
+   104719,
+   27188,
+   53117,
+   129330,
+   117692,
+   129423,
+   47312,
+   153635,
+   28957,
+   143628,
+   83048
+  ]
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2019-03-01",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2019-03-08",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2019-03-01",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R50559",
+    "Téléservice"
+   ],
+   [
+    "R52684",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 39814,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 123,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "paris_ppp",
+   "prefecture"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R18919"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 49,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "15973*01",
+   "titre": "Convention conclue entre le jeune au pair et la famille d'accueil",
+   "administration": "Préfecture (ministère de l'Intérieur)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_15973.do",
+   "type_pdf": "non interactif (formulaire imprimé, champs en pointillés)",
+   "n_pages": 4,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm ; page 4 est une annexe légale (code pénal, traite des êtres humains) sans champ à saisir",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [
+    104719,
+    27188,
+    53117,
+    129330,
+    117692,
+    129423,
+    47312,
+    153635,
+    28957,
+    143628,
+    83048
+   ],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Formulaire lui-même = convention à joindre signée par toutes les parties, sans liste de pièces jointes distincte au-delà de celle de la démarche titre de séjour à laquelle elle est annexée.",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom / Sexe / Nationalité (Parent 1)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir.",
+     "commentaire": "Convention tripartite (2 parents + jeune au pair) -- oui seulement si ce parent est le déposant authentifié."
+    },
+    {
+     "libelle": "Date et lieu de naissance (Parent 1)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Profession / Adresse électronique / Téléphone (Parent 1)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Téléphone\"/\"Courriel\", non API-isables. Profession non référencée."
+    },
+    {
+     "libelle": "Nom / Prénom / Sexe / Date-lieu de naissance / Nationalité / Adresse pays d'origine / Contact (jeune au pair)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir.",
+     "commentaire": "Identité d'un tiers si le déposant est un parent ; réciproquement si c'est le jeune au pair qui dépose."
+    },
+    {
+     "libelle": "Nom / Prénom / Sexe / Date-lieu de naissance / Nationalité / Profession / Contact (Parent 2)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Second signataire, tiers du point de vue du déposant."
+    },
+    {
+     "libelle": "Logement de la famille d'accueil (type, adresse, surface, composition du foyer)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Description du logement, propre à la démarche."
+    },
+    {
+     "libelle": "Tâches, argent de poche, enseignement suivi, établissement",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Contenu de la convention, propre à la démarche."
+    },
+    {
+     "libelle": "Durée de la convention / dates de début-fin",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée propre à la démarche."
+    },
+    {
+     "libelle": "Engagements et obligations (cases à cocher) / Signatures",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme pour le déposant ; attestations sur l'honneur propres à la démarche."
+    }
+   ],
+   "n_champs": 9,
+   "n_champs_oui": 0,
+   "n_champs_partiel": 3,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 0,
+   "n_champs_non_concerne": 5,
+   "n_champs_restants_si_dn": 1,
+   "pct_reduction_si_dn": 75,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [
+    "Démarche numérique"
+   ],
+   "volumetrie_dila": 39814,
+   "n_pj_estime": 0,
+   "score": 9,
+   "niveau": "simple",
+   "for_individual": true,
+   "gain_admin_bas": 270337,
+   "gain_admin_central": 356733,
+   "gain_admin_haut": 426010,
+   "gain_usagers_demat": 144923,
+   "gain_usagers_preremplissage_bas": 9662,
+   "gain_usagers_preremplissage_central": 9662,
+   "gain_usagers_preremplissage_haut": 24154,
+   "total_bas": 424922,
+   "total_central": 511318,
+   "total_haut": 595087,
+   "classement": {
+    "statut": "mention",
+    "categorie": "C",
+    "parent_au_classement": false,
+    "mention": "Convention de droit privé, conservée : à joindre à la demande de visa ou de titre de séjour, absente du classement. La fiche service-public cite une voie en ligne ; même objet non établi."
+   }
+  }
+ }
+}

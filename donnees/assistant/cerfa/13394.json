@@ -1,0 +1,241 @@
+{
+ "code": "13394",
+ "identite": {
+  "millesime_lu": "05",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "05"
+  ],
+  "titre": "Demande d'agrément d'assistant maternel",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/13394/05",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "santeSolidarites"
+  ],
+  "familles": [
+   "travail_sante"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de la santé et des solidarités",
+   "service": "Direction générale de l'action sociale"
+  },
+  "ressources_dila": [
+   "R19162"
+  ],
+  "fiches_dila": [
+   "F798"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2022-08-04",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2022-08-09",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2022-08-04",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "C",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R60675",
+    "selNG"
+   ],
+   [
+    "R75685",
+    "selNG"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 149010,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 50,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "cg"
+  ],
+  "nb_etapes": [
+   "5"
+  ],
+  "ressources": [
+   "R19162"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 29,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "13394*05",
+   "titre": "Demande d'agrément d'assistante maternelle ou assistant maternel",
+   "administration": "Service de PMI du Conseil départemental",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_13394.do",
+   "type_pdf": "interactif (AcroForm) mais tooltips inexploitables -- extraction par texte intégral",
+   "n_pages": 13,
+   "methode_extraction": "extraction texte intégral (pypdf) -- 201 champs AcroForm mais tooltips vides ou génériques",
+   "dila_fiche_ids": [
+    "R19162"
+   ],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Dans tous les cas : certificat médical, pièce d'identité (recto/verso), justificatif de domicile de moins de 3 mois. Pour un renouvellement : attestation de présence à la formation initiale, preuve de présentation aux épreuves du CAP AEPE, justificatifs d'accueil effectif d'un enfant, attestation d'assurance responsabilité civile professionnelle. Pour un exercice en MAM : attestation d'assurance \"Incendie, Accidents et Risques Divers\", autorisation d'ouverture au public de la MAM -- pièces listées en texte libre dans la notice, non structurées en bordereau PJ dans le formulaire lui-même.",
+   "champs": [
+    {
+     "libelle": "Civilité / Nom de naissance / Nom d'usage / Prénom(s) (demandeur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date, ville et pays de naissance (demandeur)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Nationalité (demandeur)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "La nationalité ne fait pas partie du socle d'identité pivot référencé dans ce projet."
+    },
+    {
+     "libelle": "Adresse du domicile (demandeur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Téléphone / Adresse mail (demandeur)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Téléphone\"/\"Courriel\", non API-isables."
+    },
+    {
+     "libelle": "Autres agréments détenus (assistant familial, accueillant familial)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Déclaratif propre à la demande."
+    },
+    {
+     "libelle": "Conjoint(e) vivant au domicile (identité, agrément)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité d'un tiers, pas le déposant."
+    },
+    {
+     "libelle": "Enfants mineurs vivant au domicile (identité, lien de parenté)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité de tiers (les enfants du demandeur), pas le déposant."
+    },
+    {
+     "libelle": "Personnes majeures vivant régulièrement au domicile (identité)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité de tiers, pas le déposant."
+    },
+    {
+     "libelle": "Adresse du lieu d'accueil (si différent du domicile)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Caractéristiques du logement et pré-diagnostic de sécurité (surface, pièces, risques : piscine, cheminée, animaux...)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Description technique du lieu d'accueil, propre à la demande."
+    },
+    {
+     "libelle": "Formation professionnelle, expérience, motivation et spécificités de la demande (premier agrément ou renouvellement)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Contenu déclaratif et narratif détaillé, propre à l'évaluation de chaque demande."
+    },
+    {
+     "libelle": "Signature et date",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 13,
+   "n_champs_oui": 3,
+   "n_champs_partiel": 1,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 7,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 67,
+   "n_champs_prerempli": 4,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA"
+   ],
+   "volumetrie_dila": 149010,
+   "n_pj_estime": 3,
+   "score": 22,
+   "niveau": "complexe",
+   "for_individual": true,
+   "gain_admin_bas": 1011778,
+   "gain_admin_central": 1335130,
+   "gain_admin_haut": 1594407,
+   "gain_usagers_demat": 542396,
+   "gain_usagers_preremplissage_bas": 36160,
+   "gain_usagers_preremplissage_central": 361598,
+   "gain_usagers_preremplissage_haut": 361598,
+   "total_bas": 1590334,
+   "total_central": 2239124,
+   "total_haut": 2498401,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_fiche",
+    "mention": "La fiche service-public cite une voie en ligne ; même objet non établi."
+   }
+  }
+ }
+}

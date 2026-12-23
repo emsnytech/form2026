@@ -1,0 +1,134 @@
+{
+ "code": "15692",
+ "identite": {
+  "millesime_lu": "01",
+  "millesime_lu_source": "registre (version racine)",
+  "millesimes_registre": [
+   "01"
+  ],
+  "titre": "Demande à la MDPH",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/15692/01",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "santeSolidarites"
+  ],
+  "familles": [
+   "travail_sante"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère des affaires sociales et de la santé, Direction Générale de la Cohésion Sociale (DGCS)",
+   "service": "Service des politiques sociales et médico-sociales, sous direction de l'autonomie des personnes handicapées et des personnes âgées"
+  },
+  "ressources_dila": [
+   "R19993"
+  ],
+  "fiches_dila": [
+   "F10468",
+   "F12242",
+   "F12903",
+   "F14202",
+   "F14809",
+   "F15234",
+   "F15255",
+   "F1650",
+   "F1654",
+   "F1868",
+   "F2005",
+   "F2006",
+   "F211",
+   "F212",
+   "F31448",
+   "F32392",
+   "F33865",
+   "F34049",
+   "F34063",
+   "F35575"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2017-04-14",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2019-09-20",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2017-04-14",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R1165",
+    "selNG"
+   ],
+   [
+    "R18438",
+    "selNG"
+   ],
+   [
+    "R48844",
+    "Téléservice"
+   ],
+   [
+    "R49549",
+    "Téléservice"
+   ],
+   [
+    "R67285",
+    "Téléservice"
+   ]
+  ],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C2",
+    "date": "2026-12-23",
+    "verdict": "erreur",
+    "service_trouve": "MDPH en ligne (CNSA), plus de 80 % des départements",
+    "url": "https://www.monparcourshandicap.gouv.fr/aides/formulaire-de-demande-la-mdph-cerfa-ndeg-1569201",
+    "note": "",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 1362654,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 3,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "maison_handicapees"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R19993"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "non analysée"
+}

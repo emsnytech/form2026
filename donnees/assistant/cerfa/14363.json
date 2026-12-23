@@ -1,0 +1,162 @@
+{
+ "code": "14363",
+ "identite": {
+  "millesime_lu": "01",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "01"
+  ],
+  "titre": "Procedure de reconnaissance des gaec",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/14363/01",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "agricultureEtPeche"
+  ],
+  "familles": [
+   "agriculture"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "MAAPRAT",
+   "service": "SDEA"
+  },
+  "ressources_dila": [],
+  "fiches_dila": [],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2011-03-14",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2011-03-15",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2011-03-14",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "aucune ressource DILA",
+  "regle": "aucune ressource de l'export DILA ne porte ce numéro (NumeroCerfa)",
+  "decidee_par": "export DILA",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  }
+ },
+ "volumetrie": {
+  "telechargements": 284,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 1135,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": true,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": true,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 60,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "14363*01",
+   "titre": "Procédure de reconnaissance des groupements agricoles d'exploitation en commun (GAEC)",
+   "administration": "Direction départementale des territoires (DDT)",
+   "date_maj": "non datée sur le document (modèle d'imprimé)",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_14363.do",
+   "type_pdf": "non interactif (modèle d'imprimé, tableaux à remplir)",
+   "n_pages": 3,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm, structure en tableaux répétitifs par associé",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune liste de PJ distincte extraite -- le formulaire est lui-même la demande de reconnaissance, avec tableaux financiers et organisationnels à compléter par les associés.",
+   "champs": [
+    {
+     "libelle": "Nom du groupement / Siège / Nombre d'associés / Durée",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée propre à la démarche, le groupement n'existe pas encore juridiquement."
+    },
+    {
+     "libelle": "Nom, lien de parenté, âge, adresse, profession de chaque associé (tableau)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Tableau collectif -- chaque associé est un tiers du point de vue du déposant unique authentifié."
+    },
+    {
+     "libelle": "Superficie exploitée, mode de jouissance par associé",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée agricole propre à la démarche."
+    },
+    {
+     "libelle": "Spéculations, apports, capital social, répartition des résultats par associé",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée financière propre à la démarche."
+    },
+    {
+     "libelle": "Personnes habilitées à agir en qualité de gérant / organisation du travail",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée propre à la démarche."
+    },
+    {
+     "libelle": "Signature des futurs associés",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 6,
+   "n_champs_oui": 0,
+   "n_champs_partiel": 0,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 0,
+   "n_champs_non_concerne": 6,
+   "n_champs_restants_si_dn": 0,
+   "pct_reduction_si_dn": 0,
+   "n_champs_prerempli": 0,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 284,
+   "n_pj_estime": 0,
+   "score": 6,
+   "niveau": "simple",
+   "for_individual": false,
+   "gain_admin_bas": 1929,
+   "gain_admin_central": 2545,
+   "gain_admin_haut": 3039,
+   "gain_usagers_demat": 6347,
+   "gain_usagers_preremplissage_bas": 0,
+   "gain_usagers_preremplissage_central": 0,
+   "gain_usagers_preremplissage_haut": 0,
+   "total_bas": 8276,
+   "total_central": 8892,
+   "total_haut": 9386
+  }
+ }
+}

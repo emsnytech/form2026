@@ -1,0 +1,173 @@
+{
+ "code": "15187",
+ "identite": {
+  "millesime_lu": "02",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "02"
+  ],
+  "titre": "Demande d'autorisation de travail pour conclure un contrat de travail avec un salarié étranger résidant hors de France",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/15187/02",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "interieur"
+  ],
+  "familles": [
+   "interieur"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l 'intérieur",
+   "service": "DGEF/DIMM/SDST"
+  },
+  "ressources_dila": [
+   "R46094"
+  ],
+  "fiches_dila": [],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2016-11-03",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2016-12-07",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2016-11-03",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "D",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 19177,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 189,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": true,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 11,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "15187*02",
+   "titre": "Demande d'autorisation de travail pour conclure un contrat de travail avec un salarié étranger résidant hors de France",
+   "administration": "DREETS / Préfecture",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.gouv.fr/gf/cerfa_15187.do",
+   "type_pdf": "interactif (AcroForm)",
+   "n_pages": 5,
+   "methode_extraction": "extraction des champs AcroForm (pypdf) -- tooltips majoritairement des consignes de saisie ; 49 libellés distincts exploités sur 349 champs",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune PJ nommément identifiable dans les tooltips extraits (passeport mentionné comme source de plusieurs champs de données, pas comme PJ à joindre dans les tooltips disponibles).",
+   "champs": [
+    {
+     "libelle": "Raison sociale associée au n° SIRET (employeur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nom de naissance (s'il est différent du nom de famille) / prénoms figurant sur le passeport",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Identité d'un tiers résidant hors de France (le futur salarié) -- pas le déposant, non couvert par le socle FranceConnect/ProConnect de l'employeur déposant."
+    },
+    {
+     "libelle": "Numéro / date de délivrance / administration et lieu de délivrance du passeport",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Aucune donnée référencée correspondante pour un document étranger."
+    },
+    {
+     "libelle": "Nationalité figurant sur le passeport / pays de résidence / adresse à l'étranger",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Aucune donnée référencée correspondante."
+    },
+    {
+     "libelle": "Fonction / Contact / Courriel / Téléphone / Signataire (employeur)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Fonction\"/\"Courriel\"/\"Téléphone\", non API-isables."
+    },
+    {
+     "libelle": "Salaire",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée contractuelle propre à l'emploi proposé."
+    },
+    {
+     "libelle": "Classification de la convention collective / accord collectif",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée contractuelle propre à l'emploi proposé."
+    }
+   ],
+   "n_champs": 7,
+   "n_champs_oui": 1,
+   "n_champs_partiel": 0,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 3,
+   "n_champs_non_concerne": 2,
+   "n_champs_restants_si_dn": 4,
+   "pct_reduction_si_dn": 20,
+   "n_champs_prerempli": 1,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 19177,
+   "n_pj_estime": 2,
+   "score": 13,
+   "niveau": "modere",
+   "for_individual": false,
+   "gain_admin_bas": 130212,
+   "gain_admin_central": 171826,
+   "gain_admin_haut": 205194,
+   "gain_usagers_demat": 428606,
+   "gain_usagers_preremplissage_bas": 42861,
+   "gain_usagers_preremplissage_central": 71434,
+   "gain_usagers_preremplissage_haut": 428606,
+   "total_bas": 601679,
+   "total_central": 671866,
+   "total_haut": 1062406
+  }
+ }
+}

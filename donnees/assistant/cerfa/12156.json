@@ -1,0 +1,249 @@
+{
+ "code": "12156",
+ "identite": {
+  "millesime_lu": "06",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "06"
+  ],
+  "titre": "Demande de subvention",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/12156/06",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "educationEnseignementSupRech"
+  ],
+  "familles": [
+   "education"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère du budget, des comptes publics et de la fonction publique",
+   "service": "Direction générale de la modernisation de l'Etat"
+  },
+  "ressources_dila": [
+   "R1271"
+  ],
+  "fiches_dila": [
+   "F3180"
+  ],
+  "demarches_dn": [
+   106271,
+   75367,
+   87879,
+   83407,
+   103139,
+   133347
+  ],
+  "candidats_dn": {
+   "note": "Numéro cité explicitement par une démarche DN publiée (export du 22 décembre 2026) : candidat à vérifier à la main, pas un critère (décision du 23 décembre 2026)",
+   "demarches": [
+    106271,
+    133347,
+    135963
+   ]
+  }
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2021-12-22",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2022-12-30",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2021-12-22",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R50795",
+    "Téléservice"
+   ],
+   [
+    "R56229",
+    "Téléservice"
+   ],
+   [
+    "R70935",
+    "Téléservice"
+   ],
+   [
+    "R823",
+    "Téléservice"
+   ]
+  ],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C2",
+    "date": "2026-12-23",
+    "verdict": "erreur",
+    "service_trouve": "Le Compte Asso",
+    "url": "https://www.service-public.gouv.fr/associations/vosdroits/R70935",
+    "note": "",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 372486,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 17,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 7,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "12156*06",
+   "titre": "Associations : demande de subvention(s) — formulaire unique",
+   "administration": "Autorité administrative sollicitée (État, région, département, commune...)",
+   "date_maj": "décembre 2022",
+   "url": "https://www.formulaires.service-public.gouv.fr/gf/cerfa_12156.do",
+   "type_pdf": "interactif (AcroForm) mais tooltips = repères de cellule -- extraction par texte intégral",
+   "n_pages": 10,
+   "methode_extraction": "extraction texte intégral (pypdf) -- tooltips AcroForm présents mais peu lisibles (repères de ligne/colonne) ; pages 3-10 constituent un budget prévisionnel non repris ici",
+   "dila_fiche_ids": [
+    "R1271"
+   ],
+   "demarche_numerique_ids": [
+    106271,
+    75367,
+    87879,
+    83407,
+    103139,
+    133347
+   ],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune PJ nommément listée dans les 2 premières pages -- le formulaire renvoie à la notice n°51781#04 pour la liste des pièces à joindre selon l'autorité sollicitée. Ce CERFA est aussi dématérialisé sur démarche numérique par au moins 6 administrations distinctes (dont une version nationale, 106271, portée par le ministère de la Transition écologique) : 91 à 119 champs et 9 à 14 PJ selon la version, 2 à 5 champs API-isables et 1 PJ API-isable partout -- variance plus modeste que sur le CERFA 15036/DALO, mais avec un cas frappant de non-réutilisation : la même démarche (Sécurité routière, Côtes-d'Armor) a été recréée à l'identique trois années de suite (2024, 2025, 2026 -- démarches 83407/103139/133347), au lieu d'être clonée d'une année sur l'autre.",
+   "champs": [
+    {
+     "libelle": "Nom - Dénomination (association)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Sigle / Site web",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Aucune donnée référencée correspondante."
+    },
+    {
+     "libelle": "Numéro SIRET",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee",
+     "commentaire": null
+    },
+    {
+     "libelle": "Numéro RNA ou récépissé en préfecture",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données associations (DJEPVA) -- bouquet API Entreprise, s'appuie sur le RNA (équivalent du SIRET côté association).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Numéro d'inscription au registre (Alsace-Moselle)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Registre local spécifique, pas de donnée référencée."
+    },
+    {
+     "libelle": "Adresse du siège social / Adresse de gestion ou correspondance",
+     "occurrences": 2,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nom / Prénom / Fonction / Téléphone / Courriel (représentant légal)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "Téléphone/courriel restent non API-isables individuellement ; nom/prénom couverts par le socle FranceConnect/ProConnect si le représentant est le déposant authentifié."
+    },
+    {
+     "libelle": "Nom / Prénom / Fonction / Téléphone / Courriel (personne chargée de la demande, si différente)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir, comme pour les autres mentions de tiers déjà exclues du référentiel Nom/Prénom.",
+     "commentaire": "Explicitement \"si différente du représentant légal\" -- tiers potentiel, à ne compter que si cette personne est elle-même la déposante authentifiée."
+    },
+    {
+     "libelle": "Budget prévisionnel de l'action (pages 3-10)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Tableau de données chiffrées détaillé, hors périmètre du référentiel actuel."
+    }
+   ],
+   "n_champs": 9,
+   "n_champs_oui": 5,
+   "n_champs_partiel": 1,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 2,
+   "n_champs_non_concerne": 1,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 75,
+   "n_champs_prerempli": 6,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA",
+    "Démarche numérique"
+   ],
+   "volumetrie_dila": 372486,
+   "n_pj_estime": 3,
+   "niveau": null,
+   "for_individual": null,
+   "gain_admin_bas": null,
+   "gain_admin_central": null,
+   "gain_admin_haut": null,
+   "gain_usagers_demat": null,
+   "gain_usagers_preremplissage_bas": null,
+   "gain_usagers_preremplissage_central": null,
+   "gain_usagers_preremplissage_haut": null,
+   "total_bas": null,
+   "total_central": null,
+   "total_haut": null,
+   "score": null,
+   "classement": {
+    "statut": "mention",
+    "categorie": "plusieurs_voies",
+    "mention": "Sur Démarche Numérique, 735 démarches citent ce formulaire : environ 7 sur 10 le demandent en pièce jointe après téléchargement, moins de 2 sur 10 font saisir la demande en ligne. Le formulaire reste au classement."
+   }
+  }
+ }
+}

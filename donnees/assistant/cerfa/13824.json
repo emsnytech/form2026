@@ -1,0 +1,220 @@
+{
+ "code": "13824",
+ "identite": {
+  "millesime_lu": "04",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "04"
+  ],
+  "titre": "Demande d'autorisation de construire, d'aménager ou de modifier un établissement recevant du public (ERP)",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/13824/04",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère du logement et de la ville",
+   "service": "Direction de l'Habitat, de l'Urbanisme et des Paysages - DHUP"
+  },
+  "ressources_dila": [
+   "R10190"
+  ],
+  "fiches_dila": [
+   "F31687",
+   "F32169",
+   "F32873",
+   "F32879"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2019-04-01",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2019-08-16",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2019-04-01",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R43739",
+    "Téléservice"
+   ],
+   [
+    "R52221",
+    "Téléservice"
+   ],
+   [
+    "R62399",
+    "Téléservice"
+   ],
+   [
+    "R62401",
+    "Téléservice"
+   ],
+   [
+    "R64376",
+    "Téléservice"
+   ],
+   [
+    "R66455",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 120965,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 61,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "mairie",
+   "paris_ppp_gesvres"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R10190"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 8,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "13824*04",
+   "titre": "Demande d'autorisation de construire, d'aménager ou de modifier un établissement recevant du public (ERP)",
+   "administration": "Mairie / Préfecture (commission de sécurité)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.gouv.fr/gf/cerfa_13824.do",
+   "type_pdf": "interactif (AcroForm)",
+   "n_pages": 8,
+   "methode_extraction": "extraction des champs AcroForm (pypdf) -- tooltips partiellement exploitables (93 libellés distincts sur 163 champs), champs répétés par étage regroupés",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune PJ nommément listée dans les libellés de champs extraits -- ce CERFA est une notice technique de construction/sécurité, les pièces jointes (plans, notices de sécurité) sont mentionnées dans la notice associée, pas comme champs du formulaire.",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom (demandeur, personne physique)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Personne morale (dénomination)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Adresse (numéro, voie, lieu-dit, localité)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nom de l'établissement",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Nom commercial de l'ERP, pas nécessairement dans Sirene sous cette forme -- pas de donnée référencée dédiée."
+    },
+    {
+     "libelle": "Identité de l'exploitant (par étage, si connu)",
+     "occurrences": 4,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Champ répété par étage du bâtiment -- non systématiquement une personne physique/morale identifiable de façon uniforme, pas de correspondance fiable."
+    },
+    {
+     "libelle": "Activité principale / annexe exercée (par étage)",
+     "occurrences": 12,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Description technique du projet, propre à chaque établissement."
+    },
+    {
+     "libelle": "Effectifs public/personnel cumulés (par niveau du bâtiment)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Données de sécurité incendie/évacuation, hors périmètre du référentiel de données personnelles."
+    },
+    {
+     "libelle": "Nombre de places de stationnement (avant/après projet)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée technique du projet."
+    }
+   ],
+   "n_champs": 8,
+   "n_champs_oui": 3,
+   "n_champs_partiel": 0,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 2,
+   "n_champs_non_concerne": 3,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 60,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 120965,
+   "n_pj_estime": 2,
+   "score": 14,
+   "niveau": "modere",
+   "for_individual": false,
+   "gain_admin_bas": 821352,
+   "gain_admin_central": 1083846,
+   "gain_admin_haut": 1294326,
+   "gain_usagers_demat": 2703568,
+   "gain_usagers_preremplissage_bas": 270357,
+   "gain_usagers_preremplissage_central": 450595,
+   "gain_usagers_preremplissage_haut": 2703568,
+   "total_bas": 3795277,
+   "total_central": 4238009,
+   "total_haut": 6701462,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_proche",
+    "mention": "Une démarche en ligne proche existe (démarche locale sur Démarche Numérique pour un établissement recevant du public, en Gironde). Même objet non établi : le formulaire reste au classement."
+   }
+  }
+ }
+}

@@ -58,6 +58,8 @@ Le même jour, les adresses électroniques ont été retirées des fichiers publ
 
 ## Sources de `explorer.html`
 
+Un fichier par CERFA : `donnees/assistant/cerfa/<code>.json` (consigne C2, 23 décembre 2026 ; voir `donnees/assistant/cerfa/LISEZMOI.md`). Les 68 analyses du bloc `data-cerfa` y sont migrées ; `scripts/assistant/cerfa_fichiers.py --check` vérifie en CI que le bloc réengendré depuis les fichiers est identique à l'octet à celui de la page. La page n'est pas encore produite depuis ces fichiers : c'est l'étape suivante, où `classement_cerfa.py` ne fera plus que lire.
+
 `explorer.html` est maintenu directement : ne pas le régénérer depuis un ancien gabarit. Les données du classement CERFA viennent de `donnees/gains/` et de `scripts/classement_cerfa.py`. À chaque modification, `classement_cerfa.py --check` échoue si la page s'en écarte ou si un texte de méthode a disparu.
 
 Charte sur toutes les pages HTML : `scripts/test_charte_pages.py` (décision du 22 décembre 2026) ; « page » = tout fichier `.html` suivi par git, avec ou sans `<!doctype>` ni `<html>`, depuis le 23 décembre 2026 : `explorer.html` et les deux gabarits des fiches ministères y échappaient. Pages strictes (charte du 13 décembre : jetons --paper, --surface, --ink, --accent de `commun.css`, famille Arial, aucune police chargée), ajouts déclarés page par page dans `EXCEPTIONS_PAGES` (raison et date) ; pages hors charte constatées dans `scripts/charte_inventaire.json`, avec leur écart mesuré et leur atteignabilité depuis `index.html` (`--mesure`). Le contrôle échoue si une page s'aggrave, si une entrée devient périmée ou si une page nouvelle n'est ni conforme ni inscrite.

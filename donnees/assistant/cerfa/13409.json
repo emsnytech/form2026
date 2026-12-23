@@ -1,0 +1,190 @@
+{
+ "code": "13409",
+ "identite": {
+  "millesime_lu": "17",
+  "millesime_lu_source": "registre (version racine)",
+  "millesimes_registre": [
+   "17"
+  ],
+  "titre": "Demande de permis de construire comprenant ou non des démolitions",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/13409/17",
+  "type": null,
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère du logement et de la ville",
+   "service": "DGALN/DHUP/UP5"
+  },
+  "ressources_dila": [
+   "R20835"
+  ],
+  "fiches_dila": [
+   "F17669",
+   "F1986",
+   "F2416",
+   "F24611",
+   "F24612",
+   "F2751",
+   "F31404",
+   "F31471",
+   "F31473",
+   "F31475",
+   "F31687",
+   "F31923",
+   "F32169",
+   "F32190",
+   "F32873",
+   "F33368",
+   "F34671",
+   "F35336",
+   "F35349",
+   "F36762",
+   "F36766",
+   "F36768",
+   "F36773",
+   "F36774",
+   "F36777",
+   "F36780",
+   "F36798",
+   "F36956",
+   "F36961",
+   "F37923",
+   "F37925",
+   "F37976",
+   "F662",
+   "F76"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2026-06-23",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2026-07-01",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2026-07-01",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "A",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R23496",
+    "selNG"
+   ],
+   [
+    "R3120",
+    "selNG"
+   ],
+   [
+    "R32335",
+    "Téléservice"
+   ],
+   [
+    "R32770",
+    "Téléservice"
+   ],
+   [
+    "R42920",
+    "Téléservice"
+   ],
+   [
+    "R43739",
+    "Téléservice"
+   ],
+   [
+    "R44607",
+    "Téléservice"
+   ],
+   [
+    "R46960",
+    "Téléservice"
+   ],
+   [
+    "R50694",
+    "selNG"
+   ],
+   [
+    "R52221",
+    "Téléservice"
+   ],
+   [
+    "R57779",
+    "Téléservice"
+   ],
+   [
+    "R62399",
+    "Téléservice"
+   ],
+   [
+    "R62401",
+    "Téléservice"
+   ],
+   [
+    "R64376",
+    "Téléservice"
+   ],
+   [
+    "R66079",
+    "Téléservice"
+   ],
+   [
+    "R66455",
+    "Téléservice"
+   ]
+  ],
+  "alt": [
+   [
+    "R52221",
+    "Téléservice"
+   ]
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 945,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 812,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "mairie",
+   "prefecture",
+   "ta"
+  ],
+  "nb_etapes": [
+   "7"
+  ],
+  "ressources": [
+   "R20835"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "non analysée"
+}

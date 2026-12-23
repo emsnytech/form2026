@@ -1,0 +1,240 @@
+{
+ "code": "12267",
+ "identite": {
+  "millesime_lu": "06",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "06"
+  ],
+  "titre": "Soins reçus à l'étranger - Déclaration à compléter par l'assuré(e)",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/12267/06",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "santeSolidarites"
+  ],
+  "familles": [
+   "travail_sante"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de la santé, de la jeunesse et des sports"
+  },
+  "ressources_dila": [
+   "R17466"
+  ],
+  "fiches_dila": [
+   "F213",
+   "F34441",
+   "F35262",
+   "F407"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2022-02-11",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2022-03-03",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2022-02-11",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "C",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R18438",
+    "selNG"
+   ],
+   [
+    "R3049",
+    "selNG"
+   ],
+   [
+    "R49815",
+    "selNG"
+   ],
+   [
+    "R62328",
+    "selNG"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 76880,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 79,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [
+   "R17466"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 41,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "12267*06",
+   "titre": "Soins reçus à l'étranger -- Déclaration à compléter par l'assuré(e)",
+   "administration": "Organisme d'assurance maladie (CPAM / Ameli)",
+   "date_maj": "non datée sur le document (notice n°50978#06)",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_12267.do",
+   "type_pdf": "interactif (AcroForm) mais tooltips inexploitables (codes internes : \"n et p\", \"nir\", \"clé\"...) -- extraction par texte intégral",
+   "n_pages": 2,
+   "methode_extraction": "extraction texte intégral (pypdf) -- 72 champs AcroForm présents mais sans libellé exploitable",
+   "dila_fiche_ids": [
+    "R17466"
+   ],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Factures originales acquittées et prescriptions médicales à joindre obligatoirement pour justifier la demande de remboursement, attestées sur l'honneur dans le formulaire -- non structurées en cases PJ individuelles.",
+   "champs": [
+    {
+     "libelle": "Nom et prénom (personne ayant reçu les soins)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir, comme pour les autres mentions de tiers déjà exclues du référentiel Nom/Prénom.",
+     "commentaire": "Oui seulement si la personne ayant reçu les soins est l'assuré(e) lui/elle-même et le déposant authentifié ; le formulaire prévoit explicitement le cas d'un ayant droit distinct de l'assuré."
+    },
+    {
+     "libelle": "Assuré(e) -- nom et prénom (si différent de la personne ayant reçu les soins)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité d'un tiers (l'assuré, distinct du bénéficiaire des soins) dans ce cas de figure."
+    },
+    {
+     "libelle": "N° de sécurité sociale (assuré et personne ayant reçu les soins)",
+     "occurrences": 2,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Numéro de sécurité sociale -- pas de donnée référencée correspondante."
+    },
+    {
+     "libelle": "Date de naissance",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Nationalité de l'assuré(e)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "La nationalité ne fait pas partie du socle d'identité pivot référencé dans ce projet."
+    },
+    {
+     "libelle": "Adresse habituelle de l'assuré(e)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Adresse pendant le séjour à l'étranger",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Adresse temporaire à l'étranger, hors périmètre BAN (adresses françaises)."
+    },
+    {
+     "libelle": "Situation administrative de l'assuré(e) (salarié, travailleur indépendant, retraité, étudiant...)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée déclarative propre à cette demande de remboursement."
+    },
+    {
+     "libelle": "Caractéristiques du séjour (dates, motif tourisme/détachement/études)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée propre à la demande."
+    },
+    {
+     "libelle": "Nature des soins reçus et montant des dépenses (par type de soins)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Contenu médical et financier propre à la demande de remboursement."
+    },
+    {
+     "libelle": "Motif de recours aux soins (maladie, maternité, accident, AT/MP...)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée médicale déclarative propre à la demande."
+    },
+    {
+     "libelle": "Adresse électronique (facultatif) / signature",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond à la donnée référentiel \"Courriel\", non API-isable."
+    }
+   ],
+   "n_champs": 12,
+   "n_champs_oui": 1,
+   "n_champs_partiel": 2,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 2,
+   "n_champs_non_concerne": 6,
+   "n_champs_restants_si_dn": 3,
+   "pct_reduction_si_dn": 50,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA"
+   ],
+   "volumetrie_dila": 76880,
+   "n_pj_estime": 2,
+   "score": 18,
+   "niveau": "complexe",
+   "for_individual": true,
+   "gain_admin_bas": 522015,
+   "gain_admin_central": 688845,
+   "gain_admin_haut": 822616,
+   "gain_usagers_demat": 279843,
+   "gain_usagers_preremplissage_bas": 18656,
+   "gain_usagers_preremplissage_central": 186562,
+   "gain_usagers_preremplissage_haut": 186562,
+   "total_bas": 820514,
+   "total_central": 1155250,
+   "total_haut": 1289021,
+   "classement": {
+    "statut": "mention",
+    "categorie": "formulaire_aide",
+    "mention": "À remplir en ligne puis à imprimer et envoyer : cela ne supprime ni l'impression ni l'envoi."
+   }
+  }
+ }
+}

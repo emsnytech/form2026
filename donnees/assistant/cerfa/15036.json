@@ -1,0 +1,243 @@
+{
+ "code": "15036",
+ "identite": {
+  "millesime_lu": "02",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "02"
+  ],
+  "titre": "Recours amiable devant la commission départementale de médiation en vue d’une offre de logement",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/15036/02",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de la ville et du logement",
+   "service": "LO5"
+  },
+  "ressources_dila": [
+   "R19319"
+  ],
+  "fiches_dila": [
+   "F18005"
+  ],
+  "demarches_dn": [
+   23062,
+   11040,
+   140547,
+   74155,
+   85362
+  ],
+  "candidats_dn": {
+   "note": "Numéro cité explicitement par une démarche DN publiée (export du 22 décembre 2026) : candidat à vérifier à la main, pas un critère (décision du 23 décembre 2026)",
+   "demarches": [
+    23062
+   ]
+  }
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2026-06-04",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2026-06-07",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2026-06-04",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R68649",
+    "Téléservice"
+   ],
+   [
+    "R68811",
+    "Téléservice"
+   ],
+   [
+    "R68859",
+    "Téléservice"
+   ],
+   [
+    "R69487",
+    "Téléservice"
+   ],
+   [
+    "R69489",
+    "Téléservice"
+   ],
+   [
+    "R69490",
+    "Téléservice"
+   ],
+   [
+    "R69550",
+    "Téléservice"
+   ],
+   [
+    "R69932",
+    "Téléservice"
+   ],
+   [
+    "R70220",
+    "Téléservice"
+   ],
+   [
+    "R71027",
+    "Téléservice"
+   ],
+   [
+    "R71964",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 301261,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 23,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 17,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "15036*02",
+   "titre": "Recours amiable devant la commission départementale de médiation en vue d'une offre de logement (DALO)",
+   "administration": "Préfecture (secrétariat de la commission de médiation)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_15036.do",
+   "type_pdf": "interactif (AcroForm)",
+   "n_pages": 10,
+   "methode_extraction": "extraction des champs AcroForm (pypdf) -- 129 libellés distincts exploitables ; le formulaire distingue explicitement les champs \"pour vous-même\" de ceux \"autre personne\", ce qui permet un rapprochement fiable avec le socle FranceConnect sans ambiguïté sur le déposant",
+   "dila_fiche_ids": [
+    "R19319"
+   ],
+   "demarche_numerique_ids": [
+    23062,
+    11040,
+    140547,
+    74155,
+    85362
+   ],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Avis d'impôt ou de non-imposition (année et référence demandées comme champ) mentionné explicitement ; autres pièces justifiant la situation de logement/ressources listées dans la notice, non détaillées comme cases PJ individuelles ici. Comparaison : ce CERFA est aussi redéployé en ligne sur démarche numérique, indépendamment par au moins 5 collectivités/services déconcentrés (Moselle, Hérault, Haut-Rhin, Var, plus une version nationale 'bis') -- entre 19 et 269 champs et 1 à 52 PJ selon la version, aucune des 5 ne détectant de donnée API-isable (nb_infos_api_isable=0 partout), malgré la dématérialisation.",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom / Date de naissance (pour vous-même)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "Formulaire explicitement libellé \"pour vous-même\" -- correspondance fiable avec le déposant."
+    },
+    {
+     "libelle": "Adresse électronique personnel / Code postal / Commune / Complément d'adresse",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": "Adresse via BAN ; l'adresse électronique reste non API-isable (donnée référentiel \"Courriel\")."
+    },
+    {
+     "libelle": "Nom / Prénom / Date de naissance (autre personne / D'autres personnes)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Formulaire explicitement libellé \"autre personne\" -- tiers, exclu par construction du socle FranceConnect du déposant."
+    },
+    {
+     "libelle": "Année du dernier avis d'impôt ou de non-imposition",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "API Impôt particulier (DGFIP) -- accès réservé aux partenaires habilités (collectivités, CCAS...), voir ligne référentiel \"Avis d'imposition\".",
+     "commentaire": null
+    },
+    {
+     "libelle": "Allocations et prestations perçues, pour vous-même / autre personne (AAH, allocations familiales, chômage, bourse étudiant, minimum vieillesse...)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Nombreux champs répétés par type d'allocation et par bénéficiaire -- proches du quotient familial/statut demandeur d'emploi déjà référencés (API Particulier) mais formulation trop fragmentée ici pour un rapprochement fiable champ par champ."
+    },
+    {
+     "libelle": "Situation de logement actuelle (type, date d'entrée, structure d'hébergement)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Description de la situation, propre à cette demande de médiation."
+    },
+    {
+     "libelle": "Argumentaire libre / motif du recours",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Texte libre, non automatisable par nature."
+    }
+   ],
+   "n_champs": 7,
+   "n_champs_oui": 3,
+   "n_champs_partiel": 0,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 3,
+   "n_champs_restants_si_dn": 1,
+   "pct_reduction_si_dn": 75,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA",
+    "Démarche numérique"
+   ],
+   "volumetrie_dila": 301261,
+   "n_pj_estime": 2,
+   "score": 13,
+   "niveau": "modere",
+   "for_individual": true,
+   "gain_admin_bas": 2045562,
+   "gain_admin_central": 2699299,
+   "gain_admin_haut": 3223493,
+   "gain_usagers_demat": 1096590,
+   "gain_usagers_preremplissage_bas": 73106,
+   "gain_usagers_preremplissage_central": 182765,
+   "gain_usagers_preremplissage_haut": 731060,
+   "total_bas": 3215258,
+   "total_central": 3978654,
+   "total_haut": 5051143
+  }
+ }
+}

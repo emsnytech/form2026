@@ -1,0 +1,232 @@
+{
+ "code": "11796",
+ "identite": {
+  "millesime_lu": "01",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "01"
+  ],
+  "titre": "Demande de médaille d'honneur du travail",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/11796/01",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "travailEmploiFormationPro"
+  ],
+  "familles": [
+   "travail_sante"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'emploi, de la cohésion sociale et du logement",
+   "service": "Bureau du cabinet - Médaille d'honneur du travail"
+  },
+  "ressources_dila": [
+   "R1494"
+  ],
+  "fiches_dila": [
+   "F10"
+  ],
+  "demarches_dn": [
+   69348,
+   15894,
+   118359,
+   20434,
+   14248
+  ]
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2024-05-24",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2024-05-24",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2024-05-24",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "C",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R57479",
+    "selNG"
+   ],
+   [
+    "R73836",
+    "selNG"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 239725,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 33,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "DTEFP",
+   "ddets",
+   "prefecture",
+   "sous_pref"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R1494"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 22,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "11796*01",
+   "titre": "Demande de médaille d'honneur du travail",
+   "administration": "Préfecture (ministère chargé du travail)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_11796.do",
+   "type_pdf": "non interactif (formulaire imprimé)",
+   "n_pages": 4,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm",
+   "dila_fiche_ids": [
+    "R1494"
+   ],
+   "demarche_numerique_ids": [
+    69348,
+    15894,
+    118359,
+    20434,
+    14248
+   ],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Photocopie d'une pièce d'identité certifiée conforme, photocopies des certificats de travail de chaque employeur (ou attestation à défaut), attestation récente du dernier employeur, état signalétique des services militaires (ou livret militaire), photocopie du relevé des rentes pour les mutilés du travail -- listées en texte libre dans la notice, non structurées en cases PJ individuelles dans le formulaire lui-même. Ce CERFA est aussi dématérialisé sur démarche numérique, avec un cas d'échelle exceptionnel : la démarche 69348 (\"Médaille d'honneur du travail employeur/salarié\", Préfecture/sous-préfecture/DDETSPP/DRIEETS) totalise à elle seule 747 647 dossiers -- vraisemblablement l'une des démarches les plus utilisées de toute la plateforme -- pour 75 champs et 6 PJ, dont seulement 4 champs API-isables (~5%) et 0 PJ API-isable. La démarche sœur 15894 (Préfecture de département) ajoute 559 620 dossiers supplémentaires (55 champs, 4 PJ, 2 API-isables) ; trois autres déploiements plus modestes du même formulaire existent (118359 : 387 dossiers, 75 champs/6 PJ/4 API ; 20434 : 21 472 dossiers, 60 champs/15 PJ/1 API ; 14248 : 3 645 dossiers, 60 champs/14 PJ/1 API). Plus d'1,3 million de dossiers cumulés sur ce seul CERFA dématérialisé, pour un taux de préremplissage marginal -- une illustration concrète, à grande échelle, de la thèse du projet. Les pièces jointes réellement demandées sur les démarches numérique confirment ce constat : \"Attestation des périodes travaillées\" / \"Certificat de travail de l'ensemble des employeurs\" (obligatoire sur les 5 démarches, pj_api_isable=false partout) -- exactement la donnée de carrière que la CNAV reconstitue déjà à partir de la DSN pour calculer les droits à la retraite. Deux niveaux de simplification possibles : (1) remplacer ces photocopies par un lien vers l'historique DSN/CNAV du déposant, qui justifierait directement l'ancienneté chez chaque employeur ; (2) plus radical, supprimer la démarche elle-même en la rendant à l'initiative de l'administration -- chaque année, l'État identifierait via la DSN les salariés remplissant les critères d'ancienneté et notifierait directement les employeurs, plutôt que de faire porter au salarié la charge de la demande et de la preuve.",
+   "champs": [
+    {
+     "libelle": "Nom / Nom de jeune fille / Prénoms (candidat)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date et lieu de naissance (candidat)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Nationalité, date de naturalisation le cas échéant (candidat)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "La nationalité ne fait pas partie du socle d'identité pivot référencé dans ce projet."
+    },
+    {
+     "libelle": "Domicile actuel (candidat)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Profession (candidat)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Aucune donnée référencée correspondante pour la profession déclarative."
+    },
+    {
+     "libelle": "Nom, adresse et N° SIRET de l'employeur actuel",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Situation militaire, distinctions honorifiques antérieures, accidents du travail ou maladies professionnelles déclarés",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Historique déclaratif propre à cette demande."
+    },
+    {
+     "libelle": "Historique des différents emplois (employeurs successifs, dates, durée des services)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Pas d'API aujourd'hui, mais donnée en principe reconstituable : la CNAV dispose, via la DSN (Déclaration Sociale Nominative), de l'historique des périodes travaillées par employeur pour établir le relevé de carrière retraite -- piste identifiée dans le référentiel PJ (\"Attestation Employeur\", adm_ref CNAV (DSN), statut 'non' : source plausible mais pas encore ouverte en API)."
+    },
+    {
+     "libelle": "Date et signature du demandeur",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 9,
+   "n_champs_oui": 3,
+   "n_champs_partiel": 1,
+   "n_champs_non": 2,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 2,
+   "n_champs_restants_si_dn": 3,
+   "pct_reduction_si_dn": 57,
+   "n_champs_prerempli": 4,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA",
+    "Démarche numérique"
+   ],
+   "volumetrie_dila": 239725,
+   "n_pj_estime": 4,
+   "score": 21,
+   "niveau": "complexe",
+   "for_individual": false,
+   "gain_admin_bas": 1627733,
+   "gain_admin_central": 2147936,
+   "gain_admin_haut": 2565058,
+   "gain_usagers_demat": 5357854,
+   "gain_usagers_preremplissage_bas": 535785,
+   "gain_usagers_preremplissage_central": 5357854,
+   "gain_usagers_preremplissage_haut": 5357854,
+   "total_bas": 7521372,
+   "total_central": 12863644,
+   "total_haut": 13280766,
+   "classement": {
+    "statut": "retire",
+    "categorie": "en_ligne",
+    "motif": "Déjà en ligne sur Démarche Numérique : 798 904 dossiers sur des démarches qui portent ce même objet, dont 773 349 sur la démarche nationale.",
+    "equivalent": {
+     "id": "DN-69348",
+     "titre": "Médaille d'honneur du travail employeur/salarié",
+     "url": "https://demarche.numerique.gouv.fr/commencer/mhtravail"
+    }
+   }
+  }
+ }
+}

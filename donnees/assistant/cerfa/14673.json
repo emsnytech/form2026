@@ -1,0 +1,178 @@
+{
+ "code": "14673",
+ "identite": {
+  "millesime_lu": "01",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "01"
+  ],
+  "titre": "Certificat d'aptitude physique des candidats au titre de conduite des bateaux de plaisance à moteur",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/14673/01",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l’écologie, du développement durable, des transports et du logement - Ministère chargé des transports",
+   "service": "Direction des affaires maritimes"
+  },
+  "ressources_dila": [
+   "R1309"
+  ],
+  "fiches_dila": [],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2012-02-27",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2012-02-27",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2012-02-27",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "D",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C1",
+    "date": "2026-12-23",
+    "verdict": "aucun",
+    "source": "rapport_C1_20261223.md"
+   }
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 449624,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 14,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "dml"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R1309"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": true,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 14,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "14673*01",
+   "titre": "Certificat d'aptitude physique des candidats au titre de conduite des bateaux de plaisance à moteur",
+   "administration": "Ministère chargé de la mer et des transports",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_14673.do",
+   "type_pdf": "non interactif (formulaire imprimé)",
+   "n_pages": 2,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune PJ nommément listée -- ce certificat est lui-même la pièce à joindre au dossier d'examen du permis bateau.",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom / spécialité (médecin consultant)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité d'un tiers (le médecin), pas le déposant."
+    },
+    {
+     "libelle": "Déclaration d'aptitude (satisfait / ne satisfait pas / sous réserve) + réserves médicales",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Avis médical propre à cet examen, pas une donnée de référentiel."
+    },
+    {
+     "libelle": "Civilité (Mme/M.) / Nom / Prénom (candidat)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Né(e) le / à (candidat)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Adresse (candidat)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    }
+   ],
+   "n_champs": 5,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 1,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 0,
+   "n_champs_non_concerne": 2,
+   "n_champs_restants_si_dn": 0,
+   "pct_reduction_si_dn": 100,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 449624,
+   "n_pj_estime": 0,
+   "score": 5,
+   "niveau": "simple",
+   "for_individual": true,
+   "gain_admin_bas": 3052947,
+   "gain_admin_central": 4028631,
+   "gain_admin_haut": 4810977,
+   "gain_usagers_demat": 1636631,
+   "gain_usagers_preremplissage_bas": 109109,
+   "gain_usagers_preremplissage_central": 109109,
+   "gain_usagers_preremplissage_haut": 272772,
+   "total_bas": 4798687,
+   "total_central": 5774371,
+   "total_haut": 6720380,
+   "classement": {
+    "statut": "retire",
+    "categorie": "B",
+    "parent_cerfa": "14681*03",
+    "parent_au_classement": true,
+    "motif": "Certificat médical exigé par le dossier du permis plaisance (Cerfa 14681), lui-même au classement : le même flux serait compté deux fois."
+   }
+  }
+ }
+}
