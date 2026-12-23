@@ -14,3 +14,15 @@ dans le `CLAUDE.md` du répertoire de travail `cartographie`, hors de ce dépôt
 - Ce qui produit une page publiée vit dans le dépôt (exceptions écrites dans la méthode).
 - Le cadre d'entrée des pages chiffrées est produit par `scripts/sync_cadre.py`, jamais à la main.
 - Contrôles propres au dépôt : `scripts/test_noindex.py`, `scripts/retirer_contacts.py --check`, `python3 scripts/verifier_liens.py`.
+
+## Charte graphique : à appliquer d'office
+
+S'applique à toute création ou évolution visible, sans que Philippe ait à le rappeler.
+
+- **Pages, maquettes et outils** : règle 10 du contrat de PR ; valeurs dans `commun.css`. Ne jamais prendre pour modèle
+  graphique une page inscrite dans `scripts/charte_inventaire.json` : elle est hors charte. Partir de `commun.css` ou d'une
+  page de `STRICTES` (`scripts/test_charte_pages.py`).
+- **Visuels, carrousels et vidéos LinkedIn** (variante propre, jamais employée pour une page du site) : 1080 × 1350 px, police
+  Inter, fond blanc, texte `#1e2022`, secondaire `#555A60`, filets `#E5E5E5`, vert `#0B5D52` comme seule couleur forte ; barre
+  du haut en capitales grises, accroche verte au-dessus du titre, pied de page séparé par un filet, texte de 24 px au moins.
+- Tout écart voulu à la charte se signale à Philippe avant d'être publié.
