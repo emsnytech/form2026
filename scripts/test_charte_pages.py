@@ -35,13 +35,24 @@ JETONS = ("paper", "surface", "ink", "accent")
 FAMILLES_CHARTE = {"arial", "helvetica", "liberation sans", "sans-serif", "inherit"}
 
 STRICTES = ["dematia/index.html", "trouver-sa-demarche.html", "trouver-sa-demarche-comment.html",
-            "index.html", "publications.html"]  # accueil et publications : lot 1, 23 décembre 2026
+            "index.html", "publications.html",  # accueil et publications : lot 1, 23 décembre 2026
+            "simulateur-gains-dematerialisation.html", "compteur-roi.html", "cadrage-dematerialisation.html",  # outils : lot 2
+            "comparer-cadre-fonctionnel.html", "agent-public.html", "atelier-lego.html", "note/index.html"]
 _ACC = "couleurs d'accessibilité et de vigilance gardées par décision du 13 décembre 2026 (EXCEPTIONS de scripts/assistant/test_charte.py)"
 
 # Ajouts à la charte déclarés, page par page : jeton → raison et date. Rien d'autre n'est accepté.
 EXCEPTIONS_PAGES = {
     "trouver-sa-demarche.html": {k: _ACC for k in ("acc-tc", "acc-pc", "acc-nc", "vig")},
     "trouver-sa-demarche-comment.html": {k: _ACC for k in ("acc-tc", "acc-pc", "acc-nc", "vig")},
+    # Lot 2 (23 décembre 2026) : couleurs qui codent une donnée, gardées au cas par cas (décision D3), soumises à validation.
+    **{p: {"serie-cout": "série « coût de la plateforme » des graphiques et de la pièce « 1 € investi » : ni vigilance (--warn), "
+                         "ni confondue avec --usager ou --accent, verts ; ancien ambre gardé, texte blanc à 5,02:1 ; 23 décembre 2026"}
+       for p in ("simulateur-gains-dematerialisation.html", "compteur-roi.html", "cadrage-dematerialisation.html")},
+    "atelier-lego.html": {
+        **{f"b{i}": "couleur de la couche n° " + str(i) + " de l'atelier (brique, palette et légende) : distingue les couches empilées ; 23 décembre 2026" for i in range(1, 10)},
+        "dn": "brique Démarche Numérique, socle de l'empilement : distincte des neuf couches ; 23 décembre 2026",
+        "stud": "relief des tenons des briques (blanc translucide) : propre à la métaphore Lego ; 23 décembre 2026",
+    },
     "dematia/index.html": {
         "f-body": "alias de la famille de la charte (Arial), gardé pour ne pas réécrire les règles ; 22 décembre 2026",
         "f-data": "alias de la famille de la charte (Arial) pour les légendes, monospace retiré ; 22 décembre 2026",

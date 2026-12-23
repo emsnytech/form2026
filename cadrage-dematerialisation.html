@@ -14,35 +14,23 @@
 <meta property="og:url" content="https://emsnytech.github.io/form2026/cadrage-dematerialisation.html">
 <meta name="twitter:card" content="summary">
 <meta name="page-version" content="2026-10-07-r7">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
 <style>
 :root{
-  --ink:#1e2022; --muted:#5c6066; --paper:#fbf9f5; --surface:#ffffff; --line:#e2dfd7;
-  --admin:#1d4ed8; --admin-soft:#eff6ff; --usager:#15803d; --usager-soft:#f0fdf4; --accent:#b45309; --warn:#b45309; --warn-soft:#fffbeb; --bad:#b91c1c;
+  --serie-cout:#b45309; /* série « coût de la plateforme » des graphiques : ni vigilance, ni --usager (D3, à valider) */
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ink:#f3f4f6; --muted:#9ca3af; --paper:#18181b; --surface:#27272a; --line:#3f3f46;
-    --admin:#60a5fa; --admin-soft:#1e3a8a; --usager:#4ade80; --usager-soft:#14532d; --accent:#f59e0b; --warn:#f59e0b; --warn-soft:#451a03; --bad:#f87171;
-  }
-}
-:root[data-theme="dark"]{
-  --ink:#f3f4f6; --muted:#9ca3af; --paper:#18181b; --surface:#27272a; --line:#3f3f46;
-  --admin:#60a5fa; --admin-soft:#1e3a8a; --usager:#4ade80; --usager-soft:#14532d; --accent:#f59e0b; --warn:#f59e0b; --warn-soft:#451a03; --bad:#f87171;
-}
 *,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important} /* .bouton (display:inline-flex) ne doit pas l'emporter sur l'attribut hidden */
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--police)}
 .wrap{max-width:1120px;margin:0 auto;padding:2.2rem 1.25rem 3rem}
-a{color:var(--admin)}
-h1,h2{font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;line-height:1.2;margin:0}
+a{color:var(--accent)}
+h1,h2{font-family:var(--police);font-weight:800;line-height:1.2;margin:0}
 h1{font-size:clamp(1.7rem,3.6vw,2.4rem);max-width:30ch}
 h2{font-size:1.25rem;display:flex;gap:.6rem;align-items:baseline}
-h2 .n{font-family:"Source Sans 3",sans-serif;font-size:.85rem;color:var(--surface);background:var(--ink);border-radius:50%;width:1.6rem;height:1.6rem;display:inline-flex;align-items:center;justify-content:center;flex:none}
+h2 .n{font-family:var(--police);font-size:.85rem;color:var(--surface);background:var(--ink);border-radius:50%;width:1.6rem;height:1.6rem;display:inline-flex;align-items:center;justify-content:center;flex:none}
 h3{font-size:1rem;margin:0 0 .4rem}
 .lede{color:var(--muted);max-width:70ch;margin:.8rem 0 0}
 .topnav{margin:0 0 1.2rem;font-size:.95rem}
@@ -53,9 +41,9 @@ h3{font-size:1rem;margin:0 0 .4rem}
 .rida{margin-top:.9rem}
 .rida-res{display:grid;gap:.4rem;margin-top:.5rem}
 .rida-res button{text-align:left;background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:.45rem .6rem;font-size:.9rem}
-.rida-res button:hover{border-color:var(--admin)}
+.rida-res button:hover{border-color:var(--accent)}
 .rida-res small{display:block;color:var(--muted)}
-.rida-pick{margin-top:.6rem;padding:.7rem .8rem;border:1px solid var(--admin);border-radius:8px;background:var(--admin-soft);font-size:.92rem}
+.rida-pick{margin-top:.6rem;padding:.7rem .8rem;border:1px solid var(--admin);border-radius:8px;background:var(--admin-doux);font-size:.92rem}
 .jfb{margin-top:.8rem;padding:.8rem .9rem;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-size:.93rem}
 .jfb.lA{border-left:5px solid var(--usager)} .jfb.lB{border-left:5px solid var(--warn)} .jfb.lC,.jfb.lD{border-left:5px solid var(--bad)}
 .jfb ul{margin:.4rem 0 0;padding-left:1.1rem}
@@ -72,14 +60,10 @@ label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.3rem}
 .hint{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
 input[type=text],input[type=number],select{width:100%;font:inherit;padding:.5rem .65rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
 input[type=range]{width:100%;accent-color:var(--usager)}
-input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--admin);outline-offset:2px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
 .checks label{display:flex;gap:.5rem;align-items:flex-start;font-weight:400;margin:.35rem 0}
 .checks input{margin-top:.3rem}
 button{font:inherit;border-radius:6px;cursor:pointer}
-.btn{background:var(--ink);color:var(--surface);border:0;padding:.5rem .9rem;font-weight:600}
-.chip{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:.3rem .65rem;font-size:.9rem;margin:.2rem .3rem .2rem 0}
-.chip:hover{border-color:var(--admin)}
-.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);padding:.3rem .6rem;font-size:.85rem}
 .items{margin-top:1rem;display:grid;gap:.8rem}
 .item{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:.8rem .9rem;background:var(--paper)}
 .item.t-supprimer{border-left-color:var(--bad)} .item.t-donnee,.item.t-reponse{border-left-color:var(--usager)} .item.t-habilitation{border-left-color:var(--warn)} .item.t-garder{border-left-color:var(--muted)}
@@ -98,40 +82,40 @@ button{font:inherit;border-radius:6px;cursor:pointer}
 .cl{font-weight:600;line-height:1.25}.cl small{font-weight:400;color:var(--muted);margin-left:.3rem}
 .ctrack{display:flex;align-items:center;gap:.5rem}
 .cstack{display:flex;height:26px;border-radius:6px;overflow:hidden;background:var(--paper);border:1px solid var(--line);min-width:2px}
-.seg{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:700;white-space:nowrap;overflow:hidden}
-.seg.a{background:var(--admin)} .seg.d{background:var(--usager)} .seg.p{background:color-mix(in srgb,var(--usager) 55%,var(--surface));color:var(--ink)} .seg.c{background:var(--accent)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg{color:#18181b}}
+.seg{height:100%;display:flex;align-items:center;justify-content:center;color:var(--surface);font-size:.75rem;font-weight:700;white-space:nowrap;overflow:hidden}
+.seg.a{background:var(--admin)} .seg.d{background:var(--usager)} .seg.p{background:color-mix(in srgb,var(--usager) 55%,var(--surface));color:var(--ink)} .seg.c{background:var(--serie-cout)}
 .cval{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cleg{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin-top:.6rem;font-size:.8rem;color:var(--muted)}
 .cleg i{display:inline-block;width:.75rem;height:.75rem;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
-.cleg i.a{background:var(--admin)} .cleg i.d{background:var(--usager)} .cleg i.p{background:color-mix(in srgb,var(--usager) 55%,var(--surface))} .cleg i.c{background:var(--accent)}
+.cleg i.a{background:var(--admin)} .cleg i.d{background:var(--usager)} .cleg i.p{background:color-mix(in srgb,var(--usager) 55%,var(--surface))} .cleg i.c{background:var(--serie-cout)}
 .act{margin:.4rem 0 0;padding-left:1.2rem}.act li{margin:.6rem 0}.act small{color:var(--muted);display:block}.act a{font-size:.88rem}
 aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem)}
 @media (max-width:900px){aside{position:static}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.2rem;margin-bottom:1rem}
 .card h3{font-size:.95rem;color:var(--muted);text-transform:none}
-.level{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.35rem;font-weight:700}
+.level{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-family:var(--police);font-size:1.35rem;font-weight:700}
 .pill{border-radius:999px;padding:.1rem .7rem;font-size:1rem;border:2px solid currentColor}
 .l-simple{color:var(--usager)} .l-modere{color:var(--warn)} .l-complexe{color:var(--bad)}
 .arrow{color:var(--muted);font-size:1rem}
 .kv{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;font-size:.93rem;margin-top:.6rem}
 .kv dt{color:var(--muted)} .kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-.money{font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;font-size:1.3rem;font-variant-numeric:tabular-nums}
-.money.a{color:var(--admin)} .money.u{color:var(--usager)}
+.money{font-family:var(--police);font-weight:700;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.money.a{color:var(--accent)} .money.u{color:var(--usager)}
 .small{font-size:.85rem;color:var(--muted);margin:.35rem 0 0}
 .todo{margin:.4rem 0 0;padding-left:1.1rem;font-size:.92rem}
 .todo li{margin:.3rem 0}
 .actions{display:flex;gap:.6rem;flex-wrap:wrap}
+#presets .bouton{margin:.2rem .3rem .2rem 0}
 footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.88rem;color:var(--muted);max-width:80ch}
 .sheet{display:none}
 @media print{
-  body{background:#fff;color:#000;font-size:11pt}
+  body{background:var(--surface);color:var(--ink);font-size:11pt}
   .wrap > *:not(.sheet){display:none !important}
   .sheet{display:block}
   .sheet h1{font-size:18pt;max-width:none}
   .sheet h2{font-size:13pt;margin:14pt 0 6pt}
   .sheet table{border-collapse:collapse;width:100%;font-size:10pt}
-  .sheet th,.sheet td{border:1px solid #999;padding:4pt 6pt;text-align:left;vertical-align:top}
+  .sheet th,.sheet td{border:1px solid var(--muted);padding:4pt 6pt;text-align:left;vertical-align:top}
 }
 </style>
 </head>
@@ -193,7 +177,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
         <h2 id="s2b"><span class="n">3</span>Chaque information demandée</h2>
         <p class="intro">Listez les pièces justificatives et les données sensibles du formulaire. Pour chacune : est-elle nécessaire à la décision, et l'administration la détient-elle déjà ? Les suggestions ci-dessous sont préremplies avec leur source habituelle, à vérifier sur api.gouv.fr.</p>
         <div id="presets" aria-label="Ajouter un justificatif courant"></div>
-        <div style="margin-top:.4rem"><button class="btn" id="addItem" type="button">Ajouter une autre information</button></div>
+        <div style="margin-top:.4rem"><button class="bouton" id="addItem" type="button">Ajouter une autre information</button></div>
         <div class="items" id="items"></div>
       </section>
 
@@ -208,7 +192,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
         <div style="margin-top:1.1rem">
           <label for="fields">Vérifier les champs et les sélecteurs du formulaire<span class="hint">Collez la liste des champs, un par ligne : libellé ; type ; obligatoire (oui/non) ; options séparées par « / » pour les listes. Seul le libellé est indispensable.</span></label>
           <textarea id="fields" style="min-height:8rem" placeholder="Nom ; texte ; oui&#10;Adresse du siège ; texte ; oui&#10;Numéro SIRET ; texte ; oui&#10;Département ; liste ; oui ; Ain / Aisne / Allier / …&#10;Avez-vous déjà bénéficié de l'aide ? ; liste ; oui ; Oui / Non"></textarea>
-          <div class="actions" style="margin-top:.5rem"><button class="btn" type="button" id="fAnalyse">Vérifier les champs</button><button class="ghost" type="button" id="fUse" hidden>Reporter le décompte ci-dessus</button></div>
+          <div class="actions" style="margin-top:.5rem"><button class="bouton" type="button" id="fAnalyse">Vérifier les champs</button><button class="bouton secondaire" type="button" id="fUse" hidden>Reporter le décompte ci-dessus</button></div>
           <div class="fsum" id="fsum"></div>
           <div class="fres" id="fres"></div>
         </div>
@@ -273,10 +257,10 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
       <div class="card" id="habCard" hidden>
         <h3>Accès aux données à la source</h3>
         <p class="small" id="habTxt" style="margin-top:0"></p>
-        <div class="actions" style="margin-top:.6rem"><button class="btn" type="button" id="habBtn">Préparer le pré-dossier d'habilitation</button></div>
+        <div class="actions" style="margin-top:.6rem"><button class="bouton" type="button" id="habBtn">Préparer le pré-dossier d'habilitation</button></div>
         <div id="habBox" hidden style="margin-top:.7rem"><textarea id="habText" aria-label="Pré-dossier d'habilitation" readonly></textarea>
         <p class="small">À reprendre dans votre demande sur <a href="https://datapass.api.gouv.fr" target="_blank" rel="noopener">DataPass</a>, le guichet des demandes d'accès aux API de l'État.</p>
-        <button class="ghost" type="button" id="habCopy">Copier le texte</button></div>
+        <button class="bouton secondaire" type="button" id="habCopy">Copier le texte</button></div>
       </div>
       <div class="card" id="actions3">
         <h3>Trois actions pour cette démarche</h3>
@@ -288,8 +272,8 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
         <ul class="todo" id="todo"></ul>
       </div>
       <div class="actions">
-        <button class="btn" type="button" id="print">Imprimer la fiche de cadrage</button>
-        <button class="ghost" type="button" id="reset">Tout effacer</button>
+        <button class="bouton" type="button" id="print">Imprimer la fiche de cadrage</button>
+        <button class="bouton secondaire" type="button" id="reset">Tout effacer</button>
       </div>
     </aside>
   </div>
@@ -332,7 +316,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
     $("ridares").innerHTML=res.map(function(r,i){return'<button type="button" data-r="'+r[0]+'">'+esc(r[1])+'<small>'+esc(r[0])+' · '+esc(r[2]||"ministère non précisé")+' · '+esc(r[3]||"")+'</small></button>'}).join("")+(($("ridaq").value.length>=3&&!res.length)?'<p class="small">Aucun formulaire proche trouvé dans le référentiel.</p>':'');
   }
   function renderPick(){
-    $("ridapick").innerHTML= rida ? '<div class="rida-pick"><b>Formulaire existant retenu :</b> '+esc(rida[1])+' ('+esc(rida[0])+')<br>'+esc(rida[2]||"")+(rida[3]?' · public : '+esc(rida[3]):'')+(rida[4]?'<br><a href="'+esc(rida[4])+'" target="_blank" rel="noopener">Voir le formulaire ou sa notice</a>':'')+' · <button class="ghost" type="button" id="ridaclear">Ne plus l\'associer</button></div>' : '';
+    $("ridapick").innerHTML= rida ? '<div class="rida-pick"><b>Formulaire existant retenu :</b> '+esc(rida[1])+' ('+esc(rida[0])+')<br>'+esc(rida[2]||"")+(rida[3]?' · public : '+esc(rida[3]):'')+(rida[4]?'<br><a href="'+esc(rida[4])+'" target="_blank" rel="noopener">Voir le formulaire ou sa notice</a>':'')+' · <button class="bouton secondaire" type="button" id="ridaclear">Ne plus l\'associer</button></div>' : '';
   }
   $("ridaq").addEventListener("input",renderRida);
   $("ridares").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var r=RIDA.find(function(x){return x[0]===b.dataset.r});if(!r)return;rida=r;
@@ -376,7 +360,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
     items.forEach(function(it){
       var t=target(it);
       h+='<div class="item t-'+t+'" data-id="'+it.id+'">'+
-        '<div class="top"><input type="text" aria-label="Libellé" data-k="lib" value="'+esc(it.lib)+'" placeholder="Libellé de l\'information"><button class="ghost" type="button" data-del="'+it.id+'" aria-label="Retirer">Retirer</button></div>'+
+        '<div class="top"><input type="text" aria-label="Libellé" data-k="lib" value="'+esc(it.lib)+'" placeholder="Libellé de l\'information"><button class="bouton secondaire" type="button" data-del="'+it.id+'" aria-label="Retirer">Retirer</button></div>'+
         '<div class="grid4">'+
         '<div><label>Nature</label><select data-k="nat"><option value="piece"'+(it.nat==="piece"?" selected":"")+'>Pièce jointe</option><option value="champ"'+(it.nat==="champ"?" selected":"")+'>Champ (donnée saisie)</option></select></div>'+
         '<div><label>Justificatif de…</label><select data-k="fam"><option value="situation"'+(it.fam==="situation"?" selected":"")+'>situation (état connu)</option><option value="projet"'+(it.fam==="projet"?" selected":"")+'>projet (produit par le demandeur)</option></select></div>'+
@@ -398,7 +382,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
   });
   $("items").addEventListener("click",function(e){var d=e.target.dataset.del;if(d){items=items.filter(function(x){return x.id!=d});renderItems();update();}});
   $("addItem").addEventListener("click",function(){addItem()});
-  $("presets").innerHTML=PRESETS.map(function(p,i){return '<button class="chip" type="button" data-p="'+i+'">+ '+esc(p.lib)+'</button>'}).join("");
+  $("presets").innerHTML=PRESETS.map(function(p,i){return '<button class="bouton secondaire" type="button" data-p="'+i+'">+ '+esc(p.lib)+'</button>'}).join("");
   $("presets").addEventListener("click",function(e){var i=e.target.dataset.p;if(i!==undefined)addItem(PRESETS[i]);});
 
   function compute(){

@@ -14,38 +14,25 @@
 <meta property="og:url" content="https://emsnytech.github.io/form2026/simulateur-gains-dematerialisation.html">
 <meta name="twitter:card" content="summary">
 <meta name="page-version" content="2026-10-07-r7">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
 <style>
 :root{
-  --ink:#1e2022; --muted:#5c6066; --paper:#fbf9f5; --surface:#ffffff; --line:#e2dfd7;
-  --admin:#1d4ed8; --admin-soft:#eff6ff; --usager:#15803d; --usager-soft:#f0fdf4; --accent:#b45309; --warn:#b45309; --warn-soft:#fffbeb; --bad:#b91c1c;
+  --serie-cout:#b45309; /* série « coût de la plateforme » des graphiques : ni vigilance, ni --usager (D3, à valider) */
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ink:#f3f4f6; --muted:#9ca3af; --paper:#18181b; --surface:#27272a; --line:#3f3f46;
-    --admin:#60a5fa; --admin-soft:#1e3a8a; --usager:#4ade80; --usager-soft:#14532d; --accent:#f59e0b; --warn:#f59e0b; --warn-soft:#451a03; --bad:#f87171;
-  }
-}
-:root[data-theme="dark"]{
-  --ink:#f3f4f6; --muted:#9ca3af; --paper:#18181b; --surface:#27272a; --line:#3f3f46;
-  --admin:#60a5fa; --admin-soft:#1e3a8a; --usager:#4ade80; --usager-soft:#14532d; --accent:#f59e0b; --warn:#f59e0b; --warn-soft:#451a03; --bad:#f87171;
-}
 *,*::before,*::after{box-sizing:inherit}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--police)}
 .wrap{max-width:1120px;margin:0 auto;padding:2.2rem 1.25rem 3rem}
-h1,h2,h3{font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;line-height:1.2;margin:0}
+h1,h2,h3{font-family:var(--police);font-weight:800;line-height:1.2;margin:0}
 h1{font-size:clamp(1.7rem,3.6vw,2.5rem);max-width:30ch}
 .lede{color:var(--muted);max-width:68ch;margin:.8rem 0 0}
 .topnav{margin:0 0 1.2rem;font-size:.95rem}
-.topnav a,footer a{color:var(--admin)}
+.topnav a,footer a{color:var(--accent)}
 .version{font-size:.88rem;color:var(--muted);margin:.6rem 0 0}
 h2{font-size:1.35rem;margin-bottom:.9rem}
-h3{font-size:1.05rem;font-family:"Source Sans 3",sans-serif;font-weight:700}
+h3{font-size:1.05rem;font-family:var(--police);font-weight:700}
 .grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:1.5rem;margin-top:2rem;align-items:start}
 @media (max-width:860px){.grid{grid-template-columns:1fr}}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.3rem}
@@ -54,7 +41,7 @@ label:first-of-type{margin-top:0}
 .hint{display:block;font-weight:400;color:var(--muted);font-size:.88rem}
 input[type=number]{width:100%;font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
 input[type=range]{width:100%;accent-color:var(--usager)}
-input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--admin);outline-offset:2px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
 select{width:100%;font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
 .mix{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
 .mix input{text-align:right}
@@ -70,7 +57,7 @@ select{width:100%;font:inherit;padding:.55rem .7rem;border:1px solid var(--line)
 .col.usager{border-top:5px solid var(--usager)}
 .col h3{margin-bottom:.2rem}
 .col .who{color:var(--muted);font-size:.9rem;margin:0 0 .8rem}
-.range{font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:clamp(1.5rem,3vw,2.05rem);font-weight:700;line-height:1.15}
+.range{font-family:var(--police);font-size:clamp(1.5rem,3vw,2.05rem);font-weight:700;line-height:1.15}
 .col.admin .range{color:var(--admin)} .col.usager .range{color:var(--usager)}
 .sub{font-size:.92rem;color:var(--muted);margin:.25rem 0 0}
 dl{margin:.9rem 0 0;display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;font-size:.95rem}
@@ -84,7 +71,7 @@ dt{color:var(--muted)} dd{margin:0;text-align:right;font-variant-numeric:tabular
 .scale{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-left:10.2rem}
 
 .total{margin-top:1rem;padding:1rem 1.2rem;border-radius:10px;background:var(--surface);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.4rem 2rem;align-items:baseline}
-.total strong{font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.5rem}
+.total strong{font-family:var(--police);font-size:1.5rem}
 
 .chart{margin-top:1.2rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem}
 .chart h3{margin:0 0 .6rem}
@@ -94,24 +81,23 @@ dt{color:var(--muted)} dd{margin:0;text-align:right;font-variant-numeric:tabular
 .cl small{display:block;font-weight:400;color:var(--muted)}
 .ctrack{display:flex;align-items:center;gap:.5rem}
 .cstack{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--paper);border:1px solid var(--line);min-width:2px}
-.seg{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.78rem;font-weight:700;white-space:nowrap;overflow:hidden}
+.seg{height:100%;display:flex;align-items:center;justify-content:center;color:var(--surface);font-size:.78rem;font-weight:700;white-space:nowrap;overflow:hidden}
 .seg.a{background:var(--admin)}
 .seg.d{background:var(--usager)}
 .seg.p{background:color-mix(in srgb,var(--usager) 55%,var(--surface));color:var(--ink)}
-.seg.c{background:var(--accent)}
+.seg.c{background:var(--serie-cout)}
 .seg.pot{background:transparent;border:2px dashed var(--usager);color:var(--usager)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg{color:#18181b} }
 .cval{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cleg{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.7rem;font-size:.83rem;color:var(--muted)}
 .cleg i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
-.cleg i.a{background:var(--admin)} .cleg i.d{background:var(--usager)} .cleg i.p{background:color-mix(in srgb,var(--usager) 55%,var(--surface))} .cleg i.c{background:var(--accent)} .cleg i.pot{border:2px dashed var(--usager)}
+.cleg i.a{background:var(--admin)} .cleg i.d{background:var(--usager)} .cleg i.p{background:color-mix(in srgb,var(--usager) 55%,var(--surface))} .cleg i.c{background:var(--serie-cout)} .cleg i.pot{border:2px dashed var(--usager)}
 .caxis{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin:.2rem 0 0 10.2rem}
 @media (max-width:620px){.caxis{margin-left:0}}
 
 .calcs{margin-top:1.2rem}
 .calcs details,.myhyp{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem;margin:.5rem 0}
 .calcs summary,.myhyp summary{cursor:pointer;font-weight:700}
-.calcs summary:focus-visible,.myhyp summary:focus-visible{outline:3px solid var(--admin);outline-offset:3px}
+.calcs summary:focus-visible,.myhyp summary:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
 .calcs p,.myhyp p{font-size:.93rem;margin:.5rem 0}
 .calcs .f{background:var(--paper);border-left:4px solid var(--admin);padding:.5rem .7rem;border-radius:4px}
 .calcs table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums;margin:.5rem 0}
@@ -121,8 +107,6 @@ dt{color:var(--muted)} dd{margin:0;text-align:right;font-variant-numeric:tabular
 .hgrid label{display:block;font-size:.82rem;color:var(--muted);font-weight:600}
 .hgrid input{width:100%;font:inherit;padding:.35rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
 .hbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
-.hbar button,.hbar a{font:inherit;font-size:.9rem;padding:.4rem .8rem;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none}
-.hbar a.primary{background:var(--admin);color:#fff;border-color:var(--admin)}
 #hypDelta{font-weight:600}
 .extras{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1rem}
 @media (max-width:760px){.extras{grid-template-columns:1fr}}
@@ -136,7 +120,7 @@ th,td{padding:.6rem .8rem;border-bottom:1px solid var(--line);text-align:right;v
 th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 thead th{font-weight:700;background:var(--paper)}
 tbody tr:last-child td{border-bottom:0}
-td.a{color:var(--admin)} td.u{color:var(--usager)}
+td.a{color:var(--accent)} td.u{color:var(--usager)}
 .notes{max-width:78ch;color:var(--ink)}
 .notes li{margin:.45rem 0}
 .notes p{margin:.6rem 0}
@@ -267,9 +251,9 @@ footer{margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1rem;font-
     </div>
     <p id="hypDelta" aria-live="polite">–</p>
     <div class="hbar">
-      <button type="button" id="hypReset">Revenir à la référence</button>
-      <button type="button" id="hypCopy">Copier le lien de ce scénario</button>
-      <a class="primary" id="hypPropose" href="#" target="_blank" rel="noopener">Proposer cette mesure</a>
+      <button type="button" class="bouton secondaire" id="hypReset">Revenir à la référence</button>
+      <button type="button" class="bouton secondaire" id="hypCopy">Copier le lien de ce scénario</button>
+      <a class="bouton" id="hypPropose" href="#" target="_blank" rel="noopener">Proposer cette mesure</a>
     </div>
     <p class="small" id="hypMsg" aria-live="polite"></p>
     <p class="small">« Proposer cette mesure » ouvre une demande sur le dépôt public de FORM, préremplie avec vos valeurs : indiquez comment vous avez mesuré, sur combien de dossiers. Une mesure documentée peut remplacer une hypothèse de la référence. Pour mesurer, voir le <a href="agent-public.html#mesurer">protocole en dix dossiers</a>.</p>
