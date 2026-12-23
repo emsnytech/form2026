@@ -19,8 +19,8 @@ dans le `CLAUDE.md` du répertoire de travail `cartographie`, hors de ce dépôt
 
 S'applique à toute création ou évolution visible, sans que Philippe ait à le rappeler.
 
-- **Source de la charte** : `charte/charte-form2026.css`, dans le dépôt. `commun.css` en recopie le `:root` (CH1a) et la copie
-  `#tdb` d'`explorer.html` est écrite par `scripts/sync_charte.py`, jamais à la main. Le fichier de
+- **Source de la charte** : `charte/charte-form2026.css`, dans le dépôt. `commun.css` en recopie le `:root` (CH1a) ; les pages le
+  lient, `explorer.html` compris depuis le lot 6 (plus de copie dans `#tdb`). Le fichier de
   `~/Documents/cartographie/assistant/charte/` n'est plus la référence.
 - **Pages, maquettes et outils** : règle 10 du contrat de PR ; valeurs dans `commun.css`. Ne jamais prendre pour modèle
   graphique une page inscrite dans `scripts/charte_inventaire.json` : elle est hors charte. Partir de `commun.css` ou d'une

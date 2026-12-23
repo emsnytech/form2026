@@ -256,31 +256,6 @@
    "polices hors charte : -apple-system, segoe ui, system-ui"
   ]
  },
- "explorer.html": {
-  "atteignable": true,
-  "accent": "#1d4ed8",
-  "polices_chargees": [
-   "fonts.googleapis.com",
-   "fonts.gstatic.com"
-  ],
-  "polices_hors_charte": [
-   "-apple-system",
-   "ibm plex mono",
-   "monospace",
-   "segoe ui",
-   "source sans 3",
-   "system-ui",
-   "ui-monospace"
-  ],
-  "lie_commun_css": true,
-  "theme_sombre": true,
-  "ecarts": [
-   "--accent #1d4ed8 (charte #0b5d52)",
-   "polices hors charte : -apple-system, ibm plex mono, monospace, segoe ui, source sans 3, system-ui, ui-monospace",
-   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
-   "jetons hors charte non déclarés : --accent-soft, --admin-soft, --cat-agent_public, --cat-agent_public-soft, --cat-association, --cat-association-soft, --cat-collectivite, --cat-collectivite-soft, --cat-entreprise, --cat-entreprise-soft, --cat-indetermine, --cat-indetermine-soft, --cat-mixte, --cat-mixte-soft, --cat-non_classe, --cat-non_classe-soft, --cat-particulier, --cat-particulier-soft, --cat-personne_morale, --cat-personne_morale-soft, --ink-soft, --line-strong, --mode-3, --mode-3-soft, --paper-raised, --status-non, --status-non-soft, --status-open_data, --status-open_data-soft, --status-oui, --status-oui-soft, --status-partiel, --status-partiel-soft, --tab-cerfa, --tab-cerfa-soft, --tab-demarches, --tab-demarches-soft, --tab-dila, --tab-dila-soft, --tab-donnees, --tab-donnees-soft, --tab-essentielles, --tab-essentielles-soft, --tab-evenement, --tab-evenement-soft, --tab-overview, --tab-overview-soft, --tab-pj, --tab-pj-soft, --tab-registre, --tab-registre-soft, --tab-rida, --tab-rida-soft, --tab-simulateur, --tab-simulateur-soft, --tab-stats, --tab-stats-soft, --tab-toutes, --tab-toutes-soft, --usager-soft, --warn-soft"
-  ]
- },
  "fiches-ministeres/education.html": {
   "atteignable": true,
   "accent": "#b45309",
