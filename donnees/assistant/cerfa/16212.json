@@ -121,6 +121,16 @@
   "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
  },
  "statut_analyse": "analysée",
+ "classement": {
+  "decision": {
+   "statut": "mention",
+   "categorie": "en_ligne_proche",
+   "mention": "Une démarche en ligne proche existe (démarche académique sur Démarche Numérique, en Tarn-et-Garonne). Même objet non établi : le formulaire reste au classement. À remplir en ligne puis à imprimer et envoyer : cela ne supprime ni l'impression ni l'envoi."
+  },
+  "rang_statuts": 26,
+  "date_examen": "2026-12-08",
+  "source": "décision de l'éditeur ; classement_cerfa_statuts.json (bloc statuts) en est l'export"
+ },
  "analyse": {
   "rang_bloc": 51,
   "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",

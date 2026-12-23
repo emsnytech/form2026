@@ -98,6 +98,21 @@
   "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
  },
  "statut_analyse": "analysée",
+ "classement": {
+  "decision": {
+   "statut": "retire",
+   "categorie": "en_ligne",
+   "motif": "Déjà en ligne sur Démarche Numérique : 798 904 dossiers sur des démarches qui portent ce même objet, dont 773 349 sur la démarche nationale.",
+   "equivalent": {
+    "id": "DN-69348",
+    "titre": "Médaille d'honneur du travail employeur/salarié",
+    "url": "https://demarche.numerique.gouv.fr/commencer/mhtravail"
+   }
+  },
+  "rang_statuts": 16,
+  "date_examen": "2026-12-08",
+  "source": "décision de l'éditeur ; classement_cerfa_statuts.json (bloc statuts) en est l'export"
+ },
  "analyse": {
   "rang_bloc": 22,
   "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",

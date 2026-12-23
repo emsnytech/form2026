@@ -15,7 +15,9 @@ registre CERFA de la DILA, plus ceux qui n'y sont pas mais que la DILA cite ou q
 Contrôles (--check) :
 - CF1 le bloc data-cerfa réengendré depuis les fichiers (rangs, sérialisation compacte) est identique à l'octet au bloc
   de la page. La page n'est pas modifiée : un seul octet d'écart est un ÉCHEC, jamais un ajustement.
-- CF2 « classement » de chaque analyse = classement_cerfa_statuts.json (sans « titre_corrige ») ; aucun statut sans fichier.
+- CF2 la décision de classement est dans le fichier du code (« classement.decision », source depuis le 23 décembre 2026) ;
+  « analyse.ligne.classement » en est la copie sans « titre_corrige » ; le bloc « statuts » de classement_cerfa_statuts.json
+  en est l'export, dans l'ordre « classement.rang_statuts » (écrit par scripts/classement_cerfa.py).
 - CF3 un fichier par code de la population, nommé par son code, avec les rubriques attendues ; aucun fichier en trop.
 - CF4 volumétrie = telechargements_dila.csv (somme des versions) ; strate parmi les valeurs connues, avec ce qui l'a décidée.
 """
@@ -68,6 +70,17 @@ def classement_attendu(statuts):
     return {k: {x: y for x, y in v.items() if x != "titre_corrige"} for k, v in statuts.items()}
 
 
+def statuts_depuis_fichiers(fichiers):
+    """Décisions de classement, clé « code*millésime » de l'analyse, dans l'ordre de l'export."""
+    d = sorted((f["classement"]["rang_statuts"], f["analyse"]["ligne"]["cerfa"], f["classement"]["decision"])
+               for f in fichiers.values() if "classement" in f)
+    return {k: v for _, k, v in d}
+
+
+def ecrire(code, fichier):
+    (DOSSIER / f"{code}.json").write_text(json.dumps(fichier, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 # ---------------------------------------------------------------- construction (poste de l'éditeur)
 
 def verdicts_c1(texte):
@@ -100,7 +113,9 @@ def construire(args):
             par_code_gis.setdefault(c, []).append((r, g))
     mins = json.load(open(MINISTERES, encoding="utf-8"))
     famille = {code: f["code"] for f in mins["familles"] for code in (f.get("codes_registre_dila") or [])}
-    statuts = json.load(open(STATUTS, encoding="utf-8"))["statuts"]
+    config = json.load(open(STATUTS, encoding="utf-8"))
+    statuts = config["statuts"]
+    rang_statuts = {k: i for i, k in enumerate(statuts)}
     retires = {k.split("*")[0]: v["motif"] for k, v in statuts.items() if v["statut"] == "retire"}
     page = PAGE.read_text(encoding="utf-8")
     _, lignes = lire_bloc(page)
@@ -193,9 +208,13 @@ def construire(args):
                             "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"},
             "statut_analyse": "analysée" if i_l else "non analysée",
         }
+        if i_l and i_l[1]["cerfa"] in statuts:
+            fichier["classement"] = {"decision": statuts[i_l[1]["cerfa"]], "rang_statuts": rang_statuts[i_l[1]["cerfa"]],
+                                     "date_examen": config["date_examen"],
+                                     "source": "décision de l'éditeur ; classement_cerfa_statuts.json (bloc statuts) en est l'export"}
         if i_l:
             fichier["analyse"] = {"rang_bloc": i_l[0], "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026", "ligne": i_l[1]}
-        (DOSSIER / f"{code}.json").write_text(json.dumps(fichier, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        ecrire(code, fichier)
     print(f"{len(population)} fichiers écrits dans {DOSSIER.relative_to(RACINE)} ({len(analyses)} analysés)")
 
 
@@ -221,21 +240,18 @@ def controler(fichiers, page, statuts, noms=None):
     rangs = sorted(f["analyse"]["rang_bloc"] for f in fichiers.values() if "analyse" in f)
     if rangs != list(range(len(lignes))):
         ecarts.append(f"CF1 rangs du bloc incomplets ou en double ({len(rangs)} analyses pour {len(lignes)} lignes)")
-    att = classement_attendu(statuts)
-    vus = set()
     for code, f in fichiers.items():
         l = (f.get("analyse") or {}).get("ligne")
-        if not l:
-            continue
-        cle = l["cerfa"]
-        if cle in att:
-            vus.add(cle)
-            if l.get("classement") != att[cle]:
-                ecarts.append(f"CF2 {code} : classement différent de classement_cerfa_statuts.json")
-        elif "classement" in l:
-            ecarts.append(f"CF2 {code} : classement sans statut")
-    if set(att) - vus:
-        ecarts.append(f"CF2 statuts sans analyse : {sorted(set(att) - vus)}")
+        dec = (f.get("classement") or {}).get("decision")
+        if dec is not None and not l:
+            ecarts.append(f"CF2 {code} : décision de classement sans analyse")
+        elif l and dec is not None and l.get("classement") != classement_attendu({0: dec})[0]:
+            ecarts.append(f"CF2 {code} : analyse.ligne.classement différent de classement.decision")
+        elif l and dec is None and "classement" in l:
+            ecarts.append(f"CF2 {code} : classement dans la ligne sans décision")
+    exp = statuts_depuis_fichiers(fichiers)
+    if list(statuts.items()) != list(exp.items()):
+        ecarts.append("CF2 le bloc statuts de classement_cerfa_statuts.json n'est pas l'export des fichiers (relancer classement_cerfa.py)")
     reg = {v["code"] for v in json.load(open(REGISTRE, encoding="utf-8"))["versions"]}
     if reg - set(fichiers):
         ecarts.append(f"CF3 codes du registre sans fichier : {len(reg - set(fichiers))} (ex. {sorted(reg - set(fichiers))[:3]})")
@@ -280,7 +296,9 @@ def main():
         f3 = copy.deepcopy(fichiers); del f3[un]
         cas("un fichier analysé retiré", f3)
         s4 = copy.deepcopy(statuts); s4[fichiers[un]["analyse"]["ligne"]["cerfa"]]["statut"] = "autre"
-        cas("classement des statuts changé sans migrer", s_mod=s4)
+        cas("export des statuts changé à la main", s_mod=s4)
+        f4 = copy.deepcopy(fichiers); f4[un]["classement"]["decision"]["statut"] = "autre"
+        cas("décision changée sans relancer classement_cerfa.py", f4)
         f5 = copy.deepcopy(fichiers); c5 = next(c for c, f in fichiers.items() if f["volumetrie"]["telechargements"]); f5[c5]["volumetrie"]["telechargements"] += 1
         cas("volumétrie changée", f5)
         f6 = copy.deepcopy(fichiers); f6[c5]["strate"]["valeur"] = "N"
