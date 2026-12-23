@@ -52,8 +52,8 @@ epingle = lambda x: bool(x.get("a_la_une")) and AUJOURDHUI <= x["a_la_une"]
 UNE = (sorted([x for x in PUB if epingle(x)], key=lambda x: x["a_la_une"]) + [x for x in PUB if not epingle(x)])[:3]   # épinglées : la première à expirer en tête
 
 # Charte FORM 2026 (lot 1, 23 décembre 2026) : palette, police (Arial), focus et bouton viennent de commun.css, liée avant ce
-# style ; aucun :root ici, pas de thème sombre (décision D1). Liens, rubriques et repères en --accent (vert FORM, décision
-# D2) ; --admin et --usager, réservés au point de vue dans les pages d'analyse, ne servent plus à décorer l'accueil. Pas
+# style ; aucun :root ici, pas de thème sombre (décision D1). Liens, filets des rubriques et repères en --accent (vert FORM,
+# décision D2 ; titres des rubriques en --ink) ; --admin et --usager, réservés au point de vue dans les pages d'analyse, ne servent plus à décorer l'accueil. Pas
 # d'ombre : le survol d'une carte se voit à sa bordure.
 STYLE = """
 *,*::before,*::after{box-sizing:border-box}
@@ -64,7 +64,7 @@ a{color:var(--accent)} a:focus-visible{border-radius:4px}
 .topnav{margin:0 0 1.2rem;font-size:.95rem}
 .brand{font-weight:700;letter-spacing:.02em;color:var(--muted);font-size:.95rem;margin:0}
 h1,h2,h3{font-weight:800;line-height:1.15;margin:0}
-h1{font-size:clamp(1.9rem,4.4vw,3rem);max-width:24ch;margin-top:.4rem}
+h1{font-size:clamp(1.9rem,4.4vw,3rem);max-width:28ch;margin-top:.4rem}
 .sub{font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:700;color:var(--accent);margin:.6rem 0 0}
 .lede{font-size:1.08rem;color:var(--muted);max-width:64ch;margin:.8rem 0 0}
 h2{font-size:1.4rem;margin-bottom:.9rem}
@@ -78,7 +78,7 @@ section{margin-top:2.4rem}
 a.pub:hover{border-color:var(--accent)}
 .pub .action,.liste .action{margin:.8rem 0 0;flex:none;color:var(--muted)} .pub .action .bouton{width:100%}
 .pub .q{font-size:.82rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
-.pub h3{font-size:1.22rem;margin:.35rem 0 .4rem}
+.pub h3{font-size:1.22rem;margin:.35rem 0 .4rem;text-wrap:balance}
 .pub p{margin:0;color:var(--muted);font-size:.96rem;flex:1}
 .pub time{font-size:.85rem;color:var(--muted);margin-top:.7rem}
 .tout{margin:.8rem 0 0;font-weight:700}
@@ -104,7 +104,7 @@ a.pub:hover{border-color:var(--accent)}
 @media (max-width:980px){.catalogue{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.catalogue{grid-template-columns:1fr}}
 .rub{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:1rem 1.05rem;scroll-margin-top:1rem}
-.rub h3{font-size:1.15rem;color:var(--c)}
+.rub h3{font-size:1.15rem;color:var(--ink)}
 .rub .st{margin:.1rem 0 .6rem;font-size:.88rem;color:var(--muted)}
 .rub li{margin:.5rem 0}
 .type{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px}
