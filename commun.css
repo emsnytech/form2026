@@ -29,6 +29,8 @@
   --bad-doux:#fef2f2; /* Fond des blocs de manque */
   --min:#0e7490; /* Minimum, seuil, repère de comparaison */
   --min-doux:#ecfeff; /* Fond des blocs de seuil */
+  /* Séries de données (graphiques) : valeurs propres, indépendantes des couleurs de sens */
+  --serie-cout:#b45309; /* Série « coût de la plateforme » : barres, légendes, pièce « 1 € investi » ; même valeur que --warn le 23 décembre 2026, sans en dépendre */
   /* Étiquettes d'actualité */
   --urgent:#8A3B12; /* Texte des étiquettes « Urgent » et « Crise » de l'assistant */
   --urgent-fond:#FDF0E7; /* Fond des étiquettes « Urgent » et « Crise » */
