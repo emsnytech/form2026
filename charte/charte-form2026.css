@@ -1,0 +1,74 @@
+/* FORM 2026 — palette et échelles, décidées le 13 décembre 2026.
+   Source : système de design FORM 2026. Ces valeurs font foi ; ne pas en écrire d'autres en dur dans une page.
+   Contrastes recalculés sur paper : tous les textes passent 4,5:1 (le plus serré, usager, à 4,8:1). */
+:root{
+  /* Identité */
+  --accent:#0B5D52; /* Vert FORM, couleur d'identité des quatorze pages : boutons, liens, focus */
+  --accent-fonce:#08463E; /* Survol des boutons principaux */
+  --focus:#0B5D52; /* Anneau de focus : 3 px plein, écart 2 px, partout */
+  /* Neutres */
+  --paper:#fbf9f5; /* Fond de page */
+  --surface:#ffffff; /* Fond des cartes, des champs et des blocs posés sur paper */
+  --ink:#1e2022; /* Texte courant et titres */
+  --muted:#5c6066; /* Texte secondaire : mentions, dates, sources, libellés d'aide */
+  --doux:#f1eee7; /* Fond des blocs discrets : étiquette neutre, bulle de la question posée */
+  --line:#e2dfd7; /* Filet entre les lignes d'une liste */
+  --line2:#d6d3cb; /* Contour des cartes et des badges */
+  /* Sens — ne jamais employer pour décorer */
+  --admin:#1d4ed8; /* Point de vue administration dans les pages d'analyse */
+  --admin-doux:#eff6ff; /* Fond des blocs « administration » */
+  --usager:#15803d; /* Point de vue usager dans les pages d'analyse */
+  --usager-doux:#f0fdf4; /* Fond des blocs « usager » */
+  --warn:#b45309; /* Alerte, point de vigilance */
+  --warn-doux:#fffbeb; /* Fond des blocs d'alerte */
+  --bad:#b91c1c; /* Manque, échec, valeur absente */
+  --bad-doux:#fef2f2; /* Fond des blocs de manque */
+  --min:#0e7490; /* Minimum, seuil, repère de comparaison */
+  --min-doux:#ecfeff; /* Fond des blocs de seuil */
+  /* Séries de données (graphiques) : valeurs propres, indépendantes des couleurs de sens */
+  --serie-cout:#b45309; /* Série « coût de la plateforme » : barres, légendes, pièce « 1 € investi » ; même valeur que --warn le 23 décembre 2026, sans en dépendre */
+  /* Étiquettes d'actualité */
+  --urgent:#8A3B12; /* Texte des étiquettes « Urgent » et « Crise » de l'assistant */
+  --urgent-fond:#FDF0E7; /* Fond des étiquettes « Urgent » et « Crise » */
+  --saison:#1F4D7A; /* Texte de l'étiquette « De saison » */
+  --saison-fond:#EAF1F8; /* Fond de l'étiquette « De saison » */
+  /* Assistant et carte de France */
+  --pastille-fond:#E6F0EE; /* Fond de la pastille de lieu, sous la question */
+  --carte-n1:#5E9E91; /* Carte de France, premier niveau de la gamme */
+  --carte-n2:#3F8A7B; /* Deuxième niveau */
+  --carte-n3:#1F6D5F; /* Troisième niveau */
+  --carte-n4:#0B4A41; /* Quatrième niveau, le plus foncé */
+  --carte-survol:#F2B84B; /* Département survolé ou ciblé au clavier, avec un contour noir */
+  --carte-vide:#5c6066; /* Contour des départements sans donnée, remplis de hachures */
+  /* Espacement */
+  --esp-1:8px; /* Ce qui appartient à un même objet : une aide sous son champ, deux rangées d'une même famille de commandes */
+  --esp-2:16px; /* Défini mais utilisé nulle part */
+  --esp-3:24px; /* Entre deux objets voisins : le champ et le bloc de commandes, deux blocs d'une réponse */
+  --esp-4:40px; /* Entre deux parties de la page : la zone de recherche et les sections de l'accueil */
+  /* Rayons */
+  --radius-xs:4px; /* Étiquettes */
+  --radius-sm:8px; /* Petits blocs et champs secondaires */
+  --radius-md:10px; /* Boutons, des deux familles */
+  --radius-lg:12px; /* Cartes */
+  --radius-pastille:999px; /* Badges et pastilles arrondies, comme « Démonstrateur FORM 2026 » */
+  /* Mesures */
+  --cible-tactile:44px; /* Hauteur minimale de tout élément cliquable */
+  --bouton-hauteur:56px; /* Hauteur du bouton principal « Chercher » ; 48 px pour un lien stylé en bouton */
+  --focus-anneau:3px; /* Épaisseur de l'anneau de focus, écart 2 px */
+  --largeur-page:1120px; /* Largeur maximale du contenu, marges de 24 px */
+  --largeur-lecture:29em; /* Largeur maximale d'un texte suivi, environ 65 signes par ligne */
+  /* Typographie : Arial d'abord, rien à charger, jamais de serif. Arial n'a que 400 et 700. */
+  --police:Arial, Helvetica, "Liberation Sans", sans-serif;
+}
+
+/* Styles de texte (px / interligne / graisse demandée) :
+   titre-page       44px    1.15   600
+   titre-section    20px    1.35   600
+   texte-reponse    18px    1.6    400
+   bouton           17px    1.2    600
+   corps            16px    1.55   400
+   courant          15px    1.45   400
+   secondaire       14px    1.4    400
+   petit            13px    1.35   400
+   etiquette        12px    1.2    600
+   Avec Arial, 500 s'affiche en 400 et 600 en 700. */

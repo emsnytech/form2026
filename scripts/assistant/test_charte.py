@@ -4,8 +4,8 @@ charte, aucun bouton redéfini, mêmes règles de bouton sur le site et dans la 
 
     python3 scripts/assistant/test_charte.py
 
-- CH1 commun.css porte la charte : son :root est celui du fichier de charte (comparé quand il est sur ce poste,
-  ~/Documents/cartographie/assistant/charte/charte-form2026.css ; absent en CI) ; la police (Arial d'abord, jamais de serif),
+- CH1 commun.css porte la charte : son :root est celui du fichier de charte, charte/charte-form2026.css, dans le dépôt depuis
+  le 23 décembre 2026 (comparé partout, CI comprise ; cas faux : une valeur changée dans la charte est vue) ; la police (Arial d'abord, jamais de serif),
   l'anneau de focus (3 px, écart 2 px), le bouton unique (.bouton, .secondaire, .grand à 56 px, couleur par --bouton-fond,
   --bouton-fond-survol, --bouton-contour) ; plus rien du thème sombre.
 - CH2 aucune couleur écrite en dur hors de la charte : dans commun.css, dans le <style> et les scripts propres à la page
@@ -36,7 +36,7 @@ import assembler_page as A  # noqa: E402
 
 RACINE = A.RACINE
 COMMUN = RACINE / "commun.css"
-CHARTE = Path.home() / "Documents" / "cartographie" / "assistant" / "charte" / "charte-form2026.css"
+CHARTE = RACINE / "charte" / "charte-form2026.css"
 GABARIT = Path.home() / "Documents" / "cartographie" / "assistant" / "page.html"
 COMMENT = RACINE / "trouver-sa-demarche-comment.html"
 LIEN = '<link rel="stylesheet" href="commun.css">'
@@ -197,12 +197,12 @@ def main():
 
     # CH1
     rc = racine_charte(commun)
-    if CHARTE.exists():
-        rf = racine_charte(CHARTE.read_text(encoding="utf-8"))
-        verifie(f"CH1a le :root de commun.css est celui de la charte ({len(rf)} variables, mêmes valeurs)", rc == rf,
-                str({k: (rf.get(k), rc.get(k)) for k in set(rf) | set(rc) if rf.get(k) != rc.get(k)})[:300])
-    else:
-        print("        CH1a fichier de charte absent (CI) : comparé sur le poste de l'éditeur")
+    charte = CHARTE.read_text(encoding="utf-8") if CHARTE.exists() else ""
+    rf = racine_charte(charte)
+    faux = racine_charte(charte.replace("--ink:#1e2022;", "--ink:#000000;", 1))
+    verifie(f"CH1a le :root de commun.css est celui de la charte, {CHARTE.relative_to(RACINE)} ({len(rf)} variables, mêmes valeurs) ;"
+            " cas faux (ink changé dans la charte) vu", bool(rf) and rc == rf and len(rf) >= 40 and faux != rc,
+            "fichier de charte absent" if not rf else str({k: (rf.get(k), rc.get(k)) for k in set(rf) | set(rc) if rf.get(k) != rc.get(k)})[:300])
     regle = lambda s: next((d for sel, d in regles(commun) if sel == s), "")
     def fondations(c):
         r = dict(regles(c))
