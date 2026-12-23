@@ -1,0 +1,266 @@
+{
+ "code": "13984",
+ "identite": {
+  "millesime_lu": null,
+  "millesime_lu_source": "bloc data-cerfa (analyse sans millésime)",
+  "millesimes_registre": [
+   "06"
+  ],
+  "titre": "Déclaration concernant les établissements préparant, traitant, transformant, manipulant ou entreprosant des denrées animales ou d'origine animale",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/13984/06",
+  "type": "static",
+  "hors_registre": false,
+  "ecart_millesime": "millésime analysé absent ; registre 06"
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "agricultureEtPeche"
+  ],
+  "familles": [
+   "agriculture"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "ministère de l'alimentation, de l'agriculture et de la pêche",
+   "service": "Direction Générale de l'Alimentation"
+  },
+  "ressources_dila": [
+   "R17520"
+  ],
+  "fiches_dila": [
+   "F22387",
+   "F32189",
+   "F33794",
+   "F33822",
+   "F36070",
+   "F38497",
+   "F39047",
+   "F39051",
+   "F39075",
+   "F39078"
+  ],
+  "demarches_dn": [],
+  "candidats_dn": {
+   "note": "Numéro cité explicitement par une démarche DN publiée (export du 22 décembre 2026) : candidat à vérifier à la main, pas un critère (décision du 23 décembre 2026)",
+   "demarches": [
+    11077
+   ]
+  }
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2020-07-10",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2019-08-10",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2020-07-10",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "A",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R35676",
+    "Téléservice"
+   ],
+   [
+    "R44572",
+    "Téléservice"
+   ],
+   [
+    "R44608",
+    "Téléservice"
+   ],
+   [
+    "R44609",
+    "Téléservice"
+   ],
+   [
+    "R44623",
+    "Téléservice"
+   ],
+   [
+    "R46367",
+    "Téléservice"
+   ],
+   [
+    "R52221",
+    "Téléservice"
+   ],
+   [
+    "R55115",
+    "Téléservice"
+   ],
+   [
+    "R60453",
+    "Téléservice"
+   ],
+   [
+    "R60887",
+    "Téléservice"
+   ],
+   [
+    "R60890",
+    "Téléservice"
+   ],
+   [
+    "R60897",
+    "Téléservice"
+   ],
+   [
+    "R60899",
+    "Téléservice"
+   ],
+   [
+    "R60977",
+    "Téléservice"
+   ],
+   [
+    "R61572",
+    "selNG"
+   ],
+   [
+    "R67149",
+    "Téléservice"
+   ],
+   [
+    "R73955",
+    "Téléservice"
+   ]
+  ],
+  "alt": [
+   [
+    "R44572",
+    "Téléservice"
+   ]
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 71194,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 81,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "ddpp",
+   "draf"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R17520"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 66,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "13984",
+   "titre": "Déclaration d'activité relevant de la remise directe de denrées alimentaires (restauration, préparation, vente)",
+   "administration": "DDPP / DDETSPP",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_13984.do",
+   "type_pdf": "interactif (AcroForm) avec libellés exploitables",
+   "n_pages": 4,
+   "methode_extraction": "extraction des champs AcroForm (pypdf) -- 177 champs, très majoritairement des cases à cocher de classification d'activité (restauration commerciale/collective, produits, points de vente)",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune liste de PJ structurée distincte extraite -- la déclaration porte sur la classification de l'activité elle-même, pas sur des justificatifs annexes.",
+   "champs": [
+    {
+     "libelle": "Nom de l'enseigne / Adresse de l'établissement",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Établissement, pas nécessairement le déposant lui-même (adresse d'activité distincte de l'adresse personnelle)."
+    },
+    {
+     "libelle": "Civilité / Nom / Prénom du responsable (qualité : qualité/site/commercial/juridique/personnel/comptable/salarié)",
+     "occurrences": 2,
+     "statut": "oui",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir.",
+     "commentaire": "Oui si ce responsable est le déposant authentifié."
+    },
+    {
+     "libelle": "Téléphones (fixe et portable) / Email (responsable)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Téléphone\"/\"Courriel\", non API-isables."
+    },
+    {
+     "libelle": "N° SIRET de l'atelier / du prestataire / de la cuisine centrale (le cas échéant)",
+     "occurrences": 3,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee",
+     "commentaire": null
+    },
+    {
+     "libelle": "Type d'activité, nature des produits, effectifs, capacités (nombreuses cases à cocher)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Classification de l'activité, propre à la démarche."
+    }
+   ],
+   "n_champs": 5,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 0,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 0,
+   "n_champs_non_concerne": 2,
+   "n_champs_restants_si_dn": 1,
+   "pct_reduction_si_dn": 67,
+   "n_champs_prerempli": 2,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 71194,
+   "n_pj_estime": 0,
+   "score": 5,
+   "niveau": "simple",
+   "for_individual": false,
+   "gain_admin_bas": 483404,
+   "gain_admin_central": 637820,
+   "gain_admin_haut": 761841,
+   "gain_usagers_demat": 1591137,
+   "gain_usagers_preremplissage_bas": 159130,
+   "gain_usagers_preremplissage_central": 159130,
+   "gain_usagers_preremplissage_haut": 265271,
+   "total_bas": 2233671,
+   "total_central": 2388087,
+   "total_haut": 2618249,
+   "classement": {
+    "statut": "retire",
+    "categorie": "en_ligne",
+    "motif": "Déjà en ligne : la déclaration se fait sur le portail du ministère de l'agriculture (téléservice « Déclaration de manipulation de denrées alimentaires d'origine animale », qui porte le numéro de ce Cerfa). Volume en ligne non publié.",
+    "equivalent": {
+     "id": "SP-R44572",
+     "titre": "Déclaration de manipulation de denrées alimentaires d'origine animale",
+     "url": "https://agriculture-portail.6tzen.fr/default/requests/Cerfa13984/"
+    }
+   }
+  }
+ }
+}

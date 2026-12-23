@@ -1,0 +1,186 @@
+{
+ "code": "16079",
+ "identite": {
+  "millesime_lu": "03",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "03"
+  ],
+  "titre": "Convention d'accueil d'un chercheur ou d'un enseignant étranger",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/16079/03",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "educationEnseignementSupRech"
+  ],
+  "familles": [
+   "education"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "ministère de l'enseignement supérieur et de la recherche",
+   "service": "Direction générale de l'enseignement supérieur"
+  },
+  "ressources_dila": [
+   "R58896"
+  ],
+  "fiches_dila": [],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2021-06-28",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2021-06-17",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2021-06-28",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "D",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 26982,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 161,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": true,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 62,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "16079*03",
+   "titre": "Convention d'accueil d'un chercheur ou d'un enseignant étranger",
+   "administration": "Préfecture (ministère de l'Intérieur) / organisme d'accueil agréé",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_16079.do",
+   "type_pdf": "non interactif (formulaire imprimé)",
+   "n_pages": 2,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Formulaire = convention elle-même à joindre au dossier de titre de séjour, sans liste de PJ distincte extraite du corps du document.",
+   "champs": [
+    {
+     "libelle": "Dénomination / Statut juridique / SIREN-SIRET de l'organisme d'accueil agréé",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nom / Prénom du responsable du projet de recherche",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Tiers désigné par l'organisme d'accueil."
+    },
+    {
+     "libelle": "Adresse de l'unité de recherche/enseignement d'accueil",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nom / Prénom (chercheur ou enseignant étranger)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir.",
+     "commentaire": "Oui si le chercheur est lui-même le déposant authentifié."
+    },
+    {
+     "libelle": "Date de naissance (chercheur)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Pays de naissance / Nationalité (chercheur)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "La nationalité ne fait pas partie du socle d'identité pivot référencé dans ce projet."
+    },
+    {
+     "libelle": "Adresse dans le pays de résidence / adresse du domicile prévu en France (chercheur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": "Pour la partie adresse française uniquement."
+    },
+    {
+     "libelle": "Établissement fréquenté / thème de recherche / durée de séjour / mobilité intra-européenne",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée propre à la démarche."
+    }
+   ],
+   "n_champs": 8,
+   "n_champs_oui": 4,
+   "n_champs_partiel": 1,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 2,
+   "n_champs_restants_si_dn": 1,
+   "pct_reduction_si_dn": 83,
+   "n_champs_prerempli": 5,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 26982,
+   "n_pj_estime": 0,
+   "score": 8,
+   "niveau": "simple",
+   "for_individual": false,
+   "gain_admin_bas": 183216,
+   "gain_admin_central": 241770,
+   "gain_admin_haut": 288692,
+   "gain_usagers_demat": 603060,
+   "gain_usagers_preremplissage_bas": 60294,
+   "gain_usagers_preremplissage_central": 60294,
+   "gain_usagers_preremplissage_haut": 100490,
+   "total_bas": 846570,
+   "total_central": 905124,
+   "total_haut": 992242,
+   "classement": {
+    "statut": "mention",
+    "categorie": "C",
+    "parent_au_classement": false,
+    "mention": "Convention d'accueil, conservée : établie en vue de l'admission au séjour, démarche absente du classement."
+   }
+  }
+ }
+}

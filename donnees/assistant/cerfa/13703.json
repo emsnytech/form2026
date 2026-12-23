@@ -1,0 +1,203 @@
+{
+ "code": "13703",
+ "identite": {
+  "millesime_lu": "12",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "12"
+  ],
+  "titre": "Déclaration préalable - Constructions et travaux non soumis à permis de construire portant sur une maison individuelle et/ou ses annexes",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/13703/12",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'écologie, de l'énergie, du développement durable et de l'aménagement du territoire",
+   "service": "Délégation interministérielle à l'aménagement et à la compétitivité des territoires - Service chargé de la conception du formulaire"
+  },
+  "ressources_dila": [],
+  "fiches_dila": [],
+  "demarches_dn": [
+   10069
+  ]
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2023-12-19",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2023-06-30",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2023-12-19",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "aucune ressource DILA",
+  "regle": "aucune ressource de l'export DILA ne porte ce numéro (NumeroCerfa)",
+  "decidee_par": "export DILA",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  }
+ },
+ "volumetrie": {
+  "telechargements": 27816,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 157,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": true,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": true,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 18,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "13703*12",
+   "titre": "Déclaration préalable à la réalisation de constructions et travaux non soumis à permis de construire portant sur une maison individuelle et/ou ses annexes (DPMI)",
+   "administration": "Mairie (ministère en charge de l'urbanisme)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_13703.do",
+   "type_pdf": "interactif (AcroForm) mais tooltips = codes internes -- extraction par texte intégral",
+   "n_pages": 15,
+   "methode_extraction": "extraction texte intégral (pypdf) -- tooltips AcroForm inexploitables (repères de cellule)",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [
+    10069
+   ],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Bordereau de dépôt détaillé (DP1 à DP25) selon la nature du projet -- seule la pièce DP1 (plan de situation) est obligatoire dans tous les cas, les autres (plans de masse/coupe/façades, photographies, notices) dépendent des caractéristiques du projet et de sa localisation (site patrimonial, monument historique, parc national...). Ce CERFA est aussi dématérialisé sur démarche numérique (démarche 10069, \"Déclaration préalable de travaux Maison individuelle\", Mairie de Saint-Tropez) : 52 champs, 9 PJ, 3 champs API-isables.",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom (déclarant particulier)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date et lieu de naissance (déclarant particulier)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Dénomination / Raison sociale / N° SIRET / Type de société (déclarant personne morale)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nom / Prénom (représentant de la personne morale)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "Le représentant agissant est généralement le déposant lui-même (ProConnect)."
+    },
+    {
+     "libelle": "Adresse du déclarant (numéro, voie, lieu-dit, localité, code postal)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Téléphone / Adresse électronique (déclarant)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Téléphone\"/\"Courriel\", non API-isables."
+    },
+    {
+     "libelle": "Identité et coordonnées d'une autre personne destinataire des réponses (si différente du déclarant)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Rubrique explicitement réservée à un tiers, exclue par construction du socle FranceConnect du déclarant."
+    },
+    {
+     "libelle": "Adresse du (des) terrain(s)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": "Adresse du terrain concerné par le projet, pas nécessairement celle du déclarant."
+    },
+    {
+     "libelle": "Références cadastrales (préfixe, section, numéro, superficie de la parcelle)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Aucune API confirmée dans le référentiel actuel pour les références cadastrales (piste Cadastre/IGN non validée)."
+    },
+    {
+     "libelle": "Nature du projet, surfaces de plancher, informations pour législation connexe (cases à cocher techniques)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Description technique du projet, propre à cette déclaration."
+    },
+    {
+     "libelle": "Engagement du déclarant et signature",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 11,
+   "n_champs_oui": 5,
+   "n_champs_partiel": 1,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 3,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 75,
+   "n_champs_prerempli": 6,
+   "n_pj": 0,
+   "referentiels": [
+    "Démarche numérique"
+   ],
+   "volumetrie_dila": 27816,
+   "n_pj_estime": 1,
+   "score": 14,
+   "niveau": "modere",
+   "for_individual": true,
+   "gain_admin_bas": 188871,
+   "gain_admin_central": 249231,
+   "gain_admin_haut": 297631,
+   "gain_usagers_demat": 101250,
+   "gain_usagers_preremplissage_bas": 6750,
+   "gain_usagers_preremplissage_central": 16875,
+   "gain_usagers_preremplissage_haut": 67500,
+   "total_bas": 296871,
+   "total_central": 367356,
+   "total_haut": 466381
+  }
+ }
+}

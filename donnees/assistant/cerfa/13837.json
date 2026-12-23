@@ -1,0 +1,192 @@
+{
+ "code": "13837",
+ "identite": {
+  "millesime_lu": "03",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "03"
+  ],
+  "titre": "Déclaration d'ouvrage 1/2 Prélèvements, puits et forages à usage domestique",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/13837/03",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'écologie, de l'énergie, du développement durable et de l'aménagement du territoire",
+   "service": "protection et valorisation des espèces et de leurs milieux"
+  },
+  "ressources_dila": [
+   "R20077"
+  ],
+  "fiches_dila": [
+   "F172",
+   "F31473"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2024-01-19",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2024-01-26",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2024-01-19",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R23496",
+    "selNG"
+   ],
+   [
+    "R44607",
+    "Téléservice"
+   ],
+   [
+    "R52221",
+    "Téléservice"
+   ],
+   [
+    "R66079",
+    "Téléservice"
+   ],
+   [
+    "R66455",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 45467,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 110,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "mairie"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R20077"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 65,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "13837*03",
+   "titre": "Déclaration d'ouvrage -- prélèvements, puits et forages à usage domestique",
+   "administration": "Mairie",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_13837.do",
+   "type_pdf": "interactif (AcroForm, cases à cocher uniquement) -- extraction par texte intégral pour les libellés",
+   "n_pages": 2,
+   "methode_extraction": "extraction texte intégral (pypdf) -- les 21 champs AcroForm sont uniquement des cases à cocher, sans zone de texte structurée",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Plan de localisation à l'échelle 1/25000 ou extrait cadastral, et coordonnées GPS de l'ouvrage à joindre -- non structurés en cases PJ individuelles.",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom / Raison sociale / Adresse / Téléphone / Email (propriétaire)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir. Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": "FranceConnect pour l'identité si personne physique déposante, adresse API-isable ; téléphone/email non référencés."
+    },
+    {
+     "libelle": "Nom / Prénom / Raison sociale / Adresse / Téléphone / Email (déclarant, si différent du propriétaire)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Tiers si distinct du propriétaire déposant."
+    },
+    {
+     "libelle": "Nom / Prénom / Raison sociale / Adresse (maître d'ouvrage)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Tiers, distinct du propriétaire par défaut."
+    },
+    {
+     "libelle": "Nom / Prénom / Raison sociale / Adresse (entreprise réalisant les travaux)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Tiers (entreprise de forage)."
+    },
+    {
+     "libelle": "Localisation, type et caractéristiques techniques de l'ouvrage (profondeur, débit, usages)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée technique propre à la démarche."
+    }
+   ],
+   "n_champs": 5,
+   "n_champs_oui": 0,
+   "n_champs_partiel": 1,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 0,
+   "n_champs_non_concerne": 4,
+   "n_champs_restants_si_dn": 0,
+   "pct_reduction_si_dn": 100,
+   "n_champs_prerempli": 1,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 45467,
+   "n_pj_estime": 1,
+   "score": 8,
+   "niveau": "simple",
+   "for_individual": true,
+   "gain_admin_bas": 308753,
+   "gain_admin_central": 407414,
+   "gain_admin_haut": 486472,
+   "gain_usagers_demat": 165519,
+   "gain_usagers_preremplissage_bas": 11062,
+   "gain_usagers_preremplissage_central": 11062,
+   "gain_usagers_preremplissage_haut": 27573,
+   "total_bas": 485334,
+   "total_central": 583995,
+   "total_haut": 679564,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_fiche",
+    "mention": "La fiche service-public cite une voie en ligne ; même objet non établi."
+   }
+  }
+ }
+}

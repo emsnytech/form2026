@@ -1,0 +1,96 @@
+{
+ "code": "14919",
+ "identite": {
+  "millesime_lu": "05",
+  "millesime_lu_source": "registre (version racine)",
+  "millesimes_registre": [
+   "05"
+  ],
+  "titre": "Requête au juge des tutelles - Nouvel examen d'une mesure de protection judiciaire d'un majeur",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/14919/05",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "justice"
+  ],
+  "familles": [
+   "justice"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de la Justice"
+  },
+  "ressources_dila": [
+   "R31793"
+  ],
+  "fiches_dila": [
+   "F2075",
+   "F2094",
+   "F2120",
+   "F33367"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2019-12-31",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2019-12-31",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2019-12-31",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B (journal)",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "journal : un équivalent en ligne existe (verdict « erreur »)",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "E2",
+    "date": "2026-12-23",
+    "verdict": "erreur",
+    "service_trouve": "justice.fr (Mon espace Justice) : requête numérique au juge des tutelles en cours de mesure de protection d'un majeur",
+    "url": "https://www.justice.fr/notice/idtdb366-requ%C3%AAte-juge-tutelles-cours-mesure-protection-majeur-prot%C3%A9g%C3%A9",
+    "note": "service ouvert le 4 janvier 2021, au catalogue le 4 décembre 2026 ; mineurs exclus",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 17789,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 199,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [
+   "5"
+  ],
+  "ressources": [
+   "R31793"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "non analysée"
+}

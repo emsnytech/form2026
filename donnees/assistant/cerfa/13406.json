@@ -1,0 +1,332 @@
+{
+ "code": "13406",
+ "identite": {
+  "millesime_lu": "17",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "17"
+  ],
+  "titre": "Demande de permis de construire pour une maison individuelle et/ou ses annexes comprenant ou non des démolitions",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/13406/17",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère du logement et de la ville",
+   "service": "DGALN/DHUP/UP5"
+  },
+  "ressources_dila": [
+   "R11637"
+  ],
+  "fiches_dila": [
+   "F17669",
+   "F1986",
+   "F24611",
+   "F24612",
+   "F31404",
+   "F31471",
+   "F31473",
+   "F31475",
+   "F32190",
+   "F33368",
+   "F35349",
+   "F36762",
+   "F36766",
+   "F36768",
+   "F36773",
+   "F36774",
+   "F36777",
+   "F36798",
+   "F36909",
+   "F36956",
+   "F36961",
+   "F37923",
+   "F37925",
+   "F37976",
+   "F620",
+   "F662",
+   "F76"
+  ],
+  "demarches_dn": [
+   3482,
+   5949
+  ]
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2026-06-24",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2026-07-01",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2026-07-01",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "A",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R23496",
+    "selNG"
+   ],
+   [
+    "R3120",
+    "selNG"
+   ],
+   [
+    "R32335",
+    "Téléservice"
+   ],
+   [
+    "R32770",
+    "Téléservice"
+   ],
+   [
+    "R42920",
+    "Téléservice"
+   ],
+   [
+    "R44607",
+    "Téléservice"
+   ],
+   [
+    "R46960",
+    "Téléservice"
+   ],
+   [
+    "R50694",
+    "selNG"
+   ],
+   [
+    "R52221",
+    "Téléservice"
+   ],
+   [
+    "R57779",
+    "Téléservice"
+   ],
+   [
+    "R64376",
+    "Téléservice"
+   ],
+   [
+    "R66079",
+    "Téléservice"
+   ],
+   [
+    "R66455",
+    "Téléservice"
+   ]
+  ],
+  "alt": [
+   [
+    "R52221",
+    "Téléservice"
+   ]
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 0,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": null,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "mairie",
+   "prefecture",
+   "ta"
+  ],
+  "nb_etapes": [
+   "7"
+  ],
+  "ressources": [
+   "R11637"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 24,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "13406*17",
+   "titre": "Demande de permis de construire pour une maison individuelle et/ou ses annexes (PCMI)",
+   "administration": "Mairie (ministère en charge de l'urbanisme)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_13406.do",
+   "type_pdf": "interactif (AcroForm) mais tooltips = codes internes -- extraction par texte intégral",
+   "n_pages": 20,
+   "methode_extraction": "extraction texte intégral (pypdf) -- tooltips AcroForm inexploitables (repères de cellule)",
+   "dila_fiche_ids": [
+    "R11637"
+   ],
+   "demarche_numerique_ids": [
+    3482,
+    5949
+   ],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Bordereau de pièces jointes détaillé (plan de situation, plan de masse, plan de coupe, notice décrivant le terrain et le projet, plans des façades/toitures, documents graphiques d'insertion, photographies proche/lointaine...) selon la nature du projet -- seules certaines pièces sont obligatoires dans tous les cas, les autres dépendent des caractéristiques du projet. Ce CERFA est aussi dématérialisé sur démarche numérique par au moins une collectivité (démarche 3482, \"Permis de construire\") : 12 champs, 9 PJ, 0 champ API-isable -- déploiement local isolé, pas de version nationale identifiée, et aucune donnée API-isable détectée malgré la dématérialisation. Un second déploiement local existe (démarche 5949, \"Demande de Permis de Construire pour une maison individuelle...\", Communauté de communes du Diois, 133 champs, 44 PJ, 7 champs API-isables, 2 dossiers), avec un écart frappant face à la démarche 3482 (12 champs, 9 PJ, 0 API) : plus de 10 fois plus de champs et près de 5 fois plus de PJ pour numériser le même CERFA, selon l'administration qui l'a redéployée. (Rapprochement confirmé directement par le contenu : la démarche 3482 cite explicitement \"cerfa n°13406*06\" en pièce jointe, et la démarche 5949 utilise les codes d'annexes \"PCMI1\" à \"PCMI26\" propres à ce CERFA.) À noter : une autre famille de démarches (3594/3691/3755/3877, ~85 champs et 72-74 PJ chacune) redéploie en réalité le CERFA 13409 -- permis de construire hors maison individuelle, non encore analysé dans ce corpus -- en simple dépôt du PDF papier rempli à la main comme pièce jointe, sans aucune re-saisie structurée des données du formulaire : un autre mode de \"dématérialisation\" à documenter séparément.",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom (demandeur particulier)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date et lieu de naissance (demandeur particulier)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Dénomination / Raison sociale / N° SIRET (demandeur personne morale)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nom / Prénom (représentant de la personne morale)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "Le représentant agissant est généralement le déposant lui-même (ProConnect)."
+    },
+    {
+     "libelle": "Adresse du demandeur (coordonnées)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Téléphone / Adresse électronique (demandeur)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Téléphone\"/\"Courriel\", non API-isables."
+    },
+    {
+     "libelle": "Adresse du (des) terrain(s)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": "Adresse du terrain concerné par le projet, pas nécessairement celle du demandeur."
+    },
+    {
+     "libelle": "Références cadastrales (préfixe, section, numéro, superficie de la parcelle)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Aucune API confirmée dans le référentiel actuel pour les références cadastrales."
+    },
+    {
+     "libelle": "Situation juridique du terrain (propriétaire, mandataire, indivision...)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Déclaration propre au projet."
+    },
+    {
+     "libelle": "Architecte (nom / dénomination / SIRET / coordonnées)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité d'un tiers professionnel intervenant sur le projet, pas le demandeur."
+    },
+    {
+     "libelle": "Caractéristiques techniques du projet (emprise au sol, destination, tableau des surfaces)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Données techniques du projet, hors périmètre du référentiel de données personnelles."
+    },
+    {
+     "libelle": "Redevable de la participation pour voirie et réseaux (si différent du demandeur)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Rubrique conditionnelle, propre à la démarche."
+    },
+    {
+     "libelle": "Informations pour l'application d'une législation connexe (cases à cocher)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Choix propres à la démarche."
+    },
+    {
+     "libelle": "Engagement du (des) demandeur(s) et signature",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 14,
+   "n_champs_oui": 5,
+   "n_champs_partiel": 1,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 6,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 75,
+   "n_champs_prerempli": 6,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA",
+    "Démarche numérique"
+   ],
+   "volumetrie_dila": null,
+   "n_pj_estime": 1,
+   "score": 17,
+   "niveau": "complexe",
+   "for_individual": true,
+   "gain_admin_bas": null,
+   "gain_admin_central": null,
+   "gain_admin_haut": null,
+   "gain_usagers_demat": null,
+   "gain_usagers_preremplissage_bas": null,
+   "gain_usagers_preremplissage_central": null,
+   "gain_usagers_preremplissage_haut": null,
+   "total_bas": null,
+   "total_central": null,
+   "total_haut": null,
+   "classement": {
+    "statut": "non_chiffre",
+    "categorie": "volume",
+    "mention": "Aucun téléchargement compté dans le fichier DILA : non chiffré. Cela ne dit rien de son usage réel, le formulaire pouvant circuler par d'autres canaux."
+   }
+  }
+ }
+}

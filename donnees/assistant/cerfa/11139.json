@@ -1,0 +1,224 @@
+{
+ "code": "11139",
+ "identite": {
+  "millesime_lu": "03",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "03"
+  ],
+  "titre": "Cure thermale - Questionnaire de prise en charge (accompagné d'une déclaration de ressource)",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/11139/03",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "santeSolidarites"
+  ],
+  "familles": [
+   "travail_sante"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "service": "Direction de la sécurité sociale"
+  },
+  "ressources_dila": [
+   "R1482"
+  ],
+  "fiches_dila": [
+   "F751"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2011-05-25",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2011-05-25",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2011-05-25",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "E",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C2",
+    "date": "2026-12-23",
+    "verdict": "aucun",
+    "service_trouve": "",
+    "url": "https://forum-assures.ameli.fr/questions/1873565-obtenir-prise-charge-cure-thermale-ligne",
+    "note": "réponse d'un expert ameli : pas de démarche en ligne",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 68712,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 82,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 42,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "11139*03",
+   "titre": "Cure thermale -- Questionnaire de prise en charge (accompagné d'une déclaration de ressources)",
+   "administration": "Organisme d'assurance maladie (CPAM / Ameli)",
+   "date_maj": "non datée sur le document (référence S3185c / notice 50270#03)",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_11139.do",
+   "type_pdf": "interactif (AcroForm) mais tooltips inexploitables ou absents -- extraction par texte intégral",
+   "n_pages": 3,
+   "methode_extraction": "extraction texte intégral (pypdf) -- 68 champs AcroForm présents, tooltips génériques (NOM, DATE, ORIENT1...) insuffisants seuls",
+   "dila_fiche_ids": [
+    "R1482"
+   ],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Pièces à joindre pour la déclaration de ressources (facultative si les ressources dépassent déjà les plafonds publiés par l'Assurance Maladie) : derniers avis d'imposition de tous les membres du foyer, décompte annuel des prestations sociales versées par la CAF -- non structurées en cases PJ individuelles.",
+   "champs": [
+    {
+     "libelle": "Nom, prénom (assuré, suivi du nom d'usage s'il y a lieu)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "N° d'immatriculation (NIR)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Numéro de sécurité sociale -- pas de donnée référencée correspondante."
+    },
+    {
+     "libelle": "Date de naissance",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Adresse / code postal / commune",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Bénéficiaire de la cure (si différent de l'assuré)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité d'un tiers dans ce cas de figure."
+    },
+    {
+     "libelle": "Orientations thérapeutiques / affection justifiant la cure",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Contenu médical propre à la demande, renseigné par le médecin."
+    },
+    {
+     "libelle": "Établissement thermal / année de réalisation de la cure",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée propre à la demande."
+    },
+    {
+     "libelle": "Mentions spéciales (hospitalisation, MECS, ALD, AT/MP, pension de guerre)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Contexte médical/administratif propre à la demande."
+    },
+    {
+     "libelle": "Identité des personnes vivant au foyer (nom, prénom, lien de parenté, date de naissance)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité de tiers (composition du foyer), recueillie pour l'étude des ressources, pas pour le déposant lui-même."
+    },
+    {
+     "libelle": "Ressources annuelles du foyer (avis d'imposition, prestations CAF)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "CNAF/MSA -- correspond à la donnée référentiel \"Ressources / Revenu de substitution (DRM)\", statut partiel dans le bouquet API Particulier.",
+     "commentaire": null
+    },
+    {
+     "libelle": "N° d'allocataire CAF (facultatif)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Identifiant CAF -- pas de donnée référencée correspondante dans ce projet."
+    },
+    {
+     "libelle": "Signature du médecin / cachet",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Acte médical du prescripteur, hors périmètre données/PJ du déposant."
+    }
+   ],
+   "n_champs": 12,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 2,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 2,
+   "n_champs_non_concerne": 6,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 67,
+   "n_champs_prerempli": 4,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA"
+   ],
+   "volumetrie_dila": 68712,
+   "n_pj_estime": 2,
+   "score": 18,
+   "niveau": "complexe",
+   "for_individual": true,
+   "gain_admin_bas": 466554,
+   "gain_admin_central": 615660,
+   "gain_admin_haut": 735218,
+   "gain_usagers_demat": 250112,
+   "gain_usagers_preremplissage_bas": 16674,
+   "gain_usagers_preremplissage_central": 166741,
+   "gain_usagers_preremplissage_haut": 166741,
+   "total_bas": 733340,
+   "total_central": 1032513,
+   "total_haut": 1152071
+  }
+ }
+}

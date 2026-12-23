@@ -1,0 +1,249 @@
+{
+ "code": "14023",
+ "identite": {
+  "millesime_lu": "01",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "01"
+  ],
+  "titre": "Demande de permission ou d'autorisation de voirie, de permis de stationnement, ou d'autorisation d'entreprendre des travaux",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/14023/01",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'écologie, de l'énergie, du développement durable et de l'aménagement du territoire",
+   "service": "Agence de l'Eau Artois Picardie pour les Agences de l'Eau"
+  },
+  "ressources_dila": [
+   "R17000"
+  ],
+  "fiches_dila": [
+   "F10003",
+   "F23509",
+   "F31201",
+   "F32169",
+   "F32276",
+   "F36831",
+   "F37924"
+  ],
+  "demarches_dn": [
+   5237,
+   20254,
+   19650,
+   18102,
+   18135
+  ]
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2010-02-05",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2010-04-02",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2010-02-05",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R43739",
+    "Téléservice"
+   ],
+   [
+    "R44572",
+    "Téléservice"
+   ],
+   [
+    "R52221",
+    "Téléservice"
+   ],
+   [
+    "R60432",
+    "Téléservice"
+   ],
+   [
+    "R60433",
+    "Téléservice"
+   ],
+   [
+    "R60437",
+    "Téléservice"
+   ],
+   [
+    "R60912",
+    "Téléservice"
+   ],
+   [
+    "R61572",
+    "selNG"
+   ],
+   [
+    "R66455",
+    "Téléservice"
+   ],
+   [
+    "R67149",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 202247,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 40,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "cg",
+   "did_routes",
+   "epci",
+   "mairie",
+   "ta"
+  ],
+  "nb_etapes": [
+   "5"
+  ],
+  "ressources": [
+   "R17000"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 26,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "14023*01",
+   "titre": "Demande de permission ou d'autorisation de voirie, de permis de stationnement, ou d'autorisation d'entreprendre des travaux",
+   "administration": "Gestionnaire des réseaux routiers (ministère chargé des transports)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_14023.do",
+   "type_pdf": "non interactif (formulaire imprimé)",
+   "n_pages": 2,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm",
+   "dila_fiche_ids": [
+    "R17000"
+   ],
+   "demarche_numerique_ids": [
+    5237,
+    20254,
+    19650,
+    18102,
+    18135
+   ],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Plan de situation, plan de localisation précis, photos systématiquement ; pièces complémentaires selon la nature des travaux (coupes, plans d'ouvrages, cahiers de coupes de tranchées, plan d'implantation station-service) -- listées dans un tableau à cocher, pas comme champs de données du formulaire lui-même. Ce CERFA est aussi dématérialisé sur démarche numérique par au moins 6 déploiements : la démarche 5237 (\"Demande d'autorisation de voirie ou de commencement de travaux\", Mairie de Megève, 444 dossiers, 77 champs/5 PJ/2 API-isables) et au moins 8 démarches quasi identiques d'un service francilien mutualisé (Service de la sécurité des transports, déclinées par département 92/93/94 et par type de travaux -- déménagement, échafaudage...), dont les 4 plus utilisées : 20254 (109 dossiers, 33 champs/2 PJ/1 API), 19650 (70 dossiers, 34/2/1), 18102 (65 dossiers, 33/2/1) et 18135 (57 dossiers, 55/2/2) -- la même fragmentation par redéploiements quasi identiques déjà observée sur le CERFA 12156 (Côtes-d'Armor).",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom (demandeur particulier) ou Dénomination / Représenté par (demandeur personne morale)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Adresse (demandeur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Téléphone / Courriel (demandeur)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Téléphone\"/\"Courriel\", non API-isables."
+    },
+    {
+     "libelle": "Nom / Prénom / Adresse / Téléphone / Courriel (bénéficiaire, si différent du demandeur)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir, comme pour les autres mentions de tiers déjà exclues du référentiel Nom/Prénom.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Localisation du site et référence cadastrale (voie, point de repère, adresse du site, parcelle)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Localisation du projet, pas une donnée d'identité du demandeur."
+    },
+    {
+     "libelle": "Nature et caractéristiques techniques des travaux (clôtures, dépôt, saillie, aménagement d'accès, ouvrages divers)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Description technique du projet, propre à cette demande."
+    },
+    {
+     "libelle": "Attestation d'exactitude et signature",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 7,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 1,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 0,
+   "n_champs_non_concerne": 3,
+   "n_champs_restants_si_dn": 1,
+   "pct_reduction_si_dn": 75,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA",
+    "Démarche numérique"
+   ],
+   "volumetrie_dila": 202247,
+   "n_pj_estime": 3,
+   "score": 16,
+   "niveau": "complexe",
+   "for_individual": false,
+   "gain_admin_bas": 1373257,
+   "gain_admin_central": 1812133,
+   "gain_admin_haut": 2164043,
+   "gain_usagers_demat": 4520220,
+   "gain_usagers_preremplissage_bas": 452022,
+   "gain_usagers_preremplissage_central": 4520220,
+   "gain_usagers_preremplissage_haut": 4520220,
+   "total_bas": 6345499,
+   "total_central": 10852573,
+   "total_haut": 11204483
+  }
+ }
+}

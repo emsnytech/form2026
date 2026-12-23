@@ -1,0 +1,225 @@
+{
+ "code": "15561",
+ "identite": {
+  "millesime_lu": "03",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "03"
+  ],
+  "titre": "Formulaire en vue de souscrire une déclaration de nationalité à raison de la qualité d'ascendant de Français",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/15561/03",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "interieur"
+  ],
+  "familles": [
+   "interieur"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'intérieur",
+   "service": "Sous-direction de l'accès à la nationalité française"
+  },
+  "ressources_dila": [
+   "R44563"
+  ],
+  "fiches_dila": [
+   "F33430"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2020-07-06",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2019-02-18",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2020-07-06",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "E",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C2",
+    "date": "2026-12-23",
+    "verdict": "aucun",
+    "service_trouve": "",
+    "url": "https://www.immigration.interieur.gouv.fr/devenir-francais/procedures-dacces-a-nationalite-francaise",
+    "note": "idem 15277",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 51898,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 95,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 45,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "15561*03",
+   "titre": "Déclaration de nationalité française au titre de la résidence en France et de la qualité d'ascendant de Français",
+   "administration": "Sous-direction de l'accès à la nationalité française (ministère de l'Intérieur)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_15561.do",
+   "type_pdf": "non interactif (formulaire imprimé, à remplir en lettres capitales)",
+   "n_pages": 4,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm ; mise en page en colonnes rendant l'extraction du 2e bloc d'identité (page 1) ambiguë",
+   "dila_fiche_ids": [
+    "R44563"
+   ],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune liste de pièces justificatives structurée dans le corps du formulaire extrait -- les pièces à produire (actes d'état civil de l'ascendant français et de la chaîne de filiation, justificatifs de résidence en France...) sont vraisemblablement détaillées dans une notice séparée non jointe à ce PDF. Proche cousin du CERFA 15277 (déclaration de nationalité française par mariage, déjà analysé) : même administration, même logique déclarative, base de rattachement différente (ascendance plutôt que mariage).",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom(s) / Lieu de naissance / Sexe (demandeur, descendant français)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date de naissance (demandeur)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Nom / Prénom(s) / Date-lieu de naissance (2e bloc d'identité, page 1)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Bloc d'identité mal distingué par l'extraction texte (mise en page en colonnes) -- correspond vraisemblablement à l'ascendant français ou à un doublon de vérification, tiers historique dans tous les cas, non le déposant."
+    },
+    {
+     "libelle": "Filiation -- nom/prénom du père et de la mère (deux générations), dates et lieux de naissance",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Chaîne généalogique de tiers (parents/grands-parents) destinée à prouver la filiation avec l'ascendant français, pas une donnée du déposant lui-même."
+    },
+    {
+     "libelle": "Adresse du demandeur",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Téléphone / Courriel (demandeur)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Téléphone\"/\"Courriel\", non API-isables."
+    },
+    {
+     "libelle": "Date d'entrée en France",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée déclarative propre à la démarche."
+    },
+    {
+     "libelle": "Situation familiale actuelle (célibataire, marié, pacsé, divorcé, veuf, dates)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée déclarative propre à la démarche."
+    },
+    {
+     "libelle": "État civil du conjoint (nom, prénom, date-lieu de naissance, nationalité, adresse)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité d'un tiers (le conjoint), pas le déposant."
+    },
+    {
+     "libelle": "Unions antérieures -- conjoint/partenaire, dates de mariage/PACS/divorce/dissolution/décès (jusqu'à 3)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité et historique de tiers (ex-conjoints/partenaires)."
+    },
+    {
+     "libelle": "Enfants mineurs -- nom, prénoms, date-lieu de naissance, filiation, nationalité, adresse (jusqu'à 10)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité de tiers (les enfants), objet potentiel d'un effet collectif de la naturalisation mais non déposants."
+    },
+    {
+     "libelle": "Signature du demandeur",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 12,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 1,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 7,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 60,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA"
+   ],
+   "volumetrie_dila": 51898,
+   "n_pj_estime": 3,
+   "score": 21,
+   "niveau": "complexe",
+   "for_individual": true,
+   "gain_admin_bas": 352387,
+   "gain_admin_central": 465006,
+   "gain_admin_haut": 555309,
+   "gain_usagers_demat": 188909,
+   "gain_usagers_preremplissage_bas": 12594,
+   "gain_usagers_preremplissage_central": 125939,
+   "gain_usagers_preremplissage_haut": 125939,
+   "total_bas": 553890,
+   "total_central": 779854,
+   "total_haut": 870157
+  }
+ }
+}

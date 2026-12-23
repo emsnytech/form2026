@@ -1,0 +1,235 @@
+{
+ "code": "10103",
+ "identite": {
+  "millesime_lu": "14",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "14"
+  ],
+  "titre": "Contrat d'apprentissage",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/10103/14",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "travailEmploiFormationPro"
+  ],
+  "familles": [
+   "travail_sante"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère du travail, de la santé, des solidarités et des familles",
+   "service": "DGEFP - SD PFC - MAAQ"
+  },
+  "ressources_dila": [
+   "R1319"
+  ],
+  "fiches_dila": [
+   "F1649",
+   "F219",
+   "F2918",
+   "F31704"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2025-07-01",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2025-07-01",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2025-07-01",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R1165",
+    "selNG"
+   ],
+   [
+    "R18438",
+    "selNG"
+   ],
+   [
+    "R59533",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 351945,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 20,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [
+   "5"
+  ],
+  "ressources": [
+   "R1319"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 4,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "10103*14",
+   "titre": "Contrat d'apprentissage",
+   "administration": "Opérateur de compétences (dépôt du contrat)",
+   "date_maj": "non datée (notice associée N°51649#09)",
+   "url": "https://www.formulaires.service-public.gouv.fr/gf/cerfa_10103.do",
+   "type_pdf": "interactif (AcroForm) mais tooltips absents -- extraction par texte intégral",
+   "n_pages": 2,
+   "methode_extraction": "extraction texte intégral (pypdf) -- aucun tooltip AcroForm exploitable sur ce PDF",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune PJ nommément listée -- le document est lui-même le contrat à déposer, accompagné de pièces mentionnées dans la notice mais non détaillées dans le formulaire.",
+   "champs": [
+    {
+     "libelle": "Nom et prénom ou dénomination (employeur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": "Si personne morale ; \"partiel\" implicite si employeur particulier."
+    },
+    {
+     "libelle": "N° SIRET de l'établissement d'exécution du contrat",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee",
+     "commentaire": null
+    },
+    {
+     "libelle": "Adresse de l'établissement d'exécution du contrat",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Téléphone / Courriel (employeur)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Téléphone\"/\"Courriel\", non API-isables."
+    },
+    {
+     "libelle": "Nom de naissance / Nom d'usage / Prénom / Date-lieu de naissance / Sexe / Nationalité (apprenti·e)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir, comme pour les autres mentions de tiers déjà exclues du référentiel Nom/Prénom.",
+     "commentaire": "Oui si l'apprenti·e est lui/elle-même le signataire authentifié -- contrat multi-parties (employeur/apprenti/CFA), pas un unique déposant identifiable."
+    },
+    {
+     "libelle": "NIR de l'apprenti·e",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Numéro de sécurité sociale -- pas de donnée référencée correspondante (voir aussi \"Régime de sécurité sociale\", non API-isable)."
+    },
+    {
+     "libelle": "Adresse / Téléphone / Courriel (apprenti·e)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Adresse potentiellement API-isable via BAN si champ natif, mais non vérifiable en extraction texte ; téléphone/courriel non API-isables."
+    },
+    {
+     "libelle": "Représentant légal : nom de naissance, prénom, adresse, courriel (si apprenti mineur)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité d'un tiers (représentant légal), pas le déposant."
+    },
+    {
+     "libelle": "Maître d'apprentissage n°1 / n°2 : nom de naissance, prénom, date de naissance, courriel",
+     "occurrences": 2,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité de tiers (personnel encadrant), pas le déposant."
+    },
+    {
+     "libelle": "Dénomination / N° SIRET / adresse du CFA responsable",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": "Établissement de formation, SIRET-isable comme tout établissement."
+    },
+    {
+     "libelle": "N° UAI du CFA / du lieu de formation",
+     "occurrences": 2,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Identifiant éducation nationale, pas de donnée référencée correspondante."
+    },
+    {
+     "libelle": "Dates, rémunération, durée du travail, diplômes, codes RNCP/IDCC (contrat et formation)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Clauses contractuelles propres à ce contrat, hors périmètre du référentiel de données personnelles."
+    }
+   ],
+   "n_champs": 12,
+   "n_champs_oui": 4,
+   "n_champs_partiel": 1,
+   "n_champs_non": 2,
+   "n_champs_non_identifie": 2,
+   "n_champs_non_concerne": 3,
+   "n_champs_restants_si_dn": 4,
+   "pct_reduction_si_dn": 56,
+   "n_champs_prerempli": 5,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 351945,
+   "n_pj_estime": 0,
+   "score": 12,
+   "niveau": "simple",
+   "for_individual": false,
+   "gain_admin_bas": 2389706,
+   "gain_admin_central": 3153427,
+   "gain_admin_haut": 3765811,
+   "gain_usagers_demat": 7865971,
+   "gain_usagers_preremplissage_bas": 786598,
+   "gain_usagers_preremplissage_central": 786598,
+   "gain_usagers_preremplissage_haut": 1310995,
+   "total_bas": 11042275,
+   "total_central": 11805996,
+   "total_haut": 12942777,
+   "classement": {
+    "statut": "mention",
+    "categorie": "C",
+    "mention": "Contrat de droit privé, conservé : déposé auprès d'un opérateur de compétences. Volume additionnant les versions 10 et 11 du Cerfa, antérieures à la version analysée (14, en vigueur depuis juillet 2025) : leur usage courant n'est pas établi. Avec la seule version 11, le gain serait de 5,95 M€."
+   }
+  }
+ }
+}

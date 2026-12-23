@@ -20,3 +20,5 @@ jobs:
           python-version: "3.12"
       - name: La page correspond aux sources
         run: python3 scripts/classement_cerfa.py --check
+      - name: "Fichiers par CERFA : bloc data-cerfa réengendré identique à l'octet, classement = statuts, un fichier par code (cerfa_fichiers.py --check), cas faux"
+        run: python3 scripts/assistant/cerfa_fichiers.py --check && python3 scripts/assistant/cerfa_fichiers.py --selftest

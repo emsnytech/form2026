@@ -1,0 +1,12 @@
+# Un fichier par CERFA
+
+Consigne C2, point 4, décisions de Philippe du 23 décembre 2026. Script : `scripts/assistant/cerfa_fichiers.py`.
+
+- **Clé** : le code à 5 chiffres (`<code>.json`), jamais code*millésime. Le millésime lu est rangé dans `identite`, avec les millésimes du registre ; les écarts sont nommés (`ecart_millesime` : 13971, 15625, 13984).
+- **Population** : 2 048 fichiers, soit les 2 035 codes du registre CERFA de la DILA, plus 13 codes hors registre (`identite.hors_registre`) : 12 cités par l'export DILA et 11573, analysé.
+- **Rubriques** : `identite`, `rattachement` (attribution du registre, familles de `ministeres.json`, ressources et fiches DILA, démarches DN de l'analyse, `candidats_dn` à vérifier à la main), `dates` (chacune avec sa source), `strate` (valeur, règle, ce qui l'a décidée, vérifications du journal), `volumetrie` (téléchargements sur un an à fin 2024, rang), `gisement` (PivotLocal, NbEtapes), `definitions` (les deux définitions nommées : 622 codes absents de `dila_formulaires`, codes qu'aucune fiche ne cite), `statut_analyse`, et `analyse` pour les 68 formulaires analysés.
+- **Strates** : les cinq règles (A à E) lues dans l'export DILA brut (particuliers et professionnels du 8 décembre 2026, associations du 20 mai 2026). Le journal des vérifications l'emporte : verdict « erreur » sur un code de D ou de E → `B (journal)` ; verdict « aucun » sur un code de A, B ou C → `E (journal)` ; partiel ou « à revoir » → `marque`. Le code de E retiré par `classement_cerfa_statuts.json` (pas une démarche) est `hors périmètre`. Un code qu'aucune ressource DILA ne porte : `aucune ressource DILA`. La recherche du numéro dans les démarches DN n'est pas un critère.
+- **Opérateur privé agréé** : compté comme un équivalent, avec `strate.mention` « opérateur privé agréé » (16025, 16026).
+- **Analyses** : `analyse.ligne` est la ligne du bloc `data-cerfa` d'`explorer.html`, telle quelle (mêmes clés, même ordre), et `analyse.rang_bloc` est son rang. Son `classement` est repris de `donnees/gains/classement_cerfa_statuts.json`.
+- **Contrôle** : `cerfa_fichiers.py --check` (CI, job classement). Le bloc réengendré depuis les fichiers doit être identique à l'octet à celui de la page, et `classement` doit être égal aux statuts. Un octet d'écart fait échouer le contrôle ; on ne l'ajuste pas.
+- **Construction** : `--construire`, sur le poste de l'éditeur. Il lit le répertoire de travail : strates de l'export brut, journal C1 et C2, `dila_formulaires.jsonl`, candidats DN.

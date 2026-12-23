@@ -1,0 +1,233 @@
+{
+ "code": "13407",
+ "identite": {
+  "millesime_lu": "11",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "11"
+  ],
+  "titre": "Déclaration d'ouverture de chantier",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/13407/11",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère du logement et de la ville",
+   "service": "DGALN/DHUP/UP5"
+  },
+  "ressources_dila": [
+   "R1976"
+  ],
+  "fiches_dila": [
+   "F17665",
+   "F17669",
+   "F1986",
+   "F1992",
+   "F31404",
+   "F34671",
+   "F36762",
+   "F36768",
+   "F36798",
+   "F36961",
+   "F76"
+  ],
+  "demarches_dn": [
+   3631
+  ]
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2025-12-15",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2026-01-01",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2025-12-15",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R3120",
+    "selNG"
+   ],
+   [
+    "R46960",
+    "Téléservice"
+   ],
+   [
+    "R50694",
+    "selNG"
+   ],
+   [
+    "R52221",
+    "Téléservice"
+   ],
+   [
+    "R66455",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 1955,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 596,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "mairie"
+  ],
+  "nb_etapes": [
+   "4"
+  ],
+  "ressources": [
+   "R1976"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 34,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "13407*11",
+   "titre": "Déclaration d'ouverture de chantier (DOC)",
+   "administration": "Mairie (ministère en charge de l'urbanisme)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_13407.do",
+   "type_pdf": "interactif (AcroForm) mais tooltips = codes internes -- extraction par texte intégral",
+   "n_pages": 3,
+   "methode_extraction": "extraction texte intégral (pypdf) -- tooltips AcroForm inexploitables (repères de cellule, ex. D3N_numero)",
+   "dila_fiche_ids": [
+    "R1976"
+   ],
+   "demarche_numerique_ids": [
+    3631
+   ],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune PJ nommément identifiée -- ce formulaire est une simple déclaration de démarrage de chantier, sans pièce jointe requise au-delà du document lui-même. La notice précise que depuis le 1er janvier 2022, la demande peut être déposée par voie dématérialisée selon les modalités définies par chaque commune. Ce CERFA est aussi dématérialisé sur démarche numérique : la démarche 3631 (\"DECLARATION D'OUVERTURE DE CHANTIER\", organisme non renseigné dans nos données) en est un exemple concret, complétant la famille urbanisme (13406 permis -> 13407 ouverture de chantier -> 13408 achèvement/conformité -> 13410 certificat) déjà documentée dans ce corpus.",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom (déclarant particulier)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Dénomination / Raison sociale / N° SIRET (déclarant personne morale)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nom / Prénom (représentant de la personne morale)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "Le représentant agissant est généralement le déposant lui-même (ProConnect)."
+    },
+    {
+     "libelle": "Adresse du demandeur (coordonnées)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Adresse électronique",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond à la donnée référentiel \"Courriel\", non API-isable."
+    },
+    {
+     "libelle": "Désignation du permis concerné (numéro de permis de construire ou d'aménager)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Référence d'autorisation d'urbanisme antérieure, pas de donnée référencée correspondante."
+    },
+    {
+     "libelle": "Date d'ouverture de chantier, aménagements/constructions commencés, surface créée, nombre et type de logements, financement",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Données techniques du projet, propres à cette déclaration."
+    },
+    {
+     "libelle": "Signature",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 8,
+   "n_champs_oui": 4,
+   "n_champs_partiel": 0,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 2,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 67,
+   "n_champs_prerempli": 4,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA",
+    "Démarche numérique"
+   ],
+   "volumetrie_dila": 1955,
+   "n_pj_estime": 0,
+   "score": 8,
+   "niveau": "simple",
+   "for_individual": true,
+   "gain_admin_bas": 13274,
+   "gain_admin_central": 17517,
+   "gain_admin_haut": 20919,
+   "gain_usagers_demat": 7116,
+   "gain_usagers_preremplissage_bas": 474,
+   "gain_usagers_preremplissage_central": 474,
+   "gain_usagers_preremplissage_haut": 1186,
+   "total_bas": 20864,
+   "total_central": 25107,
+   "total_haut": 29221,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_proche",
+    "mention": "Une démarche en ligne proche existe (démarche sur Démarche Numérique portant le même titre, 1 dossier). Même objet non établi : le formulaire reste au classement."
+   }
+  }
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "code": "15059",
+ "identite": {
+  "millesime_lu": "02",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "02"
+  ],
+  "titre": "Compte-rendu financier de subvention",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/15059/02",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "educationEnseignementSupRech"
+  ],
+  "familles": [
+   "education"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère du budget, des comptes publics et de la fonction publique",
+   "service": "Direction générale de la modernisation de l'Etat"
+  },
+  "ressources_dila": [
+   "R46623"
+  ],
+  "fiches_dila": [
+   "F3180"
+  ],
+  "demarches_dn": [],
+  "candidats_dn": {
+   "note": "Numéro cité explicitement par une démarche DN publiée (export du 22 décembre 2026) : candidat à vérifier à la main, pas un critère (décision du 23 décembre 2026)",
+   "demarches": [
+    67631,
+    75795,
+    78683,
+    85725,
+    152381,
+    152917
+   ]
+  }
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2018-05-28",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2018-06-26",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2018-05-28",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R50795",
+    "Téléservice"
+   ],
+   [
+    "R56229",
+    "Téléservice"
+   ],
+   [
+    "R70935",
+    "Téléservice"
+   ],
+   [
+    "R823",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 97041,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 66,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 6,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "15059*02",
+   "titre": "Association : compte-rendu financier de subvention",
+   "administration": "Autorité administrative ayant versé la subvention",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.gouv.fr/gf/cerfa_15059.do",
+   "type_pdf": "interactif (AcroForm) mais tooltips = codes internes (txt_2_13...) -- extraction par texte intégral",
+   "n_pages": 4,
+   "methode_extraction": "extraction texte intégral (pypdf) -- tooltips AcroForm présents mais constitués de codes de cellule (txt_2_13, num_R_2_32...) inexploitables tels quels",
+   "dila_fiche_ids": [
+    "R1271"
+   ],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Le compte-rendu financier accompagne le dernier rapport annuel d'activité et les comptes approuvés du dernier exercice clos, mentionnés en introduction sans être des champs PJ structurés dans le formulaire lui-même.",
+   "champs": [
+    {
+     "libelle": "Nom (de l'association)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Numéro SIRET",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee",
+     "commentaire": null
+    },
+    {
+     "libelle": "Numéro RNA ou récépissé en préfecture",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données associations (DJEPVA) -- bouquet API Entreprise, s'appuie sur le RNA (équivalent du SIRET côté association).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date d'inscription au registre (Alsace-Moselle)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Registre local spécifique, pas de donnée référencée."
+    },
+    {
+     "libelle": "Description qualitative de l'action / bénéficiaires / dates et lieux de réalisation",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Texte libre descriptif, propre à chaque subvention."
+    },
+    {
+     "libelle": "Tableau de données chiffrées (charges/produits, pages 3-4)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Données comptables détaillées de l'exercice, hors périmètre du référentiel de données personnelles/entreprise actuel."
+    }
+   ],
+   "n_champs": 6,
+   "n_champs_oui": 3,
+   "n_champs_partiel": 0,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 2,
+   "n_champs_restants_si_dn": 1,
+   "pct_reduction_si_dn": 75,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA"
+   ],
+   "volumetrie_dila": 97041,
+   "n_pj_estime": 2,
+   "score": 12,
+   "niveau": "simple",
+   "for_individual": false,
+   "gain_admin_bas": 658908,
+   "gain_admin_central": 869487,
+   "gain_admin_haut": 1038339,
+   "gain_usagers_demat": 2168866,
+   "gain_usagers_preremplissage_bas": 216887,
+   "gain_usagers_preremplissage_central": 216887,
+   "gain_usagers_preremplissage_haut": 361478,
+   "total_bas": 3044661,
+   "total_central": 3255240,
+   "total_haut": 3568683,
+   "classement": {
+    "statut": "mention",
+    "categorie": "plusieurs_voies",
+    "mention": "Sur Démarche Numérique, 288 démarches citent ce compte rendu : plus de la moitié (156) le demandent par son numéro de cerfa, 83 autres sous l'intitulé « compte rendu financier ». Le formulaire reste au classement."
+   }
+  }
+ }
+}

@@ -1,0 +1,228 @@
+{
+ "code": "10400",
+ "identite": {
+  "millesime_lu": "28",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "28"
+  ],
+  "titre": "Déclaration de ressources - Année 2024 pour la détermination des droits aux prestations soumises a condition de ressources",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/10400/28",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "santeSolidarites"
+  ],
+  "familles": [
+   "travail_sante"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "MSA",
+   "service": "DSS"
+  },
+  "ressources_dila": [
+   "R36008"
+  ],
+  "fiches_dila": [
+   "F12006",
+   "F1280",
+   "F13132",
+   "F14199"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2025-08-18",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2025-08-18",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2025-08-18",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R1165",
+    "selNG"
+   ],
+   [
+    "R1274",
+    "Téléservice"
+   ],
+   [
+    "R1292",
+    "selNG"
+   ],
+   [
+    "R1361",
+    "selNG"
+   ],
+   [
+    "R18438",
+    "selNG"
+   ],
+   [
+    "R50217",
+    "Téléservice"
+   ],
+   [
+    "R50504",
+    "Téléservice"
+   ],
+   [
+    "R54933",
+    "selNG"
+   ],
+   [
+    "R73976",
+    "selNG"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 87173,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 70,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "msa"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R36008"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 36,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "10400*28",
+   "titre": "Déclaration de ressources auprès de la MSA",
+   "administration": "Mutualité Sociale Agricole (MSA)",
+   "date_maj": "2025 (déclaration portant sur les ressources année 2024)",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_10400.do",
+   "type_pdf": "non interactif (formulaire imprimé)",
+   "n_pages": 2,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm",
+   "dila_fiche_ids": [
+    "R36008"
+   ],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune PJ nommément exigée -- le formulaire renvoie à l'avis d'imposition comme référence pour remplir la déclaration, sans exiger sa copie jointe. Le formulaire précise lui-même qu'une version en ligne existe sur msa.fr (\"Mon espace privé\" > \"Mes services en ligne\" > \"Déclarer mes ressources\"), mais il s'agit d'un service propre à la MSA, distinct de démarche numérique -- aucun rapprochement avec ce dernier n'a été identifié.",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom (déposant, \"Vous\")",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date de naissance (déposant, \"Vous\")",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Nom / Prénom / Date de naissance (conjoint(e), concubin(e) ou pacsé(e))",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité d'un tiers, pas le déposant."
+    },
+    {
+     "libelle": "Nom / Prénom / Date de naissance (autres personnes au foyer, aides au logement)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité de tiers, pas le déposant."
+    },
+    {
+     "libelle": "Ressources et revenus 2024 par personne du foyer (professionnels, salaires, indemnités, pensions, revenus fonciers, autres)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Référentiel \"Ressources / Revenu de substitution (DRM)\" -- adm_ref CNAF/MSA, statut partiel (hub multi-administrations DRM, intégration native démarches-simplifiées non confirmée pour ce cas d'usage précis).",
+     "commentaire": "Le formulaire lui-même indique que dès lors que le déclarant a transmis sa déclaration de revenus aux impôts, la MSA collecte directement ces données auprès des services fiscaux et cet imprimé devient inutile -- un exemple concret de préremplissage déjà amorcé en pratique, au-delà de ce que capte le référentiel générique."
+    },
+    {
+     "libelle": "Charges déductibles (pensions alimentaires versées, CSG déductible, épargne retraite...)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Déductions fiscales spécifiques, pas de donnée référencée correspondante distincte du RFR global."
+    },
+    {
+     "libelle": "Déclaration sur l'honneur, signature et date",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 7,
+   "n_champs_oui": 1,
+   "n_champs_partiel": 2,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 3,
+   "n_champs_restants_si_dn": 1,
+   "pct_reduction_si_dn": 75,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA"
+   ],
+   "volumetrie_dila": 87173,
+   "n_pj_estime": 0,
+   "score": 7,
+   "niveau": "simple",
+   "for_individual": true,
+   "gain_admin_bas": 591905,
+   "gain_admin_central": 781070,
+   "gain_admin_haut": 932751,
+   "gain_usagers_demat": 317310,
+   "gain_usagers_preremplissage_bas": 21154,
+   "gain_usagers_preremplissage_central": 21154,
+   "gain_usagers_preremplissage_haut": 52885,
+   "total_bas": 930369,
+   "total_central": 1119534,
+   "total_haut": 1302946,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_fiche",
+    "mention": "La fiche service-public cite une voie en ligne ; même objet non établi."
+   }
+  }
+ }
+}

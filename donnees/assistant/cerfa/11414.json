@@ -1,0 +1,232 @@
+{
+ "code": "11414",
+ "identite": {
+  "millesime_lu": "05",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "05"
+  ],
+  "titre": "Demande d'attestation(s) de capacité professionnelle permettant l'exercice des professions",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/11414/05",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère des transports, de l'équipement, du tourisme et de la mer",
+   "service": "DGMT/DTMRF/TR1"
+  },
+  "ressources_dila": [
+   "R14158"
+  ],
+  "fiches_dila": [
+   "F31849"
+  ],
+  "demarches_dn": [
+   28290,
+   47546,
+   70279,
+   118009
+  ]
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2016-02-08",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2016-02-08",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2016-02-08",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R61395",
+    "Téléservice"
+   ],
+   [
+    "R61400",
+    "Téléservice"
+   ],
+   [
+    "R61572",
+    "selNG"
+   ],
+   [
+    "R71913",
+    "Téléservice"
+   ],
+   [
+    "R71931",
+    "Téléservice"
+   ],
+   [
+    "R79199",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 53609,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 93,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "dreal",
+   "driea"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R14158"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 47,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "11414*05",
+   "titre": "Demande d'attestation de capacité professionnelle pour les transporteurs publics et les commissionnaires de transport",
+   "administration": "DREAL / DRIEA / DEAL (ministère chargé des transports)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_11414.do",
+   "type_pdf": "non interactif (formulaire imprimé, champs en pointillés)",
+   "n_pages": 6,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm",
+   "dila_fiche_ids": [
+    "R14158"
+   ],
+   "demarche_numerique_ids": [
+    28290,
+    47546,
+    70279,
+    118009
+   ],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Pièces exigées selon la voie choisie (détaillées sur 6 pages) : copie de pièce d'identité, justificatif de domicile, document de situation au regard du service national (moins de 25 ans), et selon le cas -- diplôme/titre/certificat, fiche descriptive de l'expérience professionnelle, contrat de travail et bulletins de salaire, Kbis pour un non salarié, certificat d'affiliation à une caisse de retraite -- non structurées en cases PJ individuelles dans le formulaire lui-même. Ce CERFA est aussi dématérialisé sur démarche numérique par au moins 4 DREAL/services distincts, avec une variance réelle pour un même CERFA national : démarche 28290 (DREAL PACA, 26 champs/7 PJ/1 champ API-isable/2067 dossiers), démarche 47546 (Ministère de la Transition Écologique et Solidaire, 36 champs/14 PJ/3 champs API-isables/235 dossiers), démarche 70279 (DREAL des Pays de la Loire, 36 champs/21 PJ/0 champ API-isable/90 dossiers), démarche 118009 (Île-de-France, \"Deposer une session d'examen...\", réservée aux centres de formation agréés déposant pour le compte de candidats -- profil de déposant différent des trois autres, 27 champs/15 PJ/0 champ API-isable/7 dossiers).",
+   "champs": [
+    {
+     "libelle": "Civilité / Nom / Nom marital / Prénom(s)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date et lieu de naissance",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Nationalité",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "La nationalité ne fait pas partie du socle d'identité pivot référencé dans ce projet."
+    },
+    {
+     "libelle": "Adresse complète",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Téléphone / télécopie / Adresse électronique",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Téléphone\"/\"Courriel\", non API-isables."
+    },
+    {
+     "libelle": "Type d'attestation demandée (transport lourd / léger / commissionnaire, cases à cocher)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Choix propre à la démarche."
+    },
+    {
+     "libelle": "Voie d'obtention (examen écrit / expérience professionnelle / équivalence de diplôme)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Choix propre à la démarche, conditionnant les pièces à fournir."
+    },
+    {
+     "libelle": "Signature du demandeur / du représentant légal si mineur",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 8,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 1,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 3,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 60,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA",
+    "Démarche numérique"
+   ],
+   "volumetrie_dila": 53609,
+   "n_pj_estime": 5,
+   "score": 23,
+   "niveau": "complexe",
+   "for_individual": true,
+   "gain_admin_bas": 364005,
+   "gain_admin_central": 480337,
+   "gain_admin_haut": 573616,
+   "gain_usagers_demat": 195137,
+   "gain_usagers_preremplissage_bas": 13009,
+   "gain_usagers_preremplissage_central": 130091,
+   "gain_usagers_preremplissage_haut": 130091,
+   "total_bas": 572151,
+   "total_central": 805565,
+   "total_haut": 898844,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_fiche",
+    "mention": "La fiche service-public cite une voie en ligne ; même objet non établi."
+   }
+  }
+ }
+}

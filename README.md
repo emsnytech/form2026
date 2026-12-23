@@ -58,6 +58,8 @@ Le même jour, les adresses électroniques ont été retirées des fichiers publ
 
 ## Sources de `explorer.html`
 
+Un fichier par CERFA : `donnees/assistant/cerfa/<code>.json` (consigne C2, 23 décembre 2026 ; voir `donnees/assistant/cerfa/LISEZMOI.md`). Les 68 analyses du bloc `data-cerfa` y sont migrées ; `scripts/assistant/cerfa_fichiers.py --check` vérifie en CI que le bloc réengendré depuis les fichiers est identique à l'octet à celui de la page. La page n'est pas encore produite depuis ces fichiers : c'est l'étape suivante, où `classement_cerfa.py` ne fera plus que lire.
+
 `explorer.html` est maintenu directement : ne pas le régénérer depuis un ancien gabarit. Les données du classement CERFA viennent de `donnees/gains/` et de `scripts/classement_cerfa.py`. À chaque modification, `classement_cerfa.py --check` échoue si la page s'en écarte ou si un texte de méthode a disparu.
 
 Charte : une source, `charte/charte-form2026.css` (palette et échelles décidées le 13 décembre 2026, dans le dépôt depuis le 23 décembre 2026). `commun.css` en porte le `:root` à l'identique (contrôle CH1a de `scripts/assistant/test_charte.py`, en CI) ; l'onglet Statistiques d'`explorer.html` en porte une copie limitée à `#tdb`, écrite par `python3 scripts/sync_charte.py` (`--check` en CI), jamais à la main. Changer une valeur : la changer dans `charte/charte-form2026.css`, la reporter dans `commun.css`, relancer `sync_charte.py`, puis réassembler la version avec assistant (`assembler_page.py --depuis …`).

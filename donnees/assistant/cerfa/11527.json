@@ -1,0 +1,214 @@
+{
+ "code": "11527",
+ "identite": {
+  "millesime_lu": "03",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "03"
+  ],
+  "titre": "Attestation de témoin - Déclaration des tiers",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/11527/03",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "justice"
+  ],
+  "familles": [
+   "justice"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de la justice"
+  },
+  "ressources_dila": [
+   "R11307"
+  ],
+  "fiches_dila": [
+   "F10577",
+   "F11301",
+   "F1489",
+   "F1538",
+   "F1800",
+   "F31117",
+   "F35603"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2018-03-21",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2018-03-30",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2018-03-21",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "hors périmètre",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "classement_cerfa_statuts.json : Attestation destinée à être produite en justice : pas une démarche administrative.",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C2",
+    "date": "2026-12-23",
+    "verdict": "aucun",
+    "service_trouve": "",
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/R11307",
+    "note": "attestation manuscrite, non remplissable en ligne",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 1456604,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 2,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [
+   "4"
+  ],
+  "ressources": [
+   "R11307"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 13,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "11527*03",
+   "titre": "Attestation de témoin",
+   "administration": "Justice (juridiction saisie)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_11527.do",
+   "type_pdf": "non interactif (formulaire imprimé)",
+   "n_pages": 3,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Un original ou une photocopie d'un document officiel justifiant de l'identité du témoin, comportant sa signature -- mentionné en texte mais pas comme case PJ structurée.",
+   "champs": [
+    {
+     "libelle": "Civilité (Madame/Monsieur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nom de famille (nom de naissance) / Nom d'usage",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Prénoms",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date et lieu de naissance",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Profession",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Aucune donnée référencée correspondante pour la profession déclarative."
+    },
+    {
+     "libelle": "Adresse / Complément d'adresse / Code postal / Commune / Pays",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Lien de parenté/alliance/subordination avec les parties (oui/non + précision)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Déclaration propre au témoignage, pas une donnée de référentiel."
+    },
+    {
+     "libelle": "Récit manuscrit des faits constatés",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Texte libre manuscrit, exigé par la loi (article 202 du code de procédure civile) -- non automatisable par nature."
+    },
+    {
+     "libelle": "Document officiel justifiant l'identité du témoin (avec signature)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Aucune API de fourniture de pièce d'identité signée."
+    }
+   ],
+   "n_champs": 9,
+   "n_champs_oui": 4,
+   "n_champs_partiel": 1,
+   "n_champs_non": 2,
+   "n_champs_non_identifie": 0,
+   "n_champs_non_concerne": 2,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 71,
+   "n_champs_prerempli": 5,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 1456604,
+   "n_pj_estime": 1,
+   "score": 12,
+   "niveau": "simple",
+   "for_individual": true,
+   "gain_admin_bas": 9890341,
+   "gain_admin_central": 13051172,
+   "gain_admin_haut": 15585663,
+   "gain_usagers_demat": 5302039,
+   "gain_usagers_preremplissage_bas": 353469,
+   "gain_usagers_preremplissage_central": 353469,
+   "gain_usagers_preremplissage_haut": 883673,
+   "total_bas": 15545849,
+   "total_central": 18706680,
+   "total_haut": 21771375,
+   "classement": {
+    "statut": "retire",
+    "categorie": "A",
+    "motif": "Attestation destinée à être produite en justice : pas une démarche administrative."
+   }
+  }
+ }
+}

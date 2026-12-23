@@ -1,0 +1,280 @@
+{
+ "code": "16105",
+ "identite": {
+  "millesime_lu": "01",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "01"
+  ],
+  "titre": "Demande d'habilitation sanitaire ou de modification d'une habilitation sanitaire",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/16105/01",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "agricultureEtPeche"
+  ],
+  "familles": [
+   "agriculture"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'Agriculture et de l'Alimentation",
+   "service": "DGAL/SASPP"
+  },
+  "ressources_dila": [
+   "R57096"
+  ],
+  "fiches_dila": [
+   "F38214"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2020-07-15",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2021-09-28",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2020-07-15",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "A",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R35676",
+    "Téléservice"
+   ],
+   [
+    "R59669",
+    "Téléservice"
+   ],
+   [
+    "R61572",
+    "selNG"
+   ],
+   [
+    "R69161",
+    "Téléservice"
+   ]
+  ],
+  "alt": [
+   [
+    "R59669",
+    "Téléservice"
+   ]
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 2794,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 513,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "ddpp"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R57096"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 1,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "16105*01",
+   "titre": "Demande d'habilitation sanitaire ou de modification d'une habilitation sanitaire (vétérinaires)",
+   "administration": "Direction départementale en charge de la protection des populations",
+   "date_maj": "non datée sur le document (dernière version connue : 16105*01)",
+   "url": "https://www.formulaires.service-public.gouv.fr/gf/cerfa_16105.do",
+   "type_pdf": "interactif (formulaire PDF à champs remplissables, AcroForm)",
+   "n_pages": 2,
+   "methode_extraction": "extraction des champs AcroForm (pypdf) -- libellés lus depuis les infobulles (/TU) du formulaire",
+   "dila_fiche_ids": [
+    "R57096",
+    "R59669"
+   ],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [
+    {
+     "titre": "Demander une habilitation sanitaire (service en ligne)",
+     "url": "https://www.mesdemarches.agriculture.gouv.fr/demarches/veterinaire-laboratoire-ou/participer-a-une-activite-de/article/demander-une-habilitation",
+     "portail": "mesdemarches.agriculture.gouv.fr (Ministère de l'Agriculture)"
+    }
+   ],
+   "pj_note": "Le formulaire mentionne une \"pièce\" manquante dans un encadré réservé à l'administration (motif de dossier incomplet), sans lister les pièces demandées au déposant -- aucune PJ nommément identifiable dans les champs extraits.",
+   "champs": [
+    {
+     "libelle": "Nom",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Prénom(s)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date de naissance",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance (déjà classés 'oui' dans le référentiel général) -- mais le référentiel général la classe encore 'non' faute de mise à jour : incohérence à corriger."
+    },
+    {
+     "libelle": "N° SIRET",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee",
+     "commentaire": null
+    },
+    {
+     "libelle": "Dénomination",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": "Raison sociale du cabinet/de la structure d'exercice."
+    },
+    {
+     "libelle": "Adresse de l'établissement",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Complément d'adresse",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Code postal (CP)",
+     "occurrences": 2,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Commune",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Téléphone (fixe / mobile)",
+     "occurrences": 3,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond à la donnée référentiel \"Téléphone\", non API-isable."
+    },
+    {
+     "libelle": "Adresse électronique (personnelle)",
+     "occurrences": 2,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond à la donnée référentiel \"Courriel\", non API-isable."
+    },
+    {
+     "libelle": "N° d'Ordre / N° ordinal",
+     "occurrences": 2,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Absent de notre référentiel : le Conseil de l'Ordre des vétérinaires tient un tableau numérique, mais aucune API publique connue à ce jour."
+    },
+    {
+     "libelle": "École de provenance (diplôme vétérinaire)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Apparenté à la piste \"Diplôme (copie/attestation)\" déjà repérée (portail CYCLADES, FranceConnect sans API serveur-à-serveur -- passe-plat) mais non confirmé pour les diplômes vétérinaires spécifiquement."
+    },
+    {
+     "libelle": "Statut d'exercice (individuel / association / libéral / salarié)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Choix propre à la démarche."
+    },
+    {
+     "libelle": "Espèces concernées et départements d'habilitation demandée",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Cases à cocher propres à la demande."
+    },
+    {
+     "libelle": "Signature et date (\"Fait le\")",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 16,
+   "n_champs_oui": 9,
+   "n_champs_partiel": 0,
+   "n_champs_non": 2,
+   "n_champs_non_identifie": 2,
+   "n_champs_non_concerne": 3,
+   "n_champs_restants_si_dn": 4,
+   "pct_reduction_si_dn": 69,
+   "n_champs_prerempli": 9,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA"
+   ],
+   "volumetrie_dila": 2794,
+   "n_pj_estime": 0,
+   "score": 16,
+   "niveau": "complexe",
+   "for_individual": false,
+   "gain_admin_bas": null,
+   "gain_admin_central": null,
+   "gain_admin_haut": null,
+   "gain_usagers_demat": null,
+   "gain_usagers_preremplissage_bas": null,
+   "gain_usagers_preremplissage_central": null,
+   "gain_usagers_preremplissage_haut": null,
+   "total_bas": null,
+   "total_central": null,
+   "total_haut": null,
+   "classement": {
+    "statut": "mention",
+    "categorie": "plusieurs_voies",
+    "mention": "La demande se fait en ligne ou par courrier avec ce formulaire."
+   }
+  }
+ }
+}

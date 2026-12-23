@@ -1,0 +1,94 @@
+{
+ "code": "10072",
+ "identite": {
+  "millesime_lu": "04",
+  "millesime_lu_source": "registre (version racine)",
+  "millesimes_registre": [
+   "04"
+  ],
+  "titre": "Déclaration d'intention d'aliéner ou demande d'acquisition d'un bien soumis à l'un des droits de préemption prévus par le code de l'urbanisme",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/10072/04",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "MTE/DGALN"
+  },
+  "ressources_dila": [
+   "R1492"
+  ],
+  "fiches_dila": [
+   "F16"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2023-07-19",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2023-07-19",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2023-07-19",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "E",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "E2",
+    "date": "2026-12-23",
+    "verdict": "partiel",
+    "service_trouve": "téléservices de certaines collectivités (Brest, Charente-Maritime) ; instruction dématérialisée par Plat'AU en déploiement",
+    "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/Flyer%20DIA.pdf",
+    "note": "généralisation nationale non confirmée",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ],
+  "marque": "partiel"
+ },
+ "volumetrie": {
+  "telechargements": 28077,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 154,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "mairie"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R1492"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "non analysée"
+}

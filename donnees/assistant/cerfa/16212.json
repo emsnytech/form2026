@@ -1,0 +1,239 @@
+{
+ "code": "16212",
+ "identite": {
+  "millesime_lu": "05",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "05"
+  ],
+  "titre": "Demande d'autorisation d'instruction dans la famille",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/16212/05",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "educationEnseignementSupRech"
+  ],
+  "familles": [
+   "education"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Direction générale de l'enseignement scolaire du ministère de l'éducation nationale - DGESCO C2-3",
+   "service": "DGESCO C - Service de la vie de l'élève et des établissements"
+  },
+  "ressources_dila": [
+   "R61887"
+  ],
+  "fiches_dila": [
+   "F23429"
+  ],
+  "demarches_dn": [],
+  "candidats_dn": {
+   "note": "Numéro cité explicitement par une démarche DN publiée (export du 22 décembre 2026) : candidat à vérifier à la main, pas un critère (décision du 23 décembre 2026)",
+   "demarches": [
+    70390,
+    87585,
+    88989,
+    89401,
+    90883,
+    90884,
+    90886,
+    90890,
+    136267,
+    137173,
+    137342,
+    137484,
+    137726,
+    137760,
+    138708,
+    138884,
+    139474,
+    140104,
+    140138,
+    144586,
+    154410
+   ]
+  }
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2024-01-27",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2024-02-09",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2024-01-27",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "E",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "E2",
+    "date": "2026-12-23",
+    "verdict": "partiel",
+    "service_trouve": "démarches DN par département (DSDEN), pas de téléservice national",
+    "url": "https://demarche.numerique.gouv.fr/commencer/demande-d-autorisation-ief-academique-2026-2027",
+    "note": "local : décision du 23 décembre 2026, un téléservice local est un partiel",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ],
+  "marque": "partiel"
+ },
+ "volumetrie": {
+  "telechargements": 138234,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 56,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "inspection_academique",
+   "ta"
+  ],
+  "nb_etapes": [
+   "5"
+  ],
+  "ressources": [
+   "R61887"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 51,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "16212*05",
+   "titre": "Demande d'autorisation d'instruction dans la famille",
+   "administration": "Direction des services départementaux de l'éducation nationale (DSDEN)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.gouv.fr/cerfas/16212",
+   "type_pdf": "interactif (AcroForm) avec libellés exploitables",
+   "n_pages": 10,
+   "methode_extraction": "extraction des champs AcroForm (pypdf) -- 105 champs ; 8 des 10 pages sont notice/pièces à joindre, sans champ à saisir",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Pièces exigées : identité de l'enfant (CNI/passeport/livret de famille/acte de naissance), identité de chaque titulaire de l'autorité parentale, justificatif de domicile de moins d'un an, et selon le motif -- certificat médical sous pli fermé (état de santé/handicap, dont CERFA 15695) ou attestation d'inscription sportive/artistique -- non structurées en cases PJ individuelles dans le formulaire lui-même.",
+   "champs": [
+    {
+     "libelle": "Nom de naissance / Prénoms / Date-Commune-Pays de naissance (enfant)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité d'un tiers (l'enfant), objet de la démarche mais non déposant."
+    },
+    {
+     "libelle": "Nom de naissance / Nom d'usage / Prénoms (parent 1, titulaire de l'autorité parentale)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir.",
+     "commentaire": "Oui si ce parent est le déposant authentifié."
+    },
+    {
+     "libelle": "Date-Commune-Département de naissance (parent 1)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Adresse / Téléphone (parent 1)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": "Adresse API-isable (BAN) ; téléphone non référencé."
+    },
+    {
+     "libelle": "Qualité (lien avec l'enfant justifiant l'autorité parentale)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée déclarative propre à la démarche."
+    },
+    {
+     "libelle": "Nom / Prénoms / Date-lieu de naissance / Adresse / Téléphone (parent 2, si différent)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Second titulaire, tiers du point de vue du déposant."
+    },
+    {
+     "libelle": "Nom / Prénoms / Date-lieu de naissance / Lien avec l'enfant (personne chargée de l'instruction, si différente)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité d'un tiers, potentiellement extérieur au foyer."
+    },
+    {
+     "libelle": "Motif de la demande (cases à cocher : santé, handicap, sport, art, itinérance, éloignement...)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Choix propre à la démarche."
+    },
+    {
+     "libelle": "Organisme d'enseignement (le cas échéant)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée propre à la démarche."
+    }
+   ],
+   "n_champs": 9,
+   "n_champs_oui": 1,
+   "n_champs_partiel": 2,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 0,
+   "n_champs_non_concerne": 6,
+   "n_champs_restants_si_dn": 0,
+   "pct_reduction_si_dn": 100,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 138234,
+   "n_pj_estime": 4,
+   "score": 21,
+   "niveau": "complexe",
+   "for_individual": true,
+   "gain_admin_bas": 938602,
+   "gain_admin_central": 1238574,
+   "gain_admin_haut": 1479097,
+   "gain_usagers_demat": 503170,
+   "gain_usagers_preremplissage_bas": 33552,
+   "gain_usagers_preremplissage_central": 335447,
+   "gain_usagers_preremplissage_haut": 335447,
+   "total_bas": 1475324,
+   "total_central": 2077191,
+   "total_haut": 2317714,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_proche",
+    "mention": "Une démarche en ligne proche existe (démarche académique sur Démarche Numérique, en Tarn-et-Garonne). Même objet non établi : le formulaire reste au classement. À remplir en ligne puis à imprimer et envoyer : cela ne supprime ni l'impression ni l'envoi."
+   }
+  }
+ }
+}

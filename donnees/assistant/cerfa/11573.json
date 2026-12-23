@@ -1,0 +1,151 @@
+{
+ "code": "11573",
+ "identite": {
+  "millesime_lu": "05",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [],
+  "titre": "Demande d'aide médicale de l'État (AME)",
+  "url_pdf": null,
+  "type": "hors registre",
+  "hors_registre": true
+ },
+ "rattachement": {
+  "attribution_registre": [],
+  "familles": [],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": null,
+  "ressources_dila": [],
+  "fiches_dila": [],
+  "demarches_dn": []
+ },
+ "dates": {},
+ "strate": {
+  "valeur": "aucune ressource DILA",
+  "regle": "aucune ressource de l'export DILA ne porte ce numéro (NumeroCerfa)",
+  "decidee_par": "export DILA",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  }
+ },
+ "volumetrie": {
+  "telechargements": 307044,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 22,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": true,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": true,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 15,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "11573*05",
+   "titre": "Demande d'aide médicale de l'État (AME)",
+   "administration": "Organisme d'assurance maladie (CPAM) / CCAS",
+   "date_maj": "notice associée 50741#09",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_11573.do",
+   "type_pdf": "interactif (AcroForm) mais sans tooltips exploitables -- extraction par texte intégral",
+   "n_pages": 3,
+   "methode_extraction": "extraction texte intégral (pypdf) -- police non standard sur la page 1 (notice, non exploitable), page 2 (champs du formulaire) lisible normalement",
+   "dila_fiche_ids": [
+    "R1266"
+   ],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Passeport, carte nationale d'identité, titre de séjour antérieur, extrait d'acte de naissance ou livret de famille, justificatif de résidence (attestation de domiciliation, quittance...), justificatifs de ressources -- listés en texte libre dans la notice, non repris comme cases PJ individuelles dans le formulaire lui-même.",
+   "champs": [
+    {
+     "libelle": "Nom (de naissance et d'usage) / Prénom(s) (demandeur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "Le déposant est en situation irrégulière -- FranceConnect suppose une authentification qui peut ne pas être disponible pour ce public ; statut affiché à titre de potentiel théorique."
+    },
+    {
+     "libelle": "Date de naissance / Nationalité (demandeur)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches. Même réserve que ci-dessus sur la disponibilité réelle de FranceConnect pour ce public."
+    },
+    {
+     "libelle": "Adresse en France / Code postal / Commune (demandeur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "N° de Sécurité sociale ou d'AME / N° d'allocataire (CAF)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Aucune donnée référencée correspondante à ce jour."
+    },
+    {
+     "libelle": "N° téléphone portable",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond à la donnée référentiel \"Téléphone\", non API-isable."
+    },
+    {
+     "libelle": "Personnes à charge résidant en France (nom, prénom, lien de parenté, date de naissance)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité de tiers (conjoint, enfants, cohabitant), pas le déposant."
+    },
+    {
+     "libelle": "Ressources et prestations perçues (nature, montants, par personne)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Déclaration de ressources détaillée, propre à cette demande -- pourrait recouper le RFR/quotient familial déjà référencés (API Particulier) si formulée de façon plus standardisée."
+    }
+   ],
+   "n_champs": 7,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 1,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 2,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 60,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA"
+   ],
+   "volumetrie_dila": 307044,
+   "n_pj_estime": 5,
+   "score": 22,
+   "niveau": "complexe",
+   "for_individual": true,
+   "gain_admin_bas": 2084829,
+   "gain_admin_central": 2751114,
+   "gain_admin_haut": 3285371,
+   "gain_usagers_demat": 1117640,
+   "gain_usagers_preremplissage_bas": 74509,
+   "gain_usagers_preremplissage_central": 745093,
+   "gain_usagers_preremplissage_haut": 745093,
+   "total_bas": 3276978,
+   "total_central": 4613847,
+   "total_haut": 5148104
+  }
+ }
+}

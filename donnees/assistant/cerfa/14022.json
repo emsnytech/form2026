@@ -1,0 +1,238 @@
+{
+ "code": "14022",
+ "identite": {
+  "millesime_lu": "02",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "02"
+  ],
+  "titre": "Déclaration préalable d'une activité commerciale ou artisanale ambulante",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/14022/02",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "economieFinancesIndustrie"
+  ],
+  "familles": [
+   "economie"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'économie, de l'industrie et de l'emploi",
+   "service": "DGE/DGCIS"
+  },
+  "ressources_dila": [
+   "R14000"
+  ],
+  "fiches_dila": [
+   "F21856",
+   "F36829",
+   "F36831"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2011-01-31",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2016-05-20",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2011-01-31",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R35676",
+    "Téléservice"
+   ],
+   [
+    "R44572",
+    "Téléservice"
+   ],
+   [
+    "R60432",
+    "Téléservice"
+   ],
+   [
+    "R60433",
+    "Téléservice"
+   ],
+   [
+    "R60437",
+    "Téléservice"
+   ],
+   [
+    "R60912",
+    "Téléservice"
+   ],
+   [
+    "R61572",
+    "selNG"
+   ],
+   [
+    "R67149",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 67068,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 83,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "cci",
+   "chambre_metier"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R14000"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 43,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "14022*02",
+   "titre": "Déclaration préalable d'une activité commerciale ou artisanale ambulante",
+   "administration": "Chambre de commerce et d'industrie / Chambre de métiers et de l'artisanat",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_14022.do",
+   "type_pdf": "interactif (AcroForm) avec libellés de champs exploitables (NomNaissance, prénomNaissance, Nationalité, Domicile...)",
+   "n_pages": 2,
+   "methode_extraction": "extraction des champs AcroForm (pypdf) -- 25 champs, libellés directement lisibles",
+   "dila_fiche_ids": [
+    "R14000"
+   ],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Pièces exigées selon le cas : certificat d'inscription au répertoire des entreprises et des établissements, copie de statuts pour une association exerçant une activité commerciale, preuve de déclaration dans un autre État de l'UE, copie de pièce d'identité ou titre de séjour, deux photographies d'identité récentes ; renouvellement et modification ajoutent un extrait de moins de 3 mois du registre de publicité légale -- non structurées en cases PJ individuelles. Lorsque la déclaration est faite au moment d'une création d'entreprise auprès du CFE, la déclaration d'entreprise en tient lieu (seules 2 photographies restent à produire).",
+   "champs": [
+    {
+     "libelle": "Nom de naissance / Nom d'usage / Prénoms (personne physique)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date et lieu de naissance (personne physique)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Nationalité (personne physique)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "La nationalité ne fait pas partie du socle d'identité pivot référencé dans ce projet."
+    },
+    {
+     "libelle": "Domicile ou commune de rattachement (personne physique)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Activité commerciale et/ou artisanale exercée",
+     "occurrences": 2,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Description propre à la démarche."
+    },
+    {
+     "libelle": "Raison ou dénomination sociale / Sigle (personne morale)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Siège social (personne morale)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Représentant légal -- nom de naissance, nom d'usage, prénoms, date-lieu de naissance, nationalité, domicile",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir, comme pour les autres mentions de tiers déjà exclues du référentiel Nom/Prénom.",
+     "commentaire": "Oui seulement si le représentant légal est lui-même le déposant authentifié."
+    },
+    {
+     "libelle": "Signature",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 9,
+   "n_champs_oui": 4,
+   "n_champs_partiel": 2,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 2,
+   "n_champs_restants_si_dn": 1,
+   "pct_reduction_si_dn": 86,
+   "n_champs_prerempli": 6,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA"
+   ],
+   "volumetrie_dila": 67068,
+   "n_pj_estime": 2,
+   "score": 15,
+   "niveau": "modere",
+   "for_individual": false,
+   "gain_admin_bas": 455392,
+   "gain_admin_central": 600929,
+   "gain_admin_haut": 717628,
+   "gain_usagers_demat": 1498970,
+   "gain_usagers_preremplissage_bas": 149897,
+   "gain_usagers_preremplissage_central": 249828,
+   "gain_usagers_preremplissage_haut": 1498970,
+   "total_bas": 2104259,
+   "total_central": 2349727,
+   "total_haut": 3715568,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_fiche",
+    "mention": "La fiche service-public cite une voie en ligne ; même objet non établi."
+   }
+  }
+ }
+}

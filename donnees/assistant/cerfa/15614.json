@@ -1,0 +1,230 @@
+{
+ "code": "15614",
+ "identite": {
+  "millesime_lu": "04",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "04"
+  ],
+  "titre": "Eléments du contrat de travail du salarié étranger Demande de carte de séjour pluriannuelle - Passeport Talent",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/15614/04",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "interieur"
+  ],
+  "familles": [
+   "interieur"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'intérieur",
+   "service": "DGEF/DIMM/SDST"
+  },
+  "ressources_dila": [
+   "R46144"
+  ],
+  "fiches_dila": [
+   "F16922",
+   "F31194"
+  ],
+  "demarches_dn": [
+   53114,
+   37211,
+   53113,
+   129330,
+   37212,
+   34886,
+   36882
+  ]
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2020-09-09",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2019-04-12",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2020-09-09",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R57169",
+    "Téléservice"
+   ],
+   [
+    "R59398",
+    "Téléservice"
+   ],
+   [
+    "R61572",
+    "selNG"
+   ],
+   [
+    "R65024",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 31752,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 144,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "paris_ppp",
+   "prefecture",
+   "sous_pref"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R46144"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 50,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "15614*04",
+   "titre": "Éléments du contrat de travail du salarié étranger -- Demande de carte de séjour pluriannuelle Passeport Talent (salarié diplômé / salarié d'entreprise innovante)",
+   "administration": "Préfecture (ministère de l'Intérieur)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_15614.do",
+   "type_pdf": "interactif (AcroForm) avec libellés/tooltips exploitables",
+   "n_pages": 2,
+   "methode_extraction": "extraction des champs AcroForm (pypdf) -- 66 champs",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [
+    53114,
+    37211,
+    53113,
+    129330,
+    37212,
+    34886,
+    36882
+   ],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Pièces mentionnées dans la notice : justification du statut de l'entreprise (Kbis), attestation de vigilance URSSAF, attestation de reconnaissance \"entreprise innovante\" ou statut JEI, diplôme du salarié -- non structurées en cases PJ individuelles dans le formulaire lui-même.",
+   "champs": [
+    {
+     "libelle": "Nom(s) de famille / de naissance / Prénom(s) (salarié)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "Formulaire rempli et signé par l'employeur en tant qu'attestation annexée à la démarche du salarié étranger -- le déposant présumé de la démarche est le salarié, l'identité du signataire employeur est celle d'un tiers du point de vue de l'authentification."
+    },
+    {
+     "libelle": "Date de naissance (salarié)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Sexe / Nationalité / Lieu de naissance (salarié)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "La nationalité ne fait pas partie du socle d'identité pivot référencé dans ce projet."
+    },
+    {
+     "libelle": "Passeport (numéro/dates) et document de séjour (salarié)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Numéro/dates de passeport -- pas de donnée référencée correspondante dans ce projet (distinct de la pièce jointe \"Pièce d'identité\", ici une saisie de champ, pas un document)."
+    },
+    {
+     "libelle": "SIRET / Activité NAF / dénomination / adresse de l'établissement employeur",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nature de l'activité professionnelle, diplôme, emploi/fonction, contrat, salaire",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Contenu contractuel propre à la démarche."
+    },
+    {
+     "libelle": "Nom / Prénom / Qualité du signataire employeur",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité d'un tiers (signataire agissant au nom d'une personne morale ou d'un collectif), pas nécessairement le déposant authentifié."
+    },
+    {
+     "libelle": "Contact taxe employeur -- Nom / Prénom / Téléphone / Courriel",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Téléphone\"/\"Courriel\", non API-isables. Nom/prénom du contact également tiers."
+    }
+   ],
+   "n_champs": 8,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 1,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 2,
+   "n_champs_non_concerne": 2,
+   "n_champs_restants_si_dn": 3,
+   "pct_reduction_si_dn": 50,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [
+    "Démarche numérique"
+   ],
+   "volumetrie_dila": 31752,
+   "n_pj_estime": 0,
+   "score": 8,
+   "niveau": "simple",
+   "for_individual": false,
+   "gain_admin_bas": 215595,
+   "gain_admin_central": 284499,
+   "gain_admin_haut": 339747,
+   "gain_usagers_demat": 709658,
+   "gain_usagers_preremplissage_bas": 70965,
+   "gain_usagers_preremplissage_central": 70965,
+   "gain_usagers_preremplissage_haut": 118275,
+   "total_bas": 996218,
+   "total_central": 1065122,
+   "total_haut": 1167680,
+   "classement": {
+    "statut": "mention",
+    "categorie": "B",
+    "parent_au_classement": false,
+    "mention": "Pièce de la demande de carte de séjour Passeport Talent, absente du classement : seule représentation de ce flux. La fiche service-public cite une voie en ligne ; même objet non établi."
+   }
+  }
+ }
+}

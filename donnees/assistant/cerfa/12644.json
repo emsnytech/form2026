@@ -1,0 +1,227 @@
+{
+ "code": "12644",
+ "identite": {
+  "millesime_lu": "04",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "04"
+  ],
+  "titre": "Demande d'autorisation d'acquisition et de détention d'armes et de munitions, de renouvellement d'autorisation de détention",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/12644/04",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "interieur"
+  ],
+  "familles": [
+   "interieur"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'intérieur",
+   "service": "SG-DLPAJ-SDPA- Bureau des polices administratives, section Armes et explosifs"
+  },
+  "ressources_dila": [
+   "R1499"
+  ],
+  "fiches_dila": [
+   "F2250",
+   "F33639"
+  ],
+  "demarches_dn": [
+   19039,
+   51626,
+   53746,
+   53749,
+   89840,
+   106545,
+   119315
+  ]
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2015-01-30",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2018-03-16",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2015-01-30",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "C",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R61698",
+    "selNG"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 159311,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 46,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "prefecture"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R1499"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 28,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "12644*04",
+   "titre": "Demande d'autorisation d'acquisition et de détention d'armes et de munitions, de renouvellement d'autorisation et de détention (armes de catégorie B et certaines armes de catégorie A)",
+   "administration": "Préfecture (ministère de l'Intérieur)",
+   "date_maj": "non datée sur le document (dernière version connue : 12644*04)",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_12644.do",
+   "type_pdf": "non interactif (formulaire imprimé, un seul champ AcroForm générique non exploitable)",
+   "n_pages": 3,
+   "methode_extraction": "extraction texte intégral (pypdf) -- l'AcroForm de ce PDF ne comporte qu'un champ générique inexploitable",
+   "dila_fiche_ids": [
+    "R1499"
+   ],
+   "demarche_numerique_ids": [
+    19039,
+    51626,
+    53746,
+    53749,
+    89840,
+    106545,
+    119315
+   ],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Pièces jointes listées selon le cas (\"s'il y a lieu\") : extrait d'acte de naissance avec mentions marginales, carte d'affiliation à une fédération de tir/ball-trap, preuve de sélection en compétition internationale, autorisation de détention d'arme antérieure, justificatif du domicile personnel, avis favorable de la fédération, certificat médical, justificatif du local professionnel ou de la résidence secondaire -- non structurées en cases PJ uniformes, une pièce d'identité est en outre exigée en partie réservée à l'administration. Ce CERFA est aussi dématérialisé sur démarche numérique par au moins 7 préfectures/sous-préfectures, toutes pour le cas particulier \"police municipale/commune\" (19039, 51626, 53746, 53749, 89840, 106545, 119315 -- 6 à 76 dossiers chacune, 6 à 42 champs, 1 à 16 PJ, au plus 1 champ API-isable). Une 8e démarche existe et confirme le même usage à l'échelle d'une commune (démarche numérique #120479, \"Demande d'autorisation d'acquisition, de détention et de conservation d'armes par une commune\", Préfecture de Saône-et-Loire) mais n'est pas présente dans notre corpus extrait -- ses statistiques de champs ne sont donc pas disponibles ici.",
+   "champs": [
+    {
+     "libelle": "Nom / Épouse (nom d'usage, facultatif) / Prénoms (demandeur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date et lieu de naissance (demandeur)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Domicile (adresse)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Profession",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Aucune donnée référencée correspondante pour la profession déclarative."
+    },
+    {
+     "libelle": "Adresse électronique / Numéro de téléphone",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Téléphone\"/\"Courriel\", non API-isables."
+    },
+    {
+     "libelle": "Nom et prénom du cédant (cession entre particuliers)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité d'un tiers (le vendeur de l'arme), pas le déposant."
+    },
+    {
+     "libelle": "Matériel sollicité : catégorie, calibre, nature, nombre d'armes et de munitions",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Données techniques du projet, propres à cette demande."
+    },
+    {
+     "libelle": "Motif (défense/sport/autre) et déclarations sur l'honneur (antécédents psychiatriques, détention actuelle)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Déclarations propres à la demande."
+    },
+    {
+     "libelle": "Caractéristiques techniques des armes -- annexe (type, marque, modèle, calibre, capacité, numéro matricule)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Données techniques du matériel, hors périmètre du référentiel de données personnelles."
+    },
+    {
+     "libelle": "Signature et date",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 10,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 1,
+   "n_champs_non": 2,
+   "n_champs_non_identifie": 0,
+   "n_champs_non_concerne": 5,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 60,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA",
+    "Démarche numérique"
+   ],
+   "volumetrie_dila": 159311,
+   "n_pj_estime": 1,
+   "score": 13,
+   "niveau": "modere",
+   "for_individual": true,
+   "gain_admin_bas": 1081722,
+   "gain_admin_central": 1427427,
+   "gain_admin_haut": 1704628,
+   "gain_usagers_demat": 579892,
+   "gain_usagers_preremplissage_bas": 38659,
+   "gain_usagers_preremplissage_central": 96649,
+   "gain_usagers_preremplissage_haut": 386595,
+   "total_bas": 1700273,
+   "total_central": 2103968,
+   "total_haut": 2671115
+  }
+ }
+}

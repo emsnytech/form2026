@@ -1,0 +1,204 @@
+{
+ "code": "14880",
+ "identite": {
+  "millesime_lu": "02",
+  "millesime_lu_source": "registre (version racine)",
+  "millesimes_registre": [
+   "02"
+  ],
+  "titre": "Permis de conduire - Avis médical",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/14880/02",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "interieur"
+  ],
+  "familles": [
+   "interieur"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'intérieur",
+   "service": "Délégation à la sécurité et à la circulation routières (DSCR)"
+  },
+  "ressources_dila": [
+   "R14006"
+  ],
+  "fiches_dila": [
+   "F1255",
+   "F14836",
+   "F1704",
+   "F20028",
+   "F21761",
+   "F21774",
+   "F21907",
+   "F2686",
+   "F2825",
+   "F2828",
+   "F2830",
+   "F2832",
+   "F2833",
+   "F2843",
+   "F2844",
+   "F2845",
+   "F2846",
+   "F2848",
+   "F2890",
+   "F31027",
+   "F31083",
+   "F31121",
+   "F31124",
+   "F31128",
+   "F31129"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2018-03-06",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2018-04-27",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2018-03-06",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R17121",
+    "selNG"
+   ],
+   [
+    "R31115",
+    "Téléservice"
+   ],
+   [
+    "R36427",
+    "selNG"
+   ],
+   [
+    "R39502",
+    "selNG"
+   ],
+   [
+    "R45443",
+    "selNG"
+   ],
+   [
+    "R49186",
+    "selNG"
+   ],
+   [
+    "R49276",
+    "Téléservice"
+   ],
+   [
+    "R56319",
+    "Téléservice"
+   ],
+   [
+    "R56392",
+    "Téléservice"
+   ],
+   [
+    "R59785",
+    "Téléservice"
+   ],
+   [
+    "R60964",
+    "selNG"
+   ],
+   [
+    "R61572",
+    "selNG"
+   ],
+   [
+    "R63504",
+    "selNG"
+   ],
+   [
+    "R63568",
+    "selNG"
+   ],
+   [
+    "R65232",
+    "Téléservice"
+   ],
+   [
+    "R67361",
+    "Téléservice"
+   ],
+   [
+    "R70625",
+    "selNG"
+   ],
+   [
+    "R73491",
+    "Téléservice"
+   ],
+   [
+    "R73493",
+    "Téléservice"
+   ],
+   [
+    "R73494",
+    "Téléservice"
+   ],
+   [
+    "R73495",
+    "Téléservice"
+   ],
+   [
+    "R73497",
+    "Téléservice"
+   ],
+   [
+    "R73499",
+    "Téléservice"
+   ],
+   [
+    "R76489",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 260798,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 30,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [
+   "4"
+  ],
+  "ressources": [
+   "R14006"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "non analysée"
+}

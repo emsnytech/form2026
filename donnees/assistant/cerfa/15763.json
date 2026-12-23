@@ -1,0 +1,292 @@
+{
+ "code": "15763",
+ "identite": {
+  "millesime_lu": "02",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "02"
+  ],
+  "titre": "Demande d'ouverture des droits à l'Assurance maladie",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/15763/02",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "santeSolidarites"
+  ],
+  "familles": [
+   "travail_sante"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère des solidarités et de la santé",
+   "service": "Direction de la sécurité sociale"
+  },
+  "ressources_dila": [
+   "R45084"
+  ],
+  "fiches_dila": [
+   "F16620",
+   "F32823",
+   "F32824",
+   "F34308"
+  ],
+  "demarches_dn": [
+   32934,
+   28413
+  ]
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2020-01-02",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2020-01-10",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2020-01-02",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R10665",
+    "selNG"
+   ],
+   [
+    "R1165",
+    "selNG"
+   ],
+   [
+    "R3049",
+    "selNG"
+   ],
+   [
+    "R31528",
+    "selNG"
+   ],
+   [
+    "R46083",
+    "selNG"
+   ],
+   [
+    "R49998",
+    "selNG"
+   ],
+   [
+    "R50559",
+    "Téléservice"
+   ],
+   [
+    "R52684",
+    "Téléservice"
+   ],
+   [
+    "R59398",
+    "Téléservice"
+   ]
+  ],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C2",
+    "date": "2026-12-23",
+    "verdict": "à revoir",
+    "service_trouve": "formulaire remplissable sur ameli ; démarche « Gestion des bénéficiaires » sur Démarche Numérique",
+    "url": "https://demarche.numerique.gouv.fr/commencer/gestion-des-beneficiaires-demande-d-ouverture-des",
+    "note": "public et portée de la démarche DN non établis",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ],
+  "marque": "à revoir"
+ },
+ "volumetrie": {
+  "telechargements": 238334,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 34,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "cpam",
+   "msa"
+  ],
+  "nb_etapes": [
+   "5"
+  ],
+  "ressources": [
+   "R45084"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 23,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "15763*02",
+   "titre": "Demander l'ouverture des droits à l'assurance maladie (protection universelle maladie)",
+   "administration": "Organisme d'assurance maladie (CPAM)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_15763.do",
+   "type_pdf": "non interactif (formulaire imprimé)",
+   "n_pages": 2,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm",
+   "dila_fiche_ids": [
+    "R45084"
+   ],
+   "demarche_numerique_ids": [
+    32934,
+    28413
+   ],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Pièces justificatives listées au verso : relevé d'identité bancaire (IBAN) pour le versement des prestations (voir référentiel PJ \"IBAN\", statut partiel) ; photocopie de carte d'identité, passeport ou titre de séjour selon nationalité ; copie de l'acte de naissance (si NIR inconnu et naissance à l'étranger) ; justificatif de résidence en France (bail, quittances, factures...) selon situation ; formulaire S3705 séparé pour le rattachement des enfants mineurs. Ce CERFA est aussi dématérialisé sur démarche numérique par au moins 2 déploiements CPAM (démarche 32934 \"GDB : Demande d'ouverture des droits à l'assurance maladie\", 4 809 dossiers, 35 champs/1 PJ/4 champs API-isables ; démarche 28413 \"Gestion des bénéficiaires - Demande d'ouverture des droits à l'assurance maladie\", 1 dossier, 34 champs/1 PJ/3 API-isables) -- deux versions manifestement proches du même service, avec un taux de champs API-isables nettement supérieur à la moyenne des autres démarches analysées dans ce projet.",
+   "champs": [
+    {
+     "libelle": "Nom et prénoms (demandeur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date et lieu de naissance (demandeur)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Adresse / Code postal / Commune (demandeur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Nationalité (française / UE-EEE-Suisse / autre)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "La nationalité ne fait pas partie du socle d'identité pivot référencé dans ce projet."
+    },
+    {
+     "libelle": "N° de téléphone (demandeur)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond à la donnée référentiel \"Téléphone\", non API-isable."
+    },
+    {
+     "libelle": "Courriel (demandeur)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond à la donnée référentiel \"Courriel\", non API-isable."
+    },
+    {
+     "libelle": "N° de sécurité sociale -- NIR (si en a un)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Pas de donnée référencée correspondante."
+    },
+    {
+     "libelle": "N° d'allocataire CAF (si en a un)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Pas de donnée référencée correspondante dans ce projet."
+    },
+    {
+     "libelle": "Relevé d'identité bancaire (IBAN), pour le versement des prestations",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Référentiel PJ \"IBAN\" -- statut partiel (FICOBA n'est accessible qu'à certains organismes habilités, pas en accès direct généralisé).",
+     "commentaire": null
+    },
+    {
+     "libelle": "Adresse de l'organisme de domiciliation (si pas d'adresse personnelle : CCAS, association agréée)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Cas alternatif, ne concerne pas tous les demandeurs."
+    },
+    {
+     "libelle": "Situation au regard de l'emploi (activité professionnelle / sans activité / autre)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Choix propre à la démarche."
+    },
+    {
+     "libelle": "Date d'arrivée en France (si applicable)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Ne concerne que certains profils de demandeurs."
+    },
+    {
+     "libelle": "Attestation sur l'honneur et signature",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 13,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 2,
+   "n_champs_non": 2,
+   "n_champs_non_identifie": 3,
+   "n_champs_non_concerne": 4,
+   "n_champs_restants_si_dn": 5,
+   "pct_reduction_si_dn": 44,
+   "n_champs_prerempli": 4,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA",
+    "Démarche numérique"
+   ],
+   "volumetrie_dila": 238334,
+   "n_pj_estime": 3,
+   "score": 22,
+   "niveau": "complexe",
+   "for_individual": true,
+   "gain_admin_bas": 1618288,
+   "gain_admin_central": 2135473,
+   "gain_admin_haut": 2550174,
+   "gain_usagers_demat": 867536,
+   "gain_usagers_preremplissage_bas": 57836,
+   "gain_usagers_preremplissage_central": 578357,
+   "gain_usagers_preremplissage_haut": 578357,
+   "total_bas": 2543660,
+   "total_central": 3581366,
+   "total_haut": 3996067,
+   "classement": {
+    "statut": "mention",
+    "categorie": "formulaire_aide",
+    "mention": "À remplir en ligne puis à imprimer et envoyer : cela ne supprime ni l'impression ni l'envoi."
+   }
+  }
+ }
+}

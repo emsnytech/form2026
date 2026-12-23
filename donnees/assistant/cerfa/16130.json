@@ -1,0 +1,224 @@
+{
+ "code": "16130",
+ "identite": {
+  "millesime_lu": "01",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "01"
+  ],
+  "titre": "Déclaration de maladie professionnelle",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/16130/01",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "santeSolidarites"
+  ],
+  "familles": [
+   "travail_sante"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de la santé et des solidarités",
+   "service": "Direction de la sécurité sociale"
+  },
+  "ressources_dila": [
+   "R1344"
+  ],
+  "fiches_dila": [
+   "F176",
+   "F37556"
+  ],
+  "demarches_dn": [
+   3731,
+   4178
+  ]
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2021-01-15",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2021-09-16",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2021-01-15",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "E",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C2",
+    "date": "2026-12-23",
+    "verdict": "aucun",
+    "service_trouve": "",
+    "url": "https://www.formulaires.service-public.fr/gf/cerfa_16130.do",
+    "note": "aucune déclaration en ligne par l'assuré confirmée ; le questionnaire risques professionnels en ligne vient après la déclaration",
+    "methode": "recherche web, aucun PDF ouvert"
+   }
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 269953,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 27,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "cpam",
+   "msa"
+  ],
+  "nb_etapes": [],
+  "ressources": [
+   "R1344"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 21,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "16130*01",
+   "titre": "Déclaration de maladie professionnelle ou demande de reconnaissance de maladie professionnelle",
+   "administration": "Caisse primaire d'assurance maladie (régime général)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_16130.do",
+   "type_pdf": "non interactif (formulaire imprimé)",
+   "n_pages": 2,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm",
+   "dila_fiche_ids": [
+    "R1344"
+   ],
+   "demarche_numerique_ids": [
+    3731,
+    4178
+   ],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Le certificat médical initial est mentionné en introduction comme pièce à joindre ; copie des certificats de travail correspondant aux emplois listés \"autant que possible\" -- non structurés en cases PJ individuelles dans le formulaire lui-même. Un service en ligne équivalent (DAT-MSA) existe uniquement pour le régime agricole -- pas pour le régime général couvert par ce CERFA, donc pas d'alternative en ligne substituable ici. Ce CERFA est aussi dématérialisé sur démarche numérique par au moins 2 déploiements (démarches 3731 et 4178, toutes deux \"Déclaration de Maladie Professionnelle\", organisme non renseigné dans nos données) : 23-24 champs et 2 PJ chacune, 0 champ API-isable dans les deux cas -- volumes très faibles (4 et 1 dossiers) mais confirment que même sur un CERFA techniquement dématérialisé, aucune donnée n'y est préremplie.",
+   "champs": [
+    {
+     "libelle": "Nom et prénom (victime, généralement le déposant)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "N° d'immatriculation sécurité sociale -- NIR (victime)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Numéro de sécurité sociale -- pas de donnée référencée correspondante."
+    },
+    {
+     "libelle": "Date de naissance (victime)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Adresse (victime)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "N° de téléphone / Courriel (victime)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Téléphone\"/\"Courriel\", non API-isables."
+    },
+    {
+     "libelle": "Nom, prénom du déclarant et lien avec la victime (si la victime est décédée)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir, comme pour les autres mentions de tiers déjà exclues du référentiel Nom/Prénom.",
+     "commentaire": "Le déclarant n'est distinct de la victime qu'en cas de décès de celle-ci."
+    },
+    {
+     "libelle": "Nom ou raison sociale et adresse du dernier employeur",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "N° SIRET de l'établissement (dernier employeur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee",
+     "commentaire": "Disponible sur un bulletin de salaire selon la notice."
+    },
+    {
+     "libelle": "Profession exercée / date d'embauche chez le dernier employeur",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond à la donnée référentiel \"Profession\", déclarative et non API-isable."
+    },
+    {
+     "libelle": "Emplois successifs, période d'exposition au risque, nature de la maladie, exposition aux pesticides, première demande (oui/non)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Éléments médicaux et d'historique professionnel propres à cette déclaration."
+    }
+   ],
+   "n_champs": 10,
+   "n_champs_oui": 4,
+   "n_champs_partiel": 2,
+   "n_champs_non": 2,
+   "n_champs_non_identifie": 1,
+   "n_champs_non_concerne": 1,
+   "n_champs_restants_si_dn": 3,
+   "pct_reduction_si_dn": 67,
+   "n_champs_prerempli": 6,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA",
+    "Démarche numérique"
+   ],
+   "volumetrie_dila": 269953,
+   "n_pj_estime": 2,
+   "score": 16,
+   "niveau": "complexe",
+   "for_individual": true,
+   "gain_admin_bas": 1832981,
+   "gain_admin_central": 2418779,
+   "gain_admin_haut": 2888497,
+   "gain_usagers_demat": 982629,
+   "gain_usagers_preremplissage_bas": 65509,
+   "gain_usagers_preremplissage_central": 655086,
+   "gain_usagers_preremplissage_haut": 655086,
+   "total_bas": 2881119,
+   "total_central": 4056494,
+   "total_haut": 4526212
+  }
+ }
+}

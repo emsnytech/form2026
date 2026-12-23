@@ -1,0 +1,319 @@
+{
+ "code": "15983",
+ "identite": {
+  "millesime_lu": "01",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "01"
+  ],
+  "titre": "Designation du veterinaire sanitaire par le detenteur d'animaux",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/15983/01",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "agricultureEtPeche"
+  ],
+  "familles": [
+   "agriculture"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'Agriculture et de l'Alimentation",
+   "service": "SG/SM"
+  },
+  "ressources_dila": [
+   "R54087"
+  ],
+  "fiches_dila": [
+   "F33452",
+   "F34981",
+   "F34986",
+   "F38214",
+   "F39610"
+  ],
+  "demarches_dn": [],
+  "candidats_dn": {
+   "note": "Numéro cité explicitement par une démarche DN publiée (export du 22 décembre 2026) : candidat à vérifier à la main, pas un critère (décision du 23 décembre 2026)",
+   "demarches": [
+    95215
+   ]
+  }
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2019-05-27",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2019-06-10",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2019-05-27",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R17674",
+    "selNG"
+   ],
+   [
+    "R35676",
+    "Téléservice"
+   ],
+   [
+    "R42920",
+    "Téléservice"
+   ],
+   [
+    "R43600",
+    "Téléservice"
+   ],
+   [
+    "R44627",
+    "selNG"
+   ],
+   [
+    "R54088",
+    "selNG"
+   ],
+   [
+    "R59669",
+    "Téléservice"
+   ],
+   [
+    "R61572",
+    "selNG"
+   ],
+   [
+    "R68752",
+    "Téléservice"
+   ],
+   [
+    "R69161",
+    "Téléservice"
+   ]
+  ],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C1",
+    "date": "2026-12-23",
+    "verdict": "erreur",
+    "source": "rapport_C1_20261223.md"
+   }
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 19459,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 187,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [
+   "ddpp"
+  ],
+  "nb_etapes": [
+   "3"
+  ],
+  "ressources": [
+   "R54087"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 2,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "15983*01",
+   "titre": "Désignation du vétérinaire sanitaire par le détenteur d'animaux",
+   "administration": "Direction départementale en charge de la protection des populations",
+   "date_maj": "juin 2019",
+   "url": "https://www.formulaires.service-public.gouv.fr/gf/cerfa_15983.do",
+   "type_pdf": "interactif (formulaire PDF à champs remplissables, AcroForm)",
+   "n_pages": 2,
+   "methode_extraction": "extraction des champs AcroForm (pypdf) -- libellés lus depuis les infobulles (/TU) du formulaire",
+   "dila_fiche_ids": [
+    "R54087"
+   ],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Aucune pièce justificative nommément identifiée dans les champs extraits (AcroForm uniquement -- les pièces éventuellement listées en texte libre hors champ ne sont pas couvertes par cette méthode).",
+   "champs": [
+    {
+     "libelle": "Nom et prénom",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "Détenteur ou vétérinaire selon la section du formulaire."
+    },
+    {
+     "libelle": "Date de naissance (\"Docteur Vétérinaire, né(e) le\")",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance (déjà classés 'oui' dans le référentiel général) -- mais le référentiel général la classe encore 'non' faute de mise à jour : incohérence à corriger."
+    },
+    {
+     "libelle": "Raison sociale",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": null
+    },
+    {
+     "libelle": "N° SIRET",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee",
+     "commentaire": null
+    },
+    {
+     "libelle": "Adresse de l'établissement (ou adresse personnelle du détenteur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Données du répertoire Sirene - Insee (dès lors que le SIRET est saisi ou authentifié via ProConnect).",
+     "commentaire": "\"Oui\" seulement côté professionnel avec SIRET -- côté particulier, l'adresse personnelle relève de l'adresse du déposant lui-même (FranceConnect ne transmet pas d'adresse postale)."
+    },
+    {
+     "libelle": "Complément d'adresse",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Code postal",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Commune",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Téléphone (fixe / mobile)",
+     "occurrences": 2,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond à la donnée référentiel \"Téléphone\", non API-isable."
+    },
+    {
+     "libelle": "Adresse électronique",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond à la donnée référentiel \"Courriel\", non API-isable."
+    },
+    {
+     "libelle": "N° d'Ordre (vétérinaire)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Absent de notre référentiel, aucune API publique connue à ce jour."
+    },
+    {
+     "libelle": "N° NUMAGRIT",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Identifiant agricole (MSA) -- piste d'API non confirmée pour cet usage."
+    },
+    {
+     "libelle": "N° détenteur EDE (Établissement De l'Élevage)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Identifiant agricole (BDNI) -- piste d'API non confirmée."
+    },
+    {
+     "libelle": "N°(s) détenteur(s) SIRE (IFCE, identification équine)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "L'IFCE tient un référentiel numérique (SIRE) mais aucune API publique confirmée pour ce cas d'usage."
+    },
+    {
+     "libelle": "Espèces et activités détenues",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Cases à cocher propres à la déclaration."
+    },
+    {
+     "libelle": "Vous êtes un particulier / un professionnel",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Choix propre à la démarche."
+    },
+    {
+     "libelle": "Signature et date (\"Fait le\")",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 17,
+   "n_champs_oui": 8,
+   "n_champs_partiel": 0,
+   "n_champs_non": 2,
+   "n_champs_non_identifie": 4,
+   "n_champs_non_concerne": 3,
+   "n_champs_restants_si_dn": 6,
+   "pct_reduction_si_dn": 57,
+   "n_champs_prerempli": 8,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA"
+   ],
+   "volumetrie_dila": 19459,
+   "n_pj_estime": 0,
+   "score": 17,
+   "niveau": "complexe",
+   "for_individual": false,
+   "gain_admin_bas": 132127,
+   "gain_admin_central": 174353,
+   "gain_admin_haut": 208211,
+   "gain_usagers_demat": 434909,
+   "gain_usagers_preremplissage_bas": 43491,
+   "gain_usagers_preremplissage_central": 434909,
+   "gain_usagers_preremplissage_haut": 434909,
+   "total_bas": 610527,
+   "total_central": 1044171,
+   "total_haut": 1078029,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_fiche",
+    "mention": "La fiche service-public cite une voie en ligne ; même objet non établi."
+   }
+  }
+ }
+}

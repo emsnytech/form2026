@@ -1,0 +1,230 @@
+{
+ "code": "16139",
+ "identite": {
+  "millesime_lu": "01",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "01"
+  ],
+  "titre": "Requête conjointe aux fins d'homologation d'une convention parentale",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/16139/01",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "justice"
+  ],
+  "familles": [
+   "justice"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de la justice",
+   "service": "DSJ/SDOJI/PORTALIS"
+  },
+  "ressources_dila": [
+   "R58771",
+   "R58774"
+  ],
+  "fiches_dila": [
+   "F10416",
+   "F1329",
+   "F18785",
+   "F18786",
+   "F3133",
+   "F38331",
+   "F991"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2021-03-01",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2023-11-15",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2021-03-01",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "B",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R59746",
+    "Téléservice"
+   ]
+  ],
+  "alt": []
+ },
+ "volumetrie": {
+  "telechargements": 77511,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 77,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [
+   "3",
+   "4"
+  ],
+  "ressources": [
+   "R58771",
+   "R58774"
+  ],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 40,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "16139*01",
+   "titre": "Requête conjointe aux fins d'homologation d'une convention parentale",
+   "administration": "Juge aux affaires familiales (ministère de la Justice)",
+   "date_maj": "non datée sur le document (notice n°52346#01)",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_16139.do",
+   "type_pdf": "non interactif (formulaire imprimé, champs en pointillés)",
+   "n_pages": 4,
+   "methode_extraction": "extraction texte intégral (pypdf) -- ce PDF n'a pas d'AcroForm",
+   "dila_fiche_ids": [
+    "R58771"
+   ],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Pièces à joindre obligatoirement : copie de pièce d'identité, actes de naissance de moins de 3 mois (des deux parents et de chaque enfant concerné), la convention parentale elle-même signée par les deux parents, décisions de justice antérieures le cas échéant ; pièces complémentaires selon la situation : justificatifs de domicile, avis d'imposition et déclarations de revenus, bulletins de salaire, justificatifs de prestations sociales, justificatifs de charges fixes -- non structurées en cases PJ individuelles dans le formulaire lui-même.",
+   "champs": [
+    {
+     "libelle": "Qualité (Père/Mère) / Civilité / Nom de famille / Prénoms (1er parent)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date de naissance (1er parent)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches."
+    },
+    {
+     "libelle": "Lieu de naissance (1er parent)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Adresse (1er parent)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Téléphone portable / Adresse électronique (1er parent)",
+     "occurrences": 1,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond aux données référentiel \"Téléphone\"/\"Courriel\", non API-isables."
+    },
+    {
+     "libelle": "Qualité / Civilité / Nom / Prénoms / Date-lieu de naissance / Adresse / Contact (2nd parent)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir, comme pour les autres mentions de tiers déjà exclues du référentiel Nom/Prénom.",
+     "commentaire": "Requête conjointe signée par les deux parents -- seul celui authentifié comme déposant bénéficie du préremplissage."
+    },
+    {
+     "libelle": "Identité des enfants concernés (nom, prénoms, date/lieu de naissance, adresse, jusqu'à 4)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité de tiers (les enfants), objet de la démarche mais non déposants."
+    },
+    {
+     "libelle": "Nature de la démarche (première demande / modification d'un jugement antérieur)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Choix propre à la démarche."
+    },
+    {
+     "libelle": "Dossier d'assistance éducative ouvert (oui/non), nom du juge pour enfants",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée procédurale propre à ce dossier judiciaire."
+    },
+    {
+     "libelle": "Recours à un médiateur familial (oui/non)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Donnée procédurale propre à ce dossier."
+    },
+    {
+     "libelle": "Signatures des deux demandeurs",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 11,
+   "n_champs_oui": 3,
+   "n_champs_partiel": 2,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 0,
+   "n_champs_non_concerne": 5,
+   "n_champs_restants_si_dn": 1,
+   "pct_reduction_si_dn": 83,
+   "n_champs_prerempli": 5,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA"
+   ],
+   "volumetrie_dila": 77511,
+   "n_pj_estime": 2,
+   "score": 17,
+   "niveau": "complexe",
+   "for_individual": true,
+   "gain_admin_bas": 526300,
+   "gain_admin_central": 694499,
+   "gain_admin_haut": 829368,
+   "gain_usagers_demat": 282140,
+   "gain_usagers_preremplissage_bas": 18809,
+   "gain_usagers_preremplissage_central": 188093,
+   "gain_usagers_preremplissage_haut": 188093,
+   "total_bas": 827249,
+   "total_central": 1164732,
+   "total_haut": 1299601,
+   "classement": {
+    "statut": "retire",
+    "categorie": "A",
+    "motif": "Requête adressée au juge aux affaires familiales : acte de procédure judiciaire, pas une démarche administrative."
+   }
+  }
+ }
+}

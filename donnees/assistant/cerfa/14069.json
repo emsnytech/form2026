@@ -1,0 +1,349 @@
+{
+ "code": "14069",
+ "identite": {
+  "millesime_lu": "05",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "05"
+  ],
+  "titre": "Demande de logement social",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/14069/05",
+  "type": "dynamic",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "transportEquiptLogtTourismeMer"
+  ],
+  "familles": [
+   "transports"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère de l'écologie, de l'énergie, du développement durable et de l'aménagement du territoire",
+   "service": "Direction générale de l'urbanisme, de l'habitat et de la construction / bureau de l'application du droit des sols"
+  },
+  "ressources_dila": [
+   "R149"
+  ],
+  "fiches_dila": [
+   "F10007",
+   "F32880",
+   "F869"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2023-04-06",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2023-04-04",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2023-04-06",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "A",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R34754",
+    "Téléservice"
+   ],
+   [
+    "R78240",
+    "Téléservice"
+   ],
+   [
+    "R78242",
+    "Téléservice"
+   ],
+   [
+    "R78243",
+    "Téléservice"
+   ],
+   [
+    "R78244",
+    "Téléservice"
+   ],
+   [
+    "R78245",
+    "Téléservice"
+   ],
+   [
+    "R78246",
+    "Téléservice"
+   ],
+   [
+    "R78247",
+    "Téléservice"
+   ],
+   [
+    "R78248",
+    "Téléservice"
+   ],
+   [
+    "R78249",
+    "Téléservice"
+   ],
+   [
+    "R78250",
+    "Téléservice"
+   ],
+   [
+    "R78251",
+    "Téléservice"
+   ],
+   [
+    "R78253",
+    "Téléservice"
+   ],
+   [
+    "R78254",
+    "Téléservice"
+   ],
+   [
+    "R78255",
+    "Téléservice"
+   ],
+   [
+    "R78256",
+    "Téléservice"
+   ],
+   [
+    "R78257",
+    "Téléservice"
+   ],
+   [
+    "R78258",
+    "Téléservice"
+   ],
+   [
+    "R78259",
+    "Téléservice"
+   ],
+   [
+    "R78260",
+    "Téléservice"
+   ],
+   [
+    "R78262",
+    "Téléservice"
+   ],
+   [
+    "R78263",
+    "Téléservice"
+   ],
+   [
+    "R78264",
+    "Téléservice"
+   ],
+   [
+    "R78265",
+    "Téléservice"
+   ],
+   [
+    "R78267",
+    "Téléservice"
+   ],
+   [
+    "R78268",
+    "Téléservice"
+   ],
+   [
+    "R78269",
+    "Téléservice"
+   ],
+   [
+    "R78270",
+    "Téléservice"
+   ],
+   [
+    "R78271",
+    "Téléservice"
+   ],
+   [
+    "R78272",
+    "Téléservice"
+   ],
+   [
+    "R78273",
+    "Téléservice"
+   ],
+   [
+    "R78274",
+    "Téléservice"
+   ],
+   [
+    "R78275",
+    "Téléservice"
+   ],
+   [
+    "R78481",
+    "Téléservice"
+   ]
+  ],
+  "alt": [
+   [
+    "R34754",
+    "Téléservice"
+   ]
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 990657,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 5,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 9,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "14069*05",
+   "titre": "Demande de logement social (et renouvellement de demande)",
+   "administration": "Bailleurs sociaux / SNE (Système National d'Enregistrement)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.gouv.fr/gf/cerfa_14069.do",
+   "type_pdf": "interactif (AcroForm)",
+   "n_pages": 12,
+   "methode_extraction": "extraction des champs AcroForm (pypdf) -- 179 libellés distincts sur 447 champs, nombreuses cases à cocher de situation (handicap, hébergement, motif de la demande) non reprises individuellement",
+   "dila_fiche_ids": [],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [
+    {
+     "titre": "Demande de logement social (service en ligne national)",
+     "url": "https://www.demande-logement-social.gouv.fr/index",
+     "portail": "demande-logement-social.gouv.fr (SNE)"
+    }
+   ],
+   "pj_note": "Formulaire de demande initiale -- les pièces justificatives (avis d'imposition, identité...) sont listées dans une notice séparée, pas comme champs du formulaire lui-même.",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom (demandeur)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Date de naissance",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "FranceConnect (particuliers) ou ProConnect (professionnels) -- l'identité du déposant fait partie du socle d'identité pivot transmis à l'authentification, la ressaisie devient redondante pour lui.",
+     "commentaire": "La date de naissance fait partie du socle d'identité pivot FranceConnect au même titre que la civilité, le nom de naissance et le lieu de naissance -- corrigé le 2026-09-19 (voir ligne référentiel dédiée, statut partiel : opt-in par démarche depuis PR#12924, pas garanti sur toutes les démarches)."
+    },
+    {
+     "libelle": "Adresse électronique / Courrier électronique",
+     "occurrences": 2,
+     "statut": "non",
+     "api_correspondante": null,
+     "commentaire": "Correspond à la donnée référentiel \"Courriel\", non API-isable."
+    },
+    {
+     "libelle": "Code postal / Commune (résidence actuelle)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Codemandeur : nom, prénom, date de naissance",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité d'un tiers (conjoint/concubin codemandeur), traité séparément du déposant principal."
+    },
+    {
+     "libelle": "Situation professionnelle (agent de l'État, collectivité, hospitalier, CDD/intérim...)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Catégorie socio-professionnelle déclarative, pas de donnée référencée équivalente exacte."
+    },
+    {
+     "libelle": "Lien de parenté / situation familiale (ascendant, descendant, divorce, enfant...)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Cases à cocher de situation familiale, propres à la demande."
+    },
+    {
+     "libelle": "Besoins particuliers / handicap (déficience, aides techniques, logement adapté...)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Cases à cocher médico-sociales, hors périmètre données/PJ standard -- pourraient recouper la RQTH ou l'AAH (déjà référencées ailleurs) si le formulaire le précisait explicitement."
+    },
+    {
+     "libelle": "Ressources mensuelles (oui/non, montants)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Proche du quotient familial/RFR déjà référencés (API Particulier), mais formulation trop générique ici pour un rapprochement fiable."
+    }
+   ],
+   "n_champs": 9,
+   "n_champs_oui": 2,
+   "n_champs_partiel": 1,
+   "n_champs_non": 1,
+   "n_champs_non_identifie": 2,
+   "n_champs_non_concerne": 3,
+   "n_champs_restants_si_dn": 3,
+   "pct_reduction_si_dn": 50,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [],
+   "volumetrie_dila": 990657,
+   "n_pj_estime": 2,
+   "score": 15,
+   "niveau": "modere",
+   "for_individual": true,
+   "gain_admin_bas": null,
+   "gain_admin_central": null,
+   "gain_admin_haut": null,
+   "gain_usagers_demat": null,
+   "gain_usagers_preremplissage_bas": null,
+   "gain_usagers_preremplissage_central": null,
+   "gain_usagers_preremplissage_haut": null,
+   "total_bas": null,
+   "total_central": null,
+   "total_haut": null,
+   "classement": {
+    "statut": "retire",
+    "categorie": "en_ligne",
+    "motif": "Déjà en ligne sur demande-logement-social.gouv.fr : 747 916 demandes initiales et 1 445 685 renouvellements en ligne (Observatoire, édition du 15 octobre 2026).",
+    "equivalent": {
+     "id": "SP-R34754",
+     "titre": "Demande de logement social en ligne (et renouvellement de demande)",
+     "url": "https://www.demande-logement-social.gouv.fr/compte/connexion"
+    }
+   }
+  }
+ }
+}

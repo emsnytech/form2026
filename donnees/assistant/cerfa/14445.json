@@ -1,0 +1,221 @@
+{
+ "code": "14445",
+ "identite": {
+  "millesime_lu": "02",
+  "millesime_lu_source": "bloc data-cerfa (analyse)",
+  "millesimes_registre": [
+   "02"
+  ],
+  "titre": "Demande de rattachement des enfants mineurs à l'un ou aux deux parents",
+  "url_pdf": "https://www.formulaires.service-public.gouv.fr/cerfas/14445/02",
+  "type": "static",
+  "hors_registre": false
+ },
+ "rattachement": {
+  "attribution_registre": [
+   "santeSolidarites"
+  ],
+  "familles": [
+   "travail_sante"
+  ],
+  "familles_source": "ministeres.json (codes_registre_dila), 21 familles",
+  "emetteur": {
+   "ministere": "Ministère travail, emploi,santé",
+   "service": "Direction de la sécurité sociale"
+  },
+  "ressources_dila": [
+   "R16671"
+  ],
+  "fiches_dila": [
+   "F16225",
+   "F16620"
+  ],
+  "demarches_dn": []
+ },
+ "dates": {
+  "DateCreation": {
+   "valeur": "2016-05-06",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateEffet": {
+   "valeur": "2019-02-22",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  },
+  "DateHomologation": {
+   "valeur": "2016-05-06",
+   "source": "registre CERFA de la DILA, extraction du 2026-12-16"
+  }
+ },
+ "strate": {
+  "valeur": "C",
+  "regle": "cinq règles de strates_service_en_ligne.py (consigne C2), lues dans l'export DILA brut ; A : ServiceEnLigneAlternatif sur la ressource ; B : la fiche parente porte un Téléservice ; C : un selNG seulement ; D : aucune fiche parente ; E : fiche parente sans service en ligne",
+  "decidee_par": "cinq règles",
+  "export_dila": {
+   "particuliers": "2026-12-08",
+   "professionnels": "2026-12-08",
+   "associations": "2026-05-20"
+  },
+  "services": [
+   [
+    "R1165",
+    "selNG"
+   ],
+   [
+    "R1361",
+    "selNG"
+   ],
+   [
+    "R18438",
+    "selNG"
+   ],
+   [
+    "R3049",
+    "selNG"
+   ],
+   [
+    "R3120",
+    "selNG"
+   ]
+  ],
+  "alt": [],
+  "verifications": [
+   {
+    "tirage": "C1",
+    "date": "2026-12-23",
+    "verdict": "erreur",
+    "source": "rapport_C1_20261223.md"
+   }
+  ]
+ },
+ "volumetrie": {
+  "telechargements": 92905,
+  "periode": "un an à fin 2024 (téléchargements sur formulaires.service-public.fr, toutes versions)",
+  "rang": 68,
+  "source": "donnees/gains/telechargements_dila.csv"
+ },
+ "gisement": {
+  "pivot_local": [],
+  "nb_etapes": [],
+  "ressources": [],
+  "source": "gisement_dila.json (export DILA : {'particuliers': '2026-12-08', 'professionnels': '2026-12-08', 'associations': '2026-05-20'})"
+ },
+ "definitions": {
+  "absent_dila_formulaires": false,
+  "absent_dila_formulaires_definition": "code absent de dila_formulaires.jsonl (numero_cerfa, texte avant « * ») : 622 codes du registre",
+  "cite_par_aucune_fiche": false,
+  "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
+ },
+ "statut_analyse": "analysée",
+ "analyse": {
+  "rang_bloc": 35,
+  "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
+  "ligne": {
+   "cerfa": "14445*02",
+   "titre": "Demande de rattachement des enfants à l'un ou aux deux parents - Assurances maladie et maternité",
+   "administration": "Organisme d'assurance maladie (CPAM)",
+   "date_maj": "non datée sur le document",
+   "url": "https://www.formulaires.service-public.fr/gf/cerfa_14445.do",
+   "type_pdf": "interactif (AcroForm) mais sans tooltips exploitables (encodage de police défaillant à l'extraction) -- noms de champs internes utilisés en complément",
+   "n_pages": 3,
+   "methode_extraction": "extraction texte intégral (pypdf) -- police du PDF mal encodée (glyphes /g...) rendant le texte partiellement illisible ; les 40 noms de champs AcroForm internes (NOM PAR 1, SS PAR 1, N ENF 1...) ont servi à confirmer la structure du formulaire",
+   "dila_fiche_ids": [
+    "R16671"
+   ],
+   "demarche_numerique_ids": [],
+   "essentielle_ids": [],
+   "demarches_locales": [],
+   "pj_note": "Pour un enfant né en France dont le numéro de sécurité sociale est connu : copie du livret de famille à jour ou extrait d'acte de naissance de l'enfant (ou document attestant la tutelle/le recueil de l'enfant). Pour un enfant né à l'étranger sans numéro de sécurité sociale : acte de naissance et pièce d'identité de l'enfant, ou certificat de contrôle médical délivré par l'OFII dans le cadre du regroupement familial.",
+   "champs": [
+    {
+     "libelle": "Nom / Prénom (parent demandant le rattachement, jusqu'à 2)",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir, comme pour les autres mentions de tiers déjà exclues du référentiel Nom/Prénom.",
+     "commentaire": "Formulaire multi-signataires -- 'oui' seulement pour celui des deux parents qui est effectivement le déposant authentifié."
+    },
+    {
+     "libelle": "Numéro de sécurité sociale (parent)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Numéro de sécurité sociale -- pas de donnée référencée correspondante."
+    },
+    {
+     "libelle": "Adresse (parent)",
+     "occurrences": 1,
+     "statut": "oui",
+     "api_correspondante": "Type de champ natif \"adresse\" de démarches-simplifiées, adossé à la Base Adresse Nationale (BAN) -- autocomplétion code postal/commune, indépendante du SIRET.",
+     "commentaire": null
+    },
+    {
+     "libelle": "Lien de parenté (parent-enfant)",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Choix propre à la démarche."
+    },
+    {
+     "libelle": "Nom et adresse de l'organisme d'assurance maladie (parent)",
+     "occurrences": 1,
+     "statut": "non_identifie",
+     "api_correspondante": null,
+     "commentaire": "Identifiant d'organisme, pas de donnée référencée correspondante dans ce projet."
+    },
+    {
+     "libelle": "Identité des enfants à rattacher (nom/prénom/date de naissance), jusqu'à 5",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Identité de tiers (les enfants), pas le déposant."
+    },
+    {
+     "libelle": "Nom / Prénom du parent destinataire des courriers",
+     "occurrences": 1,
+     "statut": "partiel",
+     "api_correspondante": "Oui seulement si la personne désignée est le déposant lui-même, authentifié via FranceConnect/ProConnect -- s'il s'agit d'un tiers, la donnée reste à ressaisir, comme pour les autres mentions de tiers déjà exclues du référentiel Nom/Prénom.",
+     "commentaire": "Oui seulement si ce parent est le déposant authentifié."
+    },
+    {
+     "libelle": "Signature et date",
+     "occurrences": 1,
+     "statut": "non_concerne",
+     "api_correspondante": null,
+     "commentaire": "Horodatage/signature électronique natifs de la plateforme."
+    }
+   ],
+   "n_champs": 8,
+   "n_champs_oui": 1,
+   "n_champs_partiel": 2,
+   "n_champs_non": 0,
+   "n_champs_non_identifie": 2,
+   "n_champs_non_concerne": 3,
+   "n_champs_restants_si_dn": 2,
+   "pct_reduction_si_dn": 60,
+   "n_champs_prerempli": 3,
+   "n_pj": 0,
+   "referentiels": [
+    "DILA"
+   ],
+   "volumetrie_dila": 92905,
+   "n_pj_estime": 2,
+   "score": 14,
+   "niveau": "modere",
+   "for_individual": true,
+   "gain_admin_bas": 630825,
+   "gain_admin_central": 832429,
+   "gain_admin_haut": 994083,
+   "gain_usagers_demat": 338174,
+   "gain_usagers_preremplissage_bas": 22545,
+   "gain_usagers_preremplissage_central": 56362,
+   "gain_usagers_preremplissage_haut": 225449,
+   "total_bas": 991544,
+   "total_central": 1226965,
+   "total_haut": 1557706,
+   "classement": {
+    "statut": "mention",
+    "categorie": "en_ligne_fiche",
+    "mention": "La fiche service-public cite une voie en ligne ; même objet non établi."
+   }
+  }
+ }
+}
