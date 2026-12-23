@@ -24,7 +24,12 @@ Le thème sombre n'est pas évalué (la charte n'en a pas) ; il est seulement re
 Cas faux (vus en échec à chaque lancement) : un --accent changé d'un chiffre (le jeton est nommé), un jeton ajouté hors
 liste, une police Google Fonts, une entrée d'inventaire sans page, une page nouvelle non listée, une page de l'inventaire qui
 s'aggrave, une page de l'inventaire devenue conforme, un jeton de la charte employé mais absent, un fichier .html suivi sans
-<!doctype> ni <html> et hors charte (dépôt git temporaire).
+<!doctype> ni <html> et hors charte (dépôt git temporaire), une exception de cible périmée, une série de données liée à --warn.
+
+Cibles : EXCEPTIONS_CIBLES nomme les cibles de moins de 44 px gardées par décision (page, sélecteur, raison, date) ; une
+exception périmée fait échouer le contrôle (CP13), sur le modèle de l'exception noindex de DÉMAT'IA (test_noindex.py, N4).
+Séries de données : les jetons de SERIES (--serie-cout) sont des jetons de charte, déclarés dans commun.css avec une valeur
+propre (CP15) : la série « coût » a la même couleur que --warn, sans en dépendre.
 """
 import json, re, subprocess, sys
 from collections import deque
@@ -45,9 +50,6 @@ EXCEPTIONS_PAGES = {
     "trouver-sa-demarche.html": {k: _ACC for k in ("acc-tc", "acc-pc", "acc-nc", "vig")},
     "trouver-sa-demarche-comment.html": {k: _ACC for k in ("acc-tc", "acc-pc", "acc-nc", "vig")},
     # Lot 2 (23 décembre 2026) : couleurs qui codent une donnée, gardées au cas par cas (décision D3), soumises à validation.
-    **{p: {"serie-cout": "série « coût de la plateforme » des graphiques et de la pièce « 1 € investi » : ni vigilance (--warn), "
-                         "ni confondue avec --usager ou --accent, verts ; ancien ambre gardé, texte blanc à 5,02:1 ; 23 décembre 2026"}
-       for p in ("simulateur-gains-dematerialisation.html", "compteur-roi.html", "cadrage-dematerialisation.html")},
     "atelier-lego.html": {
         **{f"b{i}": "couleur de la couche n° " + str(i) + " de l'atelier (brique, palette et légende) : distingue les couches empilées ; 23 décembre 2026" for i in range(1, 10)},
         "dn": "brique Démarche Numérique, socle de l'empilement : distincte des neuf couches ; 23 décembre 2026",
@@ -58,6 +60,18 @@ EXCEPTIONS_PAGES = {
         "f-data": "alias de la famille de la charte (Arial) pour les légendes, monospace retiré ; 22 décembre 2026",
     },
 }
+
+# Cibles de moins de 44 px gardées par décision, page par page : (page, sélecteur) → raison et date. Une exception est
+# périmée (et le contrôle échoue) si la page disparaît, si le sélecteur n'a plus de règle, ou si sa règle porte désormais
+# la cible à 44 px (min-height ou height ≥ 44 px, ou var(--cible-tactile)) : il faut alors la retirer d'ici.
+EXCEPTIONS_CIBLES = {
+    ("atelier-lego.html", ".chip"): "petits boutons des briques (répartition 100 % à 0 %, « Relier », « ✕ ») : 18 à 21 px de haut, sous les "
+        "44 px de la charte et sous les 24 px de WCAG 2.5.8 (à 390 px, 12 sur 24 échouent aussi l'exception d'espacement) ; "
+        "les agrandir referait la brique. Décision de l'éditeur du 23 décembre 2026 (lot 2 de la charte)",
+}
+# Jetons de série de données de commun.css : valeur écrite en dur, jamais un renvoi vers une couleur de sens, pour qu'un
+# changement de --warn ne déplace pas la série, et inversement (décision du 23 décembre 2026).
+SERIES = ("serie-cout",)
 
 # Pages hors charte constatées le 22 décembre 2026 (python3 scripts/test_charte_pages.py --mesure). Écart mesuré :
 # accent (valeur constatée, ou « absent »), polices (familles hors charte ou chargées), autres (lien commun.css absent,
@@ -152,6 +166,33 @@ def ecarts(m, page, ch):
     hors = [k for k in m["jetons_hors_charte"] if k not in declares and k not in JETONS]
     if hors: e.append("jetons hors charte non déclarés : " + ", ".join("--" + k for k in hors))
     return e
+
+
+def regle(css, selecteur):
+    """Corps de la première règle dont le sélecteur est exactement `selecteur`, ou None."""
+    m = re.search(r"(?:^|[}\s>])" + re.escape(selecteur) + r"\s*\{([^}]*)\}", sans_commentaires(css))
+    return m[1] if m else None
+
+
+def cibles_perimees(exceptions, lire):
+    """Exceptions de cible périmées : [(page, sélecteur, motif)]. `lire(page)` rend le HTML ou None."""
+    out = []
+    for (page, sel), raison in exceptions.items():
+        html = lire(page)
+        if html is None: out.append((page, sel, "page absente")); continue
+        if not raison.strip(): out.append((page, sel, "raison vide")); continue
+        corps = regle(html, sel)
+        if corps is None: out.append((page, sel, "aucune règle pour ce sélecteur")); continue
+        for prop, val in re.findall(r"(min-height|height)\s*:\s*([^;]+)", corps):
+            px = re.fullmatch(r"\s*([\d.]+)px\s*", val)
+            if "--cible-tactile" in val or (px and float(px[1]) >= 44): out.append((page, sel, f"{prop}:{val.strip()} : cible atteinte"))
+    return out
+
+
+def series_dependantes(commun_css):
+    """Jetons de série absents de commun.css ou qui renvoient à un autre jeton (var(...)) au lieu d'une valeur propre."""
+    j = racine(commun_css)
+    return [k for k in SERIES if not re.fullmatch(r"#[0-9a-f]{6}", (j.get(k) or ""))]
 
 
 def atteignables():
@@ -275,6 +316,21 @@ def main():
             mesure.__globals__["RACINE"] = orig
     verifie("CP12 cas faux : un fichier .html suivi sans <!doctype> ni <html>, hors charte, est contrôlé et échoue",
             vus == ["fragment.html"] and any("fragment.html" in x and "--accent #1d4ed8" in x and "fonts.googleapis.com" in x for x in f9), f"{vus} {f9}")
+    lire = lambda p: (RACINE / p).read_text(encoding="utf-8", errors="ignore") if (RACINE / p).exists() else None
+    per = cibles_perimees(EXCEPTIONS_CIBLES, lire)
+    verifie(f"CP13 {len(EXCEPTIONS_CIBLES)} exception(s) de cible nommée(s), datée(s), motivée(s), non périmée(s) : "
+            + ", ".join(f"{p} {s}" for p, s in EXCEPTIONS_CIBLES), not per, str(per))
+    ex = {("atelier-lego.html", ".chip"): "raison"}
+    f10 = cibles_perimees(ex, lambda p: "<style>.chip{min-height:var(--cible-tactile);padding:2px 6px}</style>")
+    f11 = cibles_perimees(ex, lambda p: "<style>.puce{padding:2px 6px}</style>")
+    f12 = cibles_perimees(ex, lambda p: None)
+    verifie("CP14 cas faux : une exception de cible périmée échoue (cible portée à 44 px, sélecteur disparu, page absente)",
+            len(f10) == 1 and "cible atteinte" in f10[0][2] and len(f11) == 1 and len(f12) == 1, f"{f10} {f11} {f12}")
+    commun = (RACINE / "commun.css").read_text(encoding="utf-8")
+    verifie(f"CP15 jetons de série de commun.css à valeur propre, indépendants des couleurs de sens : {', '.join('--' + k for k in SERIES)}",
+            not series_dependantes(commun), str(series_dependantes(commun)))
+    faux = commun.replace("--serie-cout:#b45309;", "--serie-cout:var(--warn);", 1)
+    verifie("CP16 cas faux : --serie-cout:var(--warn) (série liée à la vigilance) échoue", faux != commun and series_dependantes(faux) == ["serie-cout"])
     sys.exit(0 if ok else 1)
 
 
