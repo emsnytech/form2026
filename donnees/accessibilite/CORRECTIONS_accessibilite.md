@@ -75,6 +75,12 @@ Source : Caisse des Dépôts, chiffres clés de l'accessibilité numérique de l
 | SOLTéA | partiel 91,07 % | espace connecté des employeurs ; portail d'information 89,09 % |
 | Mon Parcours Handicap | conforme 100 % | site et espace personnel |
 
+### 23 décembre 2026 : ANTS, France Titres, relevé de l'observatoire d'octobre 2026
+
+| Service | Avant | Après | Relevé |
+|---|---|---|---|
+| ANTS, France Titres | partiel, 40 à 100 % (observatoire T3 2025, 16 démarches, dont 7 non conformes) | partiel, 39,7 à 73,2 % (statut inchangé) | observatoire DINUM, édition d'octobre 2026 : 12 démarches sur ants.gouv.fr, 6 partiellement conformes, 6 non conformes, dont une sans taux ; le rapport d'activité 2025 de France Titres annonce SIV 40 %, permis 66 %, portail 79 %, pré-demande passeport/CNI 100 % |
+
 ## Signaler une erreur
 
 Une déclaration plus récente, ou un périmètre mal attribué : ouvrir une [issue](https://github.com/emsnytech/form2026/issues) en citant le service et l'adresse de la déclaration. La correction est datée ici.
