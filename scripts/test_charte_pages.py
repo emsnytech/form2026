@@ -17,11 +17,14 @@ démarche » (couleurs). Ce contrôle couvre toutes les pages, en trois groupes 
   Le contrôle échoue si l'écart d'une page s'aggrave (nouvel écart, nouvelle police, autre accent), et si une page de
   l'inventaire devient conforme sans en être retirée (inventaire périmé, comme N4 pour le noindex).
 - Toute page nouvelle doit être stricte et conforme, ou inscrite à l'inventaire : aucune page n'échappe au contrôle.
+  « Page » = tout fichier .html suivi par git, avec ou sans <!doctype> ni <html> (jusqu'au 23 décembre 2026, les fichiers
+  sans l'un ni l'autre étaient ignorés : explorer.html et les deux gabarits des fiches ministères échappaient au contrôle).
 
 Le thème sombre n'est pas évalué (la charte n'en a pas) ; il est seulement relevé dans la mesure.
 Cas faux (vus en échec à chaque lancement) : un --accent changé d'un chiffre (le jeton est nommé), un jeton ajouté hors
 liste, une police Google Fonts, une entrée d'inventaire sans page, une page nouvelle non listée, une page de l'inventaire qui
-s'aggrave, une page de l'inventaire devenue conforme.
+s'aggrave, une page de l'inventaire devenue conforme, un jeton de la charte employé mais absent, un fichier .html suivi sans
+<!doctype> ni <html> et hors charte (dépôt git temporaire).
 """
 import json, re, subprocess, sys
 from collections import deque
@@ -50,9 +53,11 @@ EXCEPTIONS_PAGES = {
 INVENTAIRE = {k: v for k, v in json.loads((Path(__file__).with_name("charte_inventaire.json")).read_text(encoding="utf-8")).items() if not k.startswith("_")}
 
 
-def pages():
-    out = subprocess.run(["git", "ls-files", "*.html"], cwd=RACINE, capture_output=True, text=True).stdout.split()
-    return [p for p in out if re.search(r"<!doctype html|<html", (RACINE / p).read_text(encoding="utf-8", errors="ignore")[:3000], re.I)]
+def pages(racine=None):
+    """Tout fichier .html suivi par git, page complète ou fragment : un fichier sans <!doctype> ni <html> (explorer.html,
+    gabarits des fiches ministères) est publié ou recopié tel quel et reste soumis à la charte (lot 0, 23 décembre 2026)."""
+    out = subprocess.run(["git", "ls-files", "-z", "*.html"], cwd=racine or RACINE, capture_output=True, text=True).stdout
+    return [p for p in out.split("\0") if p.endswith(".html")]
 
 
 def sans_commentaires(t):
@@ -240,6 +245,24 @@ def main():
     verifie("CP10 cas faux : une page de l'inventaire devenue conforme échoue tant qu'elle n'en est pas retirée", any("périmée" in x for x in f7), str(f7))
     f8 = avec(vrai.replace("--paper:#fbf9f5;", "", 1))
     verifie("CP11 cas faux : un jeton de la charte employé (var(--paper)) mais absent du :root échoue", any("--paper employé mais non défini" in x for x in f8), str(f8))
+    # Cas faux : un fragment .html suivi par git, sans <!doctype> ni <html>, hors charte (accent bleu, Google Fonts),
+    # dans un dépôt git temporaire. pages() doit le retenir, et le contrôle échouer.
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "commun.css").write_text((RACINE / "commun.css").read_text(encoding="utf-8"), encoding="utf-8")
+        (Path(d) / "fragment.html").write_text('<meta charset="utf-8">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter">\n'
+                                               '<style>:root{--accent:#1d4ed8}body{font-family:"Inter",sans-serif;color:var(--accent)}</style>\n<p>x</p>\n', encoding="utf-8")
+        subprocess.run(["git", "init", "-q", d], check=True)
+        subprocess.run(["git", "add", "fragment.html", "commun.css"], cwd=d, check=True)
+        orig = mesure.__globals__["RACINE"]
+        mesure.__globals__["RACINE"] = Path(d)
+        try:
+            vus = pages(d)
+            f9 = controle(vus, ch, set(), EXCEPTIONS_PAGES, {}, STRICTES)
+        finally:
+            mesure.__globals__["RACINE"] = orig
+    verifie("CP12 cas faux : un fichier .html suivi sans <!doctype> ni <html>, hors charte, est contrôlé et échoue",
+            vus == ["fragment.html"] and any("fragment.html" in x and "--accent #1d4ed8" in x and "fonts.googleapis.com" in x for x in f9), f"{vus} {f9}")
     sys.exit(0 if ok else 1)
 
 

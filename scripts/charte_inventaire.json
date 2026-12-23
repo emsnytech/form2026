@@ -1,5 +1,5 @@
 {
- "_objet": "Pages hors charte FORM 2026 (13 décembre 2026) constatées le 22 décembre 2026, écart mesuré par python3 scripts/test_charte_pages.py --mesure ; lu par ce contrôle. Une page conforme en est retirée ; une page qui s'aggrave fait échouer le contrôle.",
+ "_objet": "Pages hors charte FORM 2026 (13 décembre 2026) constatées le 22 décembre 2026, écart mesuré par python3 scripts/test_charte_pages.py --mesure ; lu par ce contrôle. Une page conforme en est retirée ; une page qui s'aggrave fait échouer le contrôle. Le 23 décembre 2026 (lot 0), trois fichiers .html suivis sans <!doctype> ni <html>, jusque-là ignorés, y entrent : explorer.html et les deux gabarits des fiches ministères.",
  "_date": "2026-12-22",
  "agent-public.html": {
   "atteignable": true,
@@ -226,6 +226,33 @@
    "polices hors charte : -apple-system, segoe ui, system-ui"
   ]
  },
+ "donnees/fiches-ministeres/methode/fiche/gabarit_fiche.html": {
+  "atteignable": true,
+  "accent": "#b45309",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "ibm plex mono",
+   "menlo",
+   "monospace",
+   "segoe ui",
+   "sf mono",
+   "source sans 3",
+   "system-ui",
+   "ui-monospace"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #b45309 (charte #0b5d52)",
+   "polices hors charte : -apple-system, ibm plex mono, menlo, monospace, segoe ui, sf mono, source sans 3, system-ui, ui-monospace",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --admin-soft, --f-body, --f-data, --f-display, --line-2, --q0, --q1, --q2, --q3, --q4, --q5, --rule-2, --s1, --s2, --s3, --s4, --usager-soft, --warn-bg, --warn-soft"
+  ]
+ },
  "donnees/fiches-ministeres/methode/fiche/gabarit_index.html": {
   "atteignable": true,
   "accent": "#b45309",
@@ -246,6 +273,23 @@
    "polices hors charte : -apple-system, segoe ui, source sans 3, system-ui",
    "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
    "jetons hors charte non déclarés : --min-soft"
+  ]
+ },
+ "donnees/fiches-ministeres/methode/fiche/gabarit_justice.html": {
+  "atteignable": true,
+  "accent": "absent",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "aucune famille déclarée (police par défaut du navigateur)"
+  ],
+  "lie_commun_css": false,
+  "theme_sombre": false,
+  "ecarts": [
+   "polices hors charte : aucune famille déclarée (police par défaut du navigateur)",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com"
   ]
  },
  "donnees/fiches-ministeres/methode/index.html": {
@@ -324,6 +368,31 @@
   "theme_sombre": true,
   "ecarts": [
    "polices hors charte : -apple-system, segoe ui, system-ui"
+  ]
+ },
+ "explorer.html": {
+  "atteignable": true,
+  "accent": "#1d4ed8",
+  "polices_chargees": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "polices_hors_charte": [
+   "-apple-system",
+   "ibm plex mono",
+   "monospace",
+   "segoe ui",
+   "source sans 3",
+   "system-ui",
+   "ui-monospace"
+  ],
+  "lie_commun_css": true,
+  "theme_sombre": true,
+  "ecarts": [
+   "--accent #1d4ed8 (charte #0b5d52)",
+   "polices hors charte : -apple-system, ibm plex mono, monospace, segoe ui, source sans 3, system-ui, ui-monospace",
+   "polices chargées : fonts.googleapis.com, fonts.gstatic.com",
+   "jetons hors charte non déclarés : --accent-soft, --admin-soft, --cat-agent_public, --cat-agent_public-soft, --cat-association, --cat-association-soft, --cat-collectivite, --cat-collectivite-soft, --cat-entreprise, --cat-entreprise-soft, --cat-indetermine, --cat-indetermine-soft, --cat-mixte, --cat-mixte-soft, --cat-non_classe, --cat-non_classe-soft, --cat-particulier, --cat-particulier-soft, --cat-personne_morale, --cat-personne_morale-soft, --ink-soft, --line-strong, --mode-3, --mode-3-soft, --paper-raised, --status-non, --status-non-soft, --status-open_data, --status-open_data-soft, --status-oui, --status-oui-soft, --status-partiel, --status-partiel-soft, --tab-cerfa, --tab-cerfa-soft, --tab-demarches, --tab-demarches-soft, --tab-dila, --tab-dila-soft, --tab-donnees, --tab-donnees-soft, --tab-essentielles, --tab-essentielles-soft, --tab-evenement, --tab-evenement-soft, --tab-overview, --tab-overview-soft, --tab-pj, --tab-pj-soft, --tab-registre, --tab-registre-soft, --tab-rida, --tab-rida-soft, --tab-simulateur, --tab-simulateur-soft, --tab-stats, --tab-stats-soft, --tab-toutes, --tab-toutes-soft, --usager-soft, --warn-soft"
   ]
  },
  "fiches-ministeres/education.html": {
