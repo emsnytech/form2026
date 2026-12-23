@@ -13,62 +13,47 @@
 <meta property="og:description" content="Vérifiez, fonction par fonction, ce que couvre votre outil, et ce qui reste comparable avec les chiffres publiés. Elle mesure la couverture d'un périmètre commun, pas la qualité des outils.">
 <meta property="og:url" content="https://emsnytech.github.io/form2026/comparer-cadre-fonctionnel.html">
 <meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
 <style>
 :root{
-  --ink:#1e2022; --muted:#5c6066; --paper:#fbf9f5; --surface:#ffffff; --line:#e2dfd7;
-  --admin:#1d4ed8; --admin-soft:#eff6ff; --usager:#15803d; --usager-soft:#f0fdf4; --accent:#b45309; --warn:#b45309; --warn-soft:#fffbeb; --bad:#b91c1c;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ink:#f3f4f6; --muted:#9ca3af; --paper:#18181b; --surface:#27272a; --line:#3f3f46;
-    --admin:#60a5fa; --admin-soft:#1e3a8a; --usager:#4ade80; --usager-soft:#14532d; --accent:#f59e0b; --warn:#f59e0b; --warn-soft:#451a03; --bad:#f87171;
-  }
-}
-:root[data-theme="dark"]{
-  --ink:#f3f4f6; --muted:#9ca3af; --paper:#18181b; --surface:#27272a; --line:#3f3f46;
-  --admin:#60a5fa; --admin-soft:#1e3a8a; --usager:#4ade80; --usager-soft:#14532d; --accent:#f59e0b; --warn:#f59e0b; --warn-soft:#451a03; --bad:#f87171;
 }
 
 .starter .row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin:.6rem 0 0}
 select{font:inherit;padding:.45rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);min-width:min(100%,22rem)}
-select:focus-visible{outline:3px solid var(--admin);outline-offset:2px}
-.warn{background:var(--warn-soft);border-left:4px solid var(--warn);padding:.6rem .8rem;border-radius:6px;font-size:.9rem;margin:.7rem 0 0}
+select:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
+.warn{background:var(--warn-doux);border-left:4px solid var(--warn);padding:.6rem .8rem;border-radius:6px;font-size:.9rem;margin:.7rem 0 0}
 .scroll{overflow-x:auto}
 table.cmp th,table.cmp td{white-space:normal}
 table.cmp td:nth-child(6){white-space:nowrap}
 table.cmp td:first-child{font-weight:600;min-width:11rem}
-table.cmp tr.sel td{background:var(--admin-soft)}
-.lg{height:2.1rem;width:5.6rem;object-fit:contain;vertical-align:middle;margin-right:.55rem;background:#fff;border:1px solid var(--line,#ddd);border-radius:4px;padding:2px}.ini{display:inline-flex;align-items:center;justify-content:center;height:2.1rem;width:5.6rem;margin-right:.55rem;vertical-align:middle;border:1px dashed var(--line,#bbb);border-radius:4px;font-size:.8rem;font-weight:700;color:var(--muted,#666)}.lgn{display:inline-flex;align-items:center}table.cmp td.osok{background:var(--usager-soft);color:var(--usager);font-weight:700}
-table.cmp tr.sel td.osok{background:var(--usager-soft)}
+table.cmp tr.sel td{background:var(--admin-doux)}
+.lg{height:2.1rem;width:5.6rem;object-fit:contain;vertical-align:middle;margin-right:.55rem;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:2px}.ini{display:inline-flex;align-items:center;justify-content:center;height:2.1rem;width:5.6rem;margin-right:.55rem;vertical-align:middle;border:1px dashed var(--line2);border-radius:4px;font-size:.8rem;font-weight:700;color:var(--muted)}.lgn{display:inline-flex;align-items:center}table.cmp td.osok{background:var(--usager-doux);color:var(--usager);font-weight:700}
+table.cmp tr.sel td.osok{background:var(--usager-doux)}
 table.cmp .thb{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 table.cmp .thb:hover{text-decoration:underline}
-table.cmp .thb:focus-visible{outline:2px solid var(--admin);outline-offset:2px}
+table.cmp .thb:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
 table.cmp th[aria-sort=ascending] .thb::after{content:" ▲";font-size:.7em}
 table.cmp th[aria-sort=descending] .thb::after{content:" ▼";font-size:.7em}
-.cmp .link{background:none;border:0;color:var(--admin);text-decoration:underline;padding:0;font-size:.85rem}
+.cmp .link{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:.85rem}
 .sr{position:absolute;left:-9999px}
-.ghost[aria-pressed="true"]{border-color:var(--admin);color:var(--admin);font-weight:700}
 
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem 1rem;margin:.8rem 0}
 .cgrid label{display:flex;flex-direction:column;gap:.25rem;font-size:.9rem;font-weight:600}
 .cgrid input{font:inherit;padding:.4rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font-weight:400}
-.cgrid input:focus-visible{outline:3px solid var(--admin);outline-offset:2px}
-.lic{background:var(--admin-soft);border-radius:6px;padding:.5rem .7rem;font-size:.9rem;margin:.6rem 0}
+.cgrid input:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
+.lic{background:var(--admin-doux);border-radius:6px;padding:.5rem .7rem;font-size:.9rem;margin:.6rem 0}
 .lic:empty{display:none}
 .out table{width:100%}
 .out .big{font-size:1.15rem;font-weight:700}
 .out .msg{margin:.6rem 0 0}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--admin)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--police)}
+a{color:var(--accent)}
 .wrap{max-width:1160px;margin:0 auto;padding:2.2rem 1.25rem 3rem}
-h1,h2,h3{font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;line-height:1.2;margin:0}
+h1,h2,h3{font-family:var(--police);font-weight:800;line-height:1.2;margin:0}
 h1{font-size:clamp(1.7rem,3.6vw,2.4rem);max-width:30ch}
 h2{font-size:1.2rem}
 h3{font-size:1rem;margin:0 0 .4rem}
@@ -77,7 +62,7 @@ h3{font-size:1rem;margin:0 0 .4rem}
 .small{font-size:.85rem;color:var(--muted);margin:.35rem 0 0}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:1.5rem;margin-top:1.8rem;align-items:start}
 @media (max-width:920px){.layout{grid-template-columns:1fr}}
-.encart{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:1.1rem 1.3rem;margin-top:1.6rem}
+.encart{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--warn);border-radius:10px;padding:1.1rem 1.3rem;margin-top:1.6rem}
 .encart h2{margin-bottom:.5rem}
 .encart p{margin:.4rem 0}
 .block{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.2rem;margin-bottom:1.1rem}
@@ -88,19 +73,18 @@ h3{font-size:1rem;margin:0 0 .4rem}
 .fn .why{font-size:.88rem;color:var(--muted);margin:.15rem 0 .5rem}
 .tag{display:inline-block;font-size:.75rem;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:0 .5rem;margin-left:.4rem;vertical-align:middle}
 .tag.comp{color:var(--muted)}
-.tag.a{color:var(--admin)} .tag.u{color:var(--usager)}
+.tag.a{color:var(--accent)} .tag.u{color:var(--usager)}
 .ans{display:flex;gap:.4rem;flex-wrap:wrap;border:0;padding:0;margin:0}
 .ans legend{position:absolute;left:-9999px}
 .ans label{cursor:pointer}
 .ans input{position:absolute;opacity:0;pointer-events:none}
 .ans span{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:.25rem .7rem;font-size:.9rem;background:var(--paper);color:var(--ink)}
-.ans input:checked + span{color:#fff;font-weight:700;border-color:transparent}
+.ans input:checked + span{color:var(--surface);font-weight:700;border-color:transparent}
 .ans input[value="oui"]:checked + span{background:var(--usager)}
-.ans input[value="partiel"]:checked + span{background:var(--accent)}
+.ans input[value="partiel"]:checked + span{background:var(--warn)}
 .ans input[value="non"]:checked + span{background:var(--bad)}
 .ans input[value="nsp"]:checked + span{background:var(--muted)}
-.ans input:focus-visible + span{outline:3px solid var(--admin);outline-offset:2px}
-@media (prefers-color-scheme: dark){.ans input:checked + span{color:#18181b}}
+.ans input:focus-visible + span{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
 
 aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem)}
 @media (max-width:920px){aside{position:static}}
@@ -110,7 +94,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem)}
 .cov div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.4rem .2rem}
 .cov b{display:block;font-size:1.4rem;line-height:1.1}
 .cov span{font-size:.75rem;color:var(--muted)}
-.cov .o b{color:var(--usager)} .cov .p b{color:var(--accent)} .cov .n b{color:var(--bad)}
+.cov .o b{color:var(--usager)} .cov .p b{color:var(--warn)} .cov .n b{color:var(--bad)}
 table.res{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums;margin-top:.5rem}
 table.res th,table.res td{padding:.35rem .4rem;border-bottom:1px solid var(--line);text-align:right}
 table.res th:first-child,table.res td:first-child{text-align:left}
@@ -119,19 +103,17 @@ table.res thead th{font-weight:700;color:var(--muted);font-size:.8rem}
 .alerts li{margin:.35rem 0}
 .actions{display:flex;gap:.6rem;flex-wrap:wrap}
 button{font:inherit;border-radius:6px;cursor:pointer}
-.btn{background:var(--ink);color:var(--surface);border:0;padding:.5rem .9rem;font-weight:600}
-.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);padding:.4rem .7rem;font-size:.9rem}
-button:focus-visible{outline:3px solid var(--admin);outline-offset:2px}
+button:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
 footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.88rem;color:var(--muted);max-width:84ch}
 .sheet{display:none}
 @media print{
-  body{background:#fff;color:#000;font-size:11pt}
+  body{background:var(--surface);color:var(--ink);font-size:11pt}
   .wrap > *:not(.sheet){display:none !important}
   .sheet{display:block}
   .sheet h1{font-size:18pt;max-width:none}
   .sheet h2{font-size:13pt;margin:14pt 0 6pt}
   .sheet table{border-collapse:collapse;width:100%;font-size:10pt}
-  .sheet th,.sheet td{border:1px solid #999;padding:4pt 6pt;text-align:left;vertical-align:top}
+  .sheet th,.sheet td{border:1px solid var(--muted);padding:4pt 6pt;text-align:left;vertical-align:top}
 }
 </style>
 </head>
@@ -157,7 +139,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
   <section class="card" id="cmpBox" aria-labelledby="cmpH">
     <h2 id="cmpH">Les outils côte à côte</h2>
     <p class="small" style="margin-top:.2rem">Part du périmètre de référence couverte par chaque outil, d'après le préchargement ci-dessus. La couverture n'est pas la qualité : un outil généraliste de questionnaires n'est pas conçu pour instruire des dossiers. Les fonctions « à vérifier » donnent une fourchette, et chaque pourcentage reste attaché à son nombre de réponses sourcées.</p>
-    <p class="actions"><button class="ghost" type="button" id="sortAlpha" aria-pressed="true">Ordre alphabétique</button><button class="ghost" type="button" id="sortQ" aria-pressed="false">Trier par nombre de réponses sourcées</button></p>
+    <p class="actions"><button class="bouton" type="button" id="sortAlpha" aria-pressed="true">Ordre alphabétique</button><button class="bouton secondaire" type="button" id="sortQ" aria-pressed="false">Trier par nombre de réponses sourcées</button></p>
     <p class="small">Les logos désignent les outils comparés ; les marques appartiennent à leurs titulaires. Leur présence n'indique ni partenariat ni évaluation de la qualité. Transparence : l'auteur de cette grille est le fondateur de Démarche Numérique, l'outil de référence du périmètre ; la grille mesure une couverture fonctionnelle, pas une qualité, et chaque éditeur est invité à corriger sa fiche.</p>
     <p class="small">L'accessibilité n'est pas comparée ici : les régimes de déclaration diffèrent trop d'un outil à l'autre pour qu'une comparaison ait du sens. Chaque service publie sa propre déclaration d'accessibilité.</p>
     <div class="scroll"><table class="res cmp"><thead><tr><th scope="col" aria-sort="none"><button class="thb" type="button" data-k="name">Outil</button></th><th scope="col" aria-sort="none"><button class="thb" type="button" data-k="o">Oui</button></th><th scope="col" aria-sort="none"><button class="thb" type="button" data-k="p">Partiel</button></th><th scope="col" aria-sort="none"><button class="thb" type="button" data-k="n">Non</button></th><th scope="col" aria-sort="none"><button class="thb" type="button" data-k="q">À vérifier</button></th><th scope="col">Couverture (réponses sourcées)</th><th scope="col" aria-sort="none"><button class="thb" type="button" data-k="gain">Gain de traitement par dossier, démarche modérée</button></th><th scope="col">Mode de mise en œuvre</th><th scope="col" aria-sort="none"><button class="thb" type="button" data-k="os">Code source ouvert</button></th><th scope="col"><span class="sr">Action</span></th></tr></thead><tbody id="cmpRows"></tbody></table></div>
@@ -200,8 +182,8 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
         <ul class="alerts" id="alerts"></ul>
       </div>
       <div class="actions">
-        <button class="btn" type="button" id="print">Imprimer la fiche de comparaison</button>
-        <button class="ghost" type="button" id="reset">Tout effacer</button>
+        <button class="bouton" type="button" id="print">Imprimer la fiche de comparaison</button>
+        <button class="bouton secondaire" type="button" id="reset">Tout effacer</button>
       </div>
     </aside>
   </div>
@@ -225,7 +207,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
       <label>Création d'une démarche<select id="cMode"><option value="service" selected>Par le service lui-même (coût commun, non compté)</option><option value="prest">Par un prestataire ou un développeur</option></select></label>
       <label id="cPrestL" hidden>Coût de création par démarche (€)<input type="number" min="0" id="cPrest"></label>
     </div>
-    <p class="actions"><button class="ghost" type="button" id="cDN">Prendre la référence de Démarche Numérique (0,37 € par dossier, année 2025)</button><button class="ghost" type="button" id="cClear">Effacer les coûts</button></p>
+    <p class="actions"><button class="bouton secondaire" type="button" id="cDN">Prendre la référence de Démarche Numérique (0,37 € par dossier, année 2025)</button><button class="bouton secondaire" type="button" id="cClear">Effacer les coûts</button></p>
     <div class="out" id="cOut" aria-live="polite"></div>
   </section>
 
@@ -397,7 +379,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
     $("cmpRowsThin").innerHTML=thinRows.map(function(x){
       return"<tr"+(x.t.id===tool?' class="sel"':"")+"><td><span class=\"lgn\">"+logo(x.t)+"<span>"+esc(x.t.n)+"</span></span></td><td>"+x.r.o+"</td><td>"+x.r.p+"</td><td>"+x.r.n+"</td><td>"+x.r.q+"</td><td>"+x.answered+" sur 20</td>"+modeTd(x)+"<td"+(x.t.os==="oui"?' class="osok"':"")+" title=\""+esc(x.t.ost)+"\">"+OSL[x.t.os]+"</td><td><button class=\"link\" type=\"button\" data-tool=\""+x.t.id+"\">Charger</button></td></tr>"}).join("");
     [].forEach.call(document.querySelectorAll("#cmpBox th[aria-sort]"),function(th){var k=th.querySelector("button").getAttribute("data-k");th.setAttribute("aria-sort",k===sortKey?(sortDir>0?"ascending":"descending"):"none")});
-    $("sortAlpha").setAttribute("aria-pressed",sortKey==="name"&&sortDir>0);$("sortQ").setAttribute("aria-pressed",sortKey==="q"&&sortDir>0);
+    $("sortAlpha").setAttribute("aria-pressed",sortKey==="name"&&sortDir>0);$("sortQ").setAttribute("aria-pressed",sortKey==="q"&&sortDir>0);$("sortAlpha").classList.toggle("secondaire",!(sortKey==="name"&&sortDir>0));$("sortQ").classList.toggle("secondaire",!(sortKey==="q"&&sortDir>0));
   }
   function setSort(k,firstDir){if(sortKey===k)sortDir=-sortDir;else{sortKey=k;sortDir=firstDir}renderCmp()}
   [].forEach.call(document.querySelectorAll("#cmpBox .thb"),function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-k");setSort(k,(k==="name"||k==="os"||k==="q"||k==="n")?1:-1)})});

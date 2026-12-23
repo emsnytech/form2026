@@ -14,18 +14,13 @@
 <meta property="og:url" content="https://emsnytech.github.io/form2026/agent-public.html">
 <meta name="twitter:card" content="summary">
 <meta name="page-version" content="2026-10-07-r7">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
 <style>
-:root{--ink:#1e2022;--muted:#5c6066;--paper:#fbf9f5;--surface:#fff;--line:#e2dfd7;--admin:#1d4ed8;--admin-soft:#eff6ff;--usager:#15803d;--usager-soft:#f0fdf4;--accent:#b45309;--warn-soft:#fffbeb;
- box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#f3f4f6;--muted:#9ca3af;--paper:#18181b;--surface:#27272a;--line:#3f3f46;--admin:#60a5fa;--admin-soft:#1e3a8a;--usager:#4ade80;--usager-soft:#14532d;--accent:#f59e0b;--warn-soft:#451a03}}
-:root[data-theme="dark"]{--ink:#f3f4f6;--muted:#9ca3af;--paper:#18181b;--surface:#27272a;--line:#3f3f46;--admin:#60a5fa;--admin-soft:#1e3a8a;--usager:#4ade80;--usager-soft:#14532d;--accent:#f59e0b;--warn-soft:#451a03}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--admin)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--police)}
+a{color:var(--accent)}
 .wrap{max-width:960px;margin:0 auto;padding:2rem 1.25rem 3rem}
 .topnav{margin:0 0 1.2rem;font-size:.95rem}
 h1{font-size:clamp(1.7rem,3.8vw,2.4rem);line-height:1.2;margin:0;font-weight:800;max-width:26ch}
@@ -33,12 +28,11 @@ h2{font-size:1.35rem;margin:2.2rem 0 .6rem;font-weight:800}
 .lede{color:var(--muted);max-width:68ch;margin:.8rem 0 0}
 .steps{counter-reset:s;display:grid;gap:1rem;margin:1.4rem 0 0;padding:0;list-style:none}
 .steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem 1rem 4rem;position:relative}
-.steps li::before{content:counter(s);position:absolute;left:1.1rem;top:1rem;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--admin);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .steps li::before{color:#18181b}}
+.steps li::before{content:counter(s);position:absolute;left:1.1rem;top:1rem;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--accent);color:var(--surface);font-weight:800;display:flex;align-items:center;justify-content:center}
 .steps h3{margin:0 0 .2rem;font-size:1.15rem}
 .steps p{margin:.25rem 0}
 .go{display:inline-block;margin-top:.4rem;font-weight:700}
-.box{background:var(--warn-soft);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:1rem 1.2rem;margin:1rem 0}
+.box{background:var(--warn-doux);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:8px;padding:1rem 1.2rem;margin:1rem 0}
 .box h2{margin-top:0;font-size:1.15rem}
 table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums;margin:.6rem 0}
 th,td{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
