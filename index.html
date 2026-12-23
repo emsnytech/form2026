@@ -13,40 +13,31 @@
 <meta property="og:description" content="Ne plus demander ce que l&#x27;État sait déjà. Publications, outils et données sur les démarches administratives, à partir des seules sources publiques.">
 <meta property="og:url" content="https://emsnytech.github.io/form2026/">
 <meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="commun.css">
 <style>
-:root{--ink:#1e2022;--muted:#5c6066;--paper:#fbf9f5;--surface:#ffffff;--line:#e2dfd7;
- --admin:#1d4ed8;--admin-soft:#eff6ff;--usager:#15803d;--usager-soft:#f0fdf4;--accent:#b45309;--warn-soft:#fffbeb;--bad:#b91c1c;--min:#0e7490;--min-soft:#ecfeff}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#f3f4f6;--muted:#a1a1aa;--paper:#18181b;--surface:#27272a;--line:#3f3f46;
- --admin:#60a5fa;--admin-soft:#1e3a8a;--usager:#4ade80;--usager-soft:#14532d;--accent:#f59e0b;--warn-soft:#451a03;--bad:#f87171;--min:#22d3ee;--min-soft:#164e63}}
-:root[data-theme="dark"]{--ink:#f3f4f6;--muted:#a1a1aa;--paper:#18181b;--surface:#27272a;--line:#3f3f46;
- --admin:#60a5fa;--admin-soft:#1e3a8a;--usager:#4ade80;--usager-soft:#14532d;--accent:#f59e0b;--warn-soft:#451a03;--bad:#f87171;--min:#22d3ee;--min-soft:#164e63}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--admin)} a:focus-visible{outline:3px solid var(--admin);outline-offset:2px;border-radius:4px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--police)}
+a{color:var(--accent)} a:focus-visible{border-radius:4px}
 .wrap{max-width:1120px;margin:0 auto;padding:2rem 16px 3rem}
 @media (min-width:700px){.wrap{padding:2.4rem 1.25rem 3rem}}
 .topnav{margin:0 0 1.2rem;font-size:.95rem}
 .brand{font-weight:700;letter-spacing:.02em;color:var(--muted);font-size:.95rem;margin:0}
 h1,h2,h3{font-weight:800;line-height:1.15;margin:0}
-h1{font-size:clamp(1.9rem,4.4vw,3rem);max-width:24ch;margin-top:.4rem}
-.sub{font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:700;color:var(--min);margin:.6rem 0 0}
+h1{font-size:clamp(1.9rem,4.4vw,3rem);max-width:28ch;margin-top:.4rem}
+.sub{font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:700;color:var(--accent);margin:.6rem 0 0}
 .lede{font-size:1.08rem;color:var(--muted);max-width:64ch;margin:.8rem 0 0}
 h2{font-size:1.4rem;margin-bottom:.9rem}
 section{margin-top:2.4rem}
 .entrees{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.3rem 0 0;padding:0;list-style:none}
-.entrees a{display:inline-block;padding:.45rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700;text-decoration:none}
-.entrees a:hover{border-color:var(--admin)}
+.entrees a{display:inline-flex;align-items:center;min-height:var(--cible-tactile);padding:.45rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700;text-decoration:none}
+.entrees a:hover{border-color:var(--accent)}
 .une{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 @media (max-width:900px){.une{grid-template-columns:1fr}}
-.pub{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--min);border-radius:12px;padding:1.1rem 1.2rem;text-decoration:none;color:var(--ink)}
-.pub:hover{box-shadow:0 6px 18px rgba(0,0,0,.08)} .pub.outil:hover{box-shadow:none}
+.pub{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:12px;padding:1.1rem 1.2rem;text-decoration:none;color:var(--ink)}
+a.pub:hover{border-color:var(--accent)}
 .pub .action,.liste .action{margin:.8rem 0 0;flex:none;color:var(--muted)} .pub .action .bouton{width:100%}
-.pub .q{font-size:.82rem;font-weight:700;color:var(--min);text-transform:uppercase;letter-spacing:.05em}
-.pub h3{font-size:1.22rem;margin:.35rem 0 .4rem}
+.pub .q{font-size:.82rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.pub h3{font-size:1.22rem;margin:.35rem 0 .4rem;text-wrap:balance}
 .pub p{margin:0;color:var(--muted);font-size:.96rem;flex:1}
 .pub time{font-size:.85rem;color:var(--muted);margin-top:.7rem}
 .tout{margin:.8rem 0 0;font-weight:700}
@@ -57,7 +48,6 @@ section{margin-top:2.4rem}
 .fig{background:var(--surface);padding:.9rem 1.1rem}
 .fig b{display:block;font-size:1.55rem;line-height:1.1}
 .fig span{font-size:.9rem;color:var(--muted)}
-.fig.a b{color:var(--admin)} .fig.u b{color:var(--usager)}
 .note{font-size:.88rem;color:var(--muted);margin:.6rem 0 0}
 .profils{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.9rem}
 @media (max-width:1000px){.profils{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -73,7 +63,7 @@ section{margin-top:2.4rem}
 @media (max-width:980px){.catalogue{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.catalogue{grid-template-columns:1fr}}
 .rub{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:1rem 1.05rem;scroll-margin-top:1rem}
-.rub h3{font-size:1.15rem;color:var(--c)}
+.rub h3{font-size:1.15rem;color:var(--ink)}
 .rub .st{margin:.1rem 0 .6rem;font-size:.88rem;color:var(--muted)}
 .rub li{margin:.5rem 0}
 .type{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px}
@@ -88,7 +78,7 @@ section{margin-top:2.4rem}
 @media (max-width:760px){.about{grid-template-columns:1fr}}
 .about p{margin:.5rem 0}
 .liste{list-style:none;margin:0;padding:0}
-.liste li{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--min);border-radius:10px;padding:.9rem 1.1rem;margin:0 0 .8rem}
+.liste li{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:.9rem 1.1rem;margin:0 0 .8rem}
 .liste time{font-size:.85rem;color:var(--muted)} .liste h2{font-size:1.15rem;margin:.2rem 0 .3rem} .liste p{margin:0;color:var(--muted)}
 footer{margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.88rem;color:var(--muted)}
 </style>
@@ -138,10 +128,10 @@ footer{margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1rem;font-
     <div class="figures">
       <div class="fig"><b>45 310 démarches</b><span>dans le descriptif ouvert du 8 décembre 2026 : 13 741 publiées, 30 876 closes, 693 dépubliées</span></div>
       <div class="fig"><b>20,5 M dossiers</b><span>déposés pour ces démarches, dont 12,1 M pour les démarches publiées</span></div>
-      <div class="fig a"><b>161 à 309 M€</b><span>de gains cumulés, administration et usagers, sur 34 185 démarches et 18,2 M dossiers (activité au 28 septembre 2026, paramètres version 8)</span></div>
+      <div class="fig"><b>161 à 309 M€</b><span>de gains cumulés, administration et usagers, sur 34 185 démarches et 18,2 M dossiers (activité au 28 septembre 2026, paramètres version 8)</span></div>
     </div>
     <div class="figures deux">
-      <div class="fig u"><b>81 %</b><span>des dossiers sont déposés le jour même où ils sont commencés : la saisie n'est plus le problème</span></div>
+      <div class="fig"><b>81 %</b><span>des dossiers sont déposés le jour même où ils sont commencés : la saisie n'est plus le problème</span></div>
       <div class="fig"><b>Environ les trois quarts</b><span>des dépôts différés viennent des démarches à cinq pièces justificatives ou plus (29 % de dépôts différés, contre 8 % avec une ou deux pièces)</span></div>
     </div>
     <p class="note">Trois sources, nommées et datées : le descriptif ouvert du 8 décembre 2026, mis à jour chaque semaine et compté tel quel (démarches de test comprises) ; les gains, à la date de leur calcul (activité au 28 septembre 2026), sur leur propre extraction ; <a href="note/">la note sur les gains</a> (section 5, données du hackathon de la plateforme, 2024). Les fiches ministères gardent leur extraction du 21 octobre 2026. <a href="compteur-roi.html">Les mêmes paramètres de gains, mis à jour en continu : le compteur →</a></p>
@@ -161,9 +151,9 @@ footer{margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1rem;font-
   <section id="outils" aria-labelledby="h-outils">
     <h2 id="h-outils">Les outils et les données</h2>
     <div class="catalogue">
-      <div class="rub" id="mesurer" style="--c:var(--usager)"><h3>Mesurer</h3><p class="st">Ce que la démat fait gagner</p><ul><li><a href="simulateur-gains-dematerialisation.html">Simulateur des gains</a><span class="type">Outil</span><small>Une fourchette de gains pour votre administration et vos usagers, toutes hypothèses visibles.</small></li><li><a href="matrice-gains-ftap.html">Apprécier un projet (matrice FTAP)</a><span class="type">Outil</span><small>Du canal de départ au traitement visé : ETP, frais évités, gains usagers, annexe FTAP.</small></li><li><a href="compteur-roi.html">Le compteur</a><span class="type">Données</span><small>Gains, coûts et ROI depuis le 1er janvier, minute après minute.</small></li><li><a href="note/">La note sur les gains</a><span class="type">Méthode</span><small>Moins de charge pour l&#x27;usager, moins de coûts pour l&#x27;État : ce qu&#x27;apprennent 18 millions de dossiers.</small></li></ul></div>
-      <div class="rub" id="concevoir" style="--c:var(--admin)"><h3>Concevoir</h3><p class="st">Avant de créer ou de financer</p><ul><li><a href="cadrage-dematerialisation.html">Cadrer une démarche</a><span class="type">Outil</span><small>Base juridique, pièces, champs : ce qu&#x27;il faut supprimer, remplacer par une donnée ou garder.</small></li><li><a href="comparer-cadre-fonctionnel.html">Comparer un outil</a><span class="type">Outil</span><small>Google Forms, Grist, LimeSurvey, digital workplaces… et le rapport gains / coûts.</small></li><li><a href="atelier-lego.html">Atelier Lego</a><span class="type">Outil</span><small>Avez-vous vraiment besoin d&#x27;un développement spécifique ? Le coût par dossier en direct.</small></li><li><a href="agent-public.html">Parcours agent public</a><span class="type">Méthode</span><small>Retrouver sa démarche, comprendre ses gains, mesurer, repartir avec trois actions.</small></li></ul></div>
-      <div class="rub" id="situer" style="--c:var(--min)"><h3>Situer</h3><p class="st">Où en est-on, et pour qui</p><ul><li><a href="fiches-ministeres/">Fiches ministères</a><span class="type">Analyse</span><small>Usage de la plateforme par ministère depuis 2021 : démarches, dossiers, frais évités. Sources précisées fiche par fiche.</small></li><li><a href="collectivites/">Pour et par les collectivités</a><span class="type">Analyse</span><small>Dotations, Fonds vert, démarches de l&#x27;État et des collectivités.</small></li><li><a href="collectivites/etat-demande.html">Ce que l&#x27;État demande aux collectivités</a><span class="type">Analyse</span><small>Les pièces demandées aux collectivités, et l&#x27;administration qui les détient déjà.</small></li><li><a href="dematia/">Tsunam&#x27;IA : la fin du formulaire</a><span class="type">Analyse</span><small>Livre blanc DÉMAT&#x27;IA : l&#x27;IA de l&#x27;usager prépare le dossier, l&#x27;usager le dépose. Quatre scénarios, dont trois filmés avec Démarche Numérique comme service numérique de dématérialisation.</small></li><li><a href="instances-ds.html">Instances de la plateforme</a><span class="type">Données</span><small>Statistiques consolidées de toutes les instances publiques.</small></li><li><a href="obligations-sva/">Procédures prévues par les textes</a><span class="type">Analyse</span><small>2 806 procédures, moins d&#x27;une sur dix outillée de façon vérifiable.</small></li><li><a href="indicateurs-services-en-ligne.html">Combien de personnes utilisent nos services publics en ligne ?</a><span class="type">Analyse</span><small>Une grille commune d&#x27;indicateurs d&#x27;activité, confrontée à 45 services : ce qui est publié, ce qui manque.</small></li></ul></div>
+      <div class="rub" id="mesurer" style="--c:var(--accent)"><h3>Mesurer</h3><p class="st">Ce que la démat fait gagner</p><ul><li><a href="simulateur-gains-dematerialisation.html">Simulateur des gains</a><span class="type">Outil</span><small>Une fourchette de gains pour votre administration et vos usagers, toutes hypothèses visibles.</small></li><li><a href="matrice-gains-ftap.html">Apprécier un projet (matrice FTAP)</a><span class="type">Outil</span><small>Du canal de départ au traitement visé : ETP, frais évités, gains usagers, annexe FTAP.</small></li><li><a href="compteur-roi.html">Le compteur</a><span class="type">Données</span><small>Gains, coûts et ROI depuis le 1er janvier, minute après minute.</small></li><li><a href="note/">La note sur les gains</a><span class="type">Méthode</span><small>Moins de charge pour l&#x27;usager, moins de coûts pour l&#x27;État : ce qu&#x27;apprennent 18 millions de dossiers.</small></li></ul></div>
+      <div class="rub" id="concevoir" style="--c:var(--accent)"><h3>Concevoir</h3><p class="st">Avant de créer ou de financer</p><ul><li><a href="cadrage-dematerialisation.html">Cadrer une démarche</a><span class="type">Outil</span><small>Base juridique, pièces, champs : ce qu&#x27;il faut supprimer, remplacer par une donnée ou garder.</small></li><li><a href="comparer-cadre-fonctionnel.html">Comparer un outil</a><span class="type">Outil</span><small>Google Forms, Grist, LimeSurvey, digital workplaces… et le rapport gains / coûts.</small></li><li><a href="atelier-lego.html">Atelier Lego</a><span class="type">Outil</span><small>Avez-vous vraiment besoin d&#x27;un développement spécifique ? Le coût par dossier en direct.</small></li><li><a href="agent-public.html">Parcours agent public</a><span class="type">Méthode</span><small>Retrouver sa démarche, comprendre ses gains, mesurer, repartir avec trois actions.</small></li></ul></div>
+      <div class="rub" id="situer" style="--c:var(--accent)"><h3>Situer</h3><p class="st">Où en est-on, et pour qui</p><ul><li><a href="fiches-ministeres/">Fiches ministères</a><span class="type">Analyse</span><small>Usage de la plateforme par ministère depuis 2021 : démarches, dossiers, frais évités. Sources précisées fiche par fiche.</small></li><li><a href="collectivites/">Pour et par les collectivités</a><span class="type">Analyse</span><small>Dotations, Fonds vert, démarches de l&#x27;État et des collectivités.</small></li><li><a href="collectivites/etat-demande.html">Ce que l&#x27;État demande aux collectivités</a><span class="type">Analyse</span><small>Les pièces demandées aux collectivités, et l&#x27;administration qui les détient déjà.</small></li><li><a href="dematia/">Tsunam&#x27;IA : la fin du formulaire</a><span class="type">Analyse</span><small>Livre blanc DÉMAT&#x27;IA : l&#x27;IA de l&#x27;usager prépare le dossier, l&#x27;usager le dépose. Quatre scénarios, dont trois filmés avec Démarche Numérique comme service numérique de dématérialisation.</small></li><li><a href="instances-ds.html">Instances de la plateforme</a><span class="type">Données</span><small>Statistiques consolidées de toutes les instances publiques.</small></li><li><a href="obligations-sva/">Procédures prévues par les textes</a><span class="type">Analyse</span><small>2 806 procédures, moins d&#x27;une sur dix outillée de façon vérifiable.</small></li><li><a href="indicateurs-services-en-ligne.html">Combien de personnes utilisent nos services publics en ligne ?</a><span class="type">Analyse</span><small>Une grille commune d&#x27;indicateurs d&#x27;activité, confrontée à 45 services : ce qui est publié, ce qui manque.</small></li></ul></div>
       <div class="rub" id="donnees" style="--c:var(--accent)"><h3>Données</h3><p class="st">Explorer et vérifier</p><ul><li><a href="explorer.html#demarches">Démarches Démarche Numérique</a><span class="type">Données</span><small>Ce qui est demandé, démarche par démarche.</small></li><li><a href="explorer.html#pj">Pièces justificatives</a><span class="type">Données</span><small>Les plus demandées, et leurs alternatives à la source.</small></li><li><a href="explorer.html#donnees">Données et API</a><span class="type">Données</span><small>Ce qui existe déjà à la source.</small></li><li><a href="explorer.html#evenement">Événements de vie</a><span class="type">Données</span><small>Démarches regroupées par situation.</small></li><li><a href="explorer.html#cerfa">CERFA papier</a><span class="type">Données</span><small>Formulaires sans équivalent en ligne établi : ceux déjà en ligne sont retirés après examen.</small></li><li><a href="explorer.html#dila">Démarches DILA</a><span class="type">Données</span><small>Fiches de service-public.fr.</small></li><li><a href="trouver-sa-demarche.html">Où faire sa démarche — FORM 2026</a><span class="type">Outil</span><small>Le répertoire des démarches administratives en ligne et des guichets où les faire.</small></li><li><a href="explorer.html#registre">Registre RGPD et couverture RIDA</a><span class="type">Méthode</span><small>Les obligations qui encadrent la collecte.</small></li><li><a href="donnees/">Données dérivées</a><span class="type">Données</span><small>Gains, délais, base juridique, hypothèses : tous les fichiers, sous Licence Ouverte.</small></li><li><a href="explorer.html#accueil">Méthodologie et sources</a><span class="type">Méthode</span><small>Comment tout est calculé, et à partir de quoi.</small></li></ul></div>
     </div>
   </section>

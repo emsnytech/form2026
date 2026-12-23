@@ -2,9 +2,9 @@
   "a_propos": "Catalogue des ressources de FORM 2026 (emsnytech/form2026). Source unique de la page d'accueil, de la page « Toutes les publications » (scripts/sync_accueil.py) et de la barre de navigation (scripts/sync_nav.py). Toutes les URL sont relatives à https://emsnytech.github.io/form2026/. Champs : « date » (mise en ligne) ; « a_la_une » (date jusqu'à laquelle, incluse, la publication est épinglée en tête de « À la une ») ; « parent » (publication rattachée à un index : absente du catalogue, présente dans « À la une » et « Toutes les publications ») ; « commencer » (par profil, deux ou trois ressources déjà marquées de ce profil).",
   "ordre_rubriques": ["mesurer", "concevoir", "situer", "donnees"],
   "rubriques": {
-    "mesurer":   {"verbe": "Mesurer",   "sous_titre": "Ce que la démat fait gagner",     "couleur": "--usager"},
-    "concevoir": {"verbe": "Concevoir", "sous_titre": "Avant de créer ou de financer",   "couleur": "--admin"},
-    "situer":    {"verbe": "Situer",    "sous_titre": "Où en est-on, et pour qui",        "couleur": "--min"},
+    "mesurer":   {"verbe": "Mesurer",   "sous_titre": "Ce que la démat fait gagner",     "couleur": "--accent"},
+    "concevoir": {"verbe": "Concevoir", "sous_titre": "Avant de créer ou de financer",   "couleur": "--accent"},
+    "situer":    {"verbe": "Situer",    "sous_titre": "Où en est-on, et pour qui",        "couleur": "--accent"},
     "donnees":   {"verbe": "Données",   "sous_titre": "Explorer et vérifier",            "couleur": "--accent"}
   },
   "types": {
