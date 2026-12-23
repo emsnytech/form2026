@@ -13,39 +13,30 @@
 <meta property="og:description" content="Les publications de FORM 2026, de la plus récente à la plus ancienne.">
 <meta property="og:url" content="https://emsnytech.github.io/form2026/publications.html">
 <meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="commun.css">
 <style>
-:root{--ink:#1e2022;--muted:#5c6066;--paper:#fbf9f5;--surface:#ffffff;--line:#e2dfd7;
- --admin:#1d4ed8;--admin-soft:#eff6ff;--usager:#15803d;--usager-soft:#f0fdf4;--accent:#b45309;--warn-soft:#fffbeb;--bad:#b91c1c;--min:#0e7490;--min-soft:#ecfeff}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#f3f4f6;--muted:#a1a1aa;--paper:#18181b;--surface:#27272a;--line:#3f3f46;
- --admin:#60a5fa;--admin-soft:#1e3a8a;--usager:#4ade80;--usager-soft:#14532d;--accent:#f59e0b;--warn-soft:#451a03;--bad:#f87171;--min:#22d3ee;--min-soft:#164e63}}
-:root[data-theme="dark"]{--ink:#f3f4f6;--muted:#a1a1aa;--paper:#18181b;--surface:#27272a;--line:#3f3f46;
- --admin:#60a5fa;--admin-soft:#1e3a8a;--usager:#4ade80;--usager-soft:#14532d;--accent:#f59e0b;--warn-soft:#451a03;--bad:#f87171;--min:#22d3ee;--min-soft:#164e63}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--admin)} a:focus-visible{outline:3px solid var(--admin);outline-offset:2px;border-radius:4px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--police)}
+a{color:var(--accent)} a:focus-visible{border-radius:4px}
 .wrap{max-width:1120px;margin:0 auto;padding:2rem 16px 3rem}
 @media (min-width:700px){.wrap{padding:2.4rem 1.25rem 3rem}}
 .topnav{margin:0 0 1.2rem;font-size:.95rem}
 .brand{font-weight:700;letter-spacing:.02em;color:var(--muted);font-size:.95rem;margin:0}
 h1,h2,h3{font-weight:800;line-height:1.15;margin:0}
 h1{font-size:clamp(1.9rem,4.4vw,3rem);max-width:24ch;margin-top:.4rem}
-.sub{font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:700;color:var(--min);margin:.6rem 0 0}
+.sub{font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:700;color:var(--accent);margin:.6rem 0 0}
 .lede{font-size:1.08rem;color:var(--muted);max-width:64ch;margin:.8rem 0 0}
 h2{font-size:1.4rem;margin-bottom:.9rem}
 section{margin-top:2.4rem}
 .entrees{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.3rem 0 0;padding:0;list-style:none}
-.entrees a{display:inline-block;padding:.45rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700;text-decoration:none}
-.entrees a:hover{border-color:var(--admin)}
+.entrees a{display:inline-flex;align-items:center;min-height:var(--cible-tactile);padding:.45rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700;text-decoration:none}
+.entrees a:hover{border-color:var(--accent)}
 .une{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 @media (max-width:900px){.une{grid-template-columns:1fr}}
-.pub{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--min);border-radius:12px;padding:1.1rem 1.2rem;text-decoration:none;color:var(--ink)}
-.pub:hover{box-shadow:0 6px 18px rgba(0,0,0,.08)} .pub.outil:hover{box-shadow:none}
+.pub{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:12px;padding:1.1rem 1.2rem;text-decoration:none;color:var(--ink)}
+a.pub:hover{border-color:var(--accent)}
 .pub .action,.liste .action{margin:.8rem 0 0;flex:none;color:var(--muted)} .pub .action .bouton{width:100%}
-.pub .q{font-size:.82rem;font-weight:700;color:var(--min);text-transform:uppercase;letter-spacing:.05em}
+.pub .q{font-size:.82rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
 .pub h3{font-size:1.22rem;margin:.35rem 0 .4rem}
 .pub p{margin:0;color:var(--muted);font-size:.96rem;flex:1}
 .pub time{font-size:.85rem;color:var(--muted);margin-top:.7rem}
@@ -57,7 +48,6 @@ section{margin-top:2.4rem}
 .fig{background:var(--surface);padding:.9rem 1.1rem}
 .fig b{display:block;font-size:1.55rem;line-height:1.1}
 .fig span{font-size:.9rem;color:var(--muted)}
-.fig.a b{color:var(--admin)} .fig.u b{color:var(--usager)}
 .note{font-size:.88rem;color:var(--muted);margin:.6rem 0 0}
 .profils{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.9rem}
 @media (max-width:1000px){.profils{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -88,7 +78,7 @@ section{margin-top:2.4rem}
 @media (max-width:760px){.about{grid-template-columns:1fr}}
 .about p{margin:.5rem 0}
 .liste{list-style:none;margin:0;padding:0}
-.liste li{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--min);border-radius:10px;padding:.9rem 1.1rem;margin:0 0 .8rem}
+.liste li{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:.9rem 1.1rem;margin:0 0 .8rem}
 .liste time{font-size:.85rem;color:var(--muted)} .liste h2{font-size:1.15rem;margin:.2rem 0 .3rem} .liste p{margin:0;color:var(--muted)}
 footer{margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.88rem;color:var(--muted)}
 </style>
