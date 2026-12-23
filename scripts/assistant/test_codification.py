@@ -67,7 +67,7 @@ K20 niveau estimé et gains, totaux : mix, bloc D des statistiques et décomptes
 K21 niveau estimé et gains, explorateur : colonne « Niveau » par niveauCell (niveau d'origine d'abord, sinon niveau estimé
    avec contour en pointillé et repère « estimé ») ; champs estimés lus seulement par niveauCell, la fiche (Gains,
    Enrichissement) ; bloc D et tri inchangés ; fiche Gains « calculé », « estimé », préremplissage « non calculé ».
-K12 explorateur : il connaît « personne_morale » (catégorie, ordre, couleur des trois thèmes) et repère les valeurs
+K12 explorateur : il connaît « personne_morale » (catégorie, ordre, couleur de son thème unique : le thème sombre est retiré, décision D1, lot 6 de la charte) et repère les valeurs
    codifiées (marqueur, ministère estimé « regle M1 », démarche en attente).
 
 Sortie : « OK » ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. En CI (controle-fiches.yml).
@@ -310,11 +310,11 @@ X = Path(A.explorer).read_text(encoding="utf-8")
 mal = []
 if not re.search(r'personne_morale:\s*\{label:"Personne morale"\}', X): mal.append("CATS sans personne_morale")
 if not re.search(r'const CAT_ORDER = \[[^\]]*"personne_morale"', X): mal.append("CAT_ORDER sans personne_morale")
-if len(re.findall(r"--cat-personne_morale:#[0-9A-Fa-f]{6}; --cat-personne_morale-soft:#[0-9A-Fa-f]{6};", X)) != 3: mal.append("couleur personne_morale absente d'un thème")
+if len(re.findall(r"--cat-personne_morale:#[0-9A-Fa-f]{6}; --cat-personne_morale-soft:#[0-9A-Fa-f]{6};", X)) != 1: mal.append("couleur personne_morale absente du thème, ou thème sombre revenu")
 if "function codif(d, champ)" not in X or "${codif(d,'categorie')}" not in X or "codif(d,'ministere')" not in X: mal.append("repère des valeurs codifiées absent")
 if "s.indexOf('regle ')===0" not in X: mal.append("ministère estimé (regle M1) non distingué")
 if "attenteMarker(d)" not in X or "d.enrichissement_en_attente" not in X: mal.append("démarche en attente non repérée")
-verifie("K12 explorateur : personne_morale (catégorie, ordre, trois thèmes), repère codé / estimé, démarche en attente", not mal, " ; ".join(mal))
+verifie("K12 explorateur : personne_morale (catégorie, ordre, couleur du thème), repère codé / estimé, démarche en attente", not mal, " ; ".join(mal))
 
 # K13 règles E1 et M1
 mal = []
