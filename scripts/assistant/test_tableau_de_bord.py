@@ -12,7 +12,7 @@ TB3  règles A à F des points à retenir : chacune se déclenche sur un cas fab
 TB4  page (Chrome sans interface) : la zone 1 nomme les deux dates comparées, la zone 2 donne le rythme hebdomadaire, l'intervalle
      réel et la règle de méthode, la zone 3 les points avec leur règle ; les quatre blocs existants suivent. Cas faux : un journal
      fabriqué servi à la page change les dates affichées (rien n'est écrit en dur).
-TB5  tokens de #tdb = :root de commun.css (charte) en clair ; en sombre, valeurs du :root sombre d'explorer.html (ses deux blocs) pour
+TB5  tokens de #tdb = :root de commun.css (charte) en clair (ligne écrite par scripts/sync_charte.py) ; en sombre, valeurs du :root sombre d'explorer.html (ses deux blocs) pour
      les tokens qu'il redéfinit ; cas faux : une valeur changée est vue.
 TB6  rendu en sombre (automatique et manuel) : fond de #tdb sombre comme la page, chiffres en hausse et en baisse, méthode, règle
      lisibles, filet des points à 3:1 ; anneau de focus atteint au CLAVIER (Tab, :focus-visible) sur les deux blocs repliables, 3:1 ;

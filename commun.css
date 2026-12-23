@@ -1,5 +1,6 @@
 /* FORM 2026 : feuille de fondations, commune à toutes les pages (étape 1 de la rationalisation, 13 décembre 2026).
-   Contenu : la charte (palette et échelles, :root ci-dessous, recopié de la charte décidée le 13 décembre 2026 et qui fait foi),
+   Contenu : la charte (palette et échelles, :root ci-dessous, recopié de charte/charte-form2026.css, la charte décidée le
+   13 décembre 2026 et qui fait foi ; contrôle CH1a),
    la police, l'anneau de focus et le bouton unique. Aucune page ne redéfinit un bouton ; aucune couleur n'est écrite en dur
    hors de cette palette (scripts/assistant/test_charte.py).
    Le site la sert telle quelle (balise link dans le head) ; la version avec assistant (artefact claude.ai),
