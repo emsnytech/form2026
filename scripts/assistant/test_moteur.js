@@ -47,7 +47,15 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   const ouvertes=R.filter(CASI);
   if(!ouvertes.length){ console.log(`ATTENTE R2 aucune démarche ouverte « CASI » ou « fonds d'urgence » du ${D} ou nationale dans l'index`); attente++; }
   else verifie(`R2 une démarche ouverte « CASI » ou « fonds d'urgence » du ${D} ou nationale dans les 3 premiers (candidates : ${ids(ouvertes).slice(0,5).join(' ')})`, t3.some(CASI), ids(t3).join(' '));
-  verifie('R2 aucune aide aux victimes de violences conjugales dans les 5 premiers', !t5.some(r=>/violences? conjugal/i.test(r.t)), ids(t5).join(' ')); }
+  // Exception nommée (décision de l'éditeur du 24 décembre 2026) : SP-R66553, aide d'urgence aux victimes de violences conjugales
+  // (fiche DILA dont la description parle à tort de la prime d'activité), sort en 5e position depuis la fermeture de DN-156662.
+  // Tolérée à cette seule position ; toute autre aide de ce type, ou SP-R66553 plus haut, échoue. À retirer par la PR de recherche.
+  const EXC_R2={id:'SP-R66553',rang:5,date:'2026-12-24',raison:"fermeture de DN-156662 ; description DILA erronée, correction prévue dans une PR de recherche"};
+  const r2ok=(l)=>l.every((r,i)=>!/violences? conjugal/i.test(r.t)||(r.id===EXC_R2.id&&i+1===EXC_R2.rang));
+  verifie(`R2 aucune aide aux victimes de violences conjugales dans les 5 premiers (exception nommée : ${EXC_R2.id} en ${EXC_R2.rang}e position seulement, ${EXC_R2.date})`, r2ok(t5), ids(t5).join(' '));
+  { const v={id:'SP-RX',t:"Aide d'urgence aux victimes de violences conjugales"}, e=R.find(r=>r.id===EXC_R2.id)||{id:EXC_R2.id,t:'violences conjugales'}, x={id:'X',t:'autre'};
+    const f1=[x,x,x,e,x], f2=[x,x,x,x,v], f3=[x,x,x,x,e];
+    verifie('R2 cas faux : SP-R66553 en 4e position, ou une autre aide aux victimes en 5e, échouent ; SP-R66553 en 5e passe', !r2ok(f1)&&!r2ok(f2)&&r2ok(f3), ''); } }
 { const q="Je n'arrive plus à payer ma facture d'électricité, j'habite Rezé, près de Nantes. Ai-je droit à une aide ?", t3=top(q,{},3), t5=top(q,{},5);
   verifie('R3 DN-50108 dans les 3 premiers', ids(t3).includes('DN-50108'), ids(t3).join(' '));
   verifie('R3 chèque énergie (SP-F33667 ou SP-R74067) dans les 5 premiers', ids(t5).some(i=>i==='SP-F33667'||i==='SP-R74067'), ids(t5).join(' '));
@@ -387,6 +395,20 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
     const b=M.libellesUniques(rs.map(x=>({texte:M.libelleRessource(x),url:lien(x),origine:x.ls,titre:x.t}))); if(new Set(b.map(x=>x.texte)).size!==b.length) dup.push(f.id); }
   const ex=M.libellesUniques([{texte:'Faire une demande en ligne',url:'https://passeport.ants.gouv.fr/a'},{texte:'Faire une demande en ligne',url:'https://www.service-public.gouv.fr/b'}]).map(x=>x.texte);
   verifie('D1 aucun libellé de lien deux fois dans une carte « Aussi pour vous » ; deux liens différents de même libellé sont nommés par leur site', !dup.length&&ex.join(' | ')==='Faire une demande en ligne sur ants.gouv.fr | Faire une demande en ligne sur service-public.gouv.fr', dup.slice(0,3).join(' ')||ex.join(' | ')); }
+// Attentes tirées des fichiers de données (décision de l'éditeur du 24 décembre 2026), au lieu de nombres écrits en dur :
+// nombre de France services (structures de france_services.json, lu directement, sans ou_aller.js ni lieux_departements.py)
+// et nombre de ressources à deux liens (entrées de index.json avec lc et ls, relues ici). Garde-fou : une variation de plus de
+// 5 % par rapport au repère daté échoue (repères du 8 décembre 2026 : 3 081 et 121) ; cas faux à l'appui.
+const ATT=(()=>{ const DA=path.join(__dirname,'..','..','donnees','assistant'), lireJ=(f)=>JSON.parse(fs.readFileSync(path.join(DA,f),'utf8'));
+  const nfs=lireJ('france_services.json').structures.length;
+  const liens=lireJ('index.json').filter(r=>typeof r.lc==='string'&&r.lc!==''&&typeof r.ls==='string'&&r.ls!=='').length;
+  return {nfs,liens}; })();
+const REPERES={nfs:{v:3081,date:'2026-12-08'},liens:{v:121,date:'2026-12-08'}};
+const dans5=(v,ref)=>Math.abs(v-ref)<=0.05*ref;
+verifie(`AD attentes lues dans les données : ${ATT.nfs} France services (repère ${REPERES.nfs.v} du ${REPERES.nfs.date}), ${ATT.liens} ressources à deux liens (repère ${REPERES.liens.v}) ; écart au repère de 5 % au plus`,
+  dans5(ATT.nfs,REPERES.nfs.v)&&dans5(ATT.liens,REPERES.liens.v), `écarts : ${((ATT.nfs/REPERES.nfs.v-1)*100).toFixed(1)} %, ${((ATT.liens/REPERES.liens.v-1)*100).toFixed(1)} %`);
+verifie('AD cas faux : une variation de 6 % au-delà du repère (3 266 France services, 129 ressources) échoue ; 5 % passe',
+  !dans5(Math.round(3081*1.06),3081)&&!dans5(129,121)&&dans5(Math.floor(3081*1.05),3081), '');
 // Lien d'origine vers une page de connexion : un bouton et un lien discret ; grands espaces lus dans grands_espaces.json.
 { const G=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','grands_espaces.json'),'utf8')).sites.map(x=>x.site);
   const caf=M.boutonsConnexion(R.find(r=>r.id==='SP-R1165')), pacs=M.boutonsConnexion(R.find(r=>r.id==='SP-R57680')), dir=M.boutonsConnexion(R.find(r=>r.id==='SP-R44607'));
@@ -398,7 +420,7 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   // https://www.demande-logement-social.gouv.fr/compte/connexion, page de connexion reconnue par la règle de build_index.py.
   const cx=R.filter(r=>r.lc&&r.ls), grands=cx.filter(r=>r.lg), mal=cx.filter(r=>!!r.lg!==G.includes(M.siteLisible(r.lc)));
   verifie(`B12 ${cx.length} ressources à deux liens, dont ${grands.length} grands espaces (${G.join(', ')}, liste relue dans grands_espaces.json) ; adresse directe : un seul bouton`,
-    cx.length===121&&grands.length>0&&!mal.length&&dir===null&&!/caf\.fr|ameli|impots|ants\.gouv/.test(fs.readFileSync(path.join(__dirname,'moteur.js'),'utf8').match(/function boutonsConnexion[\s\S]*?\n  \}/)[0]), mal.map(r=>r.id).join(' ')); }
+    cx.length===ATT.liens&&grands.length>0&&!mal.length&&dir===null&&!/caf\.fr|ameli|impots|ants\.gouv/.test(fs.readFileSync(path.join(__dirname,'moteur.js'),'utf8').match(/function boutonsConnexion[\s\S]*?\n  \}/)[0]), mal.map(r=>r.id).join(' ')); }
 // Schéma des sources (« Comment ça marche », référence v2) : trois colonnes, chiffres et dates lus dans les données.
 { const c=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche-comment.html'),'utf8'), fig=(c.match(/<figure class="sources"[\s\S]*?<\/figure>/)||[''])[0];
   const me=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','index_meta.json'),'utf8')), fr=(n)=>n.toLocaleString('fr-FR').replace(/ /g,' ');
@@ -899,7 +921,7 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
     !err.length&&faux1&&faux2, [...err, faux1?'':'cas faux (lecture directe) non vu', faux2?'':'cas faux (appel hors régime) non vu'].filter(Boolean).join(' | ')); }
 // LP (PR E2) : « Où aller » lit les France services et les lieux d'accompagnement par département ; les fichiers complets ne
 // sont lus que dans le repli (complets, dans lieuxCommune), avec son cas faux (une lecture directe réintroduite est vue).
-// lieuxCommune évalué sur les vrais fichiers : Paris sans fichier complet, NFS = 3 081 (totaux) ; Wallis-et-Futuna (5e France
+// lieuxCommune évalué sur les vrais fichiers : Paris sans fichier complet, NFS = nombre de france_services.json (ATT, totaux) ; Wallis-et-Futuna (5e France
 // services à plus de 50 km) : repli, fichiers complets.
 { const fs_=require('fs'), path_=require('path'), vm=require('vm'), OU=fs_.readFileSync(path_.join(__dirname,'ou_aller.js'),'utf8'), DA=path_.join(__dirname,'..','..','donnees','assistant');
   const lectures=(t)=>t.split('\n').filter(l=>/["'`](?:france_services|mediation_numerique)\.json["'`]/.test(l)&&!/^\s*\/\//.test(l));
@@ -910,10 +932,10 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   const run=(c)=>{ const j=[]; return cx.X.lieuxCommune(c,'',(f)=>{ j.push(f); return Promise.resolve(JSON.parse(fs_.readFileSync(path_.join(DA,f),'utf8'))); },cx.X.km).then(l=>({l,j})); };
   const V=JSON.parse(fs_.readFileSync(path_.join(DA,'voisins_departements.json'),'utf8'));
   ATTENTES.push(Promise.all([run({nom:'Paris',code:'75056',dep:'75',lat:48.859,lon:2.347}),run({nom:'Uvea',code:'98613',dep:'986',lat:-13.28,lon:-176.17})]).then(([p,w])=>{
-    const pOk=!p.l.repli&&!p.j.some(f=>/^(france_services|mediation_numerique)\.json$/.test(f))&&p.l.nfs===3081&&p.j.includes('france_services/_sans_dep.json')&&p.j.includes('mediation_numerique/_sans_dep.json');
-    const wOk=!!w.l.repli&&w.j.includes('france_services.json')&&w.j.includes('mediation_numerique.json')&&w.l.nfs===3081;
+    const pOk=!p.l.repli&&!p.j.some(f=>/^(france_services|mediation_numerique)\.json$/.test(f))&&p.l.nfs===ATT.nfs&&p.j.includes('france_services/_sans_dep.json')&&p.j.includes('mediation_numerique/_sans_dep.json');
+    const wOk=!!w.l.repli&&w.j.includes('france_services.json')&&w.j.includes('mediation_numerique.json')&&w.l.nfs===ATT.nfs;
     verifie(`LP « Où aller » : fichiers complets lus seulement dans le repli (cas faux vu) ; Paris : ${p.j.length} fichiers par département (dont les _sans_dep.json), aucun fichier complet, NFS ${p.l.nfs} (totaux ${V.totaux.france_services}) ; Uvea (986) : repli « ${w.l.repli} »`,
-      okLect(OU)&&!okLect(faux)&&pOk&&wOk&&/window\.NFS = l\.nfs;/.test(OU)&&V.totaux.france_services===3081, JSON.stringify({lect:lectures(OU).length,faux:okLect(faux),p:p.j,w:w.j,rp:w.l.repli})); })); }
+      okLect(OU)&&!okLect(faux)&&pOk&&wOk&&/window\.NFS = l\.nfs;/.test(OU)&&V.totaux.france_services===ATT.nfs, JSON.stringify({lect:lectures(OU).length,faux:okLect(faux),p:p.j,w:w.j,rp:w.l.repli})); })); }
 const enTete=M.search(ix,'inscription liste électorale',{k:5}).map(x=>x.r.id);
 console.log(`        (classement, hors fautes : « inscription liste électorale » → ${enTete.join(' ')} ; SP-R16396 en ${enTete.indexOf('SP-R16396')+1}e position)`);
 Promise.all(ATTENTES).then(()=>{

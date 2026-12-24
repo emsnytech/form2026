@@ -363,6 +363,7 @@ Aucun n'est écrit par un script de la chaîne. Philippe décide de chaque ligne
 | Fichier | Qui décide | Relecture | Test qui le vérifie |
 |---|---|---|---|
 | `donnees/assistant/portees_corrigees.json` | Philippe | une PR par lot, chaque entrée avec motif, source (Annuaire de l'administration) et date | S1, S2 (`test_donnees.py`), SPF (`test_moteur.js`), garde-fou (d) |
+| `donnees/assistant/exclusions_editeur.json` (24 décembre 2026) | Philippe | une ligne par démarche écartée : identifiant, motif, date ; jamais de règle | X1, X2 (`test_donnees.py`) ; « ATTENTION » de `build_index.py` pour une référence absente de l'export |
 | `donnees/assistant/services_corrections.json` | Philippe (plafond) | remarque et décision par entrée | SV10 (`test_services.py`), cas faux (`test_mutations.py`), « ALERTE » orphelins (`services_dn.py`) |
 | `donnees/assistant/operateurs_nationaux.json` | Philippe (plafond) | remarque et décision par entrée | SV13, « ALERTE » clé sans service |
 | `donnees/assistant/ministeres.json` | Philippe | une ligne par libellé nouveau, quand `services_dn.py` s'arrête | SV16, G6 (`test_maj.py`) |

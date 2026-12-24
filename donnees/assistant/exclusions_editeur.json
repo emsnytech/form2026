@@ -1,0 +1,10 @@
+{
+  "objet": "Démarches écartées de l'index du répertoire « Où faire sa démarche ? » par l'éditeur : liste éditoriale, jamais de règle automatique. Chaque entrée porte un identifiant, un motif et une date. build_index.py écarte les démarches listées, et elles seules ; son journal affiche les démarches écartées et signale toute référence absente de l'export.",
+  "exclusions": [
+    {
+      "id": "DN-165986",
+      "motif": "webinaire de France Titres destiné aux agents",
+      "date": "2026-12-24"
+    }
+  ]
+}

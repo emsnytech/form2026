@@ -1,45 +1,21 @@
 {
  "objet": "Accueil, « À la une » : proposé par la mise à jour, validé par l'éditeur. editeur.epingle (mots du titre), editeur.exclu (clés), editeur.etiquette ({clé: étiquette}).",
- "date": "2026-12-08",
+ "date": "2026-12-24",
  "retenues": [
-  {
-   "cle": "aide petites entreprises plus affectees dommages subis lors troubles urbains intervenus marge manifestations ayant eu lieu entre octobre novembre",
-   "titre": "Aide pour les petites entreprises les plus affectées par les dommages subis lors des troubles urbains intervenus en marge des manifestations ayant eu lieu entre le 17 octobre et le 19 novembre 2026",
-   "organisme": "Préfecture de région",
-   "portee": "nationale",
-   "etiquette": "Urgent",
-   "dossiers": 285,
-   "publiee": "2026-11-20",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-161645"
-   ],
-   "requete": "Aide pour les petites entreprises les plus affectées par les dommages subis lors des troubles urbains intervenus en marge des manifestations ayant eu lieu entre le 17 octobre et le 19 novembre 2026",
-   "question_lieu": "Dans quel département habitez-vous ?"
-  },
   {
    "cle": "secheresse 2026",
    "titre": "Sécheresse 2026 : aides et dérogations pour les agriculteurs",
-   "organisme": "11 démarches ouvertes",
-   "portee": "11 départements",
+   "organisme": "3 démarches ouvertes",
+   "portee": "3 départements",
    "etiquette": "Crise",
-   "dossiers": 1019,
-   "publiee": "2026-12-07",
+   "dossiers": 56,
+   "publiee": "2026-12-22",
    "echeance": null,
-   "variantes": 11,
+   "variantes": 3,
    "ids": [
-    "DN-159473",
-    "DN-161597",
-    "DN-156999",
-    "DN-162553",
-    "DN-162246",
-    "DN-159000",
+    "DN-164344",
     "DN-162669",
-    "DN-158136",
-    "DN-159453",
-    "DN-164311",
-    "DN-164344"
+    "DN-160578"
    ],
    "requete": "sécheresse aide agriculteur dérogation",
    "question_lieu": "Dans quel département se trouve votre exploitation ?"
@@ -50,7 +26,7 @@
    "organisme": "Direction de la citoyenneté et de la légalité",
    "portee": "Pas-de-Calais (62)",
    "etiquette": "Crise",
-   "dossiers": 4,
+   "dossiers": 20,
    "publiee": "2026-11-26",
    "echeance": null,
    "variantes": 1,
@@ -66,7 +42,7 @@
    "organisme": "Nantes Métropole",
    "portee": "Loire-Atlantique (44)",
    "etiquette": "De saison",
-   "dossiers": 1167,
+   "dossiers": 1193,
    "publiee": "2022-01-28",
    "echeance": null,
    "variantes": 1,
@@ -77,126 +53,12 @@
    "question_lieu": "Dans quel département habitez-vous ?"
   },
   {
-   "cle": "copie dacte detat civil consulaire",
-   "titre": "Demande de copie d’acte d’état civil consulaire",
-   "organisme": "Ministère de l'Europe et des affaires étrangères",
-   "portee": "nationale",
-   "etiquette": "Nouveau",
-   "dossiers": 9588,
-   "publiee": "2026-11-13",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-70401"
-   ],
-   "requete": "Demande de copie d’acte d’état civil consulaire",
-   "question_lieu": "Dans quel département habitez-vous ?"
-  },
-  {
-   "cle": "informations scrutins organises cadre elections professionnelles instances representatives personnel fonction publique territoriale",
-   "titre": "Informations des scrutins organisés dans le cadre des élections professionnelles aux instances représentatives du personnel de la fonction publique territoriale de 2026",
-   "organisme": "Sous-direction des élus locaux et de la fonction publique territoriale, Direction générale des collectivités locales, Ministère de l'Aménagement du territoire et de la Décentralisation",
-   "portee": "nationale",
-   "etiquette": "Nouveau",
-   "dossiers": 4312,
-   "publiee": "2026-12-03",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-154967"
-   ],
-   "requete": "Informations des scrutins organisés dans le cadre des élections professionnelles aux instances représentatives du personnel de la fonction publique territoriale de 2026",
-   "question_lieu": "Dans quel département habitez-vous ?"
-  }
- ],
- "suivantes": [
-  {
-   "cle": "pre inscription e carte emile s",
-   "titre": "Pré inscription E-CARTE EMILE'S",
-   "organisme": "SRIAS Nouvelle-Aquitaine, Préfecture de la région Nouvelle-Aquitaine, Secrétariat général des affaires régionales",
-   "portee": "Paris (75)",
-   "etiquette": "Nouveau",
-   "dossiers": 1709,
-   "publiee": "2026-12-07",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-145955"
-   ],
-   "requete": "Pré inscription E-CARTE EMILE'S",
-   "question_lieu": "Dans quel département habitez-vous ?"
-  },
-  {
-   "cle": "controle scolarisation 2nd degre prive academie nantes",
-   "titre": "Contrôle de scolarisation 2026/2027 - 2nd degré privé académie de Nantes",
-   "organisme": "Rectorat de l'académie de Nantes, Ministère de l'Éducation nationale et de la jeunesse",
-   "portee": "Loire-Atlantique (44)",
-   "etiquette": "Nouveau",
-   "dossiers": 1412,
-   "publiee": "2026-11-19",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-162152"
-   ],
-   "requete": "Contrôle de scolarisation 2026/2027 - 2nd degré privé académie de Nantes",
-   "question_lieu": "Dans quel département habitez-vous ?"
-  },
-  {
-   "cle": "lycee louis bascan reinscription restauration annee scolaire",
-   "titre": "Lycée Louis Bascan-Réinscription au service de restauration-Année scolaire 2026-2027",
-   "organisme": "Lycée Louis Bascan de Rambouillet",
-   "portee": "Yvelines (78)",
-   "etiquette": "Nouveau",
-   "dossiers": 880,
-   "publiee": "2026-11-23",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-147915"
-   ],
-   "requete": "Lycée Louis Bascan-Réinscription au service de restauration-Année scolaire 2026-2027",
-   "question_lieu": "Dans quel département habitez-vous ?"
-  },
-  {
-   "cle": "aide entreprises btp utilisant gazole non routier gnr btp periode novembre",
-   "titre": "Aide aux entreprises du BTP utilisant du Gazole Non Routier (GNR-BTP) - période de novembre 2026",
-   "organisme": ".",
-   "portee": "Paris (75)",
-   "etiquette": "Nouveau",
-   "dossiers": 737,
-   "publiee": "2026-12-01",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-162941"
-   ],
-   "requete": "Aide aux entreprises du BTP utilisant du Gazole Non Routier (GNR-BTP) - période de novembre 2026",
-   "question_lieu": "Dans quel département habitez-vous ?"
-  },
-  {
-   "cle": "ent ecole adhesion conventionnement academie toulouse",
-   "titre": "ENT-École : demande d'adhésion par conventionnement 2026-2027 (Académie de Toulouse)",
-   "organisme": "Rectorat de Toulouse, Région académique Occitanie",
-   "portee": "Haute-Garonne (31)",
-   "etiquette": "Nouveau",
-   "dossiers": 678,
-   "publiee": "2026-12-07",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-146601"
-   ],
-   "requete": "ENT-École : demande d'adhésion par conventionnement 2026-2027 (Académie de Toulouse)",
-   "question_lieu": "Dans quel département habitez-vous ?"
-  },
-  {
    "cle": "contacter etrangers",
    "titre": "Contacter le service étrangers de la préfecture des Alpes-Maritimes",
    "organisme": "Préfecture - Alpes-Maritimes",
    "portee": "Alpes-Maritimes (06)",
    "etiquette": "Nouveau",
-   "dossiers": 612,
+   "dossiers": 1696,
    "publiee": "2026-11-30",
    "echeance": null,
    "variantes": 1,
@@ -205,23 +67,153 @@
    ],
    "requete": "Contacter le service étrangers de la préfecture des Alpes-Maritimes",
    "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
+   "cle": "appel manifestation interet osez ia ambassadeurs ia",
+   "titre": "[Appel à manifestation d'intérêt] - Osez l'IA / Ambassadeurs IA",
+   "organisme": "SEN SDRUN",
+   "portee": "nationale",
+   "etiquette": "Nouveau",
+   "dossiers": 1212,
+   "publiee": "2026-12-11",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-164367"
+   ],
+   "requete": "[Appel à manifestation d'intérêt] - Osez l'IA / Ambassadeurs IA",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
+   "cle": "observatoire maisons sante pluriprofessionnelles msp",
+   "titre": "Observatoire des maisons de santé pluriprofessionnelles (MSP)",
+   "organisme": "Direction générale de l'offre de soins",
+   "portee": "nationale",
+   "etiquette": "Nouveau",
+   "dossiers": 645,
+   "publiee": "2026-11-26",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-160306"
+   ],
+   "requete": "Observatoire des maisons de santé pluriprofessionnelles (MSP)",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  }
+ ],
+ "suivantes": [
+  {
+   "cle": "candidature saisonnier sban sdis",
+   "titre": "Candidature Saisonnier SBAN 2027 au SDIS de l'Hérault",
+   "organisme": "SDIS34",
+   "portee": "Hérault (34)",
+   "etiquette": "Nouveau",
+   "dossiers": 462,
+   "publiee": "2026-12-10",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-130665"
+   ],
+   "requete": "Candidature Saisonnier SBAN 2027 au SDIS de l'Hérault",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
+   "cle": "consultation public relative arrete prefectoral portant derogation interdiction destruction perturbation intentionnelle oiseaux espece phalacrocorax carbo sinensis grand cormoran",
+   "titre": "Consultation du public relative à l'arrêté préfectoral portant dérogation à l'interdiction de destruction et de perturbation intentionnelle d'oiseaux de l'espèce Phalacrocorax carbo sinensis (Grand Cormoran) pour la…",
+   "organisme": "Direction départementale des territoires et de la mer des Pyrénées-Atlantiques",
+   "portee": "Pyrénées-Atlantiques (64)",
+   "etiquette": "Nouveau",
+   "dossiers": 456,
+   "publiee": "2026-12-17",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-125272"
+   ],
+   "requete": "Consultation du public relative à l'arrêté préfectoral portant dérogation à l'interdiction de destruction et de perturbation intentionnelle d'oiseaux de l'espèce Phalacrocorax carbo sinensis (Grand Cormoran) pour la…",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
+   "cle": "carte stationnement titulaires autorisation stationnement ads taxi parisien",
+   "titre": "Demande de carte de stationnement pour les titulaires d'une autorisation de stationnement (ADS) de taxi parisien",
+   "organisme": "Préfecture de police / Direction des usagers et des polices administratives",
+   "portee": "Paris (75)",
+   "etiquette": "Nouveau",
+   "dossiers": 394,
+   "publiee": "2026-12-03",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-161453"
+   ],
+   "requete": "Demande de carte de stationnement pour les titulaires d'une autorisation de stationnement (ADS) de taxi parisien",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
+   "cle": "recensement besoins materiel electoral",
+   "titre": "Recensement de vos besoins en matériel électoral - 2027",
+   "organisme": "PREF25",
+   "portee": "Doubs (25)",
+   "etiquette": "Nouveau",
+   "dossiers": 356,
+   "publiee": "2026-11-30",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-163610"
+   ],
+   "requete": "Recensement de vos besoins en matériel électoral - 2027",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
+   "cle": "inscriptions examens unites capitalisables uc",
+   "titre": "INSCRIPTIONS AUX EXAMENS PAR UNITES CAPITALISABLES (UC) EN PAYS DE LA LOIRE",
+   "organisme": "Service Régional de la formation et du Développement",
+   "portee": "Loire-Atlantique (44)",
+   "etiquette": "Nouveau",
+   "dossiers": 341,
+   "publiee": "2026-11-30",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-149170"
+   ],
+   "requete": "INSCRIPTIONS AUX EXAMENS PAR UNITES CAPITALISABLES (UC) EN PAYS DE LA LOIRE",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
+   "cle": "mise jour comptes eirel referents mairies",
+   "titre": "MISE A JOUR DES COMPTES EIREL DES REFERENTS EN MAIRIES POUR 2027",
+   "organisme": "Préfecture - Manche",
+   "portee": "Manche (50)",
+   "etiquette": "Nouveau",
+   "dossiers": 341,
+   "publiee": "2026-12-04",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-155643"
+   ],
+   "requete": "MISE A JOUR DES COMPTES EIREL DES REFERENTS EN MAIRIES POUR 2027",
+   "question_lieu": "Dans quel département habitez-vous ?"
   }
  ],
  "source": "Démarches publiées depuis moins de 30 jours, et démarches de saison (saisons.json) ; descriptif de Démarche Numérique",
  "editeur": {
-  "epingle": [
-   "troubles urbains"
-  ],
+  "epingle": [],
   "exclu": [
    "action clasac billets parc asterix saison",
    "aide paiement impaye energie professionnels",
    "cheque culture",
    "actions clas bons achats multi enseignes",
    "passeport temporaire dit urgence",
-   "pack crise construire resilience industrielle face stress environnementaux"
+   "pack crise construire resilience industrielle face stress environnementaux",
+   "declaration centre controles techniques v2",
+   "declaration prix controles techniques v3",
+   "aide entreprises btp utilisant gazole non routier gnr btp periode novembre",
+   "pref30 paiement subvention detr dsil fnadt dsid dpv dsec til pite fonds vert"
   ],
-  "etiquette": {
-   "aide petites entreprises plus affectees dommages subis lors troubles urbains intervenus marge manifestations ayant eu lieu entre octobre novembre": "Urgent"
-  }
+  "etiquette": {}
  }
 }

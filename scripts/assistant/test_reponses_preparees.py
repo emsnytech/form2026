@@ -13,7 +13,8 @@ mergée, main n'est plus le « avant ». Le commit est récupéré s'il manque (
 - RP3 largeur de lecture : texte de la réponse d'environ 65 signes par ligne en 1280 px (55 à 75), cartes de démarche à
   leur largeur d'avant ;
 - RP4 cas faux : les textes d'avant (paragraphes sans liste) sont refusés par RP1 ; une référence retirée, un
-  identifiant cité changé et une recherche modifiée sont refusés par RP2 ;
+  identifiant cité changé et une recherche modifiée sont refusés par RP2 ; RP4c : sur la réponse sous exception
+  (EXCEPTIONS_RP2, décision de l'éditeur du 24 décembre 2026), tout écart à ses valeurs exactes est refusé ;
 - RP5 aucune exception JavaScript.
 """
 import copy, functools, http.server, json, re, subprocess, sys, threading
@@ -23,6 +24,20 @@ RACINE = Path(__file__).resolve().parents[2]
 D = RACINE / "donnees" / "assistant"
 AVANT = "0d474df48cfb652dd093e0d56bf3167b2a4b1087"   # main avant la réécriture des réponses préparées (#162)
 echecs = []
+# Réponses préparées changées après 0d474df, sur décision de l'éditeur : question → valeurs exactes attendues (recherches, refs,
+# identifiants cités), raison et date. Pour elles seules, RP2 compare à ces valeurs, et non à 0d474df ; q, pub, dep et les
+# champs restent comparés à 0d474df ; tout autre écart échoue. Les autres réponses restent comparées à 0d474df.
+EXCEPTIONS_RP2 = {
+    "Ma commune veut rénover l'école pour consommer moins d'énergie": {
+        "raison": "DN-69071 (Fonds vert, rénovation énergétique des bâtiments publics locaux) close le 22 décembre 2026 ; "
+                  "réponse réécrite autour de DN-128030 (demande nationale DETR et DSIL, DGCL), décision de l'éditeur",
+        "date": "2026-12-24",
+        "recherches": ["rénovation énergétique bâtiment scolaire école commune subvention", "DETR DSIL rénovation énergétique école",
+                       "demande de subvention DETR DSIL commune"],
+        "refs": ["DN-128030", "DN-148740"],
+        "cites": ["DN-128030", "DN-148740"],
+    },
+}
 CITE = re.compile(r"\[\[((?:DN|SP)-[A-Za-z0-9]+)(?:\|[^\]\n]{1,60})?\]\]")
 
 
@@ -31,14 +46,19 @@ def verifie(nom, ok, detail=""):
     if not ok: echecs.append(nom)
 
 
-def ecarts_donnees(avant, apres):
-    """Écarts hors mise en forme entre deux exemples.json (liste vide : mêmes données)."""
+def ecarts_donnees(avant, apres, exceptions=None):
+    """Écarts hors mise en forme entre deux exemples.json (liste vide : mêmes données). Une réponse de EXCEPTIONS_RP2 est
+    comparée aux valeurs exactes de son exception pour recherches, refs et identifiants cités."""
+    exceptions = EXCEPTIONS_RP2 if exceptions is None else exceptions
     e = []
     if len(avant) != len(apres): return [f"{len(avant)} réponses avant, {len(apres)} après"]
     for a, b in zip(avant, apres):
+        x = exceptions.get(a["q"])
         for k in ("q", "pub", "dep", "recherches", "refs"):
-            if a.get(k) != b.get(k): e.append(f"« {a['q']} » : {k} changé")
-        if sorted(CITE.findall(a["texte"])) != sorted(CITE.findall(b["texte"])): e.append(f"« {a['q']} » : identifiants cités changés")
+            attendu = x[k] if x and k in ("recherches", "refs") else a.get(k)
+            if attendu != b.get(k): e.append(f"« {a['q']} » : {k} changé")
+        cites = sorted(x["cites"]) if x else sorted(CITE.findall(a["texte"]))
+        if cites != sorted(CITE.findall(b["texte"])): e.append(f"« {a['q']} » : identifiants cités changés")
         if set(a) != set(b): e.append(f"« {a['q']} » : champs changés")
     return e
 
@@ -76,6 +96,19 @@ def main():
     m = copy.deepcopy(apres); m[4]["recherches"] = m[4]["recherches"] + ["autre"]; faux.append(("recherche ajoutée", m))
     vus = [n for n, x in faux if ecarts_donnees(avant, x)]
     verifie("RP4a cas faux de RP2 : référence retirée, identifiant cité changé, recherche ajoutée, tous refusés", len(vus) == len(faux), f"vus : {vus}")
+    # Exception RP2 : nommée, datée, motivée ; ses valeurs exactes seules passent (cas faux sur la réponse sous exception).
+    ex_ok = all(x.get("raison") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", x.get("date", "")) for x in EXCEPTIONS_RP2.values())
+    i = next((k for k, x in enumerate(apres) if x["q"] in EXCEPTIONS_RP2), None)
+    faux_ex = []
+    if i is not None:
+        m = copy.deepcopy(apres); m[i]["refs"] = m[i]["refs"] + ["DN-37463"]; faux_ex.append(("référence ajoutée", m))
+        m = copy.deepcopy(apres); m[i]["texte"] = m[i]["texte"].replace("DN-128030", "DN-69071"); faux_ex.append(("identifiant cité changé", m))
+        m = copy.deepcopy(apres); m[i]["recherches"] = m[i]["recherches"][:2]; faux_ex.append(("recherche retirée", m))
+        m = copy.deepcopy(apres); m[i]["pub"] = "particulier"; faux_ex.append(("public changé", m))
+    vus_ex = [n for n, x in faux_ex if ecarts_donnees(avant, x)]
+    verifie(f"RP4c exception RP2 ({len(EXCEPTIONS_RP2)}, nommée, datée, motivée) : sur la réponse sous exception, référence ajoutée, "
+            "identifiant cité changé, recherche retirée et public changé sont refusés ; sans l'exception, la réponse actuelle est refusée",
+            ex_ok and i is not None and len(vus_ex) == len(faux_ex) == 4 and bool(ecarts_donnees(avant, apres, {})), f"vus : {vus_ex}")
 
     class H(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass

@@ -35,6 +35,20 @@ def epure(d, champ, ids):  # retire des variantes d'une ligne et divise ses doss
     r = L[champ]; r["ids"] = r["ids"][:ids] if ids else r["ids"]; r["dossiers"] //= 3
 
 
+def ligne_fabriquee(d):
+    """Cas faux P3 (alerte), indépendant des données de la semaine (décision de l'éditeur du 24 décembre 2026) : une ligne de
+    « À la une » fabriquée dans la copie de test, avec cinq variantes (démarches DN réelles de l'index) et 3 000 dossiers, est
+    posée dans la version précédente (« avant ») ; la version courante garde la même ligne avec trois variantes et 1 000
+    dossiers. P3 doit répondre ALERTE (baisse expliquée par des variantes sorties)."""
+    ids = [r["id"] for r in ix(d) if r["k"] == "dn"][:5]
+    if len(ids) < 5: raise SystemExit("moins de 5 démarches DN dans l'index : cas faux P3 (alerte) impossible")
+    L = d["a_la_une.json"]["retenues"]
+    ligne = {**copy.deepcopy(L[0]), "cle": "ligne fabriquee cas faux p3", "titre": "Ligne fabriquée (cas faux P3)", "ids": ids, "dossiers": 3000, "variantes": 5}
+    av = copy.deepcopy(d["a_la_une.json"]); av["retenues"] = av["retenues"] + [copy.deepcopy(ligne)]
+    d["__avant__"] = {"a_la_une.json": av}
+    L.append({**ligne, "ids": ids[:3], "dossiers": 1000, "variantes": 3})
+
+
 def premier_extrait(d):
     c = next(v for v in d["retours_spp.json"]["cibles"].values() if v["extraits"]); return c, c["extraits"][0]
 
@@ -82,7 +96,7 @@ CAS = [  # (règle attendue, niveau attendu, script, mutation)
     ("P1", "ÉCHEC", "test_selections.py", lambda d: d["plus_demandees.json"]["candidates_nationales"][9].update(fiche_proposee=d["plus_demandees.json"]["candidates_nationales"][4]["fiche_proposee"])),
     ("P2", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["retenues"][2]["ids"].append("DN-138339")),
     ("P3", "ÉCHEC", "test_selections.py", lambda d: epure(d, 4, 0)),
-    ("P3", "ALERTE", "test_selections.py", lambda d: epure(d, None, 3)),
+    ("P3", "ALERTE", "test_selections.py", ligne_fabriquee),
     ("P6", "ÉCHEC", "test_selections.py", lambda d: d["plus_demandees.json"].update(candidates_nationales=[])),
     ("P4", "ÉCHEC", "test_selections.py", lambda d: d["a_la_une.json"]["editeur"]["epingle"].append("demarche inexistante")),
     ("P5", "ÉCHEC", "test_selections.py", lambda d: next(iter(d["plus_demandees.json"]["editeur"]["fiche_imposee"].values())).update(fiche="SP-R0")),
@@ -94,9 +108,13 @@ rates = 0
 with tempfile.TemporaryDirectory() as tmp:
     for n, (regle, niveau, script, muter) in enumerate(CAS):
         d = Path(tmp) / str(n); d.mkdir(); data = copy.deepcopy(BASE); muter(data)
+        avant = D
+        if "__avant__" in data:   # version précédente fabriquée : les fichiers du dépôt, sauf ceux que la mutation remplace
+            avant = Path(tmp) / f"{n}_avant"; avant.mkdir()
+            for f, v in {**BASE, **data.pop("__avant__")}.items(): (avant / f).write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8")
         for f, v in data.items(): (d / f).write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8")
         opt = ["--index", str(d / "index.json"), "--retours", str(d / "retours_spp.json"), "--revue", str(d / "retours_spp_revue.json")] if script == "test_donnees.py" else ["--donnees", str(d)]
-        out = subprocess.run([sys.executable, str(Path(__file__).with_name(script)), *opt, "--avant", str(D)], cwd=R, capture_output=True, text=True).stdout
+        out = subprocess.run([sys.executable, str(Path(__file__).with_name(script)), *opt, "--avant", str(avant)], cwd=R, capture_output=True, text=True).stdout
         vu = next((l for l in out.splitlines() if l.startswith(niveau) and l[8:].startswith(regle)), None)
         print(("OK      " if vu else "RATÉ    ") + f"{regle} voit son cas faux ({niveau})" + (f" — {vu[8:150]}" if vu else " : la règle ne protège plus rien"))
         rates += not vu

@@ -570,6 +570,140 @@
      }
     }
    ]
+  },
+  {
+   "date": "2026-12-24",
+   "colonnes": [
+    "numero",
+    "etat",
+    "date_publication",
+    "dossiers",
+    "siret",
+    "organisme",
+    "type_organisme",
+    "departement",
+    "titre",
+    "service"
+   ],
+   "total": 45712,
+   "publiees": 13874,
+   "depubliees": 693,
+   "closes": 31145,
+   "dossiers": 20679823,
+   "organismes": 1993,
+   "par_type": {
+    "service_deconcentre_de_l_etat": 21619,
+    "administration_centrale": 6880,
+    "autre": 5803,
+    "etablissement_enseignement": 4296,
+    "collectivite_territoriale": 4161,
+    "operateur_d_etat": 2132,
+    "non renseigné": 693,
+    "association": 128
+   },
+   "precedent": "2026-12-08",
+   "jours": 16,
+   "ajoutees": 416,
+   "retirees": 14,
+   "dossiers_delta": 193887,
+   "ajouts_par_type": {
+    "service_deconcentre_de_l_etat": 173,
+    "administration_centrale": 90,
+    "autre": 64,
+    "collectivite_territoriale": 47,
+    "etablissement_enseignement": 28,
+    "operateur_d_etat": 14
+   },
+   "ajouts_top_organismes": [
+    [
+     "MEF agents travaillant à Paris",
+     8
+    ],
+    [
+     "SDIS 17",
+     7
+    ],
+    [
+     "Direction des libertés publiques et des affaires juridiques - Ministère de l'Intérieur",
+     6
+    ],
+    [
+     "Ministère de l'intérieur/SG/DLPAJ/BAF",
+     6
+    ],
+    [
+     "Académie de Police",
+     5
+    ]
+   ],
+   "organismes_entrants": [
+    [
+     "d’un excellent organisme",
+     2
+    ],
+    [
+     "Cour d'appel de Paris",
+     1
+    ],
+    [
+     "DIRIF, DRIEAT, Ministère de la transition écologique",
+     1
+    ],
+    [
+     "Département de la Meuse",
+     1
+    ],
+    [
+     "Lycée Pierre Mendes France",
+     1
+    ]
+   ],
+   "ajouts_plus_de_dossiers": [
+    [
+     "DN-164367",
+     1212,
+     "SEN SDRUN"
+    ],
+    [
+     "DN-165781",
+     375,
+     "troisième compagnie d'instruction"
+    ],
+    [
+     "DN-163033",
+     295,
+     "Préfecture - Ardennes"
+    ],
+    [
+     "DN-135217",
+     275,
+     "Base Aérienne 722"
+    ],
+    [
+     "DN-164868",
+     260,
+     "Préfecture de la Dordogne"
+    ]
+   ],
+   "par_semaine": {
+    "ajoutees": 182.0,
+    "retirees": 6.1,
+    "total": 175.9,
+    "publiees": 58.2,
+    "dossiers": 84825.6,
+    "organismes": 3.9
+   },
+   "points": [
+    {
+     "regle": "E",
+     "libelle": "démarche arrivée avec 1 212 dossiers (seuil : plus de 1 000)",
+     "chiffres": {
+      "demarche": "DN-164367",
+      "dossiers": 1212,
+      "organisme": "SEN SDRUN"
+     }
+    }
+   ]
   }
  ]
 }
