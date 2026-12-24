@@ -72,3 +72,8 @@
    petit            13px    1.35   400
    etiquette        12px    1.2    600
    Avec Arial, 500 s'affiche en 400 et 600 en 700. */
+
+/* Composants (définis dans commun.css, aucune page ne les redéfinit) :
+   bouton           .bouton (fond plein), .bouton secondaire (contour), .bouton grand (56 px) ; 48 px de haut
+   sélecteur        .selecteur : choix exclusifs, segments accolés, 44 px de haut, texte de 15 px, choix en cours en --accent
+                    (fond plein), état porté par aria-pressed seul (décision du 24 décembre 2026) */

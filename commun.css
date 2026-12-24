@@ -106,3 +106,20 @@ body{font-family:var(--police)}
 .bouton.secondaire:hover{background:transparent;color:var(--bouton-contour);text-decoration:underline}
 .bouton.grand{min-height:var(--bouton-hauteur)}
 .bouton-note{display:block;margin:.35rem 0 0;font-size:.85rem;line-height:1.35}
+
+/* Sélecteur compact (décision du 24 décembre 2026, lot 3 de la charte) : un groupe de choix exclusifs (indicateur affiché,
+   échelle, jeu d'hypothèses, filtre). Balisage : <div class="selecteur" role="group" aria-label="…"> puis des
+   <button type="button" aria-pressed="true|false">. Segments accolés, 44 px de haut (cible tactile), texte de 15 px ; le choix
+   en cours en --accent, fond plein, et aria-pressed="true" ; les autres en contour. Seul aria-pressed porte l'état : le script
+   de la page le met à jour, sans classe. Aucune page ne le redéfinit (contrôle CH3 de scripts/assistant/test_charte.py). */
+.selecteur{display:inline-flex;flex-wrap:wrap;max-width:100%;vertical-align:middle}
+.selecteur>button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--cible-tactile);margin:0;
+  padding:0 12px;border:2px solid var(--accent);border-radius:0;background:var(--surface);color:var(--accent);
+  font:600 15px/1.2 var(--police);white-space:nowrap;cursor:pointer}
+.selecteur>button+button{margin-left:-2px}
+.selecteur>button:first-child{border-radius:var(--radius-md) 0 0 var(--radius-md)}
+.selecteur>button:last-child{border-radius:0 var(--radius-md) var(--radius-md) 0}
+.selecteur>button:only-child{border-radius:var(--radius-md)}
+.selecteur>button:hover{text-decoration:underline}
+.selecteur>button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.selecteur>button:focus-visible{position:relative;z-index:1}

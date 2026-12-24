@@ -18,9 +18,9 @@
 /* Charte FORM 2026 : commun.css (Arial, fond papier, vert FORM, bleu « admin », vert « usager ») ; lot 3, 24 décembre 2026.
    Mise en page : fiche sur une colonne de lecture, graphiques en cartes, tableaux de données repliables. */
 :root{
-  /* Dégradé (D3, lot 3, 24 décembre 2026) : la teinte code une valeur, du clair (q0) au foncé (q5). Seul q1 sert aujourd'hui
-     (montants attribués, sous la part instruite en --admin). */
-  --q0:#efece5; --q1:#dbeafe; --q2:#93c5fd; --q3:#3b82f6; --q4:#1d4ed8; --q5:#1e3a8a;
+  /* Montants attribués, sous la part instruite en --admin (D3, 24 décembre 2026) : bleu clair du dégradé d'origine, seul
+     niveau employé ; q0 et q2 à q5, inemployés, retirés. */
+  --q1:#dbeafe;
  
   color-scheme:light;
 }
@@ -103,11 +103,7 @@ th.sortable:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline
 .scrollbox table th{position:sticky;top:0;background:var(--surface);z-index:1}
 .scrollbox td:first-child,.scrollbox th:first-child{padding-left:10px}
 .controls{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0 10px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.seg button{font:600 13px var(--police);padding:6px 12px;border:0;background:var(--surface);color:var(--muted);cursor:pointer}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
-.seg button:focus-visible,select:focus-visible,input:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
+select:focus-visible,input:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
 select,input[type=search]{font:500 14px var(--police);padding:6px 8px;border:1px solid var(--muted);border-radius:6px;background:var(--surface);color:var(--ink)}
 .map svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
 .map path.dep{stroke:var(--surface);stroke-width:.6;cursor:pointer}

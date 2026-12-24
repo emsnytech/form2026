@@ -58,9 +58,13 @@ EXCEPTIONS_PAGES = {
         "na": "légende de la matrice : sans objet (trait gris) ; décision du 24 décembre 2026",
     },
     "instances-ds.html": {
-        "violet": "série de l'instance Armées (barres, carte, légende) ; à valider (D3, lot 3, 24 décembre 2026)",
-        "rose": "série de l'instance Hauts-de-France (barres, carte, légende) ; à valider (D3, lot 3, 24 décembre 2026)",
-        "serie-sociaux": "série de l'instance Démarches Sociales, l'ancien ambre --accent (barres, carte, légende) ; à valider (D3, lot 3, 24 décembre 2026)",
+        "serie-national": "série de l'instance Démarche Numérique (national), teinte de l'ancien --admin : barres, cartes et légende ; un jeton propre par instance, aucun jeton de sens (décision du 24 décembre 2026)",
+        "serie-polynesie": "série de l'instance Mes-Démarches (Polynésie), teinte de l'ancien --min : barres, cartes et légende ; un jeton propre par instance, aucun jeton de sens (décision du 24 décembre 2026)",
+        "serie-adullact": "série de l'instance ADULLACT, teinte de l'ancien --usager : barres, cartes et légende ; un jeton propre par instance, aucun jeton de sens (décision du 24 décembre 2026)",
+        "serie-sociaux": "série de l'instance Démarches Sociales, teinte de l'ancien ambre --accent : barres, cartes et légende ; un jeton propre par instance, aucun jeton de sens (décision du 24 décembre 2026)",
+        "serie-armees": "série de l'instance Armées, teinte de l'ancien --violet : barres, cartes et légende ; un jeton propre par instance, aucun jeton de sens (décision du 24 décembre 2026)",
+        "serie-caledonie": "série de l'instance Nouvelle-Calédonie, gris ardoise (l'ancien --bad, couleur de sens, écarté) : barres, cartes et légende ; un jeton propre par instance, aucun jeton de sens (décision du 24 décembre 2026)",
+        "serie-hdf": "série de l'instance Hauts-de-France, teinte de l'ancien --rose : barres, cartes et légende ; un jeton propre par instance, aucun jeton de sens (décision du 24 décembre 2026)",
     },
     "matrice-gains-ftap.html": {
         "h0": "dégradé de la matrice (temps), h0 : la teinte code la valeur de la case, du clair au foncé (décision du 24 décembre 2026, ordre gardé)",
@@ -70,28 +74,13 @@ EXCEPTIONS_PAGES = {
         "g1": "dégradé de la matrice (gain), g1 : la teinte code la valeur de la case, du clair au foncé (décision du 24 décembre 2026, ordre gardé)",
     },
     "collectivites/index.html": {
-        "q0": "dégradé des collectivités, niveau 0 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
-        "q1": "dégradé des collectivités, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé) ; seul niveau employé aujourd'hui (montants attribués)",
-        "q2": "dégradé des collectivités, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
-        "q3": "dégradé des collectivités, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
-        "q4": "dégradé des collectivités, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
-        "q5": "dégradé des collectivités, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+        "q1": "montants attribués, sous la part instruite en --admin : bleu clair du dégradé d'origine, seul niveau employé (q0 et q2 à q5 retirés, décision du 24 décembre 2026)",
     },
     "collectivites/etat-demande.html": {
-        "q0": "dégradé des collectivités, niveau 0 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
-        "q1": "dégradé des collectivités, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé) ; seul niveau employé aujourd'hui (montants attribués)",
-        "q2": "dégradé des collectivités, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
-        "q3": "dégradé des collectivités, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
-        "q4": "dégradé des collectivités, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
-        "q5": "dégradé des collectivités, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+        "q1": "montants attribués, sous la part instruite en --admin : bleu clair du dégradé d'origine, seul niveau employé (q0 et q2 à q5 retirés, décision du 24 décembre 2026)",
     },
     "collectivites/etat-demande-imprimable.html": {
-        "q0": "dégradé des collectivités, niveau 0 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
-        "q1": "dégradé des collectivités, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé) ; seul niveau employé aujourd'hui (montants attribués)",
-        "q2": "dégradé des collectivités, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
-        "q3": "dégradé des collectivités, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
-        "q4": "dégradé des collectivités, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
-        "q5": "dégradé des collectivités, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+        "q1": "montants attribués, sous la part instruite en --admin : bleu clair du dégradé d'origine, seul niveau employé (q0 et q2 à q5 retirés, décision du 24 décembre 2026)",
     },
     "trouver-sa-demarche.html": {k: _ACC for k in ("acc-tc", "acc-pc", "acc-nc", "vig")},
     "trouver-sa-demarche-comment.html": {k: _ACC for k in ("acc-tc", "acc-pc", "acc-nc", "vig")},
@@ -172,6 +161,12 @@ EXCEPTIONS_CIBLES = {
     ("atelier-lego.html", ".chip"): "petits boutons des briques (répartition 100 % à 0 %, « Relier », « ✕ ») : 18 à 21 px de haut, sous les "
         "44 px de la charte et sous les 24 px de WCAG 2.5.8 (à 390 px, 12 sur 24 échouent aussi l'exception d'espacement) ; "
         "les agrandir referait la brique. Décision de l'éditeur du 23 décembre 2026 (lot 2 de la charte)",
+    ("matrice-gains-ftap.html", ".ptab input"): "champs des tableaux d'hypothèses (temps par étape, coûts, gains) : 24 px de haut, "
+        "le seuil de WCAG 2.5.8, sous les 44 px de la charte ; à 44 px les trois tableaux doubleraient de hauteur. "
+        "Décision de l'éditeur du 24 décembre 2026 (lot 3 de la charte)",
+    ("matrice-gains-ftap.html", ".drow input[type=checkbox]"): "cases « pièce » des gains déclarés : case de 24 px, dans une étiquette "
+        "cliquable d'au moins 24 px (le seuil de WCAG 2.5.8), sous les 44 px de la charte. Décision de l'éditeur du 24 décembre 2026 "
+        "(lot 3 de la charte)",
 }
 # Jetons de série de données de commun.css : valeur écrite en dur, jamais un renvoi vers une couleur de sens, pour qu'un
 # changement de --warn ne déplace pas la série, et inversement (décision du 23 décembre 2026).

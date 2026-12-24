@@ -87,7 +87,6 @@ table{border-collapse:collapse;width:100%}
 .dot.o{background:linear-gradient(90deg,var(--c) 50%,var(--surface) 50%);border:2px solid var(--c)}
 .dot.r{background:var(--surface);border:2px solid var(--c)}
 .controls{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;margin:0 0 1rem}
-.seg{display:flex;flex-wrap:wrap;gap:var(--esp-1)}
 table.mx{min-width:980px}
 .mx th.acc,.mx td.acc{text-align:left;border-left:1px solid var(--line);padding-left:.6rem;min-width:118px}
 .mx td.acc{white-space:nowrap}
@@ -239,11 +238,11 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color
       <li><i class="dot n"></i>Sans objet</li>
     </ul>
     <div class="controls">
-      <div class="seg" role="group" aria-label="Filtrer les services">
-        <button type="button" class="bouton" data-f="all" aria-pressed="true">Tous</button>
-        <button type="button" class="bouton secondaire" data-f="usager" aria-pressed="false">Services aux usagers</button>
-        <button type="button" class="bouton secondaire" data-f="agent" aria-pressed="false">Outils des agents</button>
-        <button type="button" class="bouton secondaire" data-f="se" aria-pressed="false">Méthode beta.gouv.fr</button>
+      <div class="selecteur" role="group" aria-label="Filtrer les services">
+        <button type="button" data-f="all" aria-pressed="true">Tous</button>
+        <button type="button" data-f="usager" aria-pressed="false">Services aux usagers</button>
+        <button type="button" data-f="agent" aria-pressed="false">Outils des agents</button>
+        <button type="button" data-f="se" aria-pressed="false">Méthode beta.gouv.fr</button>
       </div>
     </div>
     <div class="panel scroll">
@@ -550,8 +549,8 @@ function totals(){
     `<tr class="g"><td class="svc">Services en vert</td>${g.map(n=>`<td>${n}</td>`).join("")}<td class="acc"></td></tr>`+
     `<tr class="r"><td class="svc">Services en rouge</td>${r.map(n=>`<td>${n}</td>`).join("")}<td class="acc"></td></tr>`;
 }
-document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll(".seg button").forEach(x=>{x.setAttribute("aria-pressed",x===b);x.classList.toggle("secondaire",x!==b);});
+document.querySelectorAll(".selecteur button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".selecteur button").forEach(x=>{x.setAttribute("aria-pressed",x===b);});
   const f=b.dataset.f;
   document.querySelectorAll("#mx-body tr").forEach(tr=>{
     const show = f==="all" || (f==="se" ? tr.dataset.se==="1" : tr.dataset.k.split(" ").includes(f));

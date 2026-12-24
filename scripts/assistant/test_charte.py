@@ -7,14 +7,15 @@ charte, aucun bouton redéfini, mêmes règles de bouton sur le site et dans la 
 - CH1 commun.css porte la charte : son :root est celui du fichier de charte, charte/charte-form2026.css, dans le dépôt depuis
   le 23 décembre 2026 (comparé partout, CI comprise ; cas faux : une valeur changée dans la charte est vue) ; la police (Arial d'abord, jamais de serif),
   l'anneau de focus (3 px, écart 2 px), le bouton unique (.bouton, .secondaire, .grand à 56 px, couleur par --bouton-fond,
-  --bouton-fond-survol, --bouton-contour) ; plus rien du thème sombre.
+  --bouton-fond-survol, --bouton-contour), le sélecteur compact (.selecteur : 44 px, 15 px, choix en cours en --accent par
+  aria-pressed) ; plus rien du thème sombre.
 - CH2 aucune couleur écrite en dur hors de la charte : dans commun.css, dans le <style> et les scripts propres à la page
   « Où faire sa démarche » (le gabarit tel qu'assemblé ; le gabarit lui-même s'il est sur ce poste) et dans « Comment ça
   marche ». Une couleur est dans la charte si sa valeur est l'une de celles du :root de commun.css. Exceptions nommées
   (EXCEPTIONS) : les trois couleurs d'accessibilité et la vigilance, gardées par décision du 13 décembre 2026 ; le contour
   noir et les hachures de la carte de France, dont la gamme ne change pas.
 - CH3 aucune page ne redéfinit un bouton : ni .btn, .btn-lien, .b-btn, .ghost (règle ou balisage), et une règle d'une page
-  qui vise .bouton ne pose que la mise en page (largeur, marges, alignement, flex) ou les trois couleurs --bouton-*. Pages :
+  qui vise .bouton ou .selecteur (sélecteur compact, 24 décembre 2026) ne pose que la mise en page (largeur, marges, alignement, flex) ou les trois couleurs --bouton-*. Pages :
   celles qui lient commun.css, et la version avec assistant.
 - CH4 la version avec assistant porte commun.css dans un <style> (assembler_page.py, ADAPTATIONS_IA), à la place du lien de
   la page du site : mêmes règles de bouton, et, rendus dans Chromium, mêmes styles calculés pour « Chercher » (.bouton
@@ -26,7 +27,7 @@ charte, aucun bouton redéfini, mêmes règles de bouton sur le site et dans la 
   #vers-ia (« Assistant IA (test) », étoile) sont des .bouton secondaire, icône SVG décorative (aria-hidden, currentColor, 18 px) ;
   « Chercher » reste seul en .bouton grand ; aucun bouton de mode en .lien. Cas faux : le balisage d'avant (.lien) est refusé.
 - CH6 cas faux : une couleur hors charte, un bouton .btn, une règle .bouton qui change le fond, un thème sombre, une version
-  avec assistant sans le <style> commun, un contour line2 : chacun est refusé.
+  avec assistant sans le <style> commun, un contour line2, un sélecteur à 32 px ou redéfini par une page : chacun est refusé.
 """
 import functools, http.server, re, sys, threading
 from pathlib import Path
@@ -127,7 +128,7 @@ def boutons_redefinis(textes):
         css = "\n".join(styles(t)) if nom.endswith(".html") else t
         for s, d in regles(css):
             if ANCIENS.search(s): out.append((nom, s))
-            if re.search(r"\.bouton(?![\w-])", s):
+            if re.search(r"\.(bouton|selecteur)(?![\w-])", s):
                 props = [p.strip() for p in re.findall(r"([\w-]+)\s*:", d)]
                 hors = [p for p in props if not MISE_EN_PAGE.match(p)]
                 if hors: out.append((nom, f"{s} {{{', '.join(hors)}}}"))
@@ -214,6 +215,8 @@ def main():
                 "bouton": all(k in r.get(".bouton", "") for k in ("var(--bouton-fond)", "min-height:48px", "var(--radius-md)")),
                 "secondaire": "var(--bouton-contour)" in r.get(".bouton.secondaire", ""),
                 "grand 56 px": "var(--bouton-hauteur)" in r.get(".bouton.grand", "") and racine_charte(c).get("--bouton-hauteur") == "56px",
+                "sélecteur compact (44 px, 15 px, choix en --accent par aria-pressed)": all(k in r.get(".selecteur>button", "") for k in ("min-height:var(--cible-tactile)", "15px"))
+                    and "background:var(--accent)" in r.get('.selecteur>button[aria-pressed="true"]', "") and "margin-left:-2px" in r.get(".selecteur>button+button", ""),
                 "couleur par page": all(f"--bouton-{k}:" in c for k in ("fond", "fond-survol", "contour")),
                 "sans thème sombre": "prefers-color-scheme" not in c and "data-theme" not in c}
     f = fondations(commun)
@@ -258,6 +261,10 @@ def main():
             len(faux_btn) == 3 and not any("width" in m for _, m in faux_btn), str(faux_btn))
     f2 = fondations(commun + "\n@media (prefers-color-scheme: dark){:root{--bouton-contour:#93c5fd}}")
     verifie("CH6c cas faux : un thème sombre dans commun.css est refusé", not f2["sans thème sombre"])
+    f3 = fondations(commun.replace("min-height:var(--cible-tactile);margin:0;", "min-height:32px;margin:0;", 1))
+    faux_sel = boutons_redefinis({"faux.html": "<style>.selecteur>button{font-size:13px}\n.x .selecteur{margin:0}</style>"})
+    verifie("CH6g cas faux : un sélecteur à 32 px dans commun.css, et une page qui change la police du sélecteur, sont refusés ; la marge seule passe",
+            not f3["sélecteur compact (44 px, 15 px, choix en --accent par aria-pressed)"] and len(faux_sel) == 1, str(faux_sel))
     sans = avec_style_commun(page, [x for x in A.ADAPTATIONS_IA if x[0] != r"\n<style>"])
     verifie("CH6d cas faux : une version avec assistant sans le <style> commun est refusée par CH4a", A.style_commun() not in sans)
 

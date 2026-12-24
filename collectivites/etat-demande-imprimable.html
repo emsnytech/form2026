@@ -11,9 +11,9 @@
 /* Charte FORM 2026 : commun.css (Arial, fond papier, vert FORM, bleu « admin », vert « usager ») ; lot 3, 24 décembre 2026.
    Mise en page : fiche sur une colonne de lecture, graphiques en cartes, tableaux de données repliables. */
 :root{
-  /* Dégradé (D3, lot 3, 24 décembre 2026) : la teinte code une valeur, du clair (q0) au foncé (q5). Seul q1 sert aujourd'hui
-     (montants attribués, sous la part instruite en --admin). */
-  --q0:#efece5; --q1:#dbeafe; --q2:#93c5fd; --q3:#3b82f6; --q4:#1d4ed8; --q5:#1e3a8a;
+  /* Montants attribués, sous la part instruite en --admin (D3, 24 décembre 2026) : bleu clair du dégradé d'origine, seul
+     niveau employé ; q0 et q2 à q5, inemployés, retirés. */
+  --q1:#dbeafe;
  
   color-scheme:light;
 }
@@ -96,11 +96,7 @@ th.sortable:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline
 .scrollbox table th{position:sticky;top:0;background:var(--surface);z-index:1}
 .scrollbox td:first-child,.scrollbox th:first-child{padding-left:10px}
 .controls{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0 10px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.seg button{font:600 13px var(--police);padding:6px 12px;border:0;background:var(--surface);color:var(--muted);cursor:pointer}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
-.seg button:focus-visible,select:focus-visible,input:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
+select:focus-visible,input:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
 select,input[type=search]{font:500 14px var(--police);padding:6px 8px;border:1px solid var(--muted);border-radius:6px;background:var(--surface);color:var(--ink)}
 .map svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
 .map path.dep{stroke:var(--surface);stroke-width:.6;cursor:pointer}
@@ -140,13 +136,6 @@ ul{margin:2px 0!important;padding-left:16px}table.t{font-size:8.2pt!important;ma
   <div class="eyebrow"><span>Open data data.gouv.fr</span><span>extraction du 21 octobre 2026</span><span>relevé des formulaires ouverts du 7 novembre 2026</span></div>
   <h1>Ce que l'État demande aux collectivités, et ce qu'il détient déjà</h1>
   <p class="sub">Les pièces que les démarches de l'État destinées aux collectivités demandent, et, pour trois d'entre elles, l'administration qui les détient déjà.</p>
-  <!-- cadre:début -->
-  <style>.cadre{margin:22px 0 0;padding:14px 18px;border-left:4px solid var(--warn,#b45309);background:var(--surface,transparent);border-radius:0 8px 8px 0;max-width:78ch}.cadre p{margin:0 0 10px;font-size:.98rem;line-height:1.55}.cadre p:last-child{margin:0}</style>
-  <div class="cadre">
-    <p><b>Ce que cette page décrit.</b> Elle porte sur les démarches publiées dans le descriptif ouvert de la plateforme, et non sur l'ensemble des démarches que l'État adresse aux collectivités. À l'échelle de la plateforme, environ un dossier sur huit ne figure pas dans ce descriptif, en moyenne sur l'ensemble de l'historique de la plateforme, et environ un quart des démarches, cette seconde part comprenant une forte proportion de démarches n'ayant jamais reçu de dossier. Ces ordres de grandeur s'obtiennent en retranchant le fichier ouvert du <a href="https://demarche.numerique.gouv.fr/stats" target="_blank" rel="noopener">compteur public de la plateforme</a>, relevé le 24 octobre 2026. Les absences s'expliquent par les règles de publication inscrites dans le code de la plateforme (paramètre de publication désactivé par le service, absence de dossier, adresse de site web contenant « mail » ou « intra »), et par la suppression de démarches. Les nombres de démarches et de dossiers donnés ci-dessous portent donc sur un corpus publié.</p>
-    <p><b>Comment les démarches sont rattachées aux collectivités.</b> Sont retenues les démarches d'un organisme qui n'est pas une collectivité, dont le titre désigne les collectivités ou une dotation : un rattachement par l'objet, et un plancher, une démarche pouvant s'adresser aux collectivités sans le dire dans son titre.</p>
-  </div>
-  <!-- cadre:fin -->
 </header>
 
 <section>

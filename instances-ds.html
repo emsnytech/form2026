@@ -16,8 +16,10 @@
 <link rel="stylesheet" href="commun.css">
 <style>
 :root{
-  /* Séries des instances (D3, lot 3, 24 décembre 2026) : une couleur par instance, barres, cartes et légende. */
-  --violet:#7c3aed; --rose:#be185d; --serie-sociaux:#b45309;
+  /* Séries des instances (D3, validée le 24 décembre 2026) : un jeton propre par instance, barres, cartes et légende.
+     Aucun jeton de sens : les teintes reprennent celles d'avant, sauf la Nouvelle-Calédonie, en gris ardoise. */
+  --serie-national:#1d4ed8; --serie-polynesie:#0e7490; --serie-adullact:#15803d; --serie-sociaux:#b45309;
+  --serie-armees:#7c3aed; --serie-caledonie:#475569; --serie-hdf:#be185d;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
@@ -43,11 +45,10 @@ section{margin-top:2.8rem}
 .fig{background:var(--surface);padding:1rem 1.1rem}
 .fig b{display:block;font:700 1.65rem/1.1 var(--police);font-variant-numeric:tabular-nums}
 .fig span{font-size:.9rem;color:var(--muted)}
-.fig.a b{color:var(--admin)} .fig.u b{color:var(--usager)} .fig.m b{color:var(--min)} .fig.w b{color:var(--ink)}
+.fig b{color:var(--ink)}
 
 /* Contrôles */
 .controls{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;margin:0 0 1.2rem}
-.seg{display:flex;flex-wrap:wrap;gap:var(--esp-1)}
 .ctl-label{font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:.3rem}
 
 /* Barres */
@@ -91,7 +92,7 @@ section{margin-top:2.8rem}
 .card dd .d{font:600 .78rem var(--police);margin-left:.3rem}
 .up{color:var(--usager)} .down{color:var(--bad)} .flat{color:var(--muted)}
 .card p{margin:0;font-size:.88rem;color:var(--muted);flex:1}
-.card .go{margin-top:.8rem;font-weight:700;font-size:.92rem;text-decoration:none;color:var(--c)}
+.card .go{margin-top:.8rem;font-weight:700;font-size:.92rem;text-decoration:none;color:var(--accent)}
 .card .go:hover{text-decoration:underline}
 .flag{display:inline-block;font-size:.75rem;font-weight:700;background:var(--warn-doux);color:var(--warn);border-radius:4px;padding:.05rem .4rem;margin-left:.3rem;vertical-align:1px}
 
@@ -125,10 +126,10 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color
   </header>
 
   <div class="figures" aria-live="polite">
-    <div class="fig a"><b data-count="dossiers">0</b><span>dossiers déposés, toutes instances relevées</span></div>
-    <div class="fig m"><b data-count="demarches">0</b><span>démarches publiées ou en cours</span></div>
-    <div class="fig u"><b data-count="horsnat">0</b><span>dossiers sur les instances hors national</span></div>
-    <div class="fig w"><b data-count="nb">0</b><span>instances relevées, 6 autres identifiées</span></div>
+    <div class="fig"><b data-count="dossiers">0</b><span>dossiers déposés, toutes instances relevées</span></div>
+    <div class="fig"><b data-count="demarches">0</b><span>démarches publiées ou en cours</span></div>
+    <div class="fig"><b data-count="horsnat">0</b><span>dossiers sur les instances hors national</span></div>
+    <div class="fig"><b data-count="nb">0</b><span>instances relevées, 6 autres identifiées</span></div>
   </div>
 
   <section aria-labelledby="t-compare">
@@ -136,16 +137,16 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color
     <p class="sub">Choisissez l'indicateur. L'instance nationale écrase l'échelle : retirez-la pour comparer les autres entre elles.</p>
     <div class="controls">
       <div><span class="ctl-label">Indicateur</span>
-        <div class="seg" role="group" aria-label="Indicateur">
-          <button type="button" class="bouton" data-metric="dossiers" aria-pressed="true">Dossiers</button>
-          <button type="button" class="bouton secondaire" data-metric="demarches" aria-pressed="false">Démarches</button>
-          <button type="button" class="bouton secondaire" data-metric="d30" aria-pressed="false">30 derniers jours</button>
+        <div class="selecteur" role="group" aria-label="Indicateur">
+          <button type="button" data-metric="dossiers" aria-pressed="true">Dossiers</button>
+          <button type="button" data-metric="demarches" aria-pressed="false">Démarches</button>
+          <button type="button" data-metric="d30" aria-pressed="false">30 derniers jours</button>
         </div>
       </div>
       <div><span class="ctl-label">Échelle</span>
-        <div class="seg" role="group" aria-label="Échelle">
-          <button type="button" class="bouton" data-scope="all" aria-pressed="true">Toutes</button>
-          <button type="button" class="bouton secondaire" data-scope="hors" aria-pressed="false">Hors national</button>
+        <div class="selecteur" role="group" aria-label="Échelle">
+          <button type="button" data-scope="all" aria-pressed="true">Toutes</button>
+          <button type="button" data-scope="hors" aria-pressed="false">Hors national</button>
         </div>
       </div>
     </div>
@@ -216,19 +217,19 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color
 // Relevé du 24 octobre 2026 — mettre à jour ici uniquement.
 const RELEVE = "24 octobre 2026";
 const INSTANCES = [
-  {id:"nat", nom:"Démarche Numérique", court:"National", type:"État · instance nationale (DINUM)", host:"demarche.numerique.gouv.fr", url:"https://demarche.numerique.gouv.fr/stats", c:"--admin",
+  {id:"nat", nom:"Démarche Numérique", court:"National", type:"État · instance nationale (DINUM)", host:"demarche.numerique.gouv.fr", url:"https://demarche.numerique.gouv.fr/stats", c:"--serie-national",
    demarches:60192, dossiers:22679986, d30:614095, v30:13, dem30:1350, note:"L'instance de référence, seule comptée dans les statistiques officielles.", national:true},
-  {id:"pf", nom:"Mes-Démarches", court:"Polynésie", type:"Polynésie française", host:"mes-demarches.gov.pf", url:"https://www.mes-demarches.gov.pf/stats", c:"--min",
+  {id:"pf", nom:"Mes-Démarches", court:"Polynésie", type:"Polynésie française", host:"mes-demarches.gov.pf", url:"https://www.mes-demarches.gov.pf/stats", c:"--serie-polynesie",
    demarches:1601, dossiers:430086, d30:6713, v30:-19, dem30:29, note:"Adaptation polynésienne opérée par la direction des talents et de l'innovation."},
-  {id:"adu", nom:"ADULLACT", court:"ADULLACT", type:"Collectivités adhérentes", host:"demarches.adullact.org", url:"https://demarches.adullact.org/stats", c:"--usager",
+  {id:"adu", nom:"ADULLACT", court:"ADULLACT", type:"Collectivités adhérentes", host:"demarches.adullact.org", url:"https://demarches.adullact.org/stats", c:"--serie-adullact",
    demarches:2765, dossiers:402003, d30:19266, v30:-27, dem30:90, note:"Ouverte aux collectivités depuis qu'elles ne peuvent plus créer de compte sur l'instance nationale (février 2021)."},
   {id:"soc", nom:"Démarches Sociales", court:"Ministères sociaux", type:"Ministères sociaux (DNUM)", host:"demat.social.gouv.fr", url:"https://demat.social.gouv.fr/stats", c:"--serie-sociaux",
    demarches:403, dossiers:263236, d30:7474, v30:78, dem30:10, ancien:true, note:"Version du logiciel d'avril 2024."},
-  {id:"arm", nom:"Armées · internet", court:"Armées", type:"Ministère des Armées", host:"demarches-simplifiees.defense.gouv.fr", url:"https://demarches-simplifiees.defense.gouv.fr/stats", c:"--violet",
+  {id:"arm", nom:"Armées · internet", court:"Armées", type:"Ministère des Armées", host:"demarches-simplifiees.defense.gouv.fr", url:"https://demarches-simplifiees.defense.gouv.fr/stats", c:"--serie-armees",
    demarches:888, dossiers:41505, d30:1087, v30:-17, dem30:38, ancien:true, note:"Instance ouverte sur internet. L'instance intranet n'est pas comptée."},
-  {id:"nc", nom:"Démarches simplifiées NC", court:"Nouvelle-Calédonie", type:"Gouvernement de la Nouvelle-Calédonie", host:"demarches-simplifiees.gouv.nc", url:"https://demarches-simplifiees.gouv.nc/stats", c:"--bad",
+  {id:"nc", nom:"Démarches simplifiées NC", court:"Nouvelle-Calédonie", type:"Gouvernement de la Nouvelle-Calédonie", host:"demarches-simplifiees.gouv.nc", url:"https://demarches-simplifiees.gouv.nc/stats", c:"--serie-caledonie",
    demarches:97, dossiers:3600, d30:293, v30:-15, dem30:5, note:"Instance récente (2026), authentification par NC Connect."},
-  {id:"hdf", nom:"Démarches Hauts-de-France", court:"Hauts-de-France", type:"Collectivités du Nord, du Pas-de-Calais et de la Somme", host:"demarches-hdf.fr", url:"https://demarches-hdf.fr/stats", c:"--rose",
+  {id:"hdf", nom:"Démarches Hauts-de-France", court:"Hauts-de-France", type:"Collectivités du Nord, du Pas-de-Calais et de la Somme", host:"demarches-hdf.fr", url:"https://demarches-hdf.fr/stats", c:"--serie-hdf",
    demarches:95, dossiers:2017, d30:228, v30:-58, dem30:5, note:"Portée par Somme Numérique, La Fibre Numérique 59-62 et les centres de gestion du Nord et du Pas-de-Calais, avec un financement FEDER ; exploitée par l'ADULLACT, mais sur une base distincte. Relevé du 25 octobre 2026."}
 ];
 
@@ -306,9 +307,9 @@ function renderStack(){
 }
 
 function render(){ renderBars(); renderStack(); }
-document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+document.querySelectorAll(".selecteur button").forEach(b => b.addEventListener("click", () => {
   const grp = b.parentElement;
-  grp.querySelectorAll("button").forEach(x => { x.setAttribute("aria-pressed", x===b); x.classList.toggle("secondaire", x!==b); });
+  grp.querySelectorAll("button").forEach(x => { x.setAttribute("aria-pressed", x===b); });
   if (b.dataset.metric) metric = b.dataset.metric;
   if (b.dataset.scope) scope = b.dataset.scope;
   render();
