@@ -19,6 +19,8 @@ TB6  plus de thème sombre (décision D1 du 23 décembre 2026, lot 6) : ni prefe
      en sombre demandé par le système, #tdb garde le fond clair de la charte et tout reste lisible (4,5:1 ; filet 3:1) ; anneau de
      focus atteint au CLAVIER (Tab, :focus-visible) sur les deux blocs repliables, 3:1. Cas faux : un bloc sombre réintroduit est vu.
 TB7  explorer.html servie sans charset dans l'en-tête : la page vit grâce à <meta charset="utf-8"> ; cas faux : sans la balise, elle meurt.
+TB8  barres cliquables de la vue générale (.hbar-row.clickbar) : 24 px de haut au moins, en 1280 et en 390 px (décision du
+     24 décembre 2026, sans exception) ; cas faux : la hauteur minimale retirée est vue.
 """
 import copy, json, re, subprocess, sys, tempfile, threading, functools, http.server
 from pathlib import Path
@@ -284,6 +286,19 @@ def tb6_tb7():
             pg.goto(ub, wait_until="load", timeout=180000); pg.wait_for_timeout(4000)
             mort = pg.evaluate("!document.querySelector('#tdb')"); pg.close()
             verifie("TB7 cas faux : sans la balise, la même page servie sans charset meurt (erreur JavaScript, aucun onglet rendu)", bool(err) and mort, f"{err[:1]} {mort}")
+            # TB8 barres cliquables de la vue générale : 24 px au moins (décision du 24 décembre 2026)
+            def barres(largeur, corps=None):
+                pg = b.new_page(viewport={"width": largeur, "height": 900})
+                if corps is not None: pg.route("**/explorer.html", lambda r: r.fulfill(status=200, content_type="text/html; charset=utf-8", body=corps))
+                pg.goto(u.replace("#stats", "#overview"), wait_until="load", timeout=180000)
+                pg.wait_for_selector(".hbar-row.clickbar", timeout=120000)
+                h = pg.evaluate("[...document.querySelectorAll('.hbar-row.clickbar')].map(e => e.getBoundingClientRect().height).filter(x => x > 0)")
+                pg.close(); return h
+            h1, h3 = barres(1280), barres(390)
+            verifie(f"TB8 barres cliquables de la vue générale : {len(h1)} barres, au moins {min(h1 or [0]):.0f} px en 1280 et {min(h3 or [0]):.0f} px en 390 (24 px au moins)",
+                    bool(h1) and bool(h3) and min(h1) >= 24 and min(h3) >= 24, f"{h1[:3]} {h3[:3]}")
+            hf = barres(1280, html.replace("</style>", ".hbar-row.clickbar{min-height:0!important}\n</style>", 1))
+            verifie(f"TB8 cas faux : sans la hauteur minimale, la barre retombe à {min(hf or [0]):.0f} px et est vue", bool(hf) and min(hf) < 24, str(hf[:3]))
             b.close()
     finally:
         srv.shutdown(); brut.shutdown()
