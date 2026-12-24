@@ -13,32 +13,19 @@
 <meta property="og:description" content="Tableaux, paramètres et notes de méthode produits par FORM 2026 : gains, délais de traitement, base juridique des démarches, retours d'usagers, hypothèses.">
 <meta property="og:url" content="https://emsnytech.github.io/form2026/donnees/">
 <meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../commun.css">
 <style>
+/* Charte FORM 2026 : commun.css (Arial, fond papier, vert FORM), un seul thème clair ; lot 5, 24 décembre 2026. */
 :root{
-  --ink:#1e2022; --muted:#5c6066; --paper:#fbf9f5; --surface:#ffffff; --line:#e2dfd7;
-  --admin:#1d4ed8; --admin-soft:#eff6ff; --usager:#15803d; --usager-soft:#f0fdf4; --accent:#b45309; --warn:#b45309; --warn-soft:#fffbeb; --bad:#b91c1c;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ink:#f3f4f6; --muted:#9ca3af; --paper:#18181b; --surface:#27272a; --line:#3f3f46;
-    --admin:#60a5fa; --admin-soft:#1e3a8a; --usager:#4ade80; --usager-soft:#14532d; --accent:#f59e0b; --warn:#f59e0b; --warn-soft:#451a03; --bad:#f87171;
-  }
-}
-:root[data-theme="dark"]{
-  --ink:#f3f4f6; --muted:#9ca3af; --paper:#18181b; --surface:#27272a; --line:#3f3f46;
-  --admin:#60a5fa; --admin-soft:#1e3a8a; --usager:#4ade80; --usager-soft:#14532d; --accent:#f59e0b; --warn:#f59e0b; --warn-soft:#451a03; --bad:#f87171;
-}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--admin)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--police)}
+a{color:var(--accent)}
 .wrap{max-width:1000px;margin:0 auto;padding:2rem 1.25rem 3rem}
 .topnav{margin:0 0 1.2rem;font-size:.95rem}.topnav a{text-decoration:none;font-weight:600}
-h1,h2{font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;line-height:1.2;margin:0}
+h1,h2{font-family:var(--police);font-weight:800;line-height:1.2;margin:0}
 h1{font-size:clamp(1.7rem,3.6vw,2.4rem);max-width:34ch}
 h2{font-size:1.15rem}
 .lede{color:var(--muted);max-width:72ch;margin:.8rem 0 0}
