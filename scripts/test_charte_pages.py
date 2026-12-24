@@ -45,11 +45,65 @@ STRICTES = ["dematia/index.html", "trouver-sa-demarche.html", "trouver-sa-demarc
             "comparer-cadre-fonctionnel.html", "agent-public.html", "atelier-lego.html", "note/index.html",
             "explorer.html",  # lot 6, 23 décembre 2026
             "indicateurs-services-en-ligne.html", "instances-ds.html", "matrice-gains-ftap.html", "obligations-sva/index.html",  # analyses : lot 3, 24 décembre 2026
-            "collectivites/index.html", "collectivites/etat-demande.html", "collectivites/etat-demande-imprimable.html"]
+            "collectivites/index.html", "collectivites/etat-demande.html", "collectivites/etat-demande-imprimable.html",
+            # fiches ministères : lot 4, 24 décembre 2026 (gabarits, puis pages régénérées par rejouer.sh)
+            "donnees/fiches-ministeres/methode/fiche/gabarit_fiche.html",
+            "donnees/fiches-ministeres/methode/fiche/gabarit_index.html",
+            "donnees/fiches-ministeres/methode/fiche/gabarit_justice.html",
+            "fiches-ministeres/index.html", "fiches-ministeres/education.html", "fiches-ministeres/justice.html", "fiches-ministeres/interieur.html"]
 _ACC = "couleurs d'accessibilité et de vigilance gardées par décision du 13 décembre 2026 (EXCEPTIONS de scripts/assistant/test_charte.py)"
 
 # Ajouts à la charte déclarés, page par page : jeton → raison et date. Rien d'autre n'est accepté.
 EXCEPTIONS_PAGES = {
+    # Lot 4 (24 décembre 2026) : fiches ministères, couleurs qui codent une donnée (D3, à valider).
+    "donnees/fiches-ministeres/methode/fiche/gabarit_fiche.html": {
+        "q0": "carte des émetteurs, niveau 0 sur 0 à 5 (aucun émetteur), du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q1": "carte des émetteurs, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q2": "carte des émetteurs, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q3": "carte des émetteurs, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q4": "carte des émetteurs, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q5": "carte des émetteurs, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "serie-1": "série 1 des graphiques (nouveaux usages, zone Éducation nationale, autres démarches, RDV Solidarités), teinte de l'ancien --admin ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+        "serie-2": "série 2 des graphiques (reconductions, zone Jeunesse et sports, listes d'aptitude) et plages de champs, teinte de l'ancien ambre --accent ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+        "serie-3": "série 3 des graphiques (RDV Service Public), teinte de l'ancien --usager ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+        "serie-4": "série 4 des graphiques, gris ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+    },
+    "fiches-ministeres/education.html": {
+        "q0": "carte des émetteurs, niveau 0 sur 0 à 5 (aucun émetteur), du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q1": "carte des émetteurs, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q2": "carte des émetteurs, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q3": "carte des émetteurs, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q4": "carte des émetteurs, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q5": "carte des émetteurs, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "serie-1": "série 1 des graphiques (nouveaux usages, zone Éducation nationale, autres démarches, RDV Solidarités), teinte de l'ancien --admin ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+        "serie-2": "série 2 des graphiques (reconductions, zone Jeunesse et sports, listes d'aptitude) et plages de champs, teinte de l'ancien ambre --accent ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+        "serie-3": "série 3 des graphiques (RDV Service Public), teinte de l'ancien --usager ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+        "serie-4": "série 4 des graphiques, gris ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+    },
+    "fiches-ministeres/justice.html": {
+        "q0": "carte des émetteurs, niveau 0 sur 0 à 5 (aucun émetteur), du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q1": "carte des émetteurs, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q2": "carte des émetteurs, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q3": "carte des émetteurs, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q4": "carte des émetteurs, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q5": "carte des émetteurs, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "serie-1": "série 1 des graphiques (nouveaux usages, zone Éducation nationale, autres démarches, RDV Solidarités), teinte de l'ancien --admin ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+        "serie-2": "série 2 des graphiques (reconductions, zone Jeunesse et sports, listes d'aptitude) et plages de champs, teinte de l'ancien ambre --accent ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+        "serie-3": "série 3 des graphiques (RDV Service Public), teinte de l'ancien --usager ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+        "serie-4": "série 4 des graphiques, gris ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+    },
+    "fiches-ministeres/interieur.html": {
+        "q0": "carte des émetteurs, niveau 0 sur 0 à 5 (aucun émetteur), du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q1": "carte des émetteurs, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q2": "carte des émetteurs, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q3": "carte des émetteurs, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q4": "carte des émetteurs, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "q5": "carte des émetteurs, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
+        "serie-1": "série 1 des graphiques (nouveaux usages, zone Éducation nationale, autres démarches, RDV Solidarités), teinte de l'ancien --admin ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+        "serie-2": "série 2 des graphiques (reconductions, zone Jeunesse et sports, listes d'aptitude) et plages de champs, teinte de l'ancien ambre --accent ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+        "serie-3": "série 3 des graphiques (RDV Service Public), teinte de l'ancien --usager ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+        "serie-4": "série 4 des graphiques, gris ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+    },
     # Lot 3 (24 décembre 2026) : couleurs qui codent une donnée (D3).
     "indicateurs-services-en-ligne.html": {
         "ok": "légende de la matrice et de la fraîcheur : publié régulièrement, moins de 3 mois (vert, pastille pleine) ; décision du 24 décembre 2026",
@@ -167,6 +221,21 @@ EXCEPTIONS_CIBLES = {
     ("matrice-gains-ftap.html", ".drow input[type=checkbox]"): "cases « pièce » des gains déclarés : case de 24 px, dans une étiquette "
         "cliquable d'au moins 24 px (le seuil de WCAG 2.5.8), sous les 44 px de la charte. Décision de l'éditeur du 24 décembre 2026 "
         "(lot 3 de la charte)",
+    ("donnees/fiches-ministeres/methode/fiche/gabarit_fiche.html", ".btnl"): "liens « Simuler », « Voir le Cerfa » des tableaux de démarches : 24 px de haut (22 avant), le seuil de "
+        "WCAG 2.5.8, sous les 44 px de la charte ; à 44 px les tableaux de plusieurs centaines de lignes doubleraient. "
+        "Proposé le 24 décembre 2026 (lot 4 de la charte), à valider",
+    ("donnees/fiches-ministeres/methode/fiche/gabarit_fiche.html", "th.sortable"): "en-têtes de colonne triables : 33 px de haut, au-dessus des 24 px de WCAG 2.5.8, sous les 44 px de la "
+        "charte. Proposé le 24 décembre 2026 (lot 4 de la charte), à valider",
+    ("fiches-ministeres/education.html", ".btnl"): "liens « Simuler », « Voir le Cerfa » des tableaux de démarches : 24 px de haut (22 avant), le seuil de "
+        "WCAG 2.5.8, sous les 44 px de la charte ; à 44 px les tableaux de plusieurs centaines de lignes doubleraient. "
+        "Proposé le 24 décembre 2026 (lot 4 de la charte), à valider",
+    ("fiches-ministeres/education.html", "th.sortable"): "en-têtes de colonne triables : 33 px de haut, au-dessus des 24 px de WCAG 2.5.8, sous les 44 px de la "
+        "charte. Proposé le 24 décembre 2026 (lot 4 de la charte), à valider",
+    ("fiches-ministeres/justice.html", ".btnl"): "liens « Simuler », « Voir le Cerfa » des tableaux de démarches : 24 px de haut (22 avant), le seuil de "
+        "WCAG 2.5.8, sous les 44 px de la charte ; à 44 px les tableaux de plusieurs centaines de lignes doubleraient. "
+        "Proposé le 24 décembre 2026 (lot 4 de la charte), à valider",
+    ("fiches-ministeres/justice.html", "th.sortable"): "en-têtes de colonne triables : 33 px de haut, au-dessus des 24 px de WCAG 2.5.8, sous les 44 px de la "
+        "charte. Proposé le 24 décembre 2026 (lot 4 de la charte), à valider",
 }
 # Jetons de série de données de commun.css : valeur écrite en dur, jamais un renvoi vers une couleur de sens, pour qu'un
 # changement de --warn ne déplace pas la série, et inversement (décision du 23 décembre 2026).

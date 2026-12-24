@@ -165,14 +165,11 @@ H = f"""<!DOCTYPE html>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fiche Intérieur — Démarche Numérique</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../commun.css">
 <style>{css}
 .tbl td:first-child{{min-width:13em}}
+/* Carte des familles en ligne (D3, lot 4, 24 décembre 2026) : dégradé f1 (1 famille) à f7, du clair au foncé. */
 :root{{--f1:#dbeafe;--f2:#bfdbfe;--f3:#93c5fd;--f4:#60a5fa;--f5:#3b82f6;--f6:#1d4ed8;--f7:#1e3a8a}}
-@media (prefers-color-scheme: dark){{:root:not([data-theme="light"]){{--f1:#1e3a5f;--f2:#1e40af;--f3:#1d4ed8;--f4:#2563eb;--f5:#3b82f6;--f6:#60a5fa;--f7:#bfdbfe}}}}
-:root[data-theme="dark"]{{--f1:#1e3a5f;--f2:#1e40af;--f3:#1d4ed8;--f4:#2563eb;--f5:#3b82f6;--f6:#60a5fa;--f7:#bfdbfe}}
 .map figcaption span{{display:block;font-weight:400;color:var(--muted);font-size:13px}}
 .map path.f1{{fill:var(--f1)}} .ramp i.f1{{background:var(--f1)}}
 .map path.f2{{fill:var(--f2)}} .ramp i.f2{{background:var(--f2)}}
