@@ -13,59 +13,42 @@
 <meta property="og:description" content="Les statistiques de Démarche Numérique ne comptent qu'une instance. Le logiciel libre en fait tourner d'autres : relevé consolidé.">
 <meta property="og:url" content="https://emsnytech.github.io/form2026/instances-ds.html">
 <meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
 <style>
 :root{
-  --ink:#1e2022; --muted:#5c6066; --paper:#fbf9f5; --surface:#ffffff; --line:#e2dfd7;
-  --admin:#1d4ed8; --admin-soft:#eff6ff; --usager:#15803d; --usager-soft:#f0fdf4; --accent:#b45309; --warn:#b45309; --warn-soft:#fffbeb; --bad:#b91c1c; --min:#0e7490; --min-soft:#ecfeff;
-  --violet:#7c3aed; --rose:#be185d; --track:#efece5;
+  /* Séries des instances (D3, validée le 24 décembre 2026) : un jeton propre par instance, barres, cartes et légende.
+     Aucun jeton de sens : les teintes reprennent celles d'avant, sauf la Nouvelle-Calédonie, en gris ardoise. */
+  --serie-national:#1d4ed8; --serie-polynesie:#0e7490; --serie-adullact:#15803d; --serie-sociaux:#b45309;
+  --serie-armees:#7c3aed; --serie-caledonie:#475569; --serie-hdf:#be185d;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ink:#f3f4f6; --muted:#9ca3af; --paper:#18181b; --surface:#27272a; --line:#3f3f46;
-    --admin:#60a5fa; --admin-soft:#1e3a8a; --usager:#4ade80; --usager-soft:#14532d; --accent:#f59e0b; --warn:#f59e0b; --warn-soft:#451a03; --bad:#f87171; --min:#22d3ee; --min-soft:#164e63;
-    --violet:#a78bfa; --rose:#f472b6; --track:#323236;
-  }
-}
-:root[data-theme="dark"]{
-  --ink:#f3f4f6; --muted:#9ca3af; --paper:#18181b; --surface:#27272a; --line:#3f3f46;
-  --admin:#60a5fa; --admin-soft:#1e3a8a; --usager:#4ade80; --usager-soft:#14532d; --accent:#f59e0b; --warn:#f59e0b; --warn-soft:#451a03; --bad:#f87171; --min:#22d3ee; --min-soft:#164e63;
-  --violet:#a78bfa; --rose:#f472b6; --track:#323236;
-}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--admin)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--police)}
+a{color:var(--accent)}
 .wrap{max-width:1120px;margin:0 auto;padding:2.4rem 1.25rem 3rem}
 .topnav{margin:0 0 1.2rem;font-size:.95rem}.topnav a{text-decoration:none;font-weight:600}
 .brand{font-weight:700;letter-spacing:.02em;color:var(--muted);font-size:.95rem;margin:0}
 .brand a{color:inherit;text-decoration:none}
-.brand a:hover{color:var(--admin)}
+.brand a:hover{color:var(--accent)}
 h1,h2{font-weight:800;line-height:1.15;margin:0}
 h1{font-size:clamp(2rem,4.6vw,3.1rem);max-width:22ch;margin-top:.5rem}
 h2{font-size:1.4rem;margin-bottom:.4rem}
 .lede{font-size:1.12rem;color:var(--muted);max-width:64ch;margin:1rem 0 0}
 .sub{color:var(--muted);margin:0 0 1.2rem;max-width:68ch}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.mono{font-family:var(--police);font-variant-numeric:tabular-nums}
 section{margin-top:2.8rem}
 
 /* Chiffres clés */
 .figures{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:2rem}
 @media (max-width:760px){.figures{grid-template-columns:repeat(2,1fr)}}
 .fig{background:var(--surface);padding:1rem 1.1rem}
-.fig b{display:block;font:700 1.65rem/1.1 "IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.fig b{display:block;font:700 1.65rem/1.1 var(--police);font-variant-numeric:tabular-nums}
 .fig span{font-size:.9rem;color:var(--muted)}
-.fig.a b{color:var(--admin)} .fig.u b{color:var(--usager)} .fig.m b{color:var(--min)} .fig.w b{color:var(--accent)}
+.fig b{color:var(--ink)}
 
 /* Contrôles */
 .controls{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;margin:0 0 1.2rem}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:3px}
-.seg button{font:600 .92rem "Source Sans 3",system-ui,sans-serif;color:var(--muted);background:none;border:0;border-radius:999px;padding:.4rem .9rem;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.seg button:focus-visible{outline:2px solid var(--admin);outline-offset:2px}
 .ctl-label{font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:.3rem}
 
 /* Barres */
@@ -75,10 +58,10 @@ section{margin-top:2.8rem}
 .bar:last-child{border-bottom:0}
 .bar .name{font-weight:700;line-height:1.2}
 .bar .name small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
-.track{height:22px;background:var(--track);border-radius:4px;overflow:hidden}
+.track{height:22px;background:var(--doux);border-radius:4px;overflow:hidden}
 .fill{height:100%;width:0;background:var(--c);border-radius:4px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.val{font:700 1rem "IBM Plex Mono",ui-monospace,monospace;text-align:right;font-variant-numeric:tabular-nums}
-.val small{display:block;font:400 .78rem "Source Sans 3",system-ui,sans-serif;color:var(--muted)}
+.val{font:700 1rem var(--police);text-align:right;font-variant-numeric:tabular-nums}
+.val small{display:block;font:400 .78rem var(--police);color:var(--muted)}
 .bar.off{opacity:.35}
 @media (max-width:620px){
   .bar{grid-template-columns:1fr auto}
@@ -87,13 +70,13 @@ section{margin-top:2.8rem}
 .note{font-size:.88rem;color:var(--muted);margin:.9rem 0 0}
 
 /* Part de l'ensemble */
-.stack{display:flex;height:44px;border-radius:6px;overflow:hidden;background:var(--track);margin:.4rem 0 .8rem}
+.stack{display:flex;height:44px;border-radius:6px;overflow:hidden;background:var(--doux);margin:.4rem 0 .8rem}
 .stack div{background:var(--c);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1);position:relative}
 .stack div+div{border-left:2px solid var(--surface)}
 .legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;list-style:none;margin:0;padding:0;font-size:.9rem}
 .legend li{display:flex;align-items:center;gap:.4rem}
 .legend i{width:12px;height:12px;border-radius:3px;background:var(--c);display:inline-block}
-.legend b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.legend b{font-family:var(--police);font-weight:500;font-variant-numeric:tabular-nums}
 
 /* Cartes instances */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
@@ -102,16 +85,16 @@ section{margin-top:2.8rem}
 .card{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:1.1rem 1.2rem;display:flex;flex-direction:column}
 .card .q{font-size:.8rem;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.05em}
 .card h3{font-size:1.15rem;margin:.25rem 0 .1rem;line-height:1.2}
-.card .host{font:500 .8rem "IBM Plex Mono",ui-monospace,monospace;color:var(--muted);word-break:break-all}
+.card .host{font:500 .8rem var(--police);color:var(--muted);word-break:break-all;font-variant-numeric:tabular-nums}
 .card dl{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.9rem 0 .6rem}
 .card dt{font-size:.78rem;color:var(--muted)}
-.card dd{margin:0;font:700 1.15rem "IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-.card dd .d{font:600 .78rem "Source Sans 3",system-ui,sans-serif;margin-left:.3rem}
+.card dd{margin:0;font:700 1.15rem var(--police);font-variant-numeric:tabular-nums}
+.card dd .d{font:600 .78rem var(--police);margin-left:.3rem}
 .up{color:var(--usager)} .down{color:var(--bad)} .flat{color:var(--muted)}
 .card p{margin:0;font-size:.88rem;color:var(--muted);flex:1}
-.card .go{margin-top:.8rem;font-weight:700;font-size:.92rem;text-decoration:none;color:var(--c)}
+.card .go{margin-top:.8rem;font-weight:700;font-size:.92rem;text-decoration:none;color:var(--accent)}
 .card .go:hover{text-decoration:underline}
-.flag{display:inline-block;font-size:.75rem;font-weight:700;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:.05rem .4rem;margin-left:.3rem;vertical-align:1px}
+.flag{display:inline-block;font-size:.75rem;font-weight:700;background:var(--warn-doux);color:var(--warn);border-radius:4px;padding:.05rem .4rem;margin-left:.3rem;vertical-align:1px}
 
 /* Hors du total */
 .outside{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -143,10 +126,10 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color
   </header>
 
   <div class="figures" aria-live="polite">
-    <div class="fig a"><b data-count="dossiers">0</b><span>dossiers déposés, toutes instances relevées</span></div>
-    <div class="fig m"><b data-count="demarches">0</b><span>démarches publiées ou en cours</span></div>
-    <div class="fig u"><b data-count="horsnat">0</b><span>dossiers sur les instances hors national</span></div>
-    <div class="fig w"><b data-count="nb">0</b><span>instances relevées, 6 autres identifiées</span></div>
+    <div class="fig"><b data-count="dossiers">0</b><span>dossiers déposés, toutes instances relevées</span></div>
+    <div class="fig"><b data-count="demarches">0</b><span>démarches publiées ou en cours</span></div>
+    <div class="fig"><b data-count="horsnat">0</b><span>dossiers sur les instances hors national</span></div>
+    <div class="fig"><b data-count="nb">0</b><span>instances relevées, 6 autres identifiées</span></div>
   </div>
 
   <section aria-labelledby="t-compare">
@@ -154,14 +137,14 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color
     <p class="sub">Choisissez l'indicateur. L'instance nationale écrase l'échelle : retirez-la pour comparer les autres entre elles.</p>
     <div class="controls">
       <div><span class="ctl-label">Indicateur</span>
-        <div class="seg" role="group" aria-label="Indicateur">
+        <div class="selecteur" role="group" aria-label="Indicateur">
           <button type="button" data-metric="dossiers" aria-pressed="true">Dossiers</button>
           <button type="button" data-metric="demarches" aria-pressed="false">Démarches</button>
           <button type="button" data-metric="d30" aria-pressed="false">30 derniers jours</button>
         </div>
       </div>
       <div><span class="ctl-label">Échelle</span>
-        <div class="seg" role="group" aria-label="Échelle">
+        <div class="selecteur" role="group" aria-label="Échelle">
           <button type="button" data-scope="all" aria-pressed="true">Toutes</button>
           <button type="button" data-scope="hors" aria-pressed="false">Hors national</button>
         </div>
@@ -234,19 +217,19 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color
 // Relevé du 24 octobre 2026 — mettre à jour ici uniquement.
 const RELEVE = "24 octobre 2026";
 const INSTANCES = [
-  {id:"nat", nom:"Démarche Numérique", court:"National", type:"État · instance nationale (DINUM)", host:"demarche.numerique.gouv.fr", url:"https://demarche.numerique.gouv.fr/stats", c:"--admin",
+  {id:"nat", nom:"Démarche Numérique", court:"National", type:"État · instance nationale (DINUM)", host:"demarche.numerique.gouv.fr", url:"https://demarche.numerique.gouv.fr/stats", c:"--serie-national",
    demarches:60192, dossiers:22679986, d30:614095, v30:13, dem30:1350, note:"L'instance de référence, seule comptée dans les statistiques officielles.", national:true},
-  {id:"pf", nom:"Mes-Démarches", court:"Polynésie", type:"Polynésie française", host:"mes-demarches.gov.pf", url:"https://www.mes-demarches.gov.pf/stats", c:"--min",
+  {id:"pf", nom:"Mes-Démarches", court:"Polynésie", type:"Polynésie française", host:"mes-demarches.gov.pf", url:"https://www.mes-demarches.gov.pf/stats", c:"--serie-polynesie",
    demarches:1601, dossiers:430086, d30:6713, v30:-19, dem30:29, note:"Adaptation polynésienne opérée par la direction des talents et de l'innovation."},
-  {id:"adu", nom:"ADULLACT", court:"ADULLACT", type:"Collectivités adhérentes", host:"demarches.adullact.org", url:"https://demarches.adullact.org/stats", c:"--usager",
+  {id:"adu", nom:"ADULLACT", court:"ADULLACT", type:"Collectivités adhérentes", host:"demarches.adullact.org", url:"https://demarches.adullact.org/stats", c:"--serie-adullact",
    demarches:2765, dossiers:402003, d30:19266, v30:-27, dem30:90, note:"Ouverte aux collectivités depuis qu'elles ne peuvent plus créer de compte sur l'instance nationale (février 2021)."},
-  {id:"soc", nom:"Démarches Sociales", court:"Ministères sociaux", type:"Ministères sociaux (DNUM)", host:"demat.social.gouv.fr", url:"https://demat.social.gouv.fr/stats", c:"--accent",
+  {id:"soc", nom:"Démarches Sociales", court:"Ministères sociaux", type:"Ministères sociaux (DNUM)", host:"demat.social.gouv.fr", url:"https://demat.social.gouv.fr/stats", c:"--serie-sociaux",
    demarches:403, dossiers:263236, d30:7474, v30:78, dem30:10, ancien:true, note:"Version du logiciel d'avril 2024."},
-  {id:"arm", nom:"Armées · internet", court:"Armées", type:"Ministère des Armées", host:"demarches-simplifiees.defense.gouv.fr", url:"https://demarches-simplifiees.defense.gouv.fr/stats", c:"--violet",
+  {id:"arm", nom:"Armées · internet", court:"Armées", type:"Ministère des Armées", host:"demarches-simplifiees.defense.gouv.fr", url:"https://demarches-simplifiees.defense.gouv.fr/stats", c:"--serie-armees",
    demarches:888, dossiers:41505, d30:1087, v30:-17, dem30:38, ancien:true, note:"Instance ouverte sur internet. L'instance intranet n'est pas comptée."},
-  {id:"nc", nom:"Démarches simplifiées NC", court:"Nouvelle-Calédonie", type:"Gouvernement de la Nouvelle-Calédonie", host:"demarches-simplifiees.gouv.nc", url:"https://demarches-simplifiees.gouv.nc/stats", c:"--bad",
+  {id:"nc", nom:"Démarches simplifiées NC", court:"Nouvelle-Calédonie", type:"Gouvernement de la Nouvelle-Calédonie", host:"demarches-simplifiees.gouv.nc", url:"https://demarches-simplifiees.gouv.nc/stats", c:"--serie-caledonie",
    demarches:97, dossiers:3600, d30:293, v30:-15, dem30:5, note:"Instance récente (2026), authentification par NC Connect."},
-  {id:"hdf", nom:"Démarches Hauts-de-France", court:"Hauts-de-France", type:"Collectivités du Nord, du Pas-de-Calais et de la Somme", host:"demarches-hdf.fr", url:"https://demarches-hdf.fr/stats", c:"--rose",
+  {id:"hdf", nom:"Démarches Hauts-de-France", court:"Hauts-de-France", type:"Collectivités du Nord, du Pas-de-Calais et de la Somme", host:"demarches-hdf.fr", url:"https://demarches-hdf.fr/stats", c:"--serie-hdf",
    demarches:95, dossiers:2017, d30:228, v30:-58, dem30:5, note:"Portée par Somme Numérique, La Fibre Numérique 59-62 et les centres de gestion du Nord et du Pas-de-Calais, avec un financement FEDER ; exploitée par l'ADULLACT, mais sur une base distincte. Relevé du 25 octobre 2026."}
 ];
 
@@ -324,9 +307,9 @@ function renderStack(){
 }
 
 function render(){ renderBars(); renderStack(); }
-document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+document.querySelectorAll(".selecteur button").forEach(b => b.addEventListener("click", () => {
   const grp = b.parentElement;
-  grp.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b));
+  grp.querySelectorAll("button").forEach(x => { x.setAttribute("aria-pressed", x===b); });
   if (b.dataset.metric) metric = b.dataset.metric;
   if (b.dataset.scope) scope = b.dataset.scope;
   render();

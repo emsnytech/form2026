@@ -13,32 +13,16 @@
 <meta property="og:description" content="2 806 procédures, entre 130 et 155 reliées de façon vérifiée à une démarche — moins d'une sur dix.">
 <meta property="og:url" content="https://emsnytech.github.io/form2026/obligations-sva/">
 <meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../commun.css">
 <style>
 :root{
-  --ink:#1e2022; --muted:#5c6066; --paper:#fbf9f5; --surface:#ffffff; --line:#e2dfd7;
-  --admin:#1d4ed8; --admin-soft:#eff6ff; --usager:#15803d; --usager-soft:#f0fdf4;
-  --accent:#b45309; --warn:#b45309; --warn-soft:#fffbeb; --bad:#b91c1c; --bad-soft:#fef2f2;
-  --min:#0e7490; --min-soft:#ecfeff;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --ink:#f3f4f6; --muted:#9ca3af; --paper:#18181b; --surface:#27272a; --line:#3f3f46;
-  --admin:#60a5fa; --admin-soft:#1e3a8a; --usager:#4ade80; --usager-soft:#14532d;
-  --accent:#f59e0b; --warn:#f59e0b; --warn-soft:#451a03; --bad:#f87171; --bad-soft:#3a1f1f;
-  --min:#22d3ee; --min-soft:#164e63; color-scheme:dark }}
-:root[data-theme="dark"]{
-  --ink:#f3f4f6; --muted:#9ca3af; --paper:#18181b; --surface:#27272a; --line:#3f3f46;
-  --admin:#60a5fa; --admin-soft:#1e3a8a; --usager:#4ade80; --usager-soft:#14532d;
-  --accent:#f59e0b; --warn:#f59e0b; --warn-soft:#451a03; --bad:#f87171; --bad-soft:#3a1f1f;
-  --min:#22d3ee; --min-soft:#164e63; color-scheme:dark }
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--admin)}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--police)}
+a{color:var(--accent)}
+.mono{font-family:var(--police);font-variant-numeric:tabular-nums}
 .wrap{max-width:1120px;margin:0 auto;padding:2.4rem max(1.25rem,env(safe-area-inset-right,0px)) 3rem max(1.25rem,env(safe-area-inset-left,0px))}
 .topnav{font-size:.9rem;color:var(--muted);margin:0 0 1rem}.topnav a{text-decoration:none;font-weight:600}
 h1{font-weight:800;font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.15;margin:.5rem 0 0;max-width:30ch}
@@ -46,20 +30,20 @@ h2{font-weight:800;font-size:1.4rem;margin:2.6rem 0 1rem}
 h3{font-weight:700;font-size:1.1rem;margin:0 0 .4rem}
 .lede{font-size:1.1rem;color:var(--muted);max-width:70ch;margin:1rem 0 0}
 .sub{color:var(--muted);max-width:72ch}
-.verdict{margin-top:1.6rem;background:var(--warn-soft);border:1px solid var(--warn);border-left:6px solid var(--warn);border-radius:12px;padding:1.1rem 1.3rem;color:var(--ink)}
+.verdict{margin-top:1.6rem;background:var(--warn-doux);border:1px solid var(--warn);border-left:6px solid var(--warn);border-radius:12px;padding:1.1rem 1.3rem;color:var(--ink)}
 .verdict b{color:var(--warn)}
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:1.6rem}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi:nth-child(5){grid-column:1/-1}}
 .kpi{background:var(--surface);padding:1rem 1.1rem}
-.kpi b{display:block;font:700 1.4rem/1.15 "IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--warn)}
+.kpi b{display:block;font:700 1.4rem/1.15 var(--police);font-variant-numeric:tabular-nums;color:var(--warn)}
 .kpi span{font-size:.84rem;color:var(--muted)}
 .kpi small{display:block;font-size:.76rem;color:var(--muted);margin-top:.2rem}
-.verifie{margin-top:1.6rem;background:var(--usager-soft);border:1px solid var(--usager);border-left:6px solid var(--usager);border-radius:12px;padding:1.1rem 1.3rem}
+.verifie{margin-top:1.6rem;background:var(--usager-doux);border:1px solid var(--usager);border-left:6px solid var(--usager);border-radius:12px;padding:1.1rem 1.3rem}
 .verifie b{color:var(--usager)}
 .vkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:1.4rem}
 @media (max-width:760px){.vkpis{grid-template-columns:1fr}}
 .vkpi{background:var(--surface);padding:.9rem 1.1rem}
-.vkpi b{display:block;font:700 1.4rem "IBM Plex Mono",ui-monospace,monospace;color:var(--usager)}
+.vkpi b{display:block;font:700 1.4rem var(--police);color:var(--usager);font-variant-numeric:tabular-nums}
 .vkpi span{font-size:.84rem;color:var(--muted)}
 .tbl{overflow-x:auto;margin-top:1rem}
 table{border-collapse:collapse;width:100%;font-size:.92rem}
@@ -69,9 +53,9 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.2rem}
 @media (max-width:760px){.pair{grid-template-columns:1fr}}
 .pair .box{border-radius:12px;padding:1.1rem 1.3rem;border:1px solid var(--line)}
-.pair .box.ok{background:var(--usager-soft);border-color:var(--usager)}
+.pair .box.ok{background:var(--usager-doux);border-color:var(--usager)}
 .pair .box.unk{background:var(--surface)}
-.pair .box b{display:block;font:700 1.6rem "IBM Plex Mono",ui-monospace,monospace;margin-bottom:.2rem}
+.pair .box b{display:block;font:700 1.6rem var(--police);margin-bottom:.2rem;font-variant-numeric:tabular-nums}
 .pair .box.ok b{color:var(--usager)}
 .ex{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--usager);border-radius:12px;padding:1.1rem 1.3rem;margin:1rem 0}
 .ex h3{color:var(--usager)}
@@ -90,7 +74,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1rem}
 @media (max-width:760px){.cards{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem}
-.card .n{display:inline-block;font:700 .82rem "IBM Plex Mono",ui-monospace,monospace;color:var(--muted);margin-bottom:.3rem}
+.card .n{display:inline-block;font:700 .82rem var(--police);color:var(--muted);margin-bottom:.3rem;font-variant-numeric:tabular-nums}
 .ic{font-size:.82rem;color:var(--muted)}
 footer{margin-top:2.8rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.88rem;color:var(--muted)}
 .back{display:inline-block;margin:0 0 1.4rem;font-weight:700;text-decoration:none}
@@ -142,7 +126,7 @@ footer{margin-top:2.8rem;border-top:1px solid var(--line);padding-top:1rem;font-
     </table>
   </div>
   <div class="pair">
-    <div class="box" style="background:var(--bad-soft);border-color:var(--bad)"><b style="color:var(--bad)">402</b><span class="sub">éteintes confirmées (supprimées, cause légale identifiée dans l'archive LEGI)</span></div>
+    <div class="box" style="background:var(--bad-doux);border-color:var(--bad)"><b style="color:var(--bad)">402</b><span class="sub">éteintes confirmées (supprimées, cause légale identifiée dans l'archive LEGI)</span></div>
     <div class="box unk"><b>378</b><span class="sub">non vérifiables par cette méthode (texte non codifié non identifiable, numéro introuvable, ou texte de l'Union européenne) — ni vivantes, ni éteintes</span></div>
   </div>
   <p class="sub" style="margin-top:1rem"><b>376 procédures inscrites dans des décrets en vigueur renvoient à un article qui ne l'est plus</b> : 152 à un article recodifié (le décret n'a pas été mis à jour après la recodification, le droit existe probablement toujours sous un autre support) et 224 à un article réellement supprimé.</p>

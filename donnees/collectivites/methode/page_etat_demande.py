@@ -140,14 +140,12 @@ TETE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{titre}</title>
 <meta name="description" content="Les pièces que les démarches de l'État demandent aux collectivités, et l'administration qui les détient déjà.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../commun.css">
 <style>{style}
 table.t{{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:.95rem}}table.t th,table.t td{{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}}table.t .num{{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}}
 code{{overflow-wrap:anywhere;word-break:break-word}}
 .tw{{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}}
-section{{margin-top:26px}}{extra}</style>
+section{{margin-top:26px}}code{{font-family:var(--police)}}{extra}</style>
 </head>
 <body>
 <div class="wrap">
@@ -160,7 +158,7 @@ section{{margin-top:26px}}{extra}</style>
 """
 IMPRIME = """
 @page{size:A4;margin:9mm 11mm}
-html,body{background:#fff!important}body{font-size:9.6pt}.wrap{max-width:none!important;padding:0!important;margin:0!important}
+html,body{background:var(--surface)!important}body{font-size:9.6pt}.wrap{max-width:none!important;padding:0!important;margin:0!important}
 .top{margin:0!important;padding:0!important}h1{font-size:16pt!important;margin:2px 0!important;max-width:none!important}h2{font-size:11pt!important;margin:0 0 2px!important}
 section{margin:4px 0 0!important;padding:4px 0 0!important;break-inside:avoid}p,li{font-size:8.7pt!important;line-height:1.3!important;margin:2px 0!important}
 ul{margin:2px 0!important;padding-left:16px}table.t{font-size:8.2pt!important;margin:2px 0!important}table.t th,table.t td{padding:1px 4px!important}

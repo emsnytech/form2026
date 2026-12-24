@@ -43,11 +43,45 @@ STRICTES = ["dematia/index.html", "trouver-sa-demarche.html", "trouver-sa-demarc
             "index.html", "publications.html",  # accueil et publications : lot 1, 23 décembre 2026
             "simulateur-gains-dematerialisation.html", "compteur-roi.html", "cadrage-dematerialisation.html",  # outils : lot 2
             "comparer-cadre-fonctionnel.html", "agent-public.html", "atelier-lego.html", "note/index.html",
-            "explorer.html"]  # lot 6, 23 décembre 2026
+            "explorer.html",  # lot 6, 23 décembre 2026
+            "indicateurs-services-en-ligne.html", "instances-ds.html", "matrice-gains-ftap.html", "obligations-sva/index.html",  # analyses : lot 3, 24 décembre 2026
+            "collectivites/index.html", "collectivites/etat-demande.html", "collectivites/etat-demande-imprimable.html"]
 _ACC = "couleurs d'accessibilité et de vigilance gardées par décision du 13 décembre 2026 (EXCEPTIONS de scripts/assistant/test_charte.py)"
 
 # Ajouts à la charte déclarés, page par page : jeton → raison et date. Rien d'autre n'est accepté.
 EXCEPTIONS_PAGES = {
+    # Lot 3 (24 décembre 2026) : couleurs qui codent une donnée (D3).
+    "indicateurs-services-en-ligne.html": {
+        "ok": "légende de la matrice et de la fraîcheur : publié régulièrement, moins de 3 mois (vert, pastille pleine) ; décision du 24 décembre 2026",
+        "part": "légende de la matrice et de la fraîcheur : partiel, 3 à 12 mois (orange, pastille à moitié pleine) ; décision du 24 décembre 2026",
+        "ko": "légende de la matrice et de la fraîcheur : non publié, plus de 12 mois (rouge, anneau vide) ; décision du 24 décembre 2026",
+        "na": "légende de la matrice : sans objet (trait gris) ; décision du 24 décembre 2026",
+    },
+    "instances-ds.html": {
+        "serie-national": "série de l'instance Démarche Numérique (national), teinte de l'ancien --admin : barres, cartes et légende ; un jeton propre par instance, aucun jeton de sens (décision du 24 décembre 2026)",
+        "serie-polynesie": "série de l'instance Mes-Démarches (Polynésie), teinte de l'ancien --min : barres, cartes et légende ; un jeton propre par instance, aucun jeton de sens (décision du 24 décembre 2026)",
+        "serie-adullact": "série de l'instance ADULLACT, teinte de l'ancien --usager : barres, cartes et légende ; un jeton propre par instance, aucun jeton de sens (décision du 24 décembre 2026)",
+        "serie-sociaux": "série de l'instance Démarches Sociales, teinte de l'ancien ambre --accent : barres, cartes et légende ; un jeton propre par instance, aucun jeton de sens (décision du 24 décembre 2026)",
+        "serie-armees": "série de l'instance Armées, teinte de l'ancien --violet : barres, cartes et légende ; un jeton propre par instance, aucun jeton de sens (décision du 24 décembre 2026)",
+        "serie-caledonie": "série de l'instance Nouvelle-Calédonie, gris ardoise (l'ancien --bad, couleur de sens, écarté) : barres, cartes et légende ; un jeton propre par instance, aucun jeton de sens (décision du 24 décembre 2026)",
+        "serie-hdf": "série de l'instance Hauts-de-France, teinte de l'ancien --rose : barres, cartes et légende ; un jeton propre par instance, aucun jeton de sens (décision du 24 décembre 2026)",
+    },
+    "matrice-gains-ftap.html": {
+        "h0": "dégradé de la matrice (temps), h0 : la teinte code la valeur de la case, du clair au foncé (décision du 24 décembre 2026, ordre gardé)",
+        "h1": "dégradé de la matrice (temps), h1 : la teinte code la valeur de la case, du clair au foncé (décision du 24 décembre 2026, ordre gardé)",
+        "h2": "dégradé de la matrice (temps), h2 : la teinte code la valeur de la case, du clair au foncé (décision du 24 décembre 2026, ordre gardé)",
+        "g0": "dégradé de la matrice (gain), g0 : la teinte code la valeur de la case, du clair au foncé (décision du 24 décembre 2026, ordre gardé)",
+        "g1": "dégradé de la matrice (gain), g1 : la teinte code la valeur de la case, du clair au foncé (décision du 24 décembre 2026, ordre gardé)",
+    },
+    "collectivites/index.html": {
+        "q1": "montants attribués, sous la part instruite en --admin : bleu clair du dégradé d'origine, seul niveau employé (q0 et q2 à q5 retirés, décision du 24 décembre 2026)",
+    },
+    "collectivites/etat-demande.html": {
+        "q1": "montants attribués, sous la part instruite en --admin : bleu clair du dégradé d'origine, seul niveau employé (q0 et q2 à q5 retirés, décision du 24 décembre 2026)",
+    },
+    "collectivites/etat-demande-imprimable.html": {
+        "q1": "montants attribués, sous la part instruite en --admin : bleu clair du dégradé d'origine, seul niveau employé (q0 et q2 à q5 retirés, décision du 24 décembre 2026)",
+    },
     "trouver-sa-demarche.html": {k: _ACC for k in ("acc-tc", "acc-pc", "acc-nc", "vig")},
     "trouver-sa-demarche-comment.html": {k: _ACC for k in ("acc-tc", "acc-pc", "acc-nc", "vig")},
     # Lot 2 (23 décembre 2026) : couleurs qui codent une donnée, gardées au cas par cas (décision D3), soumises à validation.
@@ -127,6 +161,12 @@ EXCEPTIONS_CIBLES = {
     ("atelier-lego.html", ".chip"): "petits boutons des briques (répartition 100 % à 0 %, « Relier », « ✕ ») : 18 à 21 px de haut, sous les "
         "44 px de la charte et sous les 24 px de WCAG 2.5.8 (à 390 px, 12 sur 24 échouent aussi l'exception d'espacement) ; "
         "les agrandir referait la brique. Décision de l'éditeur du 23 décembre 2026 (lot 2 de la charte)",
+    ("matrice-gains-ftap.html", ".ptab input"): "champs des tableaux d'hypothèses (temps par étape, coûts, gains) : 24 px de haut, "
+        "le seuil de WCAG 2.5.8, sous les 44 px de la charte ; à 44 px les trois tableaux doubleraient de hauteur. "
+        "Décision de l'éditeur du 24 décembre 2026 (lot 3 de la charte)",
+    ("matrice-gains-ftap.html", ".drow input[type=checkbox]"): "cases « pièce » des gains déclarés : case de 24 px, dans une étiquette "
+        "cliquable d'au moins 24 px (le seuil de WCAG 2.5.8), sous les 44 px de la charte. Décision de l'éditeur du 24 décembre 2026 "
+        "(lot 3 de la charte)",
 }
 # Jetons de série de données de commun.css : valeur écrite en dur, jamais un renvoi vers une couleur de sens, pour qu'un
 # changement de --warn ne déplace pas la série, et inversement (décision du 23 décembre 2026).
