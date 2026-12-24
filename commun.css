@@ -88,8 +88,9 @@ body{font-family:var(--police)}
    « bouton » : principal, fond plein ; « bouton secondaire » : contour, sans fond ; « bouton grand » : 56 px, le bouton de
    recherche. Hauteur 48 px (charte : « 48 px pour un lien stylé en bouton »), jamais moins que la cible tactile de 44 px.
    Couleur : le vert FORM par défaut ; une page peut poser la sienne avec --bouton-fond, --bouton-fond-survol et
-   --bouton-contour (sur body). Le défaut est écrit en valeurs, pas en var(--accent) : une page qui donne à --accent un autre
-   sens (l'accueil du site : l'orange de vigilance) ne change pas la couleur de ses boutons. */
+   --bouton-contour (sur body). Le défaut est écrit en valeurs, pas en var(--accent), pour ne dépendre d'aucun jeton qu'une
+   page pourrait redéfinir ; depuis le lot 1 de la charte (23 décembre 2026), aucune page ne donne plus d'autre sens à --accent
+   (l'accueil n'a plus d'orange de vigilance : la vigilance est --warn). */
 /* Boutons de mode (décision du 15 décembre 2026, trouver-sa-demarche) : les deux modes forment une paire, toujours dans cet ordre,
    la recherche simple d'abord (mode par défaut, le plus sûr) : « Recherche simple (sans IA) » avec une loupe, « Assistant IA (test) »
    avec une étoile à quatre branches. Même .bouton secondaire, sans variante ni pastille (rayon radius-md) ; seul le mode que l'on
@@ -111,15 +112,32 @@ body{font-family:var(--police)}
    échelle, jeu d'hypothèses, filtre). Balisage : <div class="selecteur" role="group" aria-label="…"> puis des
    <button type="button" aria-pressed="true|false">. Segments accolés, 44 px de haut (cible tactile), texte de 15 px ; le choix
    en cours en --accent, fond plein, et aria-pressed="true" ; les autres en contour. Seul aria-pressed porte l'état : le script
-   de la page le met à jour, sans classe. Aucune page ne le redéfinit (contrôle CH3 de scripts/assistant/test_charte.py). */
-.selecteur{display:inline-flex;flex-wrap:wrap;max-width:100%;vertical-align:middle}
-.selecteur>button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--cible-tactile);margin:0;
-  padding:0 12px;border:2px solid var(--accent);border-radius:0;background:var(--surface);color:var(--accent);
-  font:600 15px/1.2 var(--police);white-space:nowrap;cursor:pointer}
-.selecteur>button+button{margin-left:-2px}
-.selecteur>button:first-child{border-radius:var(--radius-md) 0 0 var(--radius-md)}
-.selecteur>button:last-child{border-radius:0 var(--radius-md) var(--radius-md) 0}
-.selecteur>button:only-child{border-radius:var(--radius-md)}
+   de la page le met à jour, sans classe. Aucune page ne le redéfinit (contrôle CH3 de scripts/assistant/test_charte.py).
+   Sur deux lignes (390 px, décision du 24 décembre 2026, PR finale de la charte) : le contour arrondi est celui du groupe, qui
+   découpe ses segments ; chaque segment ne porte que ses séparateurs (droite et bas), repoussés sous le contour par une marge
+   négative à droite et en bas : la seconde ligne part du même bord que la première (plus de décalage de 2 px) et les quatre
+   angles extérieurs restent arrondis. Segment de 46 px dont 44 visibles (cible tactile). Le groupe découpant ses segments,
+   l'anneau de focus (3 px) est tracé à l'intérieur du segment, à 2 px de son séparateur, en blanc sur le choix en cours. */
+.selecteur{display:inline-flex;flex-wrap:wrap;max-width:100%;vertical-align:middle;border:2px solid var(--accent);
+  border-radius:var(--radius-md);overflow:hidden;background:var(--surface)}
+.selecteur>button{display:inline-flex;align-items:center;justify-content:center;min-height:calc(var(--cible-tactile) + 2px);
+  margin:0 -2px -2px 0;padding:0 12px;border:0;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);
+  border-radius:0;background:var(--surface);color:var(--accent);font:600 15px/1.2 var(--police);white-space:nowrap;cursor:pointer}
 .selecteur>button:hover{text-decoration:underline}
 .selecteur>button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
-.selecteur>button:focus-visible{position:relative;z-index:1}
+.selecteur>button:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:-7px}
+.selecteur>button[aria-pressed="true"]:focus-visible{outline-color:var(--surface)}
+
+/* Barre de navigation (rubriques, écrite par scripts/sync_nav.py dans <p class="topnav">) : chaque lien est une cible de
+   44 px de haut (PR finale de la charte, 24 décembre 2026), en vert FORM, sans soulignement sauf au survol. Définie ici seulement :
+   une page ne pose que la marge et la taille du texte de sa barre. */
+.topnav a{display:inline-flex;align-items:center;min-height:var(--cible-tactile);color:var(--accent);text-decoration:none;font-weight:600}
+.topnav a:hover{text-decoration:underline}
+
+/* Listes de fichiers (pages de données et de méthode, PR finale de la charte, 24 décembre 2026) : <ul class="liste-fichiers">.
+   Chaque lien a une zone cliquable d'au moins 24 px de haut, sans chevauchement (exception nommée de cible entre 24 et 44 px :
+   EXCEPTIONS_CIBLES de scripts/test_charte_pages.py). « liste-fichiers pleine » (lignes de plus de 44 px, donnees/index.html) :
+   le lien occupe toute la hauteur de la ligne. */
+.liste-fichiers li>a{display:inline-flex;align-items:center;min-height:24px}
+.liste-fichiers.pleine li{padding-block:0}
+.liste-fichiers.pleine li>a:first-child{align-self:stretch;min-height:var(--cible-tactile);flex:1 1 auto}

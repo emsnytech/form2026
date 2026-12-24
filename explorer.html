@@ -51,8 +51,6 @@
 
   /* ---- app header ---- */
   .topnav{margin:0;padding:8px 20px;font-size:.88rem;color:var(--muted)}
-  .topnav a{color:var(--accent);text-decoration:none;font-weight:600}
-  .topnav a:hover{text-decoration:underline}
   header.app{
     background:var(--accent); color:var(--surface);
     padding:14px 20px; display:flex; align-items:center; gap:14px; flex:none;
@@ -1395,10 +1393,10 @@
         ${CAT_ORDER.map(k=>`<button class="chip ${state.demFilterCat===k?'active':''}" data-cat="${k}"><span class="dot" style="background:var(--cat-${k})"></span>${CATS[k].label} <span class="num">(${catCounts[k]||0})</span></button>`).join('')}
         <input class="search" id="dem-search" type="search" placeholder="Chercher un titre, un n° CERFA, un descriptif…" value="${escapeHtml(state.demQuery)}">
       </div>
-      <div class="controls" id="dem-etat-controls" style="margin-top:-6px">
+      <div class="controls" id="dem-etat-controls" role="group" aria-label="État" style="margin-top:-6px">
         <span class="tab-group-label" style="align-self:center">État</span>
-        <button class="chip ${state.demFilterEtat==='all'?'active':''}" data-etat="all">Toutes (${demBase().length})</button>
-        ${Object.keys(ETAT_LABEL).map(k=>`<button class="chip ${state.demFilterEtat===k?'active':''}" data-etat="${k}">${ETAT_LABEL[k]} <span class="num">(${etatCounts[k]||0})</span></button>`).join('')}
+        <button class="chip ${state.demFilterEtat==='all'?'active':''}" data-etat="all" aria-pressed="${state.demFilterEtat==='all'}">Toutes (${demBase().length})</button>
+        ${Object.keys(ETAT_LABEL).map(k=>`<button class="chip ${state.demFilterEtat===k?'active':''}" data-etat="${k}" aria-pressed="${state.demFilterEtat===k}">${ETAT_LABEL[k]} <span class="num">(${etatCounts[k]||0})</span></button>`).join('')}
       </div>
       <div class="controls" id="dem-filters" style="margin-top:-6px">
         <details class="multiselect" id="filter-ministere-wrap" ${state.msMinistereOpen?'open':''}>

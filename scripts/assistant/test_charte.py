@@ -8,7 +8,8 @@ charte, aucun bouton redéfini, mêmes règles de bouton sur le site et dans la 
   le 23 décembre 2026 (comparé partout, CI comprise ; cas faux : une valeur changée dans la charte est vue) ; la police (Arial d'abord, jamais de serif),
   l'anneau de focus (3 px, écart 2 px), le bouton unique (.bouton, .secondaire, .grand à 56 px, couleur par --bouton-fond,
   --bouton-fond-survol, --bouton-contour), le sélecteur compact (.selecteur : 44 px, 15 px, choix en cours en --accent par
-  aria-pressed) ; plus rien du thème sombre.
+  aria-pressed ; sur deux lignes, contour porté par le groupe), la barre de navigation (.topnav a, cible de 44 px, PR finale
+  du 24 décembre 2026) ; plus rien du thème sombre.
 - CH2 aucune couleur écrite en dur hors de la charte : dans commun.css, dans le <style> et les scripts propres à la page
   « Où faire sa démarche » (le gabarit tel qu'assemblé ; le gabarit lui-même s'il est sur ce poste) et dans « Comment ça
   marche ». Une couleur est dans la charte si sa valeur est l'une de celles du :root de commun.css. Exceptions nommées
@@ -215,8 +216,9 @@ def main():
                 "bouton": all(k in r.get(".bouton", "") for k in ("var(--bouton-fond)", "min-height:48px", "var(--radius-md)")),
                 "secondaire": "var(--bouton-contour)" in r.get(".bouton.secondaire", ""),
                 "grand 56 px": "var(--bouton-hauteur)" in r.get(".bouton.grand", "") and racine_charte(c).get("--bouton-hauteur") == "56px",
-                "sélecteur compact (44 px, 15 px, choix en --accent par aria-pressed)": all(k in r.get(".selecteur>button", "") for k in ("min-height:var(--cible-tactile)", "15px"))
-                    and "background:var(--accent)" in r.get('.selecteur>button[aria-pressed="true"]', "") and "margin-left:-2px" in r.get(".selecteur>button+button", ""),
+                "sélecteur compact (44 px, 15 px, choix en --accent par aria-pressed)": all(k in r.get(".selecteur>button", "") for k in ("min-height:calc(var(--cible-tactile) + 2px)", "15px", "margin:0 -2px -2px 0"))
+                    and "background:var(--accent)" in r.get('.selecteur>button[aria-pressed="true"]', "") and all(k in r.get(".selecteur", "") for k in ("overflow:hidden", "var(--radius-md)")),
+                "barre de navigation 44 px": "min-height:var(--cible-tactile)" in r.get(".topnav a", ""),
                 "couleur par page": all(f"--bouton-{k}:" in c for k in ("fond", "fond-survol", "contour")),
                 "sans thème sombre": "prefers-color-scheme" not in c and "data-theme" not in c}
     f = fondations(commun)
@@ -261,10 +263,12 @@ def main():
             len(faux_btn) == 3 and not any("width" in m for _, m in faux_btn), str(faux_btn))
     f2 = fondations(commun + "\n@media (prefers-color-scheme: dark){:root{--bouton-contour:#93c5fd}}")
     verifie("CH6c cas faux : un thème sombre dans commun.css est refusé", not f2["sans thème sombre"])
-    f3 = fondations(commun.replace("min-height:var(--cible-tactile);margin:0;", "min-height:32px;margin:0;", 1))
+    f3 = fondations(commun.replace("min-height:calc(var(--cible-tactile) + 2px);", "min-height:32px;", 1))
+    f4 = fondations(commun.replace(".topnav a{display:inline-flex;align-items:center;min-height:var(--cible-tactile);", ".topnav a{", 1))
     faux_sel = boutons_redefinis({"faux.html": "<style>.selecteur>button{font-size:13px}\n.x .selecteur{margin:0}</style>"})
     verifie("CH6g cas faux : un sélecteur à 32 px dans commun.css, et une page qui change la police du sélecteur, sont refusés ; la marge seule passe",
             not f3["sélecteur compact (44 px, 15 px, choix en --accent par aria-pressed)"] and len(faux_sel) == 1, str(faux_sel))
+    verifie("CH6h cas faux : une barre de navigation sans cible de 44 px dans commun.css est refusée", not f4["barre de navigation 44 px"])
     sans = avec_style_commun(page, [x for x in A.ADAPTATIONS_IA if x[0] != r"\n<style>"])
     verifie("CH6d cas faux : une version avec assistant sans le <style> commun est refusée par CH4a", A.style_commun() not in sans)
 
