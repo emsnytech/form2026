@@ -18,32 +18,18 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://emsnytech.github.io/form2026/illustration-transparence-services-en-ligne.png">
 <meta name="page-version" content="2026-12-23-r2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
 <style>
 :root{
-  --ink:#1e2022; --muted:#5c6066; --paper:#fbf9f5; --surface:#ffffff; --line:#e2dfd7;
-  --admin:#1d4ed8; --admin-soft:#eff6ff; --usager:#15803d; --usager-soft:#f0fdf4; --accent:#b45309; --warn-soft:#fffbeb; --bad:#b91c1c; --bad-soft:#fef2f2; --min:#0e7490; --min-soft:#ecfeff;
-  --ok:#15803d; --part:#d97706; --ko:#b91c1c; --na:#d6d3cb; --track:#efece5;
+  /* Légende de la matrice (D3, lot 3, 24 décembre 2026) : publié, partiel, non publié, sans objet. Forme en plus de la couleur :
+     plein, à moitié plein, anneau vide. */
+  --ok:#15803d; --part:#d97706; --ko:#b91c1c; --na:#d6d3cb;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ink:#f3f4f6; --muted:#9ca3af; --paper:#18181b; --surface:#27272a; --line:#3f3f46;
-    --admin:#60a5fa; --admin-soft:#1e3a8a; --usager:#4ade80; --usager-soft:#14532d; --accent:#f59e0b; --warn-soft:#451a03; --bad:#f87171; --bad-soft:#450a0a; --min:#22d3ee; --min-soft:#164e63;
-    --ok:#4ade80; --part:#fbbf24; --ko:#f87171; --na:#3f3f46; --track:#323236; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --ink:#f3f4f6; --muted:#9ca3af; --paper:#18181b; --surface:#27272a; --line:#3f3f46;
-  --admin:#60a5fa; --admin-soft:#1e3a8a; --usager:#4ade80; --usager-soft:#14532d; --accent:#f59e0b; --warn-soft:#451a03; --bad:#f87171; --bad-soft:#450a0a; --min:#22d3ee; --min-soft:#164e63;
-  --ok:#4ade80; --part:#fbbf24; --ko:#f87171; --na:#3f3f46; --track:#323236; color-scheme:dark;
-}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--admin)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--police)}
+a{color:var(--accent)}
 .wrap{max-width:1120px;margin:0 auto;padding:2.4rem 1.25rem 3rem}
 .topnav{margin:0 0 1.2rem;font-size:.95rem}.topnav a{text-decoration:none;font-weight:600}
 .brand{font-weight:700;letter-spacing:.02em;color:var(--muted);font-size:.95rem;margin:0}
@@ -56,16 +42,16 @@ h3{font-size:1.05rem;margin-bottom:.3rem}
 .lede{font-size:1.12rem;color:var(--muted);max-width:66ch;margin:1rem 0 0}
 .lede b{color:var(--ink)}
 .sub{color:var(--muted);margin:0 0 1.2rem;max-width:70ch}
-.asof{display:inline-block;margin-top:1rem;font:500 .8rem "IBM Plex Mono",ui-monospace,monospace;color:var(--accent);background:var(--warn-soft);border:1px solid var(--line);padding:.25rem .55rem;border-radius:4px}
+.asof{display:inline-block;margin-top:1rem;font:500 .8rem var(--police);color:var(--muted);background:var(--doux);border:1px solid var(--line);padding:.25rem .55rem;border-radius:4px;font-variant-numeric:tabular-nums}
 section{margin-top:2.8rem}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.mono{font-family:var(--police);font-variant-numeric:tabular-nums}
 
 .figures{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:2rem}
 @media (max-width:760px){.figures{grid-template-columns:repeat(2,1fr)}}
 .fig{background:var(--surface);padding:1rem 1.1rem}
-.fig b{display:block;font:700 1.65rem/1.1 "IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.fig b{display:block;font:700 1.65rem/1.1 var(--police);font-variant-numeric:tabular-nums}
 .fig span{font-size:.9rem;color:var(--muted)}
-.fig.k b{color:var(--bad)} .fig.a b{color:var(--admin)} .fig.u b{color:var(--usager)} .fig.w b{color:var(--accent)}
+.fig.k b{color:var(--bad)} .fig.a b{color:var(--admin)} .fig.u b{color:var(--usager)} .fig.w b{color:var(--warn)}
 
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.2rem 1.3rem}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
@@ -74,55 +60,54 @@ section{margin-top:2.8rem}
 @media (max-width:860px){.cols.two-col{grid-template-columns:1fr}}
 .cols .panel p{margin:.2rem 0 0;font-size:.95rem}
 .cols .panel .what{font-size:.85rem;color:var(--muted);margin-top:.6rem;border-top:1px solid var(--line);padding-top:.5rem}
-.q{font:500 .75rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.q{font:500 .75rem var(--police);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-variant-numeric:tabular-nums}
 
 .rank{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
 .rank li{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:1rem;align-items:baseline;padding:.6rem 0;border-bottom:1px solid var(--line)}
 .rank li:last-child{border-bottom:0}
-.rank b{font:700 1.15rem "IBM Plex Mono",ui-monospace,monospace}
+.rank b{font:700 1.15rem var(--police);font-variant-numeric:tabular-nums}
 .rank span{color:var(--muted);font-size:.95rem}
 .spark{display:flex;gap:.35rem;align-items:flex-end;height:64px;margin:.6rem 0 0}
 .spark div{flex:1;background:var(--admin);border-radius:3px 3px 0 0;position:relative;min-width:18px}
 .spark div.last{background:var(--bad)}
-.spark small{position:absolute;bottom:-1.3rem;left:0;right:0;text-align:center;font:500 .7rem "IBM Plex Mono",monospace;color:var(--muted)}
-.spark em{position:absolute;top:-1.2rem;left:0;right:0;text-align:center;font:700 .72rem "IBM Plex Mono",monospace;font-style:normal;color:var(--ink)}
+.spark small{position:absolute;bottom:-1.3rem;left:0;right:0;text-align:center;font:500 .7rem var(--police);color:var(--muted);font-variant-numeric:tabular-nums}
+.spark em{position:absolute;top:-1.2rem;left:0;right:0;text-align:center;font:700 .72rem var(--police);font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}
 
 table{border-collapse:collapse;width:100%}
 .grid-tab td,.grid-tab th{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.93rem}
 .grid-tab th{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.grid-tab td.code{font:700 .85rem "IBM Plex Mono",monospace;white-space:nowrap}
-.grid-tab tr.grp td{background:var(--track);font-weight:700;font-size:.85rem}
+.grid-tab td.code{font:700 .85rem var(--police);white-space:nowrap;font-variant-numeric:tabular-nums}
+.grid-tab tr.grp td{background:var(--doux);font-weight:700;font-size:.85rem}
 
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;list-style:none;margin:0 0 .9rem;padding:0;font-size:.9rem}
 .legend li{display:flex;align-items:center;gap:.4rem}
 .dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);vertical-align:-2px}
 .dot.n{width:14px;height:3px;border-radius:2px;background:var(--na);vertical-align:3px}
+.dot.o{background:linear-gradient(90deg,var(--c) 50%,var(--surface) 50%);border:2px solid var(--c)}
+.dot.r{background:var(--surface);border:2px solid var(--c)}
 .controls{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;margin:0 0 1rem}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:3px;flex-wrap:wrap}
-.seg button{font:600 .9rem "Source Sans 3",system-ui,sans-serif;color:var(--muted);background:none;border:0;border-radius:999px;padding:.35rem .85rem;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.seg button:focus-visible{outline:2px solid var(--admin);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:var(--esp-1)}
 table.mx{min-width:980px}
 .mx th.acc,.mx td.acc{text-align:left;border-left:1px solid var(--line);padding-left:.6rem;min-width:118px}
 .mx td.acc{white-space:nowrap}
 .mx td.acc .dot{margin-right:.45rem;vertical-align:top;margin-top:.15rem}
 .mx td.acc .lb{display:inline-block;vertical-align:top;white-space:normal}
 .mx td.acc .st{display:block;font-weight:700;font-size:.8rem;line-height:1.2}
-.mx td.acc .tx{display:block;font:500 .74rem "IBM Plex Mono",monospace;color:var(--muted)}
+.mx td.acc .tx{display:block;font:500 .74rem var(--police);color:var(--muted);font-variant-numeric:tabular-nums}
 .mx td.acc.nd .st{font-weight:400;font-style:italic;color:var(--muted)}
 .mx th,.mx td{padding:.42rem .3rem;border-bottom:1px solid var(--line);text-align:center;font-size:.88rem}
 .mx thead th{font-size:.74rem;color:var(--muted);font-weight:700;vertical-align:bottom;line-height:1.15}
-.mx thead th .c{display:block;font:500 .7rem "IBM Plex Mono",monospace;color:var(--ink)}
+.mx thead th .c{display:block;font:500 .7rem var(--police);color:var(--ink);font-variant-numeric:tabular-nums}
 .mx th.svc,.mx td.svc{text-align:left;font-weight:700;min-width:190px}
 .mx td.svc small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
-.mx tr.se td.svc::after{content:"méthode beta.gouv.fr";margin-left:.4rem;font:500 .66rem "IBM Plex Mono",monospace;color:var(--usager);border:1px solid var(--usager);border-radius:3px;padding:0 .25rem;vertical-align:1px}
-.mx tfoot td{font:700 .85rem "IBM Plex Mono",monospace;border-bottom:0}
-.mx tfoot td.svc{font:700 .85rem "Source Sans 3",sans-serif}
+.mx tr.se td.svc::after{content:"méthode beta.gouv.fr";margin-left:.4rem;font:500 .66rem var(--police);color:var(--usager);border:1px solid var(--usager);border-radius:3px;padding:0 .25rem;vertical-align:1px;font-variant-numeric:tabular-nums}
+.mx tfoot td{font:700 .85rem var(--police);border-bottom:0;font-variant-numeric:tabular-nums}
+.mx tfoot td.svc{font:700 .85rem var(--police)}
 .mx tfoot tr.g td{color:var(--ok)} .mx tfoot tr.r td{color:var(--ko)}
 .mx tr.hide{display:none}
-.mx th button.sort{all:unset;cursor:pointer;display:block;width:100%;text-align:inherit}
-.mx th button.sort:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mx th button.sort{all:unset;cursor:pointer;display:block;width:100%;text-align:inherit;min-height:var(--cible-tactile)}
+.mx th button.sort:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
 .mx th button.sort::after{content:"\2195";display:block;font-size:.7rem;color:var(--muted);opacity:.5}
 .mx th[aria-sort=ascending] button.sort::after{content:"\25B2";opacity:1;color:var(--ink)}
 .mx th[aria-sort=descending] button.sort::after{content:"\25BC";opacity:1;color:var(--ink)}
@@ -135,25 +120,26 @@ table.mx{min-width:980px}
 .fresh span{color:var(--muted)}
 .fresh .dot{align-self:center}
 .fsum{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:.2rem 0 .6rem}
-.fsum div{background:var(--c);display:flex;align-items:center;justify-content:center;color:#fff;font:700 .85rem "IBM Plex Mono",monospace}
+.fsum div{background:var(--c);display:flex;align-items:center;justify-content:center;color:var(--surface);font:700 .85rem var(--police);font-variant-numeric:tabular-nums}
 .fsum div+div{border-left:2px solid var(--surface)}
+.fsum div.o{color:var(--ink)}
 
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 @media (max-width:760px){.vs{grid-template-columns:1fr}}
 .vs .panel ul{margin:.3rem 0 0;padding-left:1.1rem}
 .vs .panel li{margin:.25rem 0;font-size:.95rem}
 .vs .plus h3{color:var(--usager)} .vs .minus h3{color:var(--bad)}
-.big{font:700 2.2rem/1 "IBM Plex Mono",monospace;color:var(--usager)}
+.big{font:700 2.2rem/1 var(--police);color:var(--usager);font-variant-numeric:tabular-nums}
 .big.b{color:var(--bad)}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1rem}
 @media (max-width:600px){.duo{grid-template-columns:1fr}}
 
 ol.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
 ol.steps li{counter-increment:s;display:grid;grid-template-columns:2.2rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
-ol.steps li::before{content:counter(s);font:700 1.2rem "IBM Plex Mono",monospace;color:var(--admin)}
+ol.steps li::before{content:counter(s);font:700 1.2rem var(--police);color:var(--accent);font-variant-numeric:tabular-nums}
 ol.steps li b{display:block}
 ol.steps li span{color:var(--muted);font-size:.95rem}
-ol.steps li.first{border-color:var(--usager);background:var(--usager-soft)}
+ol.steps li.first{border-color:var(--usager);background:var(--usager-doux)}
 ol.steps li.first::before{color:var(--usager)}
 
 .src{font-size:.88rem;color:var(--muted);columns:2;column-gap:2rem;padding-left:1.1rem}
@@ -247,17 +233,17 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color
     <h2 id="matrice">Ce qui est publié : <!--i:verts-->38<!--/i--> points verts, <!--i:rouges-->211<!--/i--> rouges</h2>
     <p class="sub"><!--i:colonnes:Lettres-->Onze<!--/i--> indicateurs clés, <!--i:services:lettres-->quarante-cinq<!--/i--> services. Rouge veut dire : l'indicateur devrait exister pour ce type de service, et l'opérateur ne le publie pas, ou il n'a pas été possible de le trouver simplement.</p>
     <ul class="legend">
-      <li><i class="dot" style="--c:var(--ok)"></i>Publié régulièrement</li>
-      <li><i class="dot" style="--c:var(--part)"></i>Partiel, ponctuel, annuel ou interne</li>
-      <li><i class="dot" style="--c:var(--ko)"></i>Devrait exister, pas trouvé simplement</li>
+      <li><i class="dot g" style="--c:var(--ok)"></i>Publié régulièrement</li>
+      <li><i class="dot o" style="--c:var(--part)"></i>Partiel, ponctuel, annuel ou interne</li>
+      <li><i class="dot r" style="--c:var(--ko)"></i>Devrait exister, pas trouvé simplement</li>
       <li><i class="dot n"></i>Sans objet</li>
     </ul>
     <div class="controls">
       <div class="seg" role="group" aria-label="Filtrer les services">
-        <button type="button" data-f="all" aria-pressed="true">Tous</button>
-        <button type="button" data-f="usager">Services aux usagers</button>
-        <button type="button" data-f="agent">Outils des agents</button>
-        <button type="button" data-f="se">Méthode beta.gouv.fr</button>
+        <button type="button" class="bouton" data-f="all" aria-pressed="true">Tous</button>
+        <button type="button" class="bouton secondaire" data-f="usager" aria-pressed="false">Services aux usagers</button>
+        <button type="button" class="bouton secondaire" data-f="agent" aria-pressed="false">Outils des agents</button>
+        <button type="button" class="bouton secondaire" data-f="se" aria-pressed="false">Méthode beta.gouv.fr</button>
       </div>
     </div>
     <div class="panel scroll">
@@ -278,9 +264,9 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color
     <p class="sub">Âge de la donnée publique la plus récente au 9 novembre 2026. Un rapport annuel publié au printemps a déjà quatre à seize mois quand on le lit ; un jeu de données mensuel reste à jour sans effort.</p>
     <div class="fsum" id="fsum" role="img"></div>
     <ul class="legend">
-      <li><i class="dot" style="--c:var(--ok)"></i>Moins de 3 mois</li>
-      <li><i class="dot" style="--c:var(--part)"></i>3 à 12 mois</li>
-      <li><i class="dot" style="--c:var(--ko)"></i>Plus de 12 mois, ou rien trouvé</li>
+      <li><i class="dot g" style="--c:var(--ok)"></i>Moins de 3 mois</li>
+      <li><i class="dot o" style="--c:var(--part)"></i>3 à 12 mois</li>
+      <li><i class="dot r" style="--c:var(--ko)"></i>Plus de 12 mois, ou rien trouvé</li>
     </ul>
     <div class="panel"><ul class="fresh" id="fresh"></ul></div>
     <p class="note">Les jeux ouverts s'abandonnent sans bruit : celui de FranceConnect s'arrête à mars 2022 et porte la mention « fréquence de mise à jour non respectée ».</p>
@@ -537,11 +523,12 @@ document.getElementById("grid-body").innerHTML = GRID.map(r => r.length === 2
 const ACCL = {TC:"conforme",PC:"partiel",NC:"non conforme",ND:"non trouvé"};
 // Pastille : vert conforme (100 %), orange partiel, rouge pour les autres (non conforme ou non trouvé)
 const ACCC = {TC:"var(--ok)",PC:"var(--part)",NC:"var(--ko)",ND:"var(--ko)"};
+const ACCF = {TC:"g",PC:"o",NC:"r",ND:"r"};
 const escA = v => String(v).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function accCell(name){
-  const a = ACC[name]; if (!a) return `<td class="acc nd"><i class="dot" style="--c:${ACCC.ND}" aria-hidden="true"></i><span class="lb"><span class="st">non trouvé</span></span></td>`;
+  const a = ACC[name]; if (!a) return `<td class="acc nd"><i class="dot r" style="--c:${ACCC.ND}" aria-hidden="true"></i><span class="lb"><span class="st">non trouvé</span></span></td>`;
   const info = [a[2], a[3], a[4]].filter(Boolean).join(" · ");
-  return `<td class="acc${a[0]==="ND"?" nd":""}" title="${escA(info)}"><i class="dot" style="--c:${ACCC[a[0]]}" aria-hidden="true"></i><span class="lb"><span class="st">${ACCL[a[0]]}</span>${a[1]?`<span class="tx">${escA(a[1])}</span>`:""}</span></td>`;
+  return `<td class="acc${a[0]==="ND"?" nd":""}" title="${escA(info)}"><i class="dot ${ACCF[a[0]]}" style="--c:${ACCC[a[0]]}" aria-hidden="true"></i><span class="lb"><span class="st">${ACCL[a[0]]}</span>${a[1]?`<span class="tx">${escA(a[1])}</span>`:""}</span></td>`;
 }
 const LAB = {g:"publié",o:"partiel",r:"non publié",n:"sans objet"};
 const COL = {g:"var(--ok)",o:"var(--part)",r:"var(--ko)"};
@@ -552,7 +539,7 @@ document.getElementById("mx-head").innerHTML = `<th scope="col" class="svc" aria
 document.getElementById("mx-body").innerHTML = SVC.map(s => {
   const cells = s[4].split(" ").map((v,i)=> v==="n"
     ? `<td><i class="dot n" role="img" aria-label="${COLS[i][1]} : sans objet"></i></td>`
-    : (n => `<td><i class="dot" style="--c:${COL[v]}" role="img" aria-label="${COLS[i][1]} : ${LAB[v]}${n}" title="${LAB[v]}${n}"></i></td>`)((NOTE[s[0]] && NOTE[s[0]][i]) ? " · " + NOTE[s[0]][i].replace(/"/g, "&quot;") : "")).join("");
+    : (n => `<td><i class="dot ${v}" style="--c:${COL[v]}" role="img" aria-label="${COLS[i][1]} : ${LAB[v]}${n}" title="${LAB[v]}${n}"></i></td>`)((NOTE[s[0]] && NOTE[s[0]][i]) ? " · " + NOTE[s[0]][i].replace(/"/g, "&quot;") : "")).join("");
   return `<tr class="${s[3]?'se':''}" data-k="${s[2]}" data-se="${s[3]}" data-i="${SVC.indexOf(s)}"><td class="svc">${s[0]}<small>${s[1]}</small></td>${cells}${accCell(s[0])}</tr>`;
 }).join("");
 function totals(){
@@ -564,7 +551,7 @@ function totals(){
     `<tr class="r"><td class="svc">Services en rouge</td>${r.map(n=>`<td>${n}</td>`).join("")}<td class="acc"></td></tr>`;
 }
 document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.querySelectorAll(".seg button").forEach(x=>{x.setAttribute("aria-pressed",x===b);x.classList.toggle("secondaire",x!==b);});
   const f=b.dataset.f;
   document.querySelectorAll("#mx-body tr").forEach(tr=>{
     const show = f==="all" || (f==="se" ? tr.dataset.se==="1" : tr.dataset.k.split(" ").includes(f));
@@ -599,11 +586,11 @@ document.querySelectorAll("#mx-head button.sort").forEach(b => b.addEventListene
   }).forEach(r => body.appendChild(r));
 }));
 
-document.getElementById("fresh").innerHTML = FRESH.map(f=>`<li><i class="dot" style="--c:${COL[f[0]]}" role="img" aria-label="${f[0]==='g'?'moins de 3 mois':f[0]==='o'?'3 à 12 mois':'plus de 12 mois ou rien trouvé'}"></i><b>${f[1]}</b><span>${f[2]}</span></li>`).join("");
+document.getElementById("fresh").innerHTML = FRESH.map(f=>`<li><i class="dot ${f[0]}" style="--c:${COL[f[0]]}" role="img" aria-label="${f[0]==='g'?'moins de 3 mois':f[0]==='o'?'3 à 12 mois':'plus de 12 mois ou rien trouvé'}"></i><b>${f[1]}</b><span>${f[2]}</span></li>`).join("");
 const cnt = {g:0,o:0,r:0}; FRESH.forEach(f=>cnt[f[0]]++);
 const fs = document.getElementById("fsum");
 fs.setAttribute("aria-label",`${cnt.g} services à jour, ${cnt.o} entre 3 et 12 mois, ${cnt.r} plus anciens ou sans données`);
-fs.innerHTML = ["g","o","r"].map(k=>`<div style="--c:${COL[k]};width:${cnt[k]/FRESH.length*100}%">${cnt[k]}</div>`).join("");
+fs.innerHTML = ["g","o","r"].map(k=>`<div class="${k}" style="--c:${COL[k]};width:${cnt[k]/FRESH.length*100}%">${cnt[k]}</div>`).join("");
 </script>
 </body>
 </html>

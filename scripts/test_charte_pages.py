@@ -43,11 +43,56 @@ STRICTES = ["dematia/index.html", "trouver-sa-demarche.html", "trouver-sa-demarc
             "index.html", "publications.html",  # accueil et publications : lot 1, 23 décembre 2026
             "simulateur-gains-dematerialisation.html", "compteur-roi.html", "cadrage-dematerialisation.html",  # outils : lot 2
             "comparer-cadre-fonctionnel.html", "agent-public.html", "atelier-lego.html", "note/index.html",
-            "explorer.html"]  # lot 6, 23 décembre 2026
+            "explorer.html",  # lot 6, 23 décembre 2026
+            "indicateurs-services-en-ligne.html", "instances-ds.html", "matrice-gains-ftap.html", "obligations-sva/index.html",  # analyses : lot 3, 24 décembre 2026
+            "collectivites/index.html", "collectivites/etat-demande.html", "collectivites/etat-demande-imprimable.html"]
 _ACC = "couleurs d'accessibilité et de vigilance gardées par décision du 13 décembre 2026 (EXCEPTIONS de scripts/assistant/test_charte.py)"
 
 # Ajouts à la charte déclarés, page par page : jeton → raison et date. Rien d'autre n'est accepté.
 EXCEPTIONS_PAGES = {
+    # Lot 3 (24 décembre 2026) : couleurs qui codent une donnée (D3).
+    "indicateurs-services-en-ligne.html": {
+        "ok": "légende de la matrice et de la fraîcheur : publié régulièrement, moins de 3 mois (vert, pastille pleine) ; décision du 24 décembre 2026",
+        "part": "légende de la matrice et de la fraîcheur : partiel, 3 à 12 mois (orange, pastille à moitié pleine) ; décision du 24 décembre 2026",
+        "ko": "légende de la matrice et de la fraîcheur : non publié, plus de 12 mois (rouge, anneau vide) ; décision du 24 décembre 2026",
+        "na": "légende de la matrice : sans objet (trait gris) ; décision du 24 décembre 2026",
+    },
+    "instances-ds.html": {
+        "violet": "série de l'instance Armées (barres, carte, légende) ; à valider (D3, lot 3, 24 décembre 2026)",
+        "rose": "série de l'instance Hauts-de-France (barres, carte, légende) ; à valider (D3, lot 3, 24 décembre 2026)",
+        "serie-sociaux": "série de l'instance Démarches Sociales, l'ancien ambre --accent (barres, carte, légende) ; à valider (D3, lot 3, 24 décembre 2026)",
+    },
+    "matrice-gains-ftap.html": {
+        "h0": "dégradé de la matrice (temps), h0 : la teinte code la valeur de la case, du clair au foncé (décision du 24 décembre 2026, ordre gardé)",
+        "h1": "dégradé de la matrice (temps), h1 : la teinte code la valeur de la case, du clair au foncé (décision du 24 décembre 2026, ordre gardé)",
+        "h2": "dégradé de la matrice (temps), h2 : la teinte code la valeur de la case, du clair au foncé (décision du 24 décembre 2026, ordre gardé)",
+        "g0": "dégradé de la matrice (gain), g0 : la teinte code la valeur de la case, du clair au foncé (décision du 24 décembre 2026, ordre gardé)",
+        "g1": "dégradé de la matrice (gain), g1 : la teinte code la valeur de la case, du clair au foncé (décision du 24 décembre 2026, ordre gardé)",
+    },
+    "collectivites/index.html": {
+        "q0": "dégradé des collectivités, niveau 0 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+        "q1": "dégradé des collectivités, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé) ; seul niveau employé aujourd'hui (montants attribués)",
+        "q2": "dégradé des collectivités, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+        "q3": "dégradé des collectivités, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+        "q4": "dégradé des collectivités, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+        "q5": "dégradé des collectivités, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+    },
+    "collectivites/etat-demande.html": {
+        "q0": "dégradé des collectivités, niveau 0 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+        "q1": "dégradé des collectivités, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé) ; seul niveau employé aujourd'hui (montants attribués)",
+        "q2": "dégradé des collectivités, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+        "q3": "dégradé des collectivités, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+        "q4": "dégradé des collectivités, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+        "q5": "dégradé des collectivités, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+    },
+    "collectivites/etat-demande-imprimable.html": {
+        "q0": "dégradé des collectivités, niveau 0 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+        "q1": "dégradé des collectivités, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé) ; seul niveau employé aujourd'hui (montants attribués)",
+        "q2": "dégradé des collectivités, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+        "q3": "dégradé des collectivités, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+        "q4": "dégradé des collectivités, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+        "q5": "dégradé des collectivités, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (décision du 24 décembre 2026, ordre gardé)",
+    },
     "trouver-sa-demarche.html": {k: _ACC for k in ("acc-tc", "acc-pc", "acc-nc", "vig")},
     "trouver-sa-demarche-comment.html": {k: _ACC for k in ("acc-tc", "acc-pc", "acc-nc", "vig")},
     # Lot 2 (23 décembre 2026) : couleurs qui codent une donnée, gardées au cas par cas (décision D3), soumises à validation.

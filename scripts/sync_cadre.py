@@ -17,7 +17,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[1]
 DEBUT, FIN = "<!-- cadre:début -->", "<!-- cadre:fin -->"
 STATS = '<a href="https://demarche.numerique.gouv.fr/stats" target="_blank" rel="noopener">compteur public de la plateforme</a>'
-STYLE = ("<style>.cadre{margin:22px 0 0;padding:14px 18px;border-left:4px solid var(--accent,#b45309);background:var(--surface,transparent);"
+STYLE = ("<style>.cadre{margin:22px 0 0;padding:14px 18px;border-left:4px solid var(--warn,#b45309);background:var(--surface,transparent);"
          "border-radius:0 8px 8px 0;max-width:78ch}.cadre p{margin:0 0 10px;font-size:.98rem;line-height:1.55}.cadre p:last-child{margin:0}</style>")
 # Texte commun, une seule source. Les gabarits des fiches portent la même phrase centrale : le contrôle le vérifie.
 CENTRE = ("À l'échelle de la plateforme, environ un dossier sur huit ne figure pas dans ce descriptif, en moyenne sur l'ensemble de l'historique de la plateforme, "
