@@ -100,8 +100,6 @@ jobs:
         run: python3 -u scripts/assistant/test_charte.py
       - name: "Tableau de bord des statistiques : journal des publications (valeurs attendues, relevé unique par date, lignes courtes complétées), règles A à F des points à retenir, onglet Statistiques d'explorer.html (dates comparées, rythme hebdomadaire), tokens de la charte, cas faux (Playwright)"
         run: python3 -u scripts/assistant/test_tableau_de_bord.py
-      - name: "Charte dans le dépôt : la copie #tdb d'explorer.html est celle de charte/charte-form2026.css (sync_charte.py --check), cas faux"
-        run: python3 scripts/sync_charte.py --check && python3 scripts/sync_charte.py --selftest
 
   regimes:
     # Job à part (le job « carte » a une limite de 10 minutes) ; ubuntu-24.04 pour la même raison que « carte ».

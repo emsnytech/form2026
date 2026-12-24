@@ -2,176 +2,100 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>FORM 2026 — Explorer</title>
 <meta name="description" content="Tout ce que l'on sait déjà des démarches administratives : public cible et potentiel API — adaptation 2026 de l'application FORM (FileMaker, 2015)." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="commun.css">
 <style>
   :root{
-    --paper:#fbf9f5; --paper-raised:#ffffff; --surface:#ffffff; --ink:#1e2022; --ink-soft:#1e2022; --muted:#5c6066;
-    --line:#e2dfd7; --line-strong:#e2dfd7;
-    --accent:#1d4ed8; --accent-soft:#eff6ff; --admin:#1d4ed8; --admin-soft:#eff6ff;
-    --usager:#15803d; --usager-soft:#f0fdf4; --warn:#b45309; --warn-soft:#fffbeb; --bad:#b91c1c;
-
-    --tab-simulateur:#1D7A58; --tab-simulateur-soft:#DCEFE7;
+    /* Jetons propres à l'explorateur (décision D3, lot 6, 23 décembre 2026) : couleurs d'onglet, de statut et de catégorie,
+       qui codent une donnée. Tout le reste vient de commun.css. */
+    --tab-simulateur:#1D7857; --tab-simulateur-soft:#DCEFE7;
     --tab-overview:#2E3A5C; --tab-overview-soft:#DDE1EC;
     --tab-demarches:#9A3B54; --tab-demarches-soft:#F1DCE3;
     --tab-donnees:#5B4A8A; --tab-donnees-soft:#E5E0F1;
-    --tab-pj:#B0522E; --tab-pj-soft:#F5DFCF;
-    --tab-evenement:#1F7A6C; --tab-evenement-soft:#DBEEE9;
-    --tab-dila:#8A6B12; --tab-dila-soft:#F1E7C7;
+    --tab-pj:#A34C2B; --tab-pj-soft:#F5DFCF;
+    --tab-evenement:#1E7668; --tab-evenement-soft:#DBEEE9;
+    --tab-dila:#816411; --tab-dila-soft:#F1E7C7;
     --tab-essentielles:#2E6E8F; --tab-essentielles-soft:#DCEAF0;
     --tab-toutes:#8A3B6B; --tab-toutes-soft:#F1DCE9;
-    --tab-cerfa:#4F7942; --tab-cerfa-soft:#DEE8D8;
+    --tab-cerfa:#49703D; --tab-cerfa-soft:#DEE8D8;
     --tab-stats:#A6323C; --tab-stats-soft:#F2DCDD;
     --tab-registre:#3D5A63; --tab-registre-soft:#DBE5E7;
     --tab-rida:#4A4E8A; --tab-rida-soft:#E1E2F0;
 
-    --status-oui:#3F7A4E; --status-oui-soft:#DDEBDF;
-    --status-partiel:#8A6D1F; --status-partiel-soft:#F0E7CE;
-    --status-non:#857D6D; --status-non-soft:#E7E4DC;
+    --status-oui:#3C734A; --status-oui-soft:#DDEBDF;
+    --status-partiel:#7F641D; --status-partiel-soft:#F0E7CE;
+    --status-non:#6C6558; --status-non-soft:#E7E4DC;
     --status-open_data:#2C6E8F; --status-open_data-soft:#DCEAF0;
     --mode-3:#9A3B3B; --mode-3-soft:#F1DCDC;
 
     --cat-particulier:#2F6E8E; --cat-particulier-soft:#DCE9EF;
-    --cat-entreprise:#9A5B23; --cat-entreprise-soft:#EFE1D2;
-    --cat-association:#3F7A4E; --cat-association-soft:#DDEBDF;
+    --cat-entreprise:#935721; --cat-entreprise-soft:#EFE1D2;
+    --cat-association:#3C734A; --cat-association-soft:#DDEBDF;
     --cat-collectivite:#6B4A87; --cat-collectivite-soft:#E7E0ED;
     --cat-agent_public:#A8432F; --cat-agent_public-soft:#F1DCD6;
     --cat-mixte:#4A6D5E; --cat-mixte-soft:#DCE7E1;
-    --cat-indetermine:#7B7365; --cat-indetermine-soft:#E7E4DC;
-    --cat-personne_morale:#8A6A1F; --cat-personne_morale-soft:#EFE6CF;
-    --cat-non_classe:#6B6E76; --cat-non_classe-soft:#E3E4E7;
+    --cat-indetermine:#6C6559; --cat-indetermine-soft:#E7E4DC;
+    --cat-personne_morale:#81631D; --cat-personne_morale-soft:#EFE6CF;
+    --cat-non_classe:#63666D; --cat-non_classe-soft:#E3E4E7;
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --paper:#18181b; --paper-raised:#27272a; --surface:#27272a; --ink:#f3f4f6; --ink-soft:#f3f4f6; --muted:#9ca3af;
-      --line:#3f3f46; --line-strong:#3f3f46;
-      --accent:#60a5fa; --accent-soft:#1e3a8a; --admin:#60a5fa; --admin-soft:#1e3a8a;
-      --usager:#4ade80; --usager-soft:#14532d; --warn:#f59e0b; --warn-soft:#451a03; --bad:#f87171;
-
-      --tab-simulateur:#5CC39A; --tab-simulateur-soft:#1C3A30;
-      --tab-overview:#93A3D6; --tab-overview-soft:#262B44;
-      --tab-demarches:#DA8FA8; --tab-demarches-soft:#3A2530;
-      --tab-donnees:#AC9BDD; --tab-donnees-soft:#2B2640;
-      --tab-pj:#E39468; --tab-pj-soft:#3A2A1C;
-      --tab-evenement:#5FC4AE; --tab-evenement-soft:#1B2E29;
-      --tab-dila:#D9B65C; --tab-dila-soft:#2E2818;
-      --tab-essentielles:#7FC4DE; --tab-essentielles-soft:#1C2E38;
-      --tab-toutes:#D98FBB; --tab-toutes-soft:#3A2530;
-    --tab-cerfa:#8FC17A; --tab-cerfa-soft:#24301F;
-    --tab-stats:#E2929B; --tab-stats-soft:#3A2225;
-    --tab-registre:#8FC0CB; --tab-registre-soft:#20343A;
-    --tab-rida:#9CA0DE; --tab-rida-soft:#282A44;
-
-      --status-oui:#84C494; --status-oui-soft:#1D2B20;
-      --status-partiel:#D2B85B; --status-partiel-soft:#2E2818;
-      --status-non:#ABA394; --status-non-soft:#2A2820;
-      --status-open_data:#7FC4DE; --status-open_data-soft:#1B2C33;
-      --mode-3:#DA9494; --mode-3-soft:#3A2424;
-
-      --cat-particulier:#74B8DC; --cat-particulier-soft:#1C2B33;
-      --cat-entreprise:#D89E63; --cat-entreprise-soft:#2E2419;
-      --cat-association:#84C494; --cat-association-soft:#1D2B20;
-      --cat-collectivite:#B79AD6; --cat-collectivite-soft:#28233A;
-      --cat-agent_public:#E48D76; --cat-agent_public-soft:#331F1A;
-      --cat-mixte:#8FC0AC; --cat-mixte-soft:#1F2E27;
-      --cat-indetermine:#ADA593; --cat-indetermine-soft:#2A2820;
-      --cat-personne_morale:#D4B86A; --cat-personne_morale-soft:#2E2818;
-      --cat-non_classe:#A6A9B0; --cat-non_classe-soft:#292A2E;
-    }
-  }
-  :root[data-theme="dark"]{
-    --paper:#18181b; --paper-raised:#27272a; --surface:#27272a; --ink:#f3f4f6; --ink-soft:#f3f4f6; --muted:#9ca3af;
-    --line:#3f3f46; --line-strong:#3f3f46;
-    --accent:#60a5fa; --accent-soft:#1e3a8a; --admin:#60a5fa; --admin-soft:#1e3a8a;
-    --usager:#4ade80; --usager-soft:#14532d; --warn:#f59e0b; --warn-soft:#451a03; --bad:#f87171;
-    --tab-simulateur:#5CC39A; --tab-simulateur-soft:#1C3A30;
-    --tab-overview:#93A3D6; --tab-overview-soft:#262B44;
-    --tab-demarches:#DA8FA8; --tab-demarches-soft:#3A2530;
-    --tab-donnees:#AC9BDD; --tab-donnees-soft:#2B2640;
-    --tab-pj:#E39468; --tab-pj-soft:#3A2A1C;
-    --tab-evenement:#5FC4AE; --tab-evenement-soft:#1B2E29;
-    --tab-dila:#D9B65C; --tab-dila-soft:#2E2818;
-    --tab-essentielles:#7FC4DE; --tab-essentielles-soft:#1C2E38;
-    --tab-toutes:#D98FBB; --tab-toutes-soft:#3A2530;
-    --tab-cerfa:#8FC17A; --tab-cerfa-soft:#24301F;
-    --tab-stats:#E2929B; --tab-stats-soft:#3A2225;
-    --tab-registre:#8FC0CB; --tab-registre-soft:#20343A;
-    --tab-rida:#9CA0DE; --tab-rida-soft:#282A44;
-    --status-oui:#84C494; --status-oui-soft:#1D2B20;
-    --status-partiel:#D2B85B; --status-partiel-soft:#2E2818;
-    --status-non:#ABA394; --status-non-soft:#2A2820;
-    --mode-3:#DA9494; --mode-3-soft:#3A2424;
-    --cat-particulier:#74B8DC; --cat-particulier-soft:#1C2B33;
-    --cat-entreprise:#D89E63; --cat-entreprise-soft:#2E2419;
-    --cat-association:#84C494; --cat-association-soft:#1D2B20;
-    --cat-collectivite:#B79AD6; --cat-collectivite-soft:#28233A;
-    --cat-agent_public:#E48D76; --cat-agent_public-soft:#331F1A;
-    --cat-mixte:#8FC0AC; --cat-mixte-soft:#1F2E27;
-    --cat-indetermine:#ADA593; --cat-indetermine-soft:#2A2820;
-    --cat-personne_morale:#D4B86A; --cat-personne_morale-soft:#2E2818;
-    --cat-non_classe:#A6A9B0; --cat-non_classe-soft:#292A2E;
-
-  }
-
+    
   *{box-sizing:border-box}
   html,body{height:100%}
   body{
     background:var(--paper); color:var(--ink);
-    font-family:'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family:var(--police);
     display:flex; flex-direction:column;
   }
-  h1,h2,h3{font-family:'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight:800; text-wrap:balance; color:var(--ink); margin:0}
+  h1,h2,h3{font-family:var(--police); font-weight:800; text-wrap:balance; color:var(--ink); margin:0}
   .num{font-variant-numeric:tabular-nums}
-  .mono{font-family:'IBM Plex Mono', ui-monospace, monospace}
+  .mono{font-family:var(--police); font-variant-numeric:tabular-nums}
 
   /* ---- app header ---- */
   .topnav{margin:0;padding:8px 20px;font-size:.88rem;color:var(--muted)}
   .topnav a{color:var(--accent);text-decoration:none;font-weight:600}
   .topnav a:hover{text-decoration:underline}
   header.app{
-    background:var(--accent); color:#fff;
+    background:var(--accent); color:var(--surface);
     padding:14px 20px; display:flex; align-items:center; gap:14px; flex:none;
   }
   header.app .badge-home{
-    width:38px;height:38px;border-radius:8px;background:rgba(255,255,255,.15);
+    width:var(--cible-tactile);height:var(--cible-tactile);border-radius:8px;background:rgba(255,255,255,.15);
     display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex:none;
     border:1px solid rgba(255,255,255,.25); cursor:pointer;
   }
   header.app .badge-home:hover{background:rgba(255,255,255,.25)}
-  header.app h1{color:#fff; font-size:1.05rem; font-weight:600; letter-spacing:.01em; cursor:pointer}
+  header.app h1{color:var(--surface); font-size:1.05rem; font-weight:600; letter-spacing:.01em; cursor:pointer}
   header.app h1:hover{text-decoration:underline}
-  header.app .ver{margin-left:auto; font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:rgba(255,255,255,.7); border:1px solid rgba(255,255,255,.3); padding:2px 8px; border-radius:20px}
-  header.app .ver-btn{cursor:pointer; background:none}
-  header.app .ver-btn:hover{color:#fff; border-color:rgba(255,255,255,.6)}
+  header.app .ver{margin-left:auto; font-family:var(--police); font-variant-numeric:tabular-nums; font-size:.72rem; color:rgba(255,255,255,.7); border:1px solid rgba(255,255,255,.3); padding:2px 8px; border-radius:20px}
+  header.app .ver-btn{cursor:pointer; background:none; min-height:var(--cible-tactile); display:inline-flex; align-items:center}
+  header.app .ver-btn:hover{color:var(--surface); border-color:rgba(255,255,255,.6)}
 
   /* ---- tab bar ---- */
   nav.tabs{
     display:flex; flex-wrap:wrap; align-items:stretch; flex:none;
-    border-bottom:1px solid var(--line-strong);
-    background:var(--paper-raised);
+    border-bottom:1px solid var(--line2);
+    background:var(--surface);
   }
   .tab-group{
     display:flex; flex-wrap:wrap; align-items:center;
     padding:6px 10px;
   }
-  .tab-group-sources{ background:var(--paper-raised); }
-  .tab-group-referentiels{ background:var(--paper); border-left:1px solid var(--line-strong); }
+  .tab-group-sources{ background:var(--surface); }
+  .tab-group-referentiels{ background:var(--paper); border-left:1px solid var(--line2); }
   .tab-group-label{
     flex-basis:100%; font-size:.65rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em;
     color:var(--muted); padding:0 4px 5px;
   }
   nav.tabs button{
-    font-family:'Source Sans 3',sans-serif; font-size:.86rem; font-weight:600;
-    padding:10px 18px; border:none; cursor:pointer; color:#fff;
+    font-family:var(--police); font-size:.86rem; font-weight:600;
+    padding:10px 18px; border:none; cursor:pointer; color:var(--surface); min-height:var(--cible-tactile);
     border-radius:5px; margin:2px;
     transition:filter .12s;
   }
   nav.tabs button:hover{filter:brightness(1.08)}
-  #btn-simulateur-externe{background:var(--tab-simulateur);color:#fff}
-  #btn-cadrage-externe{background:var(--tab-simulateur);color:#fff}
-  #btn-comparer-externe{background:var(--tab-simulateur);color:#fff}
-  #btn-compteur-externe{background:var(--tab-simulateur);color:#fff}
+  #btn-simulateur-externe{background:var(--tab-simulateur);color:var(--surface)}
+  #btn-cadrage-externe{background:var(--tab-simulateur);color:var(--surface)}
+  #btn-comparer-externe{background:var(--tab-simulateur);color:var(--surface)}
+  #btn-compteur-externe{background:var(--tab-simulateur);color:var(--surface)}
   nav.tabs button[data-tab="organismes"]{background:var(--tab-simulateur)}
   nav.tabs button[data-tab="overview"]{background:var(--tab-overview)}
   nav.tabs button[data-tab="demarches"]{background:var(--tab-demarches)}
@@ -185,8 +109,8 @@
   nav.tabs button[data-tab="registre"]{background:var(--tab-registre)}
   nav.tabs button[data-tab="rida"]{background:var(--tab-rida)}
   nav.tabs button[data-tab="stats"]{background:var(--tab-stats)}
-  nav.tabs button.inactive{background:var(--paper-raised); color:var(--muted)}
-  nav.tabs button.inactive:hover{background:var(--accent-soft); color:var(--ink)}
+  nav.tabs button.inactive{background:var(--surface); color:var(--muted)}
+  nav.tabs button.inactive:hover{background:var(--doux); color:var(--ink)}
 
   main{flex:1; overflow-y:auto; padding:26px 28px 60px}
   .wrap{max-width:1280px; margin:0 auto}
@@ -194,29 +118,29 @@
   .panel-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px}
   @media (max-width:900px){.panel-grid{grid-template-columns:1fr}}
   .panel{
-    background:var(--paper-raised); border:1px solid var(--line-strong); border-radius:6px;
+    background:var(--surface); border:1px solid var(--line2); border-radius:6px;
     padding:18px 20px;
   }
   .panel h3{font-size:.95rem; font-weight:600; margin-bottom:14px; display:flex; align-items:center; gap:8px}
   .panel h3 .dot{width:8px;height:8px;border-radius:50%;flex:none}
 
   .hbar-row{display:grid; grid-template-columns:150px 1fr 46px; gap:10px; align-items:center; margin-bottom:7px; font-size:.82rem}
-  .hbar-row .lbl{color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .hbar-track{background:var(--accent-soft); border-radius:2px; height:14px; overflow:hidden}
+  .hbar-row .lbl{color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .hbar-track{background:var(--doux); border-radius:2px; height:14px; overflow:hidden}
   .hbar-fill{height:100%; border-radius:2px}
-  .hbar-row .n{color:var(--muted); font-family:'IBM Plex Mono',monospace; text-align:right}
+  .hbar-row .n{color:var(--muted); font-family:var(--police); font-variant-numeric:tabular-nums; text-align:right}
   .n-goto{cursor:pointer; text-decoration:underline; text-decoration-style:dotted; text-underline-offset:2px}
   .hbar-row .n.n-goto:hover{color:var(--ink); text-decoration-style:solid}
   .hbar-row.clickbar{cursor:pointer; border-radius:4px; padding:2px 4px; margin:0 -4px 5px}
-  .hbar-row.clickbar:hover{background:var(--accent-soft)}
+  .hbar-row.clickbar:hover{background:var(--doux)}
   .hbar-row.clickbar.is-active .lbl{font-weight:600; color:var(--ink)}
   .hbar-row.clickbar.is-active .hbar-track{outline:2px solid var(--ink); outline-offset:1px}
 
   /* ---- controls ---- */
   .controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px}
   .chip{
-    font-size:.82rem; padding:6px 12px; border-radius:20px; border:1px solid var(--line-strong);
-    background:var(--paper-raised); color:var(--ink-soft); cursor:pointer; display:flex; align-items:center; gap:6px;
+    font-size:.82rem; padding:6px 12px; border-radius:20px; border:1px solid var(--muted);
+    background:var(--surface); color:var(--ink); cursor:pointer; display:flex; align-items:center; gap:6px; min-height:var(--cible-tactile);
   }
   .chip .dot{width:7px;height:7px;border-radius:50%}
   .chip.active{border-color:var(--ink); color:var(--ink); font-weight:500}
@@ -224,49 +148,48 @@
 
   .multiselect{position:relative; display:inline-block}
   .multiselect summary{
-    font-size:.82rem; padding:6px 12px; border-radius:20px; border:1px solid var(--line-strong);
-    background:var(--paper-raised); color:var(--ink-soft); cursor:pointer; list-style:none;
+    font-size:.82rem; padding:6px 12px; border-radius:20px; border:1px solid var(--muted);
+    background:var(--surface); color:var(--ink); cursor:pointer; list-style:none; min-height:var(--cible-tactile); display:flex; align-items:center;
   }
   .multiselect summary::-webkit-details-marker{display:none}
   .multiselect summary::after{content:' ▾'; font-size:.7em}
   .multiselect[open] summary{border-color:var(--ink); color:var(--ink); font-weight:500}
   .multiselect-panel{
     position:absolute; top:calc(100% + 6px); left:0; z-index:20; width:340px; max-height:340px; overflow-y:auto;
-    background:var(--paper-raised); border:1px solid var(--line-strong); border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,.12);
+    background:var(--surface); border:1px solid var(--line2); border-radius:8px; 
     padding:8px;
   }
   .multiselect-actions{display:flex; gap:8px; padding:4px 6px 8px; border-bottom:1px solid var(--line); margin-bottom:6px}
   .multiselect-actions button{
-    font-family:inherit; font-size:.76rem; background:none; border:none; color:var(--accent); cursor:pointer; padding:2px 4px;
+    font-family:inherit; font-size:.76rem; background:none; border:none; color:var(--accent); cursor:pointer; padding:2px 4px; min-height:var(--cible-tactile);
   }
   .multiselect-actions button:hover{text-decoration:underline}
   .ms-option{
-    display:flex; align-items:center; gap:8px; font-size:.82rem; padding:6px 6px; border-radius:4px; cursor:pointer; color:var(--ink-soft);
+    display:flex; align-items:center; gap:8px; font-size:.82rem; padding:6px 6px; border-radius:4px; cursor:pointer; color:var(--ink);
   }
-  .ms-option:hover{background:var(--accent-soft)}
+  .ms-option:hover{background:var(--doux)}
   .ms-option span:first-of-type{flex:1}
-  .ms-count{color:var(--muted); font-family:'IBM Plex Mono',monospace; font-size:.76rem}
+  .ms-count{color:var(--muted); font-family:var(--police); font-variant-numeric:tabular-nums; font-size:.76rem}
   .search{margin-left:auto; font-family:inherit; font-size:.85rem; padding:7px 12px; border-radius:20px;
-    border:1px solid var(--line-strong); background:var(--paper-raised); color:var(--ink); min-width:220px}
+    border:1px solid var(--muted); background:var(--surface); color:var(--ink); min-width:220px; min-height:var(--cible-tactile)}
   .registre-input{width:100%; font-family:inherit; font-size:.85rem; padding:6px 10px; border-radius:5px;
-    border:1px solid var(--line-strong); background:var(--paper-raised); color:var(--ink)}
-  .registre-input:focus{outline:2px solid var(--tab-registre); outline-offset:1px}
+    border:1px solid var(--muted); background:var(--surface); color:var(--ink)}
   .count-note{font-size:.82rem; color:var(--muted); margin-bottom:10px}
 
   /* ---- table ---- */
-  .table-scroll{overflow-x:auto; border:1px solid var(--line-strong); border-radius:6px; background:var(--paper-raised)}
+  .table-scroll{overflow-x:auto; border:1px solid var(--line2); border-radius:6px; background:var(--surface)}
   table{width:100%; border-collapse:collapse; font-size:.85rem; min-width:760px}
   thead th{
-    position:sticky; top:0; background:var(--paper-raised); text-align:left; font-size:.71rem;
+    position:sticky; top:0; background:var(--surface); text-align:left; font-size:.71rem;
     text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:500;
-    padding:10px 13px; border-bottom:1px solid var(--line-strong); cursor:pointer; white-space:nowrap;
+    padding:10px 13px; border-bottom:1px solid var(--line2); cursor:pointer; white-space:nowrap;
   }
   thead th:hover{color:var(--ink)}
   thead th.sorted{color:var(--tab-demarches)}
-  tbody td{padding:9px 13px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-soft)}
+  tbody td{padding:9px 13px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink)}
   tbody tr:last-child td{border-bottom:none}
   tbody tr.clickable{cursor:pointer}
-  tbody tr.clickable:hover{background:var(--accent-soft)}
+  tbody tr.clickable:hover{background:var(--doux)}
   td.titre{color:var(--ink); max-width:340px}
   td.organisme{max-width:200px; color:var(--muted); font-size:.82rem}
   sup.codif{font-size:.6rem; font-weight:600; color:var(--muted); margin-left:3px; cursor:help; letter-spacing:.02em}
@@ -277,26 +200,19 @@
   a.ext-link{font-size:.78rem; color:var(--accent); text-decoration:none; white-space:nowrap}
   a.ext-link:hover{text-decoration:underline}
   .flagcell{text-align:center}
-  .flag-yes{color:var(--ink)} .flag-no{color:var(--line-strong)}
+  .flag-yes{color:var(--ink)} .flag-no{color:var(--muted)}
 
   /* ---- fiche ---- */
   .fiche-head{display:flex; align-items:center; gap:14px; margin-bottom:20px; flex-wrap:wrap}
-  .btn{
-    font-family:inherit; font-size:.82rem; padding:7px 14px; border-radius:20px; border:1px solid var(--line-strong);
-    background:var(--paper-raised); color:var(--ink-soft); cursor:pointer;
-  }
-  .btn:hover{border-color:var(--ink); color:var(--ink)}
-  .btn:disabled{opacity:.35; cursor:default}
-  .btn:disabled:hover{border-color:var(--line-strong); color:var(--ink-soft)}
   .fiche-title{flex:1; min-width:220px}
-  .fiche-title .id{font-family:'IBM Plex Mono',monospace; color:var(--muted); font-size:.8rem}
+  .fiche-title .id{font-family:var(--police); font-variant-numeric:tabular-nums; color:var(--muted); font-size:.8rem}
   .fiche-title h2{font-size:1.25rem; margin-top:2px}
   .fiche-title .org{color:var(--muted); font-size:.86rem; margin-top:3px}
 
-  .fiche-tabs{display:flex; gap:6px; margin-bottom:20px; border-bottom:1px solid var(--line-strong)}
+  .fiche-tabs{display:flex; gap:6px; margin-bottom:20px; border-bottom:1px solid var(--line2)}
   .fiche-tabs button{
     font-family:inherit; font-size:.85rem; font-weight:500; padding:10px 18px; border:none;
-    background:none; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px;
+    background:none; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; min-height:var(--cible-tactile);
   }
   .fiche-tabs button.active{color:var(--tab-demarches); border-bottom-color:var(--tab-demarches)}
 
@@ -307,11 +223,11 @@
   .kv .k{color:var(--muted)}
   .kv .v{color:var(--ink)}
 
-  .potentiel-panel{background:var(--paper-raised); border:1px solid var(--line-strong); border-radius:6px; padding:18px 20px}
+  .potentiel-panel{background:var(--surface); border:1px solid var(--line2); border-radius:6px; padding:18px 20px}
   .potentiel-panel h3{font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:16px; font-weight:500}
   .pbar-row{margin-bottom:16px}
   .pbar-label{display:flex; justify-content:space-between; font-size:.85rem; margin-bottom:5px}
-  .pbar-label .v{font-family:'IBM Plex Mono',monospace; color:var(--ink-soft)}
+  .pbar-label .v{font-family:var(--police); font-variant-numeric:tabular-nums; color:var(--ink)}
   .pbar-track{background:var(--status-non-soft); border-radius:3px; height:10px; overflow:hidden}
   .pbar-fill{height:100%; background:var(--status-oui); border-radius:3px}
 
@@ -321,7 +237,7 @@
   .empty-note{color:var(--muted); font-size:.88rem; padding:30px 0; text-align:center}
 
   footer.app{
-    flex:none; padding:12px 24px; border-top:1px solid var(--line-strong); background:var(--paper-raised);
+    flex:none; padding:12px 24px; border-top:1px solid var(--line2); background:var(--surface);
     font-size:.78rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
   }
 
@@ -334,43 +250,37 @@
   /* ---- cover page (accueil) ---- */
   .cover{max-width:760px}
   .cover .eyebrow{
-    font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.11em; text-transform:uppercase;
+    font-family:var(--police); font-variant-numeric:tabular-nums; font-size:.72rem; letter-spacing:.11em; text-transform:uppercase;
     color:var(--accent); margin:0 0 12px;
   }
   .cover h2{font-size:clamp(1.5rem,1.1rem+1.4vw,2.05rem); font-weight:600; line-height:1.15; margin-bottom:14px}
-  .cover .lede{color:var(--ink-soft); font-size:1rem; max-width:62ch; margin-bottom:6px}
+  .cover .lede{color:var(--ink); font-size:1rem; max-width:62ch; margin-bottom:6px}
   .cover-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:28px 0 8px}
   @media (max-width:640px){ .cover-stats{grid-template-columns:repeat(2,1fr)} }
-  .stat-tile{background:var(--paper-raised); border:1px solid var(--line-strong); border-radius:6px; padding:14px 16px}
-  .stat-tile .v{font-family:'IBM Plex Mono',monospace; font-size:1.5rem; font-weight:500; color:var(--ink)}
+  .stat-tile{background:var(--surface); border:1px solid var(--line2); border-radius:6px; padding:14px 16px}
+  .stat-tile .v{font-family:var(--police); font-variant-numeric:tabular-nums; font-size:1.5rem; font-weight:500; color:var(--ink)}
   .stat-tile .l{font-size:.76rem; color:var(--muted); margin-top:2px}
-  .cover-section{margin-top:36px; padding-top:24px; border-top:1px solid var(--line-strong)}
+  .cover-section{margin-top:36px; padding-top:24px; border-top:1px solid var(--line2)}
   .cover-section h3{font-size:1.02rem; font-weight:600; margin-bottom:12px; display:flex; align-items:center; gap:8px}
   .cover-section h3 .dot{width:8px;height:8px;border-radius:50%;flex:none}
-  .cover-section p{color:var(--ink-soft); font-size:.92rem; max-width:66ch; margin-bottom:10px}
+  .cover-section p{color:var(--ink); font-size:.92rem; max-width:66ch; margin-bottom:10px}
   .source-list{list-style:none; padding:0; margin:12px 0 0; display:flex; flex-direction:column; gap:10px}
   .source-list li{
     display:grid; grid-template-columns:150px 1fr; gap:14px; font-size:.87rem; padding:10px 0; border-bottom:1px solid var(--line);
   }
   .source-list li b{color:var(--ink); font-weight:600}
-  .source-list li span{color:var(--ink-soft)}
+  .source-list li span{color:var(--ink)}
   .caveat-box{
     margin-top:16px; border-left:3px solid var(--status-partiel); background:var(--status-partiel-soft);
-    border-radius:0 6px 6px 0; padding:14px 18px; font-size:.86rem; color:var(--ink-soft);
+    border-radius:0 6px 6px 0; padding:14px 18px; font-size:.86rem; color:var(--ink);
   }
   .caveat-box b{color:var(--ink)}
   .cover-cta{
     margin-top:36px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;
   }
-  .btn-primary{
-    font-family:inherit; font-size:.95rem; font-weight:500; padding:12px 24px; border-radius:8px; border:none;
-    background:var(--accent); color:#fff; cursor:pointer;
-  }
-  .btn-primary:hover{filter:brightness(1.1)}
 
-/* tableau de bord : début — trois zones de l'onglet Statistiques (journal des publications, 15 décembre 2026). Tokens de la
-   charte (copie du :root de charte/charte-form2026.css, écrite par scripts/sync_charte.py, jamais à la main), limités à #tdb : le reste de la page garde les siens. */
-#tdb{--accent:#0B5D52; --accent-fonce:#08463E; --focus:#0B5D52; --paper:#fbf9f5; --surface:#ffffff; --ink:#1e2022; --muted:#5c6066; --doux:#f1eee7; --line:#e2dfd7; --line2:#d6d3cb; --admin:#1d4ed8; --admin-doux:#eff6ff; --usager:#15803d; --usager-doux:#f0fdf4; --warn:#b45309; --warn-doux:#fffbeb; --bad:#b91c1c; --bad-doux:#fef2f2; --min:#0e7490; --min-doux:#ecfeff; --serie-cout:#b45309; --urgent:#8A3B12; --urgent-fond:#FDF0E7; --saison:#1F4D7A; --saison-fond:#EAF1F8; --pastille-fond:#E6F0EE; --carte-n1:#5E9E91; --carte-n2:#3F8A7B; --carte-n3:#1F6D5F; --carte-n4:#0B4A41; --carte-survol:#F2B84B; --carte-vide:#5c6066; --esp-1:8px; --esp-2:16px; --esp-3:24px; --esp-4:40px; --radius-xs:4px; --radius-sm:8px; --radius-md:10px; --radius-lg:12px; --radius-pastille:999px; --cible-tactile:44px; --bouton-hauteur:56px; --focus-anneau:3px; --largeur-page:1120px; --largeur-lecture:29em; --police:Arial, Helvetica, "Liberation Sans", sans-serif;}
+/* tableau de bord : début — trois zones de l'onglet Statistiques (journal des publications, 15 décembre 2026). Jetons : ceux de
+   commun.css, que la page lie (lot 6 de la charte, 23 décembre 2026) ; plus de copie. */
 #tdb{font-family:var(--police);color:var(--ink);background:var(--paper);border:1px solid var(--line2);border-radius:var(--radius-lg);
   padding:var(--esp-3);margin:0 0 var(--esp-4);line-height:1.5}
 #tdb h2{font-family:var(--police);font-weight:700;font-size:1.25rem;color:var(--ink);margin:0 0 var(--esp-1)}
@@ -398,15 +308,10 @@
 #tdb .tdb-point{border:1px solid var(--line2);border-left:4px solid var(--warn);border-radius:var(--radius-sm);padding:var(--esp-1) var(--esp-3);margin:var(--esp-1) 0;background:var(--surface)}
 #tdb .tdb-regle{display:inline-block;background:var(--warn-doux);color:var(--warn);font-weight:700;border-radius:var(--radius-xs);padding:0 6px;margin-right:6px}
 #tdb .tdb-point .chiffres{color:var(--muted);font-size:.9rem;margin-top:2px}
-#tdb details{margin-top:var(--esp-3)} #tdb summary{cursor:pointer;color:var(--accent);font-weight:700}
+#tdb details{margin-top:var(--esp-3)} #tdb summary{cursor:pointer;color:var(--accent);font-weight:700;padding:10px 0}
 #tdb :focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
 @media (max-width:700px){ #tdb{padding:var(--esp-1)} #tdb .tdb-zone{padding:var(--esp-1) 12px}
   #tdb .tdb-chiffres{grid-template-columns:repeat(2,minmax(0,1fr))} #tdb .tdb-deux{grid-template-columns:1fr} }
-/* Mode sombre : explorer.html a un thème sombre (automatique et manuel), la charte non. En sombre, #tdb reprend les valeurs du :root
-   sombre d'explorer.html pour les tokens qu'il redéfinit (line2 ← line-strong, *-doux ← *-soft), dans deux blocs qui imitent les
-   siens ; focus ← accent (anneau de la charte à 1,9:1 en sombre) ; contrôlé par test_tableau_de_bord.py (TB5, TB6). Le bloc de méthode prend le fond de la page (min-doux n'a pas d'équivalent). */
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #tdb{--paper:#18181b; --surface:#27272a; --ink:#f3f4f6; --muted:#9ca3af; --line:#3f3f46; --line2:#3f3f46; --accent:#60a5fa; --admin:#60a5fa; --admin-doux:#1e3a8a; --usager:#4ade80; --usager-doux:#14532d; --warn:#f59e0b; --warn-doux:#451a03; --bad:#f87171; --focus:#60a5fa;} :root:not([data-theme="light"]) #tdb .tdb-methode{background:var(--paper)} }
-:root[data-theme="dark"] #tdb{--paper:#18181b; --surface:#27272a; --ink:#f3f4f6; --muted:#9ca3af; --line:#3f3f46; --line2:#3f3f46; --accent:#60a5fa; --admin:#60a5fa; --admin-doux:#1e3a8a; --usager:#4ade80; --usager-doux:#14532d; --warn:#f59e0b; --warn-doux:#451a03; --bad:#f87171; --focus:#60a5fa;} :root[data-theme="dark"] #tdb .tdb-methode{background:var(--paper)}
 /* tableau de bord : fin */
 </style>
 
@@ -1045,7 +950,7 @@
         <p class="lede">Organismes identifiés par SIRET (1 735 via le référentiel interne démarches-simplifiées, 87 de plus via une recherche par nom validée sur l'annuaire des entreprises) : 1 822 organismes couvrant 29 447 démarches sur 34 185 (86,1 % — le reste n'a pas de correspondance fiable et n'apparaît pas ici). Gain admin (valeur centrale) et gain usagers réalisé (préremplissage, 30 % / 60 % FranceConnect) — même méthode que le <a id="link-to-simu" href="#">simulateur de gains</a>.</p>
         <div class="cover-section">
           <label for="organismes-search" style="display:block;font-weight:600;margin-bottom:.4rem">Rechercher un organisme</label>
-          <input id="organismes-search" type="text" placeholder="Ex. DDT, mairie, académie…" value="${escapeHtml(state.organismesQuery)}" style="width:100%;max-width:480px;font:inherit;padding:.5rem .7rem;border:1px solid var(--line);border-radius:6px;background:var(--paper-raised);color:var(--ink)">
+          <input id="organismes-search" type="text" placeholder="Ex. DDT, mairie, académie…" value="${escapeHtml(state.organismesQuery)}" style="width:100%;max-width:480px;font:inherit;padding:.5rem .7rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)">
           <div id="organismes-list" style="margin-top:1rem"></div>
           <div id="organismes-detail" style="margin-top:1.5rem"></div>
         </div>
@@ -1074,7 +979,7 @@
     if(!q){ el.innerHTML = `<p class="small" style="color:var(--muted)">${fmtInt(Object.keys(ORGANISMES_GAINS).length)} organismes — tapez au moins 2 caractères pour rechercher.</p>`; return; }
     if(!noms.length){ el.innerHTML = '<p class="small" style="color:var(--muted)">Aucun organisme trouvé.</p>'; return; }
     el.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:.4rem">` +
-      shown.map(n=>`<button type="button" class="org-pick" data-org="${escapeHtml(n)}" style="font:inherit;font-size:.85rem;padding:.35rem .7rem;border-radius:16px;border:1px solid var(--line);background:${n===state.organismesSelected?'var(--tab-simulateur-soft)':'var(--paper-raised)'};color:var(--ink);cursor:pointer">${escapeHtml(n)}</button>`).join('') +
+      shown.map(n=>`<button type="button" class="org-pick" data-org="${escapeHtml(n)}" style="font:inherit;font-size:.85rem;padding:.35rem .7rem;border-radius:16px;border:1px solid var(--line);background:${n===state.organismesSelected?'var(--tab-simulateur-soft)':'var(--surface)'};color:var(--ink);cursor:pointer">${escapeHtml(n)}</button>`).join('') +
       `</div>` + (noms.length>shown.length ? `<p class="small" style="color:var(--muted);margin-top:.5rem">${fmtInt(noms.length-shown.length)} autres résultats — affinez la recherche.</p>` : '');
     el.querySelectorAll('.org-pick').forEach(btn=>{
       btn.addEventListener('click', ()=>{ state.organismesSelected = btn.dataset.org; renderOrganismesList(); renderOrganismesDetail(); });
@@ -1098,7 +1003,7 @@
     rows.forEach(d=>{
       html += `<tr><td>${escapeHtml(d.titre)}</td><td>${NIVEAU_LABEL_ORG[d.niveau]||d.niveau}</td><td>${fmtInt(d.nb_dossiers)}</td><td>${fmtInt(d.gain_admin_central)} €</td><td>${fmtInt(d.gain_usagers_30)} €</td><td>${fmtInt(d.gain_usagers_60)} €</td><td>${toolButtonsHtml(d.demarche)}</td></tr>`;
     });
-    html += `<tr style="font-weight:700;border-top:2px solid var(--line-strong)"><td>Total — ${rows.length} démarche${rows.length>1?'s':''}</td><td></td><td>${fmtInt(tot.dossiers)}</td><td>${fmtInt(tot.admin)} €</td><td>${fmtInt(tot.pre30)} €</td><td>${fmtInt(tot.pre60)} €</td><td></td></tr>`;
+    html += `<tr style="font-weight:700;border-top:2px solid var(--line2)"><td>Total — ${rows.length} démarche${rows.length>1?'s':''}</td><td></td><td>${fmtInt(tot.dossiers)}</td><td>${fmtInt(tot.admin)} €</td><td>${fmtInt(tot.pre30)} €</td><td>${fmtInt(tot.pre60)} €</td><td></td></tr>`;
     html += `</tbody></table></div>`;
     el.innerHTML = html;
     wireToolButtons(el, id=>rows.find(d=>String(d.demarche)===String(id)));
@@ -1211,7 +1116,7 @@
         </div>
 
         <div class="cover-cta">
-          <button class="btn-primary" id="btn-go-dashboard">Entrer dans le tableau de bord →</button>
+          <button class="bouton" id="btn-go-dashboard">Entrer dans le tableau de bord →</button>
           <span style="font-size:.82rem;color:var(--muted)">Vous pourrez revenir ici à tout moment via le logo ou « Méthodologie » en haut de la page.</span>
         </div>
       </div>
@@ -1753,7 +1658,7 @@
                 ${!isDon ? `
                 <td class="num">${r.nb_demarches_matches>0?`<span class="n-goto" data-row-idx="${i}" data-field="matches" title="Voir les démarches concernées">${fmtInt(r.nb_demarches_matches)}</span>`:fmtInt(r.nb_demarches_matches)}</td>
                 <td class="num">${r.nb_demarches_deja_detectees>0?`<span class="n-goto" data-row-idx="${i}" data-field="deja" title="Voir les démarches déjà détectées">${fmtInt(r.nb_demarches_deja_detectees)}</span>`:fmtInt(r.nb_demarches_deja_detectees)}</td>
-                <td class="num" style="font-weight:600;color:${r.nb_demarches_opportunite>0 && r.statut!=='non'?'var(--tab-pj)':'var(--ink-soft)'}">${r.nb_demarches_opportunite>0?`<span class="n-goto" data-row-idx="${i}" data-field="opp" title="Voir les démarches en opportunité">${fmtInt(r.nb_demarches_opportunite)}</span>`:fmtInt(r.nb_demarches_opportunite)}</td>` : ''}
+                <td class="num" style="font-weight:600;color:${r.nb_demarches_opportunite>0 && r.statut!=='non'?'var(--tab-pj)':'var(--ink)'}">${r.nb_demarches_opportunite>0?`<span class="n-goto" data-row-idx="${i}" data-field="opp" title="Voir les démarches en opportunité">${fmtInt(r.nb_demarches_opportunite)}</span>`:fmtInt(r.nb_demarches_opportunite)}</td>` : ''}
                 <td style="font-size:.8rem;color:var(--muted)">${escapeHtml(r.commentaire||'—')}</td>
               </tr>`).join('')}
           </tbody>
@@ -1874,7 +1779,7 @@
                 <td style="font-size:.8rem">${escapeHtml(r.api_correspondante||'—')}${r.source_url?` <a href="${escapeHtml(r.source_url)}" target="_blank" rel="noopener" class="ext-link" title="${escapeHtml(r.source_url_note||'Page officielle')}">Page ↗</a>`:''}</td>
                 <td class="num">${(r.demarches_matches||[]).length>0?`<span class="n-goto" data-row-idx="${i}" data-field="matches" title="Voir les démarches concernées">${fmtInt(r.nb_demarches_matches)}</span>`:fmtInt(r.nb_demarches_matches)}</td>
                 <td class="num">${(r.demarches_deja_detectees||[]).length>0?`<span class="n-goto" data-row-idx="${i}" data-field="deja" title="Voir les démarches déjà détectées">${fmtInt(r.nb_demarches_deja_detectees)}</span>`:fmtInt(r.nb_demarches_deja_detectees)}</td>
-                <td class="num" style="font-weight:600;color:${r.nb_demarches_opportunite>0 && (r.statut==='oui'||r.statut==='partiel'||r.statut==='open_data')?'var(--tab-donnees)':'var(--ink-soft)'}">${(r.demarches_opportunite||[]).length>0?`<span class="n-goto" data-row-idx="${i}" data-field="opp" title="Voir les démarches en opportunité">${fmtInt(r.nb_demarches_opportunite)}</span>`:fmtInt(r.nb_demarches_opportunite)}</td>
+                <td class="num" style="font-weight:600;color:${r.nb_demarches_opportunite>0 && (r.statut==='oui'||r.statut==='partiel'||r.statut==='open_data')?'var(--tab-donnees)':'var(--ink)'}">${(r.demarches_opportunite||[]).length>0?`<span class="n-goto" data-row-idx="${i}" data-field="opp" title="Voir les démarches en opportunité">${fmtInt(r.nb_demarches_opportunite)}</span>`:fmtInt(r.nb_demarches_opportunite)}</td>
               </tr>`).join('')}
           </tbody>
         </table>
@@ -2256,10 +2161,10 @@
         <td class="num">${r.pdf_test ? fmtInt(r.pdf_test.nb_donnees_apiisables) : '—'}</td>
         <td class="num">${r.pdf_test && r.pdf_test.nb_pj_apiisables!=null ? fmtInt(r.pdf_test.nb_pj_apiisables) : (r.pdf_test?'n/d':'—')}</td>
         <td>${r.essentielle ? `<span class="badge" style="background:var(--tab-essentielles-soft);color:var(--tab-essentielles)">Oui</span>` : '—'}</td>
-      </tr>${expanded ? `<tr class="dila-expand"><td colspan="11" style="background:var(--accent-soft);font-size:.85rem;padding:12px 16px">
+      </tr>${expanded ? `<tr class="dila-expand"><td colspan="11" style="background:var(--doux);font-size:.85rem;padding:12px 16px">
         <div style="margin-bottom:4px"><b>${escapeHtml(r.fiche_id)}</b>${r.numero_cerfa? ` · Cerfa n°${escapeHtml(r.numero_cerfa)}`:''} · Audience DILA : ${escapeHtml(r.audience||'—')}</div>
-        <p style="color:var(--ink-soft)">${escapeHtml(r.description||'Pas de descriptif disponible.')}</p>
-        ${r.pdf_test ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><b style="color:var(--tab-dila)">Test d'extraction PDF (manuel)</b><p style="color:var(--ink-soft);margin-top:4px">${escapeHtml(r.pdf_test.note)}</p></div>` : ''}
+        <p style="color:var(--ink)">${escapeHtml(r.description||'Pas de descriptif disponible.')}</p>
+        ${r.pdf_test ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><b style="color:var(--tab-dila)">Test d'extraction PDF (manuel)</b><p style="color:var(--ink);margin-top:4px">${escapeHtml(r.pdf_test.note)}</p></div>` : ''}
         ${CERFA_BY_DILA.has(r.fiche_id) ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><span class="cerfa-jump badge" data-cerfa="${escapeHtml(CERFA_BY_DILA.get(r.fiche_id).cerfa)}" style="cursor:pointer;background:var(--tab-cerfa-soft);color:var(--tab-cerfa)">Voir l'analyse détaillée champ par champ — Cerfa n° ${escapeHtml(CERFA_BY_DILA.get(r.fiche_id).cerfa)} ↗</span></div>` : ''}
       </td></tr>` : ''}`;
     }).join('');
@@ -2619,7 +2524,7 @@
           <h3><span class="dot" style="background:var(--tab-cerfa)"></span>Illustration : si chaque téléchargement était un dossier</h3>
           <div class="kv"><span class="k">Côté administration (bas / central / haut)</span><span class="v num">${fmtInt(adminBas)} / ${fmtInt(adminCentral)} / ${fmtInt(adminHaut)} €</span></div>
           <div class="kv"><span class="k">Côté usagers (bas / central / haut)</span><span class="v num">${fmtInt(usagersBas)} / ${fmtInt(usagersCentral)} / ${fmtInt(usagersHaut)} €</span></div>
-          <div class="kv" style="border-top:1px solid var(--line-strong);padding-top:9px;margin-top:2px"><span class="k">Total (bas / central / haut)</span><span class="v num">${fmtInt(totalBas)} / ${fmtInt(totalCentral)} / ${fmtInt(totalHaut)} €</span></div>
+          <div class="kv" style="border-top:1px solid var(--line2);padding-top:9px;margin-top:2px"><span class="k">Total (bas / central / haut)</span><span class="v num">${fmtInt(totalBas)} / ${fmtInt(totalCentral)} / ${fmtInt(totalHaut)} €</span></div>
           <p style="font-size:.76rem;color:var(--muted);margin-top:8px">Pas une estimation. Sur les ${avecGains.length} CERFA classés, ${retires.length} retirés (détail ci-dessous). Côté usagers = dématérialisation (30 min, fixe) + préremplissage partiel (variable selon le niveau).</p>
         </div>
       </div>
@@ -2721,7 +2626,7 @@
 
     content.innerHTML = `
       <div class="fiche-head">
-        <button class="btn" id="cerfa-back">← Liste des CERFA</button>
+        <button class="bouton secondaire" id="cerfa-back">← Liste des CERFA</button>
       </div>
       <h2 style="font-size:1.25rem;margin:14px 0 2px"><span class="dot" style="background:var(--tab-cerfa)"></span>Cerfa n° ${escapeHtml(c.cerfa)} — ${escapeHtml(c.titre)}</h2>
       <p style="font-size:.85rem;color:var(--muted);margin-bottom:16px">${escapeHtml(c.administration)} · mise à jour ${escapeHtml(c.date_maj)} · ${c.n_pages} page${c.n_pages>1?'s':''} · ${escapeHtml(c.type_pdf)} · <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener" class="ext-link">PDF original ↗</a></p>
@@ -2811,7 +2716,7 @@
                 <td class="titre">${escapeHtml(f.libelle)}</td>
                 <td class="num">${f.occurrences>1?'×'+f.occurrences:'—'}</td>
                 <td><span class="badge" style="background:var(${CERFA_STATUT_VAR[f.statut]}-soft);color:var(${CERFA_STATUT_VAR[f.statut]})">${CERFA_STATUT_LABEL[f.statut]}</span></td>
-                <td style="font-size:.78rem;color:var(--ink-soft)">${escapeHtml(f.api_correspondante||f.commentaire||'—')}${(f.api_correspondante&&f.commentaire)?`<br><span style="color:var(--muted)">${escapeHtml(f.commentaire)}</span>`:''}</td>
+                <td style="font-size:.78rem;color:var(--ink)">${escapeHtml(f.api_correspondante||f.commentaire||'—')}${(f.api_correspondante&&f.commentaire)?`<br><span style="color:var(--muted)">${escapeHtml(f.commentaire)}</span>`:''}</td>
               </tr>`).join('') || `<tr><td colspan="4" class="empty-note">Aucun champ dans cette vue — tous les champs de ce CERFA sont déjà couverts par une API.</td></tr>`}
           </tbody>
         </table>
@@ -3008,7 +2913,7 @@
 
     content.innerHTML = `
       <div class="fiche-head">
-        <button class="btn" id="registre-back">← Registre</button>
+        <button class="bouton secondaire" id="registre-back">← Registre</button>
       </div>
       <h2 style="font-size:1.25rem;margin:14px 0 2px"><span class="dot" style="background:var(--tab-registre)"></span>${escapeHtml(f.demarche_titre)}</h2>
       <p style="font-size:.85rem;color:var(--muted);margin-bottom:10px">${escapeHtml(f.organisme||'organisme non renseigné')} · démarche n°${f.demarche_id} · ${fmtInt(f.nb_dossiers||0)} dossiers déposés · <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener" class="ext-link">voir sur démarche numérique ↗</a></p>
@@ -3020,8 +2925,8 @@
           <p style="font-size:.78rem;color:var(--muted);margin:0 0 10px">Saisie locale à cette session (non transmise, non persistée) — à documenter par le responsable de traitement réel. Utilisez « Télécharger cette fiche » pour exporter votre saisie en JSON.</p>
           ${RGPD_ART30_FIELDS.map(fieldRow).join('')}
           <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn" id="registre-save">Enregistrer (session)</button>
-            <button class="btn" id="registre-download">Télécharger cette fiche (JSON)</button>
+            <button class="bouton secondaire" id="registre-save">Enregistrer (session)</button>
+            <button class="bouton secondaire" id="registre-download">Télécharger cette fiche (JSON)</button>
           </div>
         </div>
       </div>
@@ -3210,7 +3115,7 @@
         <td class="flagcell">${r.obligatoire==='oui' ? '<span class="flag-yes">●</span>' : '<span class="flag-no">●</span>'}</td>
         <td><span class="badge" style="background:${m.soft};color:${m.color}">${r.mode}</span></td>
         <td style="font-size:.82rem;max-width:340px">${escapeHtml(r.commentaire)}</td>
-        <td style="font-size:.82rem;max-width:340px;color:var(--ink-soft)">${r.action==='—' ? '—' : escapeHtml(r.action)}</td>
+        <td style="font-size:.82rem;max-width:340px;color:var(--ink)">${r.action==='—' ? '—' : escapeHtml(r.action)}</td>
       </tr>`;
     }).join('');
   }
@@ -3429,7 +3334,7 @@
 
       <div class="cover-section">
         <h3><span class="dot" style="background:var(--tab-cerfa)"></span>Gains économiques estimés</h3>
-        <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:10px;max-width:74ch">
+        <p style="font-size:.85rem;color:var(--ink);margin-bottom:10px;max-width:74ch">
           Deux calculs de nature différente, à ne pas additionner sans précaution : pour la démarche numérique
           (déjà en ligne), le gain vient d'un <b>meilleur préremplissage</b>, chiffré avec les durées réelles par
           type de champ de la plateforme (pas de fourchette bas/haut propre — deux scénarios selon le taux d'adoption
@@ -3476,9 +3381,9 @@
 
     content.innerHTML = `
       <div class="fiche-head">
-        <button class="btn" id="fiche-back">← Liste</button>
-        <button class="btn" id="fiche-prev" ${state.ficheIndex<=0?'disabled':''}>‹ Précédent</button>
-        <button class="btn" id="fiche-next" ${state.ficheIndex>=state.ficheList.length-1?'disabled':''}>Suivant ›</button>
+        <button class="bouton secondaire" id="fiche-back">← Liste</button>
+        <button class="bouton secondaire" id="fiche-prev" ${state.ficheIndex<=0?'disabled':''}>‹ Précédent</button>
+        <button class="bouton secondaire" id="fiche-next" ${state.ficheIndex>=state.ficheList.length-1?'disabled':''}>Suivant ›</button>
         <div class="fiche-title">
           <div class="id mono">#${d.demarche} · ${state.ficheIndex+1}/${state.ficheList.length}</div>
           <h2>${escapeHtml(d.titre)}</h2>
@@ -3561,7 +3466,7 @@
         ${d.dila_descriptions.map(fd=>`
           <div style="margin-bottom:10px">
             <div style="font-weight:600;font-size:.86rem">${escapeHtml(fd.titre)} <span class="mono" style="font-weight:400;color:var(--muted)">(${escapeHtml(fd.fiche_id)})</span></div>
-            <p style="font-size:.85rem;color:var(--ink-soft);margin-top:3px">${escapeHtml(fd.description||'—')}</p>
+            <p style="font-size:.85rem;color:var(--ink);margin-top:3px">${escapeHtml(fd.description||'—')}</p>
           </div>`).join('')}
       </div>` : ''}
     `;
@@ -3657,7 +3562,7 @@
             </tbody>
           </table>
         </div>
-        <p style="font-size:.76rem;color:var(--ink-soft);margin:10px 0 4px"><b>Pour mémoire, hors total :</b></p>
+        <p style="font-size:.76rem;color:var(--ink);margin:10px 0 4px"><b>Pour mémoire, hors total :</b></p>
         <div class="kv"><span class="k">Potentiel non mobilisé (usagers)</span><span class="v num">${fmtInt(d.gain_usagers_potentiel_v7)} €</span></div>
         <div class="kv"><span class="k">Dématérialisation (déjà acquise pour cette démarche, 2 à 30 min/dossier)</span><span class="v num">${fmtInt(d.gain_usagers_demat_bas_v7)} € à ${fmtInt(d.gain_usagers_demat_haut_v7)} €</span></div>
         <p style="font-size:.76rem;color:var(--muted);margin-top:10px">Durées par type de champ issues du code source public de la plateforme (10 s/champ standard, 60 s SIRET/IBAN, 180 s pièce jointe), étape identité comprise (FranceConnect particuliers, API Entreprise personnes morales). Valorisé à ${d.for_individual?'7,28 €/h (particulier, rapport Quinet)':'44,7 €/h (entreprise/collectivité, coût horaire du travail Insee/Eurostat)'}. Méthode détaillée : note_methode_gains_v7.md.</p>
