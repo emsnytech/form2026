@@ -1,9 +1,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Fiche Justice — Démarche Numérique</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../commun.css">
 <style>/*CSS_COMMUN*/</style>
 
 <div class="wrap">
@@ -46,7 +44,7 @@
   </div>
   <figure>
     <figcaption>Démarches publiées chaque année<span>Listes d'aptitude et autres démarches, open data. «y1» au «date».</span></figcaption>
-    <div class="legend"><span><i style="background:var(--s2)"></i>Listes d'aptitude</span><span><i style="background:var(--s1)"></i>Autres démarches</span></div>
+    <div class="legend"><span><i style="background:var(--serie-2)"></i>Listes d'aptitude</span><span><i style="background:var(--serie-1)"></i>Autres démarches</span></div>
     <div class="chart" id="c-pub"></div>
     <details><summary>Voir les données, nouveaux usages et reconductions</summary><div class="tbl" id="t-pub"></div></details>
   </figure>
@@ -107,7 +105,7 @@
   </div>
   <figure class="map">
     <div class="controls">
-      <div class="seg" role="group" aria-label="Indicateur" id="m-metric">
+      <div class="selecteur" role="group" aria-label="Indicateur" id="m-metric">
         <button type="button" data-m="pub" aria-pressed="true">Démarches publiées</button><button type="button" data-m="org" aria-pressed="false">Organismes</button><button type="button" data-m="dos" aria-pressed="false">Dossiers déposés</button>
       </div>
       <label class="small" for="m-year">Année <select id="m-year"></select></label>
@@ -173,7 +171,7 @@
   </div>
   <figure>
     <figcaption>Rendez-vous enregistrés par année de création<span>Deux instances du service. 2026 à fin octobre.</span></figcaption>
-    <div class="legend"><span><i style="background:var(--s1)"></i>RDV Solidarités</span><span><i style="background:var(--s3)"></i>RDV Service Public</span></div>
+    <div class="legend"><span><i style="background:var(--serie-1)"></i>RDV Solidarités</span><span><i style="background:var(--serie-3)"></i>RDV Service Public</span></div>
     <div class="chart" id="c-rdv"></div>
     <details><summary>Voir les données et les territoires actifs</summary><div class="tbl" id="t-rdv"></div></details>
   </figure>
