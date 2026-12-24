@@ -73,13 +73,12 @@
 "recherches": [
 "rénovation énergétique bâtiment scolaire école commune subvention",
 "DETR DSIL rénovation énergétique école",
-"fonds vert rénovation énergétique bâtiments publics"
+"demande de subvention DETR DSIL commune"
 ],
-"texte": "Votre commune peut demander le Fonds vert en ligne, puis, une fois la subvention attribuée, son versement en préfecture.\n- Demandez le Fonds vert, mesure « Rénovation énergétique des bâtiments publics locaux » : [[DN-69071|demande en ligne]], où le SIRET de la commune est prérempli\n- Demandez le versement en préfecture, par exemple [[DN-148740|en Ille-et-Vilaine]]\n- Indiquez votre département pour trouver la démarche de votre préfecture et les dotations DETR ou DSIL\n- Vérifiez que l'appel est ouvert : certaines démarches anciennes restent affichées, comme la [[DN-37463|DSIL 2021 du Finistère]], close le 30 avril 2021",
+"texte": "Votre commune peut demander une subvention DETR ou DSIL en ligne, puis, une fois la subvention attribuée, son versement en préfecture.\n- Déposez la [[DN-128030|demande de subvention DETR et DSIL]] : la DSIL finance notamment la rénovation thermique et les bâtiments scolaires\n- Vérifiez auprès de votre préfecture la date limite de dépôt et les priorités du département\n- Demandez le versement en préfecture, par exemple [[DN-148740|en Ille-et-Vilaine]]\n- Le Fonds vert est suspendu depuis le 22 décembre 2026 : sa réouverture est annoncée pour début 2027",
 "refs": [
-"DN-69071",
-"DN-148740",
-"DN-37463"
+"DN-128030",
+"DN-148740"
 ]
 },
 {

@@ -251,6 +251,7 @@ def main():
     points_numeriques()
     regimes_rg(ix)
     sous_prefectures(ix)
+    exclusions(ix)
     guichet_formalites(ix)
 
     print(f"\nDonnées de l'index : {compte['OK']} règle(s) passée(s), {compte['ALERTE']} alerte(s), {compte['ÉCHEC']} échec(s).")
@@ -340,6 +341,30 @@ def controles_sp(ix, corrections):
     retenues = [r for r in ix if r.get("k") == "dn" and r.get("po") != "nat" and (NOMME_SP.search(r.get("o") or "") or NOMME_SP.search(r.get("t") or ""))]
     err["S2"] = [f"{r['id']} ({r.get('o')}) : sans département" for r in retenues if not (r.get("dl") or r.get("dep")) and r["id"] not in SP_A_PART]
     return err, retenues
+
+
+def exclusions(ix):
+    """X1 : la liste de l'éditeur (exclusions_editeur.json) a sa forme (identifiant, motif, date seulement, jamais de règle) et
+    aucune démarche listée n'est dans l'index. X2 : seules les démarches listées sont écartées (filtrer, sur tous les
+    identifiants de l'index plus ceux de la liste) ; cas faux : une entrée en forme de règle (motif de titre), une entrée sans
+    motif, et un filtre qui écarte aussi une démarche non listée, sont refusés."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import exclusions_editeur as XE
+    doc = json.loads(XE.FICHIER.read_text(encoding="utf-8")) if XE.FICHIER.exists() else {"exclusions": []}
+    liste = {x["id"]: x for x in doc.get("exclusions", []) if isinstance(x, dict) and "id" in x}
+    fautes = XE.valider(doc); dans = sorted(i for i in liste if any(r["id"] == i for r in ix))
+    verifie(f"X1 exclusions de l'éditeur ({len(liste)} : {', '.join(liste) or 'aucune'}) : identifiant, motif et date ; aucune n'est dans l'index",
+            not fautes and not dans, " ; ".join(fautes + [f"{i} encore dans l'index" for i in dans]))
+    ids = [r["id"] for r in ix] + [i for i in liste if not any(r["id"] == i for r in ix)]
+    gardes, ecartes = XE.filtrer(ids, liste)
+    verifie(f"X2 seules les démarches listées sont écartées ({len(ecartes)} sur {len(ids)} identifiants)",
+            sorted(ecartes) == sorted(liste) and len(gardes) + len(ecartes) == len(ids), str(ecartes[:5]))
+    regle = {"exclusions": [{"id": "DN-1", "motif": "webinaires", "date": "2026-12-24", "titre_contient": "webinaire"}]}
+    sans_motif = {"exclusions": [{"id": "DN-1", "motif": " ", "date": "2026-12-24"}]}
+    filtre_large = lambda i, l: ([x for x in i if x not in l and not x.endswith("7")], [x for x in i if x in l or x.endswith("7")])
+    g2, e2 = filtre_large(ids, liste)
+    vu = {"entrée en forme de règle": bool(XE.valider(regle)), "entrée sans motif": bool(XE.valider(sans_motif)),
+          "filtre qui écarte une démarche non listée": sorted(e2) != sorted(liste)}
+    verifie(f"X2 cas faux vus : {', '.join(k for k, v in vu.items() if v)}", all(vu.values()), ", ".join(k for k, v in vu.items() if not v))
 
 
 def sous_prefectures(ix):

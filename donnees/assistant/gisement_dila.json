@@ -1,11 +1,11 @@
 {
  "source": "Export de la DILA, ressources service-public (codes R), fichiers XML des trois archives ; balises PivotLocal, NbEtapes, Cout, Delai, Calendrier, Recours. Ne lit pas OuSAdresser ni OuSAdresserSupport.",
  "dates_export": {
-  "particuliers": "2026-12-08",
-  "professionnels": "2026-12-08",
+  "particuliers": "2026-12-24",
+  "professionnels": "2026-12-24",
   "associations": "2026-05-20"
  },
- "ressources_lues": 3758,
+ "ressources_lues": 3760,
  "ressources": {
   "R83": {
    "type": "Formulaire",
@@ -143,13 +143,6 @@
    "etapes": {
     "n": 4
    }
-  },
-  "R1251": {
-   "type": "Formulaire",
-   "cerfa": "11436*05",
-   "pivot": [
-    "ofii"
-   ]
   },
   "R1252": {
    "type": "formulaireNG",
@@ -505,6 +498,7 @@
   },
   "R1388": {
    "type": "formulaireNG",
+   "cerfa": "10916*12",
    "pivot": [
     "carsat",
     "msa"
@@ -888,6 +882,7 @@
   },
   "R1498": {
    "type": "formulaireNG",
+   "cerfa": "10832*03",
    "pivot": [
     "prefecture"
    ],
@@ -983,7 +978,7 @@
   "R1872": {
    "type": "lettreTypeNG",
    "etapes": {
-    "n": 2
+    "n": 5
    },
    "cout": {
     "texte": "Service gratuit",
@@ -1825,6 +1820,12 @@
    "calendrier": "Après avoir adressé une réclamation écrite à votre fournisseur d'énergie ou à votre gestionnaire de réseau de distribution, vous pouvez faire appel au médiateur si vous ne recevez pas de réponse dans un délai de 2 mois ou si la réponse apportée ne vous satisfait pas. La demande doit être effectuée dans les 10 mois suivant la réclamation écrite. Cette réclamation doit dater de moins d'un an.",
    "recours": "Si la recommandation du médiateur ne permet pas de résoudre le litige, il est possible de faire un recours auprès du tribunal judiciaire de votre lieu de résidence."
   },
+  "R13155": {
+   "type": "lettreTypeNG",
+   "etapes": {
+    "n": 5
+   }
+  },
   "R13379": {
    "type": "selNG",
    "etapes": {
@@ -1862,6 +1863,16 @@
    "pivot": [
     "ddpp"
    ]
+  },
+  "R13625": {
+   "type": "lettreTypeNG",
+   "etapes": {
+    "n": 5
+   },
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
   },
   "R13656": {
    "type": "Formulaire",
@@ -1931,6 +1942,13 @@
    "cerfa": "11789*01",
    "pivot": [
     "msa"
+   ]
+  },
+  "R14117": {
+   "type": "Formulaire",
+   "cerfa": "11144",
+   "pivot": [
+    "sie"
    ]
   },
   "R14118": {
@@ -2297,7 +2315,7 @@
   },
   "R14659": {
    "type": "Formulaire",
-   "cerfa": "10960*35",
+   "cerfa": "10960",
    "pivot": [
     "sie"
    ]
@@ -2495,7 +2513,7 @@
     "texte": "Service gratuit",
     "classe": "gratuit"
    },
-   "calendrier": "Les inscriptions sout ouvertes entre le 1 er octobre et le 15 décembre 2026"
+   "calendrier": "Les inscriptions sout ouvertes entre le 1 er octobre 2026 et le 15 janvier 2027"
   },
   "R15651": {
    "type": "selNG",
@@ -2871,7 +2889,7 @@
   },
   "R17330": {
    "type": "Formulaire",
-   "cerfa": "11353*03",
+   "cerfa": "11353*04",
    "pivot": [
     "cpam"
    ]
@@ -3425,7 +3443,7 @@
   },
   "R19000": {
    "type": "Formulaire",
-   "cerfa": "15625*04",
+   "cerfa": "15625*05",
    "pivot": [
     "prefecture",
     "paris_ppp_gesvres"
@@ -4654,6 +4672,32 @@
     "drddi"
    ]
   },
+  "R32325": {
+   "type": "lettreTypeNG",
+   "etapes": {
+    "n": 5
+   },
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
+  },
+  "R32326": {
+   "type": "lettreTypeNG",
+   "etapes": {
+    "n": 5
+   }
+  },
+  "R32327": {
+   "type": "lettreTypeNG",
+   "etapes": {
+    "n": 5
+   },
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
+  },
   "R32387": {
    "type": "selNG",
    "etapes": {
@@ -4880,6 +4924,7 @@
   },
   "R33420": {
    "type": "formulaireNG",
+   "cerfa": "13488*04",
    "etapes": {
     "n": 4
    },
@@ -4907,6 +4952,28 @@
      "3 mois"
     ]
    }
+  },
+  "R33424": {
+   "type": "formulaireNG",
+   "cerfa": "12411",
+   "pivot": [
+    "cour_appel"
+   ],
+   "etapes": {
+    "n": 3
+   },
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   },
+   "delai": {
+    "texte": "Le procureur de la République doit répondre dans un délai de 3 mois suivant la demande.",
+    "durees": [
+     "3 mois"
+    ]
+   },
+   "calendrier": "Pour une personne mise en cause : à tout moment suivant le jour où la procédure qui a entraîné l’inscription au Fnaeg a eu lieu. Pour une personne condamnée ou déclarée irresponsable pénalement : 3 ans quand le délai légal de conservation des empreintes est de 15 ans, 7 ans quand ce délai est de 25 ans, 10 ans quand ce délai est de 40 ans.",
+   "recours": "En l'absence de réponse ou si le procureur s'est opposé à l'effacement, il est possible de faire un recours auprès du président de la chambre de l'instruction. Cour d'appel cour_appel Ministère chargé de la justice Ce recours doit être fait par courrier RAR ou par déclaration au greffe, dans les 10 jours suivant l'expiration du délai de 3 mois."
   },
   "R33426": {
    "type": "Formulaire",
@@ -4956,12 +5023,12 @@
    "etapes": {
     "n": 5
    },
-   "calendrier": "Dans un délai de 1 mois à partir de la notification informant de l’augmentation de la consommation"
+   "calendrier": "Dans un délai de 1 mois à partir de la réception de l’information signalant une augmentation anormale de la consommation d’eau"
   },
   "R33741": {
    "type": "lettreTypeNG",
    "etapes": {
-    "n": 4
+    "n": 5
    },
    "cout": {
     "texte": "Service gratuit",
@@ -5233,14 +5300,21 @@
    ]
   },
   "R37013": {
-   "type": "Formulaire",
+   "type": "formulaireNG",
    "cerfa": "17582*01",
    "pivot": [
     "prefecture",
     "sous_pref",
     "commissariat_police",
     "gendarmerie"
-   ]
+   ],
+   "etapes": {
+    "n": 5
+   },
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
   },
   "R37101": {
    "type": "Formulaire",
@@ -7309,6 +7383,18 @@
     "classe": "gratuit"
    }
   },
+  "R48798": {
+   "type": "formulaireNG",
+   "cerfa": "15680*01",
+   "pivot": [
+    "cpam",
+    "msa"
+   ],
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
+  },
   "R49067": {
    "type": "simulateurNG",
    "etapes": {
@@ -7394,6 +7480,16 @@
     "sie"
    ]
   },
+  "R49377": {
+   "type": "lettreTypeNG",
+   "etapes": {
+    "n": 3
+   },
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
+  },
   "R49383": {
    "type": "Formulaire",
    "cerfa": "15795*03",
@@ -7412,6 +7508,16 @@
    "type": "simulateurNG",
    "etapes": {
     "n": 2
+   },
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
+  },
+  "R49441": {
+   "type": "lettreTypeNG",
+   "etapes": {
+    "n": 5
    },
    "cout": {
     "texte": "Service gratuit",
@@ -8487,7 +8593,7 @@
   "R54517": {
    "type": "lettreTypeNG",
    "etapes": {
-    "n": 6
+    "n": 3
    },
    "cout": {
     "texte": "Service gratuit",
@@ -8853,7 +8959,7 @@
     "texte": "Service gratuit",
     "classe": "gratuit"
    },
-   "calendrier": "Les inscriptions sout ouvertes entre le 1 er octobre et le 15 décembre 2026"
+   "calendrier": "Les inscriptions sout ouvertes entre le 1 er octobre 2026 et le 15 janvier 2027"
   },
   "R57479": {
    "type": "selNG",
@@ -9263,6 +9369,23 @@
     "classe": "gratuit"
    }
   },
+  "R59631": {
+   "type": "selNG",
+   "etapes": {
+    "n": 2
+   },
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
+  },
+  "R59746": {
+   "type": "outilRechercheNG",
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
+  },
   "R59925": {
    "type": "selNG",
    "etapes": {
@@ -9320,6 +9443,7 @@
   },
   "R60158": {
    "type": "formulaireNG",
+   "cerfa": "16155*02",
    "cout": {
     "texte": "Service gratuit",
     "classe": "gratuit"
@@ -9442,6 +9566,7 @@
   },
   "R60895": {
    "type": "formulaireNG",
+   "cerfa": "15869*02",
    "pivot": [
     "ONacVG"
    ],
@@ -9566,8 +9691,7 @@
    "cout": {
     "texte": "Service gratuit",
     "classe": "gratuit"
-   },
-   "calendrier": "La création d'un compte SIA est obligatoire avant le 6 janvier 2026 pour les licenciés de ball-trap ou de biathlon et les anciens licenciés de tir, ball-trap ou de biathlon. Si les informations enregistrées dans le ratelier numérique provisoire sont incomplètes ou inexactes, les déclarations ou rectifications doivent être faites dans un délai de 6 mois à partir de l'ouverture du compte SIA."
+   }
   },
   "R61758": {
    "type": "selNG",
@@ -10025,6 +10149,13 @@
    "cerfa": "16243*01",
    "pivot": [
     "ddets"
+   ]
+  },
+  "R64297": {
+   "type": "Formulaire",
+   "cerfa": "11677",
+   "pivot": [
+    "cci"
    ]
   },
   "R64405": {
@@ -11329,7 +11460,6 @@
   },
   "R73065": {
    "type": "formulaireNG",
-   "cerfa": "6840-SD",
    "pivot": [
     "centre_impots_fonciers"
    ],
@@ -11388,6 +11518,7 @@
   },
   "R73542": {
    "type": "formulaireNG",
+   "cerfa": "15689*04",
    "etapes": {
     "n": 4
    },
@@ -11880,6 +12011,16 @@
    },
    "calendrier": "Vous devez réussir l’examen civique avant de demander votre titre de séjour"
   },
+  "R75416": {
+   "type": "simulateurNG",
+   "etapes": {
+    "n": 3
+   },
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
+  },
   "R75479": {
    "type": "outilRechercheNG",
    "cout": {
@@ -12311,28 +12452,6 @@
     "classe": "gratuit"
    }
   },
-  "R77088": {
-   "type": "formulaireNG",
-   "cerfa": "12411",
-   "pivot": [
-    "cour_appel"
-   ],
-   "etapes": {
-    "n": 3
-   },
-   "cout": {
-    "texte": "Service gratuit",
-    "classe": "gratuit"
-   },
-   "delai": {
-    "texte": "Le procureur de la République doit répondre dans un délai de 3 mois suivant la demande.",
-    "durees": [
-     "3 mois"
-    ]
-   },
-   "calendrier": "Pour une personne mise en cause : à tout moment suivant le jour où la procédure qui a entraîné l’inscription au Fnaeg a eu lieu. Pour une personne condamnée ou déclarée irresponsable pénalement : 3 ans quand le délai légal de conservation des empreintes est de 15 ans, 7 ans quand ce délai est de 25 ans, 10 ans quand ce délai est de 40 ans.",
-   "recours": "En l'absence de réponse ou si le procureur s'est opposé à l'effacement, il est possible de faire un recours auprès du président de la chambre de l'instruction. Cour d'appel cour_appel Ministère chargé de la justice Ce recours doit être fait par courrier RAR ou par déclaration au greffe, dans les 10 jours suivant l'expiration du délai de 3 mois."
-  },
   "R77091": {
    "type": "selNG",
    "etapes": {
@@ -12365,6 +12484,16 @@
   },
   "R77309": {
    "type": "outilRechercheNG",
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
+  },
+  "R77314": {
+   "type": "selNG",
+   "etapes": {
+    "n": 8
+   },
    "cout": {
     "texte": "Service gratuit",
     "classe": "gratuit"
@@ -12423,12 +12552,6 @@
    "cout": {
     "texte": "Service gratuit",
     "classe": "gratuit"
-   }
-  },
-  "R77469": {
-   "type": "simulateurNG",
-   "etapes": {
-    "n": 2
    }
   },
   "R77509": {
@@ -12498,6 +12621,7 @@
   },
   "R77837": {
    "type": "formulaireNG",
+   "cerfa": "16309*01",
    "pivot": [
     "mairie"
    ],
@@ -12658,6 +12782,16 @@
   },
   "R79545": {
    "type": "outilRechercheNG",
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
+  },
+  "R79588": {
+   "type": "simulateurNG",
+   "etapes": {
+    "n": 4
+   },
    "cout": {
     "texte": "Service gratuit",
     "classe": "gratuit"

@@ -32,6 +32,22 @@
    "juste_ou_proche": 188,
    "total": 205,
    "a_revoir": 0
+  },
+  {
+   "date": "2026-12-24",
+   "liste": "questions_reference_annuaire.json",
+   "juste": 24,
+   "juste_ou_proche": 34,
+   "total": 41,
+   "a_revoir": 4
+  },
+  {
+   "date": "2026-12-24",
+   "liste": "questions_reference.json",
+   "juste": 182,
+   "juste_ou_proche": 191,
+   "total": 208,
+   "a_revoir": 1
   }
  ]
 }

@@ -324,7 +324,15 @@
    "theme": "emploi",
    "q": "attestation employeur france travail",
    "ok": [
-    "SP-F2867"
+    "SP-F2867",
+    "SP-R14578"
+   ],
+   "ok_ajouts": [
+    {
+     "id": "SP-R14578",
+     "date": "2026-12-24",
+     "raison": "fiche renommée par la DILA (« France Travail : services en ligne pour les employeurs (attestations employeur, etc.) ») ; ajoutée aux réponses acceptées sur décision de l'éditeur, SP-F2867 gardée"
+    }
    ],
    "origine": "Observatoire",
    "famille": "noyau"

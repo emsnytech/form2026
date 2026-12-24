@@ -93,6 +93,10 @@ affines=collections.defaultdict(list); techniques=[]; declares_divergents=[]
 _pc=os.path.join(FORM,'donnees','assistant','portees_corrigees.json')
 CORRECTIONS={c['id']:c for c in (json.load(open(_pc,encoding='utf8'))['corrections'] if os.path.exists(_pc) else [])}
 corr_appliquees=[]
+# Démarches écartées par l'éditeur (donnees/assistant/exclusions_editeur.json) : liste éditoriale, jamais de règle automatique
+# (identifiant, motif, date ; exclusions_editeur.py refuse toute autre forme). Seules les démarches listées sont écartées.
+import exclusions_editeur as _XE
+EXCLUSIONS=_XE.charger(); excl_appliquees=[]
 for num,a in desc.items():
     s=slim.get(num)
     if not s: skipped['sans_titre']+=1; continue
@@ -100,6 +104,7 @@ for num,a in desc.items():
     fr=D.get(num,{})
     cat=fr.get('categorie') or secours(fr,num,'categorie') or ('particulier' if a[3] else 'personne_morale')
     if cat=='agent_public': skipped['agent_public']+=1; continue
+    if 'DN-%d'%num in EXCLUSIONS: skipped['exclusion_editeur']+=1; excl_appliquees.append('DN-%d'%num); continue
     vt=est_demarche_test(titre,org,nd,state,num)
     if vt['test']: skipped['test']+=1; recettes[vt['motif']].append({'id':'DN-%d'%num,'dossiers':nd or 0,'titre':titre}); continue
     if vt['verdict'] in ('revue','douteux'): recettes_gardees.append({'id':'DN-%d'%num,'marqueur':vt['motif'],'verdict':vt['verdict'],'dossiers':nd or 0,'titre':titre})
@@ -157,6 +162,9 @@ print('portée des démarches en ligne :',dict(portee),'; départements déduits
 print('portées corrigées par l\'éditeur :',len(corr_appliquees),corr_appliquees)
 _absentes=sorted(set(CORRECTIONS)-set(corr_appliquees))
 if _absentes: print('ATTENTION portées corrigées sans démarche dans l\'export :',_absentes)
+print('Écartées par l\'éditeur (exclusions_editeur.json) :',', '.join(f"{i} ({EXCLUSIONS[i]['motif']}, {EXCLUSIONS[i]['date']})" for i in excl_appliquees) or 'aucune')
+_x_absentes=sorted(set(EXCLUSIONS)-set(excl_appliquees))
+if _x_absentes: print('ATTENTION exclusions de l\'éditeur sans démarche dans l\'export :',_x_absentes)
 print('portée nationale affinée :',{k:len(v) for k,v in affines.items()},'; titres techniques :',len(techniques),'; département déclaré différent de celui du titre (« en / dans ») :',len(declares_divergents))
 if A.rapport:
     json.dump({'declares_divergents':declares_divergents,'recettes':recettes,'recettes_gardees':recettes_gardees,'affines':affines,'techniques':techniques,'portee':dict(portee),'formes':dict(formes),'exemples':random.Random(20261120).sample(deduits,min(15,len(deduits))),'ecarts':ecarts,'deduits':deduits},

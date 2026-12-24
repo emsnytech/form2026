@@ -152,8 +152,16 @@ def tb4():
             b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1280, "height": 900}); err = []
             pg.on("pageerror", lambda e: err.append(str(e)))
             v = lire(pg)
-            ok1 = "8 décembre 2026" in v["dates"] and "1er décembre 2026" in v["dates"] and "7 jours" in v["dates"]
-            verifie("TB4 zone 1 : la phrase d'introduction nomme les deux dates comparées (8 décembre 2026, 1er décembre 2026, 7 jours)", ok1, v["dates"])
+            # Dates attendues lues dans le journal (dernier relevé et son précédent), au lieu de dates écrites en dur (décision de
+            # l'éditeur du 24 décembre 2026) ; mise en forme recalculée ici, sans le code de la page.
+            MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+            fr = lambda d: f"{'1er' if int(d[8:10]) == 1 else int(d[8:10])} {MOIS[int(d[5:7]) - 1]} {d[:4]}"
+            der = J["releves"][-1]; d1, d0, nj = fr(der["date"]), fr(der["precedent"]), der["jours"]
+            a_dates = lambda txt, x, y, n: x in txt and y in txt and f"{n} jour" in txt
+            ok1 = a_dates(v["dates"], d1, d0, nj)
+            verifie(f"TB4 zone 1 : la phrase d'introduction nomme les deux dates comparées, lues dans le journal ({d1}, {d0}, {nj} jours)", ok1, v["dates"])
+            verifie("TB4 zone 1, cas faux : une phrase sans la date du dernier relevé, ou avec un autre intervalle, est refusée",
+                    not a_dates(v["dates"].replace(d1, "XX"), d1, d0, nj) and not a_dates(v["dates"].replace(f"{nj} jour", f"{nj + 1} jour"), d1, d0, nj), v["dates"])
             ok2 = ("par semaine" in v["rythme"] and "17 jours" in v["rythme"] and "2 jours" in v["rythme"] and "188,0" in v["rythme"]
                    and "ne sont pas régulières" in v["methode"] and "ramené à la semaine" in v["methode"] and "17 jours entre les deux premiers" in v["methode"])
             verifie("TB4 zone 2 : rythme ramené à la semaine, intervalle réel de chaque relevé, règle de méthode écrite (17 jours, puis 2)", ok2, v["methode"][:200])

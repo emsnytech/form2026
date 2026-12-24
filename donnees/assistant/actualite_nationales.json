@@ -1,11 +1,11 @@
 {
  "objet": "Propositions d'actualité pour la colonne « Démarches nationales », régénérées à chaque mise à jour par scripts/assistant/actualite.py. Ne changent pas l'affichage : l'éditeur recopie la proposition qu'il valide dans plus_demandees.json (editeur.ajout, avec position, jusqua et raison). Note : personnes touchées, urgence, échéance et obligation, de 0 à 2 chacun, plus 1 si une actualité de service-public.gouv.fr des 15 derniers jours cite la fiche. Poids provisoires, en tête du script.",
- "date": "2026-12-08",
+ "date": "2026-12-24",
  "signaux": {
   "export_precedent": "empreintes_dila.json",
-  "nouvelles": 2,
-  "modifiees": 34,
-  "actualites_citees": 19,
+  "nouvelles": 7,
+  "modifiees": 111,
+  "actualites_citees": 17,
   "echeances_actives": 2,
   "echeances_sans_date": [
    "declaration-revenus-2027",
@@ -16,32 +16,11 @@
  "propositions": [
   {
    "ids": [
-    "SP-R3120",
-    "SP-R1280",
-    "SP-R2771"
+    "SP-R60692",
+    "SP-R79940"
    ],
-   "fiche": "SP-F31130",
-   "titre": "Qui doit payer la contribution exceptionnelle sur les hauts revenus ?",
-   "note": 4,
-   "detail": {
-    "personnes": 2,
-    "urgence": 1,
-    "echeance": 0,
-    "obligation": 0,
-    "actualite": 1
-   },
-   "raison": "citée dans l'actualité du 27 novembre 2026 (« Impôts : consultez les échéances de fin d’année »)",
-   "date_sortie_proposee": "2026-12-27",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R10665",
-    "SP-R11193",
-    "SP-R31528"
-   ],
-   "fiche": "SP-F1637",
-   "titre": "Actualisation mensuelle France Travail (anciennement Pôle emploi)",
+   "fiche": "SP-F36151",
+   "titre": "Qu'est-ce que Mon espace santé (dossier médical partagé) ?",
    "note": 3,
    "detail": {
     "personnes": 2,
@@ -50,16 +29,16 @@
     "obligation": 0,
     "actualite": 1
    },
-   "raison": "fiche modifiée le 1er décembre 2026 (mène à un service en ligne) ; citée dans l'actualité du 7 décembre 2026 (« Bénéficiaires du RSA : les règles concernant l’inscription à France Travail évoluent »)",
-   "date_sortie_proposee": "2027-01-06",
+   "raison": "fiche modifiée le 11 décembre 2026 (mène à un service en ligne) ; citée dans l'actualité du 16 décembre 2026 (« Dossier médical partagé : quelles nouveautés depuis le 11 décembre 2026 ? »)",
+   "date_sortie_proposee": "2027-01-15",
    "dans_l_index": true
   },
   {
    "ids": [
-    "SP-R74067"
+    "SP-R62156"
    ],
-   "fiche": "SP-F33667",
-   "titre": "Chèque énergie",
+   "fiche": "SP-F36407",
+   "titre": "Intermédiation financière des pensions alimentaires (IFPA)",
    "note": 3,
    "detail": {
     "personnes": 2,
@@ -68,16 +47,16 @@
     "obligation": 0,
     "actualite": 1
    },
-   "raison": "citée dans l'actualité du 7 décembre 2026 (« Comment bénéficier du chèque énergie en 2027 ? »)",
-   "date_sortie_proposee": "2027-01-06",
+   "raison": "fiche modifiée le 8 décembre 2026 (mène à un service en ligne) ; citée dans l'actualité du 16 décembre 2026 (« Pensions alimentaires : la réglementation sur le remboursement des impayés évolue »)",
+   "date_sortie_proposee": "2027-01-15",
    "dans_l_index": true
   },
   {
    "ids": [
-    "SP-R10665"
+    "SP-R62156"
    ],
-   "fiche": "SP-F13240",
-   "titre": "Chômage : quelles sont les catégories de classification des demandeurs d'emploi ?",
+   "fiche": "SP-F1249",
+   "titre": "Que faire si la pension alimentaire n'est pas payée ?",
    "note": 3,
    "detail": {
     "personnes": 2,
@@ -86,17 +65,18 @@
     "obligation": 0,
     "actualite": 1
    },
-   "raison": "citée dans l'actualité du 3 décembre 2026 (« Chômage : du nouveau pour les bénéficiaires d’un congé de paternité ou d’adoption »)",
-   "date_sortie_proposee": "2027-01-02",
+   "raison": "citée dans l'actualité du 16 décembre 2026 (« Pensions alimentaires : la réglementation sur le remboursement des impayés évolue »)",
+   "date_sortie_proposee": "2027-01-15",
    "dans_l_index": true
   },
   {
    "ids": [
-    "SP-R64882",
-    "SP-R79875"
+    "SP-R58939",
+    "SP-R51788",
+    "SP-R63206"
    ],
-   "fiche": "SP-F1314",
-   "titre": "En quoi consiste l'encadrement des loyers à respecter en zone tendue ?",
+   "fiche": "SP-F1604",
+   "titre": "Vote par procuration",
    "note": 3,
    "detail": {
     "personnes": 2,
@@ -105,16 +85,17 @@
     "obligation": 0,
     "actualite": 1
    },
-   "raison": "citée dans l'actualité du 30 novembre 2026 (« Encadrement du niveau des loyers : le dispositif est prolongé pour 2 ans »)",
-   "date_sortie_proposee": "2026-12-30",
+   "raison": "fiche modifiée le 10 décembre 2026 (mène à un service en ligne) ; citée dans l'actualité du 11 décembre 2026 (« Une date limite est instaurée pour le dépôt des demandes de procuration »)",
+   "date_sortie_proposee": "2027-01-10",
    "dans_l_index": true
   },
   {
    "ids": [
-    "SP-R3120"
+    "SP-R66317",
+    "SP-R48961"
    ],
-   "fiche": "SP-F42",
-   "titre": "Taxe d'habitation sur les résidences secondaires (THRS)",
+   "fiche": "SP-F10009",
+   "titre": "Allocation personnalisée d'autonomie (Apa)",
    "note": 3,
    "detail": {
     "personnes": 2,
@@ -123,84 +104,99 @@
     "obligation": 0,
     "actualite": 1
    },
-   "raison": "citée dans l'actualité du 27 novembre 2026 (« Impôts : consultez les échéances de fin d’année »)",
-   "date_sortie_proposee": "2026-12-27",
+   "raison": "citée dans l'actualité du 9 décembre 2026 (« Apa à domicile : la participation financière des bénéficiaires recalculée à partir du 1er janvier 2027 »)",
+   "date_sortie_proposee": "2027-01-08",
    "dans_l_index": true
   },
   {
    "ids": [
-    "SP-R3120"
-   ],
-   "fiche": "SP-F17293",
-   "titre": "Taxe annuelle sur les logements vacants (TLV) et taxe d'habitation sur les logements vacants (THLV)",
-   "note": 3,
-   "detail": {
-    "personnes": 2,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 0,
-    "actualite": 1
-   },
-   "raison": "citée dans l'actualité du 27 novembre 2026 (« Impôts : consultez les échéances de fin d’année »)",
-   "date_sortie_proposee": "2026-12-27",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R1292",
-    "SP-R73976",
-    "SP-R1274"
-   ],
-   "fiche": "SP-F12006",
-   "titre": "Aide personnalisée au logement (APL)",
-   "note": 3,
-   "detail": {
-    "personnes": 2,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 0,
-    "actualite": 1
-   },
-   "raison": "citée dans l'actualité du 27 novembre 2026 (« Caf : le calendrier 2027 des versements de prestations est paru »)",
-   "date_sortie_proposee": "2026-12-27",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R3120",
-    "SP-R18364",
-    "SP-R2358"
-   ],
-   "fiche": "SP-F35936",
-   "titre": "Comment les réductions et crédits d'impôt sont-ils versés ?",
-   "note": 3,
-   "detail": {
-    "personnes": 2,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 0,
-    "actualite": 1
-   },
-   "raison": "citée dans l'actualité du 25 novembre 2026 (« Réductions et crédits d'impôt : vous avez jusqu’au 10 décembre pour modifier votre avance »)",
-   "date_sortie_proposee": "2026-12-25",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R71995"
+    "SP-R61698"
    ],
    "fiche": null,
-   "titre": "Faire une demande en ligne d'apostille ou de légalisation",
+   "titre": "Espace détenteurs du système d'information sur les armes (SIA)",
    "note": 3,
    "detail": {
     "personnes": 2,
     "urgence": 0,
     "echeance": 0,
+    "obligation": 1,
+    "actualite": 0
+   },
+   "raison": "fiche modifiée le 18 décembre 2026",
+   "date_sortie_proposee": "2027-01-17",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
+    "SP-R43961"
+   ],
+   "fiche": "SP-F15396",
+   "titre": "Retraite complémentaire dans le privé : Agirc-Arrco",
+   "note": 2,
+   "detail": {
+    "personnes": 1,
+    "urgence": 0,
+    "echeance": 0,
     "obligation": 0,
     "actualite": 1
    },
-   "raison": "citée dans l'actualité du 24 novembre 2026 (« Légalisation ou apostille d’un document établi à l’étranger : un nouveau simulateur vous renseigne »)",
-   "date_sortie_proposee": "2026-12-24",
+   "raison": "citée dans l'actualité du 11 décembre 2026 (« Pensions de retraite : le calendrier des paiements en 2027 »)",
+   "date_sortie_proposee": "2027-01-10",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
+    "SP-R65763"
+   ],
+   "fiche": "SP-F14724",
+   "titre": "Comment régler un litige avec un avocat ?",
+   "note": 2,
+   "detail": {
+    "personnes": 2,
+    "urgence": 0,
+    "echeance": 0,
+    "obligation": 0,
+    "actualite": 0
+   },
+   "raison": "fiche modifiée le 23 décembre 2026 (mène à un service en ligne)",
+   "date_sortie_proposee": "2027-01-22",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
+    "SP-R19620",
+    "SP-R58806"
+   ],
+   "fiche": "SP-F1514",
+   "titre": "Vandalisme",
+   "note": 2,
+   "detail": {
+    "personnes": 2,
+    "urgence": 0,
+    "echeance": 0,
+    "obligation": 0,
+    "actualite": 0
+   },
+   "raison": "fiche modifiée le 23 décembre 2026 (mène à un service en ligne)",
+   "date_sortie_proposee": "2027-01-22",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
+    "SP-R58806"
+   ],
+   "fiche": "SP-F1454",
+   "titre": "Procès pénal : qu'est-ce qu'une partie civile ?",
+   "note": 2,
+   "detail": {
+    "personnes": 2,
+    "urgence": 0,
+    "echeance": 0,
+    "obligation": 0,
+    "actualite": 0
+   },
+   "raison": "fiche modifiée le 23 décembre 2026 (mène à un service en ligne)",
+   "date_sortie_proposee": "2027-01-22",
    "dans_l_index": true
   }
  ]

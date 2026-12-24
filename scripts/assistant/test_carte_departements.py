@@ -7,7 +7,7 @@ sur la page du dépôt servie en local. Les attentes sont lues dans services_dn.
 
 Vérifie :
   K1 Loiret (#parcourir-45) : un groupe par service (nombre de services et de démarches de services_dn.json), la préfecture du
-     Loiret et ses 42 démarches, pastille « Service régional », intitulé d'origine sous chaque démarche ;
+     Loiret et ses démarches (nombre lu dans services_dn.json, garde-fou de 25 % autour de 42), pastille « Service régional », intitulé d'origine sous chaque démarche ;
   K2 carte du Loiret : un marqueur par lieu (lieux à moins de 80 m réunis), chacun focalisable (Tab) avec un nom ; Entrée sur un
      marqueur affiche ses services dans le panneau ; « Voir les contacts publiés » les lit dans contacts_dn ; légende en formes
      et libellés ;
@@ -56,6 +56,12 @@ import tuiles_simulees as TS  # noqa: E402  (fond de carte servi sans réseau)
 
 RACINE = Path(__file__).resolve().parents[2]
 D = RACINE / "donnees" / "assistant"
+# K19 : nombre de France services attendu, lu directement dans france_services.json (sans ou_aller.js ni lieux_departements.py),
+# au lieu d'un nombre écrit en dur (décision de l'éditeur du 24 décembre 2026). Garde-fou : plus de 5 % d'écart au repère
+# daté (3 081 le 8 décembre 2026) échoue, avec son cas faux.
+NFS_REPERE, NFS_REPERE_DATE = 3081, "2026-12-08"
+NFS_ATTENDU = len(json.loads((D / "france_services.json").read_text(encoding="utf-8"))["structures"])
+dans5 = lambda v, ref: abs(v - ref) <= 0.05 * ref
 echecs = 0
 
 
@@ -149,8 +155,14 @@ def main():
             pastilles: [...document.querySelectorAll('#p-groupes > .p-groupe .p-pastille')].map((x) => x.textContent),
             org: [...document.querySelectorAll('#p-groupes li')].every((li) => li.querySelector('.p-org')), total: document.getElementById('p-total').innerText }; }""")
         a = A["45"]; noms = dict(r["noms"])
-        verifie(f"K1 Loiret : {a['services']} services regroupés (services_dn.json, hors adresse non localisée), préfecture du Loiret et ses 42 démarches, pastille « Service régional », intitulé d'origine sous chaque démarche",
-                r["n"] == a["services"] and noms.get("Préfecture - Loiret") == a["noms"].get("Préfecture - Loiret") == 42 and "Service régional" in r["pastilles"] and r["org"],
+        # Démarches de la préfecture du Loiret : attente lue dans services_dn.json (A, calcul de ce test), au lieu de 42 écrit
+        # en dur (décision de l'éditeur du 24 décembre 2026) ; garde-fou de 25 % autour du repère 42 du 8 décembre 2026.
+        pref45 = a["noms"].get("Préfecture - Loiret")
+        dans25 = lambda v, ref: v is not None and abs(v - ref) <= 0.25 * ref
+        verifie(f"K1 attente lue dans services_dn.json : préfecture du Loiret, {pref45} démarches, à 25 % au plus du repère 42 (2026-12-08) ; "
+                "cas faux : 53 (+26 %) et 31 (−26 %) échouent, 52 passe", dans25(pref45, 42) and not dans25(53, 42) and not dans25(31, 42) and dans25(52, 42), str(pref45))
+        verifie(f"K1 Loiret : {a['services']} services regroupés (services_dn.json, hors adresse non localisée), préfecture du Loiret et ses {pref45} démarches, pastille « Service régional », intitulé d'origine sous chaque démarche",
+                r["n"] == a["services"] and noms.get("Préfecture - Loiret") == pref45 and pref45 is not None and "Service régional" in r["pastilles"] and r["org"],
                 json.dumps(r, ensure_ascii=False))
         capture(pg, "loiret_liste.png")
         # K2 carte du Loiret
@@ -386,6 +398,8 @@ def main():
             capture(pg, f"ou_aller_{h[17:22]}.png", "#carte-lieux")
             pg.close()
         # K19 « Où aller » : fichiers par département, repli seulement au-delà de R
+        verifie(f"K19 attente lue dans les données : {NFS_ATTENDU} France services, à 5 % au plus du repère {NFS_REPERE} ({NFS_REPERE_DATE}) ; "
+                "cas faux : 6 % d'écart échoue", dans5(NFS_ATTENDU, NFS_REPERE) and not dans5(round(NFS_REPERE * 1.06), NFS_REPERE), str(NFS_ATTENDU))
         for nom, h, repli in (("Paris", "#d=SP-F2882&c=75056&cp=75015", False), ("Nord (Lille)", "#d=SP-F2882&c=59350&cp=59000", False),
                               ("La Réunion (Saint-Denis)", "#d=SP-F2882&c=97411&cp=97400", False), ("Lozère (Mende)", "#d=SP-F2882&c=48095&cp=48000", False),
                               ("Uvea (Wallis-et-Futuna)", "#d=SP-F2882&c=98613", True)):
@@ -401,7 +415,7 @@ def main():
             complets = [x for x in lieux if x in ("france_services.json", "mediation_numerique.json")]
             par_dep = [x for x in lieux if "/" in x]
             nfs = pg.evaluate("() => window.NFS")
-            ok = ("voisins_departements.json" in lieux and len(lieux) == len(set(lieux)) and nfs == 3081
+            ok = ("voisins_departements.json" in lieux and len(lieux) == len(set(lieux)) and nfs == NFS_ATTENDU
                   and (sorted(complets) == ["france_services.json", "mediation_numerique.json"] if repli else not complets and "france_services/_sans_dep.json" in par_dep and "mediation_numerique/_sans_dep.json" in par_dep))
             verifie(f"K19 « Où aller », {nom} : {len(par_dep)} fichier(s) par département, {'repli : fichiers complets lus' if repli else 'aucun fichier complet'}, chaque fichier une fois, NFS {nfs}",
                     ok, json.dumps(lieux, ensure_ascii=False))
