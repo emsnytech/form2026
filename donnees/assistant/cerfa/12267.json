@@ -97,6 +97,16 @@
   "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
  },
  "statut_analyse": "analysée",
+ "classement": {
+  "decision": {
+   "statut": "mention",
+   "categorie": "formulaire_aide",
+   "mention": "À remplir en ligne puis à imprimer et envoyer : cela ne supprime ni l'impression ni l'envoi."
+  },
+  "rang_statuts": 48,
+  "date_examen": "2026-12-08",
+  "source": "décision de l'éditeur ; classement_cerfa_statuts.json (bloc statuts) en est l'export"
+ },
  "analyse": {
   "rang_bloc": 41,
   "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",

@@ -58,7 +58,7 @@ Le même jour, les adresses électroniques ont été retirées des fichiers publ
 
 ## Sources de `explorer.html`
 
-Un fichier par CERFA : `donnees/assistant/cerfa/<code>.json` (consigne C2, 23 décembre 2026 ; voir `donnees/assistant/cerfa/LISEZMOI.md`). Les 68 analyses du bloc `data-cerfa` y sont migrées ; `scripts/assistant/cerfa_fichiers.py --check` vérifie en CI que le bloc réengendré depuis les fichiers est identique à l'octet à celui de la page. La page n'est pas encore produite depuis ces fichiers : c'est l'étape suivante, où `classement_cerfa.py` ne fera plus que lire.
+Un fichier par CERFA : `donnees/assistant/cerfa/<code>.json` (consigne C2, 23 décembre 2026 ; voir `donnees/assistant/cerfa/LISEZMOI.md`). Les 68 analyses du bloc `data-cerfa` y sont migrées ; `scripts/assistant/cerfa_fichiers.py --check` vérifie en CI que le bloc réengendré depuis les fichiers est identique à l'octet à celui de la page. Depuis le 23 décembre 2026, `scripts/classement_cerfa.py` produit le bloc depuis ces fichiers : il lit les décisions de classement (rubrique `classement` de chaque fichier), calcule volumes et gains, et réécrit la page, les lignes des fichiers analysés, `classement_cerfa_detail.csv` et l'export `classement_cerfa_statuts.json` (bloc `statuts`).
 
 `explorer.html` est maintenu directement : ne pas le régénérer depuis un ancien gabarit. Les données du classement CERFA viennent de `donnees/gains/` et de `scripts/classement_cerfa.py`. À chaque modification, `classement_cerfa.py --check` échoue si la page s'en écarte ou si un texte de méthode a disparu.
 

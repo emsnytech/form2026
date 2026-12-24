@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Applique au classement CERFA d'explorer.html les statuts de
-donnees/gains/classement_cerfa_statuts.json et écrit le détail du calcul.
+"""Classement CERFA d'explorer.html, produit depuis les fichiers par code (donnees/assistant/cerfa/<code>.json).
 
-Le fichier de statuts porte les décisions, telechargements_dila.csv les volumes.
-Le script est rejouable : relancé, il ne change plus rien. Il s'arrête si un
-motif de retrait ou de maintien ne correspond plus aux données.
+Depuis le 23 décembre 2026 (consigne C2, décision 4), les fichiers par code sont la source : chacun porte son analyse
+(« analyse.ligne », la ligne du bloc data-cerfa) et, s'il a été examiné, sa décision de classement (« classement.decision »).
+Le script LIT les décisions, il ne les décide pas ; il calcule la volumétrie (telechargements_dila.csv), les gains
+(gain par téléchargement × téléchargements) et les totaux, puis écrit : le bloc data-cerfa et le résumé d'explorer.html,
+la ligne de chaque fichier analysé, le détail du calcul (classement_cerfa_detail.csv) et l'export des décisions
+(bloc « statuts » de donnees/gains/classement_cerfa_statuts.json, qui garde aussi le calibrage et le volume d'avant).
+Le script est rejouable : relancé, il ne change plus rien.
 
     python3 scripts/classement_cerfa.py
-    python3 scripts/classement_cerfa.py --check   # n'écrit rien, sort en erreur (1) si la page s'écarte des sources
-    python3 scripts/classement_cerfa.py --check --statuts <fichier>   # contrôle un autre fichier de statuts (cas faux)
+    python3 scripts/classement_cerfa.py --check   # n'écrit rien, sort en erreur (1) si la page, les fichiers ou l'export s'écartent
+    python3 scripts/classement_cerfa.py --check --statuts <fichier>   # contrôle d'autres décisions (cas faux), sans rien écrire
 
 Contrôle CE1 : un formulaire retiré parce qu'il est déjà en ligne (catégorie « en_ligne ») doit porter un motif et
 le lien de son équivalent (champ « equivalent » : id, titre, url en https). Sinon le script s'arrête en ÉCHEC.
@@ -18,6 +21,9 @@ import json
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "assistant"))
+import cerfa_fichiers as CF  # noqa: E402
 
 RACINE = Path(__file__).resolve().parent.parent
 PAGE = RACINE / "explorer.html"
@@ -87,9 +93,14 @@ def controle_en_ligne(statuts):
 def main():
     page = PAGE.read_text(encoding="utf-8")
     bloc = BLOC.search(page)
-    cerfa = json.loads(bloc.group(2))
-    fichier = Path(sys.argv[sys.argv.index("--statuts") + 1]) if "--statuts" in sys.argv else STATUTS
-    config = json.loads(fichier.read_text(encoding="utf-8"))
+    fichiers, _ = CF.charger()
+    analyses = sorted((f["analyse"]["rang_bloc"], c) for c, f in fichiers.items() if "analyse" in f)
+    cerfa = [fichiers[c]["analyse"]["ligne"] for _, c in analyses]
+    texte_config = STATUTS.read_text(encoding="utf-8")
+    config = json.loads(texte_config)
+    config["statuts"] = CF.statuts_depuis_fichiers(fichiers)
+    if "--statuts" in sys.argv:   # autres décisions, pour un cas faux : contrôle seulement
+        config["statuts"] = json.loads(Path(sys.argv[sys.argv.index("--statuts") + 1]).read_text(encoding="utf-8"))["statuts"]
     statuts = config["statuts"]
     ecarts_ce1 = controle_en_ligne(statuts)
     for e in ecarts_ce1:
@@ -144,7 +155,7 @@ def main():
               "concordance": [bonnes, paires], "rapport_min": calibrage[0]["rapport"], "rapport_max": calibrage[-1]["rapport"],
               "apres": {t: somme(gardes, f"total_{t}") for t in ("bas", "central", "haut")}, "formulaires": len(gardes)}
 
-    controle = "--check" in sys.argv or "--statuts" in sys.argv   # un autre fichier de statuts ne réécrit jamais la page
+    controle = "--check" in sys.argv or "--statuts" in sys.argv   # d'autres décisions ne réécrivent jamais rien
     if not controle:
         with SORTIE.open("w", encoding="utf-8", newline="") as f:
             w = csv.writer(f)
@@ -165,15 +176,28 @@ def main():
     r = json.dumps(resume, ensure_ascii=False, separators=(",", ":"))
     m = RESUME.search(page)
     page = page[:m.start(2)] + r + page[m.end(2):]
+    export = json.dumps(config, ensure_ascii=False, indent=2) + "\n"
+    a_ecrire = {}
+    for _, c in analyses:
+        t = json.dumps(fichiers[c], ensure_ascii=False, indent=1) + "\n"
+        if t != (CF.DOSSIER / f"{c}.json").read_text(encoding="utf-8"):
+            a_ecrire[c] = fichiers[c]
     if controle:
         ecarts = [f"texte absent : {t}" for t in PRESENTS if t not in page] + [f"texte périmé : {t}" for t in ABSENTS if t in page]
         if page != PAGE.read_text(encoding="utf-8"):
             ecarts.append("les données de la page diffèrent de celles recalculées depuis les sources")
+        if a_ecrire:
+            ecarts.append(f"fichiers par code à recalculer : {sorted(a_ecrire)[:5]}")
+        if "--statuts" not in sys.argv and export != texte_config:
+            ecarts.append("l'export classement_cerfa_statuts.json diffère des décisions des fichiers par code")
         for e in ecarts:
             print("ÉCART", e)
         print(f"Classement CERFA : {len(ecarts)} écart(s), total central {resume['apres']['central']:,} €.")
         sys.exit(1 if ecarts else 0)
     PAGE.write_text(page, encoding="utf-8")
+    for c, f in a_ecrire.items():
+        CF.ecrire(c, f)
+    STATUTS.write_text(export, encoding="utf-8")
     print(json.dumps({k: v for k, v in resume.items() if k != "calibrage"}, ensure_ascii=False))
     for l in calibrage:
         print(l)

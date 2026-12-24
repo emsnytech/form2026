@@ -86,6 +86,18 @@
   "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
  },
  "statut_analyse": "analysée",
+ "classement": {
+  "decision": {
+   "statut": "retire",
+   "categorie": "B",
+   "parent_cerfa": "14681*03",
+   "parent_au_classement": true,
+   "motif": "Certificat médical exigé par le dossier du permis plaisance (Cerfa 14681), lui-même au classement : le même flux serait compté deux fois."
+  },
+  "rang_statuts": 3,
+  "date_examen": "2026-12-08",
+  "source": "décision de l'éditeur ; classement_cerfa_statuts.json (bloc statuts) en est l'export"
+ },
  "analyse": {
   "rang_bloc": 14,
   "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",

@@ -96,6 +96,16 @@
   "cite_par_aucune_fiche_definition": "aucune fiche F de l'export DILA ne cite une ressource R portant ce numéro"
  },
  "statut_analyse": "analysée",
+ "classement": {
+  "decision": {
+   "statut": "mention",
+   "categorie": "C",
+   "mention": "Contrat de droit privé, conservé : déposé auprès d'un opérateur de compétences. Volume additionnant les versions 10 et 11 du Cerfa, antérieures à la version analysée (14, en vigueur depuis juillet 2025) : leur usage courant n'est pas établi. Avec la seule version 11, le gain serait de 5,95 M€."
+  },
+  "rang_statuts": 12,
+  "date_examen": "2026-12-08",
+  "source": "décision de l'éditeur ; classement_cerfa_statuts.json (bloc statuts) en est l'export"
+ },
  "analyse": {
   "rang_bloc": 4,
   "source": "bloc data-cerfa d'explorer.html, migré le 23 décembre 2026",
