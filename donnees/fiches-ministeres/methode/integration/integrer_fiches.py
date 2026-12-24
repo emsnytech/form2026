@@ -163,7 +163,7 @@ PIED = """<h2>Règle du dépôt</h2><p>Ce qui produit une page publiée vit dans
 <p><b>Une exception.</b> Le script de comparaison à une extraction interne (n° 21) reste hors du dépôt public, parce qu'il lit une source interne que le lecteur ne peut pas consulter. Aucun chiffre publié n'en dépend : il a seulement servi à décider des réserves de méthode.</p>
 <p><a href="../LISEZMOI_fiches-ministeres.md">LISEZMOI</a> · <a href="../../index.html">Données dérivées</a></p>"""
 liste = [r for _, r in fichiers_publies(METHODE) if r != "index.html"]
-ecrire(METHODE / "index.html", '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><title>FORM 2026 — Fiches ministères, méthode</title></head><body><h1>Scripts et configurations des fiches ministères</h1><ul>'
+ecrire(METHODE / "index.html", '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><title>FORM 2026 — Fiches ministères, méthode</title><link rel="stylesheet" href="../../../commun.css"><style>body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--police);max-width:800px;margin:0 auto;padding:2rem 16px;overflow-wrap:anywhere}a{color:var(--accent)}</style></head><body><h1>Scripts et configurations des fiches ministères</h1><ul>'
        + "".join(f'<li><a href="{r}">{r}</a></li>' for r in liste) + "</ul>\n" + PIED + "\n</body></html>\n")
 
 p = REPO / "donnees/index.html"

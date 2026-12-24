@@ -50,7 +50,15 @@ STRICTES = ["dematia/index.html", "trouver-sa-demarche.html", "trouver-sa-demarc
             "donnees/fiches-ministeres/methode/fiche/gabarit_fiche.html",
             "donnees/fiches-ministeres/methode/fiche/gabarit_index.html",
             "donnees/fiches-ministeres/methode/fiche/gabarit_justice.html",
-            "fiches-ministeres/index.html", "fiches-ministeres/education.html", "fiches-ministeres/justice.html", "fiches-ministeres/interieur.html"]
+            "fiches-ministeres/index.html", "fiches-ministeres/education.html", "fiches-ministeres/justice.html", "fiches-ministeres/interieur.html",
+            # données et méthode : lot 5, 24 décembre 2026 (pages à la main ; index de la méthode des fiches écrit par integrer_fiches.py)
+            "donnees/index.html",
+            "donnees/collectivites/index.html",
+            "donnees/collectivites/methode/index.html",
+            "donnees/fiches-ministeres/methode/index.html",
+            "donnees/obligations-sva/index.html",
+            "donnees/obligations-sva/methode/index.html",
+            "donnees/obligations-sva/methode-outillage/index.html"]
 _ACC = "couleurs d'accessibilité et de vigilance gardées par décision du 13 décembre 2026 (EXCEPTIONS de scripts/assistant/test_charte.py)"
 
 # Ajouts à la charte déclarés, page par page : jeton → raison et date. Rien d'autre n'est accepté.
