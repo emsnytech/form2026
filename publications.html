@@ -31,6 +31,14 @@ section{margin-top:2.4rem}
 .entrees{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.3rem 0 0;padding:0;list-style:none}
 .entrees a{display:inline-flex;align-items:center;min-height:var(--cible-tactile);padding:.45rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700;text-decoration:none}
 .entrees a:hover{border-color:var(--accent)}
+.perm-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1rem}
+.perm{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.5rem;background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:1.3rem 1.5rem}
+.perm-texte{flex:1 1 24rem;min-width:0}
+.perm-nom{margin:0;font-size:.85rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.perm h2{font-size:1.6rem;margin:.3rem 0 .4rem}
+.perm-texte p:last-child{margin:0;color:var(--muted);max-width:60ch}
+.perm-action{margin:0;flex:0 0 auto}
+@media (max-width:560px){.perm-action{flex:1 1 100%}.perm-action .bouton{width:100%}}
 .une{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 @media (max-width:900px){.une{grid-template-columns:1fr}}
 .pub{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:12px;padding:1.1rem 1.2rem;text-decoration:none;color:var(--ink)}
@@ -95,9 +103,7 @@ footer{margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1rem;font-
   <section aria-label="Publications">
   <ul class="liste">
     <li><time datetime="2026-12-21">21 décembre 2026</time> · <span>Situer</span>
-      <h2><a href="dematia/">Tsunam&#x27;IA : la fin du formulaire</a></h2><p>Livre blanc DÉMAT&#x27;IA : l&#x27;IA de l&#x27;usager prépare le dossier, l&#x27;usager le dépose. Quatre scénarios, dont trois filmés avec Démarche Numérique comme service numérique de dématérialisation.</p></li>
-    <li><time datetime="2026-11-19">19 novembre 2026</time> · <span>Données</span>
-      <h2><a href="trouver-sa-demarche.html">Où faire sa démarche — FORM 2026</a></h2><p>Le répertoire des démarches administratives en ligne et des guichets où les faire.</p><p class="action"><a class="bouton secondaire" href="trouver-sa-demarche.html">Chercher une démarche</a></p></li>
+      <h2><a href="dematia/">Tsunam&#x27;IA : la fin du formulaire</a></h2><p>Livre blanc : l&#x27;IA de l&#x27;usager prépare le dossier, l&#x27;usager le dépose. Quatre scénarios, dont trois filmés avec Démarche Numérique comme service numérique de dématérialisation.</p></li>
     <li><time datetime="2026-11-16">16 novembre 2026</time> · <span>Situer · Fiches ministères</span>
       <h2><a href="fiches-ministeres/interieur.html">Fiche Intérieur</a></h2><p>L&#x27;appropriation par les préfectures et la variété des usages.</p></li>
     <li><time datetime="2026-11-09">9 novembre 2026</time> · <span>Situer</span>
