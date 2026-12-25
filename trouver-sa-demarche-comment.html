@@ -31,6 +31,7 @@ h3{margin:22px 0 6px;font-size:17px;font-weight:600}
 .chapo{font-size:18px;color:var(--muted);margin:0}
 .retour{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
 ul{padding-left:1.2em}li{margin:.35em 0}
+code,main a{overflow-wrap:anywhere}
 .sommaire{margin:20px 0 0;padding:14px 18px;border:1px solid var(--line2);border-radius:12px;font-size:15px}
 .sommaire ul{margin:4px 0 0;columns:2;column-gap:32px}.sommaire li{margin:0;break-inside:avoid}.sommaire a{display:inline-flex;min-height:44px;align-items:center}
 .sources{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin:14px 0}
@@ -188,7 +189,7 @@ ul{padding-left:1.2em}li{margin:.35em 0}
     <li><strong>Recherche&nbsp;:</strong> une recherche locale (BM25, dans votre navigateur) interroge le répertoire. Dans la version avec assistant, l'IA (Claude) reformule votre situation en vocabulaire administratif, lance plusieurs recherches, ouvre le détail des résultats et rédige une réponse. Chaque élément cité renvoie à sa source&nbsp;; aucune adresse n'est inventée. Sans assistant, la recherche simple donne les mêmes cartes, le même «&nbsp;Où aller&nbsp;» et les mêmes liens&nbsp;; elle ne cite qu'une phrase tirée de la fiche officielle, jamais un texte rédigé.</li>
     <li><strong>Ce qui est propre à FORM&nbsp;:</strong> pour une démarche en ligne, le nombre de champs, les pièces justificatives demandées, les données préremplies (SIRET, RNA, IBAN, quotient familial…) et le volume de dossiers déposés&nbsp;; le rattachement aux moments de vie&nbsp;; le lien entre fiche service-public et formulaire en ligne quand il existe.</li>
     <li><strong>Limites&nbsp;:</strong> le répertoire ne couvre que ce qui est publié en open data. Les téléservices des autres sites publics (impots.gouv, CAF, ANTS…) n'y figurent que lorsqu'une fiche service-public y renvoie, et les démarches encore sur papier ou par courriel n'y sont pas. Une démarche locale n'est pertinente que pour son territoire. Le répertoire oriente&nbsp;; il ne dit pas si vous avez droit à une aide.</li>
-    <li><strong>Où aller&nbsp;:</strong> votre code postal donne votre commune (API Géo de l'État). Le service local compétent pour votre commune vient de l'Annuaire de l'administration (DILA), interrogé avec le seul code de la commune&nbsp;; la France services la plus proche, de la liste des structures labellisées (ANCT). Les téléphones et adresses électroniques affichés sont ceux que ces deux sources publient pour chaque service.</li>
+    <li><strong>Où aller&nbsp;:</strong> votre code postal donne votre commune (API Géo de l'État). Le service local compétent pour votre commune vient de l'Annuaire de l'administration (DILA), interrogé avec le code de la commune et le type de guichet&nbsp;; la France services la plus proche, de la liste des structures labellisées (ANCT). Les téléphones et adresses électroniques affichés sont ceux que ces deux sources publient pour chaque service.</li>
     <li><strong>Données&nbsp;:</strong> descriptif des démarches publiées sur demarche.numerique.gouv.fr (data.gouv.fr, extraction du 24&nbsp;décembre&nbsp;2026), base FORM&nbsp;2026 (champs et pièces justificatives, codification des publics et moments de vie), fiches de service-public.gouv.fr (DILA, licence ouverte, export du 24&nbsp;décembre&nbsp;2026). Les adresses électroniques et numéros de téléphone sont retirés de l'index.</li>
     <li><strong>Accueil&nbsp;:</strong> «&nbsp;Les plus demandées&nbsp;» croise l'Observatoire de la qualité des démarches en ligne (DINUM) et les volumes de dossiers du descriptif, variantes départementales regroupées&nbsp;; «&nbsp;À la une&nbsp;» réunit les démarches publiées depuis moins de 30&nbsp;jours et celles de saison, classées par urgence, dossiers déposés et échéance. Les deux listes sont proposées par la mise à jour, puis validées par l'éditeur.</li>
   </ul>
@@ -233,9 +234,10 @@ ul{padding-left:1.2em}li{margin:.35em 0}
   <h2 id="donnees">Données personnelles</h2>
   <ul>
     <li>Décrivez votre situation sans donnée personnelle&nbsp;: ni nom, ni numéro (sécurité sociale, titre de séjour, IBAN, téléphone), ni adresse précise, ni information de santé. Une commune suffit&nbsp;: n'indiquez ni votre adresse ni votre nom. Les numéros et adresses électroniques reconnus sont retirés avant l'envoi.</li>
-    <li>La recherche simple se fait entièrement dans votre navigateur&nbsp;: votre question n'est envoyée nulle part.</li>
-    <li>Votre code postal sert uniquement à trouver votre commune (API Géo de l'État). Rien d'autre n'est envoyé. Quand votre question nomme une seule commune, elle sert de la même façon à trouver «&nbsp;Où aller&nbsp;»&nbsp;: seul le code de la commune est envoyé, jamais le texte de votre question.</li>
-    <li>Seuls le code postal (API Géo) et le code de la commune (Annuaire de l'administration) quittent le navigateur.</li>
+    <li>La recherche simple fonctionne dans votre navigateur&nbsp;: le texte de votre question n'est jamais envoyé.</li>
+    <li>Pour trouver votre commune, le code postal que vous tapez est envoyé à l'API Géo de l'État.</li>
+    <li>Pour trouver les guichets, le code de votre commune (celle du code postal, ou celle que nomme votre question) et le type de guichet déduit de votre question (mairie, préfecture, gendarmerie…) sont envoyés à l'Annuaire de l'administration (DILA).</li>
+    <li>Quand vous ouvrez une carte, la zone affichée est envoyée à l'IGN (Géoplateforme), ou à OpenStreetMap si l'IGN ne répond pas. Le programme qui dessine la carte (Leaflet) est téléchargé depuis cdnjs (Cloudflare), qui ne reçoit ni votre question ni la zone.</li>
     <li>Dans la version avec assistant, vos questions sont traitées par Anthropic sous votre compte Claude&nbsp;; FORM 2026 ne les reçoit ni ne les conserve.</li>
   </ul>
 

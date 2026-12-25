@@ -344,6 +344,7 @@ dialog ul{margin:6px 0 0 1.1rem;padding:0;font-size:15px}dialog li{margin:4px 0}
         <textarea id="q" rows="2" aria-describedby="q-aide q-perso" placeholder="Ex. : Je n'arrive plus à payer ma facture d'électricité, j'habite à Rezé"></textarea>
         <button type="submit" class="bouton grand" id="chercher" disabled>Chercher</button>
       </div>
+      <p class="perso" id="q-simple" hidden>Cette recherche fonctionne sans IA. Votre question reste dans votre navigateur. Pour trouver les guichets, votre commune et le type de guichet (mairie, préfecture…) sont envoyés à des services de l'État.</p>
       <p class="perso" id="q-perso" hidden>Sans nom, numéro, adresse ni information de santé&nbsp;: une commune suffit.</p>
       <p class="avis-ia" id="avis-ia" hidden>Version de test avec IA · <a class="lien-comment" data-ancre="ia" href="https://emsnytech.github.io/form2026/trouver-sa-demarche-comment.html#ia">En savoir plus</a></p>
       <p id="ligne-simple" hidden><button type="button" class="bouton secondaire" id="simple"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 20 20"/></svg>Recherche simple (sans IA)</button></p>
@@ -1896,6 +1897,8 @@ const ICONE_ETOILE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none
     document.title = "DÉMAT'IA — Où faire sa démarche ? · version avec assistant";
   } else {
     $("ff").hidden = true;
+    // Recherche simple : ce qui part (mesuré le 25 décembre 2026, test_requetes.py). Jamais sur claude.ai, où aucun service n'est appelé.
+    if (!window.FORM_SANS_API) { $("q-simple").hidden = false; $("q").setAttribute("aria-describedby", "q-aide q-simple"); }
     if (window.FORM_ASSISTANT_URL) { $("ligne-ia").hidden = false; $("ligne-ia").innerHTML = `<button type="button" class="bouton secondaire" id="ia">${ICONE_ETOILE}Assistant IA (test)</button>`; }
   }
 })();
