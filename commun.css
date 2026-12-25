@@ -87,6 +87,9 @@ body{font-family:var(--police)}
 /* Bouton unique : un lien <a href> (navigation) ou un <button> (action), stylé en bouton.
    « bouton » : principal, fond plein ; « bouton secondaire » : contour, sans fond ; « bouton grand » : 56 px, le bouton de
    recherche. Hauteur 48 px (charte : « 48 px pour un lien stylé en bouton »), jamais moins que la cible tactile de 44 px.
+   Sur deux lignes (DÉMAT'IA à 390 px), le texte garde au moins 8 px en haut et en bas (25 décembre 2026) ; sur une ligne, la
+   hauteur minimale l'emporte et rien ne change (CH9 de scripts/assistant/test_charte.py). Hauteur comptée bord compris
+   (box-sizing:border-box), quel que soit le modèle de boîte de la page : 48 px partout, simulateur compris (52 px avant).
    Couleur : le vert FORM par défaut ; une page peut poser la sienne avec --bouton-fond, --bouton-fond-survol et
    --bouton-contour (sur body). Le défaut est écrit en valeurs, pas en var(--accent), pour ne dépendre d'aucun jeton qu'une
    page pourrait redéfinir ; depuis le lot 1 de la charte (23 décembre 2026), aucune page ne donne plus d'autre sens à --accent
@@ -98,7 +101,7 @@ body{font-family:var(--police)}
    le libellé nomme le bouton ; la mention « (test) » est obligatoire. « Chercher » reste seul en .bouton grand. Contrôle CH7 de
    scripts/assistant/test_charte.py. */
 :root{--bouton-fond:#0B5D52;--bouton-fond-survol:#08463E;--bouton-contour:#0B5D52}
-.bouton{display:inline-flex;align-items:center;justify-content:center;gap:var(--esp-1);min-height:48px;padding:0 var(--esp-3);
+.bouton{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--esp-1);min-height:48px;padding:var(--esp-1) var(--esp-3);
   border:2px solid var(--bouton-fond);border-radius:var(--radius-md);background:var(--bouton-fond);color:var(--surface);
   font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}
 .bouton:hover{background:var(--bouton-fond-survol);border-color:var(--bouton-fond-survol);color:var(--surface);text-decoration:none}

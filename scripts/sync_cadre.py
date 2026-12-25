@@ -55,6 +55,7 @@ EXCEPTIONS = {
     "compteur-roi.html": "charge compteur-parametres.json, tiré du jeu « Utilisation du service », pas du descriptif",
     "trouver-sa-demarche.html": "page de recherche : son cadre d'entrée est sur trouver-sa-demarche-comment.html, reliée depuis l'en-tête et le pied de page",
     "explorer.html": "À TRAITER : l'explorateur est construit sur le descriptif ; son cadre reste à ajouter",
+    "gains-par-organisme.html": "À TRAITER : vue sortie de l'explorateur le 25 décembre 2026 (consigne de navigation, PR A), sans texte ajouté hors la date d'activité ; gains du catalogue (activité au 28 septembre 2026) ; cadre à rédiger sur décision de l'éditeur",
 }
 FICHES = {"fiches-ministeres/justice.html", "fiches-ministeres/education.html", "fiches-ministeres/interieur.html", "fiches-ministeres/index.html"}
 

@@ -100,6 +100,8 @@ jobs:
         run: python3 -u scripts/assistant/test_charte.py
       - name: "Tableau de bord des statistiques : journal des publications (valeurs attendues, relevé unique par date, lignes courtes complétées), règles A à F des points à retenir, onglet Statistiques d'explorer.html (dates comparées, rythme hebdomadaire), tokens de la charte, cas faux (Playwright)"
         run: python3 -u scripts/assistant/test_tableau_de_bord.py
+      - name: "Gains par organisme : seule donnée chargée, nombre d'organismes, noms échappés (nom qui porte du code, cas faux), totaux de cinq organismes, date de l'activité, renvoi de explorer.html#organismes (Playwright)"
+        run: python3 -u scripts/test_gains_organismes.py
 
   regimes:
     # Job à part (le job « carte » a une limite de 10 minutes) ; ubuntu-24.04 pour la même raison que « carte ».

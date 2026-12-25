@@ -51,6 +51,7 @@ STRICTES = ["dematia/index.html", "trouver-sa-demarche.html", "trouver-sa-demarc
             "donnees/fiches-ministeres/methode/fiche/gabarit_index.html",
             "donnees/fiches-ministeres/methode/fiche/gabarit_justice.html",
             "fiches-ministeres/index.html", "fiches-ministeres/education.html", "fiches-ministeres/justice.html", "fiches-ministeres/interieur.html",
+            "gains-par-organisme.html",  # sortie de l'explorateur, conforme dès sa création (navigation, PR A, 25 décembre 2026)
             # données et méthode : lot 5, 24 décembre 2026 (pages à la main ; index de la méthode des fiches écrit par integrer_fiches.py)
             "donnees/index.html",
             "donnees/collectivites/index.html",
@@ -156,7 +157,6 @@ EXCEPTIONS_PAGES = {
     # à validation) ; 13 couleurs foncées au plus juste pour 4,5:1 en texte sur leur fond doux (rapport du lot 6).
     "explorer.html": {
         "tab-simulateur": "onglet « simulateur » : fond de l'onglet actif et repères de ses vues ; distingue les sources et référentiels ; 23 décembre 2026. PROVISOIRE dans la barre d'onglets : à revoir avec la consigne de navigation de l'explorateur (décision du 24 décembre 2026)",
-        "tab-simulateur-soft": "onglet « simulateur » : fond doux de ses badges ; distingue les sources et référentiels ; 23 décembre 2026",
         "tab-overview": "onglet « overview » : fond de l'onglet actif et repères de ses vues ; distingue les sources et référentiels ; 23 décembre 2026. PROVISOIRE dans la barre d'onglets : à revoir avec la consigne de navigation de l'explorateur (décision du 24 décembre 2026)",
         "tab-overview-soft": "onglet « overview » : fond doux de ses badges ; distingue les sources et référentiels ; 23 décembre 2026",
         "tab-demarches": "onglet « demarches » : fond de l'onglet actif et repères de ses vues ; distingue les sources et référentiels ; 23 décembre 2026. PROVISOIRE dans la barre d'onglets : à revoir avec la consigne de navigation de l'explorateur (décision du 24 décembre 2026)",
@@ -225,6 +225,9 @@ EXCEPTIONS_CIBLES = {
     ("matrice-gains-ftap.html", ".drow input[type=checkbox]"): "cases « pièce » des gains déclarés : case de 24 px, dans une étiquette "
         "cliquable d'au moins 24 px (le seuil de WCAG 2.5.8), sous les 44 px de la charte. Décision de l'éditeur du 24 décembre 2026 "
         "(lot 3 de la charte)",
+    ("gains-par-organisme.html", ".outil"): "liens « Simuler » et « Cadrer » de chaque ligne du tableau des démarches d'un organisme : "
+        "24 px de haut, le seuil de WCAG 2.5.8, sous les 44 px de la charte, comme les .btnl des fiches (tableaux de plusieurs dizaines "
+        "de lignes). Proposé le 25 décembre 2026 (navigation, PR A), à valider",
     ("collectivites/index.html", ".btnl"): "liens « Simuler », « Voir le Cerfa » des tableaux de démarches : 24 px de haut, le seuil de "
         "WCAG 2.5.8, sous les 44 px de la charte ; mêmes liens que les fiches ministères. Décision de l'éditeur du 24 décembre 2026 "
         "(PR finale de la charte)",
