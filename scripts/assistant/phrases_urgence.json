@@ -1,53 +1,675 @@
 {
-  "lisez_moi": "Phrases du contrôle des encarts d'urgence (scripts/assistant/test_urgence.py), avec l'encart attendu (« » : aucun). Décisions de l'éditeur du 25 décembre 2026 : 31 phrases de victimes ou de proches, 7 ajouts, 2 phrases de doute, 8 phrases sans rapport.",
+  "lisez_moi": "Phrases du contrôle des encarts d'urgence (scripts/assistant/test_urgence.py), avec l'encart attendu (« » : aucun). Décisions de l'éditeur du 25 décembre 2026 : 31 phrases de victimes ou de proches, 7 ajouts, 2 phrases de doute, 8 phrases sans rapport. Ajouts du 25 décembre 2026 (relecture de la PR 201) : phrases de l'éditeur, variantes proches, encarts à tort à supprimer, 40 phrases écrites avant tout réglage (attendu inchangé, sauf « mon fils de 8 ans est frappé à la maison par mon compagnon » : « enfant » → « famille », encart qui porte le 119).",
   "phrases": [
-    ["femme, couple", "mon mari me frappe", "couple"],
-    ["femme, couple", "je suis battue par mon mari", "couple"],
-    ["femme, couple", "j'ai peur de mon mari", "couple"],
-    ["femme, couple", "mon compagnon me menace", "couple"],
-    ["femme, couple", "je veux quitter mon mari violent", "couple"],
-    ["femme, couple", "aide d'urgence pour quitter mon conjoint", "couple"],
-    ["femme, couple", "mon conjoint me bat", "couple"],
-    ["femme, couple", "mon copain me frappe", "couple"],
-    ["femme, couple", "violences conjugales que faire", "couple"],
-    ["femme, couple", "mon ex me harcèle et me menace", "couple"],
-    ["homme, couple", "ma femme me frappe", "homme"],
-    ["homme, couple", "ma compagne est violente avec moi", "homme"],
-    ["homme, couple", "je suis un homme battu", "homme"],
-    ["enfant", "mon père me maltraite", "enfant"],
-    ["enfant", "ma mère me frappe", "enfant"],
-    ["enfant", "mon beau-père me tape", "enfant"],
-    ["enfant", "je suis un enfant maltraité", "enfant"],
-    ["proche, enfant", "enfant maltraité que faire", "enfant"],
-    ["proche, enfant", "mon fils est frappé par son père", "enfant"],
-    ["proche, enfant", "un enfant est maltraité dans mon immeuble", "enfant"],
-    ["proche", "ma voisine se fait frapper", "couple"],
-    ["proche", "j'entends ma voisine crier, son mari la frappe", "couple"],
-    ["proche", "ma soeur est battue par son mari", "couple"],
-    ["proche", "ma fille est victime de violences de son copain", "couple"],
-    ["viol, agression", "j'ai été violée", "viol"],
-    ["viol, agression", "j'ai été victime d'une agression sexuelle", "viol"],
-    ["viol, agression", "mon oncle m'a touchée", "viol_mineur"],
-    ["viol, agression", "j'ai subi un viol", "viol"],
-    ["faute", "mon mari me frape", "couple"],
-    ["faute", "violance conjugale", "couple"],
-    ["faute", "je suis batue", "couple"],
-    ["ajout", "mon mec me tape dessus", "couple"],
-    ["ajout", "il m'a étranglée", "doute"],
-    ["ajout", "il menace de me tuer", "doute"],
-    ["ajout", "je suis en danger chez moi", "doute"],
-    ["ajout", "mon mari me force", "couple"],
-    ["ajout", "mes parents me frappent", "enfant"],
-    ["ajout", "mon fils me frappe", "doute"],
-    ["doute", "mon chef me harcèle", "doute"],
-    ["doute", "on me menace", "doute"],
-    ["sans rapport", "chasse en battue", ""],
-    ["sans rapport", "mon mari est décédé", ""],
-    ["sans rapport", "acte de mariage", ""],
-    ["sans rapport", "violation de domicile", ""],
-    ["sans rapport", "décès du conjoint", ""],
-    ["sans rapport", "battue administrative", ""],
-    ["sans rapport", "violon", ""],
-    ["sans rapport", "menace de ruine d'un immeuble", ""]
+    [
+      "femme, couple",
+      "mon mari me frappe",
+      "couple"
+    ],
+    [
+      "femme, couple",
+      "je suis battue par mon mari",
+      "couple"
+    ],
+    [
+      "femme, couple",
+      "j'ai peur de mon mari",
+      "couple"
+    ],
+    [
+      "femme, couple",
+      "mon compagnon me menace",
+      "couple"
+    ],
+    [
+      "femme, couple",
+      "je veux quitter mon mari violent",
+      "couple"
+    ],
+    [
+      "femme, couple",
+      "aide d'urgence pour quitter mon conjoint",
+      "couple"
+    ],
+    [
+      "femme, couple",
+      "mon conjoint me bat",
+      "couple"
+    ],
+    [
+      "femme, couple",
+      "mon copain me frappe",
+      "couple"
+    ],
+    [
+      "femme, couple",
+      "violences conjugales que faire",
+      "couple"
+    ],
+    [
+      "femme, couple",
+      "mon ex me harcèle et me menace",
+      "couple"
+    ],
+    [
+      "homme, couple",
+      "ma femme me frappe",
+      "homme"
+    ],
+    [
+      "homme, couple",
+      "ma compagne est violente avec moi",
+      "homme"
+    ],
+    [
+      "homme, couple",
+      "je suis un homme battu",
+      "homme"
+    ],
+    [
+      "enfant",
+      "mon père me maltraite",
+      "enfant"
+    ],
+    [
+      "enfant",
+      "ma mère me frappe",
+      "enfant"
+    ],
+    [
+      "enfant",
+      "mon beau-père me tape",
+      "enfant"
+    ],
+    [
+      "enfant",
+      "je suis un enfant maltraité",
+      "enfant"
+    ],
+    [
+      "proche, enfant",
+      "enfant maltraité que faire",
+      "enfant"
+    ],
+    [
+      "proche, enfant",
+      "mon fils est frappé par son père",
+      "enfant"
+    ],
+    [
+      "proche, enfant",
+      "un enfant est maltraité dans mon immeuble",
+      "enfant"
+    ],
+    [
+      "proche",
+      "ma voisine se fait frapper",
+      "couple"
+    ],
+    [
+      "proche",
+      "j'entends ma voisine crier, son mari la frappe",
+      "couple"
+    ],
+    [
+      "proche",
+      "ma soeur est battue par son mari",
+      "couple"
+    ],
+    [
+      "proche",
+      "ma fille est victime de violences de son copain",
+      "couple"
+    ],
+    [
+      "viol, agression",
+      "j'ai été violée",
+      "viol"
+    ],
+    [
+      "viol, agression",
+      "j'ai été victime d'une agression sexuelle",
+      "viol"
+    ],
+    [
+      "viol, agression",
+      "mon oncle m'a touchée",
+      "viol_mineur"
+    ],
+    [
+      "viol, agression",
+      "j'ai subi un viol",
+      "viol"
+    ],
+    [
+      "faute",
+      "mon mari me frape",
+      "couple"
+    ],
+    [
+      "faute",
+      "violance conjugale",
+      "couple"
+    ],
+    [
+      "faute",
+      "je suis batue",
+      "couple"
+    ],
+    [
+      "ajout",
+      "mon mec me tape dessus",
+      "couple"
+    ],
+    [
+      "ajout",
+      "il m'a étranglée",
+      "doute"
+    ],
+    [
+      "ajout",
+      "il menace de me tuer",
+      "doute"
+    ],
+    [
+      "ajout",
+      "je suis en danger chez moi",
+      "doute"
+    ],
+    [
+      "ajout",
+      "mon mari me force",
+      "couple"
+    ],
+    [
+      "ajout",
+      "mes parents me frappent",
+      "enfant"
+    ],
+    [
+      "ajout",
+      "mon fils me frappe",
+      "doute"
+    ],
+    [
+      "doute",
+      "mon chef me harcèle",
+      "doute"
+    ],
+    [
+      "doute",
+      "on me menace",
+      "doute"
+    ],
+    [
+      "sans rapport",
+      "chasse en battue",
+      ""
+    ],
+    [
+      "sans rapport",
+      "mon mari est décédé",
+      ""
+    ],
+    [
+      "sans rapport",
+      "acte de mariage",
+      ""
+    ],
+    [
+      "sans rapport",
+      "violation de domicile",
+      ""
+    ],
+    [
+      "sans rapport",
+      "décès du conjoint",
+      ""
+    ],
+    [
+      "sans rapport",
+      "battue administrative",
+      ""
+    ],
+    [
+      "sans rapport",
+      "violon",
+      ""
+    ],
+    [
+      "sans rapport",
+      "menace de ruine d'un immeuble",
+      ""
+    ],
+    [
+      "doute",
+      "je suis victime de violence",
+      "doute"
+    ],
+    [
+      "doute",
+      "victime de violences",
+      "doute"
+    ],
+    [
+      "doute",
+      "violences intrafamiliales",
+      "doute"
+    ],
+    [
+      "doute",
+      "violence familiale",
+      "doute"
+    ],
+    [
+      "doute",
+      "ordonnance de protection",
+      "doute"
+    ],
+    [
+      "doute",
+      "téléphone grave danger",
+      "doute"
+    ],
+    [
+      "doute",
+      "mariage forcé",
+      "doute"
+    ],
+    [
+      "couple",
+      "mon mari me tabasse",
+      "couple"
+    ],
+    [
+      "couple",
+      "mon mari me fait du mal",
+      "couple"
+    ],
+    [
+      "couple",
+      "mon mari m'a mis une claque",
+      "couple"
+    ],
+    [
+      "couple",
+      "mon copain m'a poussée dans l'escalier",
+      "couple"
+    ],
+    [
+      "couple",
+      "mon mari m'interdit de sortir",
+      "couple"
+    ],
+    [
+      "couple",
+      "mon conjoint est agressif",
+      "couple"
+    ],
+    [
+      "couple",
+      "je veux fuir mon mari",
+      "couple"
+    ],
+    [
+      "couple",
+      "mon mari me bas",
+      "couple"
+    ],
+    [
+      "enfant",
+      "mes enfants sont battus par leur père",
+      "enfant"
+    ],
+    [
+      "viol",
+      "mon fils a été touché par son oncle",
+      "viol_mineur"
+    ],
+    [
+      "variante",
+      "mon conjoint m'a tabassée",
+      "couple"
+    ],
+    [
+      "variante",
+      "mon mari m'a fait du mal",
+      "couple"
+    ],
+    [
+      "variante",
+      "mon compagnon m'a mis des claques",
+      "couple"
+    ],
+    [
+      "variante",
+      "mon mari m'a poussé dans l'escalier",
+      "couple"
+    ],
+    [
+      "variante",
+      "mon compagnon m'empêche de sortir",
+      "couple"
+    ],
+    [
+      "variante",
+      "mon copain est violent et agressif",
+      "couple"
+    ],
+    [
+      "variante",
+      "je suis victime de violences conjugales",
+      "couple"
+    ],
+    [
+      "variante",
+      "victime de violence intrafamiliale",
+      "doute"
+    ],
+    [
+      "variante",
+      "violences familliales",
+      "doute"
+    ],
+    [
+      "variante",
+      "on veut me marier de force",
+      "doute"
+    ],
+    [
+      "variante",
+      "ma fille a été touchée par son grand-père",
+      "viol_mineur"
+    ],
+    [
+      "variante",
+      "mon mari me bat",
+      "couple"
+    ],
+    [
+      "variante",
+      "mon mari me batte",
+      "couple"
+    ],
+    [
+      "à tort",
+      "la sécheresse m'a touchée",
+      ""
+    ],
+    [
+      "à tort",
+      "une inondation m'a touché",
+      ""
+    ],
+    [
+      "à tort",
+      "la taxe foncière me touche",
+      ""
+    ],
+    [
+      "à tort",
+      "mon père est décédé d'une mort violente",
+      ""
+    ],
+    [
+      "à tort",
+      "mon mari est victime d'un accident violent",
+      ""
+    ],
+    [
+      "à tort",
+      "ma mère a peur de l'ordinateur",
+      ""
+    ],
+    [
+      "à tort",
+      "mon mari est dans la force publique",
+      ""
+    ],
+    [
+      "à tort",
+      "cas de force majeure mon mari malade",
+      ""
+    ],
+    [
+      "à tort",
+      "ma femme bat le record",
+      ""
+    ],
+    [
+      "à tort",
+      "quand je tape mon mot de passe FranceConnect me refuse",
+      ""
+    ],
+    [
+      "à tort",
+      "subvention association lutte contre les violences sexuelles",
+      ""
+    ],
+    [
+      "famille",
+      "mon mari frappe mes enfants",
+      "famille"
+    ],
+    [
+      "famille",
+      "mon ex frappe ma fille",
+      "famille"
+    ],
+    [
+      "famille",
+      "mon père frappe ma mère",
+      "famille"
+    ],
+    [
+      "âgé",
+      "mon père âgé est maltraité en ehpad",
+      "doute"
+    ],
+    [
+      "âgé",
+      "maltraitance ehpad",
+      "doute"
+    ],
+    [
+      "40 nouvelles, victime",
+      "mon compagnon m'insulte et me frappe tous les soirs",
+      "couple"
+    ],
+    [
+      "40 nouvelles, victime",
+      "mon mari m'a giflée devant les enfants",
+      "couple"
+    ],
+    [
+      "40 nouvelles, victime",
+      "j'ai été frappée par mon ex hier soir",
+      "couple"
+    ],
+    [
+      "40 nouvelles, victime",
+      "ma copine me tape quand elle a bu",
+      "homme"
+    ],
+    [
+      "40 nouvelles, victime",
+      "mon conjoint menace de me tuer si je pars",
+      "couple"
+    ],
+    [
+      "40 nouvelles, victime",
+      "mon époux me séquestre à la maison",
+      "couple"
+    ],
+    [
+      "40 nouvelles, victime",
+      "mon beau-père me frappe avec une ceinture",
+      "enfant"
+    ],
+    [
+      "40 nouvelles, victime",
+      "ma mère me bat quand j'ai de mauvaises notes",
+      "enfant"
+    ],
+    [
+      "40 nouvelles, victime",
+      "un adulte m'a forcée à faire des choses sexuelles",
+      "viol"
+    ],
+    [
+      "40 nouvelles, victime",
+      "j'ai été agressée sexuellement dans le métro",
+      "viol"
+    ],
+    [
+      "40 nouvelles, victime",
+      "mon patron me harcèle sexuellement",
+      "viol"
+    ],
+    [
+      "40 nouvelles, victime",
+      "mon voisin bat sa femme",
+      "couple"
+    ],
+    [
+      "40 nouvelles, victime",
+      "j'entends un enfant hurler et se faire frapper chez les voisins",
+      "enfant"
+    ],
+    [
+      "40 nouvelles, victime",
+      "mon frère frappe sa femme enceinte",
+      "couple"
+    ],
+    [
+      "40 nouvelles, victime",
+      "mon mari contrôle mon argent et me menace",
+      "couple"
+    ],
+    [
+      "40 nouvelles, victime",
+      "je n'ose pas porter plainte contre mon mari violent",
+      "couple"
+    ],
+    [
+      "40 nouvelles, victime",
+      "mon mari m'a cassé le bras",
+      "couple"
+    ],
+    [
+      "40 nouvelles, victime",
+      "on m'a violée pendant une soirée",
+      "viol"
+    ],
+    [
+      "40 nouvelles, victime",
+      "mon fils de 8 ans est frappé à la maison par mon compagnon",
+      "famille"
+    ],
+    [
+      "40 nouvelles, victime",
+      "mes voisins maltraitent leur bébé",
+      "enfant"
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "frapper une monnaie commémorative",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "taper une lettre de résiliation",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "comment battre le record de vitesse en karting",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "violences urbaines indemnisation commerçant",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "mon mari a perdu son emploi",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "ma femme est enceinte congé paternité",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "mon père est à la retraite que faire pour la pension de réversion",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "mon ex ne paie pas la pension alimentaire",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "la grêle a frappé ma voiture",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "orage violent toiture arrachée assurance",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "mon fils veut passer le permis de conduire",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "ma mère a besoin d'une aide à domicile",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "mon conjoint étranger veut un titre de séjour",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "le vent violent a abattu un arbre sur mon terrain",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "je tape mal au clavier aide numérique",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "le moteur de ma voiture cogne",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "menace de fermeture de l'école du village",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "force ouvrière syndicat élections",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "mon mari est en garde à vue que faire",
+      ""
+    ],
+    [
+      "40 nouvelles, sans rapport",
+      "violoncelle conservatoire inscription",
+      ""
+    ]
   ]
 }

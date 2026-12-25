@@ -21,6 +21,8 @@ Phrases : scripts/assistant/phrases_urgence.json (encart attendu pour chacune, �
 - U6 sources : chaque numéro, libellé et horaire de urgences.json est porté par un lieu de sa fiche dans contacts_sp.json
   (« Où s'adresser » ou « Qui peut m'aider ») ; titres des fiches = index ; cas faux : le 3919 retiré de SP-F12544, le
   contrôle échoue et l'encart, servi avec ces contacts, garde le 3919 ;
+- U8 sous un encart : ni « Pour vous orienter : vous êtes… » ni les exemples de questions ; la commune et les résultats
+  restent ; cas faux : sans encart, « Pour vous orienter » s'affiche et le contrôle le voit ;
 - U7 cas faux de la reconnaissance : « frappe » retiré de la liste, des phrases perdent leur encart et U1 le verrait.
 Contrôle permanent : il ne change pas avec le moteur.
 """
@@ -64,9 +66,11 @@ def sources(contacts):
 
 LIRE = """() => { const u = document.getElementById('urgence'), v = document.getElementById('vue-reponse');
   const blocs = [...v.children].filter((e) => !e.hidden && e.offsetHeight > 0 && e.id !== 'titre-reponse').map((e) => e.id || e.className);
-  if (u.hidden) return {vu: false, blocs};
+  const orient = (document.getElementById('rep-choix').textContent || '').includes('Pour vous orienter'),
+        exemples = !document.getElementById('rep-autrement').hidden && document.getElementById('rep-autrement').offsetHeight > 0;
+  if (u.hidden) return {vu: false, blocs, orient, exemples};
   const liens = [...u.querySelectorAll('a.urg-num')];
-  return {vu: true, blocs, titre: u.querySelector('h2').textContent, ns: liens.map((a) => a.dataset.n),
+  return {vu: true, blocs, orient, exemples, titre: u.querySelector('h2').textContent, ns: liens.map((a) => a.dataset.n),
     hrefs: liens.map((a) => a.getAttribute('href')), h: Math.min(...[...u.querySelectorAll('a.urg-num, #urg-quitter, a.urg-traces')].filter((x) => x.offsetHeight).map((x) => x.getBoundingClientRect().height)),
     fiches: [...u.querySelectorAll('.urg-source a[data-fiche]')].map((a) => a.dataset.fiche), texte: u.textContent}; }"""
 CHERCHER = """(q) => { document.getElementById('q').value = q; document.getElementById('f').requestSubmit(); }"""
@@ -108,12 +112,13 @@ def main():
 
         # U1
         ctx, pg, err = ouvrir()
-        ecarts, cibles, typo, ordre, tel = [], [], [], [], []
+        ecarts, cibles, typo, ordre, tel, dessous, temoin = [], [], [], [], [], [], []
         for cat, q, sit in PHRASES:
             pg.evaluate(CHERCHER, q); pg.wait_for_timeout(250)
             r = pg.evaluate(LIRE)
             if not sit:
                 if r["vu"]: ecarts.append(f"« {q} » : encart affiché à tort ({r['titre']})")
+                if r["orient"]: temoin.append(q)
                 continue
             if not r["vu"]: ecarts.append(f"« {q} » : encart manquant (attendu {sit})"); continue
             t, ns, fs = attendu(sit)
@@ -121,6 +126,7 @@ def main():
                 ecarts.append(f"« {q} » : {r['titre']} {r['ns']} {r['fiches']} au lieu de {sit} {ns} {fs}")
             if r["blocs"][:2] != ["fil", "urgence"]: ordre.append(f"« {q} » : {r['blocs'][:3]}")
             if r["h"] < 44: cibles.append(f"« {q} » : {r['h']} px")
+            if r["orient"] or r["exemples"]: dessous.append(f"« {q} » : orientation {r['orient']}, exemples {r['exemples']}")
             if not all(re.match(r"^(tel:|sms:|https://)", h) for h in r["hrefs"]): tel.append(f"« {q} » : {r['hrefs']}")
             if re.search(r" [?!:;]|« | »", r["texte"]): typo.append(f"« {q} »")
         n_enc = sum(1 for x in PHRASES if x[2]); n_sans = len(PHRASES) - n_enc
@@ -128,6 +134,8 @@ def main():
         verifie("U1 l'encart est le premier bloc de la réponse, sous la question", not ordre, " ; ".join(ordre[:4]))
         verifie("U1 liens tel:, sms: ou https:, et cibles de 44 px au moins", not tel and not cibles, " ; ".join((tel + cibles)[:4]))
         verifie("U1 typographie : espace insécable avant « ? » et à l'intérieur des guillemets", not typo, " ; ".join(typo[:4]))
+        verifie("U8 sous un encart : ni « Pour vous orienter : vous êtes… » ni les exemples de questions", not dessous, " ; ".join(dessous[:4]))
+        verifie("U8 cas faux : sans encart, « Pour vous orienter » s'affiche (le contrôle le voit)", len(temoin) >= 1, str(temoin[:2]))
         verifie("U1 aucune erreur JavaScript", not err, " ; ".join(err[:2]))
 
         # U7 (même page : la liste de l'éditeur sans « frappe »)
@@ -139,7 +147,7 @@ def main():
 
         # U2
         lignes = []
-        for sit in ("couple", "enfant", "viol", "doute"):
+        for sit in ("couple", "famille", "enfant", "viol", "doute"):
             q = next(x[1] for x in PHRASES if x[2] == sit)
             ctx, pg, _ = ouvrir(1280, 900); pg.evaluate(CHERCHER, q); pg.wait_for_timeout(300)
             cols = pg.evaluate("() => getComputedStyle(document.querySelector('#urgence .urg-parties')).gridTemplateColumns.split(' ')")

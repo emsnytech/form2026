@@ -4,8 +4,10 @@
 // Chromium. Rien n'est chargé à part : l'encart s'affiche même si un fichier de données manque.
 //
 // Reconnaissance : la question telle qu'elle est tapée (minuscules, sans accents ni ponctuation), comparée mot à mot aux
-// expressions de la liste de l'éditeur, sans correction orthographique ni autre traitement. Ordre : viol ou agression
-// sexuelle ; parent auteur ; conjoint auteur ; enfant victime ; expressions directes ; proche témoin ; doute. En cas de doute
+// expressions de la liste de l'éditeur, sans correction orthographique ni autre traitement. Ordre : expressions neutres
+// retirées ; texte institutionnel sans marque personnelle écarté ; viol ou agression sexuelle ; personne âgée (doute) ;
+// conjoint qui frappe les enfants ou parent qui frappe l'autre (famille) ; parent auteur ; conjoint auteur ; enfant
+// victime ; expressions directes ; proche témoin ; doute. En cas de doute
 // (un mot de violence adressé à la personne, sans relation reconnue), l'encart « doute » s'affiche.
 (function (racine) {
   "use strict";
@@ -17,14 +19,23 @@
   }
   const cite = (t, liste) => (liste || []).some((x) => t.includes(norm(x)));
 
-  /** Situation reconnue dans la question : "viol", "viol_mineur", "enfant", "couple", "homme", "doute", ou "" (aucune). */
+  /** Situation reconnue dans la question : "viol", "viol_mineur", "famille", "enfant", "couple", "homme", "doute", ou "" (aucune). */
   function situation(q, R) {
     R = R || (DONNEES && DONNEES.reconnaissance); if (!R) return "";
-    const t = norm(q);
+    let t = norm(q);
     if (t.trim() === "") return "";
+    // Expressions neutres (« mort violente », « force majeure », « bat le record »…) : retirées avant la comparaison.
+    for (const n of R.neutres || []) t = t.split(norm(n)).join(" ");
+    // Texte institutionnel sans marque personnelle (« subvention association lutte contre les violences ») : aucun encart.
+    if (cite(t, R.institutionnel) && !cite(t, R.personnel)) return "";
     const age = t.match(/ j ai (\d{1,2}) ans /), mineur = cite(t, R.mineur) || (age && +age[1] < 18);
-    if (cite(t, R.viol)) return mineur ? "viol_mineur" : "viol";
+    // « Toucher » ne compte que si l'auteur est une personne (il, on, mon oncle, mon patron…).
+    if (cite(t, R.viol) || (cite(t, R.toucher) && cite(t, R.toucher_auteur))) return mineur ? "viol_mineur" : "viol";
     const v = cite(t, R.violence);
+    // Personne âgée (Ehpad, parent âgé) : encart « doute », jamais « enfant ».
+    if (cite(t, R.age_direct) || (cite(t, R.age) && (v || cite(t, R.doute_direct)))) return "doute";
+    // Un conjoint qui frappe les enfants, un parent qui frappe l'autre : 119 et 3919 dans le même encart.
+    if (v && (R.famille || []).some(([a, b]) => cite(t, a) && cite(t, b))) return "famille";
     if (v && cite(t, R.auteur_parent)) return "enfant";
     if (v && cite(t, R.auteur_couple_feminin)) return "homme";
     if (v && cite(t, R.auteur_couple)) return "couple";
