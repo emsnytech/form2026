@@ -252,6 +252,7 @@ def main():
     regimes_rg(ix)
     sous_prefectures(ix)
     exclusions(ix)
+    descriptions(ix)
     guichet_formalites(ix)
 
     print(f"\nDonnées de l'index : {compte['OK']} règle(s) passée(s), {compte['ALERTE']} alerte(s), {compte['ÉCHEC']} échec(s).")
@@ -365,6 +366,29 @@ def exclusions(ix):
     vu = {"entrée en forme de règle": bool(XE.valider(regle)), "entrée sans motif": bool(XE.valider(sans_motif)),
           "filtre qui écarte une démarche non listée": sorted(e2) != sorted(liste)}
     verifie(f"X2 cas faux vus : {', '.join(k for k, v in vu.items() if v)}", all(vu.values()), ", ".join(k for k, v in vu.items() if not v))
+
+
+def descriptions(ix):
+    """DC1 : descriptions_corrigees.json a sa forme (id, texte_dila, texte, motif, date ; jamais de règle) et chaque correction
+    est appliquée dans l'index (« d » = texte corrigé, « d_dila » = texte du jour de la DILA). DC2 : cas faux de forme (entrée
+    en règle, motif vide). DC3 : si la DILA change son texte, une alerte le dit et la correction reste ; cas faux : même texte,
+    aucune alerte."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import descriptions_corrigees as DC
+    doc = json.loads(DC.FICHIER.read_text(encoding="utf-8")) if DC.FICHIER.exists() else {"corrections": []}
+    par = {r["id"]: r for r in ix}; fautes = DC.valider(doc); mal = []
+    for x in doc.get("corrections", []):
+        r = par.get(x.get("id"))
+        if r is None: mal.append(f"{x.get('id')} absente de l'index"); continue
+        if r.get("d") != x["texte"] or "d_dila" not in r: mal.append(f"{x['id']} : correction non appliquée")
+    verifie(f"DC1 descriptions corrigées par l'éditeur ({len(doc.get('corrections', []))}) : forme, et appliquées dans l'index (d, d_dila)",
+            not fautes and not mal, " ; ".join(fautes + mal))
+    vu = {"entrée en forme de règle": bool(DC.valider({"corrections": [{"id": "SP-R1", "texte_dila": "a", "texte": "b", "motif": "m", "date": "2026-12-25", "si_titre_contient": "x"}]})),
+          "motif vide": bool(DC.valider({"corrections": [{"id": "SP-R1", "texte_dila": "a", "texte": "b", "motif": " ", "date": "2026-12-25"}]}))}
+    verifie(f"DC2 cas faux de forme vus : {', '.join(k for k, v in vu.items() if v)}", all(vu.values()), ", ".join(k for k, v in vu.items() if not v))
+    e = {"id": "SP-R1", "texte_dila": "Texte d'origine", "texte": "Texte corrigé", "motif": "m", "date": "2026-12-25"}
+    t1, a1 = DC.appliquer(e, "Texte nouveau de la DILA"); t2, a2 = DC.appliquer(e, "Texte  d'origine ")
+    verifie("DC3 texte de la DILA changé : alerte, correction gardée ; cas faux (même texte, aux espaces près) : aucune alerte",
+            t1 == "Texte corrigé" and a1 and "ALERTE" in a1 and t2 == "Texte corrigé" and a2 is None, f"{a1} / {a2}")
 
 
 def sous_prefectures(ix):

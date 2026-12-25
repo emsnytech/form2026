@@ -1,0 +1,12 @@
+{
+  "objet": "Descriptions de fiches service-public corrigées par l'éditeur pour le répertoire « Où faire sa démarche ? » : liste éditoriale, jamais de règle automatique. Chaque entrée porte l'identifiant, le texte fourni par la DILA au moment de la correction, le texte affiché, le motif et la date. build_index.py affiche le texte corrigé partout où la description s'affiche (résultat, fiche, version avec assistant) et garde le texte du jour de la DILA ; si la DILA change son texte, une alerte le signale, la correction reste en place et l'éditeur décide.",
+  "corrections": [
+    {
+      "id": "SP-R66553",
+      "texte_dila": "Permet de faire votre demande de prime d'activité, que vous soyez déjà allocataire de la Caf ou non",
+      "texte": "Permet de demander l'aide d'urgence aux victimes de violences conjugales, que vous soyez déjà allocataire de la Caf ou non.",
+      "motif": "la description de la DILA parle de la prime d'activité, alors que la démarche est l'aide d'urgence aux victimes de violences conjugales",
+      "date": "2026-12-25"
+    }
+  ]
+}

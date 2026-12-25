@@ -907,7 +907,10 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     [/ plafonnement | exonerations? | degrevements? | abattements? /, / plafonnement | exoner | degrev | abattement | reduction | baisse /],
     // taux personnalisé, acomptes : opération particulière sur le prélèvement
     [/ taux personnalise | acomptes? /, / taux | acomptes? | modifier | changer /],
-    [/ marins? | gens de mer | notaires? | clercs? | journalistes? | detenus? | frontaliers? | pensionnes? /, / marins? | mer | notaires? | clercs? | journalistes? | detenus? | prison | frontaliers? | pensionnes? /]];
+    [/ marins? | gens de mer | notaires? | clercs? | journalistes? | detenus? | frontaliers? | pensionnes? /, / marins? | mer | notaires? | clercs? | journalistes? | detenus? | prison | frontaliers? | pensionnes? /],
+    // fiche adressée aux victimes (d'une violence, d'un sinistre…) : un public particulier, que la question nomme par la
+    // victime ou par ce qu'elle a subi (consigne de recherche R1, 25 décembre 2026)
+    [/ victimes? /, / victimes? | violences? | violente?s? | agress\w* | attentats? | catastrophes? | sinistres? | accidents? | infractions? | plaintes? | harcel\w* | viols? | battue?s? /]];
   // Un organisme particulier cité avec le régime général (« Caf ou MSA », « Caf et MSA ») ne fait pas un cas particulier ;
   // « ASF » après « allocation de soutien familial » est le sigle de l'allocation, pas l'action sociale des ministères.
   const AVEC_REGIME_GENERAL = / caf (ou|et) (la )?msa | msa (ou|et) (la )?caf /g;
@@ -1087,6 +1090,11 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
   // Libellé d'une ressource service-public dans une carte.
   const libelleRessource = (r) => /imulateur/i.test(r.ty) ? "Savoir si j'y ai droit (simulateur)" : /Téléservice|selNG/i.test(r.ty) ? "Faire une demande en ligne"
     : /ormulaire/i.test(r.ty) ? "Formulaire" : /echerche/i.test(r.ty) ? "Outil de recherche" : r.t;
+  // Autre nom donné par la description d'une fiche service-public (« Le document employeur, dit attestation France Travail, … ») :
+  // la première phrase compte avec le titre pour la couverture complète, seulement quand elle nomme la démarche autrement
+  // (« dit », « appelé », « aussi appelé »). Consigne de recherche R1, 25 décembre 2026.
+  const AUTRE_NOM = /,\s*(?:aussi |également )?(?:dite?s?|appelée?s?|nommée?s?)\s/i;
+  const premierePhrase = (d) => { const p = String(d).split(/(?<=[.!?])\s/)[0]; return AUTRE_NOM.test(p) ? p : ""; };
   function search(ix, q, opt = {}) {
     const { pub = "", dep = "", source = "", k = 10, ouvertes = true, sansJumelles = false, sansFormulairesJumeaux = false } = opt;
     // Même titre qu'une démarche nationale : la nationale passe devant, la locale n'apparaît que si l'usager a choisi son
@@ -1113,7 +1121,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     // la fiche porte le nom même de la démarche cherchée.
     const motsQ = [...analyse(q).termes.keys()].filter((t) => !t.startsWith("« "));
     const titreComplet = motsQ.length && motsQ.length <= 4 && motsQ.length === groupes.length
-      ? (r) => { const tt = new Set(toks(r.t)); return motsQ.every((t) => tt.has(t)); } : () => false;
+      ? (r) => { const tt = new Set(toks(r.t + (r.k === "sp" && r.d ? " " + premierePhrase(r.d) : ""))); return motsQ.every((t) => tt.has(t)); } : () => false;
     const today = new Date().toISOString().slice(0, 10), out = [];
     // Démarche récente : publiée dans les 12 derniers mois (champ « dp » de l'index, date de publication du descriptif).
     const ilYaUnAn = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
