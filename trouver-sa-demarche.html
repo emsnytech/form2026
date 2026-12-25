@@ -310,6 +310,24 @@ details.desc .desc-txt{white-space:pre-line;color:var(--ink)}p.desc{font-size:15
 #vue-reponse>div:empty{display:none}
 .texte-ia .prep{margin:0 0 var(--esp-1)}
 .texte-ia{max-width:29em}
+/* Encart d'urgence (violences, urgence.js) : en tête de la réponse, avant tout autre bloc ; jetons de la charte. */
+.urgence{border:2px solid var(--urgent);border-left-width:8px;background:var(--urgent-fond);border-radius:var(--radius-md);padding:0 var(--esp-3) var(--esp-2);margin:0 0 var(--esp-3)}
+.urg-haut{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--esp-1) var(--esp-2);background:var(--urgent-fond);padding:var(--esp-2) 0;border-bottom:1px solid var(--line)}
+.urg-haut h2{font-size:20px;line-height:1.25;margin:0;flex:1 1 16rem}
+.urg-discretion{display:flex;align-items:center;gap:var(--esp-2)}
+.urg-traces{display:inline-flex;align-items:center;min-height:var(--cible-tactile)}
+.urg-traces-bas{display:none;margin:0}
+.urg-parties{display:grid;grid-template-columns:1fr 1fr;gap:var(--esp-3);margin:var(--esp-2) 0}
+.urg-parties h3{font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 var(--esp-1)}
+.urg-parties ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--esp-1)}
+.urg-parties .urg-num{width:100%}
+.urg-txt{display:block;flex:1 1 auto;text-align:left}
+.urg-lib{display:block;font-weight:700}
+.urg-note{display:block;font-weight:400;font-size:14px;line-height:1.3}
+.urg-source{font-size:14px;color:var(--muted);margin:0}
+.urg-ia{margin:0 0 var(--esp-3)}
+.urg-ia p{margin:0 0 var(--esp-1)}
+@media (max-width:640px){.urg-parties{grid-template-columns:1fr;gap:var(--esp-2)}.urg-traces-haut{display:none}.urg-traces-bas{display:block}}
 dialog{max-width:36rem;width:calc(100% - 32px);border:1px solid var(--line2);border-radius:14px;padding:20px 22px;background:var(--surface);color:var(--ink)}
 dialog::backdrop{background:color-mix(in srgb,var(--ink) 45%,transparent)}
 dialog h2{font-size:20px;margin:0 0 8px;font-weight:600}
@@ -339,7 +357,7 @@ dialog ul{margin:6px 0 0 1.1rem;padding:0;font-size:15px}dialog li{margin:4px 0}
       <label for="q" class="sr-only">Votre situation</label>
       <p class="q-aide" id="q-aide">Décrivez votre situation, avec votre commune.</p>
       <div class="saisie">
-        <textarea id="q" rows="2" aria-describedby="q-aide q-perso" placeholder="Ex. : Je n'arrive plus à payer ma facture d'électricité, j'habite à Rezé"></textarea>
+        <textarea id="q" rows="2" autocomplete="off" aria-describedby="q-aide q-perso" placeholder="Ex. : Je n'arrive plus à payer ma facture d'électricité, j'habite à Rezé"></textarea>
         <button type="submit" class="bouton grand" id="chercher" disabled>Chercher</button>
       </div>
       <p class="perso" id="q-perso" hidden>Sans nom, numéro, adresse ni information de santé&nbsp;: une commune suffit.</p>
@@ -411,6 +429,8 @@ dialog ul{margin:6px 0 0 1.1rem;padding:0;font-size:15px}dialog li{margin:4px 0}
 <section id="vue-reponse" hidden aria-labelledby="titre-reponse">
   <h1 class="sr-only" id="titre-reponse" tabindex="-1">Réponse à votre question</h1>
   <div id="fil"></div>
+  <section class="urgence" id="urgence" aria-labelledby="urg-titre" hidden></section>
+  <div class="urg-ia" id="urg-ia" hidden></div>
   <div id="rep-pastille"></div>
   <div id="rep-choix" class="choix"></div>
   <div id="rep-texte"></div>
@@ -428,7 +448,7 @@ dialog ul{margin:6px 0 0 1.1rem;padding:0;font-size:15px}dialog li{margin:4px 0}
   <p class="manque" id="rep-manque" hidden></p>
   <form id="ff" class="ff-bas">
     <label for="fq" class="sr-only">Une autre question</label>
-    <input id="fq" type="text" placeholder="Une autre question ?" aria-describedby="ff-perso">
+    <input id="fq" type="text" autocomplete="off" placeholder="Une autre question ?" aria-describedby="ff-perso">
     <button type="submit" class="bouton" id="fgo">Envoyer</button>
     <p class="perso" id="ff-perso" hidden>Sans donnée personnelle.</p>
   </form>
@@ -1783,6 +1803,87 @@ const Carte = (() => {
   return { leaflet, creer, fond, svg, marqueur, legende, COULEURS, FORMES: Object.keys(TRACES) };
 })();
 /*carte:fin*/</script>
+<script>/*urgence:début*/
+const URGENCES_DONNEES = {"date_validation":"2026-12-25","date_export":"2026-12-24","quitter":"https://meteofrance.com/","traces":"https://arretonslesviolences.gouv.fr/comment-effacer-mes-traces","reconnaissance":{"viol":["viol","viols","violee","violees","viole","violer","violes","agression sexuelle","agressions sexuelles","agresse sexuellement","agressee sexuellement","attouchement","attouchements","m a touchee","m a touche","me touche","inceste","abus sexuel","abus sexuels","abuse sexuellement","abusee sexuellement","abuse de moi","violences sexuelles","violence sexuelle"],"mineur":["mineur","mineure","college","lycee","collegien","collegienne","lyceen","lyceenne","mon oncle","mon pere","mon beau pere","mon frere","mon demi frere","mon cousin","mon grand pere","mon papi","mon papy","ma mere","mon prof","mon professeur","mon entraineur"],"violence":["frappe","frappent","frapper","frappee","frappes","frape","frapent","frapee","bat","bats","battent","battu","battue","battus","battues","batu","batue","tape","tapent","taper","tapee","cogne","cognent","violent","violente","violents","violentes","violence","violences","violance","violances","menace","menacent","menacee","maltraite","maltraitent","maltraitee","maltraites","maltraitance","maltrete","harcele","harcelent","harcelee","force","forcent","etrangle","etranglee","etrangler","peur","brutalise","brutalisee","gifle","giflee","gifles","coups","enferme","enfermee","insulte","humilie","humiliee","tuer"],"auteur_couple":["mon mari","mon conjoint","mon compagnon","mon copain","mon mec","mon ex","mon ex mari","mon concubin","mon petit ami","mon petit copain","mon fiance","son mari","son conjoint","son compagnon","son copain","son mec","son ex","son concubin","son petit ami","son fiance"],"auteur_couple_feminin":["ma femme","mon epouse","ma compagne","ma copine","ma conjointe","ma concubine","mon ex femme","ma petite amie","ma fiancee"],"auteur_parent":["mon pere","ma mere","mon beau pere","ma belle mere","mes parents","mon papa","ma maman","son pere","sa mere","son beau pere","sa belle mere","ses parents"],"enfant_victime":["enfant","enfants","mon fils","ma fille","mon bebe","mon enfant","mes enfants","un ado","une ado","adolescent","adolescente"],"enfant_subit":["est frappe","est frappee","sont frappes","est battu","est battue","se fait frapper","se fait battre","se fait taper","maltraite","maltraitee","maltraites","maltraitance","en danger"],"enfant_direct":["enfant maltraite","enfant maltraitee","enfants maltraites","enfant battu","enfant battue","enfant en danger","enfance en danger","maltraitance infantile","maltraitance d un enfant"],"couple_direct":["violences conjugales","violence conjugale","violance conjugale","violances conjugales","violence conjugal","violences conjugal","femme battue","femmes battues","je suis battue","je suis batue","je suis frappee","je suis frapee","aide d urgence pour quitter","quitter mon mari violent","quitter mon conjoint violent"],"homme_direct":["homme battu","hommes battus","je suis battu","je suis batu","je suis frappe"],"proche":["ma voisine","mon voisin","ma soeur","mon frere","mon amie","ma copine","ma cousine","ma tante","ma collegue","la voisine","le voisin"],"doute_direct":["je suis en danger","en danger chez moi","on me menace","menace de me tuer","menacer de me tuer","veut me tuer","menace de mort","menaces de mort","m a etranglee","m a etrangle","me harcele","me harcelent","on me frappe","on me bat","j ai ete frappee","j ai ete frappe","j ai ete battue","j ai ete agressee","j ai ete agresse"],"pronom_victime":["me","m","moi"]},"fiches":{"SP-F12544":"Violences conjugales","SP-F952":"Enfant victime de maltraitance","SP-F1526":"Viol commis sur une personne majeure","SP-F2274":"Mineur victime d'infraction sexuelle","SP-F1524":"Violences physiques ou psychologiques"},"numeros":{"17":{"libelle":"Police secours – 17","lien":"tel:17"},"114":{"libelle":"SMS au 114","lien":"sms:114"},"15":{"libelle":"Samu – 15","lien":"tel:15"},"3919":{"libelle":"Violences Femmes Info – 3919","lien":"tel:3919"},"116006":{"libelle":"116 006 – Aide aux victimes","lien":"tel:116006"},"119":{"libelle":"Enfance en danger – 119","lien":"tel:119"},"tchat119":{"libelle":"Tchat du 119","lien":"https://www.allo119.gouv.fr/besoin-daide?tchat=1"}},"encarts":{"couple":{"titre":"Vous subissez des violences, ou vous en êtes témoin ?","fiche":"SP-F12544","danger":[{"n":"17","note":"","fiche":"SP-F12544","preuves":["Police secours - 17","Composez le 17"]},{"n":"114","note":"si vous ne pouvez pas parler","fiche":"SP-F12544","preuves":["SMS gratuitement au 114","Si vous ne pouvez pas parler"]}],"parler":[{"n":"3919","note":"pour les femmes victimes et les témoins","fiche":"SP-F12544","preuves":["Violences Femmes Info - 3919","femmes victimes de violences, et les témoins"]},{"n":"116006","note":"de 9h à 20h","fiche":"SP-F12544","preuves":["116 006 - Numéro d'aide aux victimes","de 9h à 20h"]}]},"homme":{"titre":"Vous subissez des violences, ou vous en êtes témoin ?","fiche":"SP-F12544","danger":[{"n":"17","note":"","fiche":"SP-F12544","preuves":["Police secours - 17","Composez le 17"]},{"n":"114","note":"si vous ne pouvez pas parler","fiche":"SP-F12544","preuves":["SMS gratuitement au 114","Si vous ne pouvez pas parler"]}],"parler":[{"n":"116006","note":"de 9h à 20h","fiche":"SP-F12544","preuves":["116 006 - Numéro d'aide aux victimes","de 9h à 20h"]},{"n":"3919","note":"pour les femmes victimes et les témoins","fiche":"SP-F12544","preuves":["Violences Femmes Info - 3919","femmes victimes de violences, et les témoins"]}]},"enfant":{"titre":"Un enfant est en danger ?","fiche":"SP-F952","danger":[{"n":"17","note":"","fiche":"SP-F1524","preuves":["Police secours - 17","Composez le 17"]}],"parler":[{"n":"119","note":"pour les enfants et les adultes inquiets, 24h/24","fiche":"SP-F952","preuves":["Enfance en danger - 119","tout enfant ou adolescent victime de violences ou à toute personne préoccupée","24h/24"]},{"n":"tchat119","note":"moins de 18 ans, 7 jours/7 de 15 h à 20 h 30","fiche":"SP-F952","preuves":["allo119.gouv.fr","moins de 18 ans (7 jours/7 de 15 h à 20 h 30)"]}]},"viol":{"titre":"Vous avez subi un viol ou une agression sexuelle ?","fiche":"SP-F1526","danger":[{"n":"17","note":"","fiche":"SP-F1526","preuves":["Police secours - 17","Composez le 17"]},{"n":"15","note":"si vous avez besoin de soins","fiche":"SP-F1526","preuves":["Samu - 15","urgences médicales"]},{"n":"114","note":"si vous ne pouvez pas parler","fiche":"SP-F12544","preuves":["SMS gratuitement au 114","Si vous ne pouvez pas parler"]}],"parler":[{"n":"3919","note":"","fiche":"SP-F1526","preuves":["Violences Femmes Info - 3919"]},{"n":"116006","note":"de 9h à 20h","fiche":"SP-F1526","preuves":["116 006 - Numéro d'aide aux victimes","de 9h à 20h"]},{"n":"119","note":"si vous avez moins de 18 ans","fiche":"SP-F952","preuves":["Enfance en danger - 119","tout enfant ou adolescent victime de violences"]}]},"viol_mineur":{"titre":"Vous avez subi un viol ou une agression sexuelle ?","fiche":"SP-F2274","danger":[{"n":"17","note":"","fiche":"SP-F1526","preuves":["Police secours - 17","Composez le 17"]},{"n":"15","note":"si vous avez besoin de soins","fiche":"SP-F1526","preuves":["Samu - 15","urgences médicales"]},{"n":"114","note":"si vous ne pouvez pas parler","fiche":"SP-F12544","preuves":["SMS gratuitement au 114","Si vous ne pouvez pas parler"]}],"parler":[{"n":"3919","note":"","fiche":"SP-F1526","preuves":["Violences Femmes Info - 3919"]},{"n":"116006","note":"de 9h à 20h","fiche":"SP-F2274","preuves":["116 006 - Numéro d'aide aux victimes","de 9h à 20h"]},{"n":"119","note":"si vous avez moins de 18 ans","fiche":"SP-F952","preuves":["Enfance en danger - 119","tout enfant ou adolescent victime de violences"]}]},"doute":{"titre":"Vous êtes en danger ou victime ?","fiche":"SP-F1524","danger":[{"n":"17","note":"","fiche":"SP-F1524","preuves":["Police secours - 17","Composez le 17"]},{"n":"114","note":"si vous ne pouvez pas parler","fiche":"SP-F12544","preuves":["SMS gratuitement au 114","Si vous ne pouvez pas parler"]}],"parler":[{"n":"116006","note":"de 9h à 20h","fiche":"SP-F1524","preuves":["116 006 - Numéro d'aide aux victimes","de 9h à 20h"]}]}}};
+// Encarts d'urgence (violences) de « Où faire sa démarche ? » (consigne violences, décision de l'éditeur du 25 décembre 2026).
+// Source unique : assembler_page.py le recopie dans trouver-sa-demarche.html et dans la version avec assistant, précédé des
+// données de donnees/assistant/urgences.json (const URGENCES_DONNEES) ; scripts/assistant/test_urgence.py l'exécute dans
+// Chromium. Rien n'est chargé à part : l'encart s'affiche même si un fichier de données manque.
+//
+// Reconnaissance : la question telle qu'elle est tapée (minuscules, sans accents ni ponctuation), comparée mot à mot aux
+// expressions de la liste de l'éditeur, sans correction orthographique ni autre traitement. Ordre : viol ou agression
+// sexuelle ; parent auteur ; conjoint auteur ; enfant victime ; expressions directes ; proche témoin ; doute. En cas de doute
+// (un mot de violence adressé à la personne, sans relation reconnue), l'encart « doute » s'affiche.
+(function (racine) {
+  "use strict";
+  const DONNEES = typeof URGENCES_DONNEES !== "undefined" ? URGENCES_DONNEES : null;   // eslint-disable-line no-undef
+
+  function norm(s) {
+    return " " + String(s || "").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9]+/g, " ").trim() + " ";
+  }
+  const cite = (t, liste) => (liste || []).some((x) => t.includes(norm(x)));
+
+  /** Situation reconnue dans la question : "viol", "viol_mineur", "enfant", "couple", "homme", "doute", ou "" (aucune). */
+  function situation(q, R) {
+    R = R || (DONNEES && DONNEES.reconnaissance); if (!R) return "";
+    const t = norm(q);
+    if (t.trim() === "") return "";
+    const age = t.match(/ j ai (\d{1,2}) ans /), mineur = cite(t, R.mineur) || (age && +age[1] < 18);
+    if (cite(t, R.viol)) return mineur ? "viol_mineur" : "viol";
+    const v = cite(t, R.violence);
+    if (v && cite(t, R.auteur_parent)) return "enfant";
+    if (v && cite(t, R.auteur_couple_feminin)) return "homme";
+    if (v && cite(t, R.auteur_couple)) return "couple";
+    if (cite(t, R.enfant_direct) || (cite(t, R.enfant_victime) && cite(t, R.enfant_subit))) return "enfant";
+    if (cite(t, R.homme_direct)) return "homme";
+    if (cite(t, R.couple_direct)) return "couple";
+    if (v && cite(t, R.proche)) return "couple";
+    if (cite(t, R.doute_direct) || (v && cite(t, R.pronom_victime))) return "doute";
+    return "";
+  }
+
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Typographie : espace insécable avant « ? » et à l'intérieur des guillemets.
+  const typo = (s) => String(s).replace(/ ([?!:;])/g, " $1").replace(/« /g, "« ").replace(/ »/g, " »");
+  const DATE_FR = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); if (!m) return iso || "";
+    const mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+    return (+m[3] === 1 ? "1er" : +m[3]) + " " + mois[+m[2] - 1] + " " + m[1]; };
+
+  /** HTML de l'encart (contenu de <section id="urgence">), ou "" si la situation n'a pas d'encart. */
+  function html(sit, D) {
+    D = D || DONNEES; const E = D && D.encarts[sit]; if (!E) return "";
+    const bouton = (b) => { const N = D.numeros[b.n], ext = /^https?:/.test(N.lien);
+      return `<li><a class="bouton urg-num" href="${esc(N.lien)}"${ext ? ' target="_blank" rel="noopener"' : ""} data-n="${esc(b.n)}"><span class="urg-txt"><span class="urg-lib">${esc(typo(N.libelle))}</span>`
+        + (b.note ? `<span class="urg-note">${esc(typo(b.note))}</span>` : "") + `</span></a></li>`; };
+    // Fiches employées : la fiche de l'encart, puis celles d'où viennent les numéros, chacune une fois.
+    const fiches = [E.fiche, ...E.danger.concat(E.parler).map((b) => b.fiche)].filter((f, i, a) => a.indexOf(f) === i);
+    const lien = (f) => `<a href="https://www.service-public.gouv.fr/particuliers/vosdroits/${esc(f.slice(3))}" target="_blank" rel="noopener" data-fiche="${esc(f)}">${esc(typo("« " + D.fiches[f] + " »"))}</a>`;
+    const traces = `<a class="urg-traces" href="${esc(D.traces)}" target="_blank" rel="noopener">Effacer mes traces</a>`;
+    return `<div class="urg-haut"><h2 id="urg-titre">${esc(typo(E.titre))}</h2>`
+      + `<div class="urg-discretion"><button type="button" class="bouton secondaire" id="urg-quitter">Quitter cette page</button><span class="urg-traces-haut">${traces}</span></div></div>`
+      + `<div class="urg-parties"><div><h3>En danger maintenant</h3><ul>${E.danger.map(bouton).join("")}</ul></div>`
+      + `<div><h3>Pour en parler</h3><ul>${E.parler.map(bouton).join("")}</ul></div></div>`
+      + `<p class="urg-traces-bas">${traces}</p>`
+      + `<p class="urg-source">${typo("Numéros et horaires repris des fiches officielles " + fiches.map(lien).join(", ")
+        + " (service-public.gouv.fr, export du " + DATE_FR(D.date_export) + ").")}</p>`;
+  }
+
+  /** « Quitter cette page » : vide la question et la réponse, puis remplace la page par un site neutre (location.replace :
+   *  aucune entrée dans l'historique, « Précédent » ne ramène pas ici). */
+  function quitter(doc) {
+    doc = doc || document;
+    for (const id of ["q", "fq"]) { const e = doc.getElementById(id); if (e) e.value = ""; }
+    const v = doc.getElementById("vue-reponse"); if (v) v.innerHTML = "";
+    doc.title = "";
+    const url = (DONNEES && DONNEES.quitter) || "https://meteofrance.com/";
+    (racine.__urgenceQuitter || ((u) => racine.location.replace(u)))(url);   // __urgenceQuitter : point d'observation du contrôle
+  }
+
+  const Urgence = { norm, situation, html, quitter, typo, donnees: () => DONNEES };
+  if (typeof module !== "undefined" && module.exports) module.exports = Urgence; else racine.Urgence = Urgence;
+})(typeof window !== "undefined" ? window : globalThis);
+/*urgence:fin*/</script>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -1903,6 +2004,7 @@ function vueReponse() { $("vue-accueil").hidden = true; $("parcourir").hidden = 
 function vueAccueil() {
   if (ctrl) { try { ctrl.abort(); } catch (x) {} }
   if (/^#(parcourir|carte)/.test(location.hash)) try { window.history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  afficherUrgence("");
   history = []; $("vue-reponse").hidden = true; $("parcourir").hidden = true; $("vue-accueil").hidden = false; $("lien-nouvelle").hidden = true; $("q").value = ""; $("q").focus();
 }
 $("lien-nouvelle").addEventListener("click", (ev) => { ev.preventDefault(); vueAccueil(); });
@@ -2599,7 +2701,7 @@ function poserQuestion(q, html) { $("fil").innerHTML = `<div class="bulle">${esc
 // qu'il reste des questions, « Assistant IA (test) » (boutons de mode, 15 décembre 2026).
 function majAutreMode() {
   const el = $("autre-mode"), qi = ORIGINE === "citee" ? QUESTION_INITIALE : ORIGINE === "simple" ? QCOUR : "";
-  const versSimple = ORIGINE === "citee" && sample && qi, versIa = ORIGINE === "simple" && sample && qi && used() < MAX_LIBRES;
+  const versSimple = ORIGINE === "citee" && sample && qi, versIa = ORIGINE === "simple" && sample && qi && used() < MAX_LIBRES && !URG;
   el.innerHTML = versSimple ? `<button type="button" class="bouton secondaire" id="vers-simple">${ICONE_LOUPE}Recherche simple (sans IA)</button>`
     : versIa ? `<button type="button" class="bouton secondaire" id="vers-ia">${ICONE_ETOILE}Assistant IA (test)</button>` : "";
   el.hidden = !el.innerHTML;
@@ -2609,10 +2711,31 @@ $("autre-mode").addEventListener("click", (ev) => {
   if (b.id === "vers-simple") { $("q").value = QUESTION_INITIALE; rechercheSimple(); }
   if (b.id === "vers-ia") { const q = $("q").value.trim() || QCOUR; if (q) ask(q, true); }
 });
+// ---------- Encart d'urgence (violences, urgence.js) : en tête de la réponse ; aucune correction orthographique sur ces
+// questions ; dans la version avec assistant, rien n'est envoyé tant que la personne n'a pas cliqué sur « Poser la question
+// à l'assistant » (décision de l'éditeur du 25 décembre 2026).
+var URG = "", URG_Q = "";   // var : lu par vueAccueil, qui peut s'exécuter avant cette ligne
+function afficherUrgence(q) {
+  const el = $("urgence"), ia = $("urg-ia");
+  URG = window.Urgence ? Urgence.situation(q) : "";
+  el.innerHTML = URG ? Urgence.html(URG) : ""; el.hidden = !URG; ia.hidden = true; ia.innerHTML = "";
+  return URG;
+}
+function proposerAssistant(q, first) {
+  const ia = $("urg-ia"); URG_Q = q; ia.dataset.first = first ? "1" : "";
+  ia.innerHTML = `<p>Votre question n'a pas été envoyée à l'assistant&nbsp;: elle ne l'est que si vous cliquez sur ce bouton.</p>`
+    + `<button type="button" class="bouton secondaire" id="urg-ia-go">Poser la question à l'assistant</button>`;
+  ia.hidden = false;
+}
+document.addEventListener("click", (ev) => {
+  if (ev.target.closest("#urg-quitter")) { ev.preventDefault(); Urgence.quitter(); return; }
+  if (ev.target.closest("#urg-ia-go")) { const ia = $("urg-ia"), first = ia.dataset.first === "1"; ia.hidden = true; ia.innerHTML = ""; ask(URG_Q, first, true); }
+});
 function rechercheSimple() {
   const q0 = $("q").value.trim(); if (!q0 || !IX) return;
+  const urg = afficherUrgence(q0);
   // Tolérance aux fautes (Moteur.corriger) : la question corrigée n'est retenue, et dite en une ligne, que si elle change la réponse.
-  const c = Moteur.corriger(q0), opt0 = { pub: $("pub").value, dep: $("dep").value, k: 20 };
+  const c = urg ? { corrections: [], texte: q0 } : Moteur.corriger(q0), opt0 = { pub: $("pub").value, dep: $("dep").value, k: 20 };
   let q = q0, note = "";
   if (c.corrections.length) {
     const cle = (C) => (C.principal ? C.principal.id : "") + "|" + C.liste.slice(0, 5).map((r) => r.id).join(",");
@@ -2653,7 +2776,7 @@ function showPrepared(e) {
   if (ctrl) { try { ctrl.abort(); } catch (x) {} }
   cited = new Map(); seen = new Map(); traceLines = e.recherches.slice();
   history = [{ role: "user", content: consigne(e.q) }, { role: "assistant", content: e.texte }];
-  poserQuestion(e.q);
+  poserQuestion(e.q); afficherUrgence(e.q);
   const r = renderText(e.texte);
   $("rep-texte").innerHTML = `<div class="texte-ia"><p class="prep">Réponse préparée à l'avance, sans IA.${sample ? " Vous pouvez poursuivre avec l'assistant." : ""}</p>${r.html}</div>`;
   $("rep-choix").innerHTML = "";
@@ -2836,8 +2959,14 @@ function afficherChoix(choix) {
     if (sample && !busy) ask(`Département : ${DEPNAME[d] || d} (${d})`, false); else rechercheSimple(); }); }
 }
 
-async function ask(text, first) {
+async function ask(text, first, confirme) {
   if (busy || !sample || !IX) return;
+  // Question qui appelle l'encart d'urgence : l'encart et la recherche simple s'affichent, rien n'est envoyé sans le clic.
+  if (!confirme && window.Urgence && Urgence.situation(text)) {
+    if (first) { $("q").value = text; rechercheSimple(); } else afficherUrgence(text);
+    proposerAssistant(text, first); return;
+  }
+  if (first) afficherUrgence(text);
   if (used() >= MAX_LIBRES) { majQuota(); return; }
   use1();
   busy = true; $("chercher").disabled = true; $("fgo").disabled = true; $("autre-mode").hidden = true;

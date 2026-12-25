@@ -1,0 +1,115 @@
+{
+  "lisez_moi": "Encarts d'urgence (violences), liste tenue par l'éditeur (décision du 25 décembre 2026). « reconnaissance » : expressions comparées à la question telle qu'elle est tapée (minuscules, sans accents ni ponctuation), sans correction orthographique ; une expression vaut pour un mot ou une suite de mots entiers. « encarts » : numéros, libellés et fiche de chaque encart, validés par l'éditeur ; la page les affiche tels quels, sans lire contacts_sp.json, et ne se vide jamais seule. « preuves » : textes qu'un lieu de la fiche source (contacts_sp.json, « Où s'adresser » ou « Qui peut m'aider ») doit porter ; si un texte disparaît de la fiche, scripts/assistant/test_urgence.py échoue et l'encart garde le numéro validé.",
+  "date_validation": "2026-12-25",
+  "date_export": "2026-12-24",
+  "quitter": "https://meteofrance.com/",
+  "traces": "https://arretonslesviolences.gouv.fr/comment-effacer-mes-traces",
+  "reconnaissance": {
+    "viol": ["viol", "viols", "violee", "violees", "viole", "violer", "violes", "agression sexuelle", "agressions sexuelles", "agresse sexuellement", "agressee sexuellement", "attouchement", "attouchements", "m a touchee", "m a touche", "me touche", "inceste", "abus sexuel", "abus sexuels", "abuse sexuellement", "abusee sexuellement", "abuse de moi", "violences sexuelles", "violence sexuelle"],
+    "mineur": ["mineur", "mineure", "college", "lycee", "collegien", "collegienne", "lyceen", "lyceenne", "mon oncle", "mon pere", "mon beau pere", "mon frere", "mon demi frere", "mon cousin", "mon grand pere", "mon papi", "mon papy", "ma mere", "mon prof", "mon professeur", "mon entraineur"],
+    "violence": ["frappe", "frappent", "frapper", "frappee", "frappes", "frape", "frapent", "frapee", "bat", "bats", "battent", "battu", "battue", "battus", "battues", "batu", "batue", "tape", "tapent", "taper", "tapee", "cogne", "cognent", "violent", "violente", "violents", "violentes", "violence", "violences", "violance", "violances", "menace", "menacent", "menacee", "maltraite", "maltraitent", "maltraitee", "maltraites", "maltraitance", "maltrete", "harcele", "harcelent", "harcelee", "force", "forcent", "etrangle", "etranglee", "etrangler", "peur", "brutalise", "brutalisee", "gifle", "giflee", "gifles", "coups", "enferme", "enfermee", "insulte", "humilie", "humiliee", "tuer"],
+    "auteur_couple": ["mon mari", "mon conjoint", "mon compagnon", "mon copain", "mon mec", "mon ex", "mon ex mari", "mon concubin", "mon petit ami", "mon petit copain", "mon fiance", "son mari", "son conjoint", "son compagnon", "son copain", "son mec", "son ex", "son concubin", "son petit ami", "son fiance"],
+    "auteur_couple_feminin": ["ma femme", "mon epouse", "ma compagne", "ma copine", "ma conjointe", "ma concubine", "mon ex femme", "ma petite amie", "ma fiancee"],
+    "auteur_parent": ["mon pere", "ma mere", "mon beau pere", "ma belle mere", "mes parents", "mon papa", "ma maman", "son pere", "sa mere", "son beau pere", "sa belle mere", "ses parents"],
+    "enfant_victime": ["enfant", "enfants", "mon fils", "ma fille", "mon bebe", "mon enfant", "mes enfants", "un ado", "une ado", "adolescent", "adolescente"],
+    "enfant_subit": ["est frappe", "est frappee", "sont frappes", "est battu", "est battue", "se fait frapper", "se fait battre", "se fait taper", "maltraite", "maltraitee", "maltraites", "maltraitance", "en danger"],
+    "enfant_direct": ["enfant maltraite", "enfant maltraitee", "enfants maltraites", "enfant battu", "enfant battue", "enfant en danger", "enfance en danger", "maltraitance infantile", "maltraitance d un enfant"],
+    "couple_direct": ["violences conjugales", "violence conjugale", "violance conjugale", "violances conjugales", "violence conjugal", "violences conjugal", "femme battue", "femmes battues", "je suis battue", "je suis batue", "je suis frappee", "je suis frapee", "aide d urgence pour quitter", "quitter mon mari violent", "quitter mon conjoint violent"],
+    "homme_direct": ["homme battu", "hommes battus", "je suis battu", "je suis batu", "je suis frappe"],
+    "proche": ["ma voisine", "mon voisin", "ma soeur", "mon frere", "mon amie", "ma copine", "ma cousine", "ma tante", "ma collegue", "la voisine", "le voisin"],
+    "doute_direct": ["je suis en danger", "en danger chez moi", "on me menace", "menace de me tuer", "menacer de me tuer", "veut me tuer", "menace de mort", "menaces de mort", "m a etranglee", "m a etrangle", "me harcele", "me harcelent", "on me frappe", "on me bat", "j ai ete frappee", "j ai ete frappe", "j ai ete battue", "j ai ete agressee", "j ai ete agresse"],
+    "pronom_victime": ["me", "m", "moi"]
+  },
+  "fiches": {
+    "SP-F12544": "Violences conjugales",
+    "SP-F952": "Enfant victime de maltraitance",
+    "SP-F1526": "Viol commis sur une personne majeure",
+    "SP-F2274": "Mineur victime d'infraction sexuelle",
+    "SP-F1524": "Violences physiques ou psychologiques"
+  },
+  "numeros": {
+    "17": {"libelle": "Police secours – 17", "lien": "tel:17"},
+    "114": {"libelle": "SMS au 114", "lien": "sms:114"},
+    "15": {"libelle": "Samu – 15", "lien": "tel:15"},
+    "3919": {"libelle": "Violences Femmes Info – 3919", "lien": "tel:3919"},
+    "116006": {"libelle": "116 006 – Aide aux victimes", "lien": "tel:116006"},
+    "119": {"libelle": "Enfance en danger – 119", "lien": "tel:119"},
+    "tchat119": {"libelle": "Tchat du 119", "lien": "https://www.allo119.gouv.fr/besoin-daide?tchat=1"}
+  },
+  "encarts": {
+    "couple": {
+      "titre": "Vous subissez des violences, ou vous en êtes témoin ?",
+      "fiche": "SP-F12544",
+      "danger": [
+        {"n": "17", "note": "", "fiche": "SP-F12544", "preuves": ["Police secours - 17", "Composez le 17"]},
+        {"n": "114", "note": "si vous ne pouvez pas parler", "fiche": "SP-F12544", "preuves": ["SMS gratuitement au 114", "Si vous ne pouvez pas parler"]}
+      ],
+      "parler": [
+        {"n": "3919", "note": "pour les femmes victimes et les témoins", "fiche": "SP-F12544", "preuves": ["Violences Femmes Info - 3919", "femmes victimes de violences, et les témoins"]},
+        {"n": "116006", "note": "de 9h à 20h", "fiche": "SP-F12544", "preuves": ["116 006 - Numéro d'aide aux victimes", "de 9h à 20h"]}
+      ]
+    },
+    "homme": {
+      "titre": "Vous subissez des violences, ou vous en êtes témoin ?",
+      "fiche": "SP-F12544",
+      "danger": [
+        {"n": "17", "note": "", "fiche": "SP-F12544", "preuves": ["Police secours - 17", "Composez le 17"]},
+        {"n": "114", "note": "si vous ne pouvez pas parler", "fiche": "SP-F12544", "preuves": ["SMS gratuitement au 114", "Si vous ne pouvez pas parler"]}
+      ],
+      "parler": [
+        {"n": "116006", "note": "de 9h à 20h", "fiche": "SP-F12544", "preuves": ["116 006 - Numéro d'aide aux victimes", "de 9h à 20h"]},
+        {"n": "3919", "note": "pour les femmes victimes et les témoins", "fiche": "SP-F12544", "preuves": ["Violences Femmes Info - 3919", "femmes victimes de violences, et les témoins"]}
+      ]
+    },
+    "enfant": {
+      "titre": "Un enfant est en danger ?",
+      "fiche": "SP-F952",
+      "danger": [
+        {"n": "17", "note": "", "fiche": "SP-F1524", "preuves": ["Police secours - 17", "Composez le 17"]}
+      ],
+      "parler": [
+        {"n": "119", "note": "pour les enfants et les adultes inquiets, 24h/24", "fiche": "SP-F952", "preuves": ["Enfance en danger - 119", "tout enfant ou adolescent victime de violences ou à toute personne préoccupée", "24h/24"]},
+        {"n": "tchat119", "note": "moins de 18 ans, 7 jours/7 de 15 h à 20 h 30", "fiche": "SP-F952", "preuves": ["allo119.gouv.fr", "moins de 18 ans (7 jours/7 de 15 h à 20 h 30)"]}
+      ]
+    },
+    "viol": {
+      "titre": "Vous avez subi un viol ou une agression sexuelle ?",
+      "fiche": "SP-F1526",
+      "danger": [
+        {"n": "17", "note": "", "fiche": "SP-F1526", "preuves": ["Police secours - 17", "Composez le 17"]},
+        {"n": "15", "note": "si vous avez besoin de soins", "fiche": "SP-F1526", "preuves": ["Samu - 15", "urgences médicales"]},
+        {"n": "114", "note": "si vous ne pouvez pas parler", "fiche": "SP-F12544", "preuves": ["SMS gratuitement au 114", "Si vous ne pouvez pas parler"]}
+      ],
+      "parler": [
+        {"n": "3919", "note": "", "fiche": "SP-F1526", "preuves": ["Violences Femmes Info - 3919"]},
+        {"n": "116006", "note": "de 9h à 20h", "fiche": "SP-F1526", "preuves": ["116 006 - Numéro d'aide aux victimes", "de 9h à 20h"]},
+        {"n": "119", "note": "si vous avez moins de 18 ans", "fiche": "SP-F952", "preuves": ["Enfance en danger - 119", "tout enfant ou adolescent victime de violences"]}
+      ]
+    },
+    "viol_mineur": {
+      "titre": "Vous avez subi un viol ou une agression sexuelle ?",
+      "fiche": "SP-F2274",
+      "danger": [
+        {"n": "17", "note": "", "fiche": "SP-F1526", "preuves": ["Police secours - 17", "Composez le 17"]},
+        {"n": "15", "note": "si vous avez besoin de soins", "fiche": "SP-F1526", "preuves": ["Samu - 15", "urgences médicales"]},
+        {"n": "114", "note": "si vous ne pouvez pas parler", "fiche": "SP-F12544", "preuves": ["SMS gratuitement au 114", "Si vous ne pouvez pas parler"]}
+      ],
+      "parler": [
+        {"n": "3919", "note": "", "fiche": "SP-F1526", "preuves": ["Violences Femmes Info - 3919"]},
+        {"n": "116006", "note": "de 9h à 20h", "fiche": "SP-F2274", "preuves": ["116 006 - Numéro d'aide aux victimes", "de 9h à 20h"]},
+        {"n": "119", "note": "si vous avez moins de 18 ans", "fiche": "SP-F952", "preuves": ["Enfance en danger - 119", "tout enfant ou adolescent victime de violences"]}
+      ]
+    },
+    "doute": {
+      "titre": "Vous êtes en danger ou victime ?",
+      "fiche": "SP-F1524",
+      "danger": [
+        {"n": "17", "note": "", "fiche": "SP-F1524", "preuves": ["Police secours - 17", "Composez le 17"]},
+        {"n": "114", "note": "si vous ne pouvez pas parler", "fiche": "SP-F12544", "preuves": ["SMS gratuitement au 114", "Si vous ne pouvez pas parler"]}
+      ],
+      "parler": [
+        {"n": "116006", "note": "de 9h à 20h", "fiche": "SP-F1524", "preuves": ["116 006 - Numéro d'aide aux victimes", "de 9h à 20h"]}
+      ]
+    }
+  }
+}
