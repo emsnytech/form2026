@@ -9,7 +9,7 @@ encore et la suite du projet, le fonctionnement de la recherche, la version avec
 personnelles, l'appel à contribution. Aucun nombre n'y est écrit à la main : volumes et date de l'index viennent de
 donnees/assistant/index_meta.json (build_index.py), le nombre de France services de france_services.json, les chiffres
 d'Aides-territoires du rapport de la PR 69 (rapport_aides_territoires.md). Le cadre d'entrée est ensuite écrit par
-scripts/sync_cadre.py entre ses marqueurs. Le nom du répertoire (titre, sous-titre, nom court) est relu dans
+scripts/sync_cadre.py entre ses marqueurs. Le nom du répertoire (nom affiché, titre, sous-titre, nom court) est relu dans
 trouver-sa-demarche.html (bloc « nom-repertoire », seule constante du gabarit).
 """
 import datetime, html, json, re, sys
@@ -122,6 +122,7 @@ a{color:var(--accent)}a:hover{color:var(--accent-fonce)}
 .tete .l{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
 .marque{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .marque a.nom{font-weight:600;font-size:17px;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.marque a.nom{gap:0 10px}.marque .nom-st{font-weight:400;font-size:15px;color:var(--muted)}
 .badge-demo{font-size:13px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:2px 10px;text-decoration:none}
 .tete nav{display:flex;gap:4px 20px;flex-wrap:wrap;font-size:15px}
 .tete nav a{min-height:44px;display:inline-flex;align-items:center}
@@ -133,6 +134,7 @@ h3{margin:22px 0 6px;font-size:17px;font-weight:600}
 .chapo{font-size:18px;color:var(--muted);margin:0}
 .retour{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
 ul{padding-left:1.2em}li{margin:.35em 0}
+code,main a{overflow-wrap:anywhere}
 .sommaire{margin:20px 0 0;padding:14px 18px;border:1px solid var(--line2);border-radius:12px;font-size:15px}
 .sommaire ul{margin:4px 0 0;columns:2;column-gap:32px}.sommaire li{margin:0;break-inside:avoid}.sommaire a{display:inline-flex;min-height:44px;align-items:center}
 .sources{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin:14px 0}
@@ -155,6 +157,7 @@ ul{padding-left:1.2em}li{margin:.35em 0}
 .ou{font-size:12px;color:var(--muted)}
 .acc{font-weight:500}.acc .ico{color:currentColor}.acc-tc{color:var(--acc-tc)}.acc-pc{color:var(--acc-pc)}.acc-nc{color:var(--acc-nc)}.acc-inconnue{color:var(--muted)}
 .vig .ico{color:var(--vig)}
+@media (max-width:599px){.marque a.nom{flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.25}.marque .nom-st{font-size:13px}}
 @media (max-width:720px){.l{padding:0 16px}main.l{padding-top:24px}.sources{grid-template-columns:1fr}.sc-arrow{transform:rotate(90deg);justify-self:center}.sommaire ul{columns:1}}
 """
 
@@ -196,7 +199,7 @@ def page():
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Comment ça marche — {nom['nom_court']}</title>
+<title>Comment ça marche — {nom['nom']}</title>
 <meta name="description" content="{nom['sous_titre']} Ce que fait le répertoire, sources, limites, version avec assistant et données personnelles.">
 <link rel="stylesheet" href="commun.css">
 <style>
@@ -207,7 +210,7 @@ def page():
 {icones()}
 <header class="tete"><div class="l">
   <div class="marque">
-    <a class="nom" href="trouver-sa-demarche.html">{nom['titre']}</a>
+    <a class="nom" href="trouver-sa-demarche.html"><span class="nom-m">{nom['nom']}</span> <span class="nom-st">{nom['titre']}</span></a>
     <a class="badge-demo" href="./">Démonstrateur FORM 2026</a>
   </div>
   <nav aria-label="Liens du démonstrateur">
@@ -306,7 +309,7 @@ def page():
     <li><strong>Recherche&nbsp;:</strong> une recherche locale (BM25, dans votre navigateur) interroge le répertoire. Dans la version avec assistant, l'IA (Claude) reformule votre situation en vocabulaire administratif, lance plusieurs recherches, ouvre le détail des résultats et rédige une réponse. Chaque élément cité renvoie à sa source&nbsp;; aucune adresse n'est inventée. Sans assistant, la recherche simple donne les mêmes cartes, le même «&nbsp;Où aller&nbsp;» et les mêmes liens&nbsp;; elle ne cite qu'une phrase tirée de la fiche officielle, jamais un texte rédigé.</li>
     <li><strong>Ce qui est propre à FORM&nbsp;:</strong> pour une démarche en ligne, le nombre de champs, les pièces justificatives demandées, les données préremplies (SIRET, RNA, IBAN, quotient familial…) et le volume de dossiers déposés&nbsp;; le rattachement aux moments de vie&nbsp;; le lien entre fiche service-public et formulaire en ligne quand il existe.</li>
     <li><strong>Limites&nbsp;:</strong> le répertoire ne couvre que ce qui est publié en open data. Les téléservices des autres sites publics (impots.gouv, CAF, ANTS…) n'y figurent que lorsqu'une fiche service-public y renvoie, et les démarches encore sur papier ou par courriel n'y sont pas. Une démarche locale n'est pertinente que pour son territoire. Le répertoire oriente&nbsp;; il ne dit pas si vous avez droit à une aide.</li>
-    <li><strong>Où aller&nbsp;:</strong> votre code postal donne votre commune (API Géo de l'État). Le service local compétent pour votre commune vient de l'Annuaire de l'administration (DILA), interrogé avec le seul code de la commune&nbsp;; la France services la plus proche, de la liste des structures labellisées (ANCT). Les téléphones et adresses électroniques affichés sont ceux que ces deux sources publient pour chaque service.</li>
+    <li><strong>Où aller&nbsp;:</strong> votre code postal donne votre commune (API Géo de l'État). Le service local compétent pour votre commune vient de l'Annuaire de l'administration (DILA), interrogé avec le code de la commune et le type de guichet&nbsp;; la France services la plus proche, de la liste des structures labellisées (ANCT). Les téléphones et adresses électroniques affichés sont ceux que ces deux sources publient pour chaque service.</li>
     <li><strong>Données&nbsp;:</strong> descriptif des démarches publiées sur demarche.numerique.gouv.fr (data.gouv.fr, extraction du {date}), base FORM&nbsp;2026 (champs et pièces justificatives, codification des publics et moments de vie), fiches de service-public.gouv.fr (DILA, licence ouverte{date_dila}). Les adresses électroniques et numéros de téléphone sont retirés de l'index.</li>
     <li><strong>Accueil&nbsp;:</strong> «&nbsp;Les plus demandées&nbsp;» croise l'Observatoire de la qualité des démarches en ligne (DINUM) et les volumes de dossiers du descriptif, variantes départementales regroupées&nbsp;; «&nbsp;À la une&nbsp;» réunit les démarches publiées depuis moins de 30&nbsp;jours et celles de saison, classées par urgence, dossiers déposés et échéance. Les deux listes sont proposées par la mise à jour, puis validées par l'éditeur.</li>
   </ul>
@@ -351,9 +354,10 @@ def page():
   <h2 id="donnees">Données personnelles</h2>
   <ul>
     <li>Décrivez votre situation sans donnée personnelle&nbsp;: ni nom, ni numéro (sécurité sociale, titre de séjour, IBAN, téléphone), ni adresse précise, ni information de santé. Une commune suffit&nbsp;: n'indiquez ni votre adresse ni votre nom. Les numéros et adresses électroniques reconnus sont retirés avant l'envoi.</li>
-    <li>La recherche simple se fait entièrement dans votre navigateur&nbsp;: votre question n'est envoyée nulle part.</li>
-    <li>Votre code postal sert uniquement à trouver votre commune (API Géo de l'État). Rien d'autre n'est envoyé. Quand votre question nomme une seule commune, elle sert de la même façon à trouver «&nbsp;Où aller&nbsp;»&nbsp;: seul le code de la commune est envoyé, jamais le texte de votre question.</li>
-    <li>Seuls le code postal (API Géo) et le code de la commune (Annuaire de l'administration) quittent le navigateur.</li>
+    <li>La recherche simple fonctionne dans votre navigateur&nbsp;: le texte de votre question n'est jamais envoyé.</li>
+    <li>Pour trouver votre commune, le code postal que vous tapez est envoyé à l'API Géo de l'État.</li>
+    <li>Pour trouver les guichets, le code de votre commune (celle du code postal, ou celle que nomme votre question) et le type de guichet déduit de votre question (mairie, préfecture, gendarmerie…) sont envoyés à l'Annuaire de l'administration (DILA).</li>
+    <li>Quand vous ouvrez une carte, la zone affichée est envoyée à l'IGN (Géoplateforme), ou à OpenStreetMap si l'IGN ne répond pas. Le programme qui dessine la carte (Leaflet) est téléchargé depuis cdnjs (Cloudflare), qui ne reçoit ni votre question ni la zone.</li>
     <li>Dans la version avec assistant, vos questions sont traitées par Anthropic sous votre compte Claude&nbsp;; FORM 2026 ne les reçoit ni ne les conserve.</li>
   </ul>
 

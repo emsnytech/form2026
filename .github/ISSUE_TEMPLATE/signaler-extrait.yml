@@ -1,5 +1,5 @@
 name: Signaler un extrait de retour d'usager
-description: Un extrait de Services Publics+ affiché sous un point de vigilance de « Où faire sa démarche ? » qui permettrait de reconnaître quelqu'un, ou qui ne devrait pas être publié.
+description: Un extrait de Services Publics+ affiché sous un point de vigilance de DÉMAT'IA (« Où faire sa démarche ? ») qui permettrait de reconnaître quelqu'un, ou qui ne devrait pas être publié.
 title: "Extrait à retirer : "
 labels: ["signalement-extrait"]
 body:

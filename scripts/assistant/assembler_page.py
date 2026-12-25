@@ -10,8 +10,8 @@ scripts/sync_nav.py). Les tests (test_moteur.js) portent donc sur le code exact 
     python3 scripts/assistant/assembler_page.py --check   # n'écrit rien, sort en erreur (1) si la page diffère
     python3 scripts/assistant/assembler_page.py --depuis <cartographie>/assistant/page.html
 
-Le nom du répertoire (titre, sous-titre, nom court) est une seule constante du gabarit, le bloc JSON « nom-repertoire » :
-les {{titre}}, {{sous_titre}} et {{nom_court}} du gabarit en sont remplis, et page_comment.py le relit dans la page.
+Le nom du répertoire (nom affiché, titre, sous-titre, nom court) est une seule constante du gabarit, le bloc JSON « nom-repertoire » :
+les {{nom}}, {{titre}}, {{sous_titre}} et {{nom_court}} du gabarit en sont remplis, et page_comment.py le relit dans la page.
 
 --depuis repart du gabarit de l'auteur (page.html, hors du dépôt, comme les sources de build_index.py) et en produit :
 - la page FORM, avec les adaptations listées dans ADAPTATIONS (en-tête du gabarit retiré, chemins des données et des pages
@@ -141,7 +141,7 @@ def liens_nouvel_onglet(t):
 
 
 def nom_repertoire(texte):
-    """Titre, sous-titre et nom court du répertoire : bloc JSON « nom-repertoire » du gabarit (ou de la page assemblée)."""
+    """Nom affiché, titre, sous-titre et nom court du répertoire : bloc JSON « nom-repertoire » du gabarit (ou de la page assemblée)."""
     m = re.search(r'<script type="application/json" id="nom-repertoire">(.*?)</script>', texte, re.S)
     if not m:
         sys.exit("gabarit : bloc « nom-repertoire » absent ; rien n'est écrit")
@@ -149,9 +149,9 @@ def nom_repertoire(texte):
 
 
 def adapter(gabarit, adaptations=None):
-    # Nom du répertoire : {{titre}}, {{sous_titre}} et {{nom_court}} remplacés partout, depuis la seule constante du gabarit.
+    # Nom du répertoire : {{nom}}, {{titre}}, {{sous_titre}} et {{nom_court}} remplacés partout, depuis la seule constante du gabarit.
     nom = nom_repertoire(gabarit)
-    t = re.sub(r"\{\{(titre|sous_titre|nom_court)\}\}", lambda m: nom[m[1]], gabarit)
+    t = re.sub(r"\{\{(nom|titre|sous_titre|nom_court)\}\}", lambda m: nom[m[1]], gabarit)
     if "{{" in re.sub(r"<script>.*?</script>", "", t, flags=re.S):
         sys.exit("gabarit : un {{…}} n'a pas été remplacé ; rien n'est écrit")
     for motif, rempl in (ADAPTATIONS if adaptations is None else adaptations):

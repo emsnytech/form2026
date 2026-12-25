@@ -43,6 +43,8 @@ jobs:
         run: python3 scripts/sync_accueil.py --check
       - name: "Accueil : bloc DÉMAT'IA présent, moteur jamais dans « À la une », cas faux (A1 à A4)"
         run: python3 scripts/test_accueil.py
+      - name: "Nom affiché : en-tête et titre du moteur et de « Comment ça marche » = bloc nom-repertoire, cas faux (N1 à N4)"
+        run: python3 scripts/assistant/test_nom.py
       - name: Le moteur du répertoire « Où faire sa démarche ? » est celui de scripts/assistant/moteur.js
         run: python3 scripts/assistant/assembler_page.py --check
       - name: Le moteur du répertoire « Où faire sa démarche ? » passe les situations de référence
@@ -124,3 +126,5 @@ jobs:
         run: python3 -u scripts/assistant/test_votre_demarche.py
       - name: "Encarts d'urgence (violences) : encart attendu pour chaque phrase, discrétion, assistant sans envoi avant le clic, sources des numéros, cas faux (Playwright)"
         run: python3 -u scripts/assistant/test_urgence.py
+      - name: "Recherche simple : aucune requête ne contient le texte de la question, cartes comprises, cas faux (R1 à R5, Playwright)"
+        run: python3 -u scripts/assistant/test_requetes.py
