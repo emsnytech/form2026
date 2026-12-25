@@ -1213,7 +1213,7 @@
     // opt.avant === false : la carte n'affiche pas « Avant de commencer » (« Démarches possibles ») ; tout va dans le « ? »,
     // y compris le lien vers le formulaire à vide de Démarche Numérique.
     const A = opt.avant === false ? { lignes: [] } : avantDeCommencer(r, meta), dansAvant = (cle) => A.lignes.some((l) => l.cle === cle);
-    const min = (t) => t.charAt(0).toLowerCase() + t.slice(1), org = r.on || r.oa || r.o || "";
+    const min = (t) => t.charAt(0).toLowerCase() + t.slice(1), org = r.on || r.oa || r.ov || r.o || "";
     // « ls » : site d'origine d'un lien qui menait à une page de connexion (le lien mène alors à la fiche service-public).
     const site = r.k === "dn" ? "Démarche Numérique" : siteLisible(opt.site || r.ls || r.l);
     const det = S.voies.map((voie, i) => ({ ico: ICO[voie[0]],
@@ -1235,7 +1235,7 @@
     // Démarche passée en nationale : la ligne affiche l'entité qui la publie (Sirene) ; l'organisme déclaré est rappelé ici.
     // Démarche déclarée pour plusieurs ministères (« zones » du descriptif) : tous sont nommés.
     if (r.k === "dn" && (r.z || []).length >= 2) det.push({ ico: ICO.organisme, texte: `Ministères : ${r.z.join(" ; ")}`, organisme: true });
-    if (r.k === "dn" && r.on) det.push({ ico: ICO.organisme, texte: `Déclarée par : ${r.oa || r.o}`, titre: `Publiée par ${/^Ministère /.test(r.on) ? "le " + min(r.on) : r.on} (base Sirene), pour toute la France`, organisme: true });
+    if (r.k === "dn" && r.on) det.push({ ico: ICO.organisme, texte: `Déclarée par : ${r.oa || r.ov || r.o}`, titre: `Publiée par ${/^Ministère /.test(r.on) ? "le " + min(r.on) : r.on} (base Sirene), pour toute la France`, organisme: true });
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }

@@ -213,7 +213,7 @@ def main():
         l.sort(key=lambda r: -r["n"]); tete = l[0]
         deps = {r["dep"] for r in l if r.get("dep")}
         pg = programme(tete["t"])
-        cand_dn.append({"cle": k, "titre": pg[1] if pg and len(l) > 1 else tete["t"], "organisme": tete["o"] if len(deps) <= 1 else f"{len(l)} démarches départementales",
+        cand_dn.append({"cle": k, "titre": pg[1] if pg and len(l) > 1 else tete["t"], "organisme": (tete.get("ov") or tete["o"]) if len(deps) <= 1 else f"{len(l)} démarches départementales",
                         "dossiers": sum(r["n"] for r in l), "dossiers_arrondis": arrondi(sum(r["n"] for r in l)), "variantes": len(l),
                         "ids": [r["id"] for r in l[:50]], "requete": tete["t"] if len(l) == 1 else (pg[1] if pg else k), "pro": pro})
     cand_dn.sort(key=lambda c: -c["dossiers"])
@@ -304,7 +304,7 @@ process.stdin.on('data',d=>s+=d).on('end',()=>{ const out={}; for (const q of JS
         pg = programme(r["t"]); cr = next((c for c in CRISES if c[0] == k), None)
         ouvertes = sum(1 for x in l if not x[0].get("fe") or x[0]["fe"] >= meta["date_export"])
         titre = cr[1] if cr else pg[1] if pg and len(l) > 1 else r["t"]
-        organisme = r["o"] if len(l) == 1 else f"{ouvertes} démarche{'s' if ouvertes > 1 else ''} ouverte{'s' if ouvertes > 1 else ''}" if cr else f"{len(l)} démarches départementales"
+        organisme = (r.get("ov") or r["o"]) if len(l) == 1 else f"{ouvertes} démarche{'s' if ouvertes > 1 else ''} ouverte{'s' if ouvertes > 1 else ''}" if cr else f"{len(l)} démarches départementales"
         une.append({"cle": k, "titre": titre, "organisme": organisme, "portee": portee, "etiquette": ed["etiquette"].get(k, etiq),
                     "dossiers": sum(x[0]["n"] for x in l), "publiee": max((x[0].get("dp") or "") for x in l), "echeance": None if echeance == "9999" else echeance,
                     "variantes": len(l), "ids": [x[0]["id"] for x in l[:50]], "requete": cr[2] if cr else r["t"] if len(l) == 1 else k})

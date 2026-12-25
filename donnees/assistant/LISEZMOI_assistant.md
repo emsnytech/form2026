@@ -32,6 +32,9 @@ Le volume de dossiers affiché est celui du descriptif, cumulé depuis la créat
 - **Pages de navigation DILA** : types « Dossier », « Recherche guidée », « Outil de recherche » et `outilRechercheNG`, ainsi que les doublons d'identifiant et les fiches sans titre.
 - **Adresses électroniques et numéros de téléphone** : retirés de tous les textes, par `masquer()` et `masquer_tel()` de `scripts/retirer_contacts.py`.
 
+- **Démarches écartées par l'éditeur** : `exclusions_editeur.json`, liste éditoriale (identifiant, motif, date), jamais de règle automatique ; 19 démarches au 25 décembre 2026 (webinaires et formations destinés aux agents, validés un à un ; une démarche intitulée « webinaire » dont la description s'adresse aux candidats n'est pas écartée).
+- **Organisme vide ou réduit à un signe** (« », « * », « -- », « . »…) : pas d'exclusion ; la page affiche à la place le nom du service déclaré (clé `ov`, 10e colonne du slim), sinon « Organisme non précisé » ; l'organisme déclaré reste dans `o`. Un nom de service douteux (adresse électronique, téléphone, civilité, nom de département seul) n'est pas affiché et `build_index.py` le liste (« ov douteux »). Contrôle OV1 de `test_donnees.py`.
+
 `build_index.py` affiche à chaque construction le nombre de démarches gardées et écartées, par motif.
 
 ## Portée des démarches en ligne
