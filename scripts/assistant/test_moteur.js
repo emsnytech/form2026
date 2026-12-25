@@ -47,12 +47,15 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   const ouvertes=R.filter(CASI);
   if(!ouvertes.length){ console.log(`ATTENTE R2 aucune démarche ouverte « CASI » ou « fonds d'urgence » du ${D} ou nationale dans l'index`); attente++; }
   else verifie(`R2 une démarche ouverte « CASI » ou « fonds d'urgence » du ${D} ou nationale dans les 3 premiers (candidates : ${ids(ouvertes).slice(0,5).join(' ')})`, t3.some(CASI), ids(t3).join(' '));
-  // L'exception de SP-R66553 en 5e position (24 décembre 2026) est retirée : les fiches adressées aux victimes sont un public
-  // particulier que la question doit nommer (PUBLICS_PRECIS, consigne de recherche R1, 25 décembre 2026).
-  const r2ok=(l)=>!l.some((r)=>/violences? conjugal/i.test(r.t));
-  verifie('R2 aucune aide aux victimes de violences conjugales dans les 5 premiers', r2ok(t5), ids(t5).join(' '));
-  { const e=R.find(r=>r.id==='SP-R66553')||{id:'SP-R66553',t:'violences conjugales'}, x={id:'X',t:'autre'};
-    verifie('R2 cas faux : SP-R66553 en 5e position échoue ; cinq résultats sans aide aux victimes passent', !r2ok([x,x,x,x,e])&&r2ok([x,x,x,x,x]), ''); } }
+  // Exception nommée (décision de l'éditeur du 24 décembre 2026) : SP-R66553, aide d'urgence aux victimes de violences conjugales
+  // (fiche DILA dont la description parle à tort de la prime d'activité), sort en 5e position depuis la fermeture de DN-156662.
+  // Tolérée à cette seule position ; toute autre aide de ce type, ou SP-R66553 plus haut, échoue. À retirer par la PR de recherche.
+  const EXC_R2={id:'SP-R66553',rang:5,date:'2026-12-24',raison:"fermeture de DN-156662 ; description DILA erronée, correction prévue dans une PR de recherche"};
+  const r2ok=(l)=>l.every((r,i)=>!/violences? conjugal/i.test(r.t)||(r.id===EXC_R2.id&&i+1===EXC_R2.rang));
+  verifie(`R2 aucune aide aux victimes de violences conjugales dans les 5 premiers (exception nommée : ${EXC_R2.id} en ${EXC_R2.rang}e position seulement, ${EXC_R2.date})`, r2ok(t5), ids(t5).join(' '));
+  { const v={id:'SP-RX',t:"Aide d'urgence aux victimes de violences conjugales"}, e=R.find(r=>r.id===EXC_R2.id)||{id:EXC_R2.id,t:'violences conjugales'}, x={id:'X',t:'autre'};
+    const f1=[x,x,x,e,x], f2=[x,x,x,x,v], f3=[x,x,x,x,e];
+    verifie('R2 cas faux : SP-R66553 en 4e position, ou une autre aide aux victimes en 5e, échouent ; SP-R66553 en 5e passe', !r2ok(f1)&&!r2ok(f2)&&r2ok(f3), ''); } }
 // AT (consigne de recherche R1, 25 décembre 2026) : « attestation employeur france travail » : SP-F2867 (le document remis au
 // salarié, « dit attestation France Travail » dans sa description) dans les 3 premiers ; SP-R14578 reste une réponse acceptée.
 { const q="attestation employeur france travail", l=ids(top(q,{},3)), ok3=(x)=>x.includes('SP-F2867');
@@ -67,6 +70,11 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   const ok=(l,att)=>Object.entries(att).every(([n,ids])=>ids.every(i=>l.slice(0,+n).includes(i)));
   for(const [q,att] of ATT){ const l=ids(top(q,{},6));
     verifie(`VC « ${q} » : ${Object.entries(att).map(([n,x])=>x.join(' ')+' dans les '+n+' premiers').join(' ; ')}`, ok(l,att), l.join(' ')); }
+  // « aide d'urgence pour quitter mon conjoint » (25 décembre 2026) : une aide d'urgence aux victimes dans les 3 premiers ; un
+  // changement du moteur l'avait fait passer de la 1re à la 8e position.
+  { const l=ids(top("aide d'urgence pour quitter mon conjoint",{},3)), aide=(x)=>x.some(i=>['SP-R66524','SP-R66552','SP-R66553'].includes(i));
+    verifie("VC « aide d'urgence pour quitter mon conjoint » : une aide d'urgence aux victimes dans les 3 premiers", aide(l), l.join(' '));
+    verifie("VC cas faux : aucune aide aux victimes dans les 3 premiers échoue", !aide(['DN-137924','DN-138089','SP-R17654']), ''); }
   const faux=['SP-R66524','SP-R50509','SP-R66553','SP-F12544','SP-X','SP-Y','SP-R66552'];
   verifie('VC cas faux : SP-R66552 7e pour « violences conjugales » échoue', !ok(faux,ATT[0][1]) && ok(['SP-R66524','SP-R50509','SP-R66553','SP-F12544','SP-X','SP-R66552'],ATT[0][1]), ''); }
 { const q="Je n'arrive plus à payer ma facture d'électricité, j'habite Rezé, près de Nantes. Ai-je droit à une aide ?", t3=top(q,{},3), t5=top(q,{},5);

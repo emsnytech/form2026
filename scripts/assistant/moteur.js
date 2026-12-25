@@ -443,10 +443,7 @@
     [/ plafonnement | exonerations? | degrevements? | abattements? /, / plafonnement | exoner | degrev | abattement | reduction | baisse /],
     // taux personnalisé, acomptes : opération particulière sur le prélèvement
     [/ taux personnalise | acomptes? /, / taux | acomptes? | modifier | changer /],
-    [/ marins? | gens de mer | notaires? | clercs? | journalistes? | detenus? | frontaliers? | pensionnes? /, / marins? | mer | notaires? | clercs? | journalistes? | detenus? | prison | frontaliers? | pensionnes? /],
-    // fiche adressée aux victimes (d'une violence, d'un sinistre…) : un public particulier, que la question nomme par la
-    // victime ou par ce qu'elle a subi (consigne de recherche R1, 25 décembre 2026)
-    [/ victimes? /, / victimes? | violences? | violente?s? | agress\w* | attentats? | catastrophes? | sinistres? | accidents? | infractions? | plaintes? | harcel\w* | viols? | battue?s? /]];
+    [/ marins? | gens de mer | notaires? | clercs? | journalistes? | detenus? | frontaliers? | pensionnes? /, / marins? | mer | notaires? | clercs? | journalistes? | detenus? | prison | frontaliers? | pensionnes? /]];
   // Un organisme particulier cité avec le régime général (« Caf ou MSA », « Caf et MSA ») ne fait pas un cas particulier ;
   // « ASF » après « allocation de soutien familial » est le sigle de l'allocation, pas l'action sociale des ministères.
   const AVEC_REGIME_GENERAL = / caf (ou|et) (la )?msa | msa (ou|et) (la )?caf /g;
