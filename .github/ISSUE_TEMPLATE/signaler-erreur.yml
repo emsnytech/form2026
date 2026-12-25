@@ -1,5 +1,5 @@
 name: Signaler une erreur dans une réponse
-description: Une réponse de « Où faire sa démarche ? » (version avec assistant) qui oriente mal ou cite une démarche qui ne convient pas.
+description: Une réponse de DÉMAT'IA (« Où faire sa démarche ? », version avec assistant) qui oriente mal ou cite une démarche qui ne convient pas.
 title: "Erreur dans une réponse : "
 labels: ["erreur-reponse"]
 body:

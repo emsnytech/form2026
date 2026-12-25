@@ -9,7 +9,7 @@ encore et la suite du projet, le fonctionnement de la recherche, la version avec
 personnelles, l'appel à contribution. Aucun nombre n'y est écrit à la main : volumes et date de l'index viennent de
 donnees/assistant/index_meta.json (build_index.py), le nombre de France services de france_services.json, les chiffres
 d'Aides-territoires du rapport de la PR 69 (rapport_aides_territoires.md). Le cadre d'entrée est ensuite écrit par
-scripts/sync_cadre.py entre ses marqueurs. Le nom du répertoire (titre, sous-titre, nom court) est relu dans
+scripts/sync_cadre.py entre ses marqueurs. Le nom du répertoire (nom affiché, titre, sous-titre, nom court) est relu dans
 trouver-sa-demarche.html (bloc « nom-repertoire », seule constante du gabarit).
 """
 import datetime, html, json, re, sys
@@ -122,6 +122,7 @@ a{color:var(--accent)}a:hover{color:var(--accent-fonce)}
 .tete .l{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
 .marque{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .marque a.nom{font-weight:600;font-size:17px;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.marque a.nom{gap:0 10px}.marque .nom-st{font-weight:400;font-size:15px;color:var(--muted)}
 .badge-demo{font-size:13px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:2px 10px;text-decoration:none}
 .tete nav{display:flex;gap:4px 20px;flex-wrap:wrap;font-size:15px}
 .tete nav a{min-height:44px;display:inline-flex;align-items:center}
@@ -155,6 +156,7 @@ ul{padding-left:1.2em}li{margin:.35em 0}
 .ou{font-size:12px;color:var(--muted)}
 .acc{font-weight:500}.acc .ico{color:currentColor}.acc-tc{color:var(--acc-tc)}.acc-pc{color:var(--acc-pc)}.acc-nc{color:var(--acc-nc)}.acc-inconnue{color:var(--muted)}
 .vig .ico{color:var(--vig)}
+@media (max-width:599px){.marque a.nom{flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.25}.marque .nom-st{font-size:13px}}
 @media (max-width:720px){.l{padding:0 16px}main.l{padding-top:24px}.sources{grid-template-columns:1fr}.sc-arrow{transform:rotate(90deg);justify-self:center}.sommaire ul{columns:1}}
 """
 
@@ -196,7 +198,7 @@ def page():
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Comment ça marche — {nom['nom_court']}</title>
+<title>Comment ça marche — {nom['nom']}</title>
 <meta name="description" content="{nom['sous_titre']} Ce que fait le répertoire, sources, limites, version avec assistant et données personnelles.">
 <link rel="stylesheet" href="commun.css">
 <style>
@@ -207,7 +209,7 @@ def page():
 {icones()}
 <header class="tete"><div class="l">
   <div class="marque">
-    <a class="nom" href="trouver-sa-demarche.html">{nom['titre']}</a>
+    <a class="nom" href="trouver-sa-demarche.html"><span class="nom-m">{nom['nom']}</span> <span class="nom-st">{nom['titre']}</span></a>
     <a class="badge-demo" href="./">Démonstrateur FORM 2026</a>
   </div>
   <nav aria-label="Liens du démonstrateur">

@@ -24,7 +24,7 @@ Site généré statiquement — publié via GitHub Pages.
 
 ## Où faire sa démarche ?
 
-**Où faire sa démarche ?** — Le répertoire des démarches administratives en ligne et des guichets où les faire. Pages : `trouver-sa-demarche.html` (adresse inchangée) et `trouver-sa-demarche-comment.html` (« Comment ça marche »). Le titre, le sous-titre et le nom court des pages sont une seule constante du gabarit (bloc JSON `nom-repertoire`, voir `scripts/assistant/assembler_page.py`) ; ce paragraphe est le seul endroit du README qui les nomme. Méthode et données : `donnees/assistant/LISEZMOI_assistant.md`.
+**Où faire sa démarche ?** — Le répertoire des démarches administratives en ligne et des guichets où les faire. Pages : `trouver-sa-demarche.html` (adresse inchangée) et `trouver-sa-demarche-comment.html` (« Comment ça marche »). Nom affiché dans l'en-tête et l'onglet : « DÉMAT'IA », avec « Où faire sa démarche ? » en sous-titre. Le nom, le titre, le sous-titre et le nom court des pages sont une seule constante du gabarit (bloc JSON `nom-repertoire`, voir `scripts/assistant/assembler_page.py`) ; ce paragraphe est le seul endroit du README qui les nomme. Méthode et données : `donnees/assistant/LISEZMOI_assistant.md`.
 
 ## Contrôle des liens
 
