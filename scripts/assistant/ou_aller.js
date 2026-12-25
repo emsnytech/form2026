@@ -250,11 +250,11 @@
         if (!v) return vide;
         const x = Object.fromEntries(D.champs.map((k, i) => [k, v[i]]));
         if (x.contact) ajouterLien(x.nom || "Contact du service", x.contact, "Démarche Numérique");
-        return { lignes: [Moteur.ligneContactHtml({ nom: x.nom || r.o || "Service gestionnaire", site: x.contact, adresse: x.adresse, tel: x.tel, courriel: x.courriel, horaires: x.horaires })],
+        return { lignes: [Moteur.ligneContactHtml({ nom: x.nom || r.ov || r.o || "Service gestionnaire", site: x.contact, adresse: x.adresse, tel: x.tel, courriel: x.courriel, horaires: x.horaires })],
           pivots: [], src: `Démarche Numérique, page de la démarche (${dateFrCourte(D.date_extraction)})`, dn: true,
-          pt: x.lat !== undefined && x.lat !== "" ? { nom: x.nom || r.o || "Service gestionnaire", lat: +x.lat, lon: +x.lon } : null,
+          pt: x.lat !== undefined && x.lat !== "" ? { nom: x.nom || r.ov || r.o || "Service gestionnaire", lat: +x.lat, lon: +x.lon } : null,
           // Une ligne (décision du 29 novembre) : service, téléphone, courriel ; l'adresse et les horaires vont au niveau 3.
-          compact: [x.contact ? `<a href="${esc(x.contact)}" target="_blank" rel="noopener">${esc(x.nom || r.o || "Service gestionnaire")}</a>` : esc(x.nom || r.o || "Service gestionnaire"),
+          compact: [x.contact ? `<a href="${esc(x.contact)}" target="_blank" rel="noopener">${esc(x.nom || r.ov || r.o || "Service gestionnaire")}</a>` : esc(x.nom || r.ov || r.o || "Service gestionnaire"),
             x.tel ? `<a href="tel:${esc(x.tel.replace(/[^\d+]/g, ""))}">${esc(x.tel)}</a>` : "", x.courriel ? `<a href="mailto:${esc(x.courriel)}">${esc(x.courriel)}</a>` : ""].filter(Boolean).join(" · ") };
       }
       if (r.k !== "sp") return vide;

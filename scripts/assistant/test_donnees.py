@@ -83,6 +83,24 @@ def organisme(r):
     return (r.get("on") or r.get("oa") or r.get("o") or "").strip()
 
 
+SIGNE = re.compile(r"[A-Za-zÀ-ÿ0-9]")
+
+
+def ecarts_ov(recs):
+    """OV1 (PR R2, 25 décembre 2026) : une démarche dont l'organisme déclaré est vide ou réduit à un signe porte « ov » (nom
+    du service déclaré, ou « Organisme non précisé ») ; aucune autre n'en porte ; « ov » n'a ni adresse électronique, ni
+    téléphone, ni civilité. Rend la liste des écarts."""
+    out = []
+    for r in recs:
+        if r.get("k") != "dn": continue
+        vide, ov = not SIGNE.search(r.get("o") or ""), r.get("ov")
+        if vide and not ov: out.append(f"{r['id']} sans ov")
+        elif not vide and ov: out.append(f"{r['id']} : ov alors que l'organisme est « {r['o'][:30]} »")
+        elif ov and (re.search(r"@|(?:\+33|\b0)[1-9](?:[ .-]?\d{2}){4}|\b(?:M\.|Mme|Mlle|Monsieur|Madame)\s", ov) or not re.search(r"[A-Za-zÀ-ÿ]", ov)):
+            out.append(f"{r['id']} : ov douteux « {ov[:30]} »")
+    return out
+
+
 def titres_identite(ids, index):
     """Moteur.titreIdentite (la règle de la page), sur les entrées données."""
     code = """const M=require(process.argv[1]); M.chargerTitres(require(process.argv[2])); const ix=require(process.argv[3]);
@@ -199,6 +217,13 @@ def main():
     verifie("I5 aucune démarche nouvelle de Démarche Numérique sans organisme", not nouveaux, " ; ".join(map(nom_dem, nouveaux[:5])))
     if sans_o:
         dit("ALERTE", f"I6 {len(sans_o)} démarches anciennes sans organisme (champ vide dans le descriptif de la plateforme), ex. {nom_dem(sans_o[0])}")
+    e_ov = ecarts_ov(ix)
+    verifie(f"OV1 organisme vide ou réduit à un signe : nom du service déclaré ou « Organisme non précisé » ({sum(1 for r in ix if r.get('ov'))} démarches, "
+            f"{sum(1 for r in ix if r.get('ov') and r['ov'] != 'Organisme non précisé')} avec le service), organisme déclaré gardé dans o", not e_ov, " ; ".join(e_ov[:5]))
+    faux_ov = [{"k": "dn", "id": "DN-1", "o": "*"}, {"k": "dn", "id": "DN-2", "o": ".", "ov": "contact" + chr(64) + "exemple.fr"},
+               {"k": "dn", "id": "DN-3", "o": "Mairie", "ov": "Mairie"}, {"k": "dn", "id": "DN-4", "o": "", "ov": "Organisme non précisé"}]
+    verifie("OV1 cas faux : organisme « * » sans ov, ov avec une adresse électronique, ov sur un organisme déclaré, refusés ; « Organisme non précisé » accepté",
+            [x.split(" ")[0] for x in ecarts_ov(faux_ov)] == ["DN-1", "DN-2", "DN-3"], str(ecarts_ov(faux_ov)))
     if avant:
         v = 100 * (len(ix) - len(avant)) / len(avant)
         bloc = seuils["blocage_baisse"] if v < 0 else seuils["blocage_hausse"]
