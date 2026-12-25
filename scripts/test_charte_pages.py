@@ -227,7 +227,7 @@ EXCEPTIONS_CIBLES = {
         "(lot 3 de la charte)",
     ("gains-par-organisme.html", ".outil"): "liens « Simuler » et « Cadrer » de chaque ligne du tableau des démarches d'un organisme : "
         "24 px de haut, le seuil de WCAG 2.5.8, sous les 44 px de la charte, comme les .btnl des fiches (tableaux de plusieurs dizaines "
-        "de lignes). Proposé le 25 décembre 2026 (navigation, PR A), à valider",
+        "de lignes). Décision de l'éditeur du 25 décembre 2026 (navigation, PR A)",
     ("collectivites/index.html", ".btnl"): "liens « Simuler », « Voir le Cerfa » des tableaux de démarches : 24 px de haut, le seuil de "
         "WCAG 2.5.8, sous les 44 px de la charte ; mêmes liens que les fiches ministères. Décision de l'éditeur du 24 décembre 2026 "
         "(PR finale de la charte)",
