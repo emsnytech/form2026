@@ -116,14 +116,15 @@ body{font-family:var(--police)}
    Sur deux lignes (390 px, décision du 24 décembre 2026, PR finale de la charte) : le contour arrondi est celui du groupe, qui
    découpe ses segments ; chaque segment ne porte que ses séparateurs (droite et bas), repoussés sous le contour par une marge
    négative à droite et en bas : la seconde ligne part du même bord que la première (plus de décalage de 2 px) et les quatre
-   angles extérieurs restent arrondis. Segment de 46 px dont 44 visibles (cible tactile). Le groupe découpant ses segments,
+   angles extérieurs restent arrondis. Les segments s'élargissent pour remplir chaque ligne (flex-grow, 25 décembre 2026) : ni
+   bande ni case vide ; sur une seule ligne, le groupe garde la largeur de son contenu et rien ne change. Segment de 46 px dont 44 visibles (cible tactile). Le groupe découpant ses segments,
    l'anneau de focus (3 px) est tracé à l'intérieur du segment, à 2 px de son séparateur, en blanc sur le choix en cours.
    Un segment non choisi n'a pas de fond (celui du groupe suffit) : sinon il couvrirait le séparateur de son voisin de gauche,
    qu'il chevauche de 2 px (CH8 de scripts/assistant/test_charte.py, sur les pixels). */
 .selecteur{display:inline-flex;flex-wrap:wrap;max-width:100%;vertical-align:middle;align-self:flex-start;justify-self:start;border:2px solid var(--accent);
   border-radius:var(--radius-md);overflow:hidden;background:var(--surface)}
 .selecteur>button{display:inline-flex;align-items:center;justify-content:center;min-height:calc(var(--cible-tactile) + 2px);
-  margin:0 -2px -2px 0;padding:0 12px;border:0;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);
+  flex:1 0 auto;margin:0 -2px -2px 0;padding:0 12px;border:0;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);
   border-radius:0;background:transparent;color:var(--accent);font:600 15px/1.2 var(--police);white-space:nowrap;cursor:pointer}
 .selecteur>button:hover{text-decoration:underline}
 .selecteur>button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}

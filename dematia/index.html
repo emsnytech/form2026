@@ -16,52 +16,34 @@
 <meta property="og:image:alt" content="Tsunam'IA. Ce que l'administration n'a pas vu venir : la fin du formulaire. DÉMAT'IA, livre blanc et démonstrations.">
 <meta property="og:url" content="https://emsnytech.github.io/form2026/dematia/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../commun.css">
 <style>
-/* Charte FORM 2026 (13 décembre 2026) : famille unique Arial (police système, rien à charger), fond papier, jetons de la
-   charte seulement (--admin et --admin-doux : sens « administration »). Ajouts déclarés dans EXCEPTIONS_PAGES de
-   scripts/test_charte_pages.py. Page d'actualité sur une colonne de lecture. */
-:root{
-  --ink:#1e2022; --muted:#5c6066; --paper:#fbf9f5; --surface:#ffffff; --line:#e2dfd7;
-  --admin:#1d4ed8; --admin-doux:#eff6ff;
-  --f-body:Arial, Helvetica, "Liberation Sans", sans-serif;
-  --f-data:Arial, Helvetica, "Liberation Sans", sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --ink:#f3f4f6; --muted:#9ca3af; --paper:#18181b; --surface:#27272a; --line:#3f3f46;
-  --admin:#60a5fa; --admin-doux:#1b3475; color-scheme:dark }}
-:root[data-theme="dark"]{
-  --ink:#f3f4f6; --muted:#9ca3af; --paper:#18181b; --surface:#27272a; --line:#3f3f46;
-  --admin:#60a5fa; --admin-doux:#1b3475; color-scheme:dark }
+/* Charte FORM 2026 : commun.css (Arial, fond papier, vert FORM, barre de navigation à 44 px), un seul thème clair ; dernière PR de
+   la charte, 25 décembre 2026. Page d'actualité sur une colonne de lecture. */
 *{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--f-body);margin:0;
+body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--police);margin:0;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
 .wrap{max-width:960px;margin:0 auto}
 .topnav{font-size:.9rem;color:var(--muted);margin:0;padding-top:2rem}
-.topnav a{text-decoration:none;font-weight:600}
-.topnav a:hover{text-decoration:underline}
 .col{max-width:68ch}
 header.top{padding-block:1.2rem 28px;border-bottom:1px solid var(--line)}
 .bandeau{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin:0 0 1.4rem;background:var(--surface)}
-h1{font:800 clamp(2rem,4.6vw,3.1rem)/1.15 var(--f-body);margin:.2rem 0 .6rem;max-width:26ch;text-wrap:balance}
+h1{font:800 clamp(2rem,4.6vw,3.1rem)/1.15 var(--police);margin:.2rem 0 .6rem;max-width:26ch;text-wrap:balance}
 .sub{font-size:1.02rem;color:var(--muted);margin:0 0 1.2rem;font-style:italic}
 .chapeau{font-size:1.12rem;max-width:68ch;margin:0 0 14px}
-h2{font:800 1.4rem/1.2 var(--f-body);margin:0 0 1rem;text-wrap:balance}
-h3{font:700 1.12rem/1.3 var(--f-body);margin:28px 0 8px;max-width:68ch}
+h2{font:800 1.4rem/1.2 var(--police);margin:0 0 1rem;text-wrap:balance}
+h3{font:700 1.12rem/1.3 var(--police);margin:28px 0 8px;max-width:68ch}
 section{padding-block:36px 8px;border-bottom:1px solid var(--line)}
 section:last-of-type{border-bottom:0}
 p{margin:0 0 14px}
-a{color:var(--admin)}
-a:focus-visible,video:focus-visible{outline:2px solid var(--admin);outline-offset:2px}
+a{color:var(--accent)}
 .media{margin:14px auto 10px;max-width:420px;text-align:center}
 .media video,.media img{display:block;width:100%;height:auto;aspect-ratio:1080/1350;background:var(--surface);border:1px solid var(--line);border-radius:10px}
-.media figcaption{font:500 13px var(--f-data);color:var(--muted);margin-top:6px}
+.media figcaption{font:500 13px var(--police);color:var(--muted);margin-top:6px}
 .points{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .points li{padding-left:18px;position:relative;max-width:72ch}
-.points li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:8px;border-radius:2px;background:var(--admin)}
-.telecharger{display:inline-block;margin:8px 0 18px;padding:12px 18px;font:700 1.05rem var(--f-body);color:var(--admin);background:var(--admin-doux);
-  border:2px solid var(--admin);border-radius:8px;text-decoration:none}
-.telecharger:hover{text-decoration:underline}
+.points li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.telecharger{margin:8px 0 18px}
 .mention{font-size:.95rem;color:var(--muted);max-width:72ch;margin-top:28px}
 footer{margin-top:2.8rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.88rem;color:var(--muted)}
 </style>
@@ -76,7 +58,7 @@ footer{margin-top:2.8rem;border-top:1px solid var(--line);padding-top:1rem;font-
   <p class="sub">DÉMAT'IA · livre blanc et démonstrations · décembre 2026</p>
   <p class="chapeau">Les usagers ont désormais une IA dans leur poche. Elle sait lire un appel à candidatures, retrouver un CV dans un Drive, vérifier un établissement dans un annuaire public, puis préparer un dossier complet. Le formulaire en ligne n'est plus la seule porte d'entrée de l'administration, et bientôt plus la principale.</p>
   <p class="col">Le livre blanc DÉMAT'IA décrit ce basculement en quatre scénarios, du plus simple au plus prospectif. Trois d'entre eux sont démontrés en vidéo, sur des démarches de test publiées sur Démarche Numérique, avec des données fictives.</p>
-  <a class="telecharger" href="DEMATIA_livre_blanc.pdf" download>Télécharger le livre blanc DÉMAT'IA (PDF, 27 pages)</a>
+  <a class="bouton secondaire telecharger" href="DEMATIA_livre_blanc.pdf" download>Télécharger le livre blanc DÉMAT'IA (PDF, 27 pages)</a>
 </header>
 
 <section id="scenarios">
@@ -133,7 +115,7 @@ footer{margin-top:2.8rem;border-top:1px solid var(--line);padding-top:1rem;font-
 <section id="livre-blanc">
   <h2>Le livre blanc</h2>
   <p class="col">Il prolonge ces démonstrations : l'afflux de dossiers préparés par IA, la publication des règles et des algorithmes comme seconde couche, le droit d'accès à l'administration par d'autres canaux que le formulaire, et ce que cela change pour les missions des agents.</p>
-  <a class="telecharger" href="DEMATIA_livre_blanc.pdf" download>Télécharger le livre blanc DÉMAT'IA (PDF, 27 pages)</a>
+  <a class="bouton secondaire telecharger" href="DEMATIA_livre_blanc.pdf" download>Télécharger le livre blanc DÉMAT'IA (PDF, 27 pages)</a>
   <p class="mention"><em>Toutes les données des démonstrations sont fictives. Les démarches utilisées sont des démarches de test. L'application MA n'existe pas : elle illustre une vision prospective.</em></p>
 </section>
 <footer>FORM 2026 · données publiques uniquement · aucune donnée au niveau du dossier</footer>

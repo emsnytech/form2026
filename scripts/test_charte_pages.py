@@ -210,10 +210,6 @@ EXCEPTIONS_PAGES = {
         "cat-non_classe": "public cible « non_classe » (barres, pastilles, badges) ; 23 décembre 2026",
         "cat-non_classe-soft": "public cible « non_classe » (barres, pastilles, badges) : fond doux ; 23 décembre 2026",
     },
-    "dematia/index.html": {
-        "f-body": "alias de la famille de la charte (Arial), gardé pour ne pas réécrire les règles ; 22 décembre 2026",
-        "f-data": "alias de la famille de la charte (Arial) pour les légendes, monospace retiré ; 22 décembre 2026",
-    },
 }
 
 # Cibles de moins de 44 px gardées par décision, page par page : (page, sélecteur) → raison et date. Une exception est
@@ -397,7 +393,7 @@ def contrastes_perimes(exceptions, lire):
 
 # Barre de navigation (sync_nav.py) : définie une seule fois, dans commun.css (.topnav a, cible de 44 px ; PR finale de la charte,
 # 24 décembre 2026). Une page ne pose que la marge et la taille du texte de sa barre (.topnav), jamais ses liens.
-NAV_EXCEPTIONS = {"dematia/index.html": "ne lie pas encore commun.css : barre gardée avec le thème sombre, traitée dans la PR du thème sombre de DÉMAT'IA (décision du 24 décembre 2026)"}
+NAV_EXCEPTIONS = {}   # vide depuis la dernière PR de la charte (DÉMAT'IA, 25 décembre 2026)
 
 
 def nav_redefinie(textes):
@@ -409,6 +405,17 @@ def nav_redefinie(textes):
         for sel in re.findall(r"([^{}]+)\{[^{}]*\}", sans_commentaires(css)):
             if any(re.search(r"\.topnav\s+a\b", x) for x in sel.split(",")): out.append((page, sel.strip()[:60]))
     return out
+
+
+# Un seul thème, clair (D1, décision du 23 décembre 2026 ; dernière page convertie le 25 décembre 2026) : aucun fichier suivi qui
+# publie ou produit une page (.html, .css, .js, et les scripts .py qui écrivent des pages) ne porte de thème sombre. Les tests,
+# qui en écrivent dans leurs cas faux, sont exclus (test_*.py).
+SOMBRE = re.compile(r"prefers-color-scheme\s*:\s*dark|data-theme\s*=\s*[\"']?dark|color-scheme\s*:\s*(?:light\s+)?dark", re.I)
+
+
+def themes_sombres(textes):
+    """[(fichier, extrait)] des fichiers qui portent un thème sombre."""
+    return [(f, m.group(0)) for f, t in textes.items() for m in [SOMBRE.search(t)] if m]
 
 
 def series_dependantes(commun_css):
@@ -503,9 +510,11 @@ def main():
             mesure.__globals__["RACINE"] = orig
             for f in sorted(tmp.rglob("*"), reverse=True): f.unlink() if f.is_file() else f.rmdir()
             tmp.rmdir()
-    f1 = avec(vrai.replace("--paper:#fbf9f5;", "--paper:#fbf9f5; --accent:#0B5D53;", 1))
+    racine_faux = lambda decl: vrai.replace("<style>", "<style>\n:root{" + decl + "}", 1)   # DÉMAT'IA n'a plus de :root propre
+    assert "<style>" in vrai
+    f1 = avec(racine_faux("--paper:#fbf9f5; --accent:#0B5D53;"))
     verifie("CP4 cas faux : --accent changé d'un chiffre échoue en nommant le jeton", any("--accent #0b5d53" in x for x in f1), str(f1))
-    f2 = avec(vrai.replace("--paper:#fbf9f5;", "--paper:#fbf9f5; --rose:#ff00aa;", 1))
+    f2 = avec(racine_faux("--paper:#fbf9f5; --rose:#ff00aa;"))
     verifie("CP5 cas faux : un jeton ajouté hors liste échoue", any("--rose" in x for x in f2), str(f2))
     f3 = avec(vrai.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter">\n<style>h2{font-family:"Inter",sans-serif}</style>\n</head>', 1))
     verifie("CP6 cas faux : une police Google Fonts échoue", any("fonts.googleapis.com" in x for x in f3) and any("inter" in x for x in f3), str(f3))
@@ -518,7 +527,8 @@ def main():
     verifie("CP9 cas faux : une page de l'inventaire dont l'écart s'aggrave (police chargée) échoue", any("aggravé" in x for x in f6), str(f6))
     f7 = avec(vrai, inventaire={"dematia/index.html": {"ecarts": ["--accent #b45309 (charte #0b5d52)"], "atteignable": True}}, stricts=[])
     verifie("CP10 cas faux : une page de l'inventaire devenue conforme échoue tant qu'elle n'en est pas retirée", any("périmée" in x for x in f7), str(f7))
-    f8 = avec(vrai.replace("--paper:#fbf9f5;", "", 1))
+    # sans commun.css (lien retiré, et le nom retiré du commentaire, que la mesure lit aussi), var(--paper) n'est plus défini
+    f8 = avec(vrai.replace('<link rel="stylesheet" href="../commun.css">\n', "", 1).replace("commun.css", "feuille commune"))
     verifie("CP11 cas faux : un jeton de la charte employé (var(--paper)) mais absent du :root échoue", any("--paper employé mais non défini" in x for x in f8), str(f8))
     # Cas faux : un fragment .html suivi par git, sans <!doctype> ni <html>, hors charte (accent bleu, Google Fonts),
     # dans un dépôt git temporaire. pages() doit le retenir, et le contrôle échouer.
@@ -558,10 +568,19 @@ def main():
             + ", ".join(f"{p} {s} ({c})" for (p, s), (_, c, _) in EXCEPTIONS_CONTRASTE.items()), not cp, str(cp))
     f18 = contrastes_perimes({("x.html", ".map text.com-l"): ("fill:var(--ink)", "4,44:1", "raison")}, lambda p: "<style>.map text.com-l{fill:var(--muted)}</style>")
     verifie("CP18 cas faux : une exception dont la règle ne porte plus la déclaration échoue", len(f18) == 1, str(f18))
+    suivis = subprocess.run(["git", "ls-files", "-z", "*.html", "*.css", "*.js", "*.py"], cwd=RACINE, capture_output=True, text=True).stdout.split("\0")
+    suivis = [f for f in suivis if f and not Path(f).name.startswith("test_")]
+    ts = themes_sombres({f: (RACINE / f).read_text(encoding="utf-8", errors="ignore") for f in suivis if (RACINE / f).exists()})
+    verifie(f"CP19 un seul thème, clair : aucun thème sombre dans les {len(suivis)} fichiers suivis qui publient ou produisent une page (.html, .css, .js, .py hors tests)",
+            not ts, str(ts[:5]))
+    f19 = themes_sombres({"a.html": "<style>@media (prefers-color-scheme: dark){:root{--ink:#fff}}</style>", "b.py": "x = ':root[data-theme=\"dark\"]{}'",
+                          "c.css": ":root{color-scheme:light dark}", "d.html": "<p>clair</p>"})
+    verifie("CP19 cas faux : un @media sombre, un data-theme sombre et un color-scheme sombre sont vus ; une page claire passe",
+            sorted(f for f, _ in f19) == ["a.html", "b.py", "c.css"], str(f19))
     textes = {x: (RACINE / x).read_text(encoding="utf-8", errors="ignore") for x in ps}
     nr = nav_redefinie(textes)
     verifie(f"CP17 barre de navigation définie une seule fois, dans commun.css (.topnav a, 44 px) : aucune page ne la redéfinit "
-            f"(exception nommée : {', '.join(NAV_EXCEPTIONS)})", not nr and "min-height:var(--cible-tactile)" in (regle(commun, ".topnav a") or ""), str(nr[:5]))
+            f"(exception nommée : {', '.join(NAV_EXCEPTIONS) or 'aucune'})", not nr and "min-height:var(--cible-tactile)" in (regle(commun, ".topnav a") or ""), str(nr[:5]))
     f17 = nav_redefinie({"faux.html": "<style>.topnav{margin:0}\n.x,.topnav a:hover{color:red}</style>"})
     verifie("CP17 cas faux : une page qui redéfinit .topnav a:hover échoue ; la marge de .topnav seule passe", len(f17) == 1, str(f17))
     sys.exit(0 if ok else 1)
