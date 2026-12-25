@@ -118,3 +118,5 @@ jobs:
         run: git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
       - name: "Régimes d'accompagnement (étrangers, asile) : « Où aller », carte des points d'accueil numériques, rendez-vous, rejeu contre main (Playwright)"
         run: python3 -u scripts/assistant/test_regimes.py --ref origin/main --demarches 40 --questions 40
+      - name: "« Votre démarche » pour « violences conjugales » : la fiche SP-F12544 avec le 17, le 114, le 3919 et le 116 006, cas faux (Playwright)"
+        run: python3 -u scripts/assistant/test_votre_demarche.py
