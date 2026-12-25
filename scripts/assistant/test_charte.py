@@ -348,17 +348,28 @@ def main():
         sf = separateurs(".kpi{background:#fff!important}.selecteur>button{background:#fff!important}")
         verifie("CH8 cas faux : un fond opaque remis sur .kpi et sur les segments non choisis couvre le séparateur, et il est vu",
                 not any(v[2] for v in sf.values()), str(sf))
-        # CH8b un groupe .selecteur n'est jamais plus large que ses segments (sinon une case vide apparaît dans son contour) :
-        # « Prudente / Centrale / Haute » de la matrice FTAP, dans une colonne flex ; cas faux : le groupe étiré.
-        def largeurs(css_faux=None):
-            pg = nav.new_page(viewport={"width": 1280, "height": 900}); pg.goto(base + "matrice-gains-ftap.html", wait_until="load", timeout=120000)
+        # CH8b sélecteur : sur une ligne (1280 px, « Prudente / Centrale / Haute » de la matrice FTAP, dans une colonne flex), chaque
+        # segment garde sa largeur naturelle ; sur deux lignes (390 px, « Indicateur affiché » de la matrice), les segments
+        # remplissent chaque ligne, sans bande ni case vide (25 décembre 2026). Cas faux : groupe étiré sur une ligne ; segments
+        # qui ne s'élargissent plus sur deux lignes.
+        def selecteur(largeur, ident, css_faux=None):
+            pg = nav.new_page(viewport={"width": largeur, "height": 900}); pg.goto(base + "matrice-gains-ftap.html", wait_until="load", timeout=120000)
             if css_faux: pg.add_style_tag(content=css_faux)
-            r = pg.evaluate("""() => { const g = document.getElementById('scen'), b = [...g.children].map((x) => x.getBoundingClientRect());
-              return Math.round(g.getBoundingClientRect().width - (Math.max(...b.map((x) => x.right)) - Math.min(...b.map((x) => x.left)))); }""")
+            r = pg.evaluate("""(id) => { const g = document.getElementById(id), b = [...g.children];
+              const w = b.map((x) => x.getBoundingClientRect().width);
+              const t = document.createElement('style'); t.textContent = '#' + id + '>button{flex:none!important}'; document.head.appendChild(t);
+              const nat = b.map((x) => x.getBoundingClientRect().width); t.remove();
+              const G = g.getBoundingClientRect(), rang = {};
+              b.forEach((x) => { const r = x.getBoundingClientRect(), k = Math.round(r.top); rang[k] = Math.max(rang[k] || 0, r.right); });
+              return { lignes: Object.keys(rang).length, elargi: Math.round(Math.max(...w.map((v, i) => v - nat[i]))),
+                       bande: Math.round(Math.max(...Object.values(rang).map((d) => G.right - 2 - d))) }; }""", ident)
             pg.close(); return r
-        ecart, ecart_faux = largeurs(), largeurs(".selecteur{align-self:stretch!important}")
-        verifie(f"CH8b le sélecteur « Prudente / Centrale / Haute » a la largeur de ses segments (écart {ecart} px, contour compris) ; cas faux (groupe étiré, {ecart_faux} px) vu",
-                ecart <= 4 and ecart_faux > 20, f"{ecart} / {ecart_faux}")
+        une, une_faux = selecteur(1280, "scen"), selecteur(1280, "scen", ".selecteur{align-self:stretch!important}")
+        deux, deux_faux = selecteur(390, "metric"), selecteur(390, "metric", ".selecteur>button{flex:none!important}")
+        verifie(f"CH8b sélecteur sur une ligne : segments à leur largeur naturelle (élargis de {une['elargi']} px) ; sur deux lignes ({deux['lignes']}) : "
+                f"chaque ligne remplie (bande de {deux['bande']} px au plus) ; cas faux vus (groupe étiré : {une_faux['elargi']} px ; segments figés : bande de {deux_faux['bande']} px)",
+                une["lignes"] == 1 and une["elargi"] <= 1 and deux["lignes"] >= 2 and deux["bande"] <= 2 and une_faux["elargi"] > 10 and deux_faux["bande"] > 10,
+                f"{une} {deux} | faux : {une_faux} {deux_faux}")
         nav.close()
     srv.shutdown()
     if srv2: srv2.shutdown()
