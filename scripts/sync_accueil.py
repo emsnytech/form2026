@@ -10,6 +10,9 @@ statiques : le navigateur ne charge aucun fichier (même principe que scripts/sy
   les plus récentes, trois au plus ; lien vers « Toutes les publications ».
 - Par où commencer : « commencer », profil par profil ; chaque ressource doit déjà porter ce profil.
 - Les outils et les données : les ressources par rubrique, sauf celles qui ont un « parent ».
+- Entrées permanentes (« entrees ») : blocs sans date entre la présentation et « À la une » (DÉMAT'IA, décision du
+  25 décembre 2026), en grille, prêts à en recevoir un second côte à côte. Le moteur (trouver-sa-demarche.html) n'est
+  jamais une publication ni dans « À la une » : le script s'arrête sinon, et s'arrête si le bloc DÉMAT'IA manque.
 Après la date de fin d'un épinglage, --check avertit sans échouer (annotation GitHub) : relancer le script.
 
     python3 scripts/sync_accueil.py           # écrit index.html et publications.html
@@ -24,7 +27,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from sync_nav import build_nav_html, NAV_START, NAV_END  # noqa: E402
 
 CHECK = "--check" in sys.argv[1:]
-R = json.load(open(ROOT / "ressources.json", encoding="utf-8"))
+R = json.load(open(os.environ.get("SYNC_ACCUEIL_RESSOURCES") or ROOT / "ressources.json", encoding="utf-8"))   # autre source : cas faux de test_accueil.py
 CH = json.load(open(ROOT / "donnees/chiffres-accueil.json", encoding="utf-8"))
 RUB, ORDRE, PROF, TYPES = R["rubriques"], R["ordre_rubriques"], R["profils"], R["types"]
 RES = R["ressources"]; PAR_URL = {x["url"]: x for x in RES}
@@ -47,9 +50,18 @@ for x in RES:
     if not x.get("date") or x["rubrique"] not in RUB or x["type"] not in TYPES: sys.exit(f"ressource incomplète : {x['url']}")
     if x.get("parent") and x["parent"] not in PAR_URL: sys.exit(f"parent inconnu : {x['url']}")
 
+MOTEUR = "trouver-sa-demarche.html"
+ENT = R.get("entrees", [])
+for x in ENT:
+    if not all(x.get(k) for k in ("nom", "titre", "texte")) or not (x.get("bouton") or {}).get("libelle") or (x.get("bouton") or {}).get("url") not in PAR_URL:
+        sys.exit(f"entrée permanente incomplète ou lien inconnu : {x.get('nom')}")
+if not any(x["bouton"]["url"] == MOTEUR for x in ENT): sys.exit(f"entrée permanente vers {MOTEUR} (DÉMAT'IA) absente de ressources.json")
+for x in RES:
+    if x["url"] == MOTEUR and (x.get("publication") or x.get("a_la_une")): sys.exit(f"{MOTEUR} ne doit être ni une publication ni dans « À la une » (« publication », « a_la_une ») : son entrée est le bloc DÉMAT'IA")
 PUB = sorted([x for x in RES if x["rubrique"] == "situer" or x.get("publication")], key=lambda x: (x["date"], x["url"]), reverse=True)
 epingle = lambda x: bool(x.get("a_la_une")) and AUJOURDHUI <= x["a_la_une"]
 UNE = (sorted([x for x in PUB if epingle(x)], key=lambda x: x["a_la_une"]) + [x for x in PUB if not epingle(x)])[:3]   # épinglées : la première à expirer en tête
+if any(x["url"] == MOTEUR for x in UNE): sys.exit(f"{MOTEUR} dans « À la une »")
 
 # Charte FORM 2026 (lot 1, 23 décembre 2026) : palette, police (Arial), focus et bouton viennent de commun.css, liée avant ce
 # style ; aucun :root ici, pas de thème sombre (décision D1). Liens, filets des rubriques et repères en --accent (vert FORM,
@@ -72,6 +84,14 @@ section{margin-top:2.4rem}
 .entrees{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.3rem 0 0;padding:0;list-style:none}
 .entrees a{display:inline-flex;align-items:center;min-height:var(--cible-tactile);padding:.45rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700;text-decoration:none}
 .entrees a:hover{border-color:var(--accent)}
+.perm-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1rem}
+.perm{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.5rem;background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:1.3rem 1.5rem}
+.perm-texte{flex:1 1 24rem;min-width:0}
+.perm-nom{margin:0;font-size:.85rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.perm h2{font-size:1.6rem;margin:.3rem 0 .4rem}
+.perm-texte p:last-child{margin:0;color:var(--muted);max-width:60ch}
+.perm-action{margin:0;flex:0 0 auto}
+@media (max-width:560px){.perm-action{flex:1 1 100%}.perm-action .bouton{width:100%}}
 .une{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 @media (max-width:900px){.une{grid-template-columns:1fr}}
 .pub{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:12px;padding:1.1rem 1.2rem;text-decoration:none;color:var(--ink)}
@@ -179,6 +199,12 @@ def carte(x):
         <time datetime="{x['date']}">Publié le {d(x['date'])}</time>
       </a>"""
 une = "\n".join(carte(x) for x in UNE)
+# Typographie : espace insécable avant « ? », « ! », « : » et « ; ».
+def ty(s): return e(s).replace(" ?", "&nbsp;?").replace(" !", "&nbsp;!").replace(" :", "&nbsp;:").replace(" ;", "&nbsp;;")
+entrees = "\n".join(f"""      <div class="perm">
+        <div class="perm-texte"><p class="perm-nom">{e(x['nom'])}</p><h2 id="h-entree-{k}">{ty(x['titre'])}</h2><p>{ty(x['texte'])}</p></div>
+        <p class="perm-action"><a class="bouton" href="{e(x['bouton']['url'])}">{e(x['bouton']['libelle'])}</a></p>
+      </div>""" for k, x in enumerate(ENT, 1))
 prof = "\n".join(f"""      <div class="prof"><h3>{e(PROF[p])}</h3><ul>{"".join(f'<li><a href="{e(u)}">{e(PAR_URL[u]["titre"])}</a><small>{e(PAR_URL[u]["description"])}</small></li>' for u in urls)}</ul></div>"""
                  for p, urls in R["commencer"].items())
 cat = "\n".join(f"""      <div class="rub" id="{k}" style="--c:var({RUB[k]['couleur']})"><h3>{e(RUB[k]['verbe'])}</h3><p class="st">{e(RUB[k]['sous_titre'])}</p><ul>{"".join(
@@ -193,6 +219,12 @@ corps = f"""  <header>
       <li><a href="#une">À la une</a></li><li><a href="#commencer">Par où commencer</a></li><li><a href="#outils">Les outils et les données</a></li>
     </ul></nav>
   </header>
+
+  <section class="entrees-permanentes" aria-labelledby="h-entree-1">
+    <div class="perm-grille">
+{entrees}
+    </div>
+  </section>
 
   <section id="une" aria-labelledby="h-une">
     <h2 id="h-une">À la une</h2>
