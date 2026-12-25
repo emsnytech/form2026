@@ -32,6 +32,8 @@ Phrases : scripts/assistant/phrases_urgence.json (encart attendu pour chacune, �
   (44 px, couleur des liens, jamais celle de l'alerte) ; il ouvre l'encart « filet » (doute, plus le 119 et le 3919, fiches
   sources nommées) ; dans la version avec assistant, rien n'est envoyé ; cas faux : sous une réponse à encart, le lien
   n'est pas affiché ;
+- U11 horaires : « 15 h à 20 h 30 », « 9h à 20h » et « 24h/24 » tiennent sur une ligne dans tous les encarts, de 200 à 420 px de
+  large ; cas faux : avec des espaces ordinaires, la coupure est vue ;
 - U7 cas faux de la reconnaissance : « frappe » retiré de la liste, des phrases perdent leur encart et U1 le verrait.
 Contrôle permanent : il ne change pas avec le moteur.
 """
@@ -96,6 +98,14 @@ LIRE = """() => { const u = document.getElementById('urgence'), v = document.get
   return {vu: true, blocs, orient, exemples, titre: u.querySelector('h2').textContent, ns: liens.map((a) => a.dataset.n),
     hrefs: liens.map((a) => a.getAttribute('href')), h: Math.min(...[...u.querySelectorAll('a.urg-num, #urg-quitter, a.urg-traces')].filter((x) => x.offsetHeight).map((x) => x.getBoundingClientRect().height)),
     fiches: [...u.querySelectorAll('.urg-source a[data-fiche]')].map((a) => a.dataset.fiche), texte: u.textContent}; }"""
+# Horaires de chaque encart, relus à chaque largeur : un horaire sur deux lignes a des rectangles de hauteurs différentes.
+HORAIRES = r"""(ordinaires) => { const u = document.getElementById('urgence-accueil'), vus = new Set(), coupes = new Set(); u.hidden = false;
+  for (const sit of Object.keys(Urgence.donnees().encarts)) { u.innerHTML = Urgence.html(sit);
+    for (const n of u.querySelectorAll('.urg-note')) { if (ordinaires) n.textContent = n.textContent.replace(/\u00a0/g, ' ');
+      const t = n.firstChild, re = /\d{1,2}\s?h(?:\s\d{2})?\sà\s\d{1,2}\s?h(?:\s\d{2})?|24h\/24/g; let m;
+      while ((m = re.exec(t.data))) { const nom = m[0].replace(/\s/g, ' '), r = document.createRange(); vus.add(nom); r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length);
+        for (let w = 200; w <= 420; w += 4) { u.style.width = w + 'px'; if (new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1) coupes.add(nom + ' à ' + w + ' px (' + sit + ')'); } } } }
+  u.style.width = ''; return {vus: [...vus], coupes: [...coupes]}; }"""
 CHERCHER = """(q) => { document.getElementById('q').value = q; document.getElementById('f').requestSubmit(); }"""
 
 
@@ -285,6 +295,15 @@ def main():
                 r_l["vu"] and r_l["h"] >= 44 and r_o["vu"] and r_o["ns"] == ns, f"{r_l} {r_o}")
         verifie("U10 cas faux : sous une réponse à encart (« mon mari me frappe »), le lien n'est pas affiché", not sous_encart, str(sous_encart))
         verifie("U10 aucune erreur JavaScript", not err and not err2, " ; ".join((err + err2)[:2]))
+
+        # U11
+        ctx, pg, _ = ouvrir(w=460)
+        horaires = pg.evaluate(HORAIRES, False); faux = pg.evaluate(HORAIRES, True)
+        ctx.close()
+        attendus = {"15 h à 20 h 30", "9h à 20h", "24h/24"}
+        verifie("U11 horaires jamais coupés, de 200 à 420 px (15 h à 20 h 30, 9h à 20h, 24h/24)",
+                attendus <= set(horaires["vus"]) and not horaires["coupes"], f"vus {horaires['vus']} ; coupés {horaires['coupes'][:4]}")
+        verifie("U11 cas faux : avec des espaces ordinaires, la coupure est vue", any("20 h 30" in x for x in faux["coupes"]), str(faux["coupes"][:4]))
 
         # U5
         ctx, pg, _ = ouvrir(init="window.__urgenceQuitter = (u) => { window.__quitte = {u, q: document.getElementById('q').value, fq: (document.getElementById('fq') || {}).value || '', rep: document.getElementById('vue-reponse').innerHTML.length, titre: document.title}; };")

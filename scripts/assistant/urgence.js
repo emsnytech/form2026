@@ -52,7 +52,9 @@
 
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // Typographie : espace insécable avant « ? » et à l'intérieur des guillemets.
-  const typo = (s) => String(s).replace(/ ([?!:;])/g, " $1").replace(/« /g, "« ").replace(/ »/g, " »");
+  const typo = (s) => String(s).replace(/ ([?!:;])/g, " $1").replace(/« /g, "« ").replace(/ »/g, " »")
+    // Horaires d'un seul tenant : « 15 h à 20 h 30 », « 9h à 20h ».
+    .replace(/(\d) h\b/g, "$1\u00a0h").replace(/(\d\s?h) (?=\d{2}\b)/g, "$1\u00a0").replace(/(\d\s?h(?:\s\d{2})?) à (?=\d)/g, "$1\u00a0à\u00a0");
   const DATE_FR = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); if (!m) return iso || "";
     const mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
     return (+m[3] === 1 ? "1er" : +m[3]) + " " + mois[+m[2] - 1] + " " + m[1]; };
