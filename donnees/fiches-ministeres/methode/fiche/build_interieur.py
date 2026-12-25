@@ -178,6 +178,7 @@ H = f"""<!DOCTYPE html>
 .map path.f5{{fill:var(--f5)}} .ramp i.f5{{background:var(--f5)}}
 .map path.f6{{fill:var(--f6)}} .ramp i.f6{{background:var(--f6)}}
 .map path.f7{{fill:var(--f7)}} .ramp i.f7{{background:var(--f7)}}
+.scrollhint{{font-size:.78rem;color:var(--muted);margin:4px 0 0;text-align:right}} .scrollhint[hidden]{{display:none}}
 .map path.f0{{fill:var(--q0)}} .col blockquote{{margin:12px 0;padding:8px 14px;border-left:3px solid var(--line)}} .col ul{{padding-left:1.2em}}</style>
 </head>
 <body>
@@ -236,10 +237,20 @@ H = f"""<!DOCTYPE html>
   document.getElementById("c-map").appendChild(svg);
   document.getElementById("m-ramp").innerHTML = [1,2,3,4,5,6,7].map(i => `<span><i class="f${{i}}"></i>${{i}} famille${{i > 1 ? "s" : ""}}</span>`).join("");
 }})();
+// « faites défiler → » sous le tableau « Restées départementales », affiché seulement s'il déborde (comme la matrice FTAP ;
+// PR finale de la charte, 24 décembre 2026).
+(function(){{
+  const maj = () => document.querySelectorAll(".scrollhint").forEach(h => {{ const t = h.previousElementSibling; h.hidden = !t || t.scrollWidth <= t.clientWidth + 1; }});
+  maj(); window.addEventListener("resize", maj);
+}})();
 </script>
 </body>
 </html>
 """
+# Tableau « Restées départementales » : signal de défilement, seul texte ajouté (décision du 25 décembre 2026).
+H, _n = re.subn(r'(<div class="col"><p><i>Restées départementales : chaque préfecture publie sa propre démarche\.</i></p></div>\n<div class="tbl">.*?</table></div>)',
+                lambda m: m.group(1) + '\n<p class="scrollhint" hidden>faites défiler →</p>', H, count=1, flags=re.S)
+assert _n == 1, "tableau « Restées départementales » introuvable"
 # ---------- contrôles ----------
 assert not re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}", H), "adresse électronique"
 txt = re.sub(r"<style>.*?</style>", "", H, flags=re.S)

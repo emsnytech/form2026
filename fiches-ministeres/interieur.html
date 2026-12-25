@@ -47,10 +47,10 @@ p{margin:0 0 14px}
 /* Chiffres clés : chaque case porte ses filets (droite et bas, repoussés sous le cadre par une marge négative) au lieu d'un fond
    gris vu à travers l'espacement ; une ligne incomplète laisse du blanc, pas un rectangle gris (PR finale de la charte, 24 décembre 2026). */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:2rem 0 0}
-.kpi{background:var(--surface);padding:1rem 1.1rem;min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.kpi{padding:1rem 1.1rem;min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
 @media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 a.kpi{text-decoration:none;color:inherit;display:block}
-a.kpi:hover{background:var(--doux)}
+a.kpi:hover{background:linear-gradient(var(--doux),var(--doux)) 1px 1px/calc(100% - 1px) calc(100% - 1px) no-repeat}
 a.kpi .go{display:block;margin-top:6px;font-weight:700;font-size:.85rem;color:var(--accent)}
 .kpi .v{font:700 1.65rem/1.1 var(--police);font-variant-numeric:tabular-nums;color:var(--ink)}
 .kpi .v small{font-size:14px;color:var(--muted);font-weight:400}
@@ -117,7 +117,8 @@ select,input[type=search]{font:500 14px var(--police);min-height:var(--cible-tac
 .map rect.frame{fill:none;stroke:var(--line);stroke-width:1}
 .map text{font:600 9px var(--police);fill:var(--muted)}
 /* Étiquettes des collectivités d'outre-mer (décision du 24 décembre 2026, PR finale de la charte) : blanc sur les cases foncées
-   (q4 6,70:1, q5 10,36:1) ; ailleurs --ink, avec un liseré blanc qui garde la lecture sur q3 (--ink seul y fait 4,44:1). */
+   (q4 6,70:1, q5 10,36:1) ; ailleurs --ink, avec un liseré blanc qui garde la lecture sur q3 (--ink seul y fait 4,44:1 : exception nommée, EXCEPTIONS_CONTRASTE de
+   scripts/test_charte_pages.py, décision du 25 décembre 2026). */
 .map text.com-l{fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:2px;stroke-linejoin:round}
 .map text.com-l.fonce{fill:var(--surface);stroke:none}
 .map rect.com{stroke:var(--surface);stroke-width:.6;cursor:pointer}
@@ -142,6 +143,7 @@ footer{margin-top:2.8rem;border-top:1px solid var(--line);padding-top:1rem;font-
 .map path.f5{fill:var(--f5)} .ramp i.f5{background:var(--f5)}
 .map path.f6{fill:var(--f6)} .ramp i.f6{background:var(--f6)}
 .map path.f7{fill:var(--f7)} .ramp i.f7{background:var(--f7)}
+.scrollhint{font-size:.78rem;color:var(--muted);margin:4px 0 0;text-align:right} .scrollhint[hidden]{display:none}
 .map path.f0{fill:var(--q0)} .col blockquote{margin:12px 0;padding:8px 14px;border-left:3px solid var(--line)} .col ul{padding-left:1.2em}</style>
 </head>
 <body>
@@ -203,6 +205,7 @@ footer{margin-top:2.8rem;border-top:1px solid var(--line);padding-top:1rem;font-
 <div class="tbl"><table><thead><tr><th scope="col">Procédure (mots du titre)</th><th scope="col">Version nationale depuis le</th><th scope="col" class="r">Départements ayant eu une version locale avant cette date</th><th scope="col" class="r">… dont une ouverte la veille</th><th scope="col" class="r">Dossiers par département, versions locales (quartiles)</th></tr></thead><tbody><tr><td>NEPH</td><td>29 novembre 2024</td><td class="r">33</td><td class="r">27</td><td class="r">570 / 4 229 / 11 158</td></tr><tr><td>Label des écoles de conduite</td><td>6 mai 2025</td><td class="r">35</td><td class="r">30</td><td class="r">24 / 98 / 176</td></tr><tr><td>DETR et DSIL</td><td>10 octobre 2025</td><td class="r">99</td><td class="r">37</td><td class="r">671 / 1 122 / 1 755</td></tr></tbody></table></div>
 <div class="col"><p><i>Restées départementales : chaque préfecture publie sa propre démarche.</i></p></div>
 <div class="tbl"><table><thead><tr><th scope="col">Procédure (mots du titre)</th><th scope="col" class="r">Départements ayant publié une démarche</th><th scope="col" class="r">… dont en ligne aujourd'hui</th><th scope="col" class="r">Dossiers par département (quartiles)</th></tr></thead><tbody><tr><td>Élections : mise sous pli de la propagande</td><td class="r">28</td><td class="r">8</td><td class="r">54 / 212 / 844</td></tr><tr><td>Police administrative : déclaration de manifestation sur la voie publique</td><td class="r">18</td><td class="r">15</td><td class="r">15 / 234 / 569</td></tr></tbody></table></div>
+<p class="scrollhint" hidden>faites défiler →</p>
 <div class="col"><p>Pour le NEPH, le label des écoles de conduite et la DETR et la DSIL, les versions départementales ont été remplacées par une démarche nationale : leur faible présence en ligne aujourd'hui traduit ce remplacement, pas un recul de l'usage. Pour ces trois procédures, les départements sont comptés jusqu'à la date de la version nationale. Les mots du titre donnent la définition large, celle qui figure entre parenthèses dans le test de la section « Formulaires nationaux », dont la définition principale est la famille de titres. Pour la DETR et la DSIL, les démarches sont annuelles : la colonne « dont une ouverte la veille » dépend du calendrier des campagnes, et 89 départements avaient le formulaire commun pour les campagnes 2024 et 2025. Des versions locales restent en ligne malgré la démarche nationale (dossiers déposés depuis le 1er novembre 2025) : pour le NEPH, 2 versions dans 2 départements (224 dossiers) ; pour le label, 20 versions dans 13 départements, dont 18 publiées avant la version nationale (313 dossiers) ; pour la DETR et la DSIL, 61 versions dans 48 départements, dont 44 demandes de paiement ou de versement de subvention (17 414 dossiers, dont 16 533 pour le paiement ou le versement) ; cette phase de paiement reste locale (section « Formulaires nationaux »).</p><p>La déclaration de manifestation sur la voie publique figure sur la plateforme dans 18 départements ; SVE propose une rubrique nationale « Rassemblement et manifestations » (pages publiques consultées le 14 novembre 2026). Une procédure peu visible sur la plateforme peut ainsi passer par l'autre canal.</p><blockquote><p><b>Côté agents.</b> Les connexions des agents confirment cette appropriation. Sur les 30 jours précédant le 15 novembre 2026, Passage2, le fournisseur d'identité du ministère de l'Intérieur, totalise 10 471 connexions à la plateforme par ProConnect (14,9 %) : c'est le premier fournisseur ministériel, après l'identité générique de ProConnect (36,8 %). Cerbère, celui du ministère chargé de l'écologie, dont relèvent les DDT, en compte 6 937. Pour les agents de l'Intérieur, la plateforme est le neuvième service utilisé par ProConnect (4,1 % de leurs connexions), après notamment MirAI, le portail d'IA interne du ministère.</p></blockquote><p>Ce sont des connexions, pas des agents distincts ; ProConnect n'est qu'un mode de connexion à la plateforme ; une partie des agents de l'Intérieur passe par l'identité générique, et la part de Passage2 est donc un minimum. Fenêtre glissante de 30 jours, tableau de bord public de ProConnect, export du 15 novembre 2026.</p><p><i>À part</i> : les directions départementales d'autres ministères (810 démarches dans 83 départements) et les unités régionales, rattachées à aucun département (786 démarches).</p></div>
 </section>
 <section id="canaux">
@@ -280,6 +283,12 @@ footer{margin-top:2.8rem;border-top:1px solid var(--line);padding-top:1rem;font-
   });
   document.getElementById("c-map").appendChild(svg);
   document.getElementById("m-ramp").innerHTML = [1,2,3,4,5,6,7].map(i => `<span><i class="f${i}"></i>${i} famille${i > 1 ? "s" : ""}</span>`).join("");
+})();
+// « faites défiler → » sous le tableau « Restées départementales », affiché seulement s'il déborde (comme la matrice FTAP ;
+// PR finale de la charte, 24 décembre 2026).
+(function(){
+  const maj = () => document.querySelectorAll(".scrollhint").forEach(h => { const t = h.previousElementSibling; h.hidden = !t || t.scrollWidth <= t.clientWidth + 1; });
+  maj(); window.addEventListener("resize", maj);
 })();
 </script>
 </body>

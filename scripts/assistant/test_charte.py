@@ -24,6 +24,8 @@ charte, aucun bouton redéfini, mêmes règles de bouton sur le site et dans la 
   elle-même est vérifiée (à jour de commun.css, mêmes styles calculés).
 - CH5 contours : un champ ou un bouton dont le contour est le seul indice (sélecteurs, codes postaux, filtres, exemples,
   « ? ») a un contour d'au moins 3:1 sur paper (line2, 1,4:1, ne suffit pas).
+- CH8 séparateurs visibles, lus sur les pixels dans Chromium : entre deux cases .kpi (fiches ministères) et entre deux segments
+  non choisis d'un .selecteur ; cas faux : un fond opaque remis les couvre (PR finale, 25 décembre 2026).
 - CH7 boutons de mode (décision du 15 décembre 2026) : #simple, #vers-simple (« Recherche simple (sans IA) », loupe) et #ia,
   #vers-ia (« Assistant IA (test) », étoile) sont des .bouton secondaire, icône SVG décorative (aria-hidden, currentColor, 18 px) ;
   « Chercher » reste seul en .bouton grand ; aucun bouton de mode en .lien. Cas faux : le balisage d'avant (.lien) est refusé.
@@ -320,6 +322,43 @@ def main():
                 all(v >= 3 for v in c.values()), str(c))
         cf, _ = rendu(base + A.PAGE.name, script=CONTOURS, css_faux="select,.chip{border-color:var(--line2)!important}")
         verifie(f"CH6f cas faux : un contour line2 ({cf['select']}:1) est refusé par CH5", cf["select"] < 3 and cf[".chip"] < 3, str(cf))
+        # CH8 séparateurs visibles, lus sur les pixels (PR finale, 25 décembre 2026) : entre deux cases de chiffres clés (.kpi,
+        # fiches ministères) et entre deux segments non choisis d'un .selecteur. Cas faux : un fond opaque remis sur .kpi et sur
+        # les segments couvre le séparateur, et le contrôle le voit.
+        def separateurs(css_faux=None):
+            pg = nav.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=1); out = {}
+            for page, quoi in (("fiches-ministeres/education.html", "kpi"), ("instances-ds.html", "selecteur")):
+                pg.goto(base + page, wait_until="load", timeout=120000); pg.wait_for_timeout(600)
+                if css_faux: pg.add_style_tag(content=css_faux)
+                pt = pg.evaluate("""(q) => { const R = (e) => e.getBoundingClientRect();
+                  if (q === "kpi") { const k = [...document.querySelectorAll('.kpis > .kpi')]; const a = R(k[0]), b = R(k[1]);
+                    k[0].scrollIntoView({block: "center"}); const a2 = R(k[0]); return {x: a2.right - 0.5, y: a2.top + a2.height / 2, attendu: getComputedStyle(k[0]).borderRightColor}; }
+                  const g = document.querySelector('.selecteur'); const b = [...g.children]; b.forEach((x) => x.setAttribute('aria-pressed', x === b[0]));
+                  g.scrollIntoView({block: "center"}); const r = R(b[1]); return {x: r.right - 1, y: r.top + r.height / 2, attendu: getComputedStyle(b[1]).borderRightColor}; }""", quoi)
+                img = pg.screenshot(clip={"x": int(pt["x"]) - 1, "y": int(pt["y"]) - 1, "width": 3, "height": 3})
+                px = pg.evaluate("""async (b64) => { const r = await fetch('data:image/png;base64,' + b64); const bm = await createImageBitmap(await r.blob());
+                  const c = new OffscreenCanvas(bm.width, bm.height), x = c.getContext('2d'); x.drawImage(bm, 0, 0); return [...x.getImageData(1, 1, 1, 1).data].slice(0, 3); }""",
+                  __import__("base64").b64encode(img).decode())
+                att = [int(v) for v in re.findall(r"\d+", pt["attendu"])[:3]]
+                out[quoi] = (px, att, max(abs(a - b) for a, b in zip(px, att)) <= 12)
+            pg.close(); return out
+        sp = separateurs()
+        verifie("CH8 séparateurs visibles (pixels) : entre deux cases de chiffres clés (fiche Éducation) et entre deux segments non choisis (instances)",
+                all(v[2] for v in sp.values()), str(sp))
+        sf = separateurs(".kpi{background:#fff!important}.selecteur>button{background:#fff!important}")
+        verifie("CH8 cas faux : un fond opaque remis sur .kpi et sur les segments non choisis couvre le séparateur, et il est vu",
+                not any(v[2] for v in sf.values()), str(sf))
+        # CH8b un groupe .selecteur n'est jamais plus large que ses segments (sinon une case vide apparaît dans son contour) :
+        # « Prudente / Centrale / Haute » de la matrice FTAP, dans une colonne flex ; cas faux : le groupe étiré.
+        def largeurs(css_faux=None):
+            pg = nav.new_page(viewport={"width": 1280, "height": 900}); pg.goto(base + "matrice-gains-ftap.html", wait_until="load", timeout=120000)
+            if css_faux: pg.add_style_tag(content=css_faux)
+            r = pg.evaluate("""() => { const g = document.getElementById('scen'), b = [...g.children].map((x) => x.getBoundingClientRect());
+              return Math.round(g.getBoundingClientRect().width - (Math.max(...b.map((x) => x.right)) - Math.min(...b.map((x) => x.left)))); }""")
+            pg.close(); return r
+        ecart, ecart_faux = largeurs(), largeurs(".selecteur{align-self:stretch!important}")
+        verifie(f"CH8b le sélecteur « Prudente / Centrale / Haute » a la largeur de ses segments (écart {ecart} px, contour compris) ; cas faux (groupe étiré, {ecart_faux} px) vu",
+                ecart <= 4 and ecart_faux > 20, f"{ecart} / {ecart_faux}")
         nav.close()
     srv.shutdown()
     if srv2: srv2.shutdown()

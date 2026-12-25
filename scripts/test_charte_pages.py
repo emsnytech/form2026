@@ -374,6 +374,27 @@ def cibles_perimees(exceptions, lire):
     return out
 
 
+# Contrastes de texte sous 4,5:1 gardés par décision : (page, sélecteur) → (déclaration attendue dans la règle, contraste, raison et
+# date). Périmée si la page ou la règle disparaît, ou si la règle ne porte plus la déclaration (CP18).
+EXCEPTIONS_CONTRASTE = {
+    ("donnees/fiches-ministeres/methode/fiche/gabarit_fiche.html", ".map text.com-l"): ("fill:var(--ink)", "4,44:1",
+        "étiquette d'une collectivité d'outre-mer sur la case q3 (#3b82f6) de la carte : aucune couleur n'y atteint 4,5:1 (blanc 3,68:1) ; "
+        "--ink avec un liseré blanc. Décision de l'éditeur du 25 décembre 2026 (PR finale de la charte)"),
+}
+
+
+def contrastes_perimes(exceptions, lire):
+    out = []
+    for (page, sel), (decl, _, raison) in exceptions.items():
+        t = lire(page)
+        if t is None: out.append((page, sel, "page absente")); continue
+        corps = regle(t, sel)
+        if corps is None: out.append((page, sel, "aucune règle pour ce sélecteur")); continue
+        if decl not in corps.replace(" ", ""): out.append((page, sel, f"« {decl} » absent de la règle"))
+        if not raison.strip(): out.append((page, sel, "raison vide"))
+    return out
+
+
 # Barre de navigation (sync_nav.py) : définie une seule fois, dans commun.css (.topnav a, cible de 44 px ; PR finale de la charte,
 # 24 décembre 2026). Une page ne pose que la marge et la taille du texte de sa barre (.topnav), jamais ses liens.
 NAV_EXCEPTIONS = {"dematia/index.html": "ne lie pas encore commun.css : barre gardée avec le thème sombre, traitée dans la PR du thème sombre de DÉMAT'IA (décision du 24 décembre 2026)"}
@@ -532,6 +553,11 @@ def main():
             not series_dependantes(commun), str(series_dependantes(commun)))
     faux = commun.replace("--serie-cout:#b45309;", "--serie-cout:var(--warn);", 1)
     verifie("CP16 cas faux : --serie-cout:var(--warn) (série liée à la vigilance) échoue", faux != commun and series_dependantes(faux) == ["serie-cout"])
+    cp = contrastes_perimes(EXCEPTIONS_CONTRASTE, lire)
+    verifie(f"CP18 {len(EXCEPTIONS_CONTRASTE)} exception(s) de contraste nommée(s), datée(s), motivée(s), non périmée(s) : "
+            + ", ".join(f"{p} {s} ({c})" for (p, s), (_, c, _) in EXCEPTIONS_CONTRASTE.items()), not cp, str(cp))
+    f18 = contrastes_perimes({("x.html", ".map text.com-l"): ("fill:var(--ink)", "4,44:1", "raison")}, lambda p: "<style>.map text.com-l{fill:var(--muted)}</style>")
+    verifie("CP18 cas faux : une exception dont la règle ne porte plus la déclaration échoue", len(f18) == 1, str(f18))
     textes = {x: (RACINE / x).read_text(encoding="utf-8", errors="ignore") for x in ps}
     nr = nav_redefinie(textes)
     verifie(f"CP17 barre de navigation définie une seule fois, dans commun.css (.topnav a, 44 px) : aucune page ne la redéfinit "
