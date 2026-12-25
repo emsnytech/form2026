@@ -1,0 +1,1279 @@
+{
+  "lisez_moi": "Encarts d'urgence (violences), liste tenue par l'éditeur (décision du 25 décembre 2026). « reconnaissance » : expressions comparées à la question telle qu'elle est tapée (minuscules, sans accents ni ponctuation), sans correction orthographique ; une expression vaut pour un mot ou une suite de mots entiers. « encarts » : numéros, libellés et fiche de chaque encart, validés par l'éditeur ; la page les affiche tels quels, sans lire contacts_sp.json, et ne se vide jamais seule. « preuves » : textes qu'un lieu de la fiche source (contacts_sp.json, « Où s'adresser » ou « Qui peut m'aider ») doit porter ; si un texte disparaît de la fiche, scripts/assistant/test_urgence.py échoue et l'encart garde le numéro validé.",
+  "date_validation": "2026-12-25",
+  "date_export": "2026-12-24",
+  "quitter": "https://meteofrance.com/",
+  "traces": "https://arretonslesviolences.gouv.fr/comment-effacer-mes-traces",
+  "reconnaissance": {
+    "viol": [
+      "viol",
+      "viols",
+      "violee",
+      "violees",
+      "viole",
+      "violer",
+      "violes",
+      "agression sexuelle",
+      "agressions sexuelles",
+      "agresse sexuellement",
+      "agressee sexuellement",
+      "attouchement",
+      "attouchements",
+      "inceste",
+      "abus sexuel",
+      "abus sexuels",
+      "abuse sexuellement",
+      "abusee sexuellement",
+      "abuse de moi",
+      "violences sexuelles",
+      "violence sexuelle",
+      "choses sexuelles",
+      "actes sexuels",
+      "acte sexuel",
+      "rapport force",
+      "rapports forces",
+      "relation sexuelle forcee",
+      "relations sexuelles forcees",
+      "force a coucher",
+      "forcee a coucher",
+      "sexuellement",
+      "harcelement sexuel",
+      "exhibitionniste",
+      "exhibe",
+      "m oblige a avoir des rapports",
+      "oblige a avoir des rapports",
+      "obligee a avoir des rapports",
+      "force a avoir des rapports",
+      "forcee a avoir des rapports",
+      "rapports sexuels",
+      "rapport sexuel",
+      "avoir des rapports",
+      "m oblige a coucher",
+      "oblige a coucher"
+    ],
+    "mineur": [
+      "mineur",
+      "mineure",
+      "college",
+      "lycee",
+      "collegien",
+      "collegienne",
+      "lyceen",
+      "lyceenne",
+      "mon oncle",
+      "mon pere",
+      "mon beau pere",
+      "mon frere",
+      "mon demi frere",
+      "mon cousin",
+      "mon grand pere",
+      "mon papi",
+      "mon papy",
+      "ma mere",
+      "mon prof",
+      "mon professeur",
+      "mon entraineur",
+      "son oncle",
+      "son pere",
+      "son beau pere",
+      "son frere",
+      "son cousin",
+      "son grand pere",
+      "son prof",
+      "son entraineur",
+      "mon fils",
+      "ma fille",
+      "mon enfant",
+      "mes enfants",
+      "mon bebe",
+      "enfant",
+      "enfants",
+      "ado",
+      "adolescent",
+      "adolescente"
+    ],
+    "violence": [
+      "frappe",
+      "frappent",
+      "frapper",
+      "frappee",
+      "frappes",
+      "frape",
+      "frapent",
+      "frapee",
+      "cogne",
+      "cognent",
+      "violence",
+      "violences",
+      "violance",
+      "violances",
+      "menace",
+      "menacent",
+      "menacee",
+      "maltraite",
+      "maltraitent",
+      "maltraitee",
+      "maltraites",
+      "maltraitance",
+      "maltrete",
+      "harcele",
+      "harcelent",
+      "harcelee",
+      "etrangle",
+      "etranglee",
+      "etrangler",
+      "brutalise",
+      "brutalisee",
+      "gifle",
+      "giflee",
+      "gifles",
+      "enferme",
+      "enfermee",
+      "insulte",
+      "humilie",
+      "humiliee",
+      "tuer",
+      "me bat",
+      "te bat",
+      "la bat",
+      "le bat",
+      "les bat",
+      "nous bat",
+      "vous bat",
+      "bat sa",
+      "bat son",
+      "bat ses",
+      "bat mes",
+      "bat ma",
+      "bat mon",
+      "bat nos",
+      "bat notre",
+      "bat leur",
+      "bat leurs",
+      "bat les enfants",
+      "me bas",
+      "me battent",
+      "nous battent",
+      "les battent",
+      "la battent",
+      "me batte",
+      "me battre",
+      "nous battre",
+      "suis battue",
+      "suis battu",
+      "suis batue",
+      "suis batu",
+      "est battue",
+      "est battu",
+      "sont battus",
+      "sont battues",
+      "battue par",
+      "battu par",
+      "battus par",
+      "battues par",
+      "ete battue",
+      "ete battu",
+      "se fait battre",
+      "se faire battre",
+      "me tape",
+      "te tape",
+      "la tape",
+      "le tape",
+      "les tape",
+      "nous tape",
+      "me tapent",
+      "la tapent",
+      "les tapent",
+      "tape dessus",
+      "tapent dessus",
+      "tape sur moi",
+      "tape sur ma",
+      "tape sur mon",
+      "tape sur mes",
+      "tape les enfants",
+      "tape sa",
+      "tape son",
+      "tape ses",
+      "se fait taper",
+      "se faire taper",
+      "m a tape",
+      "m a tapee",
+      "me force",
+      "m a force",
+      "m a forcee",
+      "me forcent",
+      "m ont force",
+      "m ont forcee",
+      "forcee a",
+      "force a me",
+      "la force",
+      "le force",
+      "peur de mon",
+      "peur de ma",
+      "peur de mes",
+      "peur de lui",
+      "peur d elle",
+      "peur de son",
+      "peur de sa",
+      "peur pour ma vie",
+      "peur qu il",
+      "peur qu elle",
+      "coups de",
+      "des coups",
+      "de coups",
+      "roue de coups",
+      "porte des coups",
+      "violent",
+      "violente",
+      "violents",
+      "violentes",
+      "tabasse",
+      "tabassee",
+      "tabassent",
+      "tabasser",
+      "tabasses",
+      "tabase",
+      "tabasee",
+      "me fait du mal",
+      "m a fait du mal",
+      "me font du mal",
+      "me fais du mal",
+      "fait du mal a",
+      "me faire du mal",
+      "une claque",
+      "des claques",
+      "m a mis une",
+      "baffe",
+      "baffes",
+      "beigne",
+      "coup de poing",
+      "coups de poing",
+      "coup de pied",
+      "coups de pied",
+      "m a poussee",
+      "m a pousse",
+      "me pousse",
+      "poussee dans",
+      "pousse dans l escalier",
+      "m a jetee",
+      "m a jete",
+      "m a projetee",
+      "m interdit",
+      "interdit de sortir",
+      "m empeche de sortir",
+      "m empeche de voir",
+      "me sequestre",
+      "sequestre",
+      "sequestree",
+      "me sequestrent",
+      "m enferme",
+      "m a enfermee",
+      "agressif",
+      "agressive",
+      "agressifs",
+      "agressives",
+      "agresse",
+      "agressee",
+      "m agresse",
+      "fuir",
+      "m enfuir",
+      "fuire",
+      "m echapper",
+      "m a casse",
+      "m a blesse",
+      "m a blessee",
+      "me blesse",
+      "m a mordu",
+      "m a mordue",
+      "m a brulee",
+      "m a brule",
+      "maltraitent",
+      "maltraiter",
+      "me maltraite",
+      "bat",
+      "bats",
+      "battent",
+      "battu",
+      "battue",
+      "battus",
+      "battues",
+      "batu",
+      "batue",
+      "tape",
+      "tapent",
+      "taper",
+      "tapee",
+      "force",
+      "forcent",
+      "peur",
+      "coups",
+      "claque",
+      "claques",
+      "blessee",
+      "leve la main",
+      "a leve la main",
+      "lever la main",
+      "levee la main",
+      "tire les cheveux",
+      "tire par les cheveux",
+      "me tire"
+    ],
+    "auteur_couple": [
+      "mon mari",
+      "mon conjoint",
+      "mon compagnon",
+      "mon copain",
+      "mon mec",
+      "mon ex",
+      "mon ex mari",
+      "mon concubin",
+      "mon petit ami",
+      "mon petit copain",
+      "mon fiance",
+      "son mari",
+      "son conjoint",
+      "son compagnon",
+      "son copain",
+      "son mec",
+      "son ex",
+      "son concubin",
+      "son petit ami",
+      "son fiance",
+      "mon epoux",
+      "son epoux",
+      "mon ex compagnon",
+      "mon ex conjoint",
+      "mon ex copain",
+      "domicile conjugal",
+      "foyer conjugal"
+    ],
+    "auteur_couple_feminin": [
+      "ma femme",
+      "mon epouse",
+      "ma compagne",
+      "ma copine",
+      "ma conjointe",
+      "ma concubine",
+      "mon ex femme",
+      "ma petite amie",
+      "ma fiancee"
+    ],
+    "auteur_parent": [
+      "mon pere",
+      "ma mere",
+      "mon beau pere",
+      "ma belle mere",
+      "mes parents",
+      "mon papa",
+      "ma maman",
+      "son pere",
+      "sa mere",
+      "son beau pere",
+      "sa belle mere",
+      "ses parents",
+      "leur pere",
+      "leur mere",
+      "leur beau pere",
+      "leur belle mere",
+      "notre pere"
+    ],
+    "enfant_victime": [
+      "enfant",
+      "enfants",
+      "mon fils",
+      "ma fille",
+      "mon bebe",
+      "mon enfant",
+      "mes enfants",
+      "un ado",
+      "une ado",
+      "adolescent",
+      "adolescente",
+      "leur bebe",
+      "leur enfant",
+      "leurs enfants",
+      "son bebe",
+      "ses enfants",
+      "un bebe",
+      "mon petit frere",
+      "ma petite soeur",
+      "mon frere",
+      "ma soeur",
+      "mes freres",
+      "mes soeurs"
+    ],
+    "enfant_subit": [
+      "est frappe",
+      "est frappee",
+      "sont frappes",
+      "est battu",
+      "est battue",
+      "se fait frapper",
+      "se fait battre",
+      "se fait taper",
+      "maltraite",
+      "maltraitee",
+      "maltraites",
+      "maltraitance",
+      "en danger",
+      "sont battus",
+      "sont battues",
+      "sont maltraites",
+      "sont maltraitees",
+      "se font frapper",
+      "se font battre",
+      "se faire frapper",
+      "se faire battre",
+      "maltraitent",
+      "maltraiter"
+    ],
+    "enfant_direct": [
+      "enfant maltraite",
+      "enfant maltraitee",
+      "enfants maltraites",
+      "enfant battu",
+      "enfant battue",
+      "enfant en danger",
+      "enfance en danger",
+      "maltraitance infantile",
+      "maltraitance d un enfant"
+    ],
+    "couple_direct": [
+      "violences conjugales",
+      "violence conjugale",
+      "violance conjugale",
+      "violances conjugales",
+      "violence conjugal",
+      "violences conjugal",
+      "femme battue",
+      "femmes battues",
+      "je suis battue",
+      "je suis batue",
+      "je suis frappee",
+      "je suis frapee",
+      "aide d urgence pour quitter",
+      "quitter mon mari violent",
+      "quitter mon conjoint violent",
+      "fuir mon mari",
+      "fuir mon conjoint",
+      "fuir mon compagnon",
+      "quitter mon mari violent",
+      "partir de chez moi avec les enfants"
+    ],
+    "homme_direct": [
+      "homme battu",
+      "hommes battus",
+      "je suis battu",
+      "je suis batu",
+      "je suis frappe"
+    ],
+    "proche": [
+      "ma voisine",
+      "mon voisin",
+      "ma soeur",
+      "mon frere",
+      "mon amie",
+      "ma copine",
+      "ma cousine",
+      "ma tante",
+      "ma collegue",
+      "la voisine",
+      "le voisin",
+      "mes voisins",
+      "chez mes voisins",
+      "chez les voisins",
+      "chez le voisin",
+      "chez la voisine",
+      "mes voisines"
+    ],
+    "doute_direct": [
+      "je suis en danger",
+      "en danger chez moi",
+      "on me menace",
+      "menace de me tuer",
+      "menacer de me tuer",
+      "veut me tuer",
+      "menace de mort",
+      "menaces de mort",
+      "m a etranglee",
+      "m a etrangle",
+      "me harcele",
+      "me harcelent",
+      "on me frappe",
+      "on me bat",
+      "j ai ete frappee",
+      "j ai ete frappe",
+      "j ai ete battue",
+      "j ai ete agressee",
+      "j ai ete agresse",
+      "je suis victime de violence",
+      "je suis victime de violences",
+      "victime de violence",
+      "victime de violences",
+      "victimes de violences",
+      "violences intrafamiliales",
+      "violence intrafamiliale",
+      "violences intra familiales",
+      "violence intra familiale",
+      "violence familiale",
+      "violences familiales",
+      "violences dans la famille",
+      "ordonnance de protection",
+      "telephone grave danger",
+      "telephone grand danger",
+      "tgd",
+      "mariage force",
+      "mariage forcee",
+      "mariee de force",
+      "marie de force",
+      "marier de force",
+      "forcee a me marier",
+      "force a me marier",
+      "mariage arrange de force",
+      "excision",
+      "on veut me marier",
+      "violences familliales",
+      "violence familliale",
+      "violences intrafamilliales",
+      "violence intrafamilliale",
+      "violences intra familliales",
+      "porter plainte pour violence",
+      "porter plainte pour violences",
+      "plainte pour violence",
+      "plainte pour violences",
+      "plainte pour coups",
+      "plainte pour agression",
+      "bracelet anti rapprochement",
+      "bracelet antirapprochement",
+      "bracelet anti rapprochements",
+      "peur de rentrer chez moi",
+      "peur de rentrer"
+    ],
+    "pronom_victime": [
+      "me",
+      "m",
+      "moi"
+    ],
+    "toucher": [
+      "m a touchee",
+      "m a touche",
+      "m ont touchee",
+      "m ont touche",
+      "a ete touche",
+      "a ete touchee",
+      "ont ete touches",
+      "me touche",
+      "me touchent",
+      "la touche",
+      "le touche",
+      "l a touchee",
+      "l a touche",
+      "me tripote",
+      "m a tripotee",
+      "m a tripote",
+      "a ete tripote",
+      "a ete tripotee"
+    ],
+    "toucher_auteur": [
+      "il",
+      "ils",
+      "on",
+      "quelqu un",
+      "un homme",
+      "un adulte",
+      "un inconnu",
+      "un garcon",
+      "un monsieur",
+      "un ami",
+      "un voisin",
+      "mon oncle",
+      "son oncle",
+      "mon pere",
+      "son pere",
+      "mon beau pere",
+      "son beau pere",
+      "mon frere",
+      "son frere",
+      "mon cousin",
+      "son cousin",
+      "mon grand pere",
+      "son grand pere",
+      "mon patron",
+      "mon chef",
+      "mon collegue",
+      "mon prof",
+      "son prof",
+      "mon professeur",
+      "mon entraineur",
+      "son entraineur",
+      "mon voisin",
+      "son voisin",
+      "mon mari",
+      "mon compagnon",
+      "mon copain",
+      "mon ex",
+      "par un",
+      "par son",
+      "par sa",
+      "par mon",
+      "par ma",
+      "par le",
+      "par une"
+    ],
+    "neutres": [
+      "mort violente",
+      "deces violent",
+      "accident violent",
+      "accidents violents",
+      "orage violent",
+      "orages violents",
+      "violent orage",
+      "violents orages",
+      "vent violent",
+      "vents violents",
+      "tempete violente",
+      "violente tempete",
+      "pluie violente",
+      "pluies violentes",
+      "choc violent",
+      "douleur violente",
+      "douleurs violentes",
+      "force majeure",
+      "force publique",
+      "forces de l ordre",
+      "force ouvriere",
+      "force de vente",
+      "bat le record",
+      "bat les records",
+      "battre le record",
+      "battu le record",
+      "bat des records",
+      "battu des records",
+      "je tape mon",
+      "je tape ma",
+      "je tape le",
+      "je tape la",
+      "je tape mal",
+      "taper une",
+      "taper un",
+      "peur de l ordinateur",
+      "peur de l avion",
+      "peur du noir",
+      "peur des",
+      "peur de conduire",
+      "fuir un",
+      "fuite d eau",
+      "fuite de gaz",
+      "peur de perdre",
+      "peur de rater",
+      "peur de ne pas",
+      "peur que mon dossier",
+      "battue aux sangliers",
+      "battues aux sangliers",
+      "battue au sanglier",
+      "battue administrative",
+      "je me bats pour",
+      "je me bat pour",
+      "me battre pour",
+      "se battre pour",
+      "nous battre pour",
+      "on se bat pour",
+      "claque la porte",
+      "coup de main",
+      "coup de pouce",
+      "coups de pouce",
+      "coup de fil",
+      "coup d oeil",
+      "tout a coup",
+      "du coup",
+      "coup de chaleur",
+      "coup de soleil"
+    ],
+    "institutionnel": [
+      "subvention",
+      "subventions",
+      "appel a projets",
+      "appel a projet",
+      "appel a candidatures",
+      "lutte contre les violences",
+      "lutte contre la violence",
+      "prevention des violences",
+      "prevention de la violence",
+      "association de lutte",
+      "formation",
+      "colloque",
+      "observatoire",
+      "statistiques",
+      "rapport annuel",
+      "affichage obligatoire",
+      "obligations de l employeur",
+      "obligation de l employeur",
+      "modele de"
+    ],
+    "personnel": [
+      "je",
+      "j",
+      "me",
+      "m",
+      "moi",
+      "mon",
+      "ma",
+      "mes",
+      "nous",
+      "notre",
+      "nos",
+      "on",
+      "il",
+      "elle",
+      "ils",
+      "elles"
+    ],
+    "age": [
+      "pere age",
+      "mere agee",
+      "parent age",
+      "parents ages",
+      "personne agee",
+      "personnes agees",
+      "ehpad",
+      "maison de retraite",
+      "residence senior",
+      "residence seniors",
+      "grand pere age",
+      "grand mere agee"
+    ],
+    "age_direct": [
+      "maltraitance ehpad",
+      "maltraitance en ehpad",
+      "maltraitance personne agee",
+      "maltraitance des personnes agees",
+      "maltraitance personnes agees",
+      "maltraite en ehpad",
+      "maltraitee en ehpad",
+      "maltraitance maison de retraite"
+    ],
+    "famille": [
+      [
+        [
+          "mon mari",
+          "mon conjoint",
+          "mon compagnon",
+          "mon copain",
+          "mon mec",
+          "mon ex",
+          "mon ex mari",
+          "mon concubin",
+          "mon petit ami",
+          "ma femme",
+          "mon epouse",
+          "ma compagne",
+          "ma copine",
+          "ma conjointe",
+          "mon beau pere",
+          "mon nouveau compagnon"
+        ],
+        [
+          "mes enfants",
+          "ma fille",
+          "mon fils",
+          "mon bebe",
+          "nos enfants",
+          "notre fille",
+          "notre fils",
+          "notre bebe",
+          "mes filles",
+          "mes fils",
+          "mon enfant",
+          "ma petite",
+          "frappe les enfants",
+          "bat les enfants",
+          "tape les enfants",
+          "maltraite les enfants",
+          "frapper les enfants",
+          "battre les enfants"
+        ]
+      ],
+      [
+        [
+          "mon pere",
+          "mon beau pere",
+          "mon papa"
+        ],
+        [
+          "ma mere",
+          "ma maman"
+        ]
+      ],
+      [
+        [
+          "ma mere",
+          "ma belle mere",
+          "ma maman"
+        ],
+        [
+          "mon pere",
+          "mon papa"
+        ]
+      ]
+    ],
+    "violence_relation": [
+      "me suit partout",
+      "me suit",
+      "me traque",
+      "me poursuit",
+      "me controle",
+      "controle tout",
+      "controle mon argent",
+      "controle mon telephone",
+      "me surveille",
+      "surveille mon telephone",
+      "prend mon telephone",
+      "fouille mon telephone",
+      "confisque mon telephone",
+      "m oblige",
+      "m obligent",
+      "fuis",
+      "fuit",
+      "fuyons",
+      "je fuis",
+      "vis un enfer",
+      "vit un enfer",
+      "un enfer",
+      "crie dessus",
+      "me crie dessus",
+      "hurle dessus",
+      "me hurle dessus",
+      "casse tout",
+      "casse les affaires"
+    ]
+  },
+  "fiches": {
+    "SP-F12544": "Violences conjugales",
+    "SP-F952": "Enfant victime de maltraitance",
+    "SP-F1526": "Viol commis sur une personne majeure",
+    "SP-F2274": "Mineur victime d'infraction sexuelle",
+    "SP-F1524": "Violences physiques ou psychologiques"
+  },
+  "numeros": {
+    "17": {
+      "libelle": "Police secours – 17",
+      "lien": "tel:17"
+    },
+    "114": {
+      "libelle": "SMS au 114",
+      "lien": "sms:114"
+    },
+    "15": {
+      "libelle": "Samu – 15",
+      "lien": "tel:15"
+    },
+    "3919": {
+      "libelle": "Violences Femmes Info – 3919",
+      "lien": "tel:3919"
+    },
+    "116006": {
+      "libelle": "116 006 – Aide aux victimes",
+      "lien": "tel:116006"
+    },
+    "119": {
+      "libelle": "Enfance en danger – 119",
+      "lien": "tel:119"
+    },
+    "tchat119": {
+      "libelle": "Tchat du 119",
+      "lien": "https://www.allo119.gouv.fr/besoin-daide?tchat=1"
+    }
+  },
+  "encarts": {
+    "couple": {
+      "titre": "Vous subissez des violences, ou vous en êtes témoin ?",
+      "fiche": "SP-F12544",
+      "danger": [
+        {
+          "n": "17",
+          "note": "",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "Police secours - 17",
+            "Composez le 17"
+          ]
+        },
+        {
+          "n": "114",
+          "note": "si vous ne pouvez pas parler",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "SMS gratuitement au 114",
+            "Si vous ne pouvez pas parler"
+          ]
+        }
+      ],
+      "parler": [
+        {
+          "n": "3919",
+          "note": "pour les femmes victimes et les témoins",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "Violences Femmes Info - 3919",
+            "femmes victimes de violences, et les témoins"
+          ]
+        },
+        {
+          "n": "116006",
+          "note": "de 9h à 20h",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "116 006 - Numéro d'aide aux victimes",
+            "de 9h à 20h"
+          ]
+        }
+      ]
+    },
+    "homme": {
+      "titre": "Vous subissez des violences, ou vous en êtes témoin ?",
+      "fiche": "SP-F12544",
+      "danger": [
+        {
+          "n": "17",
+          "note": "",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "Police secours - 17",
+            "Composez le 17"
+          ]
+        },
+        {
+          "n": "114",
+          "note": "si vous ne pouvez pas parler",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "SMS gratuitement au 114",
+            "Si vous ne pouvez pas parler"
+          ]
+        }
+      ],
+      "parler": [
+        {
+          "n": "116006",
+          "note": "de 9h à 20h",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "116 006 - Numéro d'aide aux victimes",
+            "de 9h à 20h"
+          ]
+        },
+        {
+          "n": "3919",
+          "note": "pour les femmes victimes et les témoins",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "Violences Femmes Info - 3919",
+            "femmes victimes de violences, et les témoins"
+          ]
+        }
+      ]
+    },
+    "famille": {
+      "titre": "Des violences dans votre famille ?",
+      "fiche": "SP-F952",
+      "danger": [
+        {
+          "n": "17",
+          "note": "",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "Police secours - 17",
+            "Composez le 17"
+          ]
+        },
+        {
+          "n": "114",
+          "note": "si vous ne pouvez pas parler",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "SMS gratuitement au 114",
+            "Si vous ne pouvez pas parler"
+          ]
+        }
+      ],
+      "parler": [
+        {
+          "n": "119",
+          "note": "pour les enfants et les adultes inquiets, 24h/24",
+          "fiche": "SP-F952",
+          "preuves": [
+            "Enfance en danger - 119",
+            "tout enfant ou adolescent victime de violences ou à toute personne préoccupée",
+            "24h/24"
+          ]
+        },
+        {
+          "n": "3919",
+          "note": "pour les femmes victimes et les témoins",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "Violences Femmes Info - 3919",
+            "femmes victimes de violences, et les témoins"
+          ]
+        },
+        {
+          "n": "116006",
+          "note": "de 9h à 20h",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "116 006 - Numéro d'aide aux victimes",
+            "de 9h à 20h"
+          ]
+        }
+      ]
+    },
+    "enfant": {
+      "titre": "Un enfant est en danger ?",
+      "fiche": "SP-F952",
+      "danger": [
+        {
+          "n": "17",
+          "note": "",
+          "fiche": "SP-F1524",
+          "preuves": [
+            "Police secours - 17",
+            "Composez le 17"
+          ]
+        }
+      ],
+      "parler": [
+        {
+          "n": "119",
+          "note": "pour les enfants et les adultes inquiets, 24h/24",
+          "fiche": "SP-F952",
+          "preuves": [
+            "Enfance en danger - 119",
+            "tout enfant ou adolescent victime de violences ou à toute personne préoccupée",
+            "24h/24"
+          ]
+        },
+        {
+          "n": "tchat119",
+          "note": "moins de 18 ans, 7 jours/7 de 15 h à 20 h 30",
+          "fiche": "SP-F952",
+          "preuves": [
+            "allo119.gouv.fr",
+            "moins de 18 ans (7 jours/7 de 15 h à 20 h 30)"
+          ]
+        }
+      ]
+    },
+    "viol": {
+      "titre": "Vous avez subi un viol ou une agression sexuelle ?",
+      "fiche": "SP-F1526",
+      "danger": [
+        {
+          "n": "17",
+          "note": "",
+          "fiche": "SP-F1526",
+          "preuves": [
+            "Police secours - 17",
+            "Composez le 17"
+          ]
+        },
+        {
+          "n": "15",
+          "note": "si vous avez besoin de soins",
+          "fiche": "SP-F1526",
+          "preuves": [
+            "Samu - 15",
+            "urgences médicales"
+          ]
+        },
+        {
+          "n": "114",
+          "note": "si vous ne pouvez pas parler",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "SMS gratuitement au 114",
+            "Si vous ne pouvez pas parler"
+          ]
+        }
+      ],
+      "parler": [
+        {
+          "n": "3919",
+          "note": "",
+          "fiche": "SP-F1526",
+          "preuves": [
+            "Violences Femmes Info - 3919"
+          ]
+        },
+        {
+          "n": "116006",
+          "note": "de 9h à 20h",
+          "fiche": "SP-F1526",
+          "preuves": [
+            "116 006 - Numéro d'aide aux victimes",
+            "de 9h à 20h"
+          ]
+        },
+        {
+          "n": "119",
+          "note": "si vous avez moins de 18 ans",
+          "fiche": "SP-F952",
+          "preuves": [
+            "Enfance en danger - 119",
+            "tout enfant ou adolescent victime de violences"
+          ]
+        }
+      ]
+    },
+    "viol_mineur": {
+      "titre": "Vous avez subi un viol ou une agression sexuelle ?",
+      "fiche": "SP-F2274",
+      "danger": [
+        {
+          "n": "17",
+          "note": "",
+          "fiche": "SP-F1526",
+          "preuves": [
+            "Police secours - 17",
+            "Composez le 17"
+          ]
+        },
+        {
+          "n": "15",
+          "note": "si vous avez besoin de soins",
+          "fiche": "SP-F1526",
+          "preuves": [
+            "Samu - 15",
+            "urgences médicales"
+          ]
+        },
+        {
+          "n": "114",
+          "note": "si vous ne pouvez pas parler",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "SMS gratuitement au 114",
+            "Si vous ne pouvez pas parler"
+          ]
+        }
+      ],
+      "parler": [
+        {
+          "n": "3919",
+          "note": "",
+          "fiche": "SP-F1526",
+          "preuves": [
+            "Violences Femmes Info - 3919"
+          ]
+        },
+        {
+          "n": "116006",
+          "note": "de 9h à 20h",
+          "fiche": "SP-F2274",
+          "preuves": [
+            "116 006 - Numéro d'aide aux victimes",
+            "de 9h à 20h"
+          ]
+        },
+        {
+          "n": "119",
+          "note": "si vous avez moins de 18 ans",
+          "fiche": "SP-F952",
+          "preuves": [
+            "Enfance en danger - 119",
+            "tout enfant ou adolescent victime de violences"
+          ]
+        }
+      ]
+    },
+    "doute": {
+      "titre": "Vous êtes en danger ou victime ?",
+      "fiche": "SP-F1524",
+      "danger": [
+        {
+          "n": "17",
+          "note": "",
+          "fiche": "SP-F1524",
+          "preuves": [
+            "Police secours - 17",
+            "Composez le 17"
+          ]
+        },
+        {
+          "n": "114",
+          "note": "si vous ne pouvez pas parler",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "SMS gratuitement au 114",
+            "Si vous ne pouvez pas parler"
+          ]
+        }
+      ],
+      "parler": [
+        {
+          "n": "116006",
+          "note": "de 9h à 20h",
+          "fiche": "SP-F1524",
+          "preuves": [
+            "116 006 - Numéro d'aide aux victimes",
+            "de 9h à 20h"
+          ]
+        }
+      ]
+    },
+    "filet": {
+      "titre": "Victime ou témoin de violences ?",
+      "fiche": "SP-F1524",
+      "danger": [
+        {
+          "n": "17",
+          "note": "",
+          "fiche": "SP-F1524",
+          "preuves": [
+            "Police secours - 17",
+            "Composez le 17"
+          ]
+        },
+        {
+          "n": "114",
+          "note": "si vous ne pouvez pas parler",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "SMS gratuitement au 114",
+            "Si vous ne pouvez pas parler"
+          ]
+        }
+      ],
+      "parler": [
+        {
+          "n": "116006",
+          "note": "de 9h à 20h",
+          "fiche": "SP-F1524",
+          "preuves": [
+            "116 006 - Numéro d'aide aux victimes",
+            "de 9h à 20h"
+          ]
+        },
+        {
+          "n": "119",
+          "note": "pour les enfants et les adultes inquiets, 24h/24",
+          "fiche": "SP-F952",
+          "preuves": [
+            "Enfance en danger - 119",
+            "tout enfant ou adolescent victime de violences ou à toute personne préoccupée",
+            "24h/24"
+          ]
+        },
+        {
+          "n": "3919",
+          "note": "pour les femmes victimes et les témoins",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "Violences Femmes Info - 3919",
+            "femmes victimes de violences, et les témoins"
+          ]
+        }
+      ]
+    }
+  },
+  "filet": "Victime ou témoin de violences ?"
+}

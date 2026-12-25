@@ -5,8 +5,9 @@
 // Lieux de justice : justice.json (Annuaire, adresses et compétences du ministère de la Justice) ; site officiel d'une
 // collectivité : sites_collectivites/<département>.json (présence numérique des territoires, ANCT) ; parcours de prise de
 // rendez-vous du département : rdv_solidarites.json. Carte des lieux listés, à la demande : carte.js (Leaflet, Plan IGN).
-// Seuls le code postal (API Géo) et le code de la commune (Annuaire) quittent le navigateur. Dans la version avec
-// assistant sur claude.ai (window.FORM_SANS_API), aucune API extérieure n'est appelée : la commune vient de la question
+// Ce qui part du navigateur : le code postal (API Géo) ; le code de la commune et le type de guichet déduit de la question
+// (Annuaire) ; la zone affichée quand une carte est ouverte (IGN, OpenStreetMap en secours). Jamais le texte de la question
+// (test_requetes.py). Dans la version avec assistant sur claude.ai (window.FORM_SANS_API), aucune API extérieure n'est appelée : la commune vient de la question
 // (communes.json), le code postal est masqué, et « Où aller » renvoie vers la recherche de l'Annuaire pour la commune.
 (function () {
   const GEO = "https://geo.api.gouv.fr/communes";
