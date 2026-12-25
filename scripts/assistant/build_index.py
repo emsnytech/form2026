@@ -195,6 +195,17 @@ for f in fiches:
       'th':f['theme'] or '','ev':x.get('evenement') or '','u':'https://www.service-public.gouv.fr/%s/vosdroits/%s'%(base,fid),
       'l':g.get('lien_web_url') or '','cerfa':g.get('numero_cerfa') or '','docs':list(dict.fromkeys(docs.get(fid,[])))[:10],'dn':liens.get(fid,[])[:5],
       'm':x.get('modalite') or ''})
+# Descriptions corrigées par l'éditeur (donnees/assistant/descriptions_corrigees.json) : liste éditoriale, jamais de règle
+# automatique. Le texte corrigé remplace la description (« d ») ; le texte du jour de la DILA reste dans « d_dila ».
+import descriptions_corrigees as _DC
+DESC_CORR=_DC.charger(); _dc_vues=set()
+for _r in recs:
+    _e=DESC_CORR.get(_r['id']) if _r['k']=='sp' else None
+    if not _e: continue
+    _txt,_al=_DC.appliquer(_e,_r['d']); _r['d_dila']=_r['d']; _r['d']=clean(_txt,420); _dc_vues.add(_r['id'])
+    if _al: print(_al)
+print('Descriptions corrigées par l\'éditeur (descriptions_corrigees.json) :',', '.join(sorted(_dc_vues)) or 'aucune')
+for _i in sorted(set(DESC_CORR)-_dc_vues): print('ATTENTION descriptions corrigées sans fiche dans l\'export :',_i)
 # « Téléservices » qui renvoient à un document (donnees/assistant/teleservices_documents.json) : liste éditoriale, jamais de
 # règle automatique. Présentés comme formulaires : type « Formulaire », type DILA d'origine dans « ty_dila ».
 _td=os.path.join(FORM,'donnees','assistant','teleservices_documents.json')

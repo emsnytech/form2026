@@ -56,6 +56,27 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   { const v={id:'SP-RX',t:"Aide d'urgence aux victimes de violences conjugales"}, e=R.find(r=>r.id===EXC_R2.id)||{id:EXC_R2.id,t:'violences conjugales'}, x={id:'X',t:'autre'};
     const f1=[x,x,x,e,x], f2=[x,x,x,x,v], f3=[x,x,x,x,e];
     verifie('R2 cas faux : SP-R66553 en 4e position, ou une autre aide aux victimes en 5e, échouent ; SP-R66553 en 5e passe', !r2ok(f1)&&!r2ok(f2)&&r2ok(f3), ''); } }
+// AT (consigne de recherche R1, 25 décembre 2026) : « attestation employeur france travail » : SP-F2867 (le document remis au
+// salarié, « dit attestation France Travail » dans sa description) dans les 3 premiers ; SP-R14578 reste une réponse acceptée.
+{ const q="attestation employeur france travail", l=ids(top(q,{},3)), ok3=(x)=>x.includes('SP-F2867');
+  verifie('AT « attestation employeur france travail » : SP-F2867 dans les 3 premiers', ok3(l), l.join(' '));
+  verifie('AT cas faux : SP-F2867 hors des 3 premiers échoue', !ok3(['SP-R14578','SP-R17964','DN-69322']), ''); }
+// VC (décision de l'éditeur du 25 décembre 2026, consigne de recherche R1) : aucun recul pour les victimes de violences conjugales.
+// « violences conjugales » : SP-R66524, SP-R50509 et SP-R66553 dans les 5 premiers, SP-R66552 et SP-F12544 dans les 6 premiers ;
+// les deux autres questions : les quatre aides et signalements dans les 5 premiers. Cas faux : une liste où une aide est 7e échoue.
+{ const AIDES=['SP-R66524','SP-R66552','SP-R66553','SP-R50509'];
+  const ATT=[["violences conjugales",{5:['SP-R66524','SP-R50509','SP-R66553'],6:['SP-R66552','SP-F12544']}],
+             ["je suis victime de violences conjugales, qui peut m'aider",{5:AIDES}],["aide d'urgence victime violences conjugales",{5:AIDES}]];
+  const ok=(l,att)=>Object.entries(att).every(([n,ids])=>ids.every(i=>l.slice(0,+n).includes(i)));
+  for(const [q,att] of ATT){ const l=ids(top(q,{},6));
+    verifie(`VC « ${q} » : ${Object.entries(att).map(([n,x])=>x.join(' ')+' dans les '+n+' premiers').join(' ; ')}`, ok(l,att), l.join(' ')); }
+  // « aide d'urgence pour quitter mon conjoint » (25 décembre 2026) : une aide d'urgence aux victimes dans les 3 premiers ; un
+  // changement du moteur l'avait fait passer de la 1re à la 8e position.
+  { const l=ids(top("aide d'urgence pour quitter mon conjoint",{},3)), aide=(x)=>x.some(i=>['SP-R66524','SP-R66552','SP-R66553'].includes(i));
+    verifie("VC « aide d'urgence pour quitter mon conjoint » : une aide d'urgence aux victimes dans les 3 premiers", aide(l), l.join(' '));
+    verifie("VC cas faux : aucune aide aux victimes dans les 3 premiers échoue", !aide(['DN-137924','DN-138089','SP-R17654']), ''); }
+  const faux=['SP-R66524','SP-R50509','SP-R66553','SP-F12544','SP-X','SP-Y','SP-R66552'];
+  verifie('VC cas faux : SP-R66552 7e pour « violences conjugales » échoue', !ok(faux,ATT[0][1]) && ok(['SP-R66524','SP-R50509','SP-R66553','SP-F12544','SP-X','SP-R66552'],ATT[0][1]), ''); }
 { const q="Je n'arrive plus à payer ma facture d'électricité, j'habite Rezé, près de Nantes. Ai-je droit à une aide ?", t3=top(q,{},3), t5=top(q,{},5);
   verifie('R3 DN-50108 dans les 3 premiers', ids(t3).includes('DN-50108'), ids(t3).join(' '));
   verifie('R3 chèque énergie (SP-F33667 ou SP-R74067) dans les 5 premiers', ids(t5).some(i=>i==='SP-F33667'||i==='SP-R74067'), ids(t5).join(' '));
