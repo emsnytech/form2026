@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FORM 2026 — Gains par organisme</title>
+<meta name="description" content="Les gains estimés, démarche par démarche, pour 1 822 organismes.">
+<link rel="stylesheet" href="commun.css">
+<style>
+/* Charte FORM 2026 : commun.css. Page sortie de l'explorateur (consigne de navigation, PR A, 25 décembre 2026) : même contenu,
+   mêmes chiffres, même recherche ; ne charge que app_organismes_gains.json. Tout nom d'organisme ou de démarche est inséré par
+   textContent ou échappé (attributs et liens compris) : le fichier contient un nom qui porte du code. */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--police)}
+.wrap{max-width:1120px;margin:0 auto;padding:2.4rem 1.25rem 3rem}
+a{color:var(--accent)}
+.topnav{margin:0 0 1.2rem;font-size:.95rem}
+.eyebrow{font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0}
+h1{font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.2;margin:.4rem 0 .8rem;max-width:34ch}
+.lede{color:var(--muted);max-width:72ch;margin:0 0 1.6rem}
+label{display:block;font-weight:600;margin-bottom:.4rem}
+#organismes-search{width:100%;max-width:480px;font:inherit;min-height:var(--cible-tactile);padding:.5rem .7rem;border:1px solid var(--muted);
+  border-radius:6px;background:var(--surface);color:var(--ink)}
+.small{font-size:.88rem;color:var(--muted)}
+.choix{display:flex;flex-wrap:wrap;gap:var(--esp-1);margin-top:1rem}
+.table-wrap{overflow-x:auto;margin-top:.6rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.total td{font-weight:700;border-top:2px solid var(--line2)}
+.outil{display:inline-flex;align-items:center;min-height:24px;margin-right:.6rem;color:var(--accent);font-weight:600}
+h2{font-size:1.2rem;margin:1.6rem 0 .6rem}
+footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="topnav" data-rubrique="mesurer"><!-- nav:début --><a href="index.html">FORM 2026</a> · <a href="index.html#mesurer" aria-current="page">Mesurer</a> · <a href="index.html#concevoir">Concevoir</a> · <a href="index.html#situer">Situer</a> · <a href="index.html#donnees">Données</a><!-- nav:fin --></p>
+  <p class="eyebrow">Gains par organisme — paramètres v8 · activité au 28 septembre 2026</p>
+  <h1>Gains estimés, démarche par démarche, pour votre organisme</h1>
+  <p class="lede">Organismes identifiés par SIRET (1 735 via le référentiel interne démarches-simplifiées, 87 de plus via une recherche par nom validée sur l'annuaire des entreprises) : 1 822 organismes couvrant 29 447 démarches sur 34 185 (86,1 % — le reste n'a pas de correspondance fiable et n'apparaît pas ici). Gain admin (valeur centrale) et gain usagers réalisé (préremplissage, 30 % / 60 % FranceConnect) — même méthode que le <a href="simulateur-gains-dematerialisation.html" target="_blank" rel="noopener">simulateur de gains</a>.</p>
+  <label for="organismes-search">Rechercher un organisme</label>
+  <input id="organismes-search" type="text" placeholder="Ex. DDT, mairie, académie…" autocomplete="off">
+  <div id="organismes-list"></div>
+  <div id="organismes-detail"></div>
+  <footer>FORM 2026 · Philippe Vrignaud · Données ouvertes et code source publics</footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  var DONNEES = null, requete = "", choisi = null;
+  var NIVEAU = {simple:"Simple", modere:"Modérée", complexe:"Complexe"};
+  var fmtInt = function(n){ return (n === null || n === undefined) ? "—" : Number(n).toLocaleString("fr-FR"); };
+  var norm = function(s){ return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim(); };
+  var el = function(tag, attrs, texte){ var e = document.createElement(tag); for (var k in (attrs || {})) e.setAttribute(k, attrs[k]); if (texte !== undefined) e.textContent = texte; return e; };
+  // Mêmes paramètres que l'explorateur (simulerUrl, openCadrerFor) ; « Cadrer » s'ouvre sans la liste des pièces (décision du 25 décembre 2026).
+  var pp = function(d){ return d.for_individual === true ? 100 : (d.for_individual === false ? 0 : 66); };
+  var urlSimuler = function(d){ var q = new URLSearchParams(); q.set("dossiers", d.nb_dossiers || 0); q.set("pp", pp(d)); var niv = d.niveau_brut_v7 || d.niveau; if (niv) q.set("niveau", niv); return "simulateur-gains-dematerialisation.html?" + q.toString(); };
+  var urlCadrer = function(d){ var q = new URLSearchParams(); q.set("nom", d.titre || ""); q.set("dossiers", d.nb_dossiers || 0); q.set("pp", pp(d)); if (d.nb_champs != null) q.set("champs", d.nb_champs); return "cadrage-dematerialisation.html?" + q.toString(); };
+  var liste = document.getElementById("organismes-list"), detail = document.getElementById("organismes-detail");
+
+  function afficherListe(){
+    liste.replaceChildren();
+    if (!DONNEES){ liste.appendChild(el("p", {"class": "small"}, "Chargement des organismes…")); return; }
+    var q = norm(requete), noms = Object.keys(DONNEES);
+    if (q.length >= 2) noms = noms.filter(function(n){ return norm(n).includes(q); });
+    noms.sort(function(a, b){ return a.localeCompare(b, "fr"); });
+    if (!q){ liste.appendChild(el("p", {"class": "small"}, fmtInt(Object.keys(DONNEES).length) + " organismes — tapez au moins 2 caractères pour rechercher.")); return; }
+    if (!noms.length){ liste.appendChild(el("p", {"class": "small"}, "Aucun organisme trouvé.")); return; }
+    var boite = el("div", {"class": "choix"});
+    noms.slice(0, 60).forEach(function(n){
+      var b = el("button", {"type": "button", "class": n === choisi ? "bouton" : "bouton secondaire", "aria-pressed": String(n === choisi)}, n);
+      b.addEventListener("click", function(){ choisi = n; afficherListe(); afficherDetail(); });
+      boite.appendChild(b);
+    });
+    liste.appendChild(boite);
+    if (noms.length > 60) liste.appendChild(el("p", {"class": "small"}, fmtInt(noms.length - 60) + " autres résultats — affinez la recherche."));
+  }
+
+  function afficherDetail(){
+    detail.replaceChildren();
+    if (!choisi || !DONNEES || !DONNEES[choisi]) return;
+    var lignes = DONNEES[choisi].slice().sort(function(a, b){ return b.nb_dossiers - a.nb_dossiers; });
+    var tot = lignes.reduce(function(t, d){ t.dossiers += d.nb_dossiers; t.admin += d.gain_admin_central; t.pre30 += d.gain_usagers_30; t.pre60 += d.gain_usagers_60; return t; }, {dossiers: 0, admin: 0, pre30: 0, pre60: 0});
+    detail.appendChild(el("h2", {}, choisi));
+    var tw = el("div", {"class": "table-wrap"}), t = el("table"), th = el("thead"), tr = el("tr");
+    ["Démarche", "Niveau", "Dossiers", "Gain admin (central)", "Gain usagers réalisé (30 % FC)", "Gain usagers réalisé (60 % FC)", "Outils"].forEach(function(x){ tr.appendChild(el("th", {"scope": "col"}, x)); });
+    th.appendChild(tr); t.appendChild(th);
+    var tb = el("tbody");
+    lignes.forEach(function(d){
+      var r = el("tr");
+      r.appendChild(el("td", {}, d.titre));
+      r.appendChild(el("td", {}, NIVEAU[d.niveau] || String(d.niveau)));
+      r.appendChild(el("td", {"class": "n"}, fmtInt(d.nb_dossiers)));
+      r.appendChild(el("td", {"class": "n"}, fmtInt(d.gain_admin_central) + " €"));
+      r.appendChild(el("td", {"class": "n"}, fmtInt(d.gain_usagers_30) + " €"));
+      r.appendChild(el("td", {"class": "n"}, fmtInt(d.gain_usagers_60) + " €"));
+      var o = el("td");
+      o.appendChild(el("a", {"class": "outil", "href": urlSimuler(d), "target": "_blank", "rel": "noopener"}, "Simuler"));
+      o.appendChild(el("a", {"class": "outil", "href": urlCadrer(d), "target": "_blank", "rel": "noopener"}, "Cadrer"));
+      r.appendChild(o); tb.appendChild(r);
+    });
+    var rt = el("tr", {"class": "total"});
+    rt.appendChild(el("td", {}, "Total — " + lignes.length + " démarche" + (lignes.length > 1 ? "s" : "")));
+    rt.appendChild(el("td"));
+    rt.appendChild(el("td", {"class": "n"}, fmtInt(tot.dossiers)));
+    rt.appendChild(el("td", {"class": "n"}, fmtInt(tot.admin) + " €"));
+    rt.appendChild(el("td", {"class": "n"}, fmtInt(tot.pre30) + " €"));
+    rt.appendChild(el("td", {"class": "n"}, fmtInt(tot.pre60) + " €"));
+    rt.appendChild(el("td"));
+    tb.appendChild(rt); t.appendChild(tb); tw.appendChild(t); detail.appendChild(tw);
+  }
+
+  document.getElementById("organismes-search").addEventListener("input", function(e){ requete = e.target.value; choisi = null; afficherListe(); afficherDetail(); });
+  afficherListe();
+  fetch("app_organismes_gains.json").then(function(r){ return r.json(); }).then(function(d){ DONNEES = d; afficherListe(); afficherDetail(); })
+    .catch(function(e){ console.error("app_organismes_gains.json non chargé", e); });
+})();
+</script>
+</body>
+</html>
