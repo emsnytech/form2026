@@ -626,6 +626,11 @@
   // Libellé d'une ressource service-public dans une carte.
   const libelleRessource = (r) => /imulateur/i.test(r.ty) ? "Savoir si j'y ai droit (simulateur)" : /Téléservice|selNG/i.test(r.ty) ? "Faire une demande en ligne"
     : /ormulaire/i.test(r.ty) ? "Formulaire" : /echerche/i.test(r.ty) ? "Outil de recherche" : r.t;
+  // Autre nom donné par la description d'une fiche service-public (« Le document employeur, dit attestation France Travail, … ») :
+  // la première phrase compte avec le titre pour la couverture complète, seulement quand elle nomme la démarche autrement
+  // (« dit », « appelé », « aussi appelé »). Consigne de recherche R1, 25 décembre 2026.
+  const AUTRE_NOM = /,\s*(?:aussi |également )?(?:dite?s?|appelée?s?|nommée?s?)\s/i;
+  const premierePhrase = (d) => { const p = String(d).split(/(?<=[.!?])\s/)[0]; return AUTRE_NOM.test(p) ? p : ""; };
   function search(ix, q, opt = {}) {
     const { pub = "", dep = "", source = "", k = 10, ouvertes = true, sansJumelles = false, sansFormulairesJumeaux = false } = opt;
     // Même titre qu'une démarche nationale : la nationale passe devant, la locale n'apparaît que si l'usager a choisi son
@@ -652,7 +657,7 @@
     // la fiche porte le nom même de la démarche cherchée.
     const motsQ = [...analyse(q).termes.keys()].filter((t) => !t.startsWith("« "));
     const titreComplet = motsQ.length && motsQ.length <= 4 && motsQ.length === groupes.length
-      ? (r) => { const tt = new Set(toks(r.t)); return motsQ.every((t) => tt.has(t)); } : () => false;
+      ? (r) => { const tt = new Set(toks(r.t + (r.k === "sp" && r.d ? " " + premierePhrase(r.d) : ""))); return motsQ.every((t) => tt.has(t)); } : () => false;
     const today = new Date().toISOString().slice(0, 10), out = [];
     // Démarche récente : publiée dans les 12 derniers mois (champ « dp » de l'index, date de publication du descriptif).
     const ilYaUnAn = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);

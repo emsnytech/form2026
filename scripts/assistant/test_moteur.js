@@ -53,6 +53,11 @@ const presentes=(l)=>l.filter(i=>ix.byId.has(i));
   verifie('R2 aucune aide aux victimes de violences conjugales dans les 5 premiers', r2ok(t5), ids(t5).join(' '));
   { const e=R.find(r=>r.id==='SP-R66553')||{id:'SP-R66553',t:'violences conjugales'}, x={id:'X',t:'autre'};
     verifie('R2 cas faux : SP-R66553 en 5e position échoue ; cinq résultats sans aide aux victimes passent', !r2ok([x,x,x,x,e])&&r2ok([x,x,x,x,x]), ''); } }
+// AT (consigne de recherche R1, 25 décembre 2026) : « attestation employeur france travail » : SP-F2867 (le document remis au
+// salarié, « dit attestation France Travail » dans sa description) dans les 3 premiers ; SP-R14578 reste une réponse acceptée.
+{ const q="attestation employeur france travail", l=ids(top(q,{},3)), ok3=(x)=>x.includes('SP-F2867');
+  verifie('AT « attestation employeur france travail » : SP-F2867 dans les 3 premiers', ok3(l), l.join(' '));
+  verifie('AT cas faux : SP-F2867 hors des 3 premiers échoue', !ok3(['SP-R14578','SP-R17964','DN-69322']), ''); }
 // VC (décision de l'éditeur du 25 décembre 2026, consigne de recherche R1) : aucun recul pour les victimes de violences conjugales.
 // « violences conjugales » : SP-R66524, SP-R50509 et SP-R66553 dans les 5 premiers, SP-R66552 et SP-F12544 dans les 6 premiers ;
 // les deux autres questions : les quatre aides et signalements dans les 5 premiers. Cas faux : une liste où une aide est 7e échoue.
