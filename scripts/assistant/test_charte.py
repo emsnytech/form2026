@@ -348,6 +348,22 @@ def main():
         sf = separateurs(".kpi{background:#fff!important}.selecteur>button{background:#fff!important}")
         verifie("CH8 cas faux : un fond opaque remis sur .kpi et sur les segments non choisis couvre le séparateur, et il est vu",
                 not any(v[2] for v in sf.values()), str(sf))
+        # CH9 .bouton sur deux lignes : au moins 8 px entre le texte et le bord intérieur, en haut et en bas ; sur une ligne,
+        # 48 px comme avant (25 décembre 2026). Cas faux : sans remplissage vertical, le texte touche presque le bord.
+        def bouton(css_faux=""):
+            pg = nav.new_page(viewport={"width": 390, "height": 600})
+            pg.set_content(f'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="{base}commun.css"><style>{css_faux}</style><div style="width:260px">'
+                           '<a class="bouton secondaire" id="b2" href="#">Télécharger le livre blanc DÉMAT\'IA (PDF, 27 pages)</a></div>'
+                           '<a class="bouton" id="b1" href="#">Chercher</a>', wait_until="load")
+            r = pg.evaluate("""() => { const m = (id) => { const b = document.getElementById(id), r = b.getBoundingClientRect(), c = getComputedStyle(b);
+                const g = document.createRange(); g.selectNodeContents(b); const t = g.getBoundingClientRect(), bw = parseFloat(c.borderTopWidth);
+                return {h: Math.round(r.height), lignes: Math.round(t.height / parseFloat(c.lineHeight || 20)), haut: Math.round(t.top - r.top - bw), bas: Math.round(r.bottom - t.bottom - bw)}; };
+              return {deux: m('b2'), une: m('b1')}; }""")
+            pg.close(); return r
+        bt, bf = bouton(), bouton(".bouton{padding-top:0!important;padding-bottom:0!important}")
+        verifie(f"CH9 .bouton sur deux lignes : {bt['deux']['haut']} et {bt['deux']['bas']} px entre le texte et le bord (au moins 8) ; sur une ligne : {bt['une']['h']} px ; "
+                f"cas faux (sans remplissage) vu : {bf['deux']['haut']} et {bf['deux']['bas']} px",
+                bt["deux"]["haut"] >= 8 and bt["deux"]["bas"] >= 8 and bt["une"]["h"] == 48 and min(bf["deux"]["haut"], bf["deux"]["bas"]) < 8, f"{bt} {bf}")
         # CH8b sélecteur : sur une ligne (1280 px, « Prudente / Centrale / Haute » de la matrice FTAP, dans une colonne flex), chaque
         # segment garde sa largeur naturelle ; sur deux lignes (390 px, « Indicateur affiché » de la matrice), les segments
         # remplissent chaque ligne, sans bande ni case vide (25 décembre 2026). Cas faux : groupe étiré sur une ligne ; segments
