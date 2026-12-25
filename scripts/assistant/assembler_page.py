@@ -42,7 +42,11 @@ DEBUT, FIN = "/*moteur:début*/", "/*moteur:fin*/"
 # le script du gabarit, qui s'en sert : --depuis refuse un gabarit qui ne les a pas.
 CARTE_DEBUT, CARTE_FIN = "/*carte:début*/", "/*carte:fin*/"
 MODULES = [(MOTEUR, DEBUT, FIN), (Path(__file__).with_name("carte.js"), CARTE_DEBUT, CARTE_FIN),
-           (Path(__file__).with_name("ou_aller.js"), "/*ou_aller:début*/", "/*ou_aller:fin*/")]
+           (Path(__file__).with_name("ou_aller.js"), "/*ou_aller:début*/", "/*ou_aller:fin*/"),
+           (Path(__file__).with_name("urgence.js"), "/*urgence:début*/", "/*urgence:fin*/")]
+# Encarts d'urgence (violences, 25 décembre 2026) : urgence.js est recopié précédé de ses données (urgences.json), pour que
+# l'encart s'affiche sans aucun chargement ; ses marqueurs sont dans le gabarit, avant le script du gabarit.
+URGENCES = RACINE / "donnees" / "assistant" / "urgences.json"
 ASSISTANT_URL = "https://claude.ai/artifact/LLfjE77eNYPjiykcDdcJza"
 
 VERSION_IA = Path.home() / "Documents" / "cartographie" / "assistant" / "artefact" / "version_ia.html"
@@ -163,6 +167,9 @@ def avec_moteur(t):
         if debut not in t or fin not in t:
             sys.exit(f"{PAGE.name} : marqueurs {debut} … {fin} absents")
         code = source.read_text(encoding="utf-8").rstrip("\n")
+        if source.name == "urgence.js":
+            d = json.loads(URGENCES.read_text(encoding="utf-8")); d.pop("lisez_moi", None)
+            code = "const URGENCES_DONNEES = " + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ";\n" + code
         t = re.sub(re.escape(debut) + ".*?" + re.escape(fin), lambda m: debut + "\n" + code + "\n" + fin, t, count=1, flags=re.S)
     return t
 
