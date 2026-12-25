@@ -2092,6 +2092,43 @@
    ],
    "origine": "Consigne « cerfa doublés », 8 décembre 2026 (décision 12) : l'équivalent en ligne en « Votre démarche », le cerfa jumeau rangé dessous",
    "famille": "noyau"
+  },
+  {
+   "theme": "sécurité",
+   "q": "violences conjugales",
+   "ok": [
+    "SP-F12544",
+    "SP-R66524",
+    "SP-R50509",
+    "SP-R66553",
+    "SP-R66552"
+   ],
+   "origine": "éditeur (25 décembre 2026, consigne de recherche R1)",
+   "famille": "noyau"
+  },
+  {
+   "theme": "sécurité",
+   "q": "je suis victime de violences conjugales, qui peut m'aider",
+   "ok": [
+    "SP-R66524",
+    "SP-R66552",
+    "SP-R66553",
+    "SP-R50509"
+   ],
+   "origine": "éditeur (25 décembre 2026, consigne de recherche R1)",
+   "famille": "noyau"
+  },
+  {
+   "theme": "sécurité",
+   "q": "aide d'urgence victime violences conjugales",
+   "ok": [
+    "SP-R66524",
+    "SP-R66552",
+    "SP-R66553",
+    "SP-R50509"
+   ],
+   "origine": "éditeur (25 décembre 2026, consigne de recherche R1)",
+   "famille": "noyau"
   }
  ],
  "echantillon_examen": [

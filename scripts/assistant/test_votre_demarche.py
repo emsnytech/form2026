@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""« Votre démarche » pour les violences conjugales (consigne de recherche, PR R1, décision du 25 décembre 2026), dans Chromium.
+
+    python3 scripts/assistant/test_votre_demarche.py
+
+- VD1 « violences conjugales » : sous « Votre démarche », la fiche SP-F12544 (« Violences conjugales »), avec le 17, le 114,
+  le 3919 et le 116 006 ;
+- VD2 cas faux : la même page servie avec les contacts de SP-F12544 vidés (contacts_sp.json) perd les numéros, et VD1 le voit.
+Contrôle permanent : il ne change pas avec le moteur ; s'il échoue, la réponse d'urgence ne s'affiche plus comme avant.
+"""
+import functools, http.server, json, re, sys, threading
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parents[2]
+D = RACINE / "donnees" / "assistant"
+NUMEROS = {"17": r"(?<!\d)17(?!\d)", "114": r"(?<!\d)114(?!\d)", "3919": r"(?<!\d)3\s?919(?!\d)", "116 006": r"(?<!\d)116\s?006(?!\d)"}
+echecs = []
+
+
+def verifie(nom, ok, detail=""):
+    print(("OK      " if ok else "ÉCHEC   ") + nom + (f" — {detail}" if detail and not ok else ""), flush=True)
+    if not ok: echecs.append(nom)
+
+
+def lecture(carte):
+    """(fiche attendue, numéros présents) d'après le texte et les liens de la carte « Votre démarche »."""
+    fiche = carte["titre"].strip().lower().startswith("votre démarche") and carte["ids"][:1] == ["SP-F12544"] and "Violences conjugales" in carte["texte"]
+    return fiche, {k: bool(re.search(v, carte["texte"])) for k, v in NUMEROS.items()}
+
+
+def main():
+    from playwright.sync_api import sync_playwright
+
+    class H(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+
+    class Srv(http.server.ThreadingHTTPServer):
+        def handle_error(self, *a): pass
+    srv = Srv(("127.0.0.1", 0), functools.partial(H, directory=str(RACINE)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{srv.server_address[1]}/"
+    contacts = json.loads((D / "contacts_sp.json").read_text(encoding="utf-8"))
+    sans = json.loads(json.dumps(contacts)); sans["fiches"]["SP-F12544"] = []
+
+    with sync_playwright() as p:
+        nav = p.chromium.launch()
+
+        def carte(q, contacts_sp=None):
+            pg = nav.new_page(viewport={"width": 1280, "height": 900}); err = []
+            pg.on("pageerror", lambda e: err.append(str(e)[:120]))
+            def route(r):
+                u = r.request.url
+                if not u.startswith(base): return r.fulfill(status=200, content_type="application/json", body="[]")
+                if contacts_sp is not None and u.split("?")[0].endswith("/contacts_sp.json"):
+                    return r.fulfill(status=200, content_type="application/json", body=json.dumps(contacts_sp, ensure_ascii=False))
+                return r.continue_()
+            pg.route("**/*", route)
+            pg.goto(base + "trouver-sa-demarche.html", timeout=120000)
+            pg.wait_for_function("() => !document.getElementById('chercher').disabled", timeout=120000)
+            pg.evaluate("(q) => { document.getElementById('q').value = q; document.getElementById('chercher').click(); }", q)
+            pg.wait_for_function("() => !document.getElementById('vue-reponse').hidden && !document.getElementById('carte-demarche').hidden", timeout=60000)
+            pg.wait_for_timeout(2500)
+            c = pg.evaluate("""() => { const c = document.getElementById('carte-demarche');
+              return {titre: (c.querySelector('h2, h3') || {}).textContent || '', texte: c.innerText, liens: [...c.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')),
+                       ids: [...c.querySelectorAll('[data-id]')].map((e) => e.dataset.id)}; }""")
+            pg.close(); c["err"] = err; return c
+
+        c = carte("violences conjugales")
+        fiche, nums = lecture(c)
+        verifie("VD1 « violences conjugales » : « Votre démarche » est la fiche SP-F12544, avec le 17, le 114, le 3919 et le 116 006",
+                fiche and all(nums.values()) and not c["err"], f"fiche {fiche}, numéros {nums}, erreurs {c['err'][:2]}")
+        f = carte("violences conjugales", sans)
+        fiche_f, nums_f = lecture(f)
+        verifie("VD2 cas faux : contacts de SP-F12544 vidés, les numéros disparaissent et VD1 le voit", fiche_f and not all(nums_f.values()), str(nums_f))
+        nav.close()
+    srv.shutdown()
+
+
+if __name__ == "__main__":
+    main()
+    print("« Votre démarche » (violences conjugales) : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
+    sys.exit(1 if echecs else 0)
