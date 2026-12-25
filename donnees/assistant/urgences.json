@@ -39,7 +39,17 @@
       "sexuellement",
       "harcelement sexuel",
       "exhibitionniste",
-      "exhibe"
+      "exhibe",
+      "m oblige a avoir des rapports",
+      "oblige a avoir des rapports",
+      "obligee a avoir des rapports",
+      "force a avoir des rapports",
+      "forcee a avoir des rapports",
+      "rapports sexuels",
+      "rapport sexuel",
+      "avoir des rapports",
+      "m oblige a coucher",
+      "oblige a coucher"
     ],
     "mineur": [
       "mineur",
@@ -279,7 +289,34 @@
       "m a brule",
       "maltraitent",
       "maltraiter",
-      "me maltraite"
+      "me maltraite",
+      "bat",
+      "bats",
+      "battent",
+      "battu",
+      "battue",
+      "battus",
+      "battues",
+      "batu",
+      "batue",
+      "tape",
+      "tapent",
+      "taper",
+      "tapee",
+      "force",
+      "forcent",
+      "peur",
+      "coups",
+      "claque",
+      "claques",
+      "blessee",
+      "leve la main",
+      "a leve la main",
+      "lever la main",
+      "levee la main",
+      "tire les cheveux",
+      "tire par les cheveux",
+      "me tire"
     ],
     "auteur_couple": [
       "mon mari",
@@ -306,7 +343,9 @@
       "son epoux",
       "mon ex compagnon",
       "mon ex conjoint",
-      "mon ex copain"
+      "mon ex copain",
+      "domicile conjugal",
+      "foyer conjugal"
     ],
     "auteur_couple_feminin": [
       "ma femme",
@@ -355,7 +394,13 @@
       "leurs enfants",
       "son bebe",
       "ses enfants",
-      "un bebe"
+      "un bebe",
+      "mon petit frere",
+      "ma petite soeur",
+      "mon frere",
+      "ma soeur",
+      "mes freres",
+      "mes soeurs"
     ],
     "enfant_subit": [
       "est frappe",
@@ -433,7 +478,13 @@
       "ma tante",
       "ma collegue",
       "la voisine",
-      "le voisin"
+      "le voisin",
+      "mes voisins",
+      "chez mes voisins",
+      "chez les voisins",
+      "chez le voisin",
+      "chez la voisine",
+      "mes voisines"
     ],
     "doute_direct": [
       "je suis en danger",
@@ -485,7 +536,18 @@
       "violence familliale",
       "violences intrafamilliales",
       "violence intrafamilliale",
-      "violences intra familliales"
+      "violences intra familliales",
+      "porter plainte pour violence",
+      "porter plainte pour violences",
+      "plainte pour violence",
+      "plainte pour violences",
+      "plainte pour coups",
+      "plainte pour agression",
+      "bracelet anti rapprochement",
+      "bracelet antirapprochement",
+      "bracelet anti rapprochements",
+      "peur de rentrer chez moi",
+      "peur de rentrer"
     ],
     "pronom_victime": [
       "me",
@@ -601,7 +663,31 @@
       "peur de conduire",
       "fuir un",
       "fuite d eau",
-      "fuite de gaz"
+      "fuite de gaz",
+      "peur de perdre",
+      "peur de rater",
+      "peur de ne pas",
+      "peur que mon dossier",
+      "battue aux sangliers",
+      "battues aux sangliers",
+      "battue au sanglier",
+      "battue administrative",
+      "je me bats pour",
+      "je me bat pour",
+      "me battre pour",
+      "se battre pour",
+      "nous battre pour",
+      "on se bat pour",
+      "claque la porte",
+      "coup de main",
+      "coup de pouce",
+      "coups de pouce",
+      "coup de fil",
+      "coup d oeil",
+      "tout a coup",
+      "du coup",
+      "coup de chaleur",
+      "coup de soleil"
     ],
     "institutionnel": [
       "subvention",
@@ -729,6 +815,36 @@
           "mon papa"
         ]
       ]
+    ],
+    "violence_relation": [
+      "me suit partout",
+      "me suit",
+      "me traque",
+      "me poursuit",
+      "me controle",
+      "controle tout",
+      "controle mon argent",
+      "controle mon telephone",
+      "me surveille",
+      "surveille mon telephone",
+      "prend mon telephone",
+      "fouille mon telephone",
+      "confisque mon telephone",
+      "m oblige",
+      "m obligent",
+      "fuis",
+      "fuit",
+      "fuyons",
+      "je fuis",
+      "vis un enfer",
+      "vit un enfer",
+      "un enfer",
+      "crie dessus",
+      "me crie dessus",
+      "hurle dessus",
+      "me hurle dessus",
+      "casse tout",
+      "casse les affaires"
     ]
   },
   "fiches": {
@@ -1103,6 +1219,61 @@
           ]
         }
       ]
+    },
+    "filet": {
+      "titre": "Vous êtes en danger ou victime ?",
+      "fiche": "SP-F1524",
+      "danger": [
+        {
+          "n": "17",
+          "note": "",
+          "fiche": "SP-F1524",
+          "preuves": [
+            "Police secours - 17",
+            "Composez le 17"
+          ]
+        },
+        {
+          "n": "114",
+          "note": "si vous ne pouvez pas parler",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "SMS gratuitement au 114",
+            "Si vous ne pouvez pas parler"
+          ]
+        }
+      ],
+      "parler": [
+        {
+          "n": "116006",
+          "note": "de 9h à 20h",
+          "fiche": "SP-F1524",
+          "preuves": [
+            "116 006 - Numéro d'aide aux victimes",
+            "de 9h à 20h"
+          ]
+        },
+        {
+          "n": "119",
+          "note": "pour les enfants et les adultes inquiets, 24h/24",
+          "fiche": "SP-F952",
+          "preuves": [
+            "Enfance en danger - 119",
+            "tout enfant ou adolescent victime de violences ou à toute personne préoccupée",
+            "24h/24"
+          ]
+        },
+        {
+          "n": "3919",
+          "note": "pour les femmes victimes et les témoins",
+          "fiche": "SP-F12544",
+          "preuves": [
+            "Violences Femmes Info - 3919",
+            "femmes victimes de violences, et les témoins"
+          ]
+        }
+      ]
     }
-  }
+  },
+  "filet": "Victime ou témoin de violences ?"
 }

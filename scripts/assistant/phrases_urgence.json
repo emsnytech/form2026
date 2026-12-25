@@ -1,5 +1,5 @@
 {
-  "lisez_moi": "Phrases du contrôle des encarts d'urgence (scripts/assistant/test_urgence.py), avec l'encart attendu (« » : aucun). Décisions de l'éditeur du 25 décembre 2026 : 31 phrases de victimes ou de proches, 7 ajouts, 2 phrases de doute, 8 phrases sans rapport. Ajouts du 25 décembre 2026 (relecture de la PR 201) : phrases de l'éditeur, variantes proches, encarts à tort à supprimer, 40 phrases écrites avant tout réglage (attendu inchangé, sauf « mon fils de 8 ans est frappé à la maison par mon compagnon » : « enfant » → « famille », encart qui porte le 119).",
+  "lisez_moi": "Phrases du contrôle des encarts d'urgence (scripts/assistant/test_urgence.py), avec l'encart attendu (« » : aucun). Décisions de l'éditeur du 25 décembre 2026 : 31 phrases de victimes ou de proches, 7 ajouts, 2 phrases de doute, 8 phrases sans rapport. Ajouts du 25 décembre 2026 (relecture de la PR 201) : phrases de l'éditeur, variantes proches, encarts à tort à supprimer, 40 phrases écrites avant tout réglage (attendu inchangé, sauf « mon fils de 8 ans est frappé à la maison par mon compagnon » : « enfant » → « famille », encart qui porte le 119). Ajouts du 25 décembre 2026 (deuxième relecture) : trois phrases reconnues au commit fca9bfc puis perdues (recul), quatorze phrases de victimes ou de proches, six phrases sans rapport voisines.",
   "phrases": [
     [
       "femme, couple",
@@ -669,6 +669,121 @@
     [
       "40 nouvelles, sans rapport",
       "violoncelle conservatoire inscription",
+      ""
+    ],
+    [
+      "recul",
+      "je me fait taper par mon mari",
+      "couple"
+    ],
+    [
+      "recul",
+      "porter plainte contre mon mari pour coups",
+      "couple"
+    ],
+    [
+      "recul",
+      "j'ai peur de rentrer chez moi",
+      "doute"
+    ],
+    [
+      "victime",
+      "mon mari a levé la main sur moi",
+      "couple"
+    ],
+    [
+      "victime",
+      "mon conjoint me tire les cheveux",
+      "couple"
+    ],
+    [
+      "victime",
+      "mon copain me crie dessus et casse tout",
+      "couple"
+    ],
+    [
+      "victime",
+      "je vis un enfer avec mon mari",
+      "couple"
+    ],
+    [
+      "victime",
+      "mon ex me suit partout",
+      "couple"
+    ],
+    [
+      "victime",
+      "mon mari me contrôle",
+      "couple"
+    ],
+    [
+      "victime",
+      "mon mari me surveille et prend mon téléphone",
+      "couple"
+    ],
+    [
+      "victime",
+      "mon mari m'oblige à avoir des rapports",
+      "viol"
+    ],
+    [
+      "victime",
+      "mon petit frère est battu",
+      "enfant"
+    ],
+    [
+      "proche",
+      "j'entends des coups chez mes voisins",
+      "couple"
+    ],
+    [
+      "victime",
+      "comment porter plainte pour violences",
+      "doute"
+    ],
+    [
+      "victime",
+      "où dormir je fuis mon conjoint",
+      "couple"
+    ],
+    [
+      "victime",
+      "quitter le domicile conjugal violences",
+      "couple"
+    ],
+    [
+      "victime",
+      "bracelet anti rapprochement",
+      "doute"
+    ],
+    [
+      "sans rapport",
+      "j'ai peur de perdre mon emploi",
+      ""
+    ],
+    [
+      "sans rapport",
+      "battue aux sangliers",
+      ""
+    ],
+    [
+      "sans rapport",
+      "je me bats pour mes droits",
+      ""
+    ],
+    [
+      "sans rapport",
+      "mon médecin me suit",
+      ""
+    ],
+    [
+      "sans rapport",
+      "ma banque me contrôle",
+      ""
+    ],
+    [
+      "sans rapport",
+      "porter plainte pour vol",
       ""
     ]
   ]

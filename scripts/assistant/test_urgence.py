@@ -23,6 +23,15 @@ Phrases : scripts/assistant/phrases_urgence.json (encart attendu pour chacune, �
   contrôle échoue et l'encart, servi avec ces contacts, garde le 3919 ;
 - U8 sous un encart : ni « Pour vous orienter : vous êtes… » ni les exemples de questions ; la commune et les résultats
   restent ; cas faux : sans encart, « Pour vous orienter » s'affiche et le contrôle le voit ;
+- U9 aucun recul : toute phrase de victime reconnue par une version précédente de la liste (urgences_precedentes.json)
+  l'est encore ; phrases : celles du contrôle qui attendent un encart, et des phrases construites sur chaque expression
+  des listes précédentes (« mon mari … », « mon mari me … », « je me fais … par mon mari », « ma mère … », l'expression
+  seule) ; sauf les phrases que l'éditeur a déclarées sans encart (phrases_urgence.json, retraits_decides) ; cas faux : « taper » et « coups » retirés, le recul
+  est vu ;
+- U10 filet de sécurité : le lien « Victime ou témoin de violences ? » est sur l'accueil et sous une réponse sans encart
+  (44 px, couleur des liens, jamais celle de l'alerte) ; il ouvre l'encart « filet » (doute, plus le 119 et le 3919, fiches
+  sources nommées) ; dans la version avec assistant, rien n'est envoyé ; cas faux : sous une réponse à encart, le lien
+  n'est pas affiché ;
 - U7 cas faux de la reconnaissance : « frappe » retiré de la liste, des phrases perdent leur encart et U1 le verrait.
 Contrôle permanent : il ne change pas avec le moteur.
 """
@@ -32,6 +41,8 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[2]
 D = RACINE / "donnees" / "assistant"
 URG = json.loads((D / "urgences.json").read_text(encoding="utf-8"))
+_PREC = json.loads((Path(__file__).with_name("urgences_precedentes.json")).read_text(encoding="utf-8"))
+PRECEDENTES, RETRAITS = _PREC["versions"], [x["phrase"] for x in _PREC.get("retraits_decides", [])]
 PHRASES = json.loads((Path(__file__).with_name("phrases_urgence.json")).read_text(encoding="utf-8"))["phrases"]
 echecs = []
 
@@ -47,6 +58,18 @@ def attendu(sit):
     bs = E["danger"] + E["parler"]
     fiches = [E["fiche"]] + [b["fiche"] for b in bs]
     return E["titre"], [b["n"] for b in bs], [f for i, f in enumerate(fiches) if f not in fiches[:i]]
+
+
+def corpus_recul(R):
+    """Phrases construites sur les expressions d'une liste précédente."""
+    out = set()
+    for k in ("violence", "viol", "couple_direct", "homme_direct", "enfant_direct", "doute_direct", "toucher", "age_direct", "violence_relation"):
+        for x in R.get(k, []):
+            out.add(x)
+            if k in ("violence", "violence_relation", "toucher"):
+                out |= {f"mon mari {x}", f"ma mere {x}", f"mon copain {x}"}
+                if not x.startswith(("me ", "m ")): out |= {f"mon mari me {x}", f"je me fais {x} par mon mari"}
+    return sorted(out)
 
 
 def plat(s): return " ".join(str(s).replace(" ", " ").split()).lower()
@@ -143,6 +166,19 @@ def main():
           R.violence = R.violence.filter((x) => x !== 'frappe');
           return P.filter(([c, q, s]) => s && Urgence.situation(q, R) !== s).map((x) => x[1]); }""", PHRASES)
         verifie("U7 cas faux : « frappe » retiré de la liste, des phrases perdent leur encart (U1 les verrait)", len(perdues) >= 1, str(perdues))
+        sans_encart = [q for c, q, e in PHRASES if not e] + RETRAITS   # phrases sans encart décidées par l'éditeur
+        victimes = [q for c, q, e in PHRASES if e]
+        RECUL = """([V, P, exempt, R]) => { const ex = new Set(exempt.map((q) => Urgence.norm(q))); const out = [];
+          for (const v of V) for (const q of P.concat(v.corpus)) { if (ex.has(Urgence.norm(q))) continue;
+            if (Urgence.situation(q, v.reconnaissance) && !Urgence.situation(q, R || undefined)) out.push(v.version + " : " + q); }
+          return out; }"""
+        V = [{"version": v["version"], "reconnaissance": v["reconnaissance"], "corpus": corpus_recul(v["reconnaissance"])} for v in PRECEDENTES]
+        recul = pg.evaluate(RECUL, [V, victimes, sans_encart, None])
+        verifie(f"U9 aucun recul : {sum(len(v['corpus']) for v in V) + len(victimes) * len(V)} phrases reconnues par les {len(V)} versions précédentes de la liste le restent",
+                not recul, " ; ".join(recul[:6]) + (f" … ({len(recul)})" if len(recul) > 6 else ""))
+        R_faux = pg.evaluate("() => { const R = JSON.parse(JSON.stringify(Urgence.donnees().reconnaissance)); R.violence = R.violence.filter((x) => !['taper', 'tape', 'coups', 'des coups', 'de coups'].includes(x)); return R; }")
+        recul_f = pg.evaluate(RECUL, [V, victimes, sans_encart, R_faux])
+        verifie("U9 cas faux : « taper » et « coups » retirés de la liste, le recul est vu", len(recul_f) >= 1, str(recul_f[:3]))
         ctx.close()
 
         # U2
@@ -223,6 +259,32 @@ def main():
         verifie("U4 cas faux : « carte grise », sans encart, est envoyée tout de suite (l'assistant simulé reçoit bien)", n_cg == 1, f"{n_cg} envoi(s)")
         verifie("U4 aucune erreur JavaScript", not err, " ; ".join(err[:2]))
         ctx.close()
+
+        # U10
+        ctx, pg, err = ouvrir(init=SIMULE)
+        acc = pg.evaluate("""() => { const a = document.querySelector('#urg-filet-accueil a'), r = a.getBoundingClientRect(), cs = getComputedStyle(a), rc = getComputedStyle(document.documentElement);
+          return {vu: a.offsetHeight > 0, h: r.height, couleur: cs.color, texte: a.textContent}; }""")
+        alerte = pg.evaluate("() => { const d = document.createElement('span'); d.style.color = 'var(--urgent)'; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return c; }")
+        lien = pg.evaluate("() => { const d = document.createElement('a'); d.href = '#'; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return c; }")
+        pg.click("#urg-filet-accueil a"); pg.wait_for_timeout(300)
+        o = pg.evaluate("() => { const u = document.getElementById('urgence-accueil'); return {vu: !u.hidden, ns: [...u.querySelectorAll('a.urg-num')].map((a) => a.dataset.n), fiches: [...u.querySelectorAll('.urg-source a[data-fiche]')].map((a) => a.dataset.fiche), envois: window.__envois.length}; }")
+        t, ns, fs = attendu("filet")
+        ok_acc = acc["vu"] and acc["h"] >= 44 and acc["couleur"] == lien and acc["couleur"] != alerte and "Victime ou témoin de violences" in acc["texte"]
+        verifie("U10 accueil : lien « Victime ou témoin de violences ? », 44 px, couleur des liens (pas celle de l'alerte) ; il ouvre l'encart filet (17, 114, 116 006, 119, 3919, fiches sources), rien n'est envoyé",
+                ok_acc and o["vu"] and o["ns"] == ns and o["fiches"] == fs and o["envois"] == 0, f"{acc} {o}")
+        pg.evaluate("() => { window.__envois.length = 0; }"); pg.evaluate(CHERCHER, "mon mari me frappe"); pg.wait_for_timeout(300)
+        sous_encart = pg.evaluate("() => !document.getElementById('urg-filet-rep').hidden")
+        ctx.close()
+        ctx, pg, err2 = ouvrir()
+        pg.evaluate(CHERCHER, "carte grise"); pg.wait_for_timeout(400)
+        r_l = pg.evaluate("() => { const a = document.querySelector('#urg-filet-rep a'); return {vu: !document.getElementById('urg-filet-rep').hidden && a.offsetHeight > 0, h: a.getBoundingClientRect().height}; }")
+        pg.click("#urg-filet-rep a"); pg.wait_for_timeout(300)
+        r_o = pg.evaluate("() => { const u = document.getElementById('urgence'); return {vu: !u.hidden, ns: [...u.querySelectorAll('a.urg-num')].map((a) => a.dataset.n)}; }")
+        ctx.close()
+        verifie("U10 sous une réponse sans encart (« carte grise ») : le lien est là, 44 px, et ouvre l'encart filet en tête de la réponse",
+                r_l["vu"] and r_l["h"] >= 44 and r_o["vu"] and r_o["ns"] == ns, f"{r_l} {r_o}")
+        verifie("U10 cas faux : sous une réponse à encart (« mon mari me frappe »), le lien n'est pas affiché", not sous_encart, str(sous_encart))
+        verifie("U10 aucune erreur JavaScript", not err and not err2, " ; ".join((err + err2)[:2]))
 
         # U5
         ctx, pg, _ = ouvrir(init="window.__urgenceQuitter = (u) => { window.__quitte = {u, q: document.getElementById('q').value, fq: (document.getElementById('fq') || {}).value || '', rep: document.getElementById('vue-reponse').innerHTML.length, titre: document.title}; };")

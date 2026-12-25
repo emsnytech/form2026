@@ -31,7 +31,10 @@
     const age = t.match(/ j ai (\d{1,2}) ans /), mineur = cite(t, R.mineur) || (age && +age[1] < 18);
     // « Toucher » ne compte que si l'auteur est une personne (il, on, mon oncle, mon patron…).
     if (cite(t, R.viol) || (cite(t, R.toucher) && cite(t, R.toucher_auteur))) return mineur ? "viol_mineur" : "viol";
-    const v = cite(t, R.violence);
+    const v0 = cite(t, R.violence);
+    // « violence_relation » (me suit, me contrôle, m'oblige, crie dessus…) : seulement si un conjoint, un parent ou un proche
+    // est nommé ; jamais avec le seul « me » (« mon médecin me suit »).
+    const v = v0 || (cite(t, R.violence_relation) && (cite(t, R.auteur_couple) || cite(t, R.auteur_couple_feminin) || cite(t, R.auteur_parent) || cite(t, R.proche)));
     // Personne âgée (Ehpad, parent âgé) : encart « doute », jamais « enfant ».
     if (cite(t, R.age_direct) || (cite(t, R.age) && (v || cite(t, R.doute_direct)))) return "doute";
     // Un conjoint qui frappe les enfants, un parent qui frappe l'autre : 119 et 3919 dans le même encart.
@@ -43,7 +46,7 @@
     if (cite(t, R.homme_direct)) return "homme";
     if (cite(t, R.couple_direct)) return "couple";
     if (v && cite(t, R.proche)) return "couple";
-    if (cite(t, R.doute_direct) || (v && cite(t, R.pronom_victime))) return "doute";
+    if (cite(t, R.doute_direct) || (v0 && cite(t, R.pronom_victime))) return "doute";
     return "";
   }
 
