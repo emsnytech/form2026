@@ -102,6 +102,7 @@ table.res thead th{font-weight:700;color:var(--muted);font-size:.8rem}
 .alerts{margin:.4rem 0 0;padding-left:1.1rem;font-size:.9rem}
 .alerts li{margin:.35rem 0}
 .actions{display:flex;gap:.6rem;flex-wrap:wrap}
+#cmpBox .selecteur{margin:1em 0}
 button{font:inherit;border-radius:6px;cursor:pointer}
 button:focus-visible{outline:var(--focus-anneau) solid var(--focus);outline-offset:2px}
 footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.88rem;color:var(--muted);max-width:84ch}
@@ -139,7 +140,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
   <section class="card" id="cmpBox" aria-labelledby="cmpH">
     <h2 id="cmpH">Les outils côte à côte</h2>
     <p class="small" style="margin-top:.2rem">Part du périmètre de référence couverte par chaque outil, d'après le préchargement ci-dessus. La couverture n'est pas la qualité : un outil généraliste de questionnaires n'est pas conçu pour instruire des dossiers. Les fonctions « à vérifier » donnent une fourchette, et chaque pourcentage reste attaché à son nombre de réponses sourcées.</p>
-    <p class="actions"><button class="bouton" type="button" id="sortAlpha" aria-pressed="true">Ordre alphabétique</button><button class="bouton secondaire" type="button" id="sortQ" aria-pressed="false">Trier par nombre de réponses sourcées</button></p>
+    <div class="selecteur" role="group" aria-label="Ordre du tableau"><button type="button" id="sortAlpha" aria-pressed="true">Ordre alphabétique</button><button type="button" id="sortQ" aria-pressed="false">Trier par nombre de réponses sourcées</button></div>
     <p class="small">Les logos désignent les outils comparés ; les marques appartiennent à leurs titulaires. Leur présence n'indique ni partenariat ni évaluation de la qualité. Transparence : l'auteur de cette grille est le fondateur de Démarche Numérique, l'outil de référence du périmètre ; la grille mesure une couverture fonctionnelle, pas une qualité, et chaque éditeur est invité à corriger sa fiche.</p>
     <p class="small">L'accessibilité n'est pas comparée ici : les régimes de déclaration diffèrent trop d'un outil à l'autre pour qu'une comparaison ait du sens. Chaque service publie sa propre déclaration d'accessibilité.</p>
     <div class="scroll"><table class="res cmp"><thead><tr><th scope="col" aria-sort="none"><button class="thb" type="button" data-k="name">Outil</button></th><th scope="col" aria-sort="none"><button class="thb" type="button" data-k="o">Oui</button></th><th scope="col" aria-sort="none"><button class="thb" type="button" data-k="p">Partiel</button></th><th scope="col" aria-sort="none"><button class="thb" type="button" data-k="n">Non</button></th><th scope="col" aria-sort="none"><button class="thb" type="button" data-k="q">À vérifier</button></th><th scope="col">Couverture (réponses sourcées)</th><th scope="col" aria-sort="none"><button class="thb" type="button" data-k="gain">Gain de traitement par dossier, démarche modérée</button></th><th scope="col">Mode de mise en œuvre</th><th scope="col" aria-sort="none"><button class="thb" type="button" data-k="os">Code source ouvert</button></th><th scope="col"><span class="sr">Action</span></th></tr></thead><tbody id="cmpRows"></tbody></table></div>
@@ -379,7 +380,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
     $("cmpRowsThin").innerHTML=thinRows.map(function(x){
       return"<tr"+(x.t.id===tool?' class="sel"':"")+"><td><span class=\"lgn\">"+logo(x.t)+"<span>"+esc(x.t.n)+"</span></span></td><td>"+x.r.o+"</td><td>"+x.r.p+"</td><td>"+x.r.n+"</td><td>"+x.r.q+"</td><td>"+x.answered+" sur 20</td>"+modeTd(x)+"<td"+(x.t.os==="oui"?' class="osok"':"")+" title=\""+esc(x.t.ost)+"\">"+OSL[x.t.os]+"</td><td><button class=\"link\" type=\"button\" data-tool=\""+x.t.id+"\">Charger</button></td></tr>"}).join("");
     [].forEach.call(document.querySelectorAll("#cmpBox th[aria-sort]"),function(th){var k=th.querySelector("button").getAttribute("data-k");th.setAttribute("aria-sort",k===sortKey?(sortDir>0?"ascending":"descending"):"none")});
-    $("sortAlpha").setAttribute("aria-pressed",sortKey==="name"&&sortDir>0);$("sortQ").setAttribute("aria-pressed",sortKey==="q"&&sortDir>0);$("sortAlpha").classList.toggle("secondaire",!(sortKey==="name"&&sortDir>0));$("sortQ").classList.toggle("secondaire",!(sortKey==="q"&&sortDir>0));
+    $("sortAlpha").setAttribute("aria-pressed",sortKey==="name"&&sortDir>0);$("sortQ").setAttribute("aria-pressed",sortKey==="q"&&sortDir>0);
   }
   function setSort(k,firstDir){if(sortKey===k)sortDir=-sortDir;else{sortKey=k;sortDir=firstDir}renderCmp()}
   [].forEach.call(document.querySelectorAll("#cmpBox .thb"),function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-k");setSort(k,(k==="name"||k==="os"||k==="q"||k==="n")?1:-1)})});

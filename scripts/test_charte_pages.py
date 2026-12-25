@@ -65,52 +65,52 @@ _ACC = "couleurs d'accessibilité et de vigilance gardées par décision du 13 d
 EXCEPTIONS_PAGES = {
     # Lot 4 (24 décembre 2026) : fiches ministères, couleurs qui codent une donnée (D3, à valider).
     "donnees/fiches-ministeres/methode/fiche/gabarit_fiche.html": {
-        "q0": "carte des émetteurs, niveau 0 sur 0 à 5 (aucun émetteur), du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q1": "carte des émetteurs, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q2": "carte des émetteurs, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q3": "carte des émetteurs, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q4": "carte des émetteurs, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q5": "carte des émetteurs, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "serie-1": "série 1 des graphiques (nouveaux usages, zone Éducation nationale, autres démarches, RDV Solidarités), teinte de l'ancien --admin ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
-        "serie-2": "série 2 des graphiques (reconductions, zone Jeunesse et sports, listes d'aptitude) et plages de champs, teinte de l'ancien ambre --accent ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
-        "serie-3": "série 3 des graphiques (RDV Service Public), teinte de l'ancien --usager ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
-        "serie-4": "série 4 des graphiques, gris ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+        "q0": "carte des émetteurs, niveau 0 sur 0 à 5 (aucun émetteur), du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q1": "carte des émetteurs, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q2": "carte des émetteurs, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q3": "carte des émetteurs, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q4": "carte des émetteurs, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q5": "carte des émetteurs, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "serie-1": "série 1 des graphiques (nouveaux usages, zone Éducation nationale, autres démarches, RDV Solidarités), teinte de l'ancien --admin ; un jeton propre par série, aucun jeton de sens (D3, lot 4, validée le 24 décembre 2026)",
+        "serie-2": "série 2 des graphiques (reconductions, zone Jeunesse et sports, listes d'aptitude) et plages de champs, teinte de l'ancien ambre --accent ; un jeton propre par série, aucun jeton de sens (D3, lot 4, validée le 24 décembre 2026)",
+        "serie-3": "série 3 des graphiques (RDV Service Public), teinte de l'ancien --usager ; un jeton propre par série, aucun jeton de sens (D3, lot 4, validée le 24 décembre 2026)",
+        "serie-4": "série 4 des graphiques, gris #6b7280 (4,83:1 ; #9ca3af avant la PR finale de la charte) ; un jeton propre par série, aucun jeton de sens (D3, lot 4, validée le 24 décembre 2026)",
     },
     "fiches-ministeres/education.html": {
-        "q0": "carte des émetteurs, niveau 0 sur 0 à 5 (aucun émetteur), du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q1": "carte des émetteurs, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q2": "carte des émetteurs, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q3": "carte des émetteurs, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q4": "carte des émetteurs, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q5": "carte des émetteurs, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "serie-1": "série 1 des graphiques (nouveaux usages, zone Éducation nationale, autres démarches, RDV Solidarités), teinte de l'ancien --admin ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
-        "serie-2": "série 2 des graphiques (reconductions, zone Jeunesse et sports, listes d'aptitude) et plages de champs, teinte de l'ancien ambre --accent ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
-        "serie-3": "série 3 des graphiques (RDV Service Public), teinte de l'ancien --usager ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
-        "serie-4": "série 4 des graphiques, gris ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+        "q0": "carte des émetteurs, niveau 0 sur 0 à 5 (aucun émetteur), du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q1": "carte des émetteurs, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q2": "carte des émetteurs, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q3": "carte des émetteurs, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q4": "carte des émetteurs, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q5": "carte des émetteurs, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "serie-1": "série 1 des graphiques (nouveaux usages, zone Éducation nationale, autres démarches, RDV Solidarités), teinte de l'ancien --admin ; un jeton propre par série, aucun jeton de sens (D3, lot 4, validée le 24 décembre 2026)",
+        "serie-2": "série 2 des graphiques (reconductions, zone Jeunesse et sports, listes d'aptitude) et plages de champs, teinte de l'ancien ambre --accent ; un jeton propre par série, aucun jeton de sens (D3, lot 4, validée le 24 décembre 2026)",
+        "serie-3": "série 3 des graphiques (RDV Service Public), teinte de l'ancien --usager ; un jeton propre par série, aucun jeton de sens (D3, lot 4, validée le 24 décembre 2026)",
+        "serie-4": "série 4 des graphiques, gris #6b7280 (4,83:1 ; #9ca3af avant la PR finale de la charte) ; un jeton propre par série, aucun jeton de sens (D3, lot 4, validée le 24 décembre 2026)",
     },
     "fiches-ministeres/justice.html": {
-        "q0": "carte des émetteurs, niveau 0 sur 0 à 5 (aucun émetteur), du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q1": "carte des émetteurs, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q2": "carte des émetteurs, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q3": "carte des émetteurs, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q4": "carte des émetteurs, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q5": "carte des émetteurs, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "serie-1": "série 1 des graphiques (nouveaux usages, zone Éducation nationale, autres démarches, RDV Solidarités), teinte de l'ancien --admin ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
-        "serie-2": "série 2 des graphiques (reconductions, zone Jeunesse et sports, listes d'aptitude) et plages de champs, teinte de l'ancien ambre --accent ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
-        "serie-3": "série 3 des graphiques (RDV Service Public), teinte de l'ancien --usager ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
-        "serie-4": "série 4 des graphiques, gris ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+        "q0": "carte des émetteurs, niveau 0 sur 0 à 5 (aucun émetteur), du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q1": "carte des émetteurs, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q2": "carte des émetteurs, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q3": "carte des émetteurs, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q4": "carte des émetteurs, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q5": "carte des émetteurs, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "serie-1": "série 1 des graphiques (nouveaux usages, zone Éducation nationale, autres démarches, RDV Solidarités), teinte de l'ancien --admin ; un jeton propre par série, aucun jeton de sens (D3, lot 4, validée le 24 décembre 2026)",
+        "serie-2": "série 2 des graphiques (reconductions, zone Jeunesse et sports, listes d'aptitude) et plages de champs, teinte de l'ancien ambre --accent ; un jeton propre par série, aucun jeton de sens (D3, lot 4, validée le 24 décembre 2026)",
+        "serie-3": "série 3 des graphiques (RDV Service Public), teinte de l'ancien --usager ; un jeton propre par série, aucun jeton de sens (D3, lot 4, validée le 24 décembre 2026)",
+        "serie-4": "série 4 des graphiques, gris #6b7280 (4,83:1 ; #9ca3af avant la PR finale de la charte) ; un jeton propre par série, aucun jeton de sens (D3, lot 4, validée le 24 décembre 2026)",
     },
     "fiches-ministeres/interieur.html": {
-        "q0": "carte des émetteurs, niveau 0 sur 0 à 5 (aucun émetteur), du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q1": "carte des émetteurs, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q2": "carte des émetteurs, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q3": "carte des émetteurs, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q4": "carte des émetteurs, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "q5": "carte des émetteurs, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, 24 décembre 2026, à valider)",
-        "serie-1": "série 1 des graphiques (nouveaux usages, zone Éducation nationale, autres démarches, RDV Solidarités), teinte de l'ancien --admin ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
-        "serie-2": "série 2 des graphiques (reconductions, zone Jeunesse et sports, listes d'aptitude) et plages de champs, teinte de l'ancien ambre --accent ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
-        "serie-3": "série 3 des graphiques (RDV Service Public), teinte de l'ancien --usager ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
-        "serie-4": "série 4 des graphiques, gris ; un jeton propre par série, aucun jeton de sens (D3, lot 4, 24 décembre 2026, à valider)",
+        "q0": "carte des émetteurs, niveau 0 sur 0 à 5 (aucun émetteur), du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q1": "carte des émetteurs, niveau 1 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q2": "carte des émetteurs, niveau 2 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q3": "carte des émetteurs, niveau 3 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q4": "carte des émetteurs, niveau 4 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "q5": "carte des émetteurs, niveau 5 sur 0 à 5, du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
+        "serie-1": "série 1 des graphiques (nouveaux usages, zone Éducation nationale, autres démarches, RDV Solidarités), teinte de l'ancien --admin ; un jeton propre par série, aucun jeton de sens (D3, lot 4, validée le 24 décembre 2026)",
+        "serie-2": "série 2 des graphiques (reconductions, zone Jeunesse et sports, listes d'aptitude) et plages de champs, teinte de l'ancien ambre --accent ; un jeton propre par série, aucun jeton de sens (D3, lot 4, validée le 24 décembre 2026)",
+        "serie-3": "série 3 des graphiques (RDV Service Public), teinte de l'ancien --usager ; un jeton propre par série, aucun jeton de sens (D3, lot 4, validée le 24 décembre 2026)",
+        "serie-4": "série 4 des graphiques, gris #6b7280 (4,83:1 ; #9ca3af avant la PR finale de la charte) ; un jeton propre par série, aucun jeton de sens (D3, lot 4, validée le 24 décembre 2026)",
     },
     # Lot 3 (24 décembre 2026) : couleurs qui codent une donnée (D3).
     "indicateurs-services-en-ligne.html": {
@@ -229,21 +229,30 @@ EXCEPTIONS_CIBLES = {
     ("matrice-gains-ftap.html", ".drow input[type=checkbox]"): "cases « pièce » des gains déclarés : case de 24 px, dans une étiquette "
         "cliquable d'au moins 24 px (le seuil de WCAG 2.5.8), sous les 44 px de la charte. Décision de l'éditeur du 24 décembre 2026 "
         "(lot 3 de la charte)",
+    ("collectivites/index.html", ".btnl"): "liens « Simuler », « Voir le Cerfa » des tableaux de démarches : 24 px de haut, le seuil de "
+        "WCAG 2.5.8, sous les 44 px de la charte ; mêmes liens que les fiches ministères. Décision de l'éditeur du 24 décembre 2026 "
+        "(PR finale de la charte)",
+    ("collectivites/index.html", "th.sortable"): "en-têtes de colonne triables : 33 px de haut, au-dessus des 24 px de WCAG 2.5.8, sous les 44 px de la "
+        "charte. Décision de l'éditeur du 24 décembre 2026 (PR finale de la charte)",
+    ("commun.css", ".liste-fichiers li>a"): "liens des listes de fichiers des pages de données et de méthode (donnees/…) : zone cliquable "
+        "de 24 px au moins, sans chevauchement, sous les 44 px de la charte (liste de dizaines de fichiers, une ligne chacun) ; "
+        "dans donnees/index.html (« liste-fichiers pleine »), le lien occupe toute la ligne, au-dessus de 44 px. Décision de l'éditeur "
+        "du 24 décembre 2026 (PR finale de la charte)",
     ("donnees/fiches-ministeres/methode/fiche/gabarit_fiche.html", ".btnl"): "liens « Simuler », « Voir le Cerfa » des tableaux de démarches : 24 px de haut (22 avant), le seuil de "
         "WCAG 2.5.8, sous les 44 px de la charte ; à 44 px les tableaux de plusieurs centaines de lignes doubleraient. "
-        "Proposé le 24 décembre 2026 (lot 4 de la charte), à valider",
+        "Décision de l'éditeur du 24 décembre 2026 (lot 4 de la charte ; datée dans la PR finale)",
     ("donnees/fiches-ministeres/methode/fiche/gabarit_fiche.html", "th.sortable"): "en-têtes de colonne triables : 33 px de haut, au-dessus des 24 px de WCAG 2.5.8, sous les 44 px de la "
-        "charte. Proposé le 24 décembre 2026 (lot 4 de la charte), à valider",
+        "charte. Décision de l'éditeur du 24 décembre 2026 (lot 4 de la charte ; datée dans la PR finale)",
     ("fiches-ministeres/education.html", ".btnl"): "liens « Simuler », « Voir le Cerfa » des tableaux de démarches : 24 px de haut (22 avant), le seuil de "
         "WCAG 2.5.8, sous les 44 px de la charte ; à 44 px les tableaux de plusieurs centaines de lignes doubleraient. "
-        "Proposé le 24 décembre 2026 (lot 4 de la charte), à valider",
+        "Décision de l'éditeur du 24 décembre 2026 (lot 4 de la charte ; datée dans la PR finale)",
     ("fiches-ministeres/education.html", "th.sortable"): "en-têtes de colonne triables : 33 px de haut, au-dessus des 24 px de WCAG 2.5.8, sous les 44 px de la "
-        "charte. Proposé le 24 décembre 2026 (lot 4 de la charte), à valider",
+        "charte. Décision de l'éditeur du 24 décembre 2026 (lot 4 de la charte ; datée dans la PR finale)",
     ("fiches-ministeres/justice.html", ".btnl"): "liens « Simuler », « Voir le Cerfa » des tableaux de démarches : 24 px de haut (22 avant), le seuil de "
         "WCAG 2.5.8, sous les 44 px de la charte ; à 44 px les tableaux de plusieurs centaines de lignes doubleraient. "
-        "Proposé le 24 décembre 2026 (lot 4 de la charte), à valider",
+        "Décision de l'éditeur du 24 décembre 2026 (lot 4 de la charte ; datée dans la PR finale)",
     ("fiches-ministeres/justice.html", "th.sortable"): "en-têtes de colonne triables : 33 px de haut, au-dessus des 24 px de WCAG 2.5.8, sous les 44 px de la "
-        "charte. Proposé le 24 décembre 2026 (lot 4 de la charte), à valider",
+        "charte. Décision de l'éditeur du 24 décembre 2026 (lot 4 de la charte ; datée dans la PR finale)",
 }
 # Jetons de série de données de commun.css : valeur écrite en dur, jamais un renvoi vers une couleur de sens, pour qu'un
 # changement de --warn ne déplace pas la série, et inversement (décision du 23 décembre 2026).
@@ -362,6 +371,43 @@ def cibles_perimees(exceptions, lire):
         for prop, val in re.findall(r"(min-height|height)\s*:\s*([^;]+)", corps):
             px = re.fullmatch(r"\s*([\d.]+)px\s*", val)
             if "--cible-tactile" in val or (px and float(px[1]) >= 44): out.append((page, sel, f"{prop}:{val.strip()} : cible atteinte"))
+    return out
+
+
+# Contrastes de texte sous 4,5:1 gardés par décision : (page, sélecteur) → (déclaration attendue dans la règle, contraste, raison et
+# date). Périmée si la page ou la règle disparaît, ou si la règle ne porte plus la déclaration (CP18).
+EXCEPTIONS_CONTRASTE = {
+    ("donnees/fiches-ministeres/methode/fiche/gabarit_fiche.html", ".map text.com-l"): ("fill:var(--ink)", "4,44:1",
+        "étiquette d'une collectivité d'outre-mer sur la case q3 (#3b82f6) de la carte : aucune couleur n'y atteint 4,5:1 (blanc 3,68:1) ; "
+        "--ink avec un liseré blanc. Décision de l'éditeur du 25 décembre 2026 (PR finale de la charte)"),
+}
+
+
+def contrastes_perimes(exceptions, lire):
+    out = []
+    for (page, sel), (decl, _, raison) in exceptions.items():
+        t = lire(page)
+        if t is None: out.append((page, sel, "page absente")); continue
+        corps = regle(t, sel)
+        if corps is None: out.append((page, sel, "aucune règle pour ce sélecteur")); continue
+        if decl not in corps.replace(" ", ""): out.append((page, sel, f"« {decl} » absent de la règle"))
+        if not raison.strip(): out.append((page, sel, "raison vide"))
+    return out
+
+
+# Barre de navigation (sync_nav.py) : définie une seule fois, dans commun.css (.topnav a, cible de 44 px ; PR finale de la charte,
+# 24 décembre 2026). Une page ne pose que la marge et la taille du texte de sa barre (.topnav), jamais ses liens.
+NAV_EXCEPTIONS = {"dematia/index.html": "ne lie pas encore commun.css : barre gardée avec le thème sombre, traitée dans la PR du thème sombre de DÉMAT'IA (décision du 24 décembre 2026)"}
+
+
+def nav_redefinie(textes):
+    """[(page, sélecteur)] : règles d'une page qui visent les liens de la barre (.topnav a…), hors NAV_EXCEPTIONS."""
+    out = []
+    for page, t in textes.items():
+        if page in NAV_EXCEPTIONS: continue
+        css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", t, re.S))
+        for sel in re.findall(r"([^{}]+)\{[^{}]*\}", sans_commentaires(css)):
+            if any(re.search(r"\.topnav\s+a\b", x) for x in sel.split(",")): out.append((page, sel.strip()[:60]))
     return out
 
 
@@ -507,6 +553,17 @@ def main():
             not series_dependantes(commun), str(series_dependantes(commun)))
     faux = commun.replace("--serie-cout:#b45309;", "--serie-cout:var(--warn);", 1)
     verifie("CP16 cas faux : --serie-cout:var(--warn) (série liée à la vigilance) échoue", faux != commun and series_dependantes(faux) == ["serie-cout"])
+    cp = contrastes_perimes(EXCEPTIONS_CONTRASTE, lire)
+    verifie(f"CP18 {len(EXCEPTIONS_CONTRASTE)} exception(s) de contraste nommée(s), datée(s), motivée(s), non périmée(s) : "
+            + ", ".join(f"{p} {s} ({c})" for (p, s), (_, c, _) in EXCEPTIONS_CONTRASTE.items()), not cp, str(cp))
+    f18 = contrastes_perimes({("x.html", ".map text.com-l"): ("fill:var(--ink)", "4,44:1", "raison")}, lambda p: "<style>.map text.com-l{fill:var(--muted)}</style>")
+    verifie("CP18 cas faux : une exception dont la règle ne porte plus la déclaration échoue", len(f18) == 1, str(f18))
+    textes = {x: (RACINE / x).read_text(encoding="utf-8", errors="ignore") for x in ps}
+    nr = nav_redefinie(textes)
+    verifie(f"CP17 barre de navigation définie une seule fois, dans commun.css (.topnav a, 44 px) : aucune page ne la redéfinit "
+            f"(exception nommée : {', '.join(NAV_EXCEPTIONS)})", not nr and "min-height:var(--cible-tactile)" in (regle(commun, ".topnav a") or ""), str(nr[:5]))
+    f17 = nav_redefinie({"faux.html": "<style>.topnav{margin:0}\n.x,.topnav a:hover{color:red}</style>"})
+    verifie("CP17 cas faux : une page qui redéfinit .topnav a:hover échoue ; la marge de .topnav seule passe", len(f17) == 1, str(f17))
     sys.exit(0 if ok else 1)
 
 

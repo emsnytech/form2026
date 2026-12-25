@@ -8,7 +8,8 @@ charte, aucun bouton redéfini, mêmes règles de bouton sur le site et dans la 
   le 23 décembre 2026 (comparé partout, CI comprise ; cas faux : une valeur changée dans la charte est vue) ; la police (Arial d'abord, jamais de serif),
   l'anneau de focus (3 px, écart 2 px), le bouton unique (.bouton, .secondaire, .grand à 56 px, couleur par --bouton-fond,
   --bouton-fond-survol, --bouton-contour), le sélecteur compact (.selecteur : 44 px, 15 px, choix en cours en --accent par
-  aria-pressed) ; plus rien du thème sombre.
+  aria-pressed ; sur deux lignes, contour porté par le groupe), la barre de navigation (.topnav a, cible de 44 px, PR finale
+  du 24 décembre 2026) ; plus rien du thème sombre.
 - CH2 aucune couleur écrite en dur hors de la charte : dans commun.css, dans le <style> et les scripts propres à la page
   « Où faire sa démarche » (le gabarit tel qu'assemblé ; le gabarit lui-même s'il est sur ce poste) et dans « Comment ça
   marche ». Une couleur est dans la charte si sa valeur est l'une de celles du :root de commun.css. Exceptions nommées
@@ -23,6 +24,8 @@ charte, aucun bouton redéfini, mêmes règles de bouton sur le site et dans la 
   elle-même est vérifiée (à jour de commun.css, mêmes styles calculés).
 - CH5 contours : un champ ou un bouton dont le contour est le seul indice (sélecteurs, codes postaux, filtres, exemples,
   « ? ») a un contour d'au moins 3:1 sur paper (line2, 1,4:1, ne suffit pas).
+- CH8 séparateurs visibles, lus sur les pixels dans Chromium : entre deux cases .kpi (fiches ministères) et entre deux segments
+  non choisis d'un .selecteur ; cas faux : un fond opaque remis les couvre (PR finale, 25 décembre 2026).
 - CH7 boutons de mode (décision du 15 décembre 2026) : #simple, #vers-simple (« Recherche simple (sans IA) », loupe) et #ia,
   #vers-ia (« Assistant IA (test) », étoile) sont des .bouton secondaire, icône SVG décorative (aria-hidden, currentColor, 18 px) ;
   « Chercher » reste seul en .bouton grand ; aucun bouton de mode en .lien. Cas faux : le balisage d'avant (.lien) est refusé.
@@ -215,8 +218,9 @@ def main():
                 "bouton": all(k in r.get(".bouton", "") for k in ("var(--bouton-fond)", "min-height:48px", "var(--radius-md)")),
                 "secondaire": "var(--bouton-contour)" in r.get(".bouton.secondaire", ""),
                 "grand 56 px": "var(--bouton-hauteur)" in r.get(".bouton.grand", "") and racine_charte(c).get("--bouton-hauteur") == "56px",
-                "sélecteur compact (44 px, 15 px, choix en --accent par aria-pressed)": all(k in r.get(".selecteur>button", "") for k in ("min-height:var(--cible-tactile)", "15px"))
-                    and "background:var(--accent)" in r.get('.selecteur>button[aria-pressed="true"]', "") and "margin-left:-2px" in r.get(".selecteur>button+button", ""),
+                "sélecteur compact (44 px, 15 px, choix en --accent par aria-pressed)": all(k in r.get(".selecteur>button", "") for k in ("min-height:calc(var(--cible-tactile) + 2px)", "15px", "margin:0 -2px -2px 0"))
+                    and "background:var(--accent)" in r.get('.selecteur>button[aria-pressed="true"]', "") and all(k in r.get(".selecteur", "") for k in ("overflow:hidden", "var(--radius-md)")),
+                "barre de navigation 44 px": "min-height:var(--cible-tactile)" in r.get(".topnav a", ""),
                 "couleur par page": all(f"--bouton-{k}:" in c for k in ("fond", "fond-survol", "contour")),
                 "sans thème sombre": "prefers-color-scheme" not in c and "data-theme" not in c}
     f = fondations(commun)
@@ -261,10 +265,12 @@ def main():
             len(faux_btn) == 3 and not any("width" in m for _, m in faux_btn), str(faux_btn))
     f2 = fondations(commun + "\n@media (prefers-color-scheme: dark){:root{--bouton-contour:#93c5fd}}")
     verifie("CH6c cas faux : un thème sombre dans commun.css est refusé", not f2["sans thème sombre"])
-    f3 = fondations(commun.replace("min-height:var(--cible-tactile);margin:0;", "min-height:32px;margin:0;", 1))
+    f3 = fondations(commun.replace("min-height:calc(var(--cible-tactile) + 2px);", "min-height:32px;", 1))
+    f4 = fondations(commun.replace(".topnav a{display:inline-flex;align-items:center;min-height:var(--cible-tactile);", ".topnav a{", 1))
     faux_sel = boutons_redefinis({"faux.html": "<style>.selecteur>button{font-size:13px}\n.x .selecteur{margin:0}</style>"})
     verifie("CH6g cas faux : un sélecteur à 32 px dans commun.css, et une page qui change la police du sélecteur, sont refusés ; la marge seule passe",
             not f3["sélecteur compact (44 px, 15 px, choix en --accent par aria-pressed)"] and len(faux_sel) == 1, str(faux_sel))
+    verifie("CH6h cas faux : une barre de navigation sans cible de 44 px dans commun.css est refusée", not f4["barre de navigation 44 px"])
     sans = avec_style_commun(page, [x for x in A.ADAPTATIONS_IA if x[0] != r"\n<style>"])
     verifie("CH6d cas faux : une version avec assistant sans le <style> commun est refusée par CH4a", A.style_commun() not in sans)
 
@@ -316,6 +322,43 @@ def main():
                 all(v >= 3 for v in c.values()), str(c))
         cf, _ = rendu(base + A.PAGE.name, script=CONTOURS, css_faux="select,.chip{border-color:var(--line2)!important}")
         verifie(f"CH6f cas faux : un contour line2 ({cf['select']}:1) est refusé par CH5", cf["select"] < 3 and cf[".chip"] < 3, str(cf))
+        # CH8 séparateurs visibles, lus sur les pixels (PR finale, 25 décembre 2026) : entre deux cases de chiffres clés (.kpi,
+        # fiches ministères) et entre deux segments non choisis d'un .selecteur. Cas faux : un fond opaque remis sur .kpi et sur
+        # les segments couvre le séparateur, et le contrôle le voit.
+        def separateurs(css_faux=None):
+            pg = nav.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=1); out = {}
+            for page, quoi in (("fiches-ministeres/education.html", "kpi"), ("instances-ds.html", "selecteur")):
+                pg.goto(base + page, wait_until="load", timeout=120000); pg.wait_for_timeout(600)
+                if css_faux: pg.add_style_tag(content=css_faux)
+                pt = pg.evaluate("""(q) => { const R = (e) => e.getBoundingClientRect();
+                  if (q === "kpi") { const k = [...document.querySelectorAll('.kpis > .kpi')]; const a = R(k[0]), b = R(k[1]);
+                    k[0].scrollIntoView({block: "center"}); const a2 = R(k[0]); return {x: a2.right - 0.5, y: a2.top + a2.height / 2, attendu: getComputedStyle(k[0]).borderRightColor}; }
+                  const g = document.querySelector('.selecteur'); const b = [...g.children]; b.forEach((x) => x.setAttribute('aria-pressed', x === b[0]));
+                  g.scrollIntoView({block: "center"}); const r = R(b[1]); return {x: r.right - 1, y: r.top + r.height / 2, attendu: getComputedStyle(b[1]).borderRightColor}; }""", quoi)
+                img = pg.screenshot(clip={"x": int(pt["x"]) - 1, "y": int(pt["y"]) - 1, "width": 3, "height": 3})
+                px = pg.evaluate("""async (b64) => { const r = await fetch('data:image/png;base64,' + b64); const bm = await createImageBitmap(await r.blob());
+                  const c = new OffscreenCanvas(bm.width, bm.height), x = c.getContext('2d'); x.drawImage(bm, 0, 0); return [...x.getImageData(1, 1, 1, 1).data].slice(0, 3); }""",
+                  __import__("base64").b64encode(img).decode())
+                att = [int(v) for v in re.findall(r"\d+", pt["attendu"])[:3]]
+                out[quoi] = (px, att, max(abs(a - b) for a, b in zip(px, att)) <= 12)
+            pg.close(); return out
+        sp = separateurs()
+        verifie("CH8 séparateurs visibles (pixels) : entre deux cases de chiffres clés (fiche Éducation) et entre deux segments non choisis (instances)",
+                all(v[2] for v in sp.values()), str(sp))
+        sf = separateurs(".kpi{background:#fff!important}.selecteur>button{background:#fff!important}")
+        verifie("CH8 cas faux : un fond opaque remis sur .kpi et sur les segments non choisis couvre le séparateur, et il est vu",
+                not any(v[2] for v in sf.values()), str(sf))
+        # CH8b un groupe .selecteur n'est jamais plus large que ses segments (sinon une case vide apparaît dans son contour) :
+        # « Prudente / Centrale / Haute » de la matrice FTAP, dans une colonne flex ; cas faux : le groupe étiré.
+        def largeurs(css_faux=None):
+            pg = nav.new_page(viewport={"width": 1280, "height": 900}); pg.goto(base + "matrice-gains-ftap.html", wait_until="load", timeout=120000)
+            if css_faux: pg.add_style_tag(content=css_faux)
+            r = pg.evaluate("""() => { const g = document.getElementById('scen'), b = [...g.children].map((x) => x.getBoundingClientRect());
+              return Math.round(g.getBoundingClientRect().width - (Math.max(...b.map((x) => x.right)) - Math.min(...b.map((x) => x.left)))); }""")
+            pg.close(); return r
+        ecart, ecart_faux = largeurs(), largeurs(".selecteur{align-self:stretch!important}")
+        verifie(f"CH8b le sélecteur « Prudente / Centrale / Haute » a la largeur de ses segments (écart {ecart} px, contour compris) ; cas faux (groupe étiré, {ecart_faux} px) vu",
+                ecart <= 4 and ecart_faux > 20, f"{ecart} / {ecart_faux}")
         nav.close()
     srv.shutdown()
     if srv2: srv2.shutdown()

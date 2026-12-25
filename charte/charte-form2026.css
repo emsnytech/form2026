@@ -76,4 +76,7 @@
 /* Composants (définis dans commun.css, aucune page ne les redéfinit) :
    bouton           .bouton (fond plein), .bouton secondaire (contour), .bouton grand (56 px) ; 48 px de haut
    sélecteur        .selecteur : choix exclusifs, segments accolés, 44 px de haut, texte de 15 px, choix en cours en --accent
-                    (fond plein), état porté par aria-pressed seul (décision du 24 décembre 2026) */
+                    (fond plein), état porté par aria-pressed seul (décision du 24 décembre 2026) ; sur deux lignes, contour arrondi
+                    porté par le groupe, seconde ligne alignée sur la première (PR finale)
+   navigation       .topnav a (barre de sync_nav.py) : cible de 44 px, vert FORM (PR finale, 24 décembre 2026)
+   liste de fichiers .liste-fichiers : liens de 24 px au moins ; .liste-fichiers.pleine : le lien occupe la ligne (PR finale) */

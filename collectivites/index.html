@@ -29,8 +29,6 @@ body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--police);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
 .wrap{max-width:960px;margin:0 auto}
 .topnav{font-size:.9rem;color:var(--muted);margin:0;padding-top:2rem}
-.topnav a{text-decoration:none;font-weight:600}
-.topnav a:hover{text-decoration:underline}
 .col{max-width:68ch}
 header.top{padding-block:1.2rem 28px;border-bottom:1px solid var(--line)}
 .eyebrow{display:flex;flex-wrap:wrap;gap:6px 8px}
@@ -116,7 +114,7 @@ select,input[type=search]{font:500 14px var(--police);padding:6px 8px;border:1px
 .callout{background:var(--usager-doux);border:1px solid var(--usager);border-radius:10px;padding:14px 16px;margin:18px 0}
 .callout b.big{display:block;font:800 1.5rem/1.2 var(--police);color:var(--usager)}
 .card1{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin:14px 0;max-width:72ch}
-.btnl{display:inline-block;font:600 12.5px var(--police);padding:3px 9px;border:1px solid var(--line);border-radius:5px;text-decoration:none;white-space:nowrap}
+.btnl{display:inline-flex;align-items:center;min-height:24px;font:600 12.5px var(--police);padding:3px 9px;border:1px solid var(--line);border-radius:5px;text-decoration:none;white-space:nowrap}
 .btnl:hover{border-color:var(--accent)}
 footer{margin-top:2.8rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.88rem;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.chart rect.m{transition:opacity .15s}}
