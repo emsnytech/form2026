@@ -435,6 +435,29 @@ if os.path.exists(_os):
             # règle typographique : le premier nom du domaine d'un ministère prend la majuscule (ministère de l'Intérieur)
             _r['on']=re.sub(r"^(Ministère (?:de l'|de la |du |des |de ))(\w)",lambda m:m.group(1)+m.group(2).upper(),_on)
             print('organisme Sirene (on) :',_r['id'],'→',_r['on'])
+# Organisme vide ou réduit à un signe (consigne de recherche, PR R2, 25 décembre 2026) : la page affiche à la place le nom
+# du service déclaré (10e colonne du slim), sinon « Organisme non précisé », clé « ov ». L'organisme déclaré reste dans « o ».
+# Un nom de service douteux (adresse électronique, téléphone, civilité, nom de département seul) n'est jamais affiché :
+# listé à part dans le journal (« ov douteux »).
+OV_VIDE='Organisme non précisé'
+from departements import DEPARTEMENTS as _DEPS
+_DEPS_NOMS={_norm_dep(v).strip() for v in _DEPS.values()}
+def service_douteux(n):
+    if re.search(r'@|(?:\+33|\b0)[1-9](?:[ .-]?\d{2}){4}|\b(?:M\.|Mme|Mlle|Monsieur|Madame)\s',n): return 'coordonnée ou personne'
+    if _norm_dep(n).strip() in _DEPS_NOMS: return 'nom de département seul'
+    return ''
+_n_ov=collections.Counter(); _ov_douteux=[]
+for _r in recs:
+    if _r['k']=='dn' and not re.search(r'[A-Za-zÀ-ÿ0-9]',_r.get('o') or ''):
+        _a=slim.get(int(_r['id'][3:])) or []
+        _sv=' '.join(str(_a[9] if len(_a)>9 and _a[9] else '').replace('\ufeff',' ').split())
+        _dt=service_douteux(_sv) if _sv else ''
+        if _sv and re.search(r'[A-Za-zÀ-ÿ]',_sv) and not _dt: _r['ov']=_sv; _n_ov['service déclaré']+=1
+        else:
+            _r['ov']=OV_VIDE; _n_ov['non précisé']+=1
+            if _dt: _ov_douteux.append((_r['id'],_dt,_sv))
+print('organisme vide ou réduit à un signe (ov) :',dict(_n_ov))
+for _i,_dt,_sv in _ov_douteux: print('ov douteux, non affiché :',_i,'—',_dt,'—',_sv)
 # « Rien à faire » : phrases validées par l'éditeur (rien_a_faire.json, « valides »), clé « raf ».
 RAF=os.path.join(os.path.dirname(OUT),'rien_a_faire.json')
 if os.path.exists(RAF):

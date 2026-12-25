@@ -1702,7 +1702,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     // opt.avant === false : la carte n'affiche pas « Avant de commencer » (« Démarches possibles ») ; tout va dans le « ? »,
     // y compris le lien vers le formulaire à vide de Démarche Numérique.
     const A = opt.avant === false ? { lignes: [] } : avantDeCommencer(r, meta), dansAvant = (cle) => A.lignes.some((l) => l.cle === cle);
-    const min = (t) => t.charAt(0).toLowerCase() + t.slice(1), org = r.on || r.oa || r.o || "";
+    const min = (t) => t.charAt(0).toLowerCase() + t.slice(1), org = r.on || r.oa || r.ov || r.o || "";
     // « ls » : site d'origine d'un lien qui menait à une page de connexion (le lien mène alors à la fiche service-public).
     const site = r.k === "dn" ? "Démarche Numérique" : siteLisible(opt.site || r.ls || r.l);
     const det = S.voies.map((voie, i) => ({ ico: ICO[voie[0]],
@@ -1724,7 +1724,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     // Démarche passée en nationale : la ligne affiche l'entité qui la publie (Sirene) ; l'organisme déclaré est rappelé ici.
     // Démarche déclarée pour plusieurs ministères (« zones » du descriptif) : tous sont nommés.
     if (r.k === "dn" && (r.z || []).length >= 2) det.push({ ico: ICO.organisme, texte: `Ministères : ${r.z.join(" ; ")}`, organisme: true });
-    if (r.k === "dn" && r.on) det.push({ ico: ICO.organisme, texte: `Déclarée par : ${r.oa || r.o}`, titre: `Publiée par ${/^Ministère /.test(r.on) ? "le " + min(r.on) : r.on} (base Sirene), pour toute la France`, organisme: true });
+    if (r.k === "dn" && r.on) det.push({ ico: ICO.organisme, texte: `Déclarée par : ${r.oa || r.ov || r.o}`, titre: `Publiée par ${/^Ministère /.test(r.on) ? "le " + min(r.on) : r.on} (base Sirene), pour toute la France`, organisme: true });
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
@@ -2138,7 +2138,12 @@ function groupesDuDep(S, d) {
 }
 function ligneDemP(r, cache) {
   return `<li${cache ? " hidden" : ""}><a href="${esc(dnUrl(r))}" target="_blank" rel="noopener">${esc(r.t)}</a>${r.n ? ` <span class="meta">· ${plP(r.n, "dossier", "dossiers")}</span>` : ""}`
-    + `<span class="p-org">Intitulé d'origine&nbsp;: ${esc(r.o || "non précisé")}</span></li>`;
+    + `<span class="p-org">${orgP(r)}</span></li>`;
+}
+// Organisme vide ou réduit à un signe (PR R2, 25 décembre 2026) : « ov », nom du service déclaré ou « Organisme non précisé ».
+function orgP(r) {
+  return r.ov ? (r.ov === "Organisme non précisé" ? "Intitulé d'origine&nbsp;: non précisé" : "Service déclaré&nbsp;: " + esc(r.ov))
+    : "Intitulé d'origine&nbsp;: " + esc(r.o || "non précisé");
 }
 const pastilleP = (s) => (s.op || P_ECH[s.ech] ? ` <span class="p-pastille">${s.op ? P_OP : P_ECH[s.ech]}</span>` : "");
 // Un service : son nom, ses pastilles, puis ses lieux (adresse) et leurs démarches. avecLieu : démarches placées (lieu ≥ 0) ;
@@ -2194,7 +2199,7 @@ async function afficherParcours() {
   if (nNat) h += `<details class="p-bloc" id="p-nat"><summary>Organismes nationaux dont le siège est dans ce département (${fmt(nNat)})</summary><p class="p-note">Opérateurs et administrations centrales&nbsp;: leurs démarches valent pour tout le territoire. Ils ne sont pas sur la carte.</p>`
     + nationaux.map((g) => groupeP(g, true) + groupeP(g, false)).join("") + `</details>`;
   if (inc.length) {
-    const parOrg = new Map(); for (const r of inc) { const o = r.o || "Organisme non précisé"; if (!parOrg.has(o)) parOrg.set(o, []); parOrg.get(o).push(r); }
+    const parOrg = new Map(); for (const r of inc) { const o = r.ov || r.o || "Organisme non précisé"; if (!parOrg.has(o)) parOrg.set(o, []); parOrg.get(o).push(r); }
     h += `<details class="p-bloc" id="p-inc"><summary>Démarches dont la portée n'est pas déterminée (${fmt(inc.length)})</summary><p class="p-note">Démarches rattachées au département sans que leur organisme ait pu être rangé dans un service&nbsp;: elles ne sont pas sur la carte.</p>`
       + [...parOrg].sort((x, y) => y[1].length - x[1].length).map(([o, l]) => `<details class="p-groupe"><summary>${esc(o)} <span class="meta">(${fmt(l.length)})</span></summary><ul>${l.sort((x, y) => (y.n || 0) - (x.n || 0)).map((r, i) => ligneDemP(r, i >= PAR_GROUPE)).join("")}</ul>${l.length > PAR_GROUPE ? `<button type="button" class="lien p-plus">Afficher plus (${fmt(l.length - PAR_GROUPE)})</button>` : ""}</details>`).join("") + `</details>`;
   }
@@ -2413,7 +2418,7 @@ let NUM_SYMB = 0;
 // Nom d'organisme affiché : en casse normale s'il est écrit tout en capitales dans l'export (clé « oa » de l'index).
 // on : entité qui publie une démarche passée en nationale (Sirene) ; z : ministères déclarés, quand il y en a plusieurs
 // (le nombre sur la ligne, la liste en infobulle et dans le « ? »).
-const nomOrg = (r) => ((r.z || []).length >= 2 ? `${r.z.length} ministères` : r.on || r.oa || r.o || "");
+const nomOrg = (r) => ((r.z || []).length >= 2 ? `${r.z.length} ministères` : r.on || r.oa || r.ov || r.o || "");
 function ligneSymboles(r, source, sans, site, avant = true) {
   const S = Moteur.symboles(r, META || {});
   if (!S.voies.length) return { ligne: esc(sans), detail: "" };
@@ -2820,7 +2825,7 @@ function showPrepared(e) {
 // ---------- Outils donnés à l'assistant
 function compact(r) {
   const o = { ref: r.id, source: r.k === "dn" ? "démarche en ligne (Démarche Numérique)" : "fiche service-public.gouv.fr (" + r.ty + ")", titre: r.t, extrait: (r.d || "").slice(0, 170) };
-  if (r.k === "dn") { o.organisme = r.o; o.departement = Moteur.depEffectif(r) ? Moteur.depEffectif(r) + " " + (DEPNAME[Moteur.depEffectif(r)] || "") : "national ou non précisé"; o.public = PUBLAB[r.cat] || r.cat; o.dossiers_deposes = r.n; if (r.fe) o.date_fermeture = r.fe; }
+  if (r.k === "dn") { o.organisme = r.ov || r.o; o.departement = Moteur.depEffectif(r) ? Moteur.depEffectif(r) + " " + (DEPNAME[Moteur.depEffectif(r)] || "") : "national ou non précisé"; o.public = PUBLAB[r.cat] || r.cat; o.dossiers_deposes = r.n; if (r.fe) o.date_fermeture = r.fe; }
   else { o.public = r.aud; if (r.l) o.lien_formulaire_ou_teleservice = "oui"; }
   return o;
 }
@@ -2835,7 +2840,7 @@ function qualites(r) {
 }
 function details(r) { return { ...detailsBruts(r), ...qualites(r) }; }
 function detailsBruts(r) {
-  if (r.k === "dn") return { ref: r.id, titre: r.t, description: r.d, organisme: r.o, departement: Moteur.depEffectif(r) || "national ou non précisé", public: PUBLAB[r.cat] || r.cat, dossiers_deposes: r.n, nombre_de_champs: r.ch, pieces_justificatives: r.pj, donnees_preremplies: r.pre, moment_de_vie: r.ev && r.ev !== "hors_perimetre" ? r.ev.replace(/_/g, " ") : "", fiches_service_public_liees: r.fd, date_fermeture: r.fe || "" };
+  if (r.k === "dn") return { ref: r.id, titre: r.t, description: r.d, organisme: r.ov || r.o, departement: Moteur.depEffectif(r) || "national ou non précisé", public: PUBLAB[r.cat] || r.cat, dossiers_deposes: r.n, nombre_de_champs: r.ch, pieces_justificatives: r.pj, donnees_preremplies: r.pre, moment_de_vie: r.ev && r.ev !== "hors_perimetre" ? r.ev.replace(/_/g, " ") : "", fiches_service_public_liees: r.fd, date_fermeture: r.fe || "" };
   return { ref: r.id, type: r.ty, titre: r.t, description: r.d, public: r.aud, theme: r.th, documents_a_fournir: r.docs, cerfa: r.cerfa, a_un_lien_formulaire_ou_teleservice: !!r.l, demarches_en_ligne_liees: r.dn, modalite: r.m };
 }
 const TOOLS = [
@@ -3295,11 +3300,11 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
         if (!v) return vide;
         const x = Object.fromEntries(D.champs.map((k, i) => [k, v[i]]));
         if (x.contact) ajouterLien(x.nom || "Contact du service", x.contact, "Démarche Numérique");
-        return { lignes: [Moteur.ligneContactHtml({ nom: x.nom || r.o || "Service gestionnaire", site: x.contact, adresse: x.adresse, tel: x.tel, courriel: x.courriel, horaires: x.horaires })],
+        return { lignes: [Moteur.ligneContactHtml({ nom: x.nom || r.ov || r.o || "Service gestionnaire", site: x.contact, adresse: x.adresse, tel: x.tel, courriel: x.courriel, horaires: x.horaires })],
           pivots: [], src: `Démarche Numérique, page de la démarche (${dateFrCourte(D.date_extraction)})`, dn: true,
-          pt: x.lat !== undefined && x.lat !== "" ? { nom: x.nom || r.o || "Service gestionnaire", lat: +x.lat, lon: +x.lon } : null,
+          pt: x.lat !== undefined && x.lat !== "" ? { nom: x.nom || r.ov || r.o || "Service gestionnaire", lat: +x.lat, lon: +x.lon } : null,
           // Une ligne (décision du 29 novembre) : service, téléphone, courriel ; l'adresse et les horaires vont au niveau 3.
-          compact: [x.contact ? `<a href="${esc(x.contact)}" target="_blank" rel="noopener">${esc(x.nom || r.o || "Service gestionnaire")}</a>` : esc(x.nom || r.o || "Service gestionnaire"),
+          compact: [x.contact ? `<a href="${esc(x.contact)}" target="_blank" rel="noopener">${esc(x.nom || r.ov || r.o || "Service gestionnaire")}</a>` : esc(x.nom || r.ov || r.o || "Service gestionnaire"),
             x.tel ? `<a href="tel:${esc(x.tel.replace(/[^\d+]/g, ""))}">${esc(x.tel)}</a>` : "", x.courriel ? `<a href="mailto:${esc(x.courriel)}">${esc(x.courriel)}</a>` : ""].filter(Boolean).join(" · ") };
       }
       if (r.k !== "sp") return vide;

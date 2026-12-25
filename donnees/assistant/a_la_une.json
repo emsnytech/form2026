@@ -53,6 +53,22 @@
    "question_lieu": "Dans quel département habitez-vous ?"
   },
   {
+   "cle": "aide entreprises btp utilisant gazole non routier gnr btp periode novembre",
+   "titre": "Aide aux entreprises du BTP utilisant du Gazole Non Routier (GNR-BTP) - période de novembre 2026",
+   "organisme": "DGFiP - cellule instructrice aide GNR-BTP",
+   "portee": "nationale",
+   "etiquette": "Nouveau",
+   "dossiers": 2372,
+   "publiee": "2026-12-01",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-162941"
+   ],
+   "requete": "Aide aux entreprises du BTP utilisant du Gazole Non Routier (GNR-BTP) - période de novembre 2026",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
    "cle": "contacter etrangers",
    "titre": "Contacter le service étrangers de la préfecture des Alpes-Maritimes",
    "organisme": "Préfecture - Alpes-Maritimes",
@@ -83,7 +99,9 @@
    ],
    "requete": "[Appel à manifestation d'intérêt] - Osez l'IA / Ambassadeurs IA",
    "question_lieu": "Dans quel département habitez-vous ?"
-  },
+  }
+ ],
+ "suivantes": [
   {
    "cle": "observatoire maisons sante pluriprofessionnelles msp",
    "titre": "Observatoire des maisons de santé pluriprofessionnelles (MSP)",
@@ -99,9 +117,7 @@
    ],
    "requete": "Observatoire des maisons de santé pluriprofessionnelles (MSP)",
    "question_lieu": "Dans quel département habitez-vous ?"
-  }
- ],
- "suivantes": [
+  },
   {
    "cle": "candidature saisonnier sban sdis",
    "titre": "Candidature Saisonnier SBAN 2027 au SDIS de l'Hérault",
@@ -181,22 +197,6 @@
    ],
    "requete": "INSCRIPTIONS AUX EXAMENS PAR UNITES CAPITALISABLES (UC) EN PAYS DE LA LOIRE",
    "question_lieu": "Dans quel département habitez-vous ?"
-  },
-  {
-   "cle": "mise jour comptes eirel referents mairies",
-   "titre": "MISE A JOUR DES COMPTES EIREL DES REFERENTS EN MAIRIES POUR 2027",
-   "organisme": "Préfecture - Manche",
-   "portee": "Manche (50)",
-   "etiquette": "Nouveau",
-   "dossiers": 341,
-   "publiee": "2026-12-04",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-155643"
-   ],
-   "requete": "MISE A JOUR DES COMPTES EIREL DES REFERENTS EN MAIRIES POUR 2027",
-   "question_lieu": "Dans quel département habitez-vous ?"
   }
  ],
  "source": "Démarches publiées depuis moins de 30 jours, et démarches de saison (saisons.json) ; descriptif de Démarche Numérique",
@@ -211,7 +211,6 @@
    "pack crise construire resilience industrielle face stress environnementaux",
    "declaration centre controles techniques v2",
    "declaration prix controles techniques v3",
-   "aide entreprises btp utilisant gazole non routier gnr btp periode novembre",
    "pref30 paiement subvention detr dsil fnadt dsid dpv dsec til pite fonds vert"
   ],
   "etiquette": {}
