@@ -21,6 +21,9 @@ TB6  plus de thème sombre (décision D1 du 23 décembre 2026, lot 6) : ni prefe
 TB7  explorer.html servie sans charset dans l'en-tête : la page vit grâce à <meta charset="utf-8"> ; cas faux : sans la balise, elle meurt.
 TB8  barres cliquables de la vue générale (.hbar-row.clickbar) : 24 px de haut au moins, en 1280 et en 390 px (décision du
      24 décembre 2026, sans exception) ; cas faux : la hauteur minimale retirée est vue.
+TB9  étape d'identité dans la liste et la fiche : dans une page de 100 démarches et pour 29928, toute démarche pour personne morale
+     dit « Entreprise, par le SIRET », une personne physique « Personne, si FranceConnect » ; totaux du pied de page calculés, sans
+     « corpus complet » ni « 6 911 ». Cas faux : la règle inversée est vue ; sans identite_champs.json, la page vit.
 """
 import copy, json, re, subprocess, sys, tempfile, threading, functools, http.server
 from pathlib import Path
@@ -307,6 +310,32 @@ def tb6_tb7():
                     bool(h1) and bool(h3) and min(h1) >= 24 and min(h3) >= 24, f"{h1[:3]} {h3[:3]}")
             hf = barres(1280, html.replace("</style>", ".hbar-row.clickbar{min-height:0!important}\n</style>", 1))
             verifie(f"TB8 cas faux : sans la hauteur minimale, la barre retombe à {min(hf or [0]):.0f} px et est vue", bool(hf) and min(hf) < 24, str(hf[:3]))
+            # TB9 étape d'identité
+            cat = {d["demarche"]: d for i in range(4) for d in json.loads((RACINE / f"app_demarches_{i}.json").read_text(encoding="utf-8"))}
+            relu = json.loads((RACINE / "donnees" / "assistant" / "identite_champs.json").read_text(encoding="utf-8"))["for_individual"]
+            fi = lambda n, sans=False: cat[n]["for_individual"] if cat[n].get("for_individual") is not None else None if sans else relu.get(str(n))
+            LIB = {None: "Non renseigné", False: "Entreprise, par le SIRET", True: "Personne, si FranceConnect"}
+            def identite(corps=None, sans=False):
+                pg = b.new_page(viewport={"width": 1280, "height": 900}); err = []; pg.on("pageerror", lambda e: err.append(str(e)[:160]))
+                if corps is not None: pg.route("**/explorer.html", lambda r: r.fulfill(status=200, content_type="text/html; charset=utf-8", body=corps))
+                if sans: pg.route("**/identite_champs.json", lambda r: r.fulfill(status=404, body=""))
+                pg.goto(u.replace("#stats", "#demarches"), wait_until="load", timeout=180000); pg.wait_for_selector("#dem-tbody tr", timeout=120000)
+                pg.click('[data-pagesize="100"]'); pg.wait_for_timeout(300)
+                i = pg.evaluate("[...document.querySelectorAll('#content thead th')].findIndex(t => t.dataset.key === 'identite')")
+                lire = "i => [...document.querySelectorAll('#dem-tbody tr')].map(t => [+t.dataset.demarche, t.cells[i].textContent])"
+                L = pg.evaluate(lire, i); pg.fill("#dem-search", "consultation du domaine"); pg.wait_for_timeout(600); L += pg.evaluate(lire, i)
+                pg.click('#dem-tbody tr[data-demarche="29928"]'); pg.wait_for_selector(".fiche-grid"); fiche = pg.inner_text(".fiche-grid")
+                r = {"lignes": L, "faux": [x for x in L if x[1] != LIB[fi(x[0], sans)]],
+                     "fiche": "Entreprise, par le SIRET" in fiche and "le SIRET est demandé avant" in fiche, "pied": pg.inner_text("footer"), "err": err}
+                pg.close(); return r
+            r = identite(); n = f"{len(cat):,}".replace(",", " "); plat = " ".join(r["pied"].replace("\u202f", " ").replace("\u00a0", " ").split())
+            verifie(f"TB9 liste ({len(r['lignes'])} lignes) et fiche 29928 : étape d'identité de chaque démarche, aucune erreur", len(r["lignes"]) > 100 and not r["faux"] and r["fiche"] and not r["err"],
+                    f"{r['faux'][:3]} fiche {r['fiche']} {r['err'][:1]}")
+            verifie(f"TB9 pied de page : {n} démarches, calculé ; « corpus complet » et « 6 911 » retirés", n in plat and "corpus complet" not in plat and '<div class="v">6 911</div>' not in html, plat[-200:])
+            r = identite(html.replace("fi===false ? 'entreprise'", "fi===true ? 'entreprise'", 1).replace("(fi===true ? 'personne' : null)", "(fi===false ? 'personne' : null)", 1))
+            verifie("TB9 cas faux : la règle inversée est vue", len(r["faux"]) > 50, str(len(r["faux"])))
+            r = identite(sans=True)
+            verifie("TB9 sans identite_champs.json : la page vit et garde l'étape d'identité du catalogue", not r["err"] and not r["faux"] and r["fiche"], f"{r['err'][:1]} {r['faux'][:2]}")
             b.close()
     finally:
         srv.shutdown(); brut.shutdown()
