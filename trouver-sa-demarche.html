@@ -2851,8 +2851,9 @@ function afficherResultats(liste, q, origine, principalDonne, extra = {}) {
   // et un terme de la question, hors termes trop généraux, dans son titre), soit au-dessus du seuil de pertinence avec un
   // titre qui passe la même règle que « Votre démarche » (Moteur.titreSur) ; sinon, pas de carte.
   // … et jamais une fiche « mineur » quand la question ne parle pas d'un enfant (ni « majeur » pour un enfant ; Moteur.ageInadapte).
-  const utile = (f) => f !== principal && f !== comprendre && resDe(f).some((x) => /imulateur|Téléservice|selNG/i.test(x.ty)) && !Moteur.ageInadapte(f, q)
-    && !(f.id === "SP-F16507" && Moteur.deces(q));   // ses démarches en ligne (épave, carte grise) hors de propos à côté d'une réponse sur un décès
+  // « Un proche est décédé », à côté d'une réponse sur un décès : ses démarches en ligne (épave, carte grise) sont hors de propos.
+  const horsPropos = (f) => f.id === "SP-F16507" && Moteur.deces(q);
+  const utile = (f) => f !== principal && f !== comprendre && !horsPropos(f) && resDe(f).some((x) => /imulateur|Téléservice|selNG/i.test(x.ty)) && !Moteur.ageInadapte(f, q);
   const lieesComprendre = comprendre && P ? (comprendre.fl || []).map(rec).filter((f) => f && utile(f)) : [];
   let aussi = null;
   if (lieesComprendre.length) {

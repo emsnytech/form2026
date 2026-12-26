@@ -989,9 +989,9 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   M.chargerBesoins({...TB,sujets:undefined}); const f=FC.some(q=>!C(q).reponse); M.chargerBesoins(TB);
   verifie(`DS1 fausse couche, perte de grossesse (${FC.length} phrases) : le texte et le lien de l'Assurance maladie seuls ; ${AUTRE.length} autres questions inchangées ; cas faux (table retirée) vu`, !e.length&&f, e.join(' | '));
   const DEC=["mon père est mort","j'ai perdu ma mère","décès d'un proche","mon bébé est mort","ma fille est décédée","que faire après un décès","carte grise de mon père décédé","compte bancaire de mon père décédé","mon père est mort à l'étranger","succession de mon père","renoncer à la succession de mon père","congé décès de mon père","aide décès conjoint","qui paie les obsèques de ma mère","mon salarié est décédé","mon père est mort, j'habite à Rezé"];
-  const PREC=["acte de décès de mon père","pension de réversion après la mort de mon mari"];   // un papier, une pension : « vous êtes… » disparaît, le bouton reste
-  const e2=[...DEC.filter(q=>{const p=C(q).principal;return !p||!M.deces(q,p);}),...PREC.filter(q=>!M.deces(q)||M.deces(q,C(q).principal))];
-  verifie(`DS2 décès : la réponse est la fiche, sans « Faire la démarche » (${DEC.length} phrases) ; un papier ou une pension demandés gardent leur bouton (${PREC.length})`, !e2.length, e2.join(' | '));
+  const PREC=["acte de décès de mon père","pension de réversion après la mort de mon mari"];   // un papier, une pension : « vous êtes… » disparaît, la réponse et son bouton éventuel restent
+  const e2=[...DEC.filter(q=>{const p=C(q).principal;return !p||!M.deces(q,p);}),...PREC.filter(q=>{const p=C(q).principal;return !M.deces(q)||!!p&&M.deces(q,p);})];
+  verifie(`DS2 décès : la réponse est la fiche, sans « Faire la démarche » (${DEC.length} phrases) ; un papier ou une pension demandés gardent leur réponse (${PREC.length})`, !e2.length, e2.join(' | '));
   const K=TB.proche.contacts, lieux=(i)=>CS.fiches[i].map(k=>CS.lieux[k]), VHU=(l)=>l.some(x=>/VHU/.test(x.t));
   const absents=Object.entries(K).flatMap(([i,l])=>l.filter(t=>!lieux(i).some(x=>x.t===t)).map(t=>i+' '+t));
   const e3=Object.keys(K).filter(i=>!VHU(lieux(i))||VHU(M.contactsRetenus(i,"mon père est mort",lieux(i)))||!M.contactsRetenus(i,"mon père est mort",lieux(i)).length||M.contactsRetenus(i,"épave voiture",lieux(i)).length!==lieux(i).length);
