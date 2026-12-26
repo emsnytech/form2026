@@ -239,7 +239,7 @@ corps = f"""  <header>
     <div class="figures">
       <div class="fig"><b>{n(DE['demarches'])} démarches</b><span>dans le descriptif ouvert du {d(DE['date'])} : {n(pe['publiee']['demarches'])} publiées, {n(pe['close']['demarches'])} closes, {n(pe['depubliee']['demarches'])} dépubliées</span></div>
       <div class="fig"><b>{mio(DE['dossiers'])} M dossiers</b><span>déposés pour ces démarches, dont {mio(pe['publiee']['dossiers'])} M pour les démarches publiées</span></div>
-      <div class="fig"><b>{round(GA['bas'] / 1e6)} à {round(GA['haut'] / 1e6)} M€</b><span>de gains cumulés, administration et usagers, sur {n(GA['demarches'])} démarches et {mio(GA['dossiers'])} M dossiers (activité au {d(GA['date'])}, paramètres version 8)</span></div>
+      <div class="fig"><b>{round(GA['bas'] / 1e6)} à {round(GA['haut'] / 1e6)} M€</b><span>de gains cumulés, administration et usagers, sur {n(GA['demarches'])} démarches et {mio(GA['dossiers'])} M dossiers (activité au {d(GA['date'])}, paramètres version 9)</span></div>
     </div>
     <div class="figures deux">
       <div class="fig"><b>{CG['deposes_le_jour_meme_pct']} %</b><span>des dossiers sont déposés le jour même où ils sont commencés : la saisie n'est plus le problème</span></div>
@@ -279,7 +279,7 @@ corps = f"""  <header>
         <p>Sa réalisation a été effectuée avec le recours à l'intelligence artificielle, sous la direction de l'auteur, qui en a défini les objectifs, fourni ou orienté les éléments à analyser et à valoriser, et contrôlé les résultats.</p>
       </div>
       <div>
-        <p class="note">Toutes les sources sont publiques, et les calculs, paramètres et résultats par démarche sont publiés pour être vérifiés et contestés. Paramètres des gains : version 8, octobre 2026.</p>
+        <p class="note">Toutes les sources sont publiques, et les calculs, paramètres et résultats par démarche sont publiés pour être vérifiés et contestés. Paramètres des gains : version 9, décembre 2026.</p>
       </div>
     </div>
   </section>"""

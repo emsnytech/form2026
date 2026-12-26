@@ -44,7 +44,7 @@ et les totaux ne lisent que ceux-là) :
 - gain_admin_{bas,central,haut}_calcule (règle GA) : dossiers du catalogue × coût évité par dossier, exact sans niveau ;
 - gain_demat_{bas,haut}_estime (règle du niveau) : seulement là où un niveau estimé existe ;
 - le gain usagers du préremplissage n'est pas calculé.
-Mêmes paramètres (donnees/gains/parametres_v8.csv) et même arrondi que le CSV v8. Une démarche de test n'en reçoit aucun.
+Mêmes paramètres (donnees/gains/parametres_v9.csv) et même arrondi que le CSV v9. Une démarche de test n'en reçoit aucun.
 
 Le public (categorie) est codé par les règles de codification_regles_public.json quand elles s'appliquent, sinon jugé par
 lots (codification_jugement.py). Non codés (restent « en attente ») : evenement, typologie, niveau d'origine

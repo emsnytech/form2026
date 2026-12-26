@@ -1,5 +1,5 @@
 """Compléments de la fiche : dossiers estimés par année (prorata de la durée d'ouverture, calé sur les dépôts réels
-de la plateforme), carte par département, gains (fichier FORM 2026 demarches_gains_v8.csv), démarches candidates au
+de la plateforme), carte par département, gains (fichier FORM 2026 demarches_gains_v9.csv), démarches candidates au
 quotient familial (API Particulier). Usage : python3 05_complements.py <config.json> <sortie.json>"""
 import json, sys, re, csv, collections, datetime as dt
 cfg_path, out_path = sys.argv[1], sys.argv[2]
@@ -63,9 +63,9 @@ for k, D in dep.items():
                 "pub_t": sum(D["pub"].values()), "org_t": len(set().union(*D["org"].values())) if D["org"] else 0,
                 "dos_t": round(sum(D["dos"].values()))}
 
-# ---------- 3. Gains (FORM 2026, v8) ----------
+# ---------- 3. Gains (FORM 2026, v9) ----------
 G = {}
-for l in csv.DictReader(open(cfgc.get("gains", "data/demarches_gains_v8.csv"), encoding="utf-8")):
+for l in csv.DictReader(open(cfgc.get("gains", "data/demarches_gains_v9.csv"), encoding="utf-8")):
     G[int(l["demarche"])] = l
 def f(x):
     try: return float(x)
@@ -81,8 +81,8 @@ for r in fen:
     k = dos_fen / nd   # gain par dossier × dossiers de la fenêtre
     gain["bas"] += k * f(g["gain_total_bas"]); gain["haut"] += k * f(g["gain_total_haut"])
     gain["admin_bas"] += k * f(g["gain_admin_bas"]); gain["admin_haut"] += k * f(g["gain_admin_haut"])
-    gain["usagers_bas"] += k * (f(g["gain_usagers_demat_bas"]) + f(g["gain_usagers_realise_v7_30"]))
-    gain["usagers_haut"] += k * (f(g["gain_usagers_demat_haut"]) + f(g["gain_usagers_realise_v7_60"]))
+    gain["usagers_bas"] += k * (f(g["gain_usagers_demat_bas"]) + f(g["gain_usagers_realise_v9_30"]))
+    gain["usagers_haut"] += k * (f(g["gain_usagers_demat_haut"]) + f(g["gain_usagers_realise_v9_60"]))
     for y in YEARS:
         ky = r["_pr"].get(y, 0) / nd
         gain_y[y]["bas"] += ky * f(g["gain_total_bas"]); gain_y[y]["haut"] += ky * f(g["gain_total_haut"])

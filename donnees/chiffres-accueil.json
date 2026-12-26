@@ -25,11 +25,11 @@
  },
  "gains": {
   "date": "2026-09-28",
-  "source": "donnees/gains/demarches_gains_v8.csv, paramètres version 8",
+  "source": "donnees/gains/demarches_gains_v9.csv, paramètres version 9",
   "demarches": 34185,
   "dossiers": 18220327,
-  "bas": 160526198,
-  "haut": 308824279
+  "bas": 160030396,
+  "haut": 308253355
  },
  "charge": {
   "source": "note/moins-de-charge-pour-l-usager-moins-de-couts-pour-l-etat.pdf, section 5 « Où se loge la charge »",

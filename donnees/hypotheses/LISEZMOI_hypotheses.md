@@ -12,7 +12,7 @@ Le détail, étape par étape, des temps évités côté administration et côt�
 
 **Colonnes** : `cote` (administration/usager), `etape`, `simple_min`, `moderee_min`, `complexe_min`, `statut` (hypothèse de l'auteur, somme, différence, ou référence externe le cas échéant).
 
-Ces temps sont la décomposition qui sous-tend les gains agrégés de `donnees/gains/parametres_v8.csv` (`gain_traitement_evite_par_dossier_construit`, `temps_evite_usager_demat_bas/haut`) et de `donnees/gains/demarches_gains_v8.csv`.
+Ces temps sont la décomposition qui sous-tend les gains agrégés de `donnees/gains/parametres_v9.csv` (`gain_traitement_evite_par_dossier_construit`, `temps_evite_usager_demat_bas/haut`) et de `donnees/gains/demarches_gains_v9.csv`.
 
 ### `cout_horaire_sensibilite.csv`
 
@@ -34,7 +34,7 @@ Chaque notion construite par l'auteur (temps de mise en place, temps évités) e
 
 ## Date et version
 
-Fichiers produits les 04 et 05/10/2026, cohérents avec les paramètres v8 (`donnees/gains/parametres_v8.csv`).
+Fichiers produits les 04 et 05/10/2026, cohérents avec les paramètres v9 (`donnees/gains/parametres_v9.csv`) : la version 9 ne change que le préremplissage, pas ces temps.
 
 ## Limites
 

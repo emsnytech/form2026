@@ -3,7 +3,10 @@ cout_traitement_evite_par_dossier_administration;6,79 à 10,70;€ par dossier;F
 gain_traitement_evite_par_dossier_construit;7,08 / 11,92 / 20,12;€ par dossier (simple / modérée / complexe);Hypothèses de l'auteur (voir temps_par_etape.csv), valorisées à 44,70 €/h
 temps_evite_usager_demat_bas;2 / 4 / 8;minutes par dossier (simple / modérée / complexe);Hypothèses de l'auteur : envoi des pièces seul
 temps_evite_usager_demat_haut;9,5 / 14,5 / 26,5;minutes par dossier (simple / modérée / complexe);Hypothèses de l'auteur : ensemble des étapes (voir temps_par_etape.csv)
-temps_remplissage_par_champ;10 à 180;secondes;Code source public de la plateforme (commit 9b42086)
+temps_remplissage_par_champ;10 à 180;secondes;Code source public de la plateforme (commit 9b42086) : sert à la durée totale du formulaire
+temps_evite_par_information_preremplie;10;secondes, moitié si le champ est facultatif;Durée d'un champ standard dans le code source de la plateforme (depuis la version 9)
+informations_identite_personne_morale;6;informations par dossier;Ramenées à partir du SIRET, moins celles que le formulaire redemande
+informations_identite_particulier;3;informations par dossier;Remplies par FranceConnect, pour les seuls usagers qui s'en servent (30 et 60 %)
 valeur_heure_particulier;7,28;€ par heure;France Stratégie 2018, tableau 14, d'après le rapport Quinet
 valeur_heure_personne_morale;44,70;€ par heure;Insee, Eurostat (coût horaire de la main-d'œuvre, 2025)
 journee_agent;312,90;€ par jour;44,70 € x 7 h (coût horaire moyen, secteur marchand)

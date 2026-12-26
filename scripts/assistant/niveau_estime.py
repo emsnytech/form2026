@@ -9,11 +9,11 @@
     gains_demat(nb_dossiers, for_individual, niveau, D)  # {"bas", "haut"} : exact si le niveau est connu
 
 Règles, seuil de précision et échantillon : donnees/assistant/niveau_estime.json. Paramètres de gains : lus dans
-donnees/gains/parametres_v8.csv (jamais modifié), plus la valeur centrale du gain administration (8,96 €, France Stratégie
-2018, tableau 12) ; mêmes formules et même arrondi que le CSV v8 (reproduit au centime sur ses 34 185 lignes, test K18).
+donnees/gains/parametres_v9.csv (jamais modifié), plus la valeur centrale du gain administration (8,96 €, France Stratégie
+2018, tableau 12) ; mêmes formules et même arrondi que le CSV v9 (reproduit au centime sur ses 34 185 lignes, test K18).
 
-Le gain usagers du préremplissage (colonne « Gain usagers » de l'explorateur) n'est PAS calculé : ses durées viennent d'un
-script absent du dépôt. Aucune de ces valeurs ne s'écrit dans un champ d'origine (niveau_brut_v7, gain_*_v7) : elles
+Le gain usagers du préremplissage (colonne « Gain usagers » de l'explorateur) n'est PAS calculé : scripts/gains_v9.py ne
+couvre que les démarches enrichies. Aucune de ces valeurs ne s'écrit dans un champ d'origine (niveau_brut_v7, gain_*_v7) : elles
 n'entrent ni dans le mix ni dans les totaux.
 
     python3 scripts/assistant/niveau_estime.py [--form <dépôt>]
@@ -26,7 +26,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
 DEFINITION = RACINE / "donnees" / "assistant" / "niveau_estime.json"
-PARAMETRES = RACINE / "donnees" / "gains" / "parametres_v8.csv"
+PARAMETRES = RACINE / "donnees" / "gains" / "parametres_v9.csv"
 NIVEAUX = ("simple", "modere", "complexe")
 CHAMPS_NIVEAU = ["niveau_estime"]
 CHAMPS_GAIN_ADMIN = ["gain_admin_bas_calcule", "gain_admin_central_calcule", "gain_admin_haut_calcule"]
@@ -53,7 +53,7 @@ def charger(definition=str(DEFINITION), parametres=str(PARAMETRES)):
 
 
 def arrondi(x):
-    """Au centime, à l'égal le plus proche sur la valeur flottante (comme numpy.round du CSV v8)."""
+    """Au centime, à l'égal le plus proche sur la valeur flottante (comme numpy.round du CSV v9)."""
     return round(x * 100) / 100
 
 

@@ -320,37 +320,37 @@
  },
  "carte_sans_departement": 3,
  "gains": {
-  "bas": 360580,
-  "haut": 623011,
+  "bas": 358726,
+  "haut": 620863,
   "admin_bas": 329943,
   "admin_haut": 519939,
-  "usagers_bas": 30638,
-  "usagers_haut": 103072
+  "usagers_bas": 28784,
+  "usagers_haut": 100924
  },
  "gains_par_annee": {
   "2021": {
-   "bas": 8684,
-   "haut": 15454
+   "bas": 8531,
+   "haut": 15293
   },
   "2022": {
-   "bas": 15352,
-   "haut": 27049
+   "bas": 15144,
+   "haut": 26829
   },
   "2023": {
-   "bas": 38410,
-   "haut": 66686
+   "bas": 38172,
+   "haut": 66417
   },
   "2024": {
-   "bas": 87550,
-   "haut": 150814
+   "bas": 87062,
+   "haut": 150254
   },
   "2025": {
-   "bas": 104335,
-   "haut": 179576
+   "bas": 103855,
+   "haut": 179010
   },
   "2026": {
-   "bas": 106249,
-   "haut": 183433
+   "bas": 105963,
+   "haut": 183060
   }
  },
  "gains_couverture": {

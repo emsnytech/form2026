@@ -7,7 +7,7 @@ Trois jeux, nommés et datés, jamais mélangés :
   maj.py --etage collecte ; lignes [numéro, état, date, dossiers, …]). La date est celle du nom du fichier. L'open data est
   compté tel quel, démarches de test comprises, comme le catalogue (décision de la PR #139). Les fiches ministères gardent
   leur propre extraction (21 octobre 2026) : ce bloc ne s'y compare plus ;
-- « gains » : démarches, dossiers et fourchette de gains de donnees/gains/demarches_gains_v8.csv ; date d'activité lue dans
+- « gains » : démarches, dossiers et fourchette de gains de donnees/gains/demarches_gains_v9.csv ; date d'activité lue dans
   donnees/gains/LISEZMOI_gains.md (jamais recalculés ici) ;
 - « charge » : deux constats de la note sur les gains (section 5, « Où se loge la charge », données du hackathon de 2024),
   lus dans le PDF publié de la note (pdftotext).
@@ -51,7 +51,7 @@ for l in open(slim, encoding="utf-8"):
     r = json.loads(l); etats[r[1]] += 1; dossiers[r[1]] += r[3] or 0
 if set(etats) - set(ETATS): sys.exit(f"ARRÊT : état inconnu dans {slim.name} : {sorted(set(etats) - set(ETATS))}")
 
-G = list(csv.DictReader(open(ROOT / "donnees/gains/demarches_gains_v8.csv", encoding="utf-8")))
+G = list(csv.DictReader(open(ROOT / "donnees/gains/demarches_gains_v9.csv", encoding="utf-8")))
 s = lambda k: sum(float(x[k] or 0) for x in G)
 liz = (ROOT / "donnees/gains/LISEZMOI_gains.md").read_text(encoding="utf-8")
 j, m_, a = re.search(r"données d'activité au (\d\d)/(\d\d)/(\d{4})", liz).groups()
@@ -72,7 +72,7 @@ out = {"_commentaire": "Produit par scripts/chiffres_accueil.py ; lu par scripts
                       "date_fiches_ministeres": FICHES,
                       "demarches": sum(etats.values()), "dossiers": sum(dossiers.values()),
                       "par_etat": {k: {"demarches": etats[k], "dossiers": dossiers[k]} for k in ETATS}},
-       "gains": {"date": f"{a}-{m_}-{j}", "source": "donnees/gains/demarches_gains_v8.csv, paramètres version 8",
+       "gains": {"date": f"{a}-{m_}-{j}", "source": "donnees/gains/demarches_gains_v9.csv, paramètres version 9",
                  "demarches": len(G), "dossiers": round(s("nb_dossiers")), "bas": round(s("gain_total_bas")), "haut": round(s("gain_total_haut"))},
        "charge": {"source": f"note/{pdf[0].name}, section 5 « Où se loge la charge »", "donnees": f"hackathon de la plateforme, {m3.group(1)}",
                   "deposes_le_jour_meme_pct": int(m1.group(1)), "differes_1_2_pieces_pct": int(m2.group(1)),

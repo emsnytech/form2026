@@ -1403,7 +1403,7 @@
             <th data-key="nb_infos_api_isable" title="Ce qui pourrait être récupéré dans le formulaire, d'après le type ou le libellé des champs ; ne dit pas ce qui l'est déjà. La fiche y ajoute des pistes : son nombre peut être plus élevé">Champs récupérables</th>
             <th data-key="nb_pj_api_isable" title="Pièces demandées que l'administration pourrait obtenir, d'après leur libellé. La fiche y ajoute des pistes : son nombre peut être plus élevé">Pièces récupérables</th>
             <th data-key="niveau_brut_v7" title="Niveau de complexité (v7). Démarches nouvelles : niveau estimé par une règle sûre (contour en pointillé, repère « estimé »), sinon « — » ; le tri ne lit que le niveau d'origine">Niveau</th>
-            <th data-key="gain_usagers_realise_30" title="Gain usagers déjà réalisé par le préremplissage, durées réelles de la plateforme (scénario 30 % FranceConnect) — comparaison au 60 % au survol">Gain usagers</th>
+            <th data-key="gain_usagers_realise_30" title="Gain usagers déjà réalisé par le préremplissage, 10 s par information remplie (scénario 30 % FranceConnect) — comparaison au 60 % au survol">Gain usagers</th>
             <th data-key="cerfa_lien">Modalité</th>
             <th>Accès</th>
             <th data-key="perimetre_ministeriel">Périmètre ministériel</th>
@@ -3288,10 +3288,10 @@
         <h3><span class="dot" style="background:var(--tab-cerfa)"></span>Gains économiques estimés</h3>
         <p style="font-size:.85rem;color:var(--ink);margin-bottom:10px;max-width:74ch">
           Deux calculs de nature différente, à ne pas additionner sans précaution : pour la démarche numérique
-          (déjà en ligne), le gain vient d'un <b>meilleur préremplissage</b>, chiffré avec les durées réelles par
-          type de champ de la plateforme (pas de fourchette bas/haut propre — deux scénarios selon le taux d'adoption
+          (déjà en ligne), le gain vient d'un <b>meilleur préremplissage</b>, chiffré à 10 secondes par
+          information que la plateforme remplit vraiment (pas de fourchette bas/haut propre — deux scénarios selon le taux d'adoption
           de FranceConnect) ; pour les CERFA papier, le gain vient d'une <b>dématérialisation complète</b> (démarche
-          pas encore en ligne), avec sa propre fourchette bas/central/haut. Détail méthode : note_methode_gains_v7.md
+          pas encore en ligne), avec sa propre fourchette bas/central/haut. Détail méthode : <a href="donnees/gains/LISEZMOI_gains.md" target="_blank" rel="noopener">notice des gains</a>
           et note_methode_cerfa.md.
         </p>
         <div class="table-scroll">
@@ -3444,7 +3444,7 @@
             <thead><tr><th></th><th style="text-align:right">Bas</th><th style="text-align:right">Central</th><th style="text-align:right">Haut</th></tr></thead>
             <tbody>
               <tr>
-                <td class="titre">Côté administration <sup class="codif" title="Calculé : ${fmtInt(d.nb_dossiers)} dossiers × coût de traitement évité par dossier (6,79 / 8,96 / 10,70 €, France Stratégie 2018), formule du jeu de gains v8 ; exact, indépendant du niveau">calculé</sup></td>
+                <td class="titre">Côté administration <sup class="codif" title="Calculé : ${fmtInt(d.nb_dossiers)} dossiers × coût de traitement évité par dossier (6,79 / 8,96 / 10,70 €, France Stratégie 2018), formule du jeu de gains v9 ; exact, indépendant du niveau">calculé</sup></td>
                 <td class="num">${fmtInt(d.gain_admin_bas_calcule)} €</td>
                 <td class="num">${fmtInt(d.gain_admin_central_calcule)} €</td>
                 <td class="num">${fmtInt(d.gain_admin_haut_calcule)} €</td>
@@ -3477,7 +3477,7 @@
     const fmtPct = v => v==null ? '—' : (v*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %';
     return `
       <div class="potentiel-panel">
-        <h3><span class="dot" style="background:${CERFA_NIVEAU_STYLE[niv].color}"></span>Gains estimés — durées réelles de la plateforme (v7)</h3>
+        <h3><span class="dot" style="background:${CERFA_NIVEAU_STYLE[niv].color}"></span>Gains estimés (version 9, décembre 2026)</h3>
         <div class="kv"><span class="k">Niveau</span><span class="v">
           <span class="badge" style="background:${CERFA_NIVEAU_STYLE[niv].soft};color:${CERFA_NIVEAU_STYLE[niv].color}">${CERFA_NIVEAU_STYLE[niv].label}</span>
         </span></div>
@@ -3498,7 +3498,7 @@
                 <td class="num">${fmtInt(d.gain_admin_haut_v7)} €</td>
               </tr>
               <tr>
-                <td class="titre">Côté usagers — préremplissage réalisé <span style="color:var(--muted);font-weight:400">(durées DN réelles, pas de fourchette propre)</span></td>
+                <td class="titre">Côté usagers — préremplissage réalisé <span style="color:var(--muted);font-weight:400">(10 s par information remplie, pas de fourchette propre)</span></td>
                 <td class="num" colspan="3" style="text-align:right">${fmtInt(d.gain_usagers_realise_30)} € (30 % FC) &nbsp;·&nbsp; ${fmtInt(d.gain_usagers_realise_60)} € (60 % FC)</td>
               </tr>
               <tr style="font-weight:600">
@@ -3519,7 +3519,7 @@
         <p style="font-size:.76rem;color:var(--ink);margin:10px 0 4px"><b>Pour mémoire, hors total :</b></p>
         <div class="kv"><span class="k">Potentiel non mobilisé (usagers)</span><span class="v num">${fmtInt(d.gain_usagers_potentiel_v7)} €</span></div>
         <div class="kv"><span class="k">Dématérialisation (déjà acquise pour cette démarche, 2 à 30 min/dossier)</span><span class="v num">${fmtInt(d.gain_usagers_demat_bas_v7)} € à ${fmtInt(d.gain_usagers_demat_haut_v7)} €</span></div>
-        <p style="font-size:.76rem;color:var(--muted);margin-top:10px">Durées par type de champ issues du code source public de la plateforme (10 s/champ standard, 60 s SIRET/IBAN, 180 s pièce jointe), étape identité comprise (FranceConnect particuliers, API Entreprise personnes morales). Valorisé à ${d.for_individual?'7,28 €/h (particulier, rapport Quinet)':'44,7 €/h (entreprise/collectivité, coût horaire du travail Insee/Eurostat)'}. Méthode détaillée : note_methode_gains_v7.md.</p>
+        <p style="font-size:.76rem;color:var(--muted);margin-top:10px">Durée totale : temps par type de champ du code source public de la plateforme (10 s/champ standard, 60 s SIRET/IBAN, 180 s pièce jointe). Temps épargné : 10 s par information remplie par la plateforme, moitié moins si le champ est facultatif, étape identité comprise (FranceConnect particuliers, SIRET personnes morales). Valorisé à ${d.for_individual?'7,28 €/h (particulier, rapport Quinet)':'44,7 €/h (entreprise/collectivité, coût horaire du travail Insee/Eurostat)'}. Méthode détaillée : <a href="donnees/gains/LISEZMOI_gains.md" target="_blank" rel="noopener">notice des gains</a>.</p>
       </div>
     `;
   }

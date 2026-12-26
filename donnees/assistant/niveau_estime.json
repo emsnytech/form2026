@@ -22,10 +22,10 @@
   }
  ],
  "gains": {
-  "source": "donnees/gains/parametres_v8.csv (lu tel quel : bornes du gain administration, minutes évitées par niveau, valeur de l'heure) ; formules du CSV v8 (donnees/gains/demarches_gains_v8.csv), reproduites au centime sur ses 34 185 lignes",
+  "source": "donnees/gains/parametres_v9.csv (lu tel quel : bornes du gain administration, minutes évitées par niveau, valeur de l'heure) ; formules du CSV v9 (donnees/gains/demarches_gains_v9.csv), reproduites au centime sur ses 34 185 lignes",
   "admin_central": 8.96,
-  "admin_central_source": "France Stratégie 2018, tableau 12 (Aston Campbell, Royaume-Uni 2008 : 9,05 − 0,092), valeur centrale du CSV v8 ; parametres_v8.csv ne donne que les bornes 6,79 à 10,70",
-  "arrondi": "au centime, à l'égal le plus proche sur la valeur flottante (numpy.round, comme le CSV v8)",
+  "admin_central_source": "France Stratégie 2018, tableau 12 (Aston Campbell, Royaume-Uni 2008 : 9,05 − 0,092), valeur centrale du CSV v9 ; parametres_v9.csv ne donne que les bornes 6,79 à 10,70",
+  "arrondi": "au centime, à l'égal le plus proche sur la valeur flottante (numpy.round, comme le CSV v9)",
   "regle_admin": "GA",
   "regle_admin_note": "gain administration = dossiers × coût de traitement évité par dossier : exact sans niveau, calculé pour toute démarche en attente hors test"
  },
