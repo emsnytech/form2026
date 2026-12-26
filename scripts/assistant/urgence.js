@@ -50,6 +50,21 @@
     return "";
   }
 
+  /** Enfant perdu (consigne « deuil », 26 décembre 2026) : "enfant" ou "bebe" (« j'ai perdu mon enfant » : décès ou enfant
+   *  introuvable, les deux sens), "introuvable" (« mon fils a disparu », « je ne retrouve pas mon enfant »), ou "". */
+  function perdu(q, P) {
+    P = P || (DONNEES && DONNEES.enfant_perdu); if (!P) return "";
+    const t = norm(q), alt = (l) => "(?:" + [...l].sort((a, b) => b.length - a.length).join("|") + ")";
+    if (cite(t, P.hors_sujet)) return "";   // « ma fille a disparu de ma liste », « la carte de mon fils a disparu »
+    const adj = "(?:(?:petit|petite|cher|chere|jeune|premier|premiere) )?", qui = `${alt(P.possessifs)} ${adj}`, tous = alt([...P.enfants, ...P.bebes]);
+    const m = new RegExp(` (?:${alt(P.verbes)} ${alt(P.possessifs_perdu)} ${adj}|perte (?:de |d )${alt(P.possessifs_perdu)} ${adj})(${tous}) `).exec(t);
+    if (m) return P.bebes.includes(m[1]) ? "bebe" : "enfant";
+    if (cite(t, P.directes) || new RegExp(` disparition de ${qui}${tous} `).test(t)
+      || new RegExp(` ${alt(P.cherche)} ${qui}${tous} `).test(t)
+      || new RegExp(`(?<! de| du| d) ${qui}${tous} (?:[a-z0-9]+ ){0,4}${alt(P.absent)} `).test(t)) return "introuvable";
+    return "";
+  }
+
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // Typographie : espace insécable avant « ? » et à l'intérieur des guillemets.
   const typo = (s) => String(s).replace(/ ([?!:;])/g, " $1").replace(/« /g, "« ").replace(/ »/g, " »")
@@ -80,6 +95,18 @@
         + " (service-public.gouv.fr, export du " + DATE_FR(D.date_export) + ").")}</p>`;
   }
 
+  /** HTML du bloc « enfant » (contenu de <section id="urgence">) : une ou deux parties, dans l'ordre de la table. */
+  function htmlPerdu(sens, D) {
+    D = D || DONNEES; const P = D && D.enfant_perdu, ordre = P && P.parties[sens]; if (!ordre) return "";
+    const lien = (f) => `<a href="https://www.service-public.gouv.fr/particuliers/vosdroits/${esc(f.slice(3))}" target="_blank" rel="noopener" data-fiche="${esc(f)}">${esc(typo(P.titres[f]))}</a>`;
+    const num = (b) => `<li><a class="bouton urg-num" href="${esc(b.lien)}"><span class="urg-txt"><span class="urg-lib">${esc(typo(b.libelle))}</span><span class="urg-note">${esc(typo(b.note))}</span></span></a></li>`;
+    const partie = (cle, i) => { const X = P[cle];
+      return `<div class="perdu-partie"><h2${i ? "" : ' id="urg-titre"'}>${esc(typo(X.titre))}</h2>`
+        + (X.numeros ? `<ul class="perdu-num">${X.numeros.map(num).join("")}</ul>` : "") + (X.phrase ? `<p>${esc(typo(X.phrase))}</p>` : "")
+        + `<ul class="perdu-fiches">${X.fiches.map((f) => `<li>${lien(f)}${P.precisions[f] ? ` (${esc(P.precisions[f])})` : ""}</li>`).join("")}</ul></div>`; };
+    return ordre.map(partie).join("") + `<p class="urg-source">${typo("Numéros repris de la fiche officielle « " + P.titres[P.chercher.fiches[0]] + " » (service-public.gouv.fr, vérifiée le " + DATE_FR(P.verifie) + ").")}</p>`;
+  }
+
   /** « Quitter cette page » : vide la question et la réponse, puis remplace la page par un site neutre (location.replace :
    *  aucune entrée dans l'historique, « Précédent » ne ramène pas ici). */
   function quitter(doc) {
@@ -91,6 +118,6 @@
     (racine.__urgenceQuitter || ((u) => racine.location.replace(u)))(url);   // __urgenceQuitter : point d'observation du contrôle
   }
 
-  const Urgence = { norm, situation, html, quitter, typo, donnees: () => DONNEES };
+  const Urgence = { norm, situation, html, perdu, htmlPerdu, quitter, typo, donnees: () => DONNEES };
   if (typeof module !== "undefined" && module.exports) module.exports = Urgence; else racine.Urgence = Urgence;
 })(typeof window !== "undefined" ? window : globalThis);
