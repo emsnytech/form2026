@@ -420,7 +420,7 @@ if "const estTest = d => d.demarche_test === true;" not in X: mal.append("estTes
 if "let rows = demBase().filter(" not in X: mal.append("liste des démarches sans masque des tests")
 if 'id="filter-tests"' not in X or "state.demFilterTests = !state.demFilterTests" not in X: mal.append("pastille « Tests » absente")
 if "if(estTest(d)) return false;" not in X: mal.append("vue générale sans masque des tests")
-if '${fmtInt(DEMARCHES.length)}</div><div class="l">démarches démarche numérique chargées (corpus complet)' not in X: mal.append("total du corpus modifié")
+if '${fmtInt(DEMARCHES.length)}</div><div class="l">démarches au catalogue' not in X: mal.append("total du corpus modifié")
 verifie("K17 démarches de test, explorateur : masquées par défaut (liste, vue générale), pastille « Tests », total du corpus inchangé", not mal, " ; ".join(mal))
 
 # K18 niveau estimé et gains : définition, formules, précision revérifiée

@@ -324,13 +324,18 @@ def tb6_tb7():
                 i = pg.evaluate("[...document.querySelectorAll('#content thead th')].findIndex(t => t.dataset.key === 'identite')")
                 lire = "i => [...document.querySelectorAll('#dem-tbody tr')].map(t => [+t.dataset.demarche, t.cells[i].textContent])"
                 L = pg.evaluate(lire, i); pg.fill("#dem-search", "consultation du domaine"); pg.wait_for_timeout(600); L += pg.evaluate(lire, i)
-                pg.click('#dem-tbody tr[data-demarche="29928"]'); pg.wait_for_selector(".fiche-grid"); fiche = pg.inner_text(".fiche-grid")
+                pg.click('#dem-tbody tr[data-demarche="29928"]'); pg.wait_for_selector(".fiche-grid")
+                try: pg.wait_for_function("() => document.querySelector('.fiche-grid').innerText.includes('pistes comprises')", timeout=30000)
+                except Exception: pass
+                fiche = pg.inner_text(".fiche-grid")
                 r = {"lignes": L, "faux": [x for x in L if x[1] != LIB[fi(x[0], sans)]],
-                     "fiche": "Entreprise, par le SIRET" in fiche and "le SIRET est demandé avant" in fiche, "pied": pg.inner_text("footer"), "err": err}
+                     "fiche": "Entreprise, par le SIRET" in fiche and "le SIRET est demandé avant" in fiche,
+                     "noms": "Champs récupérables, pistes comprises" in fiche and "Dont comptés dans la liste des démarches : 0 champ et 0 pièce" in fiche.replace("\u00a0", " "), "pied": pg.inner_text("footer"), "err": err}
                 pg.close(); return r
             r = identite(); n = f"{len(cat):,}".replace(",", " "); plat = " ".join(r["pied"].replace("\u202f", " ").replace("\u00a0", " ").split())
             verifie(f"TB9 liste ({len(r['lignes'])} lignes) et fiche 29928 : étape d'identité de chaque démarche, aucune erreur", len(r["lignes"]) > 100 and not r["faux"] and r["fiche"] and not r["err"],
                     f"{r['faux'][:3]} fiche {r['fiche']} {r['err'][:1]}")
+            verifie("TB9 fiche 29928 : « pistes comprises », et rappel du compte de la liste (deux nombres, deux noms)", r["noms"])
             verifie(f"TB9 pied de page : {n} démarches, calculé ; « corpus complet » et « 6 911 » retirés", n in plat and "corpus complet" not in plat and '<div class="v">6 911</div>' not in html, plat[-200:])
             r = identite(html.replace("fi===false ? 'entreprise'", "fi===true ? 'entreprise'", 1).replace("(fi===true ? 'personne' : null)", "(fi===false ? 'personne' : null)", 1))
             verifie("TB9 cas faux : la règle inversée est vue", len(r["faux"]) > 50, str(len(r["faux"])))

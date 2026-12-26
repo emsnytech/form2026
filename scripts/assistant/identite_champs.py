@@ -7,7 +7,9 @@
 Écrit donnees/assistant/identite_champs.json, lu par explorer.html avec le catalogue, sans rien changer dans
 app_demarches_*.json (nb_infos_api_isable et loc_siege_redondante gardent leur sens) :
 - relies : champs reliés à une source, par type (TYPES_RELIES de codification_regles.py) ;
-- siege : démarches qui redemandent l'adresse du siège alors que le SIRET est donné, à l'étape d'identité ou dans un champ ;
+- siege : pistes, démarches qui demandent l'adresse du siège à part alors que le SIRET est donné, à l'étape d'identité ou dans un
+  champ. Le SIRET donne l'adresse de l'établissement : celle du siège seulement si l'établissement est le siège
+  (etablissement_payload.rb de la plateforme) ;
 - for_individual : valeur relue dans l'export pour les démarches du catalogue où elle manque ;
 - non_lues : formulaire introuvable (ni dans champs_shards/, ni dans l'export) : rien n'est affirmé.
 Formulaires : champs_shards/ pour les démarches enrichies (ceux que la fiche affiche), l'export pour les nouvelles.

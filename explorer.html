@@ -394,7 +394,7 @@
   // source, reconnus par leur type ; le potentiel (nb_infos_api_isable) reste à part et ne change pas.
   const RELIE_LIB = {Siret:'SIRET', RNA:'RNA', RNF:'RNF', AnnuaireEducation:"Annuaire de l'éducation", Address:'Adresse', Commune:'Commune', Referentiel:'Référentiel',
     QuotientFamilial:'Quotient familial', EtudiantBoursier:'Étudiant boursier', AAH:'AAH', AEEH:'AEEH', ARS:'Allocation de rentrée scolaire'};
-  const RELIE_DONNE = {Siret:"raison sociale, adresse, forme juridique, activité, date de création, effectif", RNA:"titre, objet, dates et adresse de l'association", RNF:"nom, contacts, dates et adresse de la fondation",
+  const RELIE_DONNE = {Siret:"raison sociale, adresse de l'établissement, forme juridique, activité, date de création, effectif", RNA:"titre, objet, dates et adresse de l'association", RNF:"nom, contacts, dates et adresse de la fondation",
     AnnuaireEducation:"nom, UAI, adresse, commune, académie, contacts de l'établissement", Address:"code postal, commune, département et région (adresse en France)", Commune:"code postal, département et région",
     Referentiel:"selon le réglage de l'administration", QuotientFamilial:"le quotient familial, avec FranceConnect", EtudiantBoursier:"le statut de boursier, avec FranceConnect",
     AAH:"l'allocation, avec FranceConnect", AEEH:"l'allocation, avec FranceConnect", ARS:"l'allocation, avec FranceConnect"};
@@ -407,7 +407,7 @@
     d.siege_redemande = d.relies ? SIEGE.has(d.demarche) : null;
   });
   const IDENTITE_LIB = {entreprise:"Entreprise, par le SIRET", personne:"Personne, si FranceConnect"};
-  const IDENTITE_TITRE = {entreprise:"Avant le formulaire, le SIRET est obligatoire : il donne la raison sociale, l'adresse, la forme juridique, l'activité et la date de création.",
+  const IDENTITE_TITRE = {entreprise:"Avant le formulaire, le SIRET est obligatoire : il donne la raison sociale, l'adresse de l'établissement, la forme juridique, l'activité et la date de création.",
     personne:"Avant le formulaire, l'usager donne son nom, son prénom et sa civilité. FranceConnect les remplit si l'usager s'en sert ; ProConnect, le nom et le prénom seulement."};
   const identiteLib = d => IDENTITE_LIB[d.identite] || 'Non renseigné';
   const reliesTexte = d => Object.keys(d.relies||{}).map(t=>RELIE_LIB[t] + (d.relies[t]>1 ? ' × '+d.relies[t] : '')).join(', ');
@@ -965,7 +965,7 @@
         <p class="lede">FORM 2026 est une adaptation de <b>FORM</b>, l'application FileMaker développée en 2015 dans le cadre du programme <i>Dites-le-nous une fois</i> (SGMAP). Même logique — démarches, données, pièces justificatives, potentiel d'API — appliquée aux démarches en ligne d'aujourd'hui.</p>
 
         <div class="cover-stats">
-          <div class="stat-tile"><div class="v">${fmtInt(DEMARCHES.length)}</div><div class="l">démarches démarche numérique chargées (corpus complet)</div></div>
+          <div class="stat-tile"><div class="v">${fmtInt(DEMARCHES.length)}</div><div class="l">démarches au catalogue</div></div>
           <div class="stat-tile"><div class="v">${fmtInt(CERFA.length)}</div><div class="l">formulaires CERFA papier dépouillés champ par champ, dont ${fmtInt(CERFA.filter(c=>c.total_central!=null && !(c.classement&&c.classement.statut==='retire')).length)} au classement</div></div>
           <div class="stat-tile"><div class="v">${nOui}</div><div class="l">données/PJ confirmées API-isables</div></div>
         </div>
@@ -993,10 +993,10 @@
         <div class="cover-section">
           <h3><span class="dot" style="background:var(--status-oui)"></span>Estimation du potentiel API</h3>
           <p>Une information ou une pièce justificative est comptée « API-isable » quand son type de champ est nativement adossé à un référentiel (<span class="mono">Siret</span>, <span class="mono">RNA</span>, <span class="mono">Commune</span>…), ou quand son libellé correspond à une donnée déjà confirmée disponible dans le bouquet api.gouv.fr. Elle dit ce qui <b>pourrait</b> être récupéré, pas ce qui l'est.</p>
-          <p><b>Ce qui est déjà récupéré</b> se lit à deux endroits. Avant le formulaire, à l'<b>étape d'identité</b> : ${fmtInt(demSansTests.filter(d=>d.identite==='entreprise').length)} démarches demandent un SIRET, qui donne la raison sociale, l'adresse, la forme juridique, l'activité et la date de création ; ${fmtInt(demSansTests.filter(d=>d.identite==='personne').length)} demandent l'identité d'une personne, remplie par FranceConnect si l'usager s'en sert. Dans le formulaire, par les <b>champs reliés à une source</b> (SIRET, RNA, RNF, annuaire de l'éducation, adresse, commune, référentiel…), reconnus par leur type : ${fmtInt(demSansTests.filter(d=>d.nb_relies>0).length)} démarches en ont au moins un. Les listes de pays, départements, régions et EPCI ne récupèrent rien.</p>
+          <p><b>Ce qui est déjà récupéré</b> se lit à deux endroits. Avant le formulaire, à l'<b>étape d'identité</b> : ${fmtInt(demSansTests.filter(d=>d.identite==='entreprise').length)} démarches demandent un SIRET, qui donne la raison sociale, l'adresse de l'établissement, la forme juridique, l'activité et la date de création ; ${fmtInt(demSansTests.filter(d=>d.identite==='personne').length)} demandent l'identité d'une personne, remplie par FranceConnect si l'usager s'en sert. Dans le formulaire, par les <b>champs reliés à une source</b> (SIRET, RNA, RNF, annuaire de l'éducation, adresse, commune, référentiel…), reconnus par leur type : ${fmtInt(demSansTests.filter(d=>d.nb_relies>0).length)} démarches en ont au moins un. Les listes de pays, départements, régions et EPCI ne récupèrent rien.</p>
           <p>D'un SIRET, la plateforme récupère les <b>données</b> du Kbis, pas le document. Les statuts ne sont jamais récupérés. Les attestations sociale et fiscale et les bilans dépendent d'une autorisation propre à chaque démarche, absente des données ouvertes.</p>
           <p><b>C'est une estimation par mots-clés, pas une vérification exhaustive</b> — à recouper au cas par cas dans la fiche de chaque démarche.</p>
-          <p>Un cas particulier de redondance : quand l'usager a donné un SIRET, à l'étape d'identité ou dans un champ, l'adresse du siège est déjà récupérée (API Entreprise). <b>${fmtInt(demSansTests.filter(d=>d.siege_redemande).length)} démarches sur ${fmtInt(demSansTests.filter(d=>d.identite==='entreprise'||d.a_siret).length)}</b> semblent pourtant la redemander dans un champ séparé, d'après son libellé — filtre « ⚠️ Localisation redondante » dans la liste des démarches. Jusqu'en décembre 2026, seules les démarches avec un champ <span class="mono">Siret</span> étaient regardées : ${fmtInt(demSansTests.filter(d=>d.loc_siege_redondante).length)} sur ${fmtInt(demSansTests.filter(d=>d.a_siret).length)}.</p>
+          <p>Un cas particulier de redondance : quand l'usager a donné un SIRET, à l'étape d'identité ou dans un champ, l'adresse de cet établissement est déjà récupérée (API Entreprise). C'est celle du siège <b>seulement si l'établissement est le siège</b> ; sinon, seul le SIRET du siège est récupéré, pas son adresse. <b>${fmtInt(demSansTests.filter(d=>d.siege_redemande).length)} démarches sur ${fmtInt(demSansTests.filter(d=>d.identite==='entreprise'||d.a_siret).length)}</b> demandent l'adresse du siège dans un champ séparé, d'après son libellé : des pistes, à vérifier au cas par cas — filtre « ⚠️ Localisation redondante » dans la liste des démarches. Jusqu'en décembre 2026, seules les démarches avec un champ <span class="mono">Siret</span> étaient regardées : ${fmtInt(demSansTests.filter(d=>d.loc_siege_redondante).length)} sur ${fmtInt(demSansTests.filter(d=>d.a_siret).length)}.</p>
         </div>
 
         <div class="cover-section">
@@ -1372,7 +1372,7 @@
           <option value="all">Département : tous</option>
           ${distinctSorted('departement','Non renseigné').map(v=>`<option value="${escapeHtml(v)}" ${state.demFilterDept===v?'selected':''}>${escapeHtml(v)}</option>`).join('')}
         </select>
-        <button class="chip ${state.demFilterLocRedondante?'active':''}" id="filter-loc-redondante" title="SIRET donné (étape d'identité ou champ du formulaire) ET adresse, commune ou département du siège demandé séparément, d'après le libellé du champ">⚠️ Localisation redondante (${demBase().filter(d=>d.siege_redemande).length})</button>
+        <button class="chip ${state.demFilterLocRedondante?'active':''}" id="filter-loc-redondante" title="Pistes : SIRET donné (étape d'identité ou champ du formulaire) et adresse, commune ou département du siège demandé à part, d'après le libellé. Redondant seulement si l'établissement est le siège : le SIRET donne l'adresse de l'établissement.">⚠️ Localisation redondante (${demBase().filter(d=>d.siege_redemande).length})</button>
         <button class="chip ${state.demFilterEssentielle?'active':''}" id="filter-essentielle" title="Démarche suivie par l'Observatoire DINUM des démarches essentielles"><span class="dot" style="background:var(--tab-essentielles)"></span>Démarche essentielle (${demBase().filter(d=>d.essentielle).length})</button>
         <button class="chip ${state.demFilterTests?'active':''}" id="filter-tests" title="Démarches de test (« TEST - … », « [Qualif …] », démo, préprod…), masquées par défaut ; ce filtre les affiche seules. Définition : donnees/assistant/demarches_test.json">🧪 Tests (${nTests()})</button>
         ${(state.demFilterMinistere.length||state.demFilterRegion!=='all'||state.demFilterDept!=='all'||state.demFilterLocRedondante||state.demFilterEssentielle||state.demFilterTests) ? `<button class="chip" id="filter-reset">Réinitialiser les filtres géo/ministère</button>` : ''}
@@ -1400,8 +1400,8 @@
             <th data-key="nb_pj">PJ</th>
             <th data-key="identite" title="Étape obligatoire avant le formulaire, qui ne figure pas parmi les champs">Identité récupérée</th>
             <th data-key="nb_relies" title="Champs du formulaire reliés à une source, reconnus par leur type : ils récupèrent des données. Le détail s'affiche au survol et dans la fiche">Champs reliés</th>
-            <th data-key="nb_infos_api_isable" title="Ce qui pourrait être récupéré dans le formulaire, d'après le type ou le libellé des champs ; ne dit pas ce qui l'est déjà">Champs récupérables</th>
-            <th data-key="nb_pj_api_isable" title="Pièces demandées que l'administration pourrait obtenir, d'après leur libellé">Pièces récupérables</th>
+            <th data-key="nb_infos_api_isable" title="Ce qui pourrait être récupéré dans le formulaire, d'après le type ou le libellé des champs ; ne dit pas ce qui l'est déjà. La fiche y ajoute des pistes : son nombre peut être plus élevé">Champs récupérables</th>
+            <th data-key="nb_pj_api_isable" title="Pièces demandées que l'administration pourrait obtenir, d'après leur libellé. La fiche y ajoute des pistes : son nombre peut être plus élevé">Pièces récupérables</th>
             <th data-key="niveau_brut_v7" title="Niveau de complexité (v7). Démarches nouvelles : niveau estimé par une règle sûre (contour en pointillé, repère « estimé »), sinon « — » ; le tri ne lit que le niveau d'origine">Niveau</th>
             <th data-key="gain_usagers_realise_30" title="Gain usagers déjà réalisé par le préremplissage, durées réelles de la plateforme (scénario 30 % FranceConnect) — comparaison au 60 % au survol">Gain usagers</th>
             <th data-key="cerfa_lien">Modalité</th>
@@ -3395,7 +3395,7 @@
           <div class="kv"><span class="k">Champs reliés à une source</span><span class="v">${d.nb_relies===null ? 'Formulaire non lu' : (d.nb_relies===0 ? 'Aucun' : Object.keys(d.relies).map(t=>`${escapeHtml(RELIE_LIB[t])}${d.relies[t]>1?' × '+d.relies[t]:''} <span style="font-size:.8rem;color:var(--muted)">: ${escapeHtml(RELIE_DONNE[t])}</span>`).join('<br>'))}</span></div>
           <div class="kv"><span class="k">Champ Siret dans le formulaire</span><span class="v">${d.a_siret? 'Oui':(d.identite==='entreprise' ? "Non : le SIRET est demandé avant, à l'étape d'identité" : 'Non')}${codif(d,'a_siret')}</span></div>
           <div class="kv"><span class="k">Champ RNA dans le formulaire</span><span class="v">${d.a_rna? 'Oui':'Non'}${codif(d,'a_rna')}${d.a_rna && (d.identite==='entreprise'||d.a_siret) ? '<br><span style="font-size:.8rem;color:var(--muted)">Piste : pour une association, le SIRET donne souvent déjà le numéro RNA.</span>' : ''}</span></div>
-          <div class="kv"><span class="k">Localisation redondante</span><span class="v">${d.siege_redemande===null ? 'Formulaire non lu' : (d.siege_redemande ? "⚠️ Piste — adresse du siège demandée alors que le SIRET la donne (d'après le libellé du champ)" : 'Non')}</span></div>
+          <div class="kv"><span class="k">Localisation redondante</span><span class="v">${d.siege_redemande===null ? 'Formulaire non lu' : (d.siege_redemande ? "⚠️ Piste — adresse du siège demandée à part, d'après le libellé du champ. Le SIRET donne l'adresse de l'établissement : c'est la même seulement si l'établissement est le siège." : 'Non')}</span></div>
           <div class="kv"><span class="k">Fiche(s) service-public.fr</span><span class="v mono">${escapeHtml(d.fiches_dila||'—')}${codif(d,'fiches_dila')}</span></div>
           <div class="kv"><span class="k">N° CERFA détecté(s)</span><span class="v mono">${escapeHtml(d.cerfa_numeros||'—')}${codif(d,'cerfa_numeros')}</span></div>
           <div class="kv"><span class="k">Accès à la démarche</span><span class="v">${d.url? `<a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" class="ext-link">Ouvrir ↗</a>` : '—'}</span></div>
@@ -3404,14 +3404,14 @@
         <div class="potentiel-panel">
           <h3>Potentiel API</h3>
           <div class="pbar-row">
-            <div class="pbar-label"><span>Champs récupérables</span><span class="v">${nApiInfo} / ${nInfo}</span></div>
+            <div class="pbar-label"><span>Champs récupérables${hasDetail?', pistes comprises':''}</span><span class="v">${nApiInfo} / ${nInfo}</span></div>
             <div class="pbar-track"><div class="pbar-fill" style="width:${pctInfo}%"></div></div>
           </div>
           <div class="pbar-row">
-            <div class="pbar-label"><span>Pièces récupérables</span><span class="v">${nApiPj} / ${nPj}</span></div>
+            <div class="pbar-label"><span>Pièces récupérables${hasDetail?', pistes comprises':''}</span><span class="v">${nApiPj} / ${nPj}</span></div>
             <div class="pbar-track"><div class="pbar-fill" style="width:${pctPj}%"></div></div>
           </div>
-          <p style="font-size:.78rem;color:var(--muted);margin-top:8px">${hasDetail ? 'Ce qui pourrait être récupéré, pas ce qui l\'est déjà. Estimation par mots-clés (type de champ natif ou libellé), voir les onglets Données / PJ pour le détail.' : `⏳ Comptage résumé (exact, calculé pour les ${fmtInt(DEMARCHES.length)} démarches) — le détail champ par champ se charge en arrière-plan, revenez sur cette fiche dans un instant pour le voir apparaître.`}</p>
+          <p style="font-size:.78rem;color:var(--muted);margin-top:8px">${hasDetail ? `Ce qui pourrait être récupéré, pas ce qui l'est déjà. Dont comptés dans la liste des démarches : ${fmtInt(d.nb_infos_api_isable||0)} champ${(d.nb_infos_api_isable||0)>1?'s':''} et ${fmtInt(d.nb_pj_api_isable||0)} pièce${(d.nb_pj_api_isable||0)>1?'s':''}, repérés au premier relevé. Les pistes sont les libellés rapprochés depuis du référentiel ; détail dans les onglets Données et PJ.` : `⏳ Comptage résumé (exact, calculé pour les ${fmtInt(DEMARCHES.length)} démarches) — le détail champ par champ se charge en arrière-plan, revenez sur cette fiche dans un instant pour le voir apparaître.`}</p>
         </div>
       </div>
       ${(d.dila_descriptions && d.dila_descriptions.length) ? `

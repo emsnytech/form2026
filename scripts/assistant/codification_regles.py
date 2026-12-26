@@ -164,7 +164,7 @@ def champs_relies(types):
 
 
 def siege_redemande(champs, for_individual):
-    """Adresse du siège demandée alors que le SIRET la donne déjà : étape d'identité d'une personne morale, ou champ Siret.
+    """Piste : adresse du siège demandée à part alors que le SIRET est donné (il donne l'adresse de l'établissement) : étape d'identité d'une personne morale, ou champ Siret.
     Même règle de libellé que loc_siege_redondante, qui ne voyait que le champ Siret. `champs` : [(type, libellé), …]."""
     if for_individual is not False and not any(t == "Siret" for t, _ in champs): return False
     return any(t in ("Address", "Commune", "Departement", "Region") and _SIEGE(lib) and not _SI_DIFF(lib) for t, lib in champs)
