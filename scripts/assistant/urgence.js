@@ -73,6 +73,8 @@
       + `<div class="urg-discretion"><button type="button" class="bouton secondaire" id="urg-quitter">Quitter cette page</button><span class="urg-traces-haut">${traces}</span></div></div>`
       + `<div class="urg-parties"><div><h3>En danger maintenant</h3><ul>${E.danger.map(bouton).join("")}</ul></div>`
       + `<div><h3>Pour en parler</h3><ul>${E.parler.map(bouton).join("")}</ul></div></div>`
+      // Lieux d'aide : rien n'est demandé à l'Annuaire ni à l'API Géo avant le clic (lieuxAide, ou_aller.js).
+      + `<div class="urg-lieux-b"><button type="button" class="bouton secondaire" id="urg-lieux-ouvrir" aria-expanded="false" aria-controls="urg-lieux">Voir les lieux d'aide près de chez vous</button><div class="urg-lieux" id="urg-lieux" hidden></div></div>`
       + `<p class="urg-traces-bas">${traces}</p>`
       + `<p class="urg-source">${typo("Numéros et horaires repris des fiches officielles " + fiches.map(lien).join(", ")
         + " (service-public.gouv.fr, export du " + DATE_FR(D.date_export) + ").")}</p>`;
@@ -83,7 +85,7 @@
   function quitter(doc) {
     doc = doc || document;
     for (const id of ["q", "fq"]) { const e = doc.getElementById(id); if (e) e.value = ""; }
-    const v = doc.getElementById("vue-reponse"); if (v) v.innerHTML = "";
+    for (const id of ["vue-reponse", "urgence-accueil"]) { const v = doc.getElementById(id); if (v) v.innerHTML = ""; }
     doc.title = "";
     const url = (DONNEES && DONNEES.quitter) || "https://meteofrance.com/";
     (racine.__urgenceQuitter || ((u) => racine.location.replace(u)))(url);   // __urgenceQuitter : point d'observation du contrôle
