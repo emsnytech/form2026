@@ -8,6 +8,8 @@
 - VD2 cas faux : la même page servie avec les contacts de SP-F12544 vidés (contacts_sp.json) perd les numéros, et VD1 le voit.
 - VD3 brocante (déclaration supprimée le 26 novembre 2026) : la page affiche l'information en tête, l'accord de la mairie sauf
   sur un terrain privé, et aucun bouton « Faire la démarche » ; VD4 cas faux : sans la table des sujets, VD3 le voit.
+- VD5 décès d'un proche : ni « Faire la démarche », ni « vous êtes… », ni « Démolisseurs de VHU » ; VD6 fausse couche : le texte
+  et le lien de l'Assurance maladie, aucune carte ; VD7 cas faux : pour « mon chien est mort », bouton et choix sont vus.
 Contrôle permanent : il ne change pas avec le moteur ; s'il échoue, la réponse d'urgence ne s'affiche plus comme avant.
 """
 import functools, http.server, json, re, sys, threading
@@ -99,11 +101,33 @@ def main():
         attendus = dict(zip(lus, ((True, True, False, 0), (True, True, False, 0), (True, False, False, 0))))
         verifie("VD3 brocante, cerfa 13939 : « ne se déclare plus en mairie » en tête, accord de la mairie sauf terrain privé, pas de « Faire la démarche »", lus == attendus, str(lus))
         verifie("VD4 cas faux : sans la table des sujets, l'information n'est plus en tête et VD3 le voit", not brocante("cerfa 13939", True)[0])
+
+        def page_deuil(q):
+            pg = nav.new_page(viewport={"width": 390, "height": 844}); err = []
+            pg.on("pageerror", lambda e: err.append(str(e)[:120]))
+            pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.fulfill(status=200, content_type="application/json", body="[]"))
+            pg.goto(base + "trouver-sa-demarche.html", timeout=120000)
+            pg.wait_for_function("() => !document.getElementById('chercher').disabled", timeout=120000)
+            pg.evaluate("(q) => { document.getElementById('q').value = q; document.getElementById('chercher').click(); }", q)
+            pg.wait_for_function("() => !document.getElementById('vue-reponse').hidden", timeout=60000)
+            pg.wait_for_timeout(1500)
+            t = pg.evaluate("() => document.getElementById('vue-reponse').innerText"); pg.close()
+            return {"bouton": "Faire la démarche" in t, "choix": "vous êtes" in t, "vhu": "VHU" in t, "fiche": "Un proche est décédé" in t,
+                    "ameli": "page du 29 juillet 2026" in t, "carte": bool(re.search("votre démarche|démarches possibles|où aller|contacts utiles|autres pistes", t, re.I)), "erreurs": len(err)}
+
+        lus = {q: page_deuil(q) for q in ("mon père est mort", "j'ai perdu ma mère")}
+        verifie("VD5 décès d'un proche : la fiche, sans « Faire la démarche », « vous êtes… » ni « Démolisseurs de VHU »",
+                all(x["fiche"] and not (x["bouton"] or x["choix"] or x["vhu"] or x["erreurs"]) for x in lus.values()), str(lus))
+        lus = {q: page_deuil(q) for q in ("fausse couche", "perte de grossesse")}
+        verifie("VD6 fausse couche : le texte et le lien de l'Assurance maladie, aucune carte",
+                all(x["ameli"] and not (x["bouton"] or x["choix"] or x["carte"] or x["erreurs"]) for x in lus.values()), str(lus))
+        x = page_deuil("mon chien est mort")
+        verifie("VD7 cas faux : « mon chien est mort » garde le bouton et le choix du public, et le contrôle les voit", x["bouton"] and x["choix"], str(x))
         nav.close()
     srv.shutdown()
 
 
 if __name__ == "__main__":
     main()
-    print("« Votre démarche » (violences conjugales, brocante) : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
+    print("« Votre démarche » (violences conjugales, brocante, décès) : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
     sys.exit(1 if echecs else 0)

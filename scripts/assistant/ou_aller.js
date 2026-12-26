@@ -267,7 +267,7 @@
             x.tel ? `<a href="tel:${esc(x.tel.replace(/[^\d+]/g, ""))}">${esc(x.tel)}</a>` : "", x.courriel ? `<a href="mailto:${esc(x.courriel)}">${esc(x.courriel)}</a>` : ""].filter(Boolean).join(" · ") };
       }
       if (r.k !== "sp") return vide;
-      const S = await chargerContactsSp(), l = (S.fiches[r.id] || []).map((i) => S.lieux[i]);
+      const S = await chargerContactsSp(), l = Moteur.contactsRetenus(r.id, $("q").value, (S.fiches[r.id] || []).map((i) => S.lieux[i]));
       // Un guichet local (type de l'Annuaire, lien vers l'Annuaire, ou même intitulé qu'un lieu à type) relève de (b), pas de (a).
       const guichets = new Set(l.filter((e) => e.pivot).map((e) => norm(e.t)));
       const lignes = l.filter((e) => !e.pivot && !guichets.has(norm(e.t)) && !/^https?:\/\/lannuaire\.service-public\.gouv\.fr\//.test(e.url || "")).map((e) => {
@@ -293,13 +293,13 @@
     if (!tete || window.BESOINS_SANS_LIEU || (regle(tete) && regle(tete).identite)) return;
     TETE = tete;
     const titre = `<h2 id="h-contacts">Contacts utiles</h2>`, ANNUAIRE_DILA = "Annuaire de l'administration (DILA)";
-    // window.GUICHET_COMMUNE (donné par la page : brocante dans la rue, accord de la mairie) : la commune nommée dans la question
+    // window.GUICHET_COMMUNE (donné par la page : brocante dans la rue, accord de la mairie ; décès) : la commune nommée dans la question
     // suffit à donner sa mairie ; sans commune, le lien vers l'Annuaire, jamais la préfecture.
     const mairie = !!window.GUICHET_COMMUNE, c = COMMUNE && (!COMMUNE.devine || mairie) ? COMMUNE : null;
     const dep = $("dep").value || (Moteur.departementConnu ? Moteur.departementConnu($("q").value, "") : "") || (c ? c.dep : "");
     const g = regle(tete), A = await contactsPublies(tete); if (n !== CONTACTS_N) return;
     let types = null, lieu = null;
-    if (c) { types = g && g.types ? g.types : A.pivots.length ? A.pivots : ["prefecture"]; lieu = c; }
+    if (c) { types = g && g.types ? g.types : A.pivots.length ? A.pivots : mairie ? null : ["prefecture"]; lieu = c; }
     else if (dep && !mairie && Moteur.communePrincipale) { types = ["prefecture"]; if (g && g.collectivite === "departement") types = g.types; const L = lieuNomme($("q").value); lieu = L && L.codes.length === 1 && L.deps[0] === dep ? { nom: L.nom, code: L.codes[0], dep } : Moteur.communePrincipale(dep); }   // commune nommée et sans homonyme, sinon ville principale
     const rdv = await ligneRdv(g, dep); if (n !== CONTACTS_N) return;
     const sources = A.src ? [A.src] : [];
@@ -324,7 +324,7 @@
       const p = P && (P.prefectures || []).find((x) => x.dep === dep);
       if (p) return afficher([ligneContact(p)], `${ANNUAIRE_DILA}, extrait du ${esc(dateFrCourte(P.date_extraction))}`);
     }
-    if (SANS_API && lieu) {
+    if (SANS_API && lieu && types) {
       const quoi = !c && types.includes("prefecture") ? "Préfecture" : g ? g.libelle : (c && A.guichet) || "Préfecture";
       return afficher([`<li><a href="${esc(lienAnnuaireUrl(lieu, quoi))}" target="_blank" rel="noopener">${esc(quoi)}</a><span class="adr">${esc(c ? c.nom + " (" + c.dep + ")" : (DEPNAME[dep] || dep) + " (" + dep + ")")} · adresse sur l'Annuaire de l'administration</span></li>`]);
     }
@@ -865,7 +865,7 @@
     const b0 = document.querySelector("#carte-demarche .contact-dem button.voir-carte");
     if (OUVRIR_CARTE && b0) { OUVRIR_CARTE = false; b0.click(); } else if (OUVRIR_CARTE) majCarte();
   }
-  function majOu() { const el = $("carte-ou"); el.hidden = !["ou-service", "ccas-ou", "fs-aide"].some((id) => $(id) && $(id).innerHTML.trim()); }
+  function majOu() { const el = $("carte-ou"); el.hidden = !!window.REPONSE_SEULE || !["ou-service", "ccas-ou", "fs-aide"].some((id) => $(id) && $(id).innerHTML.trim()); }
 
   // ---------- Pastille de lieu, sous la question. Un lieu reconnu dans la phrase est proposé, jamais imposé comme filtre ;
   // s'il désigne une seule commune, il sert à « Où aller ». Un code postal saisi prime.
@@ -878,7 +878,7 @@
   }
   function pastille() {
     const el = $("rep-pastille"); el.className = "pastilles"; el.innerHTML = "";
-    if (!reponseAffichee() || !Moteur.lieux) return;
+    if (!reponseAffichee() || !Moteur.lieux || window.REPONSE_SEULE) return;
     const changer = ` · <button type="button" class="lien-changer" id="lieu-changer">changer</button>`;
     const brancherChanger = () => { const ch = $("lieu-changer"); if (ch) ch.addEventListener("click", () => { ouvrirFiltres(); vueAccueilFiltres(); }); };
     // Démarches locales sans territoire connu (window.DEMANDER_LIEU, donné par la page) : la question du lieu d'abord.
