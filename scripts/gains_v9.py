@@ -19,7 +19,8 @@ Le détail par démarche est dans le CSV (colonnes *_s_v9) : le contrôle refait
 
 Contrôles : GV1 montants par démarche refaits depuis les secondes ; GV2 totaux égaux aux montants validés ; GV3 catalogue et
 organismes égaux au CSV ; GV4 coefficients du simulateur et du compteur ; GV5 textes de la note, de la notice, de l'accueil
-et du compteur ; GV6 plus aucun ancien montant hors des passages de correction ; GV7 cas faux : le contrôle voit une erreur.
+et du compteur ; GV6 plus aucun ancien montant hors des passages de correction ; GV7 cas faux : le contrôle voit une erreur ;
+GV8 (--copie-de-travail <JSON>, et à chaque mise à jour mensuelle) : la copie de travail porte les gains du CSV.
 """
 import argparse, csv, io, json, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -171,6 +172,14 @@ def ecarts_fichiers(G, cat, org):
                   for a, b in ORG.items() if x["demarche"] not in P or x.get(a) != round(f(P[x["demarche"]][b]))]
 
 
+def ecarts_copie(G, cat):
+    """GV8 : gains de la copie de travail (<carto>/app/app_demarches.json) différents du CSV, ou absents. La mise à jour
+    mensuelle recopie ce fichier dans le catalogue publié : update_demarches_catalog.py s'arrête s'il reste un écart."""
+    P = {int(r["demarche"]) for r in G}
+    sans = [(x["demarche"], "gains absents") for x in cat if x["demarche"] in P and x.get("gain_usagers_realise_30") is None]
+    return ecarts_fichiers(G, cat, {}) + sans
+
+
 def coefficients_absents(G, textes):
     """GV4 : lignes de coefficients attendues et absentes des pages."""
     return [(nom, neuf[:60]) for nom, rs in blocs(coefficients(G)).items() for _, neuf in rs if neuf not in textes[nom]]
@@ -232,10 +241,11 @@ def controle(G):
     faux = G[:i] + [dict(G[i], champs_relies_s_v9=f(G[i]["champs_relies_s_v9"]) + 10)] + G[i + 1:]
     x = next(x for x in cat if x.get("gain_usagers_realise_30"))
     vus = {"GV1": bool(ecarts(faux)), "GV3": bool(ecarts_fichiers(G, [dict(x, gain_usagers_realise_30=x["gain_usagers_realise_30"] + 1)], {})),
+           "GV8": bool(ecarts_copie(G, [dict(x, gain_usagers_realise_30=x["gain_usagers_realise_30"] + 1)])) and bool(ecarts_copie(G, [dict(x, gain_usagers_realise_30=None)])),
            "GV4": bool(coefficients_absents(G, {n: t.replace("0.0399", "0.0409") for n, t in pages.items()})),
            "GV5": phrases(T)["index.html"][0] not in "<b>161 à 309 M€</b>",
            "GV6": bool(anciens("note/index.html", lire("note/index.html") + "161 à 309 M€"))}
-    verifie("GV7 cas faux vus par GV1, GV3, GV4, GV5 et GV6", all(vus.values()), str(vus))
+    verifie("GV7 cas faux vus par GV1, GV3, GV4, GV5, GV6 et GV8", all(vus.values()), str(vus))
     print(f"\n{len(echecs)} échec(s)" if echecs else "\ngains v9 : tout est conforme")
     return 1 if echecs else 0
 
@@ -245,11 +255,15 @@ if __name__ == "__main__":
     ap.add_argument("--construire", action="store_true"); ap.add_argument("--propager", action="store_true")
     ap.add_argument("--form-duckdb", default=str(Path.home() / "Documents/cartographie/form.duckdb"), help="base des champs de l'extraction")
     ap.add_argument("--v8", help="CSV v8 (défaut : lu dans l'historique git)")
-    ap.add_argument("--copie-de-travail", metavar="JSON", help="avec --propager : met à jour ce seul catalogue "
+    ap.add_argument("--copie-de-travail", metavar="JSON", help="seul : contrôle les gains de ce catalogue ; avec --propager : met à jour ce seul catalogue "
                     "(<carto>/app/app_demarches.json, d'où part la mise à jour mensuelle), rien d'autre")
     A = ap.parse_args()
     if A.construire: construire(A.form_duckdb, A.v8)
     G = lignes(CSV9.read_text(encoding="utf-8"))
     if A.propager: propager(G, A.copie_de_travail)
     if A.construire or A.propager: sys.exit(0)
+    if A.copie_de_travail:
+        e = ecarts_copie(G, json.loads(Path(A.copie_de_travail).expanduser().read_text(encoding="utf-8")))
+        print("OK      GV8 copie de travail : gains égaux au CSV v9" if not e else f"ÉCHEC   GV8 copie de travail : {len(e)} écarts, {e[:3]}")
+        sys.exit(1 if e else 0)
     sys.exit(controle(G))
