@@ -13,6 +13,9 @@ C4 valeurs codifiées (codification_catalogue.py) : la fusion mensuelle avec l'e
    aussi ; le garde-fou `codifiees_intactes` voit une valeur codifiée effacée.
 C5 `--corriger-siret-rna` ne recalcule pas un a_siret / a_rna codifié, et recalcule toujours celui d'une démarche en
    attente non codifiée.
+C6 identite_champs.json (étape d'identité, champs reliés à une source) concorde avec le catalogue et les formulaires du
+   dépôt ; toute démarche pour personne morale est « entreprise ». Cas faux : un champ relié, une adresse de siège ou un
+   for_individual changé est vu ; les listes simples (pays, département…) et le potentiel n'entrent pas dans les champs reliés.
 
 Sortie : « OK » ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. En CI (controle-fiches.yml).
 """
@@ -121,6 +124,23 @@ with tempfile.TemporaryDirectory() as tmp:
     if lu[3]["a_siret"] != 1: mal.append("a_siret d'une démarche non codifiée non recalculé")
     if lu[1] != ENR: mal.append("démarche enrichie modifiée")
 verifie("C5 --corriger-siret-rna : a_siret / a_rna codifié jamais recalculé, non codifié recalculé, enrichie intacte", not mal, " ; ".join(mal))
+
+# C6 étape d'identité et champs reliés
+sys.path.insert(0, str(RACINE / "scripts" / "assistant"))
+import codification_regles as CR, identite_champs as IC
+cat, F, D = CR.catalogue(RACINE), IC.formulaires_du_depot(RACINE), json.loads(IC.SORTIE.read_text(encoding="utf-8"))
+e = IC.ecarts(cat, D, F)
+verifie(f"C6 identite_champs.json concorde avec le catalogue ({len(cat)} démarches) et les formulaires du dépôt", not e, " ; ".join(e))
+mal, k = [], next(iter(D["relies"]))
+for nom, changer in (("champ relié retiré", lambda x: x["relies"].pop(k)), ("siège retiré", lambda x: x["siege"].pop(0)),
+                     ("for_individual contredit", lambda x: x["for_individual"].update({str(cat[0]["demarche"]): False}))):
+    faux = copy.deepcopy(D); changer(faux)
+    if not IC.ecarts(cat, faux, F): mal.append(nom + " non vu")
+if CR.champs_relies(["Pays", "Region", "Departement", "Epci", "Text", "Siret", "Address", "Address"]) != {"Siret": 1, "Address": 2}: mal.append("types reliés")
+S = [("Address", "Adresse du siège social")]
+if not CR.siege_redemande(S, False) or CR.siege_redemande(S, True) or CR.siege_redemande(S, None) or not CR.siege_redemande(S + [("Siret", "SIRET")], True) \
+        or CR.siege_redemande([("Address", "Adresse, si différente du siège social")], False) or CR.siege_redemande([("Text", "Siège social")], False): mal.append("règle du siège")
+verifie("C6 cas faux : chaque écart est vu ; listes simples hors des champs reliés ; règle du siège", not mal, " ; ".join(mal))
 
 print("Catalogue : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
 sys.exit(1 if echecs else 0)

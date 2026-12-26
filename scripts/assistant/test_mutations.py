@@ -351,7 +351,7 @@ with tempfile.TemporaryDirectory() as tmp:
     k("K16", "démarche de test dans l'index", ["--index", str(m)])
     for quoi, avant, apres in (("tests affichés par défaut dans la liste", "let rows = demBase().filter(", "let rows = DEMARCHES.filter("),
                                ("tests dans la vue générale", "if(estTest(d)) return false;", ""),
-                               ("total qui bouge : corpus compté sans les tests", '${fmtInt(DEMARCHES.length)}</div><div class="l">démarches démarche numérique chargées', '${fmtInt(demBase().length)}</div><div class="l">démarches démarche numérique chargées')):
+                               ("total qui bouge : corpus compté sans les tests", '${fmtInt(DEMARCHES.length)}</div><div class="l">démarches au catalogue', '${fmtInt(demBase().length)}</div><div class="l">démarches au catalogue')):
         m = Path(tmp) / "explorer.html"; m.write_text(ex.replace(avant, apres, 1), encoding="utf-8")
         k("K17", quoi, ["--explorer", str(m)], avant in ex)
     # Niveau estimé et gains : un total qui bouge (gain calculé écrit dans le champ d'origine), un gain faux d'un centime dans
