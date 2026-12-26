@@ -326,6 +326,18 @@ details.desc .desc-txt{white-space:pre-line;color:var(--ink)}p.desc{font-size:15
 .urg-txt{display:block;flex:1 1 auto;text-align:left}
 .urg-lib{display:block;font-weight:700}
 .urg-note{display:block;font-weight:400;font-size:14px;line-height:1.3}
+.urg-lieux-b{margin:0 0 var(--esp-2)}
+.urg-lieux{margin-top:var(--esp-2)}
+.urg-lieux label{display:block;font-weight:700;margin-bottom:var(--esp-1)}
+.urg-lieux-l{display:flex;flex-wrap:wrap;gap:var(--esp-1)}
+.urg-lieux-l input{flex:1 1 12rem;max-width:22rem;min-height:var(--cible-tactile);font:inherit;padding:0 var(--esp-1);border:1px solid var(--muted);border-radius:var(--radius-md);background:var(--paper);color:var(--ink)}
+.urg-lieux .urg-note,.urg-lieux-etat{margin:var(--esp-1) 0 0}
+.urg-lieux-etat:empty{display:none}
+.urg-lieux ul{list-style:none;margin:var(--esp-1) 0 0;padding:0;display:grid;gap:var(--esp-1)}
+.urg-lieux .adr{display:block;font-size:14px}
+.urg-lieux li{padding:var(--esp-1) 0;border-top:1px solid var(--line)}
+.urg-lieux li a{display:flex;align-items:center;min-height:var(--cible-tactile)}
+.urg-choix{display:flex;flex-wrap:wrap;gap:var(--esp-1);margin-top:var(--esp-1)}
 .urg-source{font-size:14px;color:var(--muted);margin:0}
 .urg-ia{margin:0 0 var(--esp-3)}
 .urg-ia p{margin:0 0 var(--esp-1)}
@@ -1888,6 +1900,8 @@ const URGENCES_DONNEES = {"date_validation":"2026-12-25","date_export":"2026-12-
       + `<div class="urg-discretion"><button type="button" class="bouton secondaire" id="urg-quitter">Quitter cette page</button><span class="urg-traces-haut">${traces}</span></div></div>`
       + `<div class="urg-parties"><div><h3>En danger maintenant</h3><ul>${E.danger.map(bouton).join("")}</ul></div>`
       + `<div><h3>Pour en parler</h3><ul>${E.parler.map(bouton).join("")}</ul></div></div>`
+      // Lieux d'aide : rien n'est demandé à l'Annuaire ni à l'API Géo avant le clic (lieuxAide, ou_aller.js).
+      + `<div class="urg-lieux-b"><button type="button" class="bouton secondaire" id="urg-lieux-ouvrir" aria-expanded="false" aria-controls="urg-lieux">Voir les lieux d'aide près de chez vous</button><div class="urg-lieux" id="urg-lieux" hidden></div></div>`
       + `<p class="urg-traces-bas">${traces}</p>`
       + `<p class="urg-source">${typo("Numéros et horaires repris des fiches officielles " + fiches.map(lien).join(", ")
         + " (service-public.gouv.fr, export du " + DATE_FR(D.date_export) + ").")}</p>`;
@@ -1898,7 +1912,7 @@ const URGENCES_DONNEES = {"date_validation":"2026-12-25","date_export":"2026-12-
   function quitter(doc) {
     doc = doc || document;
     for (const id of ["q", "fq"]) { const e = doc.getElementById(id); if (e) e.value = ""; }
-    const v = doc.getElementById("vue-reponse"); if (v) v.innerHTML = "";
+    for (const id of ["vue-reponse", "urgence-accueil"]) { const v = doc.getElementById(id); if (v) v.innerHTML = ""; }
     doc.title = "";
     const url = (DONNEES && DONNEES.quitter) || "https://meteofrance.com/";
     (racine.__urgenceQuitter || ((u) => racine.location.replace(u)))(url);   // __urgenceQuitter : point d'observation du contrôle
@@ -3086,21 +3100,25 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   const cache = new Map();
   const SANS_API = !!window.FORM_SANS_API;
   // Centre de chaque commune (communes.json) : la France services la plus proche se calcule sans appel à une API.
-  const CENTRES = new Map();
+  const CENTRES = new Map(), NOMS = new Map();   // NOMS : nom normalisé → communes (lieux d'aide d'un encart d'urgence)
 
   const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’`]/g, "'").replace(/\s+/g, " ");
   const motEntier = (txt, idx) => new RegExp("(^|[^a-z0-9])" + norm(idx).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^a-z0-9])").test(txt);
   const hm = (s) => (s || "").slice(0, 5);
   const memo = (k, f) => { if (!cache.has(k)) cache.set(k, f().catch((e) => { cache.delete(k); throw e; })); return cache.get(k); };
-  const json = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  // Encart d'urgence affiché (violences, urgence.js) : aucune requête automatique vers l'API Géo ni l'Annuaire (décision du
+  // 26 décembre 2026). Le verrou est ici, avant tout envoi ; seul lieuxAide, après le clic, passe « demande ».
+  const sousEncart = () => reponseAffichee() && !!$("urgence") && !$("urgence").hidden;
+  const json = (u, demande) => !demande && (u.startsWith(GEO) || u.startsWith(AN)) && sousEncart() ? Promise.reject(new Error("encart d'urgence : rien n'est envoyé sans clic")) : fetch(u, demande ? { signal: AbortSignal.timeout(10000) } : undefined).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const lit = (v) => { if (typeof v !== "string") return v || []; try { return JSON.parse(v); } catch (e) { return v; } };
   const carte = (lat, lon) => `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}`;
 
   fetch(DATA + "types_guichets.json").then((r) => r.json()).then((t) => { TABLE = t; decorer(); }).catch(() => {});
   // Communes, pour que le moteur reconnaisse un lieu dans la question (Moteur.lieux) et que la page le propose.
-  fetch(DATA + "communes.json").then((r) => r.json()).then((d) => {
+  const COMMUNES_PRETES = fetch(DATA + "communes.json").then((r) => r.json()).then((d) => {
     Moteur.chargerCommunes(d);
     const C = Object.fromEntries(d.champs.map((k, i) => [k, i]));
+    for (const c of d.communes) { const n = c[C.nom_normalise]; if (!NOMS.has(n)) NOMS.set(n, []); NOMS.get(n).push({ nom: c[C.nom], code: c[C.code], dep: c[C.departement], pop: c[C.population], lat: c[C.lat], lon: c[C.lon] }); }
     if (C.lat !== undefined) for (const c of d.communes) if (c[C.lat] !== null) CENTRES.set(c[C.code], [c[C.lat], c[C.lon]]);
     decorer();
   }).catch(() => {});
@@ -3120,6 +3138,12 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     if (c) { $("dep").value = c.dep; etat.textContent = `${c.nom} (${c.dep})`; } else etat.textContent = "";
     decorer();
   }
+  /** Communes d'un code postal (API Géo) ; Paris, Lyon et Marseille : l'arrondissement. */
+  async function communesDuCp(v, demande) {
+    let l = await json(`${GEO}?codePostal=${v}&type=arrondissement-municipal,commune-actuelle&fields=nom,code,codeDepartement,codeEpci,centre&format=json`, demande);
+    if (l.some((c) => !PLM.has(c.code) && /arrondissement/i.test(c.nom))) l = l.filter((c) => !PLM.has(c.code));
+    return l.map((c) => ({ nom: c.nom, code: c.code, dep: c.codeDepartement, epci: c.codeEpci || "", lon: c.centre.coordinates[0], lat: c.centre.coordinates[1] }));
+  }
   cp.addEventListener("input", async () => {
     const v = cp.value.replace(/\D/g, "").slice(0, 5);
     if (v !== cp.value) cp.value = v;
@@ -3127,11 +3151,9 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     if (v.length < 5) { if (COMMUNE) poser(null); return; }
     etat.textContent = "Recherche de la commune…";
     let l;
-    try { l = await json(`${GEO}?codePostal=${v}&type=arrondissement-municipal,commune-actuelle&fields=nom,code,codeDepartement,codeEpci,centre&format=json`); }
+    try { l = await communesDuCp(v); }
     catch (e) { etat.textContent = "Commune introuvable pour l'instant (API Géo indisponible)."; etatPastille(etat.textContent); return; }
     if (cp.value !== v) return;
-    if (l.some((c) => !PLM.has(c.code) && /arrondissement/i.test(c.nom))) l = l.filter((c) => !PLM.has(c.code));
-    l = l.map((c) => ({ nom: c.nom, code: c.code, dep: c.codeDepartement, epci: c.codeEpci || "", lon: c.centre.coordinates[0], lat: c.centre.coordinates[1] }));
     if (!l.length) { etat.textContent = "Aucune commune pour ce code postal."; poser(null); etatPastille(etat.textContent); return; }
     if (l.length === 1) { poser(l[0], false, v); return; }
     choix.innerHTML = `<option value="">— choisissez votre commune —</option>` + l.map((c, i) => `<option value="${i}">${esc(c.nom)}</option>`).join("");
@@ -3336,6 +3358,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   // Démarche Numérique locale qui publie son contact n'a pas de (b) : son service est celui qui la gère.
   async function contactsUtiles() {
     const el = $("contacts"); if (!el) return; const n = ++CONTACTS_N; el.hidden = true; el.innerHTML = ""; LIEUX.contacts = []; TETE = null; majCarte();
+    if (sousEncart()) return;   // encart d'urgence : le bouton de l'encart remplace « Contacts utiles »
     // Toute réponse qui cite une démarche, sauf les titres d'identité (mairie équipée au choix, carte de l'ANTS) et « Vos démarches » sans guichet.
     const tete = ((window.CARTES_TETE && window.CARTES_TETE.length ? window.CARTES_TETE : null) || LISTE.slice(0, 3)).find(Boolean);
     if (!tete || window.BESOINS_SANS_LIEU || (regle(tete) && regle(tete).identite)) return;
@@ -3633,6 +3656,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     el.className = enLigne ? "fs-pied" : "fs-fort"; LIEUX.fs = []; majCarte();
     const c = COMMUNE;
     if (!c) {
+      if (sousEncart()) { majOu(); return; }   // la commune n'est demandée que par le bouton de l'encart
       // Carte d'identité, passeport en tête : on ne demande pas la commune (titres_identite.json).
       const tete = (window.CARTES_TETE || [])[0];
       if (!inviterFS({ pub, identite: !!(tete && Moteur.titreIdentite && Moteur.titreIdentite(tete)), sansLieu: !!window.BESOINS_SANS_LIEU })) { majOu(); return; }
@@ -3683,7 +3707,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   async function ccas(el) {
     el.innerHTML = ""; LIEUX.ccas = [];
     const c = COMMUNE, pub = $("pub").value, q = $("q").value;
-    if (!c || (pub && pub !== "particulier")) return;
+    if (!c || (pub && pub !== "particulier") || sousEncart()) return;
     const termes = Moteur.analyse ? [...Moteur.analyse(q).termes.values()].flatMap((g) => [...g]).join(" ") : "";
     const N = Moteur.norm, premier = LISTE[0] ? N(LISTE[0].t + " " + (LISTE[0].th || "")) : "";
     if (![N(q) + " " + termes, premier].some((s) => THEMES_CCAS.test(s))) return;
@@ -3942,7 +3966,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
         $("dep-res").addEventListener("change", () => { $("dep").value = $("dep-res").value; if ($("dep").value) relancer(); });
         return;
       }
-      if (SANS_API) {
+      if (SANS_API || sousEncart()) {
         el.innerHTML = `<div class="question-lieu"><label for="dep-res"><b>${esc(window.DEMANDER_LIEU)}</b></label><select id="dep-res">${$("dep").innerHTML}</select></div>`;
         $("dep-res").value = "";
         $("dep-res").addEventListener("change", () => { $("dep").value = $("dep-res").value; if ($("dep").value) relancer(); });
@@ -3984,7 +4008,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
       const tete = LISTE.slice(0, 3)[0], g = tete && regle(tete);
       if (dq && (!g || (g.types || []).includes("prefecture") || (tete.k === "dn" && tete.dep))) {
         el.innerHTML = `<span class="meta">Département&nbsp;:</span> <span class="pastille pastille-fixe">${esc(DEPNAME[dq] || dq)} (${esc(dq)})</span>`
-          + (SANS_API ? "" : ` · ${CHAMP_CP("votre commune&nbsp;:")}`);
+          + (SANS_API || sousEncart() ? "" : ` · ${CHAMP_CP("votre commune&nbsp;:")}`);
         brancherCp(); return;
       }
       // Démarche de la préfecture ou d'un département, sans département connu : c'est le département qui est demandé (liste,
@@ -3992,13 +4016,14 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
       if (!$("dep").value && tete && ((tete.k === "dn" && tete.dep) || (g && (g.types || []).includes("prefecture")))) return;
       // Ni code postal, ni département, ni lieu reconnu : les démarches d'un département sont rétrogradées (×0,8 dans le
       // moteur) ; la page invite à préciser la commune.
+      if (!$("dep").value && sousEncart()) return;   // encart d'urgence : son bouton demande la commune
       if (!$("dep").value && SANS_API) {
         el.innerHTML = `<span class="meta">Précisez votre commune pour voir où aller.</span>`;
       } else if (!$("dep").value) {
         el.innerHTML = CHAMP_CP("Précisez votre commune pour voir où aller&nbsp;:"); brancherCp();
       } else if (COMMUNE === null) {
         el.innerHTML = `<span class="meta">Département choisi&nbsp;:</span> <span class="pastille pastille-fixe">${esc($("dep").value)} ${esc(DEPNAME[$("dep").value] || "")}</span>${changer}`
-          + (SANS_API ? "" : ` · ${CHAMP_CP("votre commune&nbsp;:")}`);
+          + (SANS_API || sousEncart() ? "" : ` · ${CHAMP_CP("votre commune&nbsp;:")}`);
         brancherChanger(); brancherCp();
       }
       return;
@@ -4040,13 +4065,13 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   // phrase (« carte grise Lille ») : un mot courant qui est aussi une commune (« refus don d'organes » : Don, 59) ne
   // remplace pas le lieu posé ; il reste une simple suggestion de la pastille, comme avant.
   const INTRODUIT = /(?:^| )(?:a|au|aux|en|dans|sur|vers|pres de|habite|de la ville de)$/;
-  function lieuNomme(q) {
+  function lieuNomme(q, introduit) {   // introduit : seulement après « à », « j'habite »… (« par mon père » n'est pas Péré)
     if (!Moteur.lieux) return null;
     const N = Moteur.norm, w = N(q).split(" ").filter(Boolean), A = Moteur.lieux(q);
     const nomme = (mots) => { for (let i = 0; i + mots.length <= w.length; i++) if (mots.every((x, j) => w[i + j] === x)) {
-      if (i + mots.length === w.length || INTRODUIT.test(w.slice(Math.max(0, i - 4), i).join(" "))) return true; } return false; };
+      if ((!introduit && i + mots.length === w.length) || INTRODUIT.test(w.slice(Math.max(0, i - 4), i).join(" "))) return true; } return false; };
     const L = A.lieux.find((l) => nomme(l.mots));
-    if (L) return { codes: L.candidats.map((c) => c.code), deps: L.candidats.map((c) => c.dep) };
+    if (L) return { nom: L.candidats[0].nom, codes: L.candidats.map((c) => c.code), deps: L.candidats.map((c) => c.dep) };
     // Département : nom écrit avec sa majuscule (Moteur.departementConnu sans commune reconnue dans la phrase).
     const d = !A.lieux.length && Moteur.departementConnu ? Moteur.departementConnu(q, "") : "";
     if (d) return { codes: [], deps: [d] };
@@ -4078,6 +4103,74 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     window.DEMANDER_LIEU = ""; window.DEPS_EN_LIGNE = []; window.relancerReponse = null;
     const el = $("rep-pastille"); if (el) el.innerHTML = "";
   }); });
+  // ---------- Lieux d'aide d'un encart d'urgence (décision du 26 décembre 2026) : le bouton ouvre le champ, « Chercher »
+  // interroge l'Annuaire. Toujours les trois mêmes types, quel que soit l'encart : la requête ne dit pas la situation.
+  // Pour chaque type, le lieu compétent pour la commune le plus proche de son centre.
+  const TYPES_AIDE = [["commissariat_police", "commissariat"], ["gendarmerie", "gendarmerie"], ["cidf", "centre d'information sur les droits des femmes et des familles (CIDFF)"]];
+  async function lieuxAide(c) {
+    const ou = `code_insee_commune="${c.code}" AND code_type_service_local IN (${TYPES_AIDE.map(([t]) => `"${t}"`).join(",")})`;
+    const comp = (await json(`${AN}api-lannuaire-administration-locale-competence-geographique/records?where=${encodeURIComponent(ou)}&select=code_type_service_local,id_service_local&limit=20`, true)).results;
+    const parType = TYPES_AIDE.map(([t]) => comp.filter((x) => x.code_type_service_local === t).flatMap((x) => lit(x.id_service_local)));
+    const ids = [...new Set(parType.flat())]; if (!ids.length) return [];
+    const sv = (await json(`${AN}api-lannuaire-administration/records?where=${encodeURIComponent(ids.map((i) => `id="${i}"`).join(" OR "))}&select=id,nom,adresse,telephone,url_service_public,site_internet&limit=100`, true)).results;
+    return parType.map((l) => l.map((i) => sv.find((s) => s.id === i)).filter(Boolean).map((s) => { const p = coordonnees(s); return { s, d: p.lat ? km(c.lat, c.lon, p.lat, p.lon) : Infinity }; }).sort((a, b) => a.d - b.d)[0]).filter(Boolean);
+  }
+  let AIDE_N = 0;
+  const dire = (t) => { const e = $("urg-lieux-etat"); if (e) e.textContent = t; };
+  function ouvrirLieuxAide(b) {
+    const el = $("urg-lieux"), ouvrir = el.hidden; el.hidden = !ouvrir; b.setAttribute("aria-expanded", String(ouvrir)); if (!ouvrir) return;
+    if (!el.innerHTML) {
+      el.innerHTML = `<label for="urg-lieu">${SANS_API ? "Votre commune" : "Votre commune ou votre code postal"}</label><div class="urg-lieux-l"><input id="urg-lieu" type="text" autocomplete="off" maxlength="60"><button type="button" class="bouton" id="urg-lieux-go">Chercher</button></div>`
+        + `<p class="urg-note">${SANS_API ? "Rien n'est envoyé&nbsp;: la page affiche des liens vers l'Annuaire de l'administration." : "Rien n'est envoyé avant ce clic. Votre commune est alors transmise à des services de l'État (API Géo, Annuaire de l'administration), jamais votre question."}</p>`
+        + `<p class="urg-lieux-etat" id="urg-lieux-etat" role="status"></p><div id="urg-lieux-r"></div>`;
+      // Lieu déjà connu (code postal saisi, commune de la question) : proposé dans le champ, jamais envoyé sans le clic.
+      const L = reponseAffichee() ? lieuNomme($("q").value, true) : null;
+      $("urg-lieu").value = (!SANS_API && CP) || (COMMUNE && !COMMUNE.devine ? COMMUNE.nom : (L && L.nom) || "");
+    }
+    $("urg-lieu").focus();
+  }
+  async function chercherLieuxAide() {
+    const n = ++AIDE_N, v = $("urg-lieu").value.trim(), r = $("urg-lieux-r"); r.innerHTML = ""; if (!v) { dire("Indiquez votre commune."); return; }
+    let l;
+    if (/^[\d\s]+$/.test(v)) {
+      const code = v.replace(/\s/g, "");
+      if (SANS_API) { dire("Indiquez le nom de votre commune."); return; }
+      if (code.length !== 5) { dire("Un code postal a cinq chiffres."); return; }
+      dire("Recherche…");
+      try { l = await communesDuCp(code, true); } catch (e) { if (n === AIDE_N) dire("Le code postal ne peut pas être vérifié pour l'instant. Indiquez le nom de votre commune."); return; }
+      if (n !== AIDE_N) return;
+      if (!l.length) { dire("Aucune commune pour ce code postal."); return; }
+    } else {
+      if (!NOMS.size) { dire("Recherche…"); await COMMUNES_PRETES; if (n !== AIDE_N) return; }
+      if (!NOMS.size) { dire(SANS_API ? "La liste des communes n'a pas pu être chargée." : "La liste des communes n'a pas pu être chargée. Indiquez votre code postal."); return; }
+      const N = Moteur.norm(v).trim(); l = (NOMS.get(N) || NOMS.get(N.replace(/\bst\b/g, "saint").replace(/\bste\b/g, "sainte")) || []).slice().sort((a, b) => b.pop - a.pop);
+      if (!l.length) { dire(SANS_API ? "Commune non trouvée. Vérifiez son nom." : "Commune non trouvée. Vérifiez son nom, ou indiquez votre code postal."); return; }
+      if (!SANS_API && l.length === 1 && PLM.has(l[0].code)) { dire(`Pour ${l[0].nom}, indiquez votre code postal.`); return; }
+    }
+    if (l.length === 1) { montrerLieuxAide(l[0], n); return; }
+    dire("Plusieurs communes : choisissez la vôtre.");
+    r.innerHTML = `<div class="urg-choix">${l.map((c, i) => `<button type="button" class="pastille" data-i="${i}">${esc(c.nom)} (${esc(c.dep)})</button>`).join("")}</div>`;
+    r.querySelectorAll("button.pastille").forEach((b) => b.addEventListener("click", () => montrerLieuxAide(l[+b.dataset.i], ++AIDE_N)));
+  }
+  async function montrerLieuxAide(c, n) {
+    const r = $("urg-lieux-r"), nom = `${c.nom} (${c.dep})`; r.innerHTML = "";
+    const liens = (T) => `<ul>${T.map(([, t]) => `<li><a href="${esc(lienAnnuaireUrl(c, t.replace(/.*\((\w+)\)$/, "$1")))}" target="_blank" rel="noopener">${esc(t[0].toUpperCase() + t.slice(1))}</a><span class="adr">recherche sur l'Annuaire de l'administration</span></li>`).join("")}</ul>`;
+    if (SANS_API) { dire(`Pour ${nom} :`); r.innerHTML = liens(TYPES_AIDE); return; }
+    dire("Recherche…");
+    let l; try { l = await lieuxAide(c); } catch (e) { l = null; }
+    if (n !== AIDE_N || !r.isConnected) return;
+    if (!l || !l.length) { dire(l ? `Aucun lieu trouvé pour ${nom}. Cherchez sur l'Annuaire :` : "L'Annuaire de l'administration ne répond pas. Vous pouvez y chercher vous-même :"); r.innerHTML = liens(TYPES_AIDE); return; }
+    dire(`Pour ${nom} :`);
+    const ligne = ({ s, d }) => { const x = Moteur.contactAnnuaire(s), dist = d < Infinity ? `à ${d.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}&nbsp;km` : "";
+      return `<li>${x.site ? `<a href="${esc(x.site)}" target="_blank" rel="noopener">${esc(x.nom)}</a>` : esc(x.nom)}<span class="adr">${[esc(x.adresse), dist].filter(Boolean).join(", ")}</span>${/\d/.test(x.tel) ? `<a href="tel:${esc(x.tel.replace(/[^\d+]/g, ""))}">${esc(x.tel)}</a>` : ""}</li>`; };
+    r.innerHTML = `<ul>${l.map(ligne).join("")}</ul>`
+      + `<p class="urg-note">Distances à vol d'oiseau, depuis le centre de la commune. Source&nbsp;: Annuaire de l'administration (DILA).</p>`;
+  }
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest && ev.target.closest("#urg-lieux-ouvrir"); if (b) { ouvrirLieuxAide(b); return; }
+    if (ev.target.closest && ev.target.closest("#urg-lieux-go")) chercherLieuxAide();
+  });
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && ev.target.id === "urg-lieu") { ev.preventDefault(); chercherLieuxAide(); } });
   const afficher = afficherResultats;
   afficherResultats = function (liste, q, ...suite) {
     // Une commune devinée dans une question précédente ne vaut pas pour la suivante.

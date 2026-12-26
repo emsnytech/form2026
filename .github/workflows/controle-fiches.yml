@@ -126,5 +126,7 @@ jobs:
         run: python3 -u scripts/assistant/test_votre_demarche.py
       - name: "Encarts d'urgence (violences) : encart attendu pour chaque phrase, discrétion, assistant sans envoi avant le clic, sources des numéros, cas faux (Playwright)"
         run: python3 -u scripts/assistant/test_urgence.py
+      - name: Lieux d'aide des encarts d'urgence, rien n'est envoyé sans clic
+        run: python3 -u scripts/assistant/test_lieux_aide.py
       - name: "Recherche simple : aucune requête ne contient le texte de la question, cartes comprises, cas faux (R1 à R5, Playwright)"
         run: python3 -u scripts/assistant/test_requetes.py
