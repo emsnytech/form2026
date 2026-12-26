@@ -1,5 +1,5 @@
 {
- "methode": "script 05, partie 3 (gains v8 × dossiers de la période au prorata des jours d'ouverture)",
+ "methode": "script 05, partie 3 (gains v9 × dossiers de la période au prorata des jours d'ouverture)",
  "periode": [
   2021,
   2026
@@ -7,12 +7,12 @@
  "perimetre": {
   "demarches_actives": 8218,
   "gains": {
-   "bas": 61690141,
-   "haut": 119255453,
+   "bas": 61688562,
+   "haut": 119223976,
    "admin_bas": 46852229,
    "admin_haut": 73831937,
-   "usagers_bas": 14837907,
-   "usagers_haut": 45423517
+   "usagers_bas": 14836344,
+   "usagers_haut": 45392042
   },
   "couverture": {
    "demarches": 7055,
@@ -25,12 +25,12 @@
  "sans_medailles_travail_agricoles": {
   "demarches_retirees": 15,
   "gains": {
-   "bas": 49922245,
-   "haut": 92625810,
+   "bas": 49886094,
+   "haut": 92559858,
    "admin_bas": 41077450,
    "admin_haut": 64731769,
-   "usagers_bas": 8844790,
-   "usagers_haut": 27894042
+   "usagers_bas": 8808656,
+   "usagers_haut": 27828092
   },
   "couverture": {
    "demarches": 7044,

@@ -53,8 +53,8 @@ K17 démarches de test, explorateur : masquées par défaut (liste des démarche
    du corpus inchangés (37 119 démarches chargées).
 K18 niveau estimé et gains (consigne « niveau estimé et gains », décembre 2026), définition : donnees/assistant/niveau_estime.json
    porte R1 (nb_pj ≥ 8 → complexe) et R2 (nb_champs + 5 × nb_pj ≤ 33, nb_champs ≤ 19 → simple), cible niveau_brut_v7, seuil
-   de 95 % jamais abaissé, échantillon de 500 ; paramètres lus dans parametres_v8.csv ; gains_admin et gains_demat
-   reproduisent au centime le CSV v8 (34 185 lignes) ; précision stricte revérifiée sur les démarches enrichies et sur
+   de 95 % jamais abaissé, échantillon de 500 ; paramètres lus dans parametres_v9.csv ; gains_admin et gains_demat
+   reproduisent au centime le CSV v9 (34 185 lignes) ; précision stricte revérifiée sur les démarches enrichies et sur
    l'échantillon (au moins 95 % chacune) ; une règle sous le seuil sur l'un des deux ensembles n'est pas appliquée (cas
    construits) ; le gain usagers du préremplissage n'est pas calculé.
 K19 niveau estimé et gains, écriture : chaque démarche en attente du fichier (hors test) porte exactement ce que donnent
@@ -92,8 +92,8 @@ ap.add_argument("--module", default=str(Path(__file__).with_name("demarches_test
 ap.add_argument("--niveau-def", default=str(D / "niveau_estime.json"), help="règles du niveau estimé")
 ap.add_argument("--niveau-module", default=str(Path(__file__).with_name("niveau_estime.py")), help="niveau estimé et gains")
 ap.add_argument("--update-script", default=str(RACINE / "scripts" / "update_demarches_catalog.py"), help="mise à jour mensuelle du catalogue")
-ap.add_argument("--gains-csv", default=str(RACINE / "donnees" / "gains" / "demarches_gains_v8.csv"))
-ap.add_argument("--parametres", default=str(RACINE / "donnees" / "gains" / "parametres_v8.csv"))
+ap.add_argument("--gains-csv", default=str(RACINE / "donnees" / "gains" / "demarches_gains_v9.csv"))
+ap.add_argument("--parametres", default=str(RACINE / "donnees" / "gains" / "parametres_v9.csv"))
 A = ap.parse_args()
 spec = importlib.util.spec_from_file_location("niveau_estime_teste", A.niveau_module)
 NE = importlib.util.module_from_spec(spec); spec.loader.exec_module(NE)
@@ -442,7 +442,7 @@ for r in csv.DictReader(open(A.gains_csv, encoding="utf-8")):
     n_csv += 1; nd = int(r["nb_dossiers"])
     ga = NE.gains_admin(nd, DN); gd = NE.gains_demat(nd, r["for_individual"] == "True", r["niveau_brut"], DN)
     faux += any(ga[k] != float(r[f"gain_admin_{k}"]) for k in ga) + any(gd[k] != float(r[f"gain_usagers_demat_{k}"]) for k in gd)
-if faux or n_csv < 34000: mal.append(f"CSV v8 : {faux} valeur(s) non reproduite(s) au centime sur {n_csv} lignes")
+if faux or n_csv < 34000: mal.append(f"CSV v9 : {faux} valeur(s) non reproduite(s) au centime sur {n_csv} lignes")
 admises, mesures = NE.regles_admises(list(CAT.values()), DN)
 for rid in ("R1", "R2"):
     for k, v in mesures.items():
@@ -465,7 +465,7 @@ for (ch, pj, ad), att in (((40, 8, {"R1", "R2"}), ("complexe", "R1")), ((19, 2, 
     if NE.niveau_estime(ch, pj, ad, DN) != att: mal.append(f"niveau_estime({ch}, {pj}, {sorted(ad)}) = {NE.niveau_estime(ch, pj, ad, DN)} au lieu de {att}")
 pc = lambda x: f"{x * 100:.1f} %".replace(".", ",")
 verifie(f"K18 niveau estimé, définition : R1 et R2 à 95 % ou plus (R1 {pc(mesures['enrichies']['R1']['precision'])} / {pc(mesures['echantillon_500']['R1']['precision'])}, "
-        f"R2 {pc(mesures['enrichies']['R2']['precision'])} / {pc(mesures['echantillon_500']['R2']['precision'])}), seuil non abaissé, gains du CSV v8 reproduits au centime ({n_csv} lignes)",
+        f"R2 {pc(mesures['enrichies']['R2']['precision'])} / {pc(mesures['echantillon_500']['R2']['precision'])}), seuil non abaissé, gains du CSV v9 reproduits au centime ({n_csv} lignes)",
         not mal, " ; ".join(mal[:5]))
 
 # K19 niveau estimé et gains : écriture (fichier, catalogue), démarches en attente seulement

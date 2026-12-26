@@ -7,7 +7,7 @@ BRUT="$(cd "$(dirname "${1:?chemin du fichier brut demarches.json}")" && pwd)/$(
 PRECEDENT="$(cd "$(dirname "${2:?chemin du fichier brut du 1er novembre 2025 (20251101075502-demarches.json)}")" && pwd)/$(basename "$2")"
 cd "$(dirname "$0")"
 mkdir -p out data
-cp ../../gains/demarches_gains_v8.csv data/
+cp ../../gains/demarches_gains_v9.csv data/
 for f in justice_hors_opendata justice_experts_publics justice_siren_cours_appel rdv_cdad_metabase; do cp "../$f.json" out/; done
 
 python3 scripts/01_extract_slim.py "$BRUT" data/demarches_slim.jsonl

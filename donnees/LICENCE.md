@@ -84,7 +84,7 @@ de `assistant/index.json` :
 |---|---|
 | `assistant/details_dn/*` | 12 439 (99 %) |
 | `assistant/contacts_dn/*` | 11 948 (95 %) |
-| `gains/demarches_gains_v8.csv` | 11 299 (90 %) |
+| `gains/demarches_gains_v9.csv` | 11 299 (90 %) |
 | `base-juridique/juridique_niveau1.csv` | 11 292 (90 %) |
 | `assistant/services_dn.json` | 10 332 (83 %) |
 

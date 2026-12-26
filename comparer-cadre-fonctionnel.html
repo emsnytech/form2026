@@ -124,7 +124,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
   <header>
     <h1>Comparer le cadre fonctionnel de votre outil de dématérialisation</h1>
     <p class="lede">Les chiffres publiés sur les gains de la dématérialisation valent pour un certain périmètre fonctionnel. Cette grille permet à chacun de vérifier, fonction par fonction, ce que couvre l'outil qu'il utilise, et de mesurer ce qui reste comparable. Elle mesure la couverture d'un périmètre commun : un taux de couverture n'est pas un jugement sur la qualité d'un outil, qui peut être excellent pour un autre usage.</p>
-    <p class="small">Paramètres version 8, octobre 2026. Vos réponses restent dans votre navigateur. Version de la page : 30 octobre 2026, révision 10.</p>
+    <p class="small">Paramètres version 9, décembre 2026. Vos réponses restent dans votre navigateur. Version de la page : 26 décembre 2026, révision 11.</p>
   </header>
 
 
@@ -237,7 +237,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
    ]},
    {t:"Identité et préremplissage",i:"Ce qui évite de redemander ce que l'État sait déjà.",f:[
     {id:"f7",l:"Identité du particulier préremplie par une identité numérique (FranceConnect ou équivalent)",w:"Économise la ressaisie de l'identité et la création d'un compte.",usg:[.5,.5,.5],tag:"u",note:"Gain de préremplissage d'identité non transposable."},
-    {id:"f8",l:"Données d'une entreprise récupérées à partir du SIRET (API Entreprise ou équivalent)",w:"Économise la saisie de la dénomination, de la forme juridique, du code d'activité.",note:"Gain de préremplissage des personnes morales (environ 3,6 M€ du cumul publié) non transposable."},
+    {id:"f8",l:"Données d'une entreprise récupérées à partir du SIRET (API Entreprise ou équivalent)",w:"Économise la saisie de la dénomination, de la forme juridique, du code d'activité.",note:"Gain de préremplissage des personnes morales (environ 4,3 M€ du cumul publié) non transposable."},
     {id:"f9",l:"Autres données obtenues à la source, ou justificatifs lus automatiquement (2D-Doc, titre d'identité)",w:"Premier pas de la trajectoire de la pièce vers la donnée.",note:"Trajectoire de la pièce à la donnée non engagée."},
     {id:"f10",l:"Préremplissage d'un dossier depuis un système tiers (simulateur, dossier précédent, autre application)",w:"Évite de ressaisir des informations déjà calculées.",comp:true}
    ]},
@@ -395,7 +395,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
     var r=compute(), rows=ALL.map(function(f){var a=ans[f.id]||"nsp";return"<tr><td>"+esc(f.l)+(f.comp?" (complémentaire)":"")+"</td><td>"+({oui:"Oui",partiel:"Partiellement",non:"Non",nsp:"À vérifier"})[a]+"</td></tr>"}).join("");
     var al=r.alerts.map(function(x){return"<li>"+esc(x.l)+" — "+esc(x.m)+"</li>"}).join("");
     var g=[0,1,2].map(function(i){return"<tr><td>"+LV[i]+"</td><td>"+fmt(r.admRef[i])+" min</td><td>"+rangeMin(r.adm[i][0],r.adm[i][1])+" min</td><td>"+fmt(r.usgRef[i])+" min</td><td>"+rangeMin(r.usg[i][0],r.usg[i][1])+" min</td></tr>"}).join("");
-    $("sheet").innerHTML='<h1>Fiche de comparaison du cadre fonctionnel</h1><p>Établie le '+new Date().toLocaleDateString("fr-FR")+' · paramètres version 8'+(toolById(tool)?' · outil : '+esc(toolById(tool).n)+' (préchargement indicatif, à vérifier)':'')+'</p>'+
+    $("sheet").innerHTML='<h1>Fiche de comparaison du cadre fonctionnel</h1><p>Établie le '+new Date().toLocaleDateString("fr-FR")+' · paramètres version 9'+(toolById(tool)?' · outil : '+esc(toolById(tool).n)+' (préchargement indicatif, à vérifier)':'')+'</p>'+
       '<h2>Couverture</h2><p>'+r.o+' oui · '+r.p+' partiellement · '+r.n+' non · '+r.q+' à vérifier, sur '+r.core+' fonctions de référence.</p>'+
       '<h2>Temps évité par dossier</h2><table><thead><tr><th>Complexité</th><th>Administration, référence</th><th>Administration, votre outil</th><th>Usagers, référence</th><th>Usagers, votre outil</th></tr></thead><tbody>'+g+'</tbody></table>'+
       '<h2>À ne pas comparer sans ajustement</h2><ul>'+(al||"<li>Aucun point.</li>")+'</ul>'+

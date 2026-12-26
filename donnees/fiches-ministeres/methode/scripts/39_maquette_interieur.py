@@ -92,7 +92,7 @@ fg, fs = FE["perimetre"], FE["sans_medailles_travail_agricoles"]; g_, gs = fg["g
 w(f"**{ME(g_['bas'])[:-3]} à {ME(g_['haut'])} de frais évités de {FE['periode'][0]} à {FE['periode'][1]}.** Administration : {ME(g_['admin_bas'])[:-3]} à {ME(g_['admin_haut'])} de coût de traitement évité. "
   f"Usagers : {ME(g_['usagers_bas'])[:-3]} à {ME(g_['usagers_haut'])} de temps évité (envoi des pièces, préremplissage). "
   f"Sans les médailles d'honneur du travail et agricoles : {ME(gs['bas'])[:-3]} à {ME(gs['haut'])}. "
-  f"Les gains de chaque démarche sont repris du fichier `demarches_gains_v8` de FORM 2026, puis ramenés aux dossiers déposés pendant la période. Ce fichier couvre {p(fg['taux_couverture'])} des dossiers de la période "
+  f"Les gains de chaque démarche sont repris du fichier `demarches_gains_v9` de FORM 2026, puis ramenés aux dossiers déposés pendant la période. Ce fichier couvre {p(fg['taux_couverture'])} des dossiers de la période "
   f"({p(fs['taux_couverture'])} sans ces médailles). Les dossiers sont répartis au prorata des jours d'ouverture ; appliquée à toute la plateforme, la méthode retrouve "
   f"{FE['controle_utilisation_du_service']['part_retrouvee_min']} à {FE['controle_utilisation_du_service']['part_retrouvee_max']} % des dépôts mensuels publiés (jeu « Utilisation du service »), selon l'année ; "
   f"comme dans la fiche Éducation, les frais évités ne sont pas recalés sur ces dépôts. [Refaire le calcul avec le simulateur]({SIMU}). Ce sont des temps et des coûts valorisés, pas des économies budgétaires constatées. "
