@@ -1,5 +1,5 @@
 """Compléments de la fiche : dossiers estimés par année (prorata de la durée d'ouverture, calé sur les dépôts réels
-de la plateforme), carte par département, gains (fichier FORM 2026 demarches_gains_v9.csv), démarches candidates au
+de la plateforme), carte par département, gains (fichier FORM 2026 demarches_gains_v10.csv), démarches candidates au
 quotient familial (API Particulier). Usage : python3 05_complements.py <config.json> <sortie.json>"""
 import json, sys, re, csv, collections, datetime as dt
 cfg_path, out_path = sys.argv[1], sys.argv[2]
@@ -63,9 +63,9 @@ for k, D in dep.items():
                 "pub_t": sum(D["pub"].values()), "org_t": len(set().union(*D["org"].values())) if D["org"] else 0,
                 "dos_t": round(sum(D["dos"].values()))}
 
-# ---------- 3. Gains (FORM 2026, v9) ----------
+# ---------- 3. Gains (FORM 2026, v10) ----------
 G = {}
-for l in csv.DictReader(open(cfgc.get("gains", "data/demarches_gains_v9.csv"), encoding="utf-8")):
+for l in csv.DictReader(open(cfgc.get("gains", "data/demarches_gains_v10.csv"), encoding="utf-8")):
     G[int(l["demarche"])] = l
 def f(x):
     try: return float(x)

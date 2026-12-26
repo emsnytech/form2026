@@ -3444,7 +3444,7 @@
             <thead><tr><th></th><th style="text-align:right">Bas</th><th style="text-align:right">Central</th><th style="text-align:right">Haut</th></tr></thead>
             <tbody>
               <tr>
-                <td class="titre">Côté administration <sup class="codif" title="Calculé : ${fmtInt(d.nb_dossiers)} dossiers × coût de traitement évité par dossier (6,79 / 8,96 / 10,70 €, France Stratégie 2018), formule du jeu de gains v9 ; exact, indépendant du niveau">calculé</sup></td>
+                <td class="titre">Côté administration <sup class="codif" title="Calculé : ${fmtInt(d.nb_dossiers)} dossiers × coût de traitement évité par dossier (6,79 / 8,96 / 10,70 €, France Stratégie 2018), formule du jeu de gains v10 ; exact, indépendant du niveau">calculé</sup></td>
                 <td class="num">${fmtInt(d.gain_admin_bas_calcule)} €</td>
                 <td class="num">${fmtInt(d.gain_admin_central_calcule)} €</td>
                 <td class="num">${fmtInt(d.gain_admin_haut_calcule)} €</td>
@@ -3477,7 +3477,7 @@
     const fmtPct = v => v==null ? '—' : (v*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %';
     return `
       <div class="potentiel-panel">
-        <h3><span class="dot" style="background:${CERFA_NIVEAU_STYLE[niv].color}"></span>Gains estimés (version 9, décembre 2026)</h3>
+        <h3><span class="dot" style="background:${CERFA_NIVEAU_STYLE[niv].color}"></span>Gains estimés (version 10, décembre 2026)</h3>
         <div class="kv"><span class="k">Niveau</span><span class="v">
           <span class="badge" style="background:${CERFA_NIVEAU_STYLE[niv].soft};color:${CERFA_NIVEAU_STYLE[niv].color}">${CERFA_NIVEAU_STYLE[niv].label}</span>
         </span></div>

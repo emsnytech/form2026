@@ -13,7 +13,7 @@
 <meta property="og:description" content="Gains, coûts et retour sur investissement de la dématérialisation, depuis le 1er janvier et depuis le début du mois. Estimation modélisée, hypothèses publiées.">
 <meta property="og:url" content="https://emsnytech.github.io/form2026/compteur-roi.html">
 <meta name="twitter:card" content="summary">
-<meta name="page-version" content="2026-12-26-r9">
+<meta name="page-version" content="2026-12-26-r10">
 <link rel="stylesheet" href="commun.css">
 <style>
 :root{
@@ -156,7 +156,7 @@ footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font-si
     <p>Les gains sont des temps et des coûts valorisés, pas des économies budgétaires. <a href="https://emsnytech.github.io/form2026/note/">Lire la note</a>. Données : <a href="https://www.data.gouv.fr/datasets/utilisation-du-service-demarche-numerique-gouv-fr">Utilisation du service demarche.numerique.gouv.fr</a>.</p>
   </details>
 
-  <footer>Paramètres version 9, décembre 2026 (coût de création non compté). Données d'activité publiées par la plateforme sur data.gouv.fr. Le budget annuel de la plateforme (1,6 M€) est la référence du bilan 2025 de la plateforme. Version de la page : 26 décembre 2026, révision 9.</footer>
+  <footer>Paramètres version 10, décembre 2026 (coût de création non compté). Données d'activité publiées par la plateforme sur data.gouv.fr. Le budget annuel de la plateforme (1,6 M€) est la référence du bilan 2025 de la plateforme. Version de la page : 26 décembre 2026, révision 10.</footer>
 </div>
 
 <script>
@@ -175,8 +175,8 @@ footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font-si
     ratio_pub:9083/21909,           // démarches publiées / créées, 2025 (bilan 2025 ; data.gouv.fr)
     plateforme_annuel:1600000,      // référence 2025 : 1,6 M€ (bilan 2025, 4,3 M de dossiers)
     jour_agent:312.90, rate_pp:7.28, rate_pm:44.70, part_pp:.66,
-    admin:{bas:6.79,haut:10.70}, demat_min:{bas:{simple:2,modere:4,complexe:8},haut:{simple:9.5,modere:14.5,complexe:26.5}},
-    pre:{simple:[0.0399,0.7750],modere:[0.0579,1.0093],complexe:[0.0686,1.0725]},   // €/dossier [particulier, personne morale], écrit par scripts/gains_v9.py --propager
+    admin:{bas:6.79,haut:10.70}, demat_min:{bas:{simple:2,modere:4,complexe:8},haut:{simple:9,modere:14,complexe:26}},
+    pre:{simple:[0.0399,0.7750],modere:[0.0579,1.0093],complexe:[0.0686,1.0725]},   // €/dossier [particulier, personne morale], écrit par scripts/gains_v10.py --propager
     mix_dossiers:{simple:0.3342,modere:0.2972,complexe:0.3686},
     mix_demarches:{simple:11086/34094,modere:8532/34094,complexe:14476/34094},
     jours:{bas:{simple:.5,modere:2.5,complexe:7.5},central:{simple:1,modere:5,complexe:15},haut:{simple:4.2,modere:9.1,complexe:20}}
@@ -221,7 +221,7 @@ footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font-si
     return {a:tot,gb:gb,gh:gh,cb:cb,cc:cc,ch:ch,plat:plat,
       gAdmin:[tot.depo*P.g.admin.bas,tot.depo*P.g.admin.haut],gUsag:[tot.depo*(P.g.demat.bas+P.g.pre),tot.depo*(P.g.demat.haut+P.g.pre)],
       cMep:[tot.proc*P.c.bas.eur,tot.proc*P.c.haut.eur],
-      roiMin:ch>0?gb/ch:null,roiMax:cb>0?gh/cb:null,roiApp:(cb>0&&ch>0)?(gb/cb+gh/ch)/2:null,
+      roiMin:ch>0?gb/ch:null,roiMax:cb>0?gh/cb:null,roiApp:(cb>0&&ch>0)?[gb/cb,gh/ch]:null,
       netBB:gb-cb,netHH:gh-ch,netMin:gb-ch,netMax:gh-cb,
       platDos:tot.depo>0?plat/tot.depo:null,fullDosBas:tot.depo>0?cb/tot.depo:null,fullDosHaut:tot.depo>0?ch/tot.depo:null};
   }
@@ -265,9 +265,9 @@ footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font-si
     var cy=compute(n,1), cm=compute(n,n.m);
     $("rowsY").innerHTML=rows(cy); $("rowsM").innerHTML=rows(cm);
     $("roiY").textContent=(cy.plat>0?X(cy.gb/cy.plat)+" à "+X(cy.gh/cy.plat)+"\u00a0€":"–");
-    $("roiYs").innerHTML="Depuis 2018 (note) : 1 € investi, 24 à 45 € de gains.<br>En imputant aussi la mise en place des services : 1 € de coût, "+(cy.roiApp==null?"–":X(cy.roiMin)+" à "+X(cy.roiMax)+" € de gains (≈ "+X(cy.roiApp)+" appariés)");
+    $("roiYs").innerHTML="Depuis 2018 (note) : 1 € investi, 24 à 45 € de gains.<br>En imputant aussi la mise en place des services : 1 € de coût, "+(cy.roiApp==null?"–":X(cy.roiMin)+" à "+X(cy.roiMax)+" € de gains ("+X(cy.roiApp[0])+" entre hypothèses basses, "+X(cy.roiApp[1])+" entre hautes)");
     $("roiM").textContent=(cm.plat>0?X(cm.gb/cm.plat)+" à "+X(cm.gh/cm.plat)+"\u00a0€":"–");
-    $("roiMs").innerHTML=cm.roiApp==null?"Le mois commence":"En imputant aussi la mise en place des services : 1 € de coût, "+X(cm.roiMin)+" à "+X(cm.roiMax)+" € de gains (≈ "+X(cm.roiApp)+" appariés)";
+    $("roiMs").innerHTML=cm.roiApp==null?"Le mois commence":"En imputant aussi la mise en place des services : 1 € de coût, "+X(cm.roiMin)+" à "+X(cm.roiMax)+" € de gains ("+X(cm.roiApp[0])+" entre hypothèses basses, "+X(cm.roiApp[1])+" entre hautes)";
     dots("dotsY",cy.plat>0?cy.gb/cy.plat:0,cy.plat>0?cy.gh/cy.plat:0); dots("dotsM",cm.plat>0?cm.gb/cm.plat:0,cm.plat>0?cm.gh/cm.plat:0);
     $("pYsub").textContent=cy.a.est?"dont le mois en cours, estimé":"";
     $("pMsub").textContent=MOIS[n.m-1]+" "+n.y+(cm.a.est?" · extrapolé":"");

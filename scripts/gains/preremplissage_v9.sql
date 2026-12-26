@@ -1,4 +1,4 @@
--- Gains du préremplissage, version 9 (décembre 2026). Lancé par scripts/gains_v9.py --construire, jamais seul :
+-- Gains du préremplissage, version 9 (décembre 2026). Inchangé en version 10. Lancé par scripts/gains_v10.py --construire, jamais seul :
 -- le script attache form.duckdb (base f, lecture seule) et le CSV v8 (vue csv), puis lit la sortie.
 -- Tout est en secondes par dossier. Une information vaut 10 s, moitié moins si le champ est facultatif.
 

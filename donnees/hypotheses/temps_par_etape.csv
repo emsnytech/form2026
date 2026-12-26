@@ -11,6 +11,5 @@ usager;Remplir un PDF sans aide ni contrôle de saisie;3;5;10;hypothèse de l'au
 usager;Numériser et joindre les pièces à un courriel;2;4;8;hypothèse de l'auteur
 usager;Répondre aux relances pour pièce manquante;2;3;5;hypothèse de l'auteur
 usager;Relancer pour connaître l'état du dossier;2;2;3;hypothèse de l'auteur
-usager;Ressaisir son identité (sans identité numérique);0.5;0.5;0.5;hypothèse de l'auteur
-usager;Haut : ensemble des étapes;9.5;14.5;26.5;somme
+usager;Haut : ensemble des étapes;9;14;26;somme
 usager;Bas : envoi des pièces seul;2;4;8;étape « numériser et joindre »
