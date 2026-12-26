@@ -91,6 +91,8 @@ a.mode.cerfa{color:var(--accent);text-decoration:underline;text-underline-offset
 .retours-spp blockquote{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink)}
 .retours-src{margin:4px 0 6px;font-size:12.5px;color:var(--muted)}.retours-src+.retours-src{margin-top:0}
 .symb-det .retours-src a{font-size:12.5px}
+.note-regle{display:block;font-size:14px;line-height:1.4;margin-top:4px}
+.comprendre .rien{margin:0 0 var(--esp-1)}.comprendre .rien span{font-size:inherit;color:inherit}.comprendre .rien a{font-size:14px}
 .rien{display:flex;gap:8px;align-items:flex-start;margin:0;padding:10px 14px;border-left:4px solid var(--accent);background:var(--doux);border-radius:0 8px 8px 0;font-weight:500}
 .promesse{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.promesse .ligne-stats{flex:1 1 22rem}.ligne-ia{margin:0}
 /* Boutons : style commun du site (commun.css), dans la couleur du répertoire. */
@@ -785,9 +787,23 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
   // perdu mon enfant » (décès ou enfant introuvable) : la page affiche d'abord le bloc des deux sens (Urgence.perdu).
   let PROCHE_Q = null, PROCHE_R = null;
   function proche(q) {
-    const T = BESOINS && BESOINS.proche; if (!T) return null;
+    const T = BESOINS && BESOINS.proche; if (!T && !(BESOINS && BESOINS.sujets)) return null;
     if (PROCHE_Q === q) return PROCHE_R;
-    PROCHE_Q = q; return (PROCHE_R = prochePour(T, q));
+    PROCHE_Q = q; return (PROCHE_R = sujet(q) || (T ? prochePour(T, q) : null));
+  }
+  // Sujets dont la réponse est fixée par l'éditeur (besoins.json, « sujets » : brocante) : même forme de table, même réponse.
+  function sujet(q) {
+    const S = BESOINS.sujets; if (!S) return null;
+    const n = " " + norm(q) + " ", dit = (l) => (l || []).some((x) => n.includes(" " + x + " "));
+    const c = S.cas.find((x) => x.si.every(dit) && !dit(x.sauf));
+    return c ? { perdue: false, seul: false, sujet: true, cas: c.cle, principal: c.fiches[0], ids: c.fiches } : null;
+  }
+  // « Rien à faire » (rien_a_faire.json) : la phrase, puis ce qui reste à faire (« complement »), sauf si la question l'écarte
+  // (« sur un terrain privé » : pas d'autorisation d'occupation du domaine public).
+  function rienAFaire(r, q) {
+    if (!r || !r.raf) return [];
+    const [phrase, fiche, c] = r.raf, n = " " + norm(q || "") + " ";
+    return [{ phrase, fiche }, ...(c && !(c.sauf || []).some((x) => n.includes(" " + x + " ")) ? [{ phrase: c.phrase, fiche: c.fiche }] : [])];
   }
   function prochePour(T, q) {
     const n = " " + norm(String(q || "").replace(/œ/gi, "oe")) + " ", alt = (l) => "(?:" + l.join("|") + ")", re = (s) => new RegExp(s);
@@ -1486,6 +1502,8 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     if (/Question-réponse/.test(r.ty || "") && !annexeNommee(r, q) && !(opt.tete === r && titrePorteTout(q, r))) return false;
     const po = porteeDe(r);
     if (po !== "nat" && !(po === "dep" && d && depDe(r) === d)) return false;
+    // Démarche réservée à une commune (portees_corrigees.json, « commune ») : seulement si la question nomme cette commune.
+    if (r.co && !lieux(q).lieux.some((l) => l.code === r.co)) return false;
     if ((!pub || pub === "particulier") && (RESERVEE_PROS.test(r.t + " " + (r.d || "")) || VARIANTE_EMPLOYEUR.test(r.t))) return false;
     return true;
   }
@@ -1822,7 +1840,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
+  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, rienAFaire, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);
 /*moteur:fin*/</script>
@@ -2609,9 +2627,8 @@ document.addEventListener("click", (ev) => {
 });
 // « Rien à faire » : phrase validée par l'éditeur (rien_a_faire.json → clé « raf » de l'index), avec la fiche qui le dit.
 function rienAFaire(r) {
-  const R = Moteur.symboles(r, META || {}).rien || (r.raf ? { phrase: r.raf[0], fiche: r.raf[1] } : null); if (!R) return "";
-  const f = rec(R.fiche);
-  return `<p class="rien">${ico("circle-check")}<span>${esc(R.phrase)}${f ? ` <a class="avant-src" href="${esc(f.u)}" target="_blank" rel="noopener">source</a>` : ""}</span></p>`;
+  // Moteur.rienAFaire : la phrase, puis ce qui reste à faire, s'il y a lieu (brocante dans la rue : accord de la mairie).
+  return Moteur.rienAFaire(r, QCOUR).map((R, i) => { const f = rec(R.fiche); return `<p class="rien">${ico(i ? "building" : "circle-check")}<span>${esc(R.phrase)}${f ? ` <a class="avant-src" href="${esc(f.u)}" target="_blank" rel="noopener">source</a>` : ""}</span></p>`; }).join("");
 }
 // Dans le bloc de chaque démarche : la date limite de dépôt (Moteur.ligneLimite), puis la place du contact du service, que
 // ou_aller.js remplit (service, adresse, téléphone, courriel, horaires, « Voir sur la carte »).
@@ -2706,14 +2723,17 @@ function carteAussi(f) {
   el.hidden = false;
   ajouterLien(f.t, f.u, "service-public.gouv.fr"); rs.forEach((x) => ajouterLien(x.t, lienSp(x), "service-public.gouv.fr"));
 }
-function carteComprendre(f) {
+// tete : la fiche est la réponse (pas de « Votre démarche » au-dessus) ; la phrase « Rien à faire » vient alors ici.
+function carteComprendre(f, tete) {
   const el = $("carte-comprendre"); if (!f) { el.hidden = true; return; }
-  el.innerHTML = `<h2 id="h-comprendre">Comprendre</h2><a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.t)}</a><span>Fiche officielle · service-public.gouv.fr</span>`;
+  el.innerHTML = `<h2 id="h-comprendre">Comprendre</h2>${tete ? rienAFaire(f) : ""}<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.t)}</a><span>Fiche officielle · service-public.gouv.fr</span>${noteRegle(f)}`;
   el.hidden = false; ajouterLien(f.t, f.u, "service-public.gouv.fr");
 }
 // Formulaire jumeau (Moteur.formulairePapierHtml, liste éditoriale formulaires_jumeaux.json) : sous une démarche en ligne,
 // « Formulaire papier équivalent : cerfa n° … », et la remarque de couverture de la fiche s'il y en a une.
 const lignePapier = (r) => { const h = Moteur.formulairePapierHtml ? Moteur.formulairePapierHtml(IX, r) : ""; return h ? `<span class="papier">${h}</span>` : ""; };
+// Règle changée (descriptions_corrigees.json, « note ») : dite sous le titre, là où la description ne s'affiche pas.
+const noteRegle = (r) => r && r.nt ? `<span class="note-regle">${esc(r.nt)}</span>` : "";
 function autresPistes(reste) {
   const n = reste.reduce((s, r) => s + 1 + ((Moteur.regroupements && Moteur.regroupements.get(r.id)) || []).length, 0);
   $("autres").hidden = !reste.length; $("autres-titre").textContent = `Autres pistes (${n})`;
@@ -2721,7 +2741,7 @@ function autresPistes(reste) {
     const g = (ORIGINE === "simple" && Moteur.regroupements && Moteur.regroupements.get(r.id)) || [];
     const lien = r.k === "dn" ? dnUrl(r) : lienSp(r);
     const meta = r.k === "dn" ? `Démarche en ligne · ${nomOrg(r)}${Moteur.depEffectif(r) ? " · " + Moteur.depEffectif(r) : r.po === "nat" ? " · nationale" : " · département inconnu"}` : `${typeLib(r)} · service-public.gouv.fr`;
-    return `<li><a href="${esc(lien)}" target="_blank" rel="noopener">${esc(r.t)}</a><span class="meta">${esc(meta)}${r.po === "inc" ? " · démarche locale, vérifiez qu'elle concerne votre commune" : ""}</span>${lignePapier(r)}`
+    return `<li><a href="${esc(lien)}" target="_blank" rel="noopener">${esc(r.t)}</a><span class="meta">${esc(meta)}${r.po === "inc" ? " · démarche locale, vérifiez qu'elle concerne votre commune" : ""}</span>${noteRegle(r)}${lignePapier(r)}`
       + (g.length ? `<details><summary>+ ${g.length} autre${g.length > 1 ? "s" : ""} démarche${g.length > 1 ? "s" : ""} de ${esc(nomOrg(r))}</summary><ul>${g.map((x) => `<li><a href="${esc(dnUrl(x))}" target="_blank" rel="noopener">${esc(x.t)}</a> ${esc(x.dep || "")}</li>`).join("")}</ul></details>` : "") + `</li>`;
   }).join("");
 }
@@ -2772,7 +2792,7 @@ function cartePossibles(l) {
 }
 // extra : { possibles, fiche } — recherche simple (Moteur.choisir) ou ligne de l'accueil (Moteur.reponseLigne).
 function afficherResultats(liste, q, origine, principalDonne, extra = {}) {
-  ORIGINE = window.ORIGINE_RESULTATS = origine; QCOUR = q; LIENS = []; $("rep-suite").hidden = true; majAutreMode();
+  ORIGINE = window.ORIGINE_RESULTATS = origine; window.GUICHET_COMMUNE = false; QCOUR = q; LIENS = []; $("rep-suite").hidden = true; majAutreMode();
   if (origine !== "simple" && origine !== "ligne") { window.DEMANDER_LIEU = ""; window.DEPS_EN_LIGNE = []; window.relancerReponse = null; }
   const opt = { pub: $("pub").value, dep: $("dep").value };
   // « Votre démarche » : donnée par Moteur.choisir (seulement si elle est sûre) ou par la ligne de l'accueil ; pour une
@@ -2790,7 +2810,10 @@ function afficherResultats(liste, q, origine, principalDonne, extra = {}) {
     commentCherche(q); vueReponse(); return;
   }
   window.BESOINS_SANS_LIEU = false;
-  const principal = principalDonne !== undefined ? principalDonne : Moteur.principalDe(liste, q, opt);
+  // Sujet dont la réponse est fixée par l'éditeur (besoins.json, « sujets » : brocante) : sa fiche en tête, aussi sous une
+  // réponse préparée ; jamais « Aussi pour vous » à côté.
+  const sujet = origine !== "ligne" ? Moteur.proche(q) : null, duSujet = sujet && sujet.sujet ? liste.find((r) => r.id === sujet.principal) : null;
+  const principal = principalDonne !== undefined ? principalDonne : duSujet ? duSujet : Moteur.principalDe(liste, q, opt);
   const possibles = (extra.possibles || []).filter((r) => r !== principal);
   // Rien de pertinent (recherche simple) : aucune carte, une invitation à reformuler, avec des exemples.
   // Seuil de pertinence de la règle France services (Moteur.pertinence : moitié du meilleur score, et deux termes de la
@@ -2826,16 +2849,18 @@ function afficherResultats(liste, q, origine, principalDonne, extra = {}) {
     const score = new Map(tous.map((x) => [x.r.id, x.score]));
     aussi = lieesComprendre.find((f) => (score.get(f.id) || 0) >= meilleur / 4 && Moteur.termeAuTitre(q, f)) || null;
   }
-  aussi = aussi || (P ? fiches.find((f) => utile(f) && P.pertinente(f.id) && Moteur.titreSur(IX, q, f)) : null) || null;
+  aussi = duSujet ? null : aussi || (P ? fiches.find((f) => utile(f) && P.pertinente(f.id) && Moteur.titreSur(IX, q, f)) : null) || null;
   window.PRINCIPAL = ligne ? principal : (comprendre || possibles[0] || null);
-  carteDemarche(ligne ? principal : null); cartePossibles(ligne ? [] : possibles); carteAussi(aussi); carteComprendre(comprendre);
+  carteDemarche(ligne ? principal : null); cartePossibles(ligne ? [] : possibles); carteAussi(aussi); carteComprendre(comprendre, origine === "simple" && comprendre === principal);
   // Sans démarche sûre en tête : « Démarches possibles » d'abord (s'il y en a), puis la fiche officielle.
   if (ligne) $("carte-ou").after($("carte-comprendre")); else $("carte-possibles").after($("carte-comprendre"));
   // Recherche simple sans démarche sûre, sans démarche possible pertinente ni fiche « Comprendre » : l'invitation à
   // reformuler, à la place. Avec une fiche « Comprendre », le message habituel (la démarche n'existe peut-être pas en ligne).
   if (!ligne && !possibles.length && !comprendre && origine === "simple") { $("rep-autrement").innerHTML = invitationReformuler(); $("rep-autrement").hidden = false; }
-  else if (!ligne && !possibles.some((r) => r.k === "dn") && origine !== "ligne") { $("rep-manque").innerHTML = avecSignaler(MESSAGES.manque); $("rep-manque").hidden = false; }
-  window.CARTES_TETE = [ligne ? principal : comprendre, aussi, ligne ? comprendre : principal, ...possibles].filter(Boolean);  // « Où aller » cherche le guichet de ces cartes
+  else if (!ligne && !possibles.some((r) => r.k === "dn") && origine !== "ligne" && !(principal && principal.raf)) { $("rep-manque").innerHTML = avecSignaler(MESSAGES.manque); $("rep-manque").hidden = false; }
+  // « Rien à faire », sauf une chose (brocante dans la rue : accord de la mairie) : « Où aller » donne le guichet de cette chose.
+  const reste1 = Moteur.rienAFaire(principal, q)[1]; window.GUICHET_COMMUNE = !!reste1;
+  window.CARTES_TETE = [reste1 && rec(reste1.fiche), ligne ? principal : comprendre, aussi, ligne ? comprendre : principal, ...possibles].filter(Boolean);  // « Où aller » cherche le guichet de ces cartes
   // Sans démarche en ligne en tête, le premier résultat (modèle de lettre, outil…) reste dans « Autres pistes ».
   autresPistes(liste.filter((r) => (r !== principal || !ligne) && r !== aussi && r !== comprendre && !possibles.includes(r)));
   commentCherche(q);
@@ -2967,7 +2992,7 @@ function qualites(r) {
     delais_constates: S.delais ? S.delais.url : "",
     simplicite: S.simp.map((s) => `${s.texte} (${s.detail} ; ${s.surete === "déclaré" ? "déclaré par l'administration" : "constaté dans la démarche"})`),
     accessibilite: S.acc ? `${S.acc.texte} (${S.acc.detail})` : "", vigilance: S.vig.map((v) => `${v.texte} (${v.detail})`),
-    ...(S.rien ? { rien_a_faire: S.rien.phrase } : {}) };
+    ...(S.rien ? { rien_a_faire: Moteur.rienAFaire(r, QCOUR).map((x) => x.phrase).join(" ") } : {}) };
 }
 function details(r) { return { ...detailsBruts(r), ...qualites(r) }; }
 function detailsBruts(r) {
@@ -3474,12 +3499,14 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     if (!tete || window.BESOINS_SANS_LIEU || (regle(tete) && regle(tete).identite)) return;
     TETE = tete;
     const titre = `<h2 id="h-contacts">Contacts utiles</h2>`, ANNUAIRE_DILA = "Annuaire de l'administration (DILA)";
-    const c = COMMUNE && !COMMUNE.devine ? COMMUNE : null;
+    // window.GUICHET_COMMUNE (donné par la page : brocante dans la rue, accord de la mairie) : la commune nommée dans la question
+    // suffit à donner sa mairie ; sans commune, le lien vers l'Annuaire, jamais la préfecture.
+    const mairie = !!window.GUICHET_COMMUNE, c = COMMUNE && (!COMMUNE.devine || mairie) ? COMMUNE : null;
     const dep = $("dep").value || (Moteur.departementConnu ? Moteur.departementConnu($("q").value, "") : "") || (c ? c.dep : "");
     const g = regle(tete), A = await contactsPublies(tete); if (n !== CONTACTS_N) return;
     let types = null, lieu = null;
     if (c) { types = g && g.types ? g.types : A.pivots.length ? A.pivots : ["prefecture"]; lieu = c; }
-    else if (dep && Moteur.communePrincipale) { types = ["prefecture"]; if (g && g.collectivite === "departement") types = g.types; const L = lieuNomme($("q").value); lieu = L && L.codes.length === 1 && L.deps[0] === dep ? { nom: L.nom, code: L.codes[0], dep } : Moteur.communePrincipale(dep); }   // commune nommée et sans homonyme, sinon ville principale
+    else if (dep && !mairie && Moteur.communePrincipale) { types = ["prefecture"]; if (g && g.collectivite === "departement") types = g.types; const L = lieuNomme($("q").value); lieu = L && L.codes.length === 1 && L.deps[0] === dep ? { nom: L.nom, code: L.codes[0], dep } : Moteur.communePrincipale(dep); }   // commune nommée et sans homonyme, sinon ville principale
     const rdv = await ligneRdv(g, dep); if (n !== CONTACTS_N) return;
     const sources = A.src ? [A.src] : [];
     // (a) est affiché dans le bloc de la démarche (remplirContactsDemarches) : ici, (b) et, en dernier recours, (c). Si (a)
@@ -3497,7 +3524,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     // Sans API (version avec assistant) : la préfecture d'un département sans commune, lue dans prefectures.json (seulement
     // sans guichet connu ou pour la préfecture : une démarche de la Caf ou du département renvoie à l'Annuaire) ; sinon le
     // service est cherché sur l'Annuaire lui-même, pour le territoire connu (rien n'est écrit à la main).
-    if (SANS_API && !c && dep && (!g || (g.types || []).includes("prefecture"))) {
+    if (SANS_API && !c && dep && !mairie && (!g || (g.types || []).includes("prefecture"))) {
       let P = null; try { P = await chargerPrefectures(); } catch (e) { P = null; }
       if (n !== CONTACTS_N) return;
       const p = P && (P.prefectures || []).find((x) => x.dep === dep);

@@ -1,5 +1,5 @@
 {
- "objet": "« Rien à faire » : une phrase en tête de réponse quand la fiche dit explicitement qu'il n'y a pas de démarche à faire (inscription d'office, versement sans demande). Seules les entrées de « valides » sont affichées, pour les démarches de leur champ ids. Chaque entrée : ids (démarches de l'index), phrase (reprise de la fiche, sans rien ajouter), fiche (SP-F… où la fiche le dit), valide_le (date de validation par l'éditeur). « propositions » : phrases repérées automatiquement dans les fiches, hors de tout cas, à relire ; la plupart sont conditionnelles et ne valent que pour une partie des situations. Aucune n'est affichée.",
+ "objet": "« Rien à faire » : une phrase en tête de réponse quand la fiche dit explicitement qu'il n'y a pas de démarche à faire (inscription d'office, versement sans demande). Seules les entrées de « valides » sont affichées, pour les démarches de leur champ ids. Chaque entrée : ids (démarches de l'index), phrase (reprise de la fiche, sans rien ajouter), fiche (SP-F… où la fiche le dit), valide_le (date de validation par l'éditeur). « propositions » : phrases repérées automatiquement dans les fiches, hors de tout cas, à relire ; la plupart sont conditionnelles et ne valent que pour une partie des situations. Aucune n'est affichée. « complement » (facultatif) : ce qui reste à faire, avec sa propre fiche ; « sauf » : mots de la question qui le retirent.",
  "valides": [
   {
    "ids": [
@@ -16,6 +16,33 @@
    "phrase": "Si votre propriété n'a pas été modifiée dans l'année, vous n'avez rien à faire.",
    "fiche": "SP-F59",
    "valide_le": "2026-11-23"
+  },
+  {
+   "ids": [
+    "SP-F22397"
+   ],
+   "phrase": "Depuis le 26 novembre 2026, une brocante, un vide-grenier ou une autre vente au déballage ne se déclare plus en mairie.",
+   "fiche": "SP-F22397",
+   "valide_le": "2026-12-26",
+   "complement": {
+    "phrase": "Dans un espace public (rue, place, parc), il faut toujours demander à la mairie une autorisation d'occupation du domaine public.",
+    "fiche": "SP-F31613",
+    "sauf": [
+     "terrain prive",
+     "parking prive",
+     "lieu prive",
+     "propriete privee",
+     "espace prive",
+     "chez moi",
+     "chez nous",
+     "mon jardin",
+     "notre jardin",
+     "mon garage",
+     "ma cour",
+     "ma maison",
+     "mon terrain"
+    ]
+   }
   }
  ],
  "propositions": [

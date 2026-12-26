@@ -414,6 +414,10 @@ def descriptions(ix):
     t1, a1 = DC.appliquer(e, "Texte nouveau de la DILA"); t2, a2 = DC.appliquer(e, "Texte  d'origine ")
     verifie("DC3 texte de la DILA changé : alerte, correction gardée ; cas faux (même texte, aux espaces près) : aucune alerte",
             t1 == "Texte corrigé" and a1 and "ALERTE" in a1 and t2 == "Texte corrigé" and a2 is None, f"{a1} / {a2}")
+    e = dict(e, modifiee="2026-07-24"); t1, a1 = DC.appliquer(e, "Texte d'origine", "2027-01-10"); t2, a2 = DC.appliquer(e, "Texte d'origine", "2026-07-24")
+    mauvaise = DC.valider({"corrections": [dict(e, modifiee="juillet")]})
+    verifie("DC4 fiche mise à jour par la DILA, même texte : alerte, correction gardée ; cas faux (même date) : aucune alerte ; date mal écrite refusée",
+            t1 == t2 == "Texte corrigé" and a1 and "ALERTE" in a1 and a2 is None and bool(mauvaise), f"{a1} / {a2} / {mauvaise}")
 
 
 def sous_prefectures(ix):
