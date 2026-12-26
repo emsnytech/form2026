@@ -153,6 +153,7 @@ for num,a in desc.items():
     # y en a plusieurs (« z ») ; un seul, c'est le cas ordinaire, déjà porté par l'organisme.
     _z=desc.get(num,[None]*5)[4] if len(desc.get(num,[]))>4 else None
     if isinstance(_z,list) and len(_z)>=2: recs[-1]['z']=[clean(x,120) for x in _z]
+    if corr and corr.get('commune'): recs[-1]['co']=corr['commune']
     if corr: recs[-1]['po_declaree']=po_decl; recs[-1]['dep_declare']=dep_decl
     elif po=='dep' and dep_adresse: recs[-1]['dep_declare']=dep_adresse
     if titre_technique(titre): recs[-1]['tc']=1; techniques.append({'id':'DN-%d'%num,'n':nd or 0,'portee':po,'titre':titre,'code':titre_technique(titre)})
@@ -162,9 +163,6 @@ print('portée des démarches en ligne :',dict(portee),'; départements déduits
 print('portées corrigées par l\'éditeur :',len(corr_appliquees),corr_appliquees)
 _absentes=sorted(set(CORRECTIONS)-set(corr_appliquees))
 if _absentes: print('ATTENTION portées corrigées sans démarche dans l\'export :',_absentes)
-print('Écartées par l\'éditeur (exclusions_editeur.json) :',', '.join(f"{i} ({EXCLUSIONS[i]['motif']}, {EXCLUSIONS[i]['date']})" for i in excl_appliquees) or 'aucune')
-_x_absentes=sorted(set(EXCLUSIONS)-set(excl_appliquees))
-if _x_absentes: print('ATTENTION exclusions de l\'éditeur sans démarche dans l\'export :',_x_absentes)
 print('portée nationale affinée :',{k:len(v) for k,v in affines.items()},'; titres techniques :',len(techniques),'; département déclaré différent de celui du titre (« en / dans ») :',len(declares_divergents))
 if A.rapport:
     json.dump({'declares_divergents':declares_divergents,'recettes':recettes,'recettes_gardees':recettes_gardees,'affines':affines,'techniques':techniques,'portee':dict(portee),'formes':dict(formes),'exemples':random.Random(20261120).sample(deduits,min(15,len(deduits))),'ecarts':ecarts,'deduits':deduits},
@@ -183,11 +181,12 @@ for l in open(UP+'/dila/dila_liens_demarches.jsonl'):
     if not g['slug'].startswith('https'): liens[g['fiche_id']].append(g['slug'])
 dev={x['fiche_id']:x for x in embedded('data-dila')}
 SKIP={'Dossier','Recherche guidée','Outil de recherche','outilRechercheNG'}
-seen=set(); n0=len(recs)
+seen=set(); n0=len(recs); MODIF_DILA={}
 for f in fiches:
     fid=f['fiche_id']
     if fid in seen or not f['titre'] or f['type'] in SKIP or fid[0] not in 'FR': continue
-    seen.add(fid)
+    seen.add(fid); MODIF_DILA['SP-'+fid]=(f.get('date_maj') or '').replace('modified','').strip()
+    if 'SP-'+fid in EXCLUSIONS: excl_appliquees.append('SP-'+fid); continue
     aud=f['audience'] or 'Particuliers'
     base='particuliers' if 'Particuliers' in aud else ('professionnels-entreprises' if 'Professionnels' in aud else 'associations')
     g=forms.get(fid,{}); x=dev.get(fid,{})
@@ -195,14 +194,18 @@ for f in fiches:
       'th':f['theme'] or '','ev':x.get('evenement') or '','u':'https://www.service-public.gouv.fr/%s/vosdroits/%s'%(base,fid),
       'l':g.get('lien_web_url') or '','cerfa':g.get('numero_cerfa') or '','docs':list(dict.fromkeys(docs.get(fid,[])))[:10],'dn':liens.get(fid,[])[:5],
       'm':x.get('modalite') or ''})
+print('Écartées par l\'éditeur (exclusions_editeur.json) :',', '.join(f"{i} ({EXCLUSIONS[i]['motif']}, {EXCLUSIONS[i]['date']})" for i in excl_appliquees) or 'aucune')
+_x_absentes=sorted(set(EXCLUSIONS)-set(excl_appliquees))
+if _x_absentes: print('ATTENTION exclusions de l\'éditeur sans démarche dans l\'export :',_x_absentes)
 # Descriptions corrigées par l'éditeur (donnees/assistant/descriptions_corrigees.json) : liste éditoriale, jamais de règle
 # automatique. Le texte corrigé remplace la description (« d ») ; le texte du jour de la DILA reste dans « d_dila ».
 import descriptions_corrigees as _DC
 DESC_CORR=_DC.charger(); _dc_vues=set()
 for _r in recs:
-    _e=DESC_CORR.get(_r['id']) if _r['k']=='sp' else None
+    _e=DESC_CORR.get(_r['id'])
     if not _e: continue
-    _txt,_al=_DC.appliquer(_e,_r['d']); _r['d_dila']=_r['d']; _r['d']=clean(_txt,420); _dc_vues.add(_r['id'])
+    _txt,_al=_DC.appliquer(_e,_r['d'],MODIF_DILA.get(_r['id'],'')); _r['d_dila']=_r['d']; _r['d']=clean(_txt,420); _dc_vues.add(_r['id'])
+    if _e.get('note'): _r['nt']=_e['note']
     if _al: print(_al)
 print('Descriptions corrigées par l\'éditeur (descriptions_corrigees.json) :',', '.join(sorted(_dc_vues)) or 'aucune')
 for _i in sorted(set(DESC_CORR)-_dc_vues): print('ATTENTION descriptions corrigées sans fiche dans l\'export :',_i)
@@ -464,7 +467,7 @@ if os.path.exists(RAF):
     par_id={r['id']:r for r in recs}
     for e in json.load(open(RAF))['valides']:
         for i in e['ids']:
-            if i in par_id: par_id[i]['raf']=[e['phrase'],e['fiche']]
+            if i in par_id: par_id[i]['raf']=[e['phrase'],e['fiche']]+([e['complement']] if e.get('complement') else [])
             else: print('ATTENTION rien_a_faire.json : démarche absente de l\'index :',i)
 # Formulaires jumeaux (donnees/assistant/formulaires_jumeaux.json) : liste éditoriale, jamais de règle automatique. La fiche
 # du cerfa reçoit « fj » : l'id de son équivalent en ligne (« eq ») et, s'il y en a une, la remarque de couverture (« rq »).

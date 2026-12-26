@@ -6,6 +6,8 @@
 - VD1 « violences conjugales » : sous « Votre démarche », la fiche SP-F12544 (« Violences conjugales »), avec le 17, le 114,
   le 3919 et le 116 006 ;
 - VD2 cas faux : la même page servie avec les contacts de SP-F12544 vidés (contacts_sp.json) perd les numéros, et VD1 le voit.
+- VD3 brocante (déclaration supprimée le 26 novembre 2026) : la page affiche l'information en tête, l'accord de la mairie sauf
+  sur un terrain privé, et aucun bouton « Faire la démarche » ; VD4 cas faux : sans la table des sujets, VD3 le voit.
 Contrôle permanent : il ne change pas avec le moteur ; s'il échoue, la réponse d'urgence ne s'affiche plus comme avant.
 """
 import functools, http.server, json, re, sys, threading
@@ -72,11 +74,36 @@ def main():
         f = carte("violences conjugales", sans)
         fiche_f, nums_f = lecture(f)
         verifie("VD2 cas faux : contacts de SP-F12544 vidés, les numéros disparaissent et VD1 le voit", fiche_f and not all(nums_f.values()), str(nums_f))
+
+        def brocante(q, sans_sujets=False):
+            pg = nav.new_page(viewport={"width": 390, "height": 844}); err = []
+            pg.on("pageerror", lambda e: err.append(str(e)[:120]))
+            def route(r):
+                u = r.request.url
+                if not u.startswith(base): return r.fulfill(status=200, content_type="application/json", body="[]")
+                if sans_sujets and u.split("?")[0].endswith("/besoins.json"):
+                    b = json.loads((D / "besoins.json").read_text(encoding="utf-8")); b.pop("sujets", None)
+                    return r.fulfill(status=200, content_type="application/json", body=json.dumps(b, ensure_ascii=False))
+                return r.continue_()
+            pg.route("**/*", route)
+            pg.goto(base + "trouver-sa-demarche.html", timeout=120000)
+            pg.wait_for_function("() => !document.getElementById('chercher').disabled", timeout=120000)
+            pg.evaluate("(q) => { document.getElementById('q').value = q; document.getElementById('chercher').click(); }", q)
+            pg.wait_for_function("() => !document.getElementById('vue-reponse').hidden", timeout=60000)
+            pg.wait_for_timeout(1500)
+            c = pg.evaluate("() => ({texte: document.getElementById('carte-comprendre').innerText, bouton: !document.getElementById('carte-demarche').hidden})")
+            pg.close()
+            return ("ne se déclare plus en mairie" in c["texte"], "autorisation d'occupation du domaine public" in c["texte"], c["bouton"], len(err))
+
+        lus = {q: brocante(q) for q in ("Je veux organiser une brocante dans ma rue", "cerfa 13939", "organiser une brocante sur un terrain privé")}
+        attendus = dict(zip(lus, ((True, True, False, 0), (True, True, False, 0), (True, False, False, 0))))
+        verifie("VD3 brocante, cerfa 13939 : « ne se déclare plus en mairie » en tête, accord de la mairie sauf terrain privé, pas de « Faire la démarche »", lus == attendus, str(lus))
+        verifie("VD4 cas faux : sans la table des sujets, l'information n'est plus en tête et VD3 le voit", not brocante("cerfa 13939", True)[0])
         nav.close()
     srv.shutdown()
 
 
 if __name__ == "__main__":
     main()
-    print("« Votre démarche » (violences conjugales) : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
+    print("« Votre démarche » (violences conjugales, brocante) : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
     sys.exit(1 if echecs else 0)

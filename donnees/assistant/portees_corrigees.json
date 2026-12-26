@@ -1,5 +1,5 @@
 {
-  "objet": "Portées corrigées par l'éditeur pour l'index du répertoire « Où faire sa démarche ? » : liste éditoriale, jamais de règle automatique. build_index.py applique la portée retenue (nat : nationale, dep : départementale, inc : locale, département inconnu) et garde dans l'index la portée et le département déclarés (po_declaree, dep_declare). Une référence absente de l'export est signalée.",
+  "objet": "Portées corrigées par l'éditeur pour l'index du répertoire « Où faire sa démarche ? » : liste éditoriale, jamais de règle automatique. build_index.py applique la portée retenue (nat : nationale, dep : départementale, inc : locale, département inconnu) et garde dans l'index la portée et le département déclarés (po_declaree, dep_declare). Une référence absente de l'export est signalée. « commune » (facultatif, code Insee) : démarche réservée à une commune ; jamais « Votre démarche » si la question ne nomme pas cette commune (champ « co » de l'index).",
   "corrections": [
     {
       "id": "DN-161645",
@@ -141,6 +141,46 @@
       "departement": "",
       "motif": "aide instruite par la DGFiP, cellule GNR-BTP ; déclarée à Paris, 75",
       "date": "2026-12-24"
+    },
+    {
+      "id": "DN-105841",
+      "portee": "dep",
+      "departement": "38",
+      "commune": "38140",
+      "motif": "manifestation, réservée aux associations de Crolles",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "DN-14462",
+      "portee": "dep",
+      "departement": "31",
+      "commune": "31113",
+      "motif": "manifestation, réservée aux associations et écoles de Castanet-Tolosan",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "DN-6627",
+      "portee": "dep",
+      "departement": "47",
+      "commune": "47031",
+      "motif": "occupation du domaine public à Boé (travaux, benne, échafaudage)",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "DN-11620",
+      "portee": "dep",
+      "departement": "31",
+      "commune": "31113",
+      "motif": "occupation du domaine public par un commerce à Castanet-Tolosan",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "DN-65359",
+      "portee": "dep",
+      "departement": "44",
+      "commune": "44131",
+      "motif": "déclaration de vente au déballage à Pornic",
+      "date": "2026-12-26"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "objet": "Descriptions de fiches service-public corrigées par l'éditeur pour le répertoire « Où faire sa démarche ? » : liste éditoriale, jamais de règle automatique. Chaque entrée porte l'identifiant, le texte fourni par la DILA au moment de la correction, le texte affiché, le motif et la date. build_index.py affiche le texte corrigé partout où la description s'affiche (résultat, fiche, version avec assistant) et garde le texte du jour de la DILA ; si la DILA change son texte, une alerte le signale, la correction reste en place et l'éditeur décide.",
+  "objet": "Descriptions de fiches service-public corrigées par l'éditeur pour le répertoire « Où faire sa démarche ? » : liste éditoriale, jamais de règle automatique. Chaque entrée porte l'identifiant, le texte fourni par la DILA au moment de la correction, le texte affiché, le motif et la date. build_index.py affiche le texte corrigé partout où la description s'affiche (résultat, fiche, version avec assistant) et garde le texte du jour de la DILA ; si la DILA change son texte, une alerte le signale, la correction reste en place et l'éditeur décide. « modifiee » (facultatif) : date de modification de la fiche DILA au moment de la correction ; si elle change, même alerte, pour relire la correction ou la retirer. « note » (facultatif) : phrase courte affichée sous le titre là où la description ne l'est pas (« Comprendre », « Autres pistes »).",
   "corrections": [
     {
       "id": "SP-R66553",
@@ -14,6 +14,32 @@
       "texte": "Permet de faire votre demande de prime d'activité auprès de la MSA.",
       "motif": "la description de la DILA est celle du simulateur (SP-R42725), alors que la démarche est la demande de prime d'activité auprès de la MSA",
       "date": "2026-12-25"
+    },
+    {
+      "id": "SP-F1813",
+      "texte_dila": "Une brocante ou un vide-greniers organisé par une association est soumis à la réglementation applicable à la vente au déballage.",
+      "texte": "La règle a changé : depuis le 26 novembre 2026, la déclaration en mairie que demande cette fiche n'est plus nécessaire (fiche « Vente au déballage : règles à respecter », vérifiée le 26 novembre 2026). Une brocante ou un vide-greniers organisé par une association est soumis à la réglementation applicable à la vente au déballage.",
+      "motif": "la fiche (24 juillet 2026) exige encore la déclaration préalable, supprimée ; à retirer quand la DILA l'aura mise à jour",
+      "date": "2026-12-26",
+      "modifiee": "2026-07-24",
+      "note": "Règle changée le 26 novembre 2026 : une brocante ou un vide-grenier ne se déclare plus en mairie (fiche « Vente au déballage : règles à respecter »)."
+    },
+    {
+      "id": "SP-F31613",
+      "texte_dila": "Vous souhaitez organiser un événement associatif et vous vous demandez comment procéder ? Vous devez faire une demande et/ou déclaration d'autorisation.",
+      "texte": "Vous souhaitez organiser un événement associatif et vous vous demandez comment procéder ? Vous devez faire une demande et/ou déclaration d'autorisation. La règle a changé pour les vide-greniers : depuis le 26 novembre 2026, la déclaration de vente au déballage n'est plus nécessaire (fiche « Vente au déballage : règles à respecter », vérifiée le 26 novembre 2026).",
+      "motif": "la fiche (19 novembre 2025) renvoie encore au formulaire de déclaration préalable, supprimée ; à retirer quand la DILA l'aura mise à jour",
+      "date": "2026-12-26",
+      "modifiee": "2025-11-19",
+      "note": "Règle changée le 26 novembre 2026 : une brocante ou un vide-grenier ne se déclare plus en mairie (fiche « Vente au déballage : règles à respecter »)."
+    },
+    {
+      "id": "DN-65359",
+      "texte_dila": "La vente au déballage (appelés également vide-greniers ou vide-maisons) organisée par : - Des particuliers ou associations font l'objet d’une déclaration préalable auprès du maire de la commune où se tiendra l’événement - Des professionnels au titre d’une activité commerciale inscrite au répertoire…",
+      "texte": "La règle a changé : depuis le 26 novembre 2026, cette déclaration n'est plus nécessaire (fiche « Vente au déballage : règles à respecter », vérifiée le 26 novembre 2026). Renseignez-vous auprès de la mairie de Pornic.",
+      "motif": "démarche de la ville de Pornic encore ouverte pour une déclaration supprimée ; gardée au catalogue, signalée",
+      "date": "2026-12-26",
+      "note": "Règle changée le 26 novembre 2026 : une brocante ou un vide-grenier ne se déclare plus en mairie (fiche « Vente au déballage : règles à respecter »)."
     }
   ]
 }

@@ -293,12 +293,14 @@
     if (!tete || window.BESOINS_SANS_LIEU || (regle(tete) && regle(tete).identite)) return;
     TETE = tete;
     const titre = `<h2 id="h-contacts">Contacts utiles</h2>`, ANNUAIRE_DILA = "Annuaire de l'administration (DILA)";
-    const c = COMMUNE && !COMMUNE.devine ? COMMUNE : null;
+    // window.GUICHET_COMMUNE (donné par la page : brocante dans la rue, accord de la mairie) : la commune nommée dans la question
+    // suffit à donner sa mairie ; sans commune, le lien vers l'Annuaire, jamais la préfecture.
+    const mairie = !!window.GUICHET_COMMUNE, c = COMMUNE && (!COMMUNE.devine || mairie) ? COMMUNE : null;
     const dep = $("dep").value || (Moteur.departementConnu ? Moteur.departementConnu($("q").value, "") : "") || (c ? c.dep : "");
     const g = regle(tete), A = await contactsPublies(tete); if (n !== CONTACTS_N) return;
     let types = null, lieu = null;
     if (c) { types = g && g.types ? g.types : A.pivots.length ? A.pivots : ["prefecture"]; lieu = c; }
-    else if (dep && Moteur.communePrincipale) { types = ["prefecture"]; if (g && g.collectivite === "departement") types = g.types; const L = lieuNomme($("q").value); lieu = L && L.codes.length === 1 && L.deps[0] === dep ? { nom: L.nom, code: L.codes[0], dep } : Moteur.communePrincipale(dep); }   // commune nommée et sans homonyme, sinon ville principale
+    else if (dep && !mairie && Moteur.communePrincipale) { types = ["prefecture"]; if (g && g.collectivite === "departement") types = g.types; const L = lieuNomme($("q").value); lieu = L && L.codes.length === 1 && L.deps[0] === dep ? { nom: L.nom, code: L.codes[0], dep } : Moteur.communePrincipale(dep); }   // commune nommée et sans homonyme, sinon ville principale
     const rdv = await ligneRdv(g, dep); if (n !== CONTACTS_N) return;
     const sources = A.src ? [A.src] : [];
     // (a) est affiché dans le bloc de la démarche (remplirContactsDemarches) : ici, (b) et, en dernier recours, (c). Si (a)
@@ -316,7 +318,7 @@
     // Sans API (version avec assistant) : la préfecture d'un département sans commune, lue dans prefectures.json (seulement
     // sans guichet connu ou pour la préfecture : une démarche de la Caf ou du département renvoie à l'Annuaire) ; sinon le
     // service est cherché sur l'Annuaire lui-même, pour le territoire connu (rien n'est écrit à la main).
-    if (SANS_API && !c && dep && (!g || (g.types || []).includes("prefecture"))) {
+    if (SANS_API && !c && dep && !mairie && (!g || (g.types || []).includes("prefecture"))) {
       let P = null; try { P = await chargerPrefectures(); } catch (e) { P = null; }
       if (n !== CONTACTS_N) return;
       const p = P && (P.prefectures || []).find((x) => x.dep === dep);

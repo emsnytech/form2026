@@ -28,6 +28,15 @@ echecs = []
 # identifiants cités), raison et date. Pour elles seules, RP2 compare à ces valeurs, et non à 0d474df ; q, pub, dep et les
 # champs restent comparés à 0d474df ; tout autre écart échoue. Les autres réponses restent comparées à 0d474df.
 EXCEPTIONS_RP2 = {
+    "Je veux organiser une brocante dans ma rue": {
+        "raison": "déclaration préalable de vente au déballage supprimée depuis le 26 novembre 2026 (SP-F22397 ; loi n° 2026-403, "
+                  "article 5) ; texte validé par l'éditeur",
+        "date": "2026-12-26",
+        "recherches": ["vente au déballage règles à respecter", "autorisation d'occupation du domaine public mairie",
+                       "registre des vendeurs vente au déballage"],
+        "refs": ["SP-F22397", "SP-F31613", "SP-R77258", "SP-R10959", "SP-F24345"],
+        "cites": ["SP-F31613", "SP-R77258", "SP-R10959", "SP-F24345"],
+    },
     "Ma commune veut rénover l'école pour consommer moins d'énergie": {
         "raison": "DN-69071 (Fonds vert, rénovation énergétique des bâtiments publics locaux) close le 22 décembre 2026 ; "
                   "réponse réécrite autour de DN-128030 (demande nationale DETR et DSIL, DGCL), décision de l'éditeur",
@@ -98,17 +107,18 @@ def main():
     verifie("RP4a cas faux de RP2 : référence retirée, identifiant cité changé, recherche ajoutée, tous refusés", len(vus) == len(faux), f"vus : {vus}")
     # Exception RP2 : nommée, datée, motivée ; ses valeurs exactes seules passent (cas faux sur la réponse sous exception).
     ex_ok = all(x.get("raison") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", x.get("date", "")) for x in EXCEPTIONS_RP2.values())
-    i = next((k for k, x in enumerate(apres) if x["q"] in EXCEPTIONS_RP2), None)
     faux_ex = []
-    if i is not None:
-        m = copy.deepcopy(apres); m[i]["refs"] = m[i]["refs"] + ["DN-37463"]; faux_ex.append(("référence ajoutée", m))
-        m = copy.deepcopy(apres); m[i]["texte"] = m[i]["texte"].replace("DN-128030", "DN-69071"); faux_ex.append(("identifiant cité changé", m))
-        m = copy.deepcopy(apres); m[i]["recherches"] = m[i]["recherches"][:2]; faux_ex.append(("recherche retirée", m))
-        m = copy.deepcopy(apres); m[i]["pub"] = "particulier"; faux_ex.append(("public changé", m))
+    for i in [k for k, x in enumerate(apres) if x["q"] in EXCEPTIONS_RP2]:   # chaque exception, pas seulement la première
+        nom, cite = apres[i]["q"][:30], EXCEPTIONS_RP2[apres[i]["q"]]["cites"][0]
+        m = copy.deepcopy(apres); m[i]["refs"] = m[i]["refs"] + ["DN-37463"]; faux_ex.append((f"{nom} : référence ajoutée", m))
+        m = copy.deepcopy(apres); m[i]["texte"] = m[i]["texte"].replace(cite, "DN-69071"); faux_ex.append((f"{nom} : identifiant cité changé", m))
+        m = copy.deepcopy(apres); m[i]["recherches"] = m[i]["recherches"][:2]; faux_ex.append((f"{nom} : recherche retirée", m))
+        m = copy.deepcopy(apres); m[i]["pub"] = "collectivite" if m[i]["pub"] != "collectivite" else "particulier"; faux_ex.append((f"{nom} : public changé", m))
     vus_ex = [n for n, x in faux_ex if ecarts_donnees(avant, x)]
     verifie(f"RP4c exception RP2 ({len(EXCEPTIONS_RP2)}, nommée, datée, motivée) : sur la réponse sous exception, référence ajoutée, "
             "identifiant cité changé, recherche retirée et public changé sont refusés ; sans l'exception, la réponse actuelle est refusée",
-            ex_ok and i is not None and len(vus_ex) == len(faux_ex) == 4 and bool(ecarts_donnees(avant, apres, {})), f"vus : {vus_ex}")
+            ex_ok and len(vus_ex) == len(faux_ex) == 4 * len(EXCEPTIONS_RP2) > 0
+            and all(ecarts_donnees(avant, apres, {k: v for k, v in EXCEPTIONS_RP2.items() if k != q}) for q in EXCEPTIONS_RP2), f"vus : {vus_ex}")
 
     class H(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass

@@ -528,5 +528,133 @@
     ]
    }
   ]
+ },
+ "sujets": {
+  "objet": "Sujets dont la réponse est fixée par l'éditeur (consigne « brocante », 26 décembre 2026), lus par Moteur.proche avec la même forme que « proche.cas » : tous les groupes de « si » dans la question, aucun mot de « sauf » ; « fiches » : la première en tête, les autres ensuite. Le premier cas reconnu répond.",
+  "cas": [
+   {
+    "cle": "brocante_registre",
+    "si": [
+     [
+      "brocante",
+      "brocantes",
+      "vide grenier",
+      "vide greniers",
+      "videgrenier",
+      "vides greniers",
+      "braderie",
+      "braderies",
+      "vente au deballage",
+      "ventes au deballage",
+      "foire a tout",
+      "vide maison",
+      "vide maisons",
+      "13939",
+      "13939 01"
+     ],
+     [
+      "registre"
+     ]
+    ],
+    "fiches": [
+     "SP-R77258",
+     "SP-F22397"
+    ]
+   },
+   {
+    "cle": "brocante_attestation",
+    "si": [
+     [
+      "brocante",
+      "brocantes",
+      "vide grenier",
+      "vide greniers",
+      "videgrenier",
+      "vides greniers",
+      "braderie",
+      "braderies",
+      "vente au deballage",
+      "ventes au deballage",
+      "foire a tout",
+      "vide maison",
+      "vide maisons",
+      "13939",
+      "13939 01"
+     ],
+     [
+      "attestation",
+      "attestation sur l honneur"
+     ]
+    ],
+    "fiches": [
+     "SP-R10959",
+     "SP-F22397"
+    ]
+   },
+   {
+    "cle": "brocante_buvette",
+    "si": [
+     [
+      "brocante",
+      "brocantes",
+      "vide grenier",
+      "vide greniers",
+      "videgrenier",
+      "vides greniers",
+      "braderie",
+      "braderies",
+      "vente au deballage",
+      "ventes au deballage",
+      "foire a tout",
+      "vide maison",
+      "vide maisons",
+      "13939",
+      "13939 01"
+     ],
+     [
+      "buvette",
+      "buvettes",
+      "debit de boissons"
+     ]
+    ],
+    "fiches": [
+     "SP-F24345",
+     "SP-F22397"
+    ]
+   },
+   {
+    "cle": "brocante",
+    "si": [
+     [
+      "brocante",
+      "brocantes",
+      "vide grenier",
+      "vide greniers",
+      "videgrenier",
+      "vides greniers",
+      "braderie",
+      "braderies",
+      "vente au deballage",
+      "ventes au deballage",
+      "foire a tout",
+      "vide maison",
+      "vide maisons",
+      "13939",
+      "13939 01"
+     ]
+    ],
+    "sauf": [
+     "subvention",
+     "subventions"
+    ],
+    "fiches": [
+     "SP-F22397",
+     "SP-F31613",
+     "SP-R77258",
+     "SP-R10959",
+     "SP-F24345"
+    ]
+   }
+  ]
  }
 }

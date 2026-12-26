@@ -21,16 +21,17 @@
 "pub": "particulier",
 "dep": "",
 "recherches": [
-"vide-grenier brocante particulier vente au déballage",
-"vente au déballage déclaration préalable mairie",
-"occupation domaine public manifestation voie publique"
+"vente au déballage règles à respecter",
+"autorisation d'occupation du domaine public mairie",
+"registre des vendeurs vente au déballage"
 ],
-"texte": "Une brocante dans votre rue se déclare à l'avance au maire de votre commune.\n- Faites la déclaration avec le formulaire [[SP-R18906|cerfa 13939*01]]\n- Prévoyez l'[[SP-R10959|attestation sur l'honneur]] des particuliers qui vendent : ils n'ont pas participé à deux autres ventes au déballage dans l'année\n- Demandez à votre mairie si une autorisation d'occupation de la voie publique est nécessaire",
+"texte": "Depuis le 26 novembre 2026, une brocante ne se déclare plus en mairie comme vente au déballage. Dans la rue, il faut quand même l'accord de la mairie.\n- Demandez à votre mairie l'[[SP-F31613|autorisation d'occupation temporaire du domaine public]] (le formulaire dépend de la ville ; il s'appelle parfois « organiser un événement » ou « manifestation publique »)\n- Faites-le tôt : Paris et Bordeaux, par exemple, demandent au moins deux mois ; une redevance peut être demandée ; demandez en même temps les restrictions de circulation et de stationnement, et les règles de sécurité\n- Tenez le [[SP-R77258|registre des vendeurs]] : il est coté et paraphé (numéroté et signé) avant la vente par le commissaire de police ou le maire, puis déposé en mairie dans les 8 jours ; faites remplir l'[[SP-R10959|attestation sur l'honneur]] aux particuliers qui vendent : deux ventes par an au plus\n- Pour une buvette, voyez la fiche [[SP-F24345|Buvette ou bar tenu par une association]]",
 "refs": [
-"SP-F1813",
-"SP-R18906",
+"SP-F22397",
+"SP-F31613",
+"SP-R77258",
 "SP-R10959",
-"DN-65359"
+"SP-F24345"
 ]
 },
 {

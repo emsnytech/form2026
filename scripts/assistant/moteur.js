@@ -271,9 +271,23 @@
   // perdu mon enfant » (décès ou enfant introuvable) : la page affiche d'abord le bloc des deux sens (Urgence.perdu).
   let PROCHE_Q = null, PROCHE_R = null;
   function proche(q) {
-    const T = BESOINS && BESOINS.proche; if (!T) return null;
+    const T = BESOINS && BESOINS.proche; if (!T && !(BESOINS && BESOINS.sujets)) return null;
     if (PROCHE_Q === q) return PROCHE_R;
-    PROCHE_Q = q; return (PROCHE_R = prochePour(T, q));
+    PROCHE_Q = q; return (PROCHE_R = sujet(q) || (T ? prochePour(T, q) : null));
+  }
+  // Sujets dont la réponse est fixée par l'éditeur (besoins.json, « sujets » : brocante) : même forme de table, même réponse.
+  function sujet(q) {
+    const S = BESOINS.sujets; if (!S) return null;
+    const n = " " + norm(q) + " ", dit = (l) => (l || []).some((x) => n.includes(" " + x + " "));
+    const c = S.cas.find((x) => x.si.every(dit) && !dit(x.sauf));
+    return c ? { perdue: false, seul: false, sujet: true, cas: c.cle, principal: c.fiches[0], ids: c.fiches } : null;
+  }
+  // « Rien à faire » (rien_a_faire.json) : la phrase, puis ce qui reste à faire (« complement »), sauf si la question l'écarte
+  // (« sur un terrain privé » : pas d'autorisation d'occupation du domaine public).
+  function rienAFaire(r, q) {
+    if (!r || !r.raf) return [];
+    const [phrase, fiche, c] = r.raf, n = " " + norm(q || "") + " ";
+    return [{ phrase, fiche }, ...(c && !(c.sauf || []).some((x) => n.includes(" " + x + " ")) ? [{ phrase: c.phrase, fiche: c.fiche }] : [])];
   }
   function prochePour(T, q) {
     const n = " " + norm(String(q || "").replace(/œ/gi, "oe")) + " ", alt = (l) => "(?:" + l.join("|") + ")", re = (s) => new RegExp(s);
@@ -972,6 +986,8 @@
     if (/Question-réponse/.test(r.ty || "") && !annexeNommee(r, q) && !(opt.tete === r && titrePorteTout(q, r))) return false;
     const po = porteeDe(r);
     if (po !== "nat" && !(po === "dep" && d && depDe(r) === d)) return false;
+    // Démarche réservée à une commune (portees_corrigees.json, « commune ») : seulement si la question nomme cette commune.
+    if (r.co && !lieux(q).lieux.some((l) => l.code === r.co)) return false;
     if ((!pub || pub === "particulier") && (RESERVEE_PROS.test(r.t + " " + (r.d || "")) || VARIANTE_EMPLOYEUR.test(r.t))) return false;
     return true;
   }
@@ -1308,6 +1324,6 @@
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
+  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, rienAFaire, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);

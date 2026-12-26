@@ -963,6 +963,22 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   verifie('DE6 « mon père me maltraite » : pas de fiche sur la filiation en « Votre démarche »', !P('mon père me maltraite')&&P("choix du nom de famille d'un enfant par son père et sa mère")==='SP-F10505');
   const ids=[T.fiche,...T.suite,...T.suite_enfant,...T.suite_bebe,T.disparu.fiche,...T.disparu.suite,...T.cas.flatMap(c=>c.fiches)], abs=ids.filter(i=>!ix.byId.has(i));
   verifie('DE5 toutes les fiches de la table « proche » sont dans l\'index', !abs.length, abs.join(' ')); }
+// BR (consigne « brocante », attendus écrits avant la correction, 26 décembre 2026) : la déclaration préalable de vente au
+// déballage est supprimée ; même information en tête (SP-F22397), accord de la mairie rappelé sauf sur un terrain privé.
+{ const TB=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','besoins.json'),'utf8')); M.chargerBesoins(TB);
+  const RUE=["brocante","Je veux organiser une brocante dans ma rue","organiser une brocante dans ma commune","vide-grenier","vide grenier","vide-greniers école","braderie","vente au déballage","déclaration préalable vente au déballage","cerfa 13939","cerfa n° 13939*01","formulaire 13939","déclarer une brocante en mairie","brocante association","foire à tout","brocante à Pornic","vente au déballage à Pornic","vide-grenier à Crolles","brocante à Castanet-Tolosan","brocante à Montreuil"];
+  const PRIVE=["organiser une brocante sur un terrain privé","vide-grenier dans mon jardin","vente au déballage sur un parking privé","brocante chez moi"];
+  const p=(q)=>M.choisir(ix,q,{k:20}).principal, info=(q)=>{const r=p(q);return !!r&&r.id==='SP-F22397'&&/ne se déclare plus en mairie/.test(M.rienAFaire(r,q)[0].phrase);}, mairie=(q)=>M.rienAFaire(p(q),q).some(x=>x.fiche==='SP-F31613'&&/autorisation d'occupation/.test(x.phrase));
+  const e=[...RUE.filter(q=>!info(q)||!mairie(q)),...PRIVE.filter(q=>!info(q)||mairie(q))];
+  M.chargerBesoins({...TB,sujets:undefined}); const f=RUE.filter(q=>!info(q)).length; M.chargerBesoins(TB);
+  verifie(`BR1 brocante, vide-grenier, braderie, vente au déballage, cerfa 13939 : « ne se déclare plus » en tête, accord de la mairie rappelé (${RUE.length} phrases), pas sur un terrain privé (${PRIVE.length}) ; cas faux (table retirée) vu`, !e.length&&f>0, e.length?e.join(' | '):f?'':'cas faux non vu');
+  const PREC=[["registre des vendeurs brocante",'SP-R77258'],["attestation sur l'honneur vide-grenier",'SP-R10959'],["buvette brocante",'SP-F24345']], AUTRE=["antiquaire brocanteur","manifestation sur la voie publique","fête des voisins","cerfa 14023","vente en liquidation","marché de noël","déclaration de vente d'un véhicule"];
+  const e2=[...PREC.filter(([q,i])=>(p(q)||{}).id!==i).map(x=>x[0]),...AUTRE.filter(q=>M.proche(q))];
+  verifie('BR2 questions précises (registre, attestation, buvette) : leur fiche ; les autres questions ne sont pas captées', !e2.length, e2.join(' | '));
+  const enTete=RUE.concat(PRIVE,'déclaration préalable','manifestation').filter(q=>M.choisir(ix,q,{k:20}).liste.some(r=>r.id==='SP-R18906'));
+  const CO=ix.recs.filter(r=>r.co), sansCo=[["organiser une manifestation à Grenoble",'DN-105841'],["organiser une manifestation à Toulouse",'DN-14462'],["demande d'occupation du domaine public à Agen",'DN-6627']].filter(([q,i])=>(p(q)||{}).id===i), avecCo=["organisation de manifestation à Crolles","demande d'occupation du domaine public à Boé"].filter(q=>!/^DN-(105841|6627)$/.test((p(q)||{}).id));
+  const garde=CO.map(r=>r.co); CO.forEach(r=>{delete r.co;}); const f3=(p("demande d'occupation du domaine public à Agen")||{}).id==='DN-6627'; CO.forEach((r,i)=>{r.co=garde[i];});
+  verifie(`BR3 SP-R18906 n'est plus proposée ; démarche réservée à une commune (${CO.length}) : jamais « Votre démarche » ailleurs, même dans le département ; cas faux (commune retirée) vu`, !ix.byId.has('SP-R18906')&&!enTete.length&&CO.length===5&&!sansCo.length&&!avecCo.length&&f3, [...enTete,...sansCo.map(x=>x[0]),...avecCo].join(' | ')||(f3?'':'cas faux non vu')); }
 // LP (PR E2) : « Où aller » lit les France services et les lieux d'accompagnement par département ; les fichiers complets ne
 // sont lus que dans le repli (complets, dans lieuxCommune), avec son cas faux (une lecture directe réintroduite est vue).
 // lieuxCommune évalué sur les vrais fichiers : Paris sans fichier complet, NFS = nombre de france_services.json (ATT, totaux) ; Wallis-et-Futuna (5e France
