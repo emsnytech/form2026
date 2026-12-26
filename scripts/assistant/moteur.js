@@ -282,12 +282,16 @@
     const c = S.cas.find((x) => x.si.every(dit) && !dit(x.sauf));
     return c ? { perdue: false, seul: false, sujet: true, cas: c.cle, principal: c.fiches[0], ids: c.fiches, reponse: c.reponse || null } : null;
   }
+  // Phrase réservée à un sujet (« sujet » : Bloctel, dont la fiche traite aussi des spams) : affichée pour ses seules questions.
+  function rafDuSujet(r, q) { const o = r.raf[3] || {}, P = o.sujet ? proche(q) : null; return !o.sujet || (!!P && P.cas === o.sujet); }
+  // Démarche supprimée : la réponse renvoie à la fiche, jamais « Faire la démarche » ; « sansGuichet » : plus rien à faire sur place.
+  const supprimee = (r, q) => { const o = r && r.raf && r.raf[3]; return o && rafDuSujet(r, q) ? { sansGuichet: !!o.sans_guichet } : null; };
   // « Rien à faire » (rien_a_faire.json) : la phrase, puis ce qui reste à faire (« complement »), sauf si la question l'écarte
   // (« sur un terrain privé » : pas d'autorisation d'occupation du domaine public).
   function rienAFaire(r, q) {
-    if (!r || !r.raf) return [];
+    if (!r || !r.raf || !rafDuSujet(r, q)) return [];
     const [phrase, fiche, c] = r.raf, n = " " + norm(q || "") + " ";
-    return [{ phrase, fiche }, ...(c && !(c.sauf || []).some((x) => n.includes(" " + x + " ")) ? [{ phrase: c.phrase, fiche: c.fiche }] : [])];
+    return [{ phrase, fiche }, ...(c && !(c.sauf || []).some((x) => n.includes(" " + x + " ")) ? [{ phrase: c.phrase, fiche: c.fiche, mairie: !!c.mairie }] : [])];
   }
   // Mort d'un proche (consigne « deuil, suite ») : la page ne demande pas « vous êtes… une entreprise », la réponse de la table
   // renvoie à la fiche (jamais « Faire la démarche »), et seuls les contacts retenus par l'éditeur sont affichés.
@@ -1332,6 +1336,6 @@
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, deces, contactsRetenus, rienAFaire, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
+  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, deces, contactsRetenus, rienAFaire, supprimee, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);

@@ -704,6 +704,58 @@
      "SP-R10959",
      "SP-F24345"
     ]
+   },
+   {
+    "cle": "liquidation",
+    "si": [
+     [
+      "vente en liquidation",
+      "ventes en liquidation",
+      "vente liquidation",
+      "liquidation de stock",
+      "liquidation de stocks",
+      "liquidation du stock",
+      "liquidation de mon stock",
+      "liquidation totale",
+      "liquidation magasin",
+      "liquidation de magasin",
+      "liquidation du magasin",
+      "liquidation de mon magasin",
+      "liquidation commerciale",
+      "14809",
+      "14809 01"
+     ]
+    ],
+    "sauf": [
+     "judiciaire",
+     "retraite",
+     "pension",
+     "succession"
+    ],
+    "fiches": [
+     "SP-F37880",
+     "SP-F34344"
+    ]
+   },
+   {
+    "cle": "bloctel",
+    "si": [
+     [
+      "bloctel",
+      "demarchage telephonique",
+      "demarchages telephoniques",
+      "demarchage par telephone",
+      "demarche par telephone",
+      "demarchee par telephone",
+      "demarches par telephone",
+      "demarcher par telephone"
+     ]
+    ],
+    "fiches": [
+     "SP-F33267",
+     "SP-R58969",
+     "SP-F32235"
+    ]
    }
   ]
  }

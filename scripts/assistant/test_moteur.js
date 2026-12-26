@@ -972,13 +972,29 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   const e=[...RUE.filter(q=>!info(q)||!mairie(q)),...PRIVE.filter(q=>!info(q)||mairie(q))];
   M.chargerBesoins({...TB,sujets:undefined}); const f=RUE.filter(q=>!info(q)).length; M.chargerBesoins(TB);
   verifie(`BR1 brocante, vide-grenier, braderie, vente au déballage, cerfa 13939 : « ne se déclare plus » en tête, accord de la mairie rappelé (${RUE.length} phrases), pas sur un terrain privé (${PRIVE.length}) ; cas faux (table retirée) vu`, !e.length&&f>0, e.length?e.join(' | '):f?'':'cas faux non vu');
-  const PREC=[["registre des vendeurs brocante",'SP-R77258'],["attestation sur l'honneur vide-grenier",'SP-R10959'],["buvette brocante",'SP-F24345']], AUTRE=["antiquaire brocanteur","manifestation sur la voie publique","fête des voisins","cerfa 14023","vente en liquidation","marché de noël","déclaration de vente d'un véhicule"];
+  const PREC=[["registre des vendeurs brocante",'SP-R77258'],["attestation sur l'honneur vide-grenier",'SP-R10959'],["buvette brocante",'SP-F24345']], AUTRE=["antiquaire brocanteur","manifestation sur la voie publique","fête des voisins","cerfa 14023","marché de noël","déclaration de vente d'un véhicule"];
   const e2=[...PREC.filter(([q,i])=>(p(q)||{}).id!==i).map(x=>x[0]),...AUTRE.filter(q=>M.proche(q))];
   verifie('BR2 questions précises (registre, attestation, buvette) : leur fiche ; les autres questions ne sont pas captées', !e2.length, e2.join(' | '));
   const enTete=RUE.concat(PRIVE,'déclaration préalable','manifestation').filter(q=>M.choisir(ix,q,{k:20}).liste.some(r=>r.id==='SP-R18906'));
   const CO=ix.recs.filter(r=>r.co), sansCo=[["organiser une manifestation à Grenoble",'DN-105841'],["organiser une manifestation à Toulouse",'DN-14462'],["demande d'occupation du domaine public à Agen",'DN-6627']].filter(([q,i])=>(p(q)||{}).id===i), avecCo=["organisation de manifestation à Crolles","demande d'occupation du domaine public à Boé"].filter(q=>!/^DN-(105841|6627)$/.test((p(q)||{}).id));
   const garde=CO.map(r=>r.co); CO.forEach(r=>{delete r.co;}); const f3=(p("demande d'occupation du domaine public à Agen")||{}).id==='DN-6627'; CO.forEach((r,i)=>{r.co=garde[i];});
   verifie(`BR3 SP-R18906 n'est plus proposée ; démarche réservée à une commune (${CO.length}) : jamais « Votre démarche » ailleurs, même dans le département ; cas faux (commune retirée) vu`, !ix.byId.has('SP-R18906')&&!enTete.length&&CO.length===5&&!sansCo.length&&!avecCo.length&&f3, [...enTete,...sansCo.map(x=>x[0]),...avecCo].join(' | ')||(f3?'':'cas faux non vu')); }
+// SU (« démarches supprimées », attendus écrits avant le code, 26 décembre 2026) : vente en liquidation (SP-F37880, SP-R22278
+// écartée) et Bloctel (SP-F33267, phrase réservée à ce sujet : la fiche traite aussi des spams).
+{ const TB=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','besoins.json'),'utf8')); M.chargerBesoins(TB);
+  const LIQ=["vente en liquidation","déclaration de vente en liquidation","déclarer une vente en liquidation en mairie","liquidation de stock","liquidation totale avant fermeture","cerfa 14809","cerfa n° 14809*01","liquidation magasin"];
+  const BLO=["bloctel","s'inscrire sur bloctel","inscription bloctel","liste rouge démarchage bloctel","bloquer le démarchage téléphonique","démarchage téléphonique","signaler un démarchage téléphonique","ne plus être démarché par téléphone"];
+  const AUTRE=["soldes","liquidation judiciaire","liquidation de ma retraite","spam sms","démarchage à domicile","signalconso"];
+  const p=(q)=>M.choisir(ix,q,{k:20}).principal, dit=(q,id,re)=>{const r=p(q),l=M.rienAFaire(r,q);return !!r&&r.id===id&&!!l[0]&&re.test(l[0].phrase);};
+  const liq=(q)=>dit(q,'SP-F37880',/ne se déclare plus en mairie, et l'inventaire n'est plus obligatoire/)&&M.supprimee(p(q),q).sansGuichet;
+  const blo=(q)=>{const l=M.rienAFaire(p(q),q);return dit(q,'SP-F33267',/n'est plus nécessaire de s'inscrire sur Bloctel/)&&l.length===2&&/SignalConso/.test(l[1].phrase)&&l[1].fiche==='SP-R58969'&&!l[1].mairie&&!!M.supprimee(p(q),q);};
+  const e=[...LIQ.filter(q=>!liq(q)),...BLO.filter(q=>!blo(q))];
+  M.chargerBesoins({...TB,sujets:undefined}); const f=[...LIQ,...BLO].filter(q=>!(M.rienAFaire(p(q),q).length)).length; M.chargerBesoins(TB);
+  verifie(`SU1 vente en liquidation (${LIQ.length} phrases) et Bloctel (${BLO.length}) : l'information en tête, SignalConso rappelé ; cas faux (table retirée) vu`, !e.length&&f>0, e.length?e.join(' | '):f?'':'cas faux non vu');
+  const r=ix.byId.get('SP-F33267'), rec=typeof r==='number'?ix.recs[r]:r, garde=rec.raf, e2=AUTRE.filter(q=>M.proche(q)||M.rienAFaire(p(q),q).length);
+  rec.raf=garde.slice(0,3); const f2=M.rienAFaire(p('spam sms'),'spam sms').length>0; rec.raf=garde;
+  verifie('SU2 « spam sms » (même fiche que Bloctel) et les autres questions : pas la phrase ; cas faux (condition retirée) vu', !e2.length&&f2, e2.join(' | ')||(f2?'':'cas faux non vu'));
+  verifie("SU3 SP-R22278 (cerfa 14809) n'est plus dans l'index ; la mairie n'est cherchée que pour la brocante", !ix.byId.has('SP-R22278')&&M.rienAFaire(p('brocante'),'brocante')[1].mairie===true); }
 // DS (consigne « deuil, suite », attendus écrits avant le code, 26 décembre 2026).
 { const TB=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','besoins.json'),'utf8')), CS=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','contacts_sp.json'),'utf8')); M.chargerBesoins(TB);
   const C=(q)=>M.choisir(ix,q,{k:20});

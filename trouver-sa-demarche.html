@@ -798,12 +798,16 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     const c = S.cas.find((x) => x.si.every(dit) && !dit(x.sauf));
     return c ? { perdue: false, seul: false, sujet: true, cas: c.cle, principal: c.fiches[0], ids: c.fiches, reponse: c.reponse || null } : null;
   }
+  // Phrase réservée à un sujet (« sujet » : Bloctel, dont la fiche traite aussi des spams) : affichée pour ses seules questions.
+  function rafDuSujet(r, q) { const o = r.raf[3] || {}, P = o.sujet ? proche(q) : null; return !o.sujet || (!!P && P.cas === o.sujet); }
+  // Démarche supprimée : la réponse renvoie à la fiche, jamais « Faire la démarche » ; « sansGuichet » : plus rien à faire sur place.
+  const supprimee = (r, q) => { const o = r && r.raf && r.raf[3]; return o && rafDuSujet(r, q) ? { sansGuichet: !!o.sans_guichet } : null; };
   // « Rien à faire » (rien_a_faire.json) : la phrase, puis ce qui reste à faire (« complement »), sauf si la question l'écarte
   // (« sur un terrain privé » : pas d'autorisation d'occupation du domaine public).
   function rienAFaire(r, q) {
-    if (!r || !r.raf) return [];
+    if (!r || !r.raf || !rafDuSujet(r, q)) return [];
     const [phrase, fiche, c] = r.raf, n = " " + norm(q || "") + " ";
-    return [{ phrase, fiche }, ...(c && !(c.sauf || []).some((x) => n.includes(" " + x + " ")) ? [{ phrase: c.phrase, fiche: c.fiche }] : [])];
+    return [{ phrase, fiche }, ...(c && !(c.sauf || []).some((x) => n.includes(" " + x + " ")) ? [{ phrase: c.phrase, fiche: c.fiche, mairie: !!c.mairie }] : [])];
   }
   // Mort d'un proche (consigne « deuil, suite ») : la page ne demande pas « vous êtes… une entreprise », la réponse de la table
   // renvoie à la fiche (jamais « Faire la démarche »), et seuls les contacts retenus par l'éditeur sont affichés.
@@ -1848,7 +1852,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, deces, contactsRetenus, rienAFaire, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
+  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, deces, contactsRetenus, rienAFaire, supprimee, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);
 /*moteur:fin*/</script>
@@ -2636,7 +2640,7 @@ document.addEventListener("click", (ev) => {
 // « Rien à faire » : phrase validée par l'éditeur (rien_a_faire.json → clé « raf » de l'index), avec la fiche qui le dit.
 function rienAFaire(r) {
   // Moteur.rienAFaire : la phrase, puis ce qui reste à faire, s'il y a lieu (brocante dans la rue : accord de la mairie).
-  return Moteur.rienAFaire(r, QCOUR).map((R, i) => { const f = rec(R.fiche); return `<p class="rien">${ico(i ? "building" : "circle-check")}<span>${esc(R.phrase)}${f ? ` <a class="avant-src" href="${esc(f.u)}" target="_blank" rel="noopener">source</a>` : ""}</span></p>`; }).join("");
+  return Moteur.rienAFaire(r, QCOUR).map((R, i) => { const f = rec(R.fiche); return `<p class="rien">${ico(R.mairie ? "building" : "circle-check")}<span>${esc(R.phrase)}${f ? ` <a class="avant-src" href="${esc(f.u)}" target="_blank" rel="noopener">source</a>` : ""}</span></p>`; }).join("");
 }
 // Dans le bloc de chaque démarche : la date limite de dépôt (Moteur.ligneLimite), puis la place du contact du service, que
 // ou_aller.js remplit (service, adresse, téléphone, courriel, horaires, « Voir sur la carte »).
@@ -2678,7 +2682,7 @@ function carteDemarche(r) {
     ajouterLien(r.t, dnUrl(r), "Démarche Numérique");
   } else {
     const ts = resDe(r).find((x) => /Téléservice|selNG/i.test(x.ty));
-    const deuil = Moteur.deces(QCOUR, r);   // mort d'un proche : la fiche, jamais « Faire la démarche » ni « Comment faire : En ligne »
+    const deuil = Moteur.deces(QCOUR, r) || !!Moteur.supprimee(r, QCOUR);   // mort d'un proche, démarche supprimée (Bloctel) : la fiche, jamais « Faire la démarche » ni « Comment faire : En ligne »
     const cible = deuil ? r.u : ts ? lienSp(ts) : r.l || r.u;
     const L = ligneSymboles(r, "service-public.gouv.fr", `${typeLib(r)} · service-public.gouv.fr`, ts ? (ts.ls || ts.l) : (r.ls || r.l));
     h += deuil ? `<p class="org">Fiche officielle · service-public.gouv.fr</p>` : `<p class="org ligne-symb">${L.ligne}</p>${L.detail}${lignePapier(r).replace(/^<span class="papier">([\s\S]*)<\/span>$/, '<p class="papier">$1</p>')}`;
@@ -2869,9 +2873,10 @@ function afficherResultats(liste, q, origine, principalDonne, extra = {}) {
   // Recherche simple sans démarche sûre, sans démarche possible pertinente ni fiche « Comprendre » : l'invitation à
   // reformuler, à la place. Avec une fiche « Comprendre », le message habituel (la démarche n'existe peut-être pas en ligne).
   if (!ligne && !possibles.length && !comprendre && origine === "simple") { $("rep-autrement").innerHTML = invitationReformuler(); $("rep-autrement").hidden = false; }
-  else if (!ligne && !possibles.some((r) => r.k === "dn") && origine !== "ligne" && !(principal && principal.raf)) { $("rep-manque").innerHTML = avecSignaler(MESSAGES.manque); $("rep-manque").hidden = false; }
+  else if (!ligne && !possibles.some((r) => r.k === "dn") && origine !== "ligne" && !Moteur.rienAFaire(principal, q).length) { $("rep-manque").innerHTML = avecSignaler(MESSAGES.manque); $("rep-manque").hidden = false; }
   // « Rien à faire », sauf une chose (brocante dans la rue : accord de la mairie) : « Où aller » donne le guichet de cette chose.
-  const reste1 = Moteur.rienAFaire(principal, q)[1]; window.GUICHET_COMMUNE = !!reste1 || Moteur.deces(q);
+  const reste1 = Moteur.rienAFaire(principal, q)[1]; window.GUICHET_COMMUNE = !!(reste1 && reste1.mairie) || Moteur.deces(q);
+  if ((Moteur.supprimee(principal, q) || {}).sansGuichet) window.BESOINS_SANS_LIEU = window.REPONSE_SEULE = true;   // vente en liquidation : plus rien à faire en mairie
   window.CARTES_TETE = [reste1 && rec(reste1.fiche), ligne ? principal : comprendre, aussi, ligne ? comprendre : principal, ...possibles].filter(Boolean);  // « Où aller » cherche le guichet de ces cartes
   // Sans démarche en ligne en tête, le premier résultat (modèle de lettre, outil…) reste dans « Autres pistes ».
   autresPistes(liste.filter((r) => (r !== principal || !ligne) && r !== aussi && r !== comprendre && !possibles.includes(r)));
@@ -3007,7 +3012,7 @@ function qualites(r) {
     delais_constates: S.delais ? S.delais.url : "",
     simplicite: S.simp.map((s) => `${s.texte} (${s.detail} ; ${s.surete === "déclaré" ? "déclaré par l'administration" : "constaté dans la démarche"})`),
     accessibilite: S.acc ? `${S.acc.texte} (${S.acc.detail})` : "", vigilance: S.vig.map((v) => `${v.texte} (${v.detail})`),
-    ...(S.rien ? { rien_a_faire: Moteur.rienAFaire(r, QCOUR).map((x) => x.phrase).join(" ") } : {}) };
+    ...(S.rien && Moteur.rienAFaire(r, QCOUR).length ? { rien_a_faire: Moteur.rienAFaire(r, QCOUR).map((x) => x.phrase).join(" ") } : {}) };
 }
 function details(r) { return { ...detailsBruts(r), ...qualites(r) }; }
 function detailsBruts(r) {
