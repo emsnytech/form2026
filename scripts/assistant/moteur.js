@@ -75,6 +75,10 @@
       "allocation de logement", "allocations de logement", "allocation au logement"], ["logement"], { seul: ["apl"] }],
     [["payer impot", "payer impots", "payer mes impots", "payer ses impots", "payer l impot", "payer mon impot", "paiement impot", "paiement des impots",
       "paiement de l impot", "regler mes impots", "regler ses impots"], ["_paiement_impot"]],
+    // « liquider sa retraite » : la demander (et non l'argent liquide, ni une liquidation judiciaire).
+    [["liquidation de retraite", "liquidation de la retraite", "liquidation de ma retraite", "liquidation de sa retraite", "liquidation d une retraite", "liquidation retraite",
+      "liquider ma retraite", "liquider sa retraite", "liquider la retraite", "liquider une retraite",
+      "liquidation pension de retraite", "liquidation de pension de retraite", "liquidation de ma pension de retraite", "liquider ma pension de retraite"], ["demande", "retraite"], { remplace: true }],
     // « décès » seul : d'abord la déclaration de décès.
     [["deces"], ["deces"], { seul: ["declaration"] }],
     // « procuration » seule : d'abord le vote par procuration.

@@ -15,6 +15,8 @@ API Géo et Annuaire de l'administration simulés ; les cas sont joués quatre �
 - L8 l'Annuaire ne répond pas : trois liens vers sa recherche ; liste des communes lente : la recherche l'attend ;
 - L9 hors encart, « Contacts utiles » : la préfecture est demandée avec la commune nommée si elle est sans homonyme (Rezé, pas
   Nantes), sinon avec la ville principale du département (Gironde : Bordeaux) ; cas faux : l'ancien choix est vu ;
+- L10 « Contacts utiles » : une commune nommée sans homonyme donne les mêmes guichets que si elle est saisie ; sans guichet connu,
+  le lien vers l'Annuaire ; un homonyme (Saint-Denis) ne donne aucun guichet de commune ; cas faux : l'ancien choix (préfecture) est vu ;
 - L7 cas faux : la page sans le verrou envoie sans clic, et le contrôle le voit.
 """
 import asyncio, functools, http.server, json, re, sys, threading
@@ -95,6 +97,32 @@ async def hors_encart(nav, sem, base, q, corps=None):
         await pg.wait_for_timeout(1500); await ctx.close(); return L
 
 
+REZE = {"nom": "Rezé", "code": "44143", "codeDepartement": "44", "codeEpci": "244400404", "centre": {"type": "Point", "coordinates": [-1.5595, 47.1814]}, "codesPostaux": ["44400"]}
+
+
+async def guichets(nav, sem, base, q, cp="", corps=None):
+    """Types de guichet demandés à l'Annuaire au dernier appel, et texte de « Contacts utiles »."""
+    async with sem:
+        ctx = await nav.new_context(); pg = await ctx.new_page(); T = []
+
+        async def route(r):
+            u = unquote(r.request.url)
+            if corps and u.endswith("trouver-sa-demarche.html"): return await r.fulfill(status=200, content_type="text/html; charset=utf-8", body=corps)
+            if u.startswith(base): return await r.continue_()
+            j = [] if "geo.api.gouv.fr" not in u else REZE if "/communes/44143" in u else [REZE]
+            if "competence-geographique" in u:
+                m = re.search(r"IN \(([^)]*)\)", u); T.append(sorted(re.findall(r'"([^"]+)"', m[1] if m else "")))
+            if u.startswith(AN): j = {"results": []}
+            await r.fulfill(status=200, headers={"Access-Control-Allow-Origin": "*"}, content_type="application/json", body=json.dumps(j))
+        await pg.route("**/*", route); await pg.goto(base + "trouver-sa-demarche.html", timeout=120000)
+        await pg.wait_for_function("() => !document.getElementById('chercher').disabled", timeout=120000)
+        if cp:
+            await pg.evaluate("(v) => { const c = document.getElementById('cp'); c.value = v; c.dispatchEvent(new Event('input')); }", cp); await pg.wait_for_timeout(1000)
+        await pg.evaluate("(q) => { document.getElementById('q').value = q; document.getElementById('f').requestSubmit(); }", q)
+        await pg.wait_for_timeout(2500); t = await pg.evaluate("() => document.getElementById('contacts').innerText"); await ctx.close()
+        return (T[-1] if T else []), t
+
+
 async def jouer(base):
     from playwright.async_api import async_playwright
     page = (RACINE / "trouver-sa-demarche.html").read_text(encoding="utf-8")
@@ -105,8 +133,12 @@ async def jouer(base):
         *R, pere, sans, panne, lente, faux = await asyncio.gather(*plan, c("je me fais frapper par mon père", "Rezé"), c("mon mari me frappe", "Rezé", init="window.FORM_SANS_API = true;"),
                                                     c("on me menace", "Rezé", panne=True), c("on me menace", "Rezé", lent=True),
                                                     c("on me menace, j'habite à Rezé", corps=page.replace(VERROU, VERROU + "false && ")))
+        choix = "(!COMMUNE.devine || mairie || nommee)"
         h = functools.partial(hors_encart, nav, sem, base); test = 'L && L.codes.length === 1 && L.deps[0] === dep ? '
-        H9 = await asyncio.gather(h("carte grise à Rezé"), h("carte grise Rezé"), h("mon espace santé, j'habite en Gironde"), h("carte grise à Rezé", page.replace(test, "false ? ")))
+        H9 = await asyncio.gather(h("naturalisation à Rezé"), h("naturalisation Rezé"), h("mon espace santé, j'habite en Gironde"), h("naturalisation à Rezé", page.replace(test, "false ? ").replace(choix, "(!COMMUNE.devine || mairie)")))
+        k = functools.partial(guichets, nav, sem, base); Q10 = ["acte de naissance", "inscription liste électorale", "congé parental dans la fonction publique"]
+        S10, N10, H10, F10 = await asyncio.gather(asyncio.gather(*[k(q, "44400") for q in Q10]), asyncio.gather(*[k(q + " à Rezé") for q in Q10]), k("acte de naissance à Saint-Denis"),
+                                                  k("acte de naissance à Rezé", corps=page.replace(choix, "(!COMMUNE.devine || mairie)")))
         await nav.close()
     f = [f"{r['q']} : {r['avant'][0][:120]}" for r in R + [pere] if r["avant"]]
     verifie(f"L1 {len(R)} cas (sans lieu, commune dans la question, code postal saisi) : aucune requête avant « Chercher »", not f, " ; ".join(f[:3]))
@@ -126,6 +158,9 @@ async def jouer(base):
             len(panne["lieux"]) == 3 and all("recherche sur l'Annuaire" in x for x in panne["lieux"]) and len(lente["lieux"]) == 3 and lente["lieux"][0].startswith("pres-"), f"{panne['lieux']} {lente['lieux']}")
     verifie("L9 hors encart : la commune nommée (Rezé) est envoyée, à défaut la ville principale (Gironde : Bordeaux)", H9[:3] == [["44143"], ["44143"], ["33063"]], str(H9))
     verifie("L9 cas faux : l'ancien choix (Nantes pour Rezé) est vu", page.count(test) == 1 and H9[3] == ["44109"], f"{page.count(test)} {H9[3]}")
+    verifie("L10 « Contacts utiles » : commune nommée (Rezé) comme saisie ; sans guichet connu, l'Annuaire ; homonyme (Saint-Denis) : pas de guichet de commune",
+            [x[0] for x in S10] == [x[0] for x in N10] == [["mairie"], ["mairie"], []] and "Annuaire de l'administration" in N10[2][1] and H10[0] == [], f"{S10} {N10} {H10}"[:600])
+    verifie("L10 cas faux : l'ancien choix (préfecture pour une commune nommée) est vu", page.count(choix) == 1 and F10[0] == ["prefecture"], f"{page.count(choix)} {F10[0]}")
     verifie("L7 cas faux : la page sans le verrou envoie sans clic, le contrôle le voit", page.count(VERROU) == 1 and len(faux["avant"]) >= 1, f"{page.count(VERROU)} {faux['avant'][:1]}")
 
 

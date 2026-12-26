@@ -293,14 +293,17 @@
     if (!tete || window.BESOINS_SANS_LIEU || (regle(tete) && regle(tete).identite)) return;
     TETE = tete;
     const titre = `<h2 id="h-contacts">Contacts utiles</h2>`, ANNUAIRE_DILA = "Annuaire de l'administration (DILA)";
+    // Commune nommée dans la question et sans homonyme : mêmes guichets que si elle était saisie. Aucun guichet connu pour la
+    // démarche : le lien vers l'Annuaire, jamais la préfecture par défaut. Homonyme ou département seul : la préfecture.
     // window.GUICHET_COMMUNE (donné par la page : brocante dans la rue, accord de la mairie ; décès) : la commune nommée dans la question
     // suffit à donner sa mairie ; sans commune, le lien vers l'Annuaire, jamais la préfecture.
-    const mairie = !!window.GUICHET_COMMUNE, c = COMMUNE && (!COMMUNE.devine || mairie) ? COMMUNE : null;
+    const mairie = !!window.GUICHET_COMMUNE, L = lieuNomme($("q").value), nommee = !!COMMUNE && !!L && L.codes.length === 1 && L.codes[0] === COMMUNE.code;
+    const c = COMMUNE && (!COMMUNE.devine || mairie || nommee) ? COMMUNE : null;
     const dep = $("dep").value || (Moteur.departementConnu ? Moteur.departementConnu($("q").value, "") : "") || (c ? c.dep : "");
     const g = regle(tete), A = await contactsPublies(tete); if (n !== CONTACTS_N) return;
     let types = null, lieu = null;
-    if (c) { types = g && g.types ? g.types : A.pivots.length ? A.pivots : mairie ? null : ["prefecture"]; lieu = c; }
-    else if (dep && !mairie && Moteur.communePrincipale) { types = ["prefecture"]; if (g && g.collectivite === "departement") types = g.types; const L = lieuNomme($("q").value); lieu = L && L.codes.length === 1 && L.deps[0] === dep ? { nom: L.nom, code: L.codes[0], dep } : Moteur.communePrincipale(dep); }   // commune nommée et sans homonyme, sinon ville principale
+    if (c) { types = g && g.types ? g.types : A.pivots.length ? A.pivots : null; lieu = c; }
+    else if (dep && !mairie && Moteur.communePrincipale) { types = ["prefecture"]; if (g && g.collectivite === "departement") types = g.types; lieu = L && L.codes.length === 1 && L.deps[0] === dep ? { nom: L.nom, code: L.codes[0], dep } : Moteur.communePrincipale(dep); }   // commune nommée et sans homonyme, sinon ville principale
     const rdv = await ligneRdv(g, dep); if (n !== CONTACTS_N) return;
     const sources = A.src ? [A.src] : [];
     // (a) est affiché dans le bloc de la démarche (remplirContactsDemarches) : ici, (b) et, en dernier recours, (c). Si (a)

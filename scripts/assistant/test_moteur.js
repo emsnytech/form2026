@@ -995,6 +995,14 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   rec.raf=garde.slice(0,3); const f2=M.rienAFaire(p('spam sms'),'spam sms').length>0; rec.raf=garde;
   verifie('SU2 « spam sms » (même fiche que Bloctel) et les autres questions : pas la phrase ; cas faux (condition retirée) vu', !e2.length&&f2, e2.join(' | ')||(f2?'':'cas faux non vu'));
   verifie("SU3 SP-R22278 (cerfa 14809) n'est plus dans l'index ; la mairie n'est cherchée que pour la brocante", !ix.byId.has('SP-R22278')&&M.rienAFaire(p('brocante'),'brocante')[1].mairie===true); }
+// RT (« Contacts utiles », attendus écrits avant le code, 26 décembre 2026) : « liquider sa retraite », c'est la demander.
+{ const RT=["liquidation de retraite","liquidation de ma retraite","liquider ma retraite","liquider sa retraite","demande de liquidation de retraite","liquidation de la retraite","liquidation de pension de retraite"];
+  const C=(q)=>M.choisir(ix,q,{k:20}), douane=(q)=>C(q).liste.some(r=>r.id==='SP-R54704'), id=(q)=>(C(q).principal||{}).id;
+  const e=RT.filter(q=>id(q)!=='SP-R42866'||id(q)!==id('demande de retraite')||douane(q));
+  const e2=[["liquidation judiciaire",'SP-F37436'],["vente en liquidation",'SP-F37880'],["retraite complémentaire",id("retraite complémentaire")]].filter(([q,i])=>id(q)!==i||id(q)==='SP-R42866');
+  const src=fs.readFileSync(path.join(__dirname,'moteur.js'),'utf8'), m2={exports:{}}, cle='"liquider ma retraite"'; new Function('module','exports','require',src.replace(cle,'"liquider ma retraite xx"'))(m2,m2.exports,require);
+  const ix2=m2.exports.build(JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','index.json'),'utf8'))), f=(m2.exports.choisir(ix2,"liquider ma retraite",{k:20}).principal||{}).id!=='SP-R42866';
+  verifie(`RT1 liquidation de retraite (${RT.length} phrases) : la demande de retraite, jamais l'argent liquide à la douane ; liquidation judiciaire et vente en liquidation inchangées ; cas faux (expression retirée) vu`, !e.length&&!e2.length&&f, [...e,...e2.map(x=>x[0])].join(' | ')||(f?'':'cas faux non vu')); }
 // DS (consigne « deuil, suite », attendus écrits avant le code, 26 décembre 2026).
 { const TB=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','besoins.json'),'utf8')), CS=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','contacts_sp.json'),'utf8')); M.chargerBesoins(TB);
   const C=(q)=>M.choisir(ix,q,{k:20});
