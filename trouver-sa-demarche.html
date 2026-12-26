@@ -796,7 +796,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     const S = BESOINS.sujets; if (!S) return null;
     const n = " " + norm(q) + " ", dit = (l) => (l || []).some((x) => n.includes(" " + x + " "));
     const c = S.cas.find((x) => x.si.every(dit) && !dit(x.sauf));
-    return c ? { perdue: false, seul: false, sujet: true, cas: c.cle, principal: c.fiches[0], ids: c.fiches } : null;
+    return c ? { perdue: false, seul: false, sujet: true, cas: c.cle, principal: c.fiches[0], ids: c.fiches, reponse: c.reponse || null } : null;
   }
   // « Rien à faire » (rien_a_faire.json) : la phrase, puis ce qui reste à faire (« complement »), sauf si la question l'écarte
   // (« sur un terrain privé » : pas d'autorisation d'occupation du domaine public).
@@ -804,6 +804,13 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     if (!r || !r.raf) return [];
     const [phrase, fiche, c] = r.raf, n = " " + norm(q || "") + " ";
     return [{ phrase, fiche }, ...(c && !(c.sauf || []).some((x) => n.includes(" " + x + " ")) ? [{ phrase: c.phrase, fiche: c.fiche }] : [])];
+  }
+  // Mort d'un proche (consigne « deuil, suite ») : la page ne demande pas « vous êtes… une entreprise », la réponse de la table
+  // renvoie à la fiche (jamais « Faire la démarche »), et seuls les contacts retenus par l'éditeur sont affichés.
+  const deces = (q, r) => { const P = proche(q); return !!P && !!P.deces && (!r || P.ids.includes(r.id)); };
+  function contactsRetenus(id, q, lieux) {
+    const G = BESOINS && BESOINS.proche && (BESOINS.proche.contacts || {})[id];
+    return G && deces(q) ? lieux.filter((l) => G.includes(l.t)) : lieux;
   }
   function prochePour(T, q) {
     const n = " " + norm(String(q || "").replace(/œ/gi, "oe")) + " ", alt = (l) => "(?:" + l.join("|") + ")", re = (s) => new RegExp(s);
@@ -818,7 +825,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
       return !n.trim().split(" ").some((w) => w.length > 1 && !STOP.has(w) && !connus.has(w) && !/^\d+$/.test(w)); };
     const nommee = re(` ${qui}${alt(T.personnes)} `).test(n);
     const cas = T.cas.find((c) => (c.deuil === false || perdue || morte || nom) && c.si.every(contient) && !contient(c.sauf || []) && (!c.personne || nommee) && (!c.seul || reduit(c.si.flat())));
-    if (cas) return { perdue, seul: false, cas: cas.cle, principal: cas.fiches[0], ids: cas.fiches };
+    if (cas) return { perdue, seul: false, deces: cas.deces !== false, cas: cas.cle, principal: cas.fiches[0], ids: cas.fiches };
     const D = T.disparu;
     if (re(`(?<! de| du| d) ${qui}${alt(T.personnes)} (?:a|ont) disparu(?:e|s|es)? `).test(n) || re(` (?:retrouve|retrouvons|trouve) (?:pas|plus) ${qui}${alt(T.personnes)} `).test(n))
       return { perdue: false, seul: true, principal: D.fiche, ids: [D.fiche, ...D.suite] };
@@ -827,7 +834,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     const bebe = / (bebe|bebes) /.test(n), enf = bebe || re(` ${qui}${alt(T.enfants)} `).test(n) && !re(` ${qui}${alt(T.personnes)} `).test(n);
     const ids = [T.fiche, ...(bebe ? T.suite_bebe : enf ? T.suite_enfant : T.suite)];
     // La mort est dite par une phrase (« mon père est mort ») : la fiche générale sert aussi de repli (voir choisir).
-    return { perdue, seul, phrase: perdue || morte, principal: T.fiche, ids };
+    return { perdue, seul, deces: true, phrase: perdue || morte, principal: T.fiche, ids };
   }
   // « Ma mère a perdu son passeport » : la personne qui a perdu un papier n'est pas l'objet de la question (un enfant, si : fiche
   // « mineur »). Rend les mots à ne pas chercher.
@@ -1600,7 +1607,8 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     // sûre, le lieu reste proposé plus bas, pour « Où aller ».
     // Mort ou disparition d'un proche (table relue, voir proche) : la fiche de la table en tête, et seulement les fiches de la
     // table quand la question ne dit que cela ; une question précise sans démarche sûre garde ses résultats, sous la fiche.
-    const PP = titreSaisi(ix, q) ? null : proche(q);
+    const PR = proche(q), PP = titreSaisi(ix, q) ? null : PR;
+    if (PR && PR.reponse) return { liste: [], principal: null, possibles: [], departement: d, demanderLieu: false, proche: true, reponse: PR.reponse, P: pertinence(ix, q, base) };
     if (PP && (PP.seul || PP.cas || (PP.phrase && !principal))) {
       const fiches = PP.ids.map((id) => ix.byId.get(id)).filter((i) => i !== undefined).map((i) => ix.recs[i]);
       if (fiches.length && fiches[0].id === PP.principal) {
@@ -1840,7 +1848,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, rienAFaire, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
+  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, deces, contactsRetenus, rienAFaire, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);
 /*moteur:fin*/</script>
@@ -2670,16 +2678,17 @@ function carteDemarche(r) {
     ajouterLien(r.t, dnUrl(r), "Démarche Numérique");
   } else {
     const ts = resDe(r).find((x) => /Téléservice|selNG/i.test(x.ty));
-    const cible = ts ? lienSp(ts) : r.l || r.u;
+    const deuil = Moteur.deces(QCOUR, r);   // mort d'un proche : la fiche, jamais « Faire la démarche » ni « Comment faire : En ligne »
+    const cible = deuil ? r.u : ts ? lienSp(ts) : r.l || r.u;
     const L = ligneSymboles(r, "service-public.gouv.fr", `${typeLib(r)} · service-public.gouv.fr`, ts ? (ts.ls || ts.l) : (r.ls || r.l));
-    h += `<p class="org ligne-symb">${L.ligne}</p>${L.detail}${lignePapier(r).replace(/^<span class="papier">([\s\S]*)<\/span>$/, '<p class="papier">$1</p>')}`;
-    const cx = Moteur.boutonsConnexion(ts || r);   // lien d'origine vers une page de connexion : un bouton, un lien discret à côté
+    h += deuil ? `<p class="org">Fiche officielle · service-public.gouv.fr</p>` : `<p class="org ligne-symb">${L.ligne}</p>${L.detail}${lignePapier(r).replace(/^<span class="papier">([\s\S]*)<\/span>$/, '<p class="papier">$1</p>')}`;
+    const cx = deuil ? null : Moteur.boutonsConnexion(ts || r);   // lien d'origine vers une page de connexion : un bouton, un lien discret à côté
     h += cx ? `<p class="boutons-cx"><a class="bouton" href="${esc(cx.bouton.url)}" target="_blank" rel="noopener">${esc(cx.bouton.texte)}</a>`
         + ` <a class="lien-cx" href="${esc(cx.lien.url)}" target="_blank" rel="noopener">${esc(cx.lien.texte)}<span class="sr-only"> (nouvel onglet)</span></a></p>`
-      : `<a class="bouton" href="${esc(cible)}" target="_blank" rel="noopener">${ts || r.l ? "Faire la démarche" : "Lire la fiche"}</a>`;
+      : `<a class="bouton" href="${esc(cible)}" target="_blank" rel="noopener">${!deuil && (ts || r.l) ? "Faire la démarche" : "Lire la fiche"}</a>`;
     if (Moteur.titreIdentite(r) || (ts && Moteur.titreIdentite(ts))) h += ligneEnsuite();
     h += blocLimiteContact(r) + blocAvant(r);
-    ajouterLien(ts ? ts.t : r.t, cible, "service-public.gouv.fr");
+    ajouterLien(ts && !deuil ? ts.t : r.t, cible, "service-public.gouv.fr");
   }
   el.innerHTML = h; el.hidden = false;
   const b = $("preciser-dep");
@@ -2809,7 +2818,8 @@ function afficherResultats(liste, q, origine, principalDonne, extra = {}) {
     autresPistes(liste.filter((r) => !recsB.includes(r)).slice(0, 8));
     commentCherche(q); vueReponse(); return;
   }
-  window.BESOINS_SANS_LIEU = false;
+  // Réponse de l'éditeur sans fiche (fausse couche) : ni lieu demandé, ni « Où aller », ni « Contacts utiles ».
+  window.BESOINS_SANS_LIEU = window.REPONSE_SEULE = !!extra.reponse;
   // Sujet dont la réponse est fixée par l'éditeur (besoins.json, « sujets » : brocante) : sa fiche en tête, aussi sous une
   // réponse préparée ; jamais « Aussi pour vous » à côté.
   const sujet = origine !== "ligne" ? Moteur.proche(q) : null, duSujet = sujet && sujet.sujet ? liste.find((r) => r.id === sujet.principal) : null;
@@ -2841,7 +2851,9 @@ function afficherResultats(liste, q, origine, principalDonne, extra = {}) {
   // et un terme de la question, hors termes trop généraux, dans son titre), soit au-dessus du seuil de pertinence avec un
   // titre qui passe la même règle que « Votre démarche » (Moteur.titreSur) ; sinon, pas de carte.
   // … et jamais une fiche « mineur » quand la question ne parle pas d'un enfant (ni « majeur » pour un enfant ; Moteur.ageInadapte).
-  const utile = (f) => f !== principal && f !== comprendre && resDe(f).some((x) => /imulateur|Téléservice|selNG/i.test(x.ty)) && !Moteur.ageInadapte(f, q);
+  // « Un proche est décédé », à côté d'une réponse sur un décès : ses démarches en ligne (épave, carte grise) sont hors de propos.
+  const horsPropos = (f) => f.id === "SP-F16507" && Moteur.deces(q);
+  const utile = (f) => f !== principal && f !== comprendre && !horsPropos(f) && resDe(f).some((x) => /imulateur|Téléservice|selNG/i.test(x.ty)) && !Moteur.ageInadapte(f, q);
   const lieesComprendre = comprendre && P ? (comprendre.fl || []).map(rec).filter((f) => f && utile(f)) : [];
   let aussi = null;
   if (lieesComprendre.length) {
@@ -2859,7 +2871,7 @@ function afficherResultats(liste, q, origine, principalDonne, extra = {}) {
   if (!ligne && !possibles.length && !comprendre && origine === "simple") { $("rep-autrement").innerHTML = invitationReformuler(); $("rep-autrement").hidden = false; }
   else if (!ligne && !possibles.some((r) => r.k === "dn") && origine !== "ligne" && !(principal && principal.raf)) { $("rep-manque").innerHTML = avecSignaler(MESSAGES.manque); $("rep-manque").hidden = false; }
   // « Rien à faire », sauf une chose (brocante dans la rue : accord de la mairie) : « Où aller » donne le guichet de cette chose.
-  const reste1 = Moteur.rienAFaire(principal, q)[1]; window.GUICHET_COMMUNE = !!reste1;
+  const reste1 = Moteur.rienAFaire(principal, q)[1]; window.GUICHET_COMMUNE = !!reste1 || Moteur.deces(q);
   window.CARTES_TETE = [reste1 && rec(reste1.fiche), ligne ? principal : comprendre, aussi, ligne ? comprendre : principal, ...possibles].filter(Boolean);  // « Où aller » cherche le guichet de ces cartes
   // Sans démarche en ligne en tête, le premier résultat (modèle de lettre, outil…) reste dans « Autres pistes ».
   autresPistes(liste.filter((r) => (r !== principal || !ligne) && r !== aussi && r !== comprendre && !possibles.includes(r)));
@@ -2927,7 +2939,7 @@ function rechercheSimple() {
   const q0 = $("q").value.trim(); if (!q0 || !IX) return;
   const urg = afficherUrgence(q0);
   // Tolérance aux fautes (Moteur.corriger) : la question corrigée n'est retenue, et dite en une ligne, que si elle change la réponse.
-  const c = urg ? { corrections: [], texte: q0 } : Moteur.corriger(q0), opt0 = { pub: $("pub").value, dep: $("dep").value, k: 20 };
+  const c = urg || (Moteur.proche(q0) || {}).reponse ? { corrections: [], texte: q0 } : Moteur.corriger(q0), opt0 = { pub: $("pub").value, dep: $("dep").value, k: 20 };
   let q = q0, note = "";
   if (c.corrections.length) {
     const cle = (C) => (C.principal ? C.principal.id : "") + "|" + C.liste.slice(0, 5).map((r) => r.id).join(",");
@@ -2945,15 +2957,18 @@ function rechercheSimple() {
   window.DEPS_TITRE = DEPS_L.length ? Moteur.titreSansTerritoire(DEPS_L[0].r.t) : "";
   window.DEMANDER_LIEU = !C.demanderLieu ? "" : DEPS_L.length ? "Dans quel département ?" : "Ces démarches dépendent de votre département. Où habitez-vous ?";
   // Sous un encart d'urgence : ni « Pour vous orienter : vous êtes… » ni les exemples de questions (décision du 25 décembre 2026).
-  $("rep-choix").innerHTML = $("pub").value || urg ? "" : `<p>Pour vous orienter&nbsp;: vous êtes…</p><div class="boutons">${[["particulier", "un particulier"], ["entreprise", "une entreprise"], ["association", "une association"], ["collectivite", "une collectivité"]].map(([v, l]) => `<button type="button" data-pub="${v}">${l}</button>`).join("")}</div>`;
+  $("rep-choix").innerHTML = $("pub").value || urg || C.reponse || Moteur.deces(q) ? "" : `<p>Pour vous orienter&nbsp;: vous êtes…</p><div class="boutons">${[["particulier", "un particulier"], ["entreprise", "une entreprise"], ["association", "une association"], ["collectivite", "une collectivité"]].map(([v, l]) => `<button type="button" data-pub="${v}">${l}</button>`).join("")}</div>`;
   const B = Moteur.besoins(IX, q, { pub: $("pub").value, dep: $("dep").value });
   if (B.length >= 2) window.DEMANDER_LIEU = "";   // plusieurs besoins : chaque ligne a sa démarche, pas de question de lieu d'ensemble
-  if (urg === "perdu") afficherResultats([], q, "simple", null, {}); else afficherResultats(res, q, "simple", C.principal, { possibles: C.possibles, besoins: B });
-  if (urg) { $("rep-autrement").hidden = true; $("rep-autrement").innerHTML = ""; }
+  if (urg === "perdu" || C.reponse) afficherResultats([], q, "simple", null, { reponse: C.reponse }); else afficherResultats(res, q, "simple", C.principal, { possibles: C.possibles, besoins: B });
+  if (urg || C.reponse) { $("rep-autrement").hidden = true; $("rep-autrement").innerHTML = ""; }
   // « Selon la fiche officielle… » : seulement à côté d'une démarche sûre, et si la fiche passe le seuil et porte un terme
   // de la question dans son titre ; jamais une fiche hors sujet.
   const f = $("rep-autrement").hidden && B.length < 2 && !C.proche ? res.find((r) => estFiche(r) && C.P.pertinente(r.id) && Moteur.termeAuTitre(q, r) && !Moteur.casParticulier(r, q) && !Moteur.casParticulierTitre(r, q) && !/Question-réponse/.test(r.ty)) : null;
   $("rep-texte").innerHTML = f && f.d && !$("carte-demarche").hidden && f !== C.principal ? `<p class="extrait">Selon la fiche officielle «&nbsp;${esc(f.t)}&nbsp;»&nbsp;: ${esc(f.d.split(/(?<=\.)\s/)[0])}</p>` : "";
+  // Réponse de l'éditeur, sans fiche (besoins.json, « sujets » : fausse couche) : le texte et son lien, rien d'autre.
+  if (C.reponse && !urg) { const R = C.reponse; ajouterLien(R.titre, R.url, R.source);
+    $("rep-texte").innerHTML = `<p>${esc(R.texte)}</p><p><a href="${esc(R.url)}" target="_blank" rel="noopener">${esc(R.titre)}</a> <span class="meta">(${esc(R.source)})</span></p>`; }
 }
 $("rep-choix").addEventListener("click", (ev) => {
   const b = ev.target.closest("button"); if (!b || b.disabled) return;
@@ -3473,7 +3488,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
             x.tel ? `<a href="tel:${esc(x.tel.replace(/[^\d+]/g, ""))}">${esc(x.tel)}</a>` : "", x.courriel ? `<a href="mailto:${esc(x.courriel)}">${esc(x.courriel)}</a>` : ""].filter(Boolean).join(" · ") };
       }
       if (r.k !== "sp") return vide;
-      const S = await chargerContactsSp(), l = (S.fiches[r.id] || []).map((i) => S.lieux[i]);
+      const S = await chargerContactsSp(), l = Moteur.contactsRetenus(r.id, $("q").value, (S.fiches[r.id] || []).map((i) => S.lieux[i]));
       // Un guichet local (type de l'Annuaire, lien vers l'Annuaire, ou même intitulé qu'un lieu à type) relève de (b), pas de (a).
       const guichets = new Set(l.filter((e) => e.pivot).map((e) => norm(e.t)));
       const lignes = l.filter((e) => !e.pivot && !guichets.has(norm(e.t)) && !/^https?:\/\/lannuaire\.service-public\.gouv\.fr\//.test(e.url || "")).map((e) => {
@@ -3499,13 +3514,13 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     if (!tete || window.BESOINS_SANS_LIEU || (regle(tete) && regle(tete).identite)) return;
     TETE = tete;
     const titre = `<h2 id="h-contacts">Contacts utiles</h2>`, ANNUAIRE_DILA = "Annuaire de l'administration (DILA)";
-    // window.GUICHET_COMMUNE (donné par la page : brocante dans la rue, accord de la mairie) : la commune nommée dans la question
+    // window.GUICHET_COMMUNE (donné par la page : brocante dans la rue, accord de la mairie ; décès) : la commune nommée dans la question
     // suffit à donner sa mairie ; sans commune, le lien vers l'Annuaire, jamais la préfecture.
     const mairie = !!window.GUICHET_COMMUNE, c = COMMUNE && (!COMMUNE.devine || mairie) ? COMMUNE : null;
     const dep = $("dep").value || (Moteur.departementConnu ? Moteur.departementConnu($("q").value, "") : "") || (c ? c.dep : "");
     const g = regle(tete), A = await contactsPublies(tete); if (n !== CONTACTS_N) return;
     let types = null, lieu = null;
-    if (c) { types = g && g.types ? g.types : A.pivots.length ? A.pivots : ["prefecture"]; lieu = c; }
+    if (c) { types = g && g.types ? g.types : A.pivots.length ? A.pivots : mairie ? null : ["prefecture"]; lieu = c; }
     else if (dep && !mairie && Moteur.communePrincipale) { types = ["prefecture"]; if (g && g.collectivite === "departement") types = g.types; const L = lieuNomme($("q").value); lieu = L && L.codes.length === 1 && L.deps[0] === dep ? { nom: L.nom, code: L.codes[0], dep } : Moteur.communePrincipale(dep); }   // commune nommée et sans homonyme, sinon ville principale
     const rdv = await ligneRdv(g, dep); if (n !== CONTACTS_N) return;
     const sources = A.src ? [A.src] : [];
@@ -3530,7 +3545,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
       const p = P && (P.prefectures || []).find((x) => x.dep === dep);
       if (p) return afficher([ligneContact(p)], `${ANNUAIRE_DILA}, extrait du ${esc(dateFrCourte(P.date_extraction))}`);
     }
-    if (SANS_API && lieu) {
+    if (SANS_API && lieu && types) {
       const quoi = !c && types.includes("prefecture") ? "Préfecture" : g ? g.libelle : (c && A.guichet) || "Préfecture";
       return afficher([`<li><a href="${esc(lienAnnuaireUrl(lieu, quoi))}" target="_blank" rel="noopener">${esc(quoi)}</a><span class="adr">${esc(c ? c.nom + " (" + c.dep + ")" : (DEPNAME[dep] || dep) + " (" + dep + ")")} · adresse sur l'Annuaire de l'administration</span></li>`]);
     }
@@ -4071,7 +4086,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     const b0 = document.querySelector("#carte-demarche .contact-dem button.voir-carte");
     if (OUVRIR_CARTE && b0) { OUVRIR_CARTE = false; b0.click(); } else if (OUVRIR_CARTE) majCarte();
   }
-  function majOu() { const el = $("carte-ou"); el.hidden = !["ou-service", "ccas-ou", "fs-aide"].some((id) => $(id) && $(id).innerHTML.trim()); }
+  function majOu() { const el = $("carte-ou"); el.hidden = !!window.REPONSE_SEULE || !["ou-service", "ccas-ou", "fs-aide"].some((id) => $(id) && $(id).innerHTML.trim()); }
 
   // ---------- Pastille de lieu, sous la question. Un lieu reconnu dans la phrase est proposé, jamais imposé comme filtre ;
   // s'il désigne une seule commune, il sert à « Où aller ». Un code postal saisi prime.
@@ -4084,7 +4099,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   }
   function pastille() {
     const el = $("rep-pastille"); el.className = "pastilles"; el.innerHTML = "";
-    if (!reponseAffichee() || !Moteur.lieux) return;
+    if (!reponseAffichee() || !Moteur.lieux || window.REPONSE_SEULE) return;
     const changer = ` · <button type="button" class="lien-changer" id="lieu-changer">changer</button>`;
     const brancherChanger = () => { const ch = $("lieu-changer"); if (ch) ch.addEventListener("click", () => { ouvrirFiltres(); vueAccueilFiltres(); }); };
     // Démarches locales sans territoire connu (window.DEMANDER_LIEU, donné par la page) : la question du lieu d'abord.
