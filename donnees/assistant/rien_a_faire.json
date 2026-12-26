@@ -1,5 +1,5 @@
 {
- "objet": "« Rien à faire » : une phrase en tête de réponse quand la fiche dit explicitement qu'il n'y a pas de démarche à faire (inscription d'office, versement sans demande). Seules les entrées de « valides » sont affichées, pour les démarches de leur champ ids. Chaque entrée : ids (démarches de l'index), phrase (reprise de la fiche, sans rien ajouter), fiche (SP-F… où la fiche le dit), valide_le (date de validation par l'éditeur). « propositions » : phrases repérées automatiquement dans les fiches, hors de tout cas, à relire ; la plupart sont conditionnelles et ne valent que pour une partie des situations. Aucune n'est affichée. « complement » (facultatif) : ce qui reste à faire, avec sa propre fiche ; « sauf » : mots de la question qui le retirent.",
+ "objet": "« Rien à faire » : une phrase en tête de réponse quand la fiche dit explicitement qu'il n'y a pas de démarche à faire (inscription d'office, versement sans demande). Seules les entrées de « valides » sont affichées, pour les démarches de leur champ ids. Chaque entrée : ids (démarches de l'index), phrase (reprise de la fiche, sans rien ajouter), fiche (SP-F… où la fiche le dit), valide_le (date de validation par l'éditeur). « propositions » : phrases repérées automatiquement dans les fiches, hors de tout cas, à relire ; la plupart sont conditionnelles et ne valent que pour une partie des situations. Aucune n'est affichée. « complement » (facultatif) : ce qui reste à faire, avec sa propre fiche ; « sauf » : mots de la question qui le retirent. « mairie » (dans « complement ») : cette chose se fait à la mairie, « Où aller » la cherche. « sujet » (facultatif) : clé d'un sujet de besoins.json ; la phrase n'est affichée que pour les questions de ce sujet. « sans_guichet » (facultatif) : plus rien à faire sur place, « Où aller » n'est pas affiché.",
  "valides": [
   {
    "ids": [
@@ -41,7 +41,30 @@
      "ma cour",
      "ma maison",
      "mon terrain"
-    ]
+    ],
+    "mairie": true
+   }
+  },
+  {
+   "ids": [
+    "SP-F37880"
+   ],
+   "phrase": "Une vente en liquidation ne se déclare plus en mairie, et l'inventaire n'est plus obligatoire.",
+   "fiche": "SP-F37880",
+   "valide_le": "2026-12-26",
+   "sans_guichet": true
+  },
+  {
+   "ids": [
+    "SP-F33267"
+   ],
+   "phrase": "Depuis le 11 août 2026, il n'est plus nécessaire de s'inscrire sur Bloctel : un professionnel doit avoir votre accord avant de vous appeler, sauf exceptions.",
+   "fiche": "SP-F33267",
+   "valide_le": "2026-12-26",
+   "sujet": "bloctel",
+   "complement": {
+    "phrase": "Pour signaler un appel abusif, utilisez SignalConso.",
+    "fiche": "SP-R58969"
    }
   }
  ],

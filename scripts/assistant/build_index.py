@@ -467,7 +467,9 @@ if os.path.exists(RAF):
     par_id={r['id']:r for r in recs}
     for e in json.load(open(RAF))['valides']:
         for i in e['ids']:
-            if i in par_id: par_id[i]['raf']=[e['phrase'],e['fiche']]+([e['complement']] if e.get('complement') else [])
+            if i in par_id: 
+                opt={k:e[k] for k in ('sujet','sans_guichet') if e.get(k)}   # condition d'affichage, guichet
+                par_id[i]['raf']=[e['phrase'],e['fiche']]+([e.get('complement')] if e.get('complement') or opt else [])+([opt] if opt else [])
             else: print('ATTENTION rien_a_faire.json : démarche absente de l\'index :',i)
 # Formulaires jumeaux (donnees/assistant/formulaires_jumeaux.json) : liste éditoriale, jamais de règle automatique. La fiche
 # du cerfa reçoit « fj » : l'id de son équivalent en ligne (« eq ») et, s'il y en a une, la remarque de couverture (« rq »).

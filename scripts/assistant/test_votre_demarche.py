@@ -121,6 +121,24 @@ def main():
         lus = {q: page_deuil(q) for q in ("fausse couche", "perte de grossesse")}
         verifie("VD6 fausse couche : le texte et le lien de l'Assurance maladie, aucune carte",
                 all(x["ameli"] and not (x["bouton"] or x["choix"] or x["carte"] or x["erreurs"]) for x in lus.values()), str(lus))
+        def supprimee(q):
+            pg = nav.new_page(viewport={"width": 390, "height": 844}); err = []
+            pg.on("pageerror", lambda e: err.append(str(e)[:120]))
+            pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.fulfill(status=200, content_type="application/json", body="[]"))
+            pg.goto(base + "trouver-sa-demarche.html", timeout=120000)
+            pg.wait_for_function("() => !document.getElementById('chercher').disabled", timeout=120000)
+            pg.evaluate("(q) => { document.getElementById('q').value = q; document.getElementById('chercher').click(); }", q)
+            pg.wait_for_function("() => !document.getElementById('vue-reponse').hidden", timeout=60000)
+            pg.wait_for_timeout(1500)
+            t = pg.evaluate("() => document.getElementById('vue-reponse').innerText"); ou = pg.evaluate("() => !document.getElementById('carte-ou').hidden"); pg.close()
+            return {"liquidation": "l'inventaire n'est plus obligatoire" in t, "bloctel": "plus nécessaire de s'inscrire sur Bloctel" in t, "signalconso": "utilisez SignalConso" in t,
+                    "bouton": "Faire la démarche" in t, "ou": ou, "erreurs": len(err)}
+
+        lus = {q: supprimee(q) for q in ("vente en liquidation", "s'inscrire sur bloctel", "spam sms")}
+        l, b, s = lus.values()
+        verifie("VD8 vente en liquidation : l'information, ni bouton ni « Où aller » ; Bloctel : l'information et SignalConso, sans bouton ; cas faux « spam sms » : bouton gardé, pas la phrase",
+                l["liquidation"] and not (l["bouton"] or l["ou"]) and b["bloctel"] and b["signalconso"] and not b["bouton"] and s["bouton"] and not s["bloctel"]
+                and not any(x["erreurs"] for x in lus.values()), str(lus))
         x = page_deuil("mon chien est mort")
         verifie("VD7 cas faux : « mon chien est mort » garde le bouton et le choix du public, et le contrôle les voit", x["bouton"] and x["choix"], str(x))
         nav.close()
@@ -129,5 +147,5 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("« Votre démarche » (violences conjugales, brocante, décès) : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
+    print("« Votre démarche » (violences conjugales, brocante, décès, démarches supprimées) : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
     sys.exit(1 if echecs else 0)
