@@ -19,7 +19,7 @@ C6 identite_champs.json (étape d'identité, champs reliés à une source) conco
 
 Sortie : « OK » ou « ÉCHEC » par règle ; code 1 s'il y a au moins un échec. En CI (controle-fiches.yml).
 """
-import argparse, importlib.util, json, shutil, subprocess, sys, tempfile
+import argparse, base64, importlib.util, json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -141,6 +141,25 @@ S = [("Address", "Adresse du siège social")]
 if not CR.siege_redemande(S, False) or CR.siege_redemande(S, True) or CR.siege_redemande(S, None) or not CR.siege_redemande(S + [("Siret", "SIRET")], True) \
         or CR.siege_redemande([("Address", "Adresse, si différente du siège social")], False) or CR.siege_redemande([("Text", "Siège social")], False): mal.append("règle du siège")
 verifie("C6 cas faux : chaque écart est vu ; listes simples hors des champs reliés ; règle du siège", not mal, " ; ".join(mal))
+
+# C7 gains de la copie de travail : la mise à jour mensuelle s'arrête, sans rien écrire, si d'anciens montants y reviennent
+pub = [x for i in range(4) for x in json.loads((RACINE / f"app_demarches_{i}.json").read_text(encoding="utf-8"))]
+mal = [] if not U.gains_perimes(pub) else ["catalogue publié refusé"]
+j = next(i for i, x in enumerate(pub) if x.get("gain_usagers_realise_30"))
+for nom, v in (("ancien montant", pub[j]["gain_usagers_realise_30"] + 1), ("gain absent", None)):
+    if not U.gains_perimes(pub[:j] + [dict(pub[j], gain_usagers_realise_30=v)] + pub[j + 1:]): mal.append(nom + " non vu")
+with tempfile.TemporaryDirectory() as tmp:
+    import gzip
+    copie = Path(tmp) / "copie.json"; copie.write_text(json.dumps([dict(pub[j], gain_usagers_realise_30=1)]), encoding="utf-8"); avant = copie.read_bytes()
+    garde = (U.APP_FILE, U.LOG_FILE, U.fetch_fresh_export, sys.argv)
+    U.APP_FILE, U.LOG_FILE, sys.argv = str(copie), str(Path(tmp) / "journal.log"), ["x", "--dry-run"]
+    export = [{"id": base64.b64encode(f"Procedure-{pub[j]['demarche']}".encode()).decode(), "state": "publiee", "dossiersCount": 20,
+               "datePublication": "2026-01-01", "title": "t", "demarcheURL": "", "service": {}, "revision": {"champDescriptors": []}}]
+    U.fetch_fresh_export = lambda p: Path(p).write_bytes(gzip.compress(json.dumps(export).encode()))
+    code = U.main(); journal = Path(tmp, "journal.log").read_text(encoding="utf-8") if Path(tmp, "journal.log").exists() else ""
+    U.APP_FILE, U.LOG_FILE, U.fetch_fresh_export, sys.argv = garde
+    if code != 1 or "gain(s) différents du CSV publié" not in journal or copie.read_bytes() != avant: mal.append(f"mise à jour non arrêtée (code {code}) : {journal[-200:]}")
+verifie("C7 copie de travail : anciens gains ou gains absents vus, mise à jour mensuelle arrêtée sans écriture ; catalogue publié accepté", not mal, " ; ".join(mal))
 
 print("Catalogue : tous les tests passent." if not echecs else f"{len(echecs)} échec(s).")
 sys.exit(1 if echecs else 0)
