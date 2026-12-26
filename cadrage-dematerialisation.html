@@ -13,7 +13,7 @@
 <meta property="og:description" content="Base juridique, pièces justificatives, champs et sélecteurs : cadrez une démarche avant de la créer.">
 <meta property="og:url" content="https://emsnytech.github.io/form2026/cadrage-dematerialisation.html">
 <meta name="twitter:card" content="summary">
-<meta name="page-version" content="2026-12-26-r8">
+<meta name="page-version" content="2026-12-26-r9">
 <link rel="stylesheet" href="commun.css">
 <style>
 :root{
@@ -124,7 +124,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
   <header>
     <h1>Cadrer un projet de dématérialisation</h1>
     <p class="lede">Avant de mettre une démarche en ligne, quelques questions suffisent pour ne demander que le nécessaire, repérer ce que l'administration sait déjà et estimer les gains pour les usagers comme pour les agents. Le résultat se lit à droite, et s'imprime sous forme de fiche de cadrage.</p>
-    <p class="small">Paramètres version 9, décembre 2026. Vos réponses restent dans votre navigateur.</p>
+    <p class="small">Paramètres version 10, décembre 2026. Vos réponses restent dans votre navigateur.</p>
     <p class="small">Vous connaissez déjà votre démarche ? <a href="agent-public.html">Le parcours en cinq étapes pour les agents publics</a>.</p>
   </header>
 
@@ -278,8 +278,8 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
   </div>
 
   <footer>
-    Estimation indicative, fondée sur des conventions publiques : durées de remplissage par type de champ du code source de Démarche Numérique (10 s par champ, 60 s pour un champ long, 180 s par pièce jointe, blocs répétables comptés 2,5 fois) ; coût de traitement évité de 6,79 € à 10,70 € par dossier (France Stratégie, 2018) ; gain de dématérialisation pour l'usager : temps évité par rapport à un PDF envoyé par courriel, de 2 à 9,5 minutes (démarche simple), 4 à 14,5 (modérée) ou 8 à 26,5 (complexe), hypothèses de l'auteur ; valeur de l'heure de 7,28 € pour un particulier (France Stratégie 2018, d'après le rapport Quinet) et de 44,70 € pour une personne morale (Insee, Eurostat, 2025) ; coût de la plateforme : 1,6 M€ en 2025 pour 4,3 millions de dossiers, soit 0,37 € par dossier (bilan 2025) ; charge d'instruction rapportée à 1 607 heures travaillées par agent et par an. Formulaires existants : référentiel RIDA de service-public.fr, export du 28 novembre 2022. Niveaux de complexité : score = champs obligatoires + champs répétables + 3 × pièces jointes ; simple jusqu'à 20, modéré jusqu'à 43, complexe au-delà ou à partir de 8 pièces jointes. Une information conservée mais obtenue à la source compte encore pour 20 % (vérification par l'usager). <a href="https://emsnytech.github.io/form2026/note/">Lire la note</a> qui détaille la méthode.
-   Version de la page : 26 décembre 2026, révision 8.</footer>
+    Estimation indicative, fondée sur des conventions publiques : durées de remplissage par type de champ du code source de Démarche Numérique (10 s par champ, 60 s pour un champ long, 180 s par pièce jointe, blocs répétables comptés 2,5 fois) ; coût de traitement évité de 6,79 € à 10,70 € par dossier (France Stratégie, 2018) ; gain de dématérialisation pour l'usager : temps évité par rapport à un PDF envoyé par courriel, de 2 à 9 minutes (démarche simple), 4 à 14 (modérée) ou 8 à 26 (complexe), hypothèses de l'auteur ; valeur de l'heure de 7,28 € pour un particulier (France Stratégie 2018, d'après le rapport Quinet) et de 44,70 € pour une personne morale (Insee, Eurostat, 2025) ; coût de la plateforme : 1,6 M€ en 2025 pour 4,3 millions de dossiers, soit 0,37 € par dossier (bilan 2025) ; charge d'instruction rapportée à 1 607 heures travaillées par agent et par an. Formulaires existants : référentiel RIDA de service-public.fr, export du 28 novembre 2022. Niveaux de complexité : score = champs obligatoires + champs répétables + 3 × pièces jointes ; simple jusqu'à 20, modéré jusqu'à 43, complexe au-delà ou à partir de 8 pièces jointes. Une information conservée mais obtenue à la source compte encore pour 20 % (vérification par l'usager). <a href="https://emsnytech.github.io/form2026/note/">Lire la note</a> qui détaille la méthode.
+   Version de la page : 26 décembre 2026, révision 9.</footer>
 
   <div class="sheet" id="sheet"></div>
 </div>
@@ -287,7 +287,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var ADMIN={bas:6.79,haut:10.70}, DEMAT_MIN={bas:{simple:2,modere:4,complexe:8},haut:{simple:9.5,modere:14.5,complexe:26.5}}, RATE={pp:7.28,pm:44.70};
+  var ADMIN={bas:6.79,haut:10.70}, DEMAT_MIN={bas:{simple:2,modere:4,complexe:8},haut:{simple:9,modere:14,complexe:26}}, RATE={pp:7.28,pm:44.70};
   var DUR={court:10,long:60,pj:180,rep:2.5}, SEUILS=[20,43], PJFORCE=8, W=0.2, HEURES_AN=1607;
   var PRESETS=[
     {lib:"Pièce d'identité",nat:"piece",fam:"situation",det:"api",src:"FranceConnect ou titre d'identité lu automatiquement ; si seule l'identité est utile, FranceConnect suffit"},
@@ -600,7 +600,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
     var r=compute(), nom=$("nom").value||"Démarche sans nom";
     var rows=items.map(function(it){return"<tr><td>"+esc(it.lib||"(sans libellé)")+"</td><td>"+(it.nat==="piece"?"Pièce":"Champ")+"</td><td>"+(it.fam==="projet"?"Projet":"Situation")+"</td><td>"+recoText(it).replace(/<[^>]+>/g,"")+"</td></tr>"}).join("");
     var ind=[].map.call(document.querySelectorAll("#indics input:checked"),function(c){return esc(c.parentNode.textContent.trim())});
-    $("sheet").innerHTML='<h1>Fiche de cadrage : '+esc(nom)+'</h1><p>Établie le '+new Date().toLocaleDateString("fr-FR")+' · paramètres version 9</p>'+
+    $("sheet").innerHTML='<h1>Fiche de cadrage : '+esc(nom)+'</h1><p>Établie le '+new Date().toLocaleDateString("fr-FR")+' · paramètres version 10</p>'+
       '<h2>La démarche</h2><p>'+Math.round(r.D).toLocaleString("fr-FR")+' dossiers par an · '+Math.round(r.pp*100)+' % de particuliers · délai prévu : '+(num("delai")||"non fixé")+' jours · silence : '+$("silence").options[$("silence").selectedIndex].text+'</p>'+
       (rida?'<p>Formulaire national existant : '+esc(rida[1])+' ('+esc(rida[0])+'), '+esc(rida[2]||'')+'</p>':'')+'<h2>Base juridique</h2><p>'+esc($("jtype").options[$("jtype").selectedIndex].text)+($("jart").value?' — '+esc($("jart").value):'')+($("jurl").value?' — '+esc($("jurl").value):'')+' · niveau '+(juridique().lvl||'non renseigné')+'</p>'+'<h2>Complexité</h2><p>'+LVL[r.lb]+(r.lb!==r.ln?' → '+LVL[r.ln]:'')+' · durée estimée : '+mins(r.dureeBrut)+(r.savedS>0?' → '+mins(r.dureeNet):'')+' · pièces jointes : '+r.pj+(r.pj!==r.pjKeep?' → '+r.pjKeep:'')+' · charge d\'instruction : '+(r.etp>0?r.etp.toLocaleString("fr-FR",{maximumFractionDigits:1})+' ETP':'non renseignée')+'</p>'+
       (FIELDREP.length?'<h2>Champs du formulaire</h2><table><thead><tr><th>Champ</th><th>Constat</th></tr></thead><tbody>'+FIELDREP.filter(function(x){return x.k!=="ok"}).map(function(x){return'<tr><td>'+esc(x.lib)+'</td><td>'+esc(x.m)+'</td></tr>'}).join("")+'</tbody></table>':'')+'<h2>Informations demandées</h2><table><thead><tr><th>Information</th><th>Nature</th><th>Justificatif de</th><th>Recommandation</th></tr></thead><tbody>'+(rows||'<tr><td colspan="4">Aucune</td></tr>')+'</tbody></table>'+

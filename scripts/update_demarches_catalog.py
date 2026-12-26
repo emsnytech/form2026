@@ -38,7 +38,7 @@ import json, re, csv, io, gzip, subprocess, sys, base64, datetime, urllib.reques
 from collections import Counter
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from retirer_contacts import masquer_donnees
-import gains_v9
+import gains_v10
 
 CARTO = os.environ.get("FORM2026_CARTOGRAPHIE", str(Path.home() / "Documents/cartographie"))
 SITE = str(Path(__file__).resolve().parents[1])
@@ -193,9 +193,9 @@ def codifiees_intactes(avant, kept):
 
 
 def gains_perimes(catalog):
-    """Écarts entre les gains de la copie de travail et le CSV publié (gains_v9.py, GV8) : doit être vide, sinon la mise à
+    """Écarts entre les gains de la copie de travail et le CSV publié (gains_v10.py, GV8) : doit être vide, sinon la mise à
     jour ramènerait d'anciens montants dans le catalogue publié."""
-    return gains_v9.ecarts_copie(gains_v9.lignes(gains_v9.CSV9.read_text(encoding="utf-8")), catalog)
+    return gains_v10.ecarts_copie(gains_v10.lignes(gains_v10.CSV_GAINS.read_text(encoding="utf-8")), catalog)
 
 
 def corriger_siret_rna(champs_path, dry_run=False):
@@ -319,7 +319,7 @@ def main():
     perimes = gains_perimes(catalog)
     if perimes:
         log(f"ABANDON : la copie de travail porte {len(perimes)} gain(s) différents du CSV publié (ex. {perimes[:3]}). Aucun fichier "
-            f"modifié. Correction : python3 scripts/gains_v9.py --propager --copie-de-travail {APP_FILE}")
+            f"modifié. Correction : python3 scripts/gains_v10.py --propager --copie-de-travail {APP_FILE}")
         return 1
     by_id = {x["demarche"]: x for x in catalog}
     log(f"Catalogue actuel : {len(catalog)} démarches.")
