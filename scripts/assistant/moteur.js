@@ -280,7 +280,7 @@
     const S = BESOINS.sujets; if (!S) return null;
     const n = " " + norm(q) + " ", dit = (l) => (l || []).some((x) => n.includes(" " + x + " "));
     const c = S.cas.find((x) => x.si.every(dit) && !dit(x.sauf));
-    return c ? { perdue: false, seul: false, sujet: true, cas: c.cle, principal: c.fiches[0], ids: c.fiches } : null;
+    return c ? { perdue: false, seul: false, sujet: true, cas: c.cle, principal: c.fiches[0], ids: c.fiches, reponse: c.reponse || null } : null;
   }
   // « Rien à faire » (rien_a_faire.json) : la phrase, puis ce qui reste à faire (« complement »), sauf si la question l'écarte
   // (« sur un terrain privé » : pas d'autorisation d'occupation du domaine public).
@@ -288,6 +288,13 @@
     if (!r || !r.raf) return [];
     const [phrase, fiche, c] = r.raf, n = " " + norm(q || "") + " ";
     return [{ phrase, fiche }, ...(c && !(c.sauf || []).some((x) => n.includes(" " + x + " ")) ? [{ phrase: c.phrase, fiche: c.fiche }] : [])];
+  }
+  // Mort d'un proche (consigne « deuil, suite ») : la page ne demande pas « vous êtes… une entreprise », la réponse de la table
+  // renvoie à la fiche (jamais « Faire la démarche »), et seuls les contacts retenus par l'éditeur sont affichés.
+  const deces = (q, r) => { const P = proche(q); return !!P && !!P.deces && (!r || P.ids.includes(r.id)); };
+  function contactsRetenus(id, q, lieux) {
+    const G = BESOINS && BESOINS.proche && (BESOINS.proche.contacts || {})[id];
+    return G && deces(q) ? lieux.filter((l) => G.includes(l.t)) : lieux;
   }
   function prochePour(T, q) {
     const n = " " + norm(String(q || "").replace(/œ/gi, "oe")) + " ", alt = (l) => "(?:" + l.join("|") + ")", re = (s) => new RegExp(s);
@@ -302,7 +309,7 @@
       return !n.trim().split(" ").some((w) => w.length > 1 && !STOP.has(w) && !connus.has(w) && !/^\d+$/.test(w)); };
     const nommee = re(` ${qui}${alt(T.personnes)} `).test(n);
     const cas = T.cas.find((c) => (c.deuil === false || perdue || morte || nom) && c.si.every(contient) && !contient(c.sauf || []) && (!c.personne || nommee) && (!c.seul || reduit(c.si.flat())));
-    if (cas) return { perdue, seul: false, cas: cas.cle, principal: cas.fiches[0], ids: cas.fiches };
+    if (cas) return { perdue, seul: false, deces: cas.deces !== false, cas: cas.cle, principal: cas.fiches[0], ids: cas.fiches };
     const D = T.disparu;
     if (re(`(?<! de| du| d) ${qui}${alt(T.personnes)} (?:a|ont) disparu(?:e|s|es)? `).test(n) || re(` (?:retrouve|retrouvons|trouve) (?:pas|plus) ${qui}${alt(T.personnes)} `).test(n))
       return { perdue: false, seul: true, principal: D.fiche, ids: [D.fiche, ...D.suite] };
@@ -311,7 +318,7 @@
     const bebe = / (bebe|bebes) /.test(n), enf = bebe || re(` ${qui}${alt(T.enfants)} `).test(n) && !re(` ${qui}${alt(T.personnes)} `).test(n);
     const ids = [T.fiche, ...(bebe ? T.suite_bebe : enf ? T.suite_enfant : T.suite)];
     // La mort est dite par une phrase (« mon père est mort ») : la fiche générale sert aussi de repli (voir choisir).
-    return { perdue, seul, phrase: perdue || morte, principal: T.fiche, ids };
+    return { perdue, seul, deces: true, phrase: perdue || morte, principal: T.fiche, ids };
   }
   // « Ma mère a perdu son passeport » : la personne qui a perdu un papier n'est pas l'objet de la question (un enfant, si : fiche
   // « mineur »). Rend les mots à ne pas chercher.
@@ -1084,7 +1091,8 @@
     // sûre, le lieu reste proposé plus bas, pour « Où aller ».
     // Mort ou disparition d'un proche (table relue, voir proche) : la fiche de la table en tête, et seulement les fiches de la
     // table quand la question ne dit que cela ; une question précise sans démarche sûre garde ses résultats, sous la fiche.
-    const PP = titreSaisi(ix, q) ? null : proche(q);
+    const PR = proche(q), PP = titreSaisi(ix, q) ? null : PR;
+    if (PR && PR.reponse) return { liste: [], principal: null, possibles: [], departement: d, demanderLieu: false, proche: true, reponse: PR.reponse, P: pertinence(ix, q, base) };
     if (PP && (PP.seul || PP.cas || (PP.phrase && !principal))) {
       const fiches = PP.ids.map((id) => ix.byId.get(id)).filter((i) => i !== undefined).map((i) => ix.recs[i]);
       if (fiches.length && fiches[0].id === PP.principal) {
@@ -1324,6 +1332,6 @@
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, rienAFaire, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
+  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, deces, contactsRetenus, rienAFaire, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);

@@ -188,7 +188,7 @@
   }
  ],
  "proche": {
-  "objet": "Mort ou disparition d'un proche (consigne « deuil », attendus validés par l'éditeur le 26 décembre 2026), lue par Moteur.proche. Perdre une personne n'est pas perdre un papier. « fiche » : en tête quand la question ne dit que la mort d'un proche (les mots « neutres » ne comptent pas) ; « suite » : les autres fiches affichées. « cas » : questions précises ; tous les groupes de « si » doivent être dans la question ; « deuil » : false, le cas vaut sans que la mort d'un proche soit dite ; « personne » : la question nomme un proche (« de mon père ») ; « seul » : elle ne dit que cela ; « sauf » : mots qui écartent le cas. Un enfant perdu ou introuvable : encart de urgences.json. Mots sans accents, comparés entiers.",
+  "objet": "Mort ou disparition d'un proche (consigne « deuil », attendus validés par l'éditeur le 26 décembre 2026), lue par Moteur.proche. Perdre une personne n'est pas perdre un papier. « fiche » : en tête quand la question ne dit que la mort d'un proche (les mots « neutres » ne comptent pas) ; « suite » : les autres fiches affichées. « cas » : questions précises ; tous les groupes de « si » doivent être dans la question ; « deuil » : false, le cas vaut sans que la mort d'un proche soit dite ; « personne » : la question nomme un proche (« de mon père ») ; « seul » : elle ne dit que cela ; « sauf » : mots qui écartent le cas. Un enfant perdu ou introuvable : encart de urgences.json. Mots sans accents, comparés entiers. « contacts » : pour un décès, contacts gardés parmi ceux de la fiche (intitulés de contacts_sp.json) ; une fiche absente de la liste garde les siens. « deces » : false, le cas n'est pas la mort d'une personne (bouton et choix du public habituels).",
   "personnes": [
    "pere",
    "mere",
@@ -363,7 +363,8 @@
     ],
     "fiches": [
      "SP-F33426"
-    ]
+    ],
+    "deces": false
    },
    {
     "cle": "salarie",
@@ -527,11 +528,60 @@
      "SP-F1295"
     ]
    }
-  ]
+  ],
+  "contacts": {
+   "SP-F16507": [
+    "Mairie",
+    "Notaire",
+    "Service des impôts des particuliers (SIP)",
+    "Service en charge des impôts (trésorerie, service des impôts...)"
+   ],
+   "SP-R18317": [
+    "Mairie",
+    "Notaire",
+    "Service des impôts des particuliers (SIP)",
+    "Service en charge des impôts (trésorerie, service des impôts...)"
+   ],
+   "SP-F1480": [
+    "Point d'accueil numérique",
+    "France Services / Maison de services au public",
+    "34 00 - Informations sur le certificat d’immatriculation ou le permis de conduire"
+   ],
+   "SP-R49259": [
+    "Point d'accueil numérique",
+    "France Services / Maison de services au public",
+    "34 00 - Informations sur le certificat d’immatriculation ou le permis de conduire"
+   ]
+  }
  },
  "sujets": {
-  "objet": "Sujets dont la réponse est fixée par l'éditeur (consigne « brocante », 26 décembre 2026), lus par Moteur.proche avec la même forme que « proche.cas » : tous les groupes de « si » dans la question, aucun mot de « sauf » ; « fiches » : la première en tête, les autres ensuite. Le premier cas reconnu répond.",
+  "objet": "Sujets dont la réponse est fixée par l'éditeur (consigne « brocante », 26 décembre 2026), lus par Moteur.proche avec la même forme que « proche.cas » : tous les groupes de « si » dans la question, aucun mot de « sauf » ; « fiches » : la première en tête, les autres ensuite. Le premier cas reconnu répond. « reponse », sans fiche : texte et lien validés par l'éditeur, seuls affichés (aucune fiche service-public ne traite le sujet).",
   "cas": [
+   {
+    "cle": "fausse_couche",
+    "si": [
+     [
+      "fausse couche",
+      "fausses couches",
+      "perte de grossesse",
+      "perte de ma grossesse",
+      "perdu ma grossesse",
+      "interruption spontanee de grossesse"
+     ]
+    ],
+    "sauf": [
+     "interruption volontaire",
+     "ivg"
+    ],
+    "fiches": [],
+    "reponse": {
+     "texte": "Après une fausse couche, l'Assurance maladie explique vos droits : soins, arrêt de travail sans délai de carence, soutien psychologique.",
+     "titre": "Fausse couche : droits et démarches",
+     "url": "https://www.ameli.fr/assure/droits-demarches/famille/maternite-paternite-adoption/interruption-spontanee-de-grossesse-droits-et-demarches-en-cas-de-fausse-couche",
+     "source": "ameli.fr, page du 29 juillet 2026",
+     "valide_le": "2026-12-26"
+    }
+   },
    {
     "cle": "brocante_registre",
     "si": [
