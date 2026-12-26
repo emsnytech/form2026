@@ -80,7 +80,7 @@ def montants(r):
     """Tous les montants d'une démarche, non arrondis, depuis ses secondes, ses dossiers et son niveau."""
     nd = f(r["nb_dossiers"]); e = nd * TAUX[pp(r)] / 3600
     r30, r60 = realise(r, .3), realise(r, .6)
-    demat = {k: nd * DEMAT[k][r["niveau_brut"]] * TAUX[pp(r)] / 60 for k in DEMAT}
+    demat = {k: nd * DEMAT[k][r["niveau_brut"]] / 60 * TAUX[pp(r)] for k in DEMAT}
     tot = f(r["duree_estimee_totale_s_v7"])
     return {"duree_realise_s_v9_30": r30, "duree_realise_s_v9_60": r60,
             "ratio_realise_v9_30": r30 / tot if tot else 0, "ratio_realise_v9_60": r60 / tot if tot else 0,
