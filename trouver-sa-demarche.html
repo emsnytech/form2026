@@ -3369,7 +3369,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     const g = regle(tete), A = await contactsPublies(tete); if (n !== CONTACTS_N) return;
     let types = null, lieu = null;
     if (c) { types = g && g.types ? g.types : A.pivots.length ? A.pivots : ["prefecture"]; lieu = c; }
-    else if (dep && Moteur.communePrincipale) { types = ["prefecture"]; if (g && g.collectivite === "departement") types = g.types; lieu = Moteur.communePrincipale(dep); }
+    else if (dep && Moteur.communePrincipale) { types = ["prefecture"]; if (g && g.collectivite === "departement") types = g.types; const L = lieuNomme($("q").value); lieu = L && L.codes.length === 1 && L.deps[0] === dep ? { nom: L.nom, code: L.codes[0], dep } : Moteur.communePrincipale(dep); }   // commune nommée et sans homonyme, sinon ville principale
     const rdv = await ligneRdv(g, dep); if (n !== CONTACTS_N) return;
     const sources = A.src ? [A.src] : [];
     // (a) est affiché dans le bloc de la démarche (remplirContactsDemarches) : ici, (b) et, en dernier recours, (c). Si (a)
