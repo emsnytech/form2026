@@ -186,5 +186,347 @@
    "fiche": {},
    "note": "Pas de démarche publique : demandez-la à votre assureur"
   }
- ]
+ ],
+ "proche": {
+  "objet": "Mort ou disparition d'un proche (consigne « deuil », attendus validés par l'éditeur le 26 décembre 2026), lue par Moteur.proche. Perdre une personne n'est pas perdre un papier. « fiche » : en tête quand la question ne dit que la mort d'un proche (les mots « neutres » ne comptent pas) ; « suite » : les autres fiches affichées. « cas » : questions précises ; tous les groupes de « si » doivent être dans la question ; « deuil » : false, le cas vaut sans que la mort d'un proche soit dite ; « personne » : la question nomme un proche (« de mon père ») ; « seul » : elle ne dit que cela ; « sauf » : mots qui écartent le cas. Un enfant perdu ou introuvable : encart de urgences.json. Mots sans accents, comparés entiers.",
+  "personnes": [
+   "pere",
+   "mere",
+   "papa",
+   "maman",
+   "parent",
+   "parents",
+   "mari",
+   "epoux",
+   "femme",
+   "epouse",
+   "conjoint",
+   "conjointe",
+   "compagnon",
+   "compagne",
+   "concubin",
+   "concubine",
+   "partenaire",
+   "frere",
+   "freres",
+   "soeur",
+   "soeurs",
+   "grand pere",
+   "grand mere",
+   "grands parents",
+   "papi",
+   "papy",
+   "mamie",
+   "oncle",
+   "tante",
+   "cousin",
+   "cousine",
+   "neveu",
+   "niece",
+   "beau pere",
+   "belle mere",
+   "beau frere",
+   "belle soeur",
+   "petit fils",
+   "petite fille",
+   "ami",
+   "amie",
+   "proche",
+   "proches"
+  ],
+  "enfants": [
+   "enfant",
+   "enfants",
+   "fils",
+   "fille",
+   "filles",
+   "garcon",
+   "bebe",
+   "bebes",
+   "jumeaux"
+  ],
+  "possessifs": [
+   "mon",
+   "ma",
+   "mes",
+   "notre",
+   "nos",
+   "un",
+   "une",
+   "son",
+   "sa",
+   "ses",
+   "leur",
+   "leurs",
+   "le",
+   "la",
+   "l",
+   "d"
+  ],
+  "mort": [
+   "mort",
+   "morte",
+   "morts",
+   "mortes",
+   "decede",
+   "decedee",
+   "decedes",
+   "decedees",
+   "deceder",
+   "mourir",
+   "suicide",
+   "suicidee"
+  ],
+  "neutres": [
+   "deces",
+   "perte",
+   "perdu",
+   "perdue",
+   "perdre",
+   "perdus",
+   "vient",
+   "viens",
+   "venons",
+   "recemment",
+   "hier",
+   "aujourd",
+   "hui",
+   "matin",
+   "soir",
+   "nuit",
+   "semaine",
+   "mois",
+   "annee",
+   "jours",
+   "jour",
+   "cher",
+   "chere",
+   "demarche",
+   "demarches",
+   "apres",
+   "suite",
+   "maintenant",
+   "aidez",
+   "merci",
+   "bonjour",
+   "svp",
+   "formalites",
+   "papiers",
+   "administratives",
+   "administratif",
+   "informer",
+   "savoir",
+   "juste",
+   "tout"
+  ],
+  "fiche": "SP-F16507",
+  "suite": [
+   "SP-F38529",
+   "SP-F909"
+  ],
+  "suite_enfant": [
+   "SP-F35558",
+   "SP-F909"
+  ],
+  "suite_bebe": [
+   "SP-F19224",
+   "SP-F32519",
+   "SP-F35558"
+  ],
+  "disparu": {
+   "fiche": "SP-F31558",
+   "suite": [
+    "SP-F10385"
+   ]
+  },
+  "cas": [
+   {
+    "cle": "animal",
+    "deuil": false,
+    "si": [
+     [
+      "chien",
+      "chienne",
+      "chat",
+      "chatte",
+      "cheval",
+      "animal",
+      "lapin"
+     ],
+     [
+      "mort",
+      "morte",
+      "decede",
+      "decedee",
+      "mourir"
+     ]
+    ],
+    "fiches": [
+     "SP-F33426"
+    ]
+   },
+   {
+    "cle": "salarie",
+    "deuil": false,
+    "si": [
+     [
+      "salarie est decede",
+      "salariee est decedee",
+      "salarie est mort",
+      "salariee est morte",
+      "salarie vient de deceder",
+      "salariee vient de deceder",
+      "employe est decede",
+      "employee est decedee",
+      "employe est mort",
+      "employee est morte"
+     ]
+    ],
+    "fiches": [
+     "SP-F24249"
+    ]
+   },
+   {
+    "cle": "obseques",
+    "deuil": false,
+    "si": [
+     [
+      "qui paie",
+      "qui paye",
+      "qui doit payer",
+      "qui va payer",
+      "qui regle"
+     ],
+     [
+      "obseques",
+      "enterrement",
+      "funerailles",
+      "cremation"
+     ]
+    ],
+    "fiches": [
+     "SP-F17059"
+    ]
+   },
+   {
+    "cle": "banque",
+    "si": [
+     [
+      "compte bancaire",
+      "comptes bancaires",
+      "compte en banque",
+      "comptes en banque",
+      "banque"
+     ]
+    ],
+    "fiches": [
+     "SP-F1451",
+     "SP-R18317"
+    ]
+   },
+   {
+    "cle": "vehicule",
+    "si": [
+     [
+      "carte grise",
+      "voiture",
+      "vehicule",
+      "moto",
+      "scooter"
+     ]
+    ],
+    "fiches": [
+     "SP-F1480",
+     "SP-R49259"
+    ]
+   },
+   {
+    "cle": "etranger",
+    "si": [
+     [
+      "a l etranger"
+     ]
+    ],
+    "fiches": [
+     "SP-F911"
+    ]
+   },
+   {
+    "cle": "aides",
+    "si": [
+     [
+      "aide",
+      "aides"
+     ]
+    ],
+    "fiches": [
+     "SP-F38529",
+     "SP-F16507"
+    ]
+   },
+   {
+    "cle": "conge",
+    "si": [
+     [
+      "conge",
+      "conges"
+     ]
+    ],
+    "sauf": [
+     "maternite",
+     "paternite",
+     "conges payes",
+     "fonctionnaire",
+     "fonction publique",
+     "agent public"
+    ],
+    "fiches": [
+     "SP-F2278"
+    ]
+   },
+   {
+    "cle": "renoncer",
+    "deuil": false,
+    "personne": true,
+    "si": [
+     [
+      "renoncer",
+      "renonciation",
+      "renonce"
+     ],
+     [
+      "succession",
+      "heritage"
+     ]
+    ],
+    "sauf": [
+     "tutelle",
+     "curatelle",
+     "mineur",
+     "habilitation"
+    ],
+    "fiches": [
+     "SP-F1199",
+     "SP-R2849"
+    ]
+   },
+   {
+    "cle": "succession",
+    "deuil": false,
+    "personne": true,
+    "seul": true,
+    "si": [
+     [
+      "succession",
+      "heritage"
+     ]
+    ],
+    "fiches": [
+     "SP-F1199",
+     "SP-F80",
+     "SP-F1295"
+    ]
+   }
+  ]
+ }
 }

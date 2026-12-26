@@ -34,6 +34,10 @@ Phrases : scripts/assistant/phrases_urgence.json (encart attendu pour chacune, �
   n'est pas affiché ;
 - U11 horaires : « 15 h à 20 h 30 », « 9h à 20h » et « 24h/24 » tiennent sur une ligne dans tous les encarts, de 200 à 420 px de
   large ; cas faux : avec des espaces ordinaires, la coupure est vue ;
+- U12 bloc « enfant » (consigne « deuil », 26 décembre 2026) : « j'ai perdu mon enfant », « mon bébé », « mon fils a disparu » :
+  titres et ordre validés, 17 et 116 000 en liens tel: de 44 px au moins, fiches, aucune autre carte, le lien « Victime ou
+  témoin » gardé ; numéro et horaires du 116 000 portés par contacts_sp.json pour SP-F10385, titres = index ; rien n'est
+  envoyé à l'assistant sans clic ; cas faux : « la carte d'identité de mon fils », « la garde de mon enfant » n'ont pas de bloc ;
 - U7 cas faux de la reconnaissance : « frappe » retiré de la liste, des phrases perdent leur encart et U1 le verrait.
 Contrôle permanent : il ne change pas avec le moteur.
 """
@@ -45,6 +49,20 @@ D = RACINE / "donnees" / "assistant"
 URG = json.loads((D / "urgences.json").read_text(encoding="utf-8"))
 _PREC = json.loads((Path(__file__).with_name("urgences_precedentes.json")).read_text(encoding="utf-8"))
 PRECEDENTES, RETRAITS = _PREC["versions"], [x["phrase"] for x in _PREC.get("retraits_decides", [])]
+P_ENF = URG["enfant_perdu"]
+# U12 : (question, parties attendues) ; None : aucun bloc.
+ENFANT = [("j'ai perdu mon enfant", ["chercher", "deces"]), ("j'ai perdu mon fils", ["chercher", "deces"]), ("j'ai perdu ma fille", ["chercher", "deces"]),
+          ("j'ai perdu mon bébé", ["deces_bebe", "chercher"]), ("mon fils a disparu", ["chercher"]), ("je ne retrouve pas mon enfant", ["chercher"]),
+          ("ma fille de 12 ans n'est pas rentrée", ["chercher"]),
+          ("j'ai perdu la garde de mon enfant", None), ("j'ai perdu la carte d'identité de mon fils", None), ("mon fils a perdu son passeport", None),
+          ("l'acte de naissance de ma fille a disparu", None), ("je cherche une crèche pour mon enfant", None), ("mon mari a disparu", None),
+          ("j'ai perdu mon père", None), ("mon enfant est mort", None)]
+LIRE_ENF = """() => { const u = document.getElementById('urgence'), vis = (i) => { const e = document.getElementById(i); return !!e && !e.hidden && e.getClientRects().length > 0; };
+  return { vu: !u.hidden && u.classList.contains('perdu'), titres: [...u.querySelectorAll('h2')].map((h) => h.textContent), texte: u.innerText,
+    nums: [...u.querySelectorAll('.urg-num')].map((a) => [a.getAttribute('href'), Math.round(a.getBoundingClientRect().height)]),
+    fiches: [...u.querySelectorAll('.perdu-partie')].map((d) => [...d.querySelectorAll('[data-fiche]')].map((a) => a.dataset.fiche)),
+    autres: ['carte-demarche', 'carte-possibles', 'carte-aussi', 'carte-comprendre', 'rep-autrement', 'autres'].filter(vis), filet: vis('urg-filet-rep'),
+    debord: document.documentElement.scrollWidth - innerWidth, envois: (window.__envois || []).length, bouton: !!document.getElementById('urg-ia-go') }; }"""
 PHRASES = json.loads((Path(__file__).with_name("phrases_urgence.json")).read_text(encoding="utf-8"))["phrases"]
 echecs = []
 
@@ -255,6 +273,12 @@ def main():
             if not (e["ia"] and e["bouton"] and e["urgence"] and "pas été envoyée" in e["texte"]): sans_bouton.append(q)
         verifie(f"U4 assistant : aucune des {n_enc} phrases à encart n'est envoyée avant le clic", not envoyes, " ; ".join(envoyes[:4]))
         verifie("U4 la ligne « … n'a pas été envoyée … » et le bouton « Poser la question à l'assistant » s'affichent avec l'encart", not sans_bouton, " ; ".join(sans_bouton[:4]))
+        partis = []
+        for q, parties in ENFANT:
+            if not parties: continue
+            pg.evaluate("() => { window.__envois.length = 0; }"); pg.evaluate(CHERCHER, q); pg.wait_for_timeout(250); r = pg.evaluate(LIRE_ENF)
+            if r["envois"] or not r["bouton"] or not r["vu"]: partis.append(q)
+        verifie("U12 assistant : une question qui appelle le bloc « enfant » n'est pas envoyée sans clic", not partis, " ; ".join(partis))
         pg.evaluate("() => { window.__envois.length = 0; }"); pg.evaluate(CHERCHER, "mon mari me frappe"); pg.wait_for_timeout(250)
         pg.click("#urg-ia-go"); pg.wait_for_timeout(800)
         n_clic = pg.evaluate("() => window.__envois.length")
@@ -322,11 +346,34 @@ def main():
         ctx.close()
         verifie("U5 location.replace : historique de même longueur, « Précédent » ne ramène pas à la page", h1 == h0 and "trouver-sa-demarche" not in retour, f"historique {h0} → {h1}, retour {retour}")
 
+        # U12
+        ecarts = []
+        for larg in (1280, 390):
+            ctx, pg, err = ouvrir(w=larg)
+            for q, parties in ENFANT:
+                pg.evaluate(CHERCHER, q); pg.wait_for_timeout(250); r = pg.evaluate(LIRE_ENF)
+                if r["vu"] != bool(parties): ecarts.append(f"« {q} » : bloc {r['vu']}"); continue
+                if not parties: continue
+                if r["titres"] != [P_ENF[p]["titre"] for p in parties]: ecarts.append(f"« {q} » : titres {r['titres']}")
+                if r["fiches"] != [P_ENF[p]["fiches"] for p in parties]: ecarts.append(f"« {q} » : fiches {r['fiches']}")
+                if [n[0] for n in r["nums"]] != ["tel:17", "tel:116000"] or any(n[1] < 44 for n in r["nums"]): ecarts.append(f"« {q} » : numéros {r['nums']}")
+                if r["autres"] or not r["filet"] or r["debord"] > 0: ecarts.append(f"« {q} » ({larg} px) : cartes {r['autres']}, filet {r['filet']}, débord {r['debord']}")
+                if re.search(r" [?!:;]|« | »", r["texte"]): ecarts.append(f"« {q} » : typographie")
+            if err: ecarts.append(str(err[:2]))
+            ctx.close()
+        verifie(f"U12 bloc « enfant » : titres, ordre, numéros et fiches validés, ou aucun bloc ({len(ENFANT)} phrases, 1280 et 390 px)", not ecarts, " ; ".join(ecarts[:6]))
+        def manque(c):
+            lieux = [plat(json.dumps(c["lieux"][i], ensure_ascii=False)) for i in c["fiches"].get("SP-F10385", [])]
+            return [x for n in P_ENF["chercher"]["numeros"] for x in n.get("preuves", []) if not any(plat(x) in l for l in lieux)]
+        prive = json.loads(json.dumps(contacts)); prive["fiches"]["SP-F10385"] = [i for i in prive["fiches"].get("SP-F10385", []) if "116 000" not in prive["lieux"][i]["t"]]
+        verifie("U12 116 000 : numéro, gratuité et horaires portés par contacts_sp.json (SP-F10385) ; cas faux (lieu retiré) vu", not manque(contacts) and len(manque(prive)) > 0, str(manque(contacts)))
+
         # U6
         ix = {r["id"]: r for r in json.loads((D / "index.json").read_text(encoding="utf-8"))}
         e = sources(contacts)
         titres = [f for f, t in URG["fiches"].items() if f not in ix or ix[f]["t"] != t]
         verifie("U6 chaque numéro, libellé et horaire est porté par un lieu de sa fiche (contacts_sp.json, « Où s'adresser » ou « Qui peut m'aider »)", not e, str(e[:4]))
+        titres += [f for f, t in P_ENF["titres"].items() if f not in ix or ix[f]["t"] != t]
         verifie("U6 titres des fiches de urgences.json = index", not titres, str(titres))
         sans = json.loads(json.dumps(contacts))
         a_retirer = {i for k in ("fiches", "aide") for i in sans[k].get("SP-F12544", []) if "3919" in sans["lieux"][i]["t"]}

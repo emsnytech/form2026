@@ -940,6 +940,29 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   const faux2=fautes(ou.replace('    const P = origine() === "simple"','    pointsPAN("75");\n    const P = origine() === "simple"')).length>0;
   verifie(`PN points_numeriques_prefectures.json lu seulement par le chemin du régime « etr » (chargerPAN, pointsPAN derrière rg === "etr") ; cas faux vus`,
     !err.length&&faux1&&faux2, [...err, faux1?'':'cas faux (lecture directe) non vu', faux2?'':'cas faux (appel hors régime) non vu'].filter(Boolean).join(' | ')); }
+// DE (consigne « deuil », attendus validés par l'éditeur le 26 décembre 2026) : la mort ou la disparition d'un proche (table
+// « proche » de besoins.json, Moteur.proche) ; perdre une personne n'est pas perdre un papier ; père, mère, fille, viens.
+{ const TB=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','besoins.json'),'utf8')), T=TB.proche;
+  const P=(q)=>{const C=M.choisir(ix,q,{k:20});return C.principal?C.principal.id:'';}, L=(q)=>M.lieux(q).lieux.map(l=>l.candidats[0].nom).join();
+  const faute=(cas,f)=>cas.filter(([q,a])=>!a.split('|').includes(f(q))).map(([q])=>q+' → '+f(q));
+  const DECES=["j'ai perdu mon père","j'ai perdu ma mère","j'ai perdu mon mari","j'ai perdu ma sœur","j'ai perdu un ami","je viens de perdre mon mari","mon père est mort","mon père est décédé","mon frère s'est suicidé","ma fille est décédée","décès d'un proche","perte d'un proche","que faire après un décès"].map(q=>[q,'SP-F16507']);
+  const e1=faute(DECES,P);
+  M.chargerBesoins({...TB,proche:undefined}); const f1=faute(DECES,P).length; M.chargerBesoins(TB);
+  verifie(`DE1 mort d'un proche : « Un proche est décédé » en tête (${DECES.length} phrases) ; cas faux (table « proche » retirée) vu`, !e1.length&&f1>0, e1.length?e1.join(' | '):f1?'':'cas faux non vu');
+  const PRECIS=[["compte bancaire de mon père décédé",'SP-F1451'],["carte grise de mon père décédé",'SP-F1480'],["mon père est décédé à l'étranger",'SP-F911'],["qui paie les obsèques de ma mère",'SP-F17059'],["aides après le décès de mon mari",'SP-F38529'],["congé pour le décès de mon père",'SP-F2278'],["renoncer à la succession de mon père",'SP-F1199'],["succession de mon père",'SP-F1199'],["mon mari a disparu",'SP-F31558'],["mon chien est mort",'SP-F33426'],["mon salarié est décédé",'SP-F24249']];
+  const e2=faute(PRECIS,P); M.chargerBesoins({...TB,proche:{...T,cas:[],disparu:T.disparu}}); const f2=faute(PRECIS,P).length; M.chargerBesoins(TB);
+  verifie(`DE2 questions précises : la fiche de la table (${PRECIS.length} phrases) ; cas faux (cas retirés) vu`, !e2.length&&f2>=4, e2.length?e2.join(' | '):f2?'':'cas faux non vu');
+  const PAPIERS=[["mon père a perdu sa carte d'identité",'SP-F1344|SP-R13630'],["ma mère a perdu son passeport",'SP-F21246'],["mon mari a perdu son permis de conduire",'SP-R42947|SP-F1727'],["mon enfant a perdu sa carte d'identité",'SP-F1153'],["j'ai perdu ma carte d'identité",'SP-F1344'],["passeport perdu",'SP-F21246']];
+  const e3=faute(PAPIERS,P), e3b=[...PAPIERS.map(x=>x[0]),"j'ai perdu mon emploi","mort pour la France","capital décès"].filter(q=>M.proche(q));
+  verifie('DE3 un papier perdu reste un papier perdu ; « emploi », « mort pour la France » et « capital décès » ne sont pas la mort d\'un proche', !e3.length&&!e3b.length, [...e3,...e3b].join(' | '));
+  const LIEUX=[["carte grise à Péré",'Péré'],["carte grise à Méré",'Méré'],["carte grise à Fillé",'Fillé'],["carte grise à Viens",'Viens'],["mairie Péré",'Péré'],["mairie de Viens",'Viens'],["carte grise de mon père",''],["carte grise de mon pere",''],["j'ai perdu ma mère",''],["passeport de ma fille",''],["je viens de perdre mon mari",''],["je dois payer à mon père",'']];
+  const e4=faute(LIEUX,L), src=fs.readFileSync(path.join(__dirname,'moteur.js'),'utf8'), m2={exports:{}};
+  new Function('module','exports','require',src.replace('if (pris.has(i) || proche(i, prio)) return;','if (pris.has(i)) return;'))(m2,m2.exports,require);
+  m2.exports.chargerCommunes(JSON.parse(fs.readFileSync(FC,'utf8'))); const f4=faute(LIEUX,(q)=>m2.exports.lieux(q).lieux.map(l=>l.candidats[0].nom).join()).length;
+  verifie(`DE4 père, mère, fille, viens : communes seulement quand la question les nomme (${LIEUX.length} phrases) ; cas faux (règle retirée) vu`, !e4.length&&f4>=3, e4.length?e4.join(' | '):f4?'':'cas faux non vu');
+  verifie('DE6 « mon père me maltraite » : pas de fiche sur la filiation en « Votre démarche »', !P('mon père me maltraite')&&P("choix du nom de famille d'un enfant par son père et sa mère")==='SP-F10505');
+  const ids=[T.fiche,...T.suite,...T.suite_enfant,...T.suite_bebe,T.disparu.fiche,...T.disparu.suite,...T.cas.flatMap(c=>c.fiches)], abs=ids.filter(i=>!ix.byId.has(i));
+  verifie('DE5 toutes les fiches de la table « proche » sont dans l\'index', !abs.length, abs.join(' ')); }
 // LP (PR E2) : « Où aller » lit les France services et les lieux d'accompagnement par département ; les fichiers complets ne
 // sont lus que dans le repli (complets, dans lieuxCommune), avec son cas faux (une lecture directe réintroduite est vue).
 // lieuxCommune évalué sur les vrais fichiers : Paris sans fichier complet, NFS = nombre de france_services.json (ATT, totaux) ; Wallis-et-Futuna (5e France

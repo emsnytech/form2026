@@ -146,6 +146,10 @@
   // Noms de région : réservés aussi (« Centre-Val de Loire » ne désigne ni la Loire ni une commune).
   const NOMS_REGIONS = new Set("auvergne rhone alpes|bourgogne franche comte|centre val de loire|grand est|hauts de france|ile de france|nouvelle aquitaine|occitanie|pays de la loire|pays de loire|provence alpes cote d azur|region sud|normandie|bretagne".split("|"));
   const NOMS_DEPARTEMENTS = new Set("ain|aisne|allier|alpes de haute provence|hautes alpes|alpes maritimes|ardeche|ardennes|ariege|aube|aude|aveyron|bouches du rhone|calvados|cantal|charente|charente maritime|cher|correze|corse du sud|haute corse|cote d or|cotes d armor|creuse|dordogne|doubs|drome|eure|eure et loir|finistere|gard|haute garonne|gers|gironde|herault|ille et vilaine|indre|indre et loire|isere|jura|landes|loir et cher|loire|haute loire|loire atlantique|loiret|lot|lot et garonne|lozere|maine et loire|manche|marne|haute marne|mayenne|meurthe et moselle|meuse|morbihan|moselle|nievre|nord|oise|orne|pas de calais|puy de dome|pyrenees atlantiques|hautes pyrenees|pyrenees orientales|bas rhin|haut rhin|rhone|haute saone|saone et loire|sarthe|savoie|haute savoie|seine maritime|seine et marne|yvelines|deux sevres|somme|tarn|tarn et garonne|var|vaucluse|vendee|vienne|haute vienne|vosges|yonne|territoire de belfort|essonne|hauts de seine|seine saint denis|val de marne|val d oise|guadeloupe|martinique|guyane|la reunion|mayotte".split("|"));
+  // « Mon père », « ma mère », « ma fille », « je viens de… » ne sont ni Péré, ni Méré, ni Fillé, ni Viens. Ces quatre communes ne
+  // sont reconnues qu'après un marqueur (« carte grise à Péré »), écrites avec leur accent (« mairie Péré »), ou, pour Viens, à
+  // la fin de la phrase après « de » (« mairie de Viens »). « Père » et « mère », avec l'accent grave, ne sont jamais des communes.
+  const MOTS_PROCHES = new Map([["pere", "péré"], ["mere", "méré"], ["fille", "fillé"], ["viens", ""]]);
   const MARQUEURS = [["j", "habite"], ["habite"], ["a"], ["pres", "de"], ["sur"], ["dans"]];
   // Régions (18) : nom normalisé et formes courantes → libellé et départements. Reconnues après « en », « dans la région »,
   // « région » ; la page propose alors une pastille, et un clic filtre sur tous les départements de la région.
@@ -182,6 +186,7 @@
   }
   let COMMUNES = null;
   function chargerCommunes(d) {
+    PROCHE_Q = null;   // une réponse de « proche » gardée sans les communes ne vaut plus
     COMMUNES = new Map(); const C = Object.fromEntries(d.champs.map((k, i) => [k, i]));
     for (const c of d.communes) {
       const n = c[C.nom_normalise]; if (!COMMUNES.has(n)) COMMUNES.set(n, []);
@@ -198,8 +203,15 @@
       const reserve = (x) => NOMS_DEPARTEMENTS.has(x) || NOMS_REGIONS.has(x);
       if (reserve(s.join(" ")) || (art && reserve(s.slice(1).join(" ")))) { for (let k = i; k < i + n; k++) pris.add(k); i += n - 1; break; }
     }
+    const bruts = new Set(String(q || "").toLowerCase().normalize("NFC").split(/[^a-z0-9à-öø-ÿœ]+/));
+    const proche = (i, prio) => {   // vrai : ce mot parle d'une personne (ou du verbe venir), pas de la commune
+      const accent = MOTS_PROCHES.get(w[i]); if (accent === undefined) return false;
+      if (accent && bruts.has(accent)) return false;
+      if (bruts.has("père") && w[i] === "pere" || bruts.has("mère") && w[i] === "mere") return true;
+      return prio === MARQUEURS.length && !(w[i] === "viens" && i === w.length - 1 && w[i - 1] === "de");
+    };
     const essai = (i, prio) => {
-      if (pris.has(i)) return;
+      if (pris.has(i) || proche(i, prio)) return;
       for (let n = Math.min(5, w.length - i); n >= 1; n--) {
         const nom = w.slice(i, i + n).join(" ");
         const sansArticle = /^(le|la|les|l) /.test(nom) ? nom.replace(/^\S+ /, "") : "";
@@ -228,12 +240,13 @@
     let n = " " + norm(s) + " ";
 
     const termes = new Map(), L = lieux(s);
+    const PP = proche(s), perdue = !!PP && PP.perdue;   // perdre une personne : « perdu » vaut « décès », jamais « perte » d'un papier
     // Une expression reconnue compte pour un terme ; plusieurs expressions de même sens, pour un seul.
     // Expression marquée « sansSyn » : ses mots gardent leur terme, sans leurs synonymes (« passeport talent » n'appelle pas la
     // pré-demande de passeport).
     const dansExpr = new Set();
     // Option « remplace » : les mots de l'expression (sigle, mot courant) ne comptent plus à part, l'expression les traduit.
-    const remplaces = new Set();
+    const remplaces = new Set(perdue ? [] : perdant(n));
     // Sigles : un terme par sigle (jeton de son sens retenu, et le sigle s'il n'a qu'un sens).
     if (SIGLES) for (const w of n.trim().split(" ")) { const sens = sensSigle(w, n); if (!sens) continue;
       const e = SIGLES[w], g = new Set([jetonSens(sens), ...((e.contextes || []).length ? [] : [w])]);
@@ -246,11 +259,52 @@
       if (o && o.remplace) f.split(" ").forEach((w) => remplaces.add(w)); }
     for (const w of n.trim().split(" ")) {
       if (w.length < 2 || STOP.has(w) || L.mots.has(w) || remplaces.has(w)) continue;
+      if (perdue && /^perd(u|ue|us|ues|re|s|ons)$/.test(w)) { termes.set("deces", new Set(["deces", "decede"].map(stem))); continue; }
       const t = stem(w); if (!termes.has(t)) termes.set(t, new Set([t]));
       if (!dansExpr.has(w)) for (const x of SYN[w] || []) termes.get(t).add(stem(x));
 
     }
     return { termes, lieux: L.lieux };
+  }
+  // ---------- Mort ou disparition d'un proche (besoins.json, « proche »). Rend null, ou { perdue, seul, principal, ids } :
+  // seul, la question ne dit que cela ; principal et ids, la réponse (un cas précis, ou la fiche générale) ; « j'ai
+  // perdu mon enfant » (décès ou enfant introuvable) : la page affiche d'abord le bloc des deux sens (Urgence.perdu).
+  let PROCHE_Q = null, PROCHE_R = null;
+  function proche(q) {
+    const T = BESOINS && BESOINS.proche; if (!T) return null;
+    if (PROCHE_Q === q) return PROCHE_R;
+    PROCHE_Q = q; return (PROCHE_R = prochePour(T, q));
+  }
+  function prochePour(T, q) {
+    const n = " " + norm(String(q || "").replace(/œ/gi, "oe")) + " ", alt = (l) => "(?:" + l.join("|") + ")", re = (s) => new RegExp(s);
+    if (/ mort(e|s|es)? pour la france | perdu(e|s)? .* de vue /.test(n)) return null;
+    const tous = [...T.personnes, ...T.enfants].sort((a, b) => b.length - a.length), qui = `${alt(T.possessifs)} (?:(?:petit|petite|cher|chere|jeune) )?`;
+    const perdue = re(` (?:perdu|perdue|perdus|perdre|perds|perdons) ${qui}${alt(tous)} `).test(n);
+    const morte = re(` ${qui}${alt(tous)} (?:[a-z]+ ){0,4}${alt(T.mort)} `).test(n);
+    const nom = re(` (?:deces|mort|perte) (?:(?:de|d|du|des) )?(?:${qui})?${alt(tous)} `).test(n) || / apres (un|le|son|ce) deces /.test(n);
+    const contient = (l) => l.some((x) => n.includes(" " + x + " "));
+    // Ce qui reste de la question, une fois retirés la personne, la mort, le lieu, les mots neutres et ceux du cas.
+    const reduit = (mots) => { const connus = new Set([...tous.flatMap((x) => x.split(" ")), ...T.mort, ...T.neutres, ...lieux(q).mots, ...mots]);
+      return !n.trim().split(" ").some((w) => w.length > 1 && !STOP.has(w) && !connus.has(w) && !/^\d+$/.test(w)); };
+    const nommee = re(` ${qui}${alt(T.personnes)} `).test(n);
+    const cas = T.cas.find((c) => (c.deuil === false || perdue || morte || nom) && c.si.every(contient) && !contient(c.sauf || []) && (!c.personne || nommee) && (!c.seul || reduit(c.si.flat())));
+    if (cas) return { perdue, seul: false, cas: cas.cle, principal: cas.fiches[0], ids: cas.fiches };
+    const D = T.disparu;
+    if (re(`(?<! de| du| d) ${qui}${alt(T.personnes)} (?:a|ont) disparu(?:e|s|es)? `).test(n) || re(` (?:retrouve|retrouvons|trouve) (?:pas|plus) ${qui}${alt(T.personnes)} `).test(n))
+      return { perdue: false, seul: true, principal: D.fiche, ids: [D.fiche, ...D.suite] };
+    if (!perdue && !morte && !nom) return null;
+    const seul = reduit([]);
+    const bebe = / (bebe|bebes) /.test(n), enf = bebe || re(` ${qui}${alt(T.enfants)} `).test(n) && !re(` ${qui}${alt(T.personnes)} `).test(n);
+    const ids = [T.fiche, ...(bebe ? T.suite_bebe : enf ? T.suite_enfant : T.suite)];
+    // La mort est dite par une phrase (« mon père est mort ») : la fiche générale sert aussi de repli (voir choisir).
+    return { perdue, seul, phrase: perdue || morte, principal: T.fiche, ids };
+  }
+  // « Ma mère a perdu son passeport » : la personne qui a perdu un papier n'est pas l'objet de la question (un enfant, si : fiche
+  // « mineur »). Rend les mots à ne pas chercher.
+  function perdant(n) {
+    const T = BESOINS && BESOINS.proche; if (!T) return [];
+    const m = new RegExp(` (?:${T.possessifs.join("|")}) (${[...T.personnes].sort((a, b) => b.length - a.length).join("|")}) (?:a|ont|vient de|viennent de) (?:perdu|perdre) `).exec(n);
+    return m ? m[1].split(" ") : [];
   }
   function queryToks(s) {
     return [...new Set([...analyse(s).termes.values()].flatMap((g) => [...g]))];
@@ -571,7 +625,7 @@
   // Commune la plus peuplée d'un département (code INSEE), pour interroger l'Annuaire sur la préfecture compétente.
   function communePrincipale(dep) { let m = null; if (COMMUNES) for (const l of COMMUNES.values()) for (const c of l) if (c.dep === dep && (!m || c.pop > m.pop)) m = c; return m; }
   let BESOINS = null;
-  function chargerBesoins(d) { BESOINS = d; }
+  function chargerBesoins(d) { BESOINS = d; PROCHE_Q = null; }
   // Titre d'une démarche saisi en entier (« Intempéries … dans le Gard - Demande d'indemnisation … et leurs groupements ») :
   // une seule démarche, jamais plusieurs besoins. Titres de l'index sans les points de suspension d'un titre coupé.
   function titreSaisi(ix, q) {
@@ -583,7 +637,7 @@
     return null;
   }
   function besoins(ix, q, opt = {}) {
-    if (!BESOINS || !ix || titreSaisi(ix, q)) return [];
+    if (!BESOINS || !ix || titreSaisi(ix, q) || proche(q)) return [];   // la mort d'un proche : une réponse, pas une liste de papiers
     const n = " " + norm(q) + " ", mot = (w) => n.includes(" " + w + " ");
     const ctx = (BESOINS.contexte.vol || []).some(mot) ? "vol" : "perte", motsCtx = ctx === "vol" ? "vol" : "perte";
     const morceaux = (q || "").split(/[,;:\n]|\s+et\s+|\s+puis\s+/i).map((x) => x.trim()).filter(Boolean);
@@ -776,7 +830,7 @@
   // termes présents dans l'index ; c'est aussi le cas d'une question à un seul terme). Un terme est la racine d'un mot hors
   // mots vides ; un synonyme ajouté par le moteur compte comme le terme d'origine.
   function pertinence(ix, q, opt = {}) {
-    const termes = analyse(q).termes;
+    const termes = analyse(q).termes, PP = proche(q), fixes = PP && (PP.seul || PP.cas || PP.phrase) ? PP.ids : null;   // fiches de la table « proche »
     const res = termes.size ? search(ix, q, { ...opt, k: Infinity }) : [];
     const meilleur = res.reduce((m, x) => Math.max(m, x.score), 0), score = new Map(res.map((x) => [x.r.id, x.score]));
     const postings = new Map();
@@ -792,7 +846,7 @@
     for (const [t, g] of termes) if (idfG(g) >= 0 && (!rare || idfG(g) > idfG(rare[1]))) rare = [t, g];
     const plusRare = (id) => !!rare && couvre(rare[1], ix.byId.get(id));
     return { meilleur, termes: termes.size, rare: rare && rare[0], score: (id) => score.get(id) || 0, couverture, plusRare,
-      pertinente: (id) => termes.size > 0 && (score.get(id) || 0) >= 0.5 * meilleur && (couverture(id) >= 2 || plusRare(id)) };
+      pertinente: (id) => (!!fixes && fixes.includes(id)) || termes.size > 0 && (score.get(id) || 0) >= 0.5 * meilleur && (couverture(id) >= 2 || plusRare(id)) };
   }
   // ---------- Réponse de la page : liste affichée et « Votre démarche »
   // Démarche réservée aux professionnels (accompagnants, travailleurs sociaux) d'après son titre ou sa description, ou
@@ -1000,6 +1054,11 @@
       const demarche = (r) => (r.k === "dn" || DEMARCHE.test(r.ty || "")) && !pourAutre(r);
       if (principal ? m(best) <= 1 && !demarche(principal) && (!porteTout(principal) || m(principal) >= 3) : m(best) <= 2) principal = best;
     }
+    // « Mon père me maltraite » : une fiche qui ne partage avec la question que « père », « mère » ou « fille » n'est pas sa réponse.
+    if (principal && !titreSaisi(ix, q)) {
+      const tt = new Set(toks(principal.t)), T = [...analyse(q).termes], parent = ([t]) => [...MOTS_PROCHES.keys()].some((w) => stem(w) === t), porte = ([, g]) => [...g].some((t) => tt.has(t));
+      if (T.some((x) => parent(x) && porte(x)) && T.some((x) => !parent(x)) && !T.some((x) => !parent(x) && porte(x))) principal = null;
+    }
     // « Démarches possibles » : parmi les 3 premières, seulement celles qui passent le seuil de pertinence et portent un
     // terme de la question (hors termes trop généraux) dans leur titre ; une ou deux lignes plutôt qu'une troisième hors
     // sujet. Aucune, et pas de fiche « Comprendre » : la page invite à reformuler.
@@ -1007,6 +1066,16 @@
     const locale = (r) => r.k === "dn" && porteeDe(r) !== "nat";
     // Lieu d'abord : seulement sans démarche sûre, quand les meilleurs résultats sont locaux ; avec une démarche nationale
     // sûre, le lieu reste proposé plus bas, pour « Où aller ».
+    // Mort ou disparition d'un proche (table relue, voir proche) : la fiche de la table en tête, et seulement les fiches de la
+    // table quand la question ne dit que cela ; une question précise sans démarche sûre garde ses résultats, sous la fiche.
+    const PP = titreSaisi(ix, q) ? null : proche(q);
+    if (PP && (PP.seul || PP.cas || (PP.phrase && !principal))) {
+      const fiches = PP.ids.map((id) => ix.byId.get(id)).filter((i) => i !== undefined).map((i) => ix.recs[i]);
+      if (fiches.length && fiches[0].id === PP.principal) {
+        const reste = PP.seul || PP.cas ? [] : liste.filter((r) => !fiches.includes(r));
+        return { liste: [...fiches, ...reste], principal: fiches[0], possibles: [], departement: d, demanderLieu: false, proche: true, P: pertinence(ix, q, base) };
+      }
+    }
     const demanderLieu = !principal && !d && res.slice(0, 3).filter((x) => locale(x.r)).length >= 2;
     return { liste, principal, possibles, departement: d, demanderLieu, P };
   }
@@ -1239,6 +1308,6 @@
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
+  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);

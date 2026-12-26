@@ -1275,5 +1275,159 @@
       ]
     }
   },
-  "filet": "Victime ou témoin de violences ?"
+  "filet": "Victime ou témoin de violences ?",
+  "enfant_perdu": {
+    "lisez_moi": "« J'ai perdu mon enfant » : décès ou enfant introuvable, les deux sens ensemble (textes validés par l'éditeur le 26 décembre 2026) ; lu par Urgence.perdu. « parties » : ordre d'affichage selon la question. Numéros et phrases repris de la fiche SP-F10385, vérifiée par la DILA à la date de « verifie » ; « preuves » : textes que contacts_sp.json doit porter pour cette fiche (test_urgence.py, U12).",
+    "verifie": "2026-04-27",
+    "verbes": [
+      "perdu",
+      "perdue",
+      "perdus",
+      "perdre"
+    ],
+    "possessifs": [
+      "mon",
+      "ma",
+      "mes",
+      "notre",
+      "nos"
+    ],
+    "enfants": [
+      "enfant",
+      "enfants",
+      "fils",
+      "fille",
+      "filles",
+      "garcon",
+      "petit garcon",
+      "petite fille",
+      "ado",
+      "ados",
+      "adolescent",
+      "adolescente"
+    ],
+    "bebes": [
+      "bebe",
+      "bebes"
+    ],
+    "absent": [
+      "a disparu",
+      "ont disparu",
+      "est introuvable",
+      "est porte disparu",
+      "est portee disparue",
+      "a fugue",
+      "a fait une fugue",
+      "est en fugue",
+      "s est enfui",
+      "s est enfuie",
+      "n est pas rentre",
+      "n est pas rentree"
+    ],
+    "cherche": [
+      "ne retrouve pas",
+      "ne retrouve plus",
+      "ne trouve plus",
+      "ne trouve pas",
+      "retrouve pas",
+      "retrouve plus",
+      "trouve plus",
+      "ne retrouvons pas",
+      "ne retrouvons plus",
+      "cherche"
+    ],
+    "directes": [
+      "enfant disparu",
+      "enfants disparus"
+    ],
+    "parties": {
+      "enfant": [
+        "chercher",
+        "deces"
+      ],
+      "bebe": [
+        "deces_bebe",
+        "chercher"
+      ],
+      "introuvable": [
+        "chercher"
+      ]
+    },
+    "chercher": {
+      "titre": "Si vous cherchez votre enfant",
+      "numeros": [
+        {
+          "lien": "tel:17",
+          "libelle": "Appelez le 17",
+          "note": "police ou gendarmerie"
+        },
+        {
+          "lien": "tel:116000",
+          "libelle": "116 000 – Enfants disparus",
+          "note": "accueil et information des familles. Gratuit, 24h/24, 7j/7",
+          "preuves": [
+            "Enfants Disparus - 116 000",
+            "116 000 (gratuit)",
+            "7j/7 et 24h/24",
+            "accueil et d'information à destination des familles"
+          ]
+        }
+      ],
+      "phrase": "La disparition inexpliquée d'un mineur est une situation d'urgence.",
+      "fiches": [
+        "SP-F10385",
+        "SP-F31558"
+      ]
+    },
+    "deces": {
+      "titre": "Si votre enfant est décédé",
+      "fiches": [
+        "SP-F16507",
+        "SP-F35558"
+      ]
+    },
+    "deces_bebe": {
+      "titre": "Si votre enfant est décédé",
+      "fiches": [
+        "SP-F16507",
+        "SP-F19224",
+        "SP-F32519",
+        "SP-F35558"
+      ]
+    },
+    "titres": {
+      "SP-F10385": "Disparition d'un enfant mineur",
+      "SP-F31558": "Disparition d'un adulte",
+      "SP-F16507": "Un proche est décédé",
+      "SP-F35558": "Allocation versée en cas de décès d'un enfant",
+      "SP-F19224": "Enfant décédé à la naissance : quelles sont les règles d'état civil ?",
+      "SP-F32519": "Enfant décédé à la naissance : peut-on percevoir des prestations familiales ?"
+    },
+    "precisions": {
+      "SP-F35558": "avant 25 ans"
+    },
+    "possessifs_perdu": [
+      "mon",
+      "ma",
+      "mes",
+      "notre",
+      "nos",
+      "un",
+      "une"
+    ],
+    "hors_sujet": [
+      "compte",
+      "liste",
+      "listes",
+      "dossier",
+      "declaration",
+      "portail",
+      "site",
+      "espace",
+      "parcoursup",
+      "carte",
+      "passeport",
+      "livret"
+    ]
+  }
 }
