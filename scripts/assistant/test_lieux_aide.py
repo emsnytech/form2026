@@ -13,6 +13,8 @@ API Géo et Annuaire de l'administration simulés ; les cas sont joués quatre �
 - L5 version sans API : trois liens vers l'Annuaire, aucune requête, même après le clic ;
 - L6 aucune requête ne porte un mot de la question ;
 - L8 l'Annuaire ne répond pas : trois liens vers sa recherche ; liste des communes lente : la recherche l'attend ;
+- L9 hors encart, « Contacts utiles » : la préfecture est demandée avec la commune nommée si elle est sans homonyme (Rezé, pas
+  Nantes), sinon avec la ville principale du département (Gironde : Bordeaux) ; cas faux : l'ancien choix est vu ;
 - L7 cas faux : la page sans le verrou envoie sans clic, et le contrôle le voit.
 """
 import asyncio, functools, http.server, json, re, sys, threading
@@ -76,6 +78,23 @@ async def cas(nav, sem, base, q, saisi="", cp="", init=None, corps=None, panne=F
         await ctx.close(); return r
 
 
+async def hors_encart(nav, sem, base, q, corps=None):
+    """Codes de commune envoyés à l'Annuaire pour la préfecture, sans encart."""
+    async with sem:
+        ctx = await nav.new_context(); pg = await ctx.new_page(); L = []
+
+        async def route(r):
+            u = unquote(r.request.url)
+            if corps and u.endswith("trouver-sa-demarche.html"): return await r.fulfill(status=200, content_type="text/html; charset=utf-8", body=corps)
+            if u.startswith(base): return await r.continue_()
+            if u.startswith(AN) and '"prefecture"' in u: L.extend(re.findall(r'code_insee_commune="(\w+)"', u))
+            await r.fulfill(status=200, headers={"Access-Control-Allow-Origin": "*"}, content_type="application/json", body='{"results": []}' if u.startswith(AN) else "[]")
+        await pg.route("**/*", route); await pg.goto(base + "trouver-sa-demarche.html", timeout=120000)
+        await pg.wait_for_function("() => !document.getElementById('chercher').disabled", timeout=120000); await pg.wait_for_load_state("networkidle")
+        await pg.evaluate("(q) => { document.getElementById('q').value = q; document.getElementById('f').requestSubmit(); }", q)
+        await pg.wait_for_timeout(1500); await ctx.close(); return L
+
+
 async def jouer(base):
     from playwright.async_api import async_playwright
     page = (RACINE / "trouver-sa-demarche.html").read_text(encoding="utf-8")
@@ -86,6 +105,8 @@ async def jouer(base):
         *R, pere, sans, panne, lente, faux = await asyncio.gather(*plan, c("je me fais frapper par mon père", "Rezé"), c("mon mari me frappe", "Rezé", init="window.FORM_SANS_API = true;"),
                                                     c("on me menace", "Rezé", panne=True), c("on me menace", "Rezé", lent=True),
                                                     c("on me menace, j'habite à Rezé", corps=page.replace(VERROU, VERROU + "false && ")))
+        h = functools.partial(hors_encart, nav, sem, base); test = 'L && L.codes.length === 1 && L.deps[0] === dep ? '
+        H9 = await asyncio.gather(h("carte grise à Rezé"), h("carte grise Rezé"), h("mon espace santé, j'habite en Gironde"), h("carte grise à Rezé", page.replace(test, "false ? ")))
         await nav.close()
     f = [f"{r['q']} : {r['avant'][0][:120]}" for r in R + [pere] if r["avant"]]
     verifie(f"L1 {len(R)} cas (sans lieu, commune dans la question, code postal saisi) : aucune requête avant « Chercher »", not f, " ; ".join(f[:3]))
@@ -103,6 +124,8 @@ async def jouer(base):
     verifie("L6 aucune requête ne porte un mot de la question", not f, " ; ".join(f[:2]))
     verifie("L8 l'Annuaire ne répond pas : trois liens ; liste des communes lente : la recherche l'attend",
             len(panne["lieux"]) == 3 and all("recherche sur l'Annuaire" in x for x in panne["lieux"]) and len(lente["lieux"]) == 3 and lente["lieux"][0].startswith("pres-"), f"{panne['lieux']} {lente['lieux']}")
+    verifie("L9 hors encart : la commune nommée (Rezé) est envoyée, à défaut la ville principale (Gironde : Bordeaux)", H9[:3] == [["44143"], ["44143"], ["33063"]], str(H9))
+    verifie("L9 cas faux : l'ancien choix (Nantes pour Rezé) est vu", page.count(test) == 1 and H9[3] == ["44109"], f"{page.count(test)} {H9[3]}")
     verifie("L7 cas faux : la page sans le verrou envoie sans clic, le contrôle le voit", page.count(VERROU) == 1 and len(faux["avant"]) >= 1, f"{page.count(VERROU)} {faux['avant'][:1]}")
 
 
