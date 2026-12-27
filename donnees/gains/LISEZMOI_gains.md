@@ -61,11 +61,12 @@ Version 10 des paramètres, données d'activité au 28/09/2026, fichier recalcul
 
 ## Limites
 
-Les trois premiers défauts ci-dessous vont tous dans le sens d'une surestimation. Les deux premiers, corrigés au maximum, donneraient un total de 159 à 301 M€.
+Trois défauts connus restent dans le calcul : les trois premiers ci-dessous. Ils vont tous dans le sens d'une surestimation. Les deux premiers, corrigés au maximum, donneraient un total de 159 à 301 M€.
 
 - **Remplissage du PDF et champs reliés** : 1,8 M€ au plus, en haut seulement. L'étape « remplir un PDF sans aide ni contrôle de saisie » peut recouvrir en partie le temps épargné par les champs Siret, RNA, RNF, annuaire de l'éducation et adresse.
 - **Démarches sans pièce** : 2,14 millions de dossiers viennent de démarches sans aucun champ de pièce justificative. Ils comptent pourtant l'envoi des pièces (1,4 M€ au plus en bas) et, en haut, les relances pour pièce manquante (2,6 M€ au plus en haut, envoi compris). Ce sont des maximums : avec un PDF, il faut quand même joindre le formulaire.
 - **Champ Siret dans une démarche qui connaît déjà le SIRET** : 0,38 M€ (2 283 démarches) sont comptés, car ce champ peut viser un tiers. Rien ne permet de savoir quand il redemande le même SIRET : ce montant est un maximum (0,4 M€ au plus).
+- **Un autre recoupement est possible, sans être établi** : l'identité de l'entreprise tirée du SIRET et le remplissage du PDF, pour 4,3 M€ au plus, en haut.
 - **Déduction peut-être faite deux fois**, sur le champ Siret et sur l'étape d'identité : 0,03 M€ au plus (1 296 démarches). Aucun arrondi publié n'en dépend.
 - **Réalisé et potentiel réunis** dépassent la durée du formulaire dans 9 démarches, pour 2 183 €.
 - **Reclassement en potentiel** : dans 899 démarches, le calcul de la version 8 n'a pas pu être refait à la seconde près ; la part reclassée y est répartie au prorata.
