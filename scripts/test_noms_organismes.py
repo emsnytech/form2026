@@ -6,9 +6,9 @@
 - NO1 les fichiers publiés sont ceux que la règle produit, et la rejouer ne change plus rien ;
 - NO2 démarches, dossiers et gains inchangés : chaque démarche une seule fois, montants du CSV v10 (gains de préremplissage : GV3) ;
 - NO3 un nom, un seul SIREN ; exceptions : lignes de la table motivées par l'organisme déclaré ;
-- NO4 aucun nom ne diffère d'un autre que par un espace, une casse ou une apostrophe ;
+- NO4 aucun nom ne diffère d'un autre que par un espace, une casse, une apostrophe ou un accent ;
 - NO5 aucun nom sans valeur (sans mot, code, nom de test) ;
-- NO6 SIRET fait de zéros : « … (organisme déclaré) » ou « Organisme non précisé », et la mention nulle part ailleurs ;
+- NO6 SIRET fait de zéros, ou SIREN absent de Sirene : « … (organisme déclaré) » ou « Organisme non précisé », et la mention nulle part ailleurs ;
 - NO7 un service ne donne pas son nom à un organisme : noms écartés par l'éditeur jamais repris pour le SIREN qu'ils désignaient mal ;
 - NO8 nouveau nom douteux signalé, jamais inventé ; SIREN relus dans l'export ;
 - NO9 table bien formée : pas de doublon, chaque ligne sert, une note à chaque exception.
@@ -55,8 +55,9 @@ def variantes(noms):
     return [sorted(v) for v in g.values() if len(v) > 1]
 
 
-def zeros(noms, origine):
-    return [(i, n) for i, n in noms.items() if (origine[i][1] == N.ZEROS and n != N.NON_PRECISE and not n.endswith(N.MENTION)) or (origine[i][1] != N.ZEROS and n.endswith(N.MENTION))]
+def zeros(noms, origine, table):
+    sans = {N.ZEROS, *table["siren_absents"]}
+    return [(i, n) for i, n in noms.items() if (origine[i][1] in sans and n != N.NON_PRECISE and not n.endswith(N.MENTION)) or (origine[i][1] not in sans and n.endswith(N.MENTION))]
 
 
 def ecartes(table): return [l for l in table["noms"] if (l["siren"], l["vers"]) in ECARTES]
@@ -85,21 +86,27 @@ def main():
     t3 = {**table, "noms": [l for l in table["noms"] if l["siren"] != "853318459"]}
     verifie("NO3 un nom désigne un seul SIREN, sauf organisme déclaré", plusieurs_siren(noms, origine, table), plusieurs_siren(N.nommer(origine, t3)[0], origine, t3))
     t4 = {**table, "noms": [l for l in table["noms"] if l["nom"] != "Office Français de la Biodiversité"]}
-    verifie("NO4 aucune variante d'espace, de casse ou d'apostrophe", variantes(gains), variantes(set(N.nommer(origine, t4)[0].values())))
+    # sans sa ligne, « ACADEMIE DE NORMANDIE » revient à côté de « Académie de Normandie »
+    t4a = {**table, "noms": [l for l in table["noms"] if l["nom"] != "ACADEMIE DE NORMANDIE"]}
+    accent = ["ACADEMIE DE NORMANDIE", "Académie de Normandie"] in variantes(set(N.nommer(origine, t4a)[0].values()))
+    verifie("NO4 aucune variante d'espace, de casse, d'apostrophe ou d'accent", variantes(gains), variantes(set(N.nommer(origine, t4)[0].values())) and accent)
     verifie("NO5 aucun nom sans valeur", [n for n in gains if N.sans_valeur(n)], all(map(N.sans_valeur, ["--", "-", ".", " \ufeff ", "X", "<img src=x>", "D’un excellent  organisme"]))
             and not any(map(N.sans_valeur, ["DDT 58", "IRA de Nantes", N.NON_PRECISE])))
     t6 = {**table, "demarches": [{**l, "vers": l["vers"].replace(N.MENTION, "")} for l in table["demarches"]]}
-    verifie("NO6 SIRET fait de zéros : organisme déclaré, avec la mention, ou non précisé", zeros(noms, origine), zeros(N.nommer(origine, t6)[0], origine))
+    # un SIREN absent de Sirene, nom laissé sans mention : la règle oubliée
+    t6a = {**table, "noms": [{**l, "vers": "Marine nationale"} if l["siren"] == "155000011" else l for l in table["noms"]]}
+    verifie("NO6 SIRET fait de zéros ou SIREN absent de Sirene : organisme déclaré, avec la mention, ou non précisé", zeros(noms, origine, table),
+            zeros(N.nommer(origine, t6)[0], origine, table) and zeros(N.nommer(origine, t6a)[0], origine, table))
     t7 = {**table, "noms": [{**l, "vers": "Administration+"} if l["siren"] == "120001011" else l for l in table["noms"]]}
     verifie("NO7 aucun nom écarté par l'éditeur (« Administration+ », nom de service) n'est repris", ecartes(table), ecartes(t7))
     # NO8 : trois noms nouveaux (sans valeur, second SIREN, variante), et un SIREN relu dans l'export
-    neuf = {**origine, -1: ("???", "123456789"), -2: ("Préfecture du Var", "123456789"), -3: ("PRÉFECTURE DU VAR", "987654321"), -4: ("Mairie de Nulle-Part", "111111111")}
+    neuf = {**origine, -1: ("???", "123456789"), -2: ("Préfecture du Var", "123456789"), -3: ("PRÉFECTURE DU VAR", "987654321"), -4: ("Mairie de Nulle-Part", "111111111"), -5: ("Prefecture du Var", "987654321")}
     n8, a8 = N.nommer(neuf, table); vus = {nom for _, nom, _, _ in a8}
     faute = [] if (n8[-1], n8[-2], n8[-3], n8[-4]) == (N.NON_PRECISE, "Préfecture du Var", "PRÉFECTURE DU VAR", "Mairie de Nulle-Part") and "Mairie de Nulle-Part" not in vus else [n8[i] for i in (-1, -2, -3, -4)]
     i = next(i for i, (n, s) in origine.items() if n == "Pass Culture")
     relu = N.relire_siren(origine, [[i, "", "", 0, "11004601800013"], [-9, "", "", 0, "1" * 14]])
     if relu[i] != ("Pass Culture", "110046018") or -9 in relu: faute.append("SIREN non relu")
-    verifie("NO8 nouveau nom douteux jamais corrigé ni inventé, nom sans défaut laissé tel quel, SIREN relus dans l'export", faute, {"???", "Préfecture du Var", "PRÉFECTURE DU VAR"} <= vus)
+    verifie("NO8 nouveau nom douteux jamais corrigé ni inventé, nom sans défaut laissé tel quel, SIREN relus dans l'export", faute, {"???", "Préfecture du Var", "PRÉFECTURE DU VAR", "Prefecture du Var"} <= vus and n8[-5] == "Prefecture du Var")
     t9 = {**table, "noms": table["noms"] + [table["noms"][0]]}
     sans_note = {**table, "demarches": [{k: v for k, v in table["demarches"][0].items() if k != "note"}]}
     verifie(f"NO9 table bien formée ({len(table['noms'])} couples, {len(table['demarches'])} démarches)", defauts_table(table, origine), defauts_table(t9, origine) and defauts_table(sans_note, origine))
