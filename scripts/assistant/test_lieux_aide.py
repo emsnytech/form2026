@@ -39,7 +39,7 @@ def verifie(nom, ok, detail=""):
 
 
 async def cas(nav, sem, base, q, saisi="", cp="", init=None, corps=None, panne=False, lent=False):
-    """Requêtes vers les deux services : à l'affichage, à l'ouverture du champ, après « Chercher ». q vide : lien de l'accueil."""
+    """Requêtes vers les deux services : à l'affichage, à l'ouverture du champ, après « Chercher ». q vide : lien de « Comment ça marche »."""
     async with sem:
         ctx = await nav.new_context(viewport={"width": 390, "height": 844}); pg = await ctx.new_page(); L, err = [], []
         pg.on("pageerror", lambda e: err.append(str(e)[:160]))
@@ -60,7 +60,7 @@ async def cas(nav, sem, base, q, saisi="", cp="", init=None, corps=None, panne=F
                 d = {"results": [{"id": i, "nom": i, "adresse": json.dumps([{"type_adresse": "Adresse", "code_postal": "44400", "nom_commune": "Rezé", "longitude": "-1.55",
                      "latitude": "47.19" if i.startswith("pres") else "47.9"}])} for i in re.findall(r'id="([^"]+)"', u)]}
             await r.fulfill(status=200, headers={"Access-Control-Allow-Origin": "*"}, content_type="application/json", body=json.dumps(d))
-        await pg.route("**/*", route); await pg.goto(base + "trouver-sa-demarche.html", timeout=120000)
+        await pg.route("**/*", route); await pg.goto(base + "trouver-sa-demarche.html" + ("" if q else "#numeros-utiles"), timeout=120000)
         await pg.wait_for_function("() => !document.getElementById('chercher').disabled", timeout=120000)
         if not lent: await pg.wait_for_load_state("networkidle")   # communes et table des guichets chargées
         if cp:
@@ -68,7 +68,6 @@ async def cas(nav, sem, base, q, saisi="", cp="", init=None, corps=None, panne=F
             await pg.wait_for_function("() => document.getElementById('cp-etat').textContent.includes('Rezé')")
         L.clear()
         if q: await pg.evaluate("(q) => { document.getElementById('q').value = q; document.getElementById('f').requestSubmit(); }", q)
-        else: await pg.click("#urg-filet-accueil a")
         await pg.wait_for_timeout(1200); avant = list(L); L.clear()
         await pg.click("#urg-lieux-ouvrir"); await pg.wait_for_timeout(300)
         ouverture, propose = list(L), await pg.input_value("#urg-lieu"); L.clear()
