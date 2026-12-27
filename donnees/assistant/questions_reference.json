@@ -1,5 +1,5 @@
 {
- "objet": "Questions de référence pour mesurer le classement du moteur (scripts/assistant/mesure.js). Une à quatre mots, formulées comme un usager les taperait, tirées des démarches les plus demandées, et quelques titres saisis en entier, signalés par l'éditeur ; pour chacune, les réponses acceptables (identifiants de l'index). Une réponse est juste quand « Votre démarche » en fait partie ; proche quand l'une d'elles est dans les 3 premiers résultats sans être « Votre démarche ». Famille : « noyau » ou « saison » (champ famille). echantillon_examen : 12 questions du noyau dont mesure.js --examen imprime la réponse complète pour relecture ; liste fixe, à ne pas changer d'une mise à jour à l'autre.",
+ "objet": "Questions de référence pour mesurer le classement du moteur (scripts/assistant/mesure.js). Une à quatre mots, formulées comme un usager les taperait, tirées des démarches les plus demandées, et quelques titres saisis en entier, signalés par l'éditeur, des numéros et des mairies (champ « attendu » quand la réponse n'est pas une « Votre démarche » : aucune, choix, mairie) ; pour chacune, les réponses acceptables (identifiants de l'index). Une réponse est juste quand « Votre démarche » en fait partie ; proche quand l'une d'elles est dans les 3 premiers résultats sans être « Votre démarche ». Famille : « noyau » ou « saison » (champ famille). echantillon_examen : 12 questions du noyau dont mesure.js --examen imprime la réponse complète pour relecture ; liste fixe, à ne pas changer d'une mise à jour à l'autre.",
  "statut": "validée",
  "sources": {
   "Observatoire": "Observatoire de la qualité des démarches en ligne (DINUM), édition 15 : démarches classées par volume",
@@ -2129,7 +2129,19 @@
    ],
    "origine": "éditeur (25 décembre 2026, consigne de recherche R1)",
    "famille": "noyau"
-  }
+  },
+  {"theme": "numéros", "q": "cerfa 13750", "ok": ["SP-R13567"], "origine": "éditeur (27 décembre 2026, numéros et mairies)", "famille": "noyau"},
+  {"theme": "numéros", "q": "13750*05", "ok": ["SP-R13567"], "origine": "éditeur (27 décembre 2026, numéros et mairies)", "famille": "noyau"},
+  {"theme": "numéros", "q": "formulaire cerfa n° 15776", "ok": ["SP-R20300"], "origine": "éditeur (27 décembre 2026, numéros et mairies)", "famille": "noyau"},
+  {"theme": "numéros", "q": "démarche 69348", "ok": ["DN-69348"], "origine": "éditeur (27 décembre 2026, numéros et mairies)", "famille": "noyau"},
+  {"theme": "numéros", "q": "99999", "ok": [], "attendu": "aucune", "origine": "éditeur (27 décembre 2026, numéros et mairies)", "famille": "noyau"},
+  {"theme": "numéros", "q": "cerfa 10061", "ok": [], "attendu": "aucune", "registre": true, "origine": "éditeur (27 décembre 2026, numéros et mairies)", "famille": "noyau"},
+  {"theme": "numéros", "q": "11163", "ok": ["SP-R65311", "DN-11163"], "attendu": "choix", "origine": "éditeur (27 décembre 2026, numéros et mairies)", "famille": "noyau"},
+  {"theme": "numéros", "q": "cerfa 13967", "ok": ["SP-R10933", "SP-R73122"], "attendu": "choix", "origine": "éditeur (27 décembre 2026, numéros et mairies)", "famille": "noyau"},
+  {"theme": "mairies", "q": "mairie de Limoges", "ok": [], "attendu": "mairie", "commune": "87085", "origine": "éditeur (27 décembre 2026, numéros et mairies)", "famille": "noyau"},
+  {"theme": "mairies", "q": "mairie de Paris", "ok": [], "attendu": "mairie", "commune": "75056", "origine": "éditeur (27 décembre 2026, numéros et mairies)", "famille": "noyau"},
+  {"theme": "mairies", "q": "horaires de la mairie du Mans", "ok": [], "attendu": "mairie", "commune": "72181", "origine": "éditeur (27 décembre 2026, numéros et mairies)", "famille": "noyau"},
+  {"theme": "mairies", "q": "ville de Lyon démarches", "ok": [], "attendu": "mairie", "commune": "69123", "origine": "éditeur (27 décembre 2026, numéros et mairies)", "famille": "noyau"}
  ],
  "echantillon_examen": [
   "carte vitale perdue",

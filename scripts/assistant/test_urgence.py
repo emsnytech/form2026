@@ -39,6 +39,10 @@ Phrases : scripts/assistant/phrases_urgence.json (encart attendu pour chacune, �
   titres et ordre validés, 17 et 116 000 en liens tel: de 44 px au moins, fiches, aucune autre carte, le lien « Victime ou
   témoin » gardé ; numéro et horaires du 116 000 portés par contacts_sp.json pour SP-F10385, titres = index ; rien n'est
   envoyé à l'assistant sans clic ; cas faux : « la carte d'identité de mon fils », « la garde de mon enfant » n'ont pas de bloc ;
+- U13 numéro d'urgence ou d'écoute saisi seul (décision de l'éditeur du 27 décembre 2026) : 15, 17, 18, 112, 114, 115, 119, 3114,
+  3919, 116 006, avec ou sans espaces, avec un article : le service et son lien d'appel (SMS pour le 114), sans aucune carte ;
+  libellés et notes portés par la fiche citée (contacts_sp.json) ; rien n'est envoyé à l'assistant ; cas faux : « cerfa 11511 »,
+  « démarche 119 », « 17 ans », « 2042 » ne sont pas des appels d'urgence ; un lieu retiré de la fiche est vu ;
 - U7 cas faux de la reconnaissance : « frappe » retiré de la liste, des phrases perdent leur encart et U1 le verrait.
 Contrôle permanent : il ne change pas avec le moteur.
 """
@@ -58,6 +62,11 @@ ENFANT = [("j'ai perdu mon enfant", ["chercher", "deces"]), ("j'ai perdu mon fil
           ("j'ai perdu la garde de mon enfant", None), ("j'ai perdu la carte d'identité de mon fils", None), ("mon fils a perdu son passeport", None),
           ("l'acte de naissance de ma fille a disparu", None), ("je cherche une crèche pour mon enfant", None), ("mon mari a disparu", None),
           ("j'ai perdu mon père", None), ("mon enfant est mort", None)]
+SEUL = URG["numero_seul"]
+# U13 : (question, numéro attendu) ; "" : ce n'est pas un appel.
+NUMEROS = [(n, n) for n in SEUL["numeros"]] + [("39 19", "3919"), ("le 3919", "3919"), ("31 14", "3114"), ("le 31 14", "3114"), ("116 006", "116006"), ("le 116 006", "116006"),
+           ("Le 17", "17"), ("appeler le 15", "15"), ("numéro 119", "119"), ("3919 ?", "3919"),
+           ("cerfa 11511", ""), ("démarche 119", ""), ("DN-119", ""), ("cerfa 11519", ""), ("17 ans", ""), ("article 17", ""), ("2042", ""), ("11163", ""), ("15000", ""), ("39190", "")]
 LIRE_ENF = """() => { const u = document.getElementById('urgence'), vis = (i) => { const e = document.getElementById(i); return !!e && !e.hidden && e.getClientRects().length > 0; };
   return { vu: !u.hidden && u.classList.contains('perdu'), titres: [...u.querySelectorAll('h2')].map((h) => h.textContent), texte: u.innerText,
     nums: [...u.querySelectorAll('.urg-num')].map((a) => [a.getAttribute('href'), Math.round(a.getBoundingClientRect().height)]),
@@ -280,6 +289,12 @@ def main():
             pg.evaluate("() => { window.__envois.length = 0; }"); pg.evaluate(CHERCHER, q); pg.wait_for_timeout(250); r = pg.evaluate(LIRE_ENF)
             if r["envois"] or not r["bouton"] or not r["vu"]: partis.append(q)
         verifie("U12 assistant : une question qui appelle le bloc « enfant » n'est pas envoyée sans clic", not partis, " ; ".join(partis))
+        partis = []
+        for q, n in NUMEROS:
+            if not n: continue
+            pg.evaluate("() => { window.__envois.length = 0; }"); pg.evaluate(CHERCHER, q); pg.wait_for_timeout(250); r = pg.evaluate(LIRE_ENF)
+            if r["envois"] or not r["bouton"] or not r["vu"]: partis.append(q)
+        verifie("U13 assistant : un numéro d'urgence ou d'écoute n'est pas envoyé sans clic", not partis, " ; ".join(partis))
         pg.evaluate("() => { window.__envois.length = 0; }"); pg.evaluate(CHERCHER, "mon mari me frappe"); pg.wait_for_timeout(250)
         pg.click("#urg-ia-go"); pg.wait_for_timeout(800)
         n_clic = pg.evaluate("() => window.__envois.length")
@@ -377,11 +392,34 @@ def main():
         prive = json.loads(json.dumps(contacts)); prive["fiches"]["SP-F10385"] = [i for i in prive["fiches"].get("SP-F10385", []) if "116 000" not in prive["lieux"][i]["t"]]
         verifie("U12 116 000 : numéro, gratuité et horaires portés par contacts_sp.json (SP-F10385) ; cas faux (lieu retiré) vu", not manque(contacts) and len(manque(prive)) > 0, str(manque(contacts)))
 
+        # U13
+        ecarts = []
+        for larg in (1280, 390):
+            ctx, pg, err = ouvrir(w=larg)
+            for q, n in NUMEROS:
+                pg.evaluate(CHERCHER, q); pg.wait_for_timeout(250); r = pg.evaluate(LIRE_ENF)
+                if not n:
+                    if r["vu"]: ecarts.append(f"« {q} » : appel affiché à tort")
+                    continue
+                X = SEUL["numeros"][n]; lien = ("sms:" if n == "114" else "tel:") + n
+                if not r["vu"] or [x[0] for x in r["nums"]] != [lien] or r["nums"][0][1] < 44: ecarts.append(f"« {q} » : {r['vu']} {r['nums']}"); continue
+                if r["titres"] != [X["titre"]] or plat(URG["numeros"][n]["libelle"]) not in plat(r["texte"]) or plat(X["note"]) not in plat(r["texte"]): ecarts.append(f"« {q} » : texte {r['texte'][:90]}")
+                if r["autres"] or not r["filet"] or r["debord"] > 0: ecarts.append(f"« {q} » ({larg} px) : cartes {r['autres']}, filet {r['filet']}, débord {r['debord']}")
+            if err: ecarts.append(str(err[:2]))
+            ctx.close()
+        verifie(f"U13 numéro d'urgence ou d'écoute saisi seul : service et lien d'appel, aucune carte ; cas faux : « cerfa 11511 », « démarche 119 »… ({len(NUMEROS)} questions, 1280 et 390 px)", not ecarts, " ; ".join(ecarts[:6]))
+        def absentes(c):
+            return [(n, x) for n, X in SEUL["numeros"].items() for x in X["preuves"]
+                    if not any(plat(x) in plat(json.dumps(c["lieux"][i], ensure_ascii=False)) for i in c["fiches"].get(X["fiche"], []))]
+        prive = json.loads(json.dumps(contacts)); prive["fiches"]["SP-F33954"] = [i for i in prive["fiches"].get("SP-F33954", []) if "31 14" not in prive["lieux"][i]["t"]]
+        verifie("U13 numéros, notes et horaires portés par la fiche citée ; cas faux (3114 retiré) vu", not absentes(contacts) and {n for n, _ in absentes(prive)} == {"3114"}, str(absentes(contacts)))
+
         # U6
         ix = {r["id"]: r for r in json.loads((D / "index.json").read_text(encoding="utf-8"))}
         e = sources(contacts)
         titres = [f for f, t in URG["fiches"].items() if f not in ix or ix[f]["t"] != t]
         verifie("U6 chaque numéro, libellé et horaire est porté par un lieu de sa fiche (contacts_sp.json, « Où s'adresser » ou « Qui peut m'aider »)", not e, str(e[:4]))
+        titres += [f for f, t in SEUL["fiches"].items() if f not in ix or ix[f]["t"] != t]
         titres += [f for f, t in P_ENF["titres"].items() if f not in ix or ix[f]["t"] != t]
         verifie("U6 titres des fiches de urgences.json = index", not titres, str(titres))
         sans = json.loads(json.dumps(contacts))

@@ -53,6 +53,16 @@ function charger(f, recs) {
   M.chargerCommunes(COMMUNES);
   return [M, ix];
 }
+// Champ « attendu » (numéros et mairies, 27 décembre 2026), quand la bonne réponse n'est pas une « Votre démarche » :
+// « aucune » : ni « Votre démarche » ni résultat ; « choix » : toutes les réponses dans les 3 premiers, sans « Votre démarche » ;
+// « mairie » : la commune du champ « commune » (code INSEE) est reconnue, sans « Votre démarche ».
+function juger(x, C, top) {
+  const p = C.principal ? C.principal.id : "";
+  if (x.attendu === "aucune") return !p && !top.length ? "juste" : "manqué";
+  if (x.attendu === "mairie") return !p && C.mairie && C.mairie.code === x.commune ? "juste" : "manqué";
+  if (x.attendu === "choix") { const l = x.ok.filter((id) => parId.has(id)); return !l.every((id) => top.includes(id)) ? "manqué" : p ? "proche" : "juste"; }
+  return x.ok.includes(p) ? "juste" : top.some((id) => x.ok.includes(id)) ? "proche" : "manqué";
+}
 const CHARGES = new Map();
 function mesurer(f, recs, cle) {
   const k = cle || f;
@@ -61,15 +71,15 @@ function mesurer(f, recs, cle) {
   return REF.questions.map((x) => {
     if (aRevoir(x)) return { etat: "à revoir", p: "", top: [] };
     if (enAttente(x)) { const o = x.options || {}, C = M.choisir(ix, x.q, { ...o, k: 20 }), top = M.search(ix, x.q, { ...o, k: 3 }).map((y) => y.r.id);
-      const p = C.principal ? C.principal.id : ""; return { etat: "en attente", vrai: x.ok.includes(p) ? "juste" : top.some((id) => x.ok.includes(id)) ? "proche" : "manqué", p, top }; }
+      const p = C.principal ? C.principal.id : ""; return { etat: "en attente", vrai: juger(x, C, top), p, top }; }
     const o = x.options || {}, C = M.choisir(ix, x.q, { ...o, k: 20 }), top = M.search(ix, x.q, { ...o, k: 3 }).map((y) => y.r.id);
     const p = C.principal ? C.principal.id : "";
-    const etat = x.ok.includes(p) ? "juste" : top.some((id) => x.ok.includes(id)) ? "proche" : "manqué";
+    const etat = juger(x, C, top);
     return { etat, p, top };
   });
 }
 // Oracle : à revoir si aucune réponse acceptable n'existe dans l'index actuel.
-const aRevoir = (x) => !x.ok.some((id) => parId.has(id));
+const aRevoir = (x) => x.attendu !== "aucune" && x.attendu !== "mairie" && !x.ok.some((id) => parId.has(id));
 // Question « en attente » (statut) : un défaut connu, dont la correction est prévue ; mesurée et listée, hors du score.
 const enAttente = (x) => x.statut === "en attente";
 const famille = (x) => x.famille || "noyau";
