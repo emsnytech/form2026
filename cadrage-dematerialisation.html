@@ -460,7 +460,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
   var FN=function(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")};
   var RULES=[
     {re:/\b(nom( de naissance| d'usage| de famille)?|prenoms?)\b(?!.*(entreprise|structure|association|societe|commune|responsable legal|representant|projet|etablissement))/,who:"pp",k:"redondant",m:"Déjà fourni par l'étape d'identité (FranceConnect ou saisie initiale) : à supprimer."},
-    {re:/\b(civilite|sexe|genre)\b/,who:"pp",k:"redondant",m:"Déjà fourni par l'étape d'identité : à supprimer."},
+    {re:/\b(civilite|sexe|genre)\b/,who:"pp",k:"type",m:"Une démarche créée aujourd'hui ne demande plus la civilité à l'étape d'identité. À supprimer, sauf si elle est nécessaire à la décision. Démarche plus ancienne : vérifier si l'étape d'identité la demande déjà."},
     {re:/date de naissance/,who:"pp",k:"redondant",m:"Transmise par FranceConnect : à supprimer ou à préremplir."},
     {re:/\b(raison sociale|denomination|forme juridique|code (naf|ape)|activite principale|date de creation)\b/,who:"pm",k:"redondant",m:"Obtenu automatiquement à partir du SIRET à l'étape d'identité : à supprimer."},
     {re:/adresse du siege|siege social/,who:"pm",k:"redondant",m:"L'adresse du siège est connue grâce au SIRET : à supprimer."},

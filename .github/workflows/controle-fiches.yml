@@ -112,6 +112,8 @@ jobs:
         run: python3 -u scripts/test_gains_organismes.py
       - name: "Navigation de l'explorateur : chaque adresse ouvre sa vue et son volet (cas faux : vue absente des volets), adresse inconnue, « Précédent » et « Suivant », vues de détail, outils liés, clavier, 1280 et 390 px (Playwright)"
         run: python3 -u scripts/test_navigation_explorateur.py
+      - name: "Cadrer une dématérialisation : la civilité est à vérifier, pas « déjà connue » (cas faux : remise en « redondant ») (Playwright)"
+        run: python3 scripts/test_cadrage.py
 
   regimes:
     # Job à part (le job « carte » a une limite de 10 minutes) ; ubuntu-24.04 pour la même raison que « carte ».
