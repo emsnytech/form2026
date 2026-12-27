@@ -10,6 +10,9 @@
   sur un terrain privé, et aucun bouton « Faire la démarche » ; VD4 cas faux : sans la table des sujets, VD3 le voit.
 - VD5 décès d'un proche : ni « Faire la démarche », ni « vous êtes… », ni « Démolisseurs de VHU » ; VD6 fausse couche : le texte
   et le lien de l'Assurance maladie, aucune carte ; VD7 cas faux : pour « mon chien est mort », bouton et choix sont vus.
+- VD9 numéro de CERFA connu du registre, sans fiche : son titre officiel et le lien du formulaire, aucune carte ; cas faux : sans
+  cerfa_titres.json, le titre n'est plus là ; VD10 « mairie de Limoges » : le contact de la mairie avant ses démarches, sans
+  « Votre démarche » ni « Où aller » ; cas faux : pour « carte grise », les contacts restent après les cartes.
 Contrôle permanent : il ne change pas avec le moteur ; s'il échoue, la réponse d'urgence ne s'affiche plus comme avant.
 """
 import functools, http.server, json, re, sys, threading
@@ -141,6 +144,32 @@ def main():
                 and not any(x["erreurs"] for x in lus.values()), str(lus))
         x = page_deuil("mon chien est mort")
         verifie("VD7 cas faux : « mon chien est mort » garde le bouton et le choix du public, et le contrôle les voit", x["bouton"] and x["choix"], str(x))
+        def numero_mairie(q, sans_titres=False):
+            pg = nav.new_page(viewport={"width": 390, "height": 844}); err = []
+            pg.on("pageerror", lambda e: err.append(str(e)[:120]))
+            def route(r):
+                u = r.request.url
+                if not u.startswith(base): return r.fulfill(status=200, content_type="application/json", body="[]")
+                if sans_titres and u.split("?")[0].endswith("/cerfa_titres.json"): return r.fulfill(status=200, content_type="application/json", body='{"titres":{}}')
+                return r.continue_()
+            pg.route("**/*", route)
+            pg.goto(base + "trouver-sa-demarche.html", timeout=120000)
+            pg.wait_for_function("() => !document.getElementById('chercher').disabled && Moteur.lieux('Limoges').lieux.length", timeout=120000)
+            pg.evaluate("(q) => { document.getElementById('q').value = q; document.getElementById('chercher').click(); }", q)
+            pg.wait_for_function("() => !document.getElementById('vue-reponse').hidden", timeout=60000)
+            pg.wait_for_timeout(1500)
+            c = pg.evaluate("""() => { const v = (id) => !document.getElementById(id).hidden, c = document.getElementById('contacts');
+              return {texte: document.getElementById('rep-texte').innerText, lien: [...document.querySelectorAll('#rep-texte a')].map((a) => a.href).join(' '),
+                      cartes: ['carte-demarche', 'carte-possibles', 'carte-aussi', 'carte-ou', 'carte-comprendre'].filter(v), contacts: v('contacts') ? c.innerText : '',
+                      avant: !!(c.compareDocumentPosition(document.getElementById('carte-demarche')) & Node.DOCUMENT_POSITION_FOLLOWING)}; }""")
+            pg.close(); c["erreurs"] = err; return c
+
+        x, f = numero_mairie("cerfa 10061"), numero_mairie("cerfa 10061", True)
+        verifie("VD9 « cerfa 10061 », sans fiche : titre officiel et lien du formulaire, aucune carte ; cas faux : sans les titres, il n'est plus là",
+                "dépôt légal" in x["texte"] and "formulaires.service-public.gouv.fr/cerfas/10061" in x["lien"] and not x["cartes"] and not x["erreurs"] and "dépôt légal" not in f["texte"] and "Vérifiez le numéro" in f["texte"], str((x, f)))
+        x, f = numero_mairie("mairie de Limoges"), numero_mairie("carte grise")
+        verifie("VD10 « mairie de Limoges » : contact de la mairie d'abord, puis ses démarches ; cas faux : « carte grise » garde les contacts après les cartes",
+                x["avant"] and "Contact de la mairie" in x["contacts"].replace("CONTACT DE LA MAIRIE", "Contact de la mairie") and "Limoges" in x["contacts"] and x["cartes"] == ["carte-possibles"] and not x["erreurs"] and not f["avant"], str((x, f["avant"])))
         nav.close()
     srv.shutdown()
 

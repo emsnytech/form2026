@@ -55,7 +55,7 @@ VERSION_IA = Path.home() / "Documents" / "cartographie" / "assistant" / "artefac
 ARTEFACT = VERSION_IA.parent
 FICHIERS_IA = ["index.json", "index_meta.json", "exemples.json", "plus_demandees.json", "a_la_une.json", "types_guichets.json",
                "communes.json", "france_services.json", "besoins.json", "titres_identite.json", "sigles.json", "prefectures.json", "rdv_solidarites.json",
-               "contacts_sp.json", "limites_dn.json", "services_dn.json", "mediation_numerique.json", "details_sp.json", "retours_spp.json"] + [f"contacts_dn/{k:02d}.json" for k in range(20)] \
+               "contacts_sp.json", "limites_dn.json", "services_dn.json", "mediation_numerique.json", "details_sp.json", "retours_spp.json", "cerfa_titres.json"] + [f"contacts_dn/{k:02d}.json" for k in range(20)] \
               + [f"details_dn/{k:02d}.json" for k in range(100)] \
               + ["voisins_departements.json"] + sorted(f"{j}/{p.name}" for j in ("france_services", "mediation_numerique")
                                                         for p in (Path(__file__).resolve().parents[2] / "donnees" / "assistant" / j).glob("*.json")) \

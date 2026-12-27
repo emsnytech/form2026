@@ -1228,12 +1228,61 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
   // (« dit », « appelé », « aussi appelé »). Consigne de recherche R1, 25 décembre 2026.
   const AUTRE_NOM = /,\s*(?:aussi |également )?(?:dite?s?|appelée?s?|nommée?s?)\s/i;
   const premierePhrase = (d) => { const p = String(d).split(/(?<=[.!?])\s/)[0]; return AUTRE_NOM.test(p) ? p : ""; };
+  // ---------- Numéro saisi (27 décembre 2026) : « cerfa n° 13750*05 », « démarche 12345 », « DN-12345 », ou un nombre seul.
+  // Rend { sorte, n, seul, ids } : ids = rangs dans l'index ; sorte « deux » quand le nombre seul est à la fois un CERFA et une
+  // démarche (la page montre les deux, sans choisir). Un numéro absent de l'index, accompagné d'autres mots, ne compte pas : la
+  // question est cherchée comme les autres ; saisi seul, il ne donne rien (jamais un résultat pris au hasard des mots).
+  const CERFA_NUM = "(\\d{2})[ .]?(\\d{3})(?:\\s?[*#]\\s?\\d{1,2})?(?!\\d)";
+  function numeroSaisi(ix, q) {
+    if (proche(q)) return null;   // réponse fixée par l'éditeur (« cerfa 13939 » : la brocante ne se déclare plus)
+    if (!ix.cerfas) { ix.cerfas = new Map(); ix.recs.forEach((r, i) => { for (const n of new Set(String(r.cerfa || "").match(/\d{5}/g) || [])) { if (!ix.cerfas.has(n)) ix.cerfas.set(n, []); ix.cerfas.get(n).push(i); } }); }
+    const t = String(q || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    const cerfa = (n) => ix.cerfas.get(n) || [], dn = (n) => { const i = ix.byId.get("DN-" + n); return i === undefined ? [] : [i]; };
+    const rend = (sorte, n, seul, ids) => ({ sorte, n, seul, ids });
+    let m = new RegExp("\\bcerfa\\s*(?:(?:n|no|numero)\\s*[°º.]?\\s*)?" + CERFA_NUM).exec(t);
+    if (m) return rend("cerfa", m[1] + m[2], !/[a-z0-9]/.test(t.replace(m[0], " ").replace(/\b(le|un|formulaire|du|de|imprime)\b/g, " ")), cerfa(m[1] + m[2]));
+    m = /^(?:(?:la |ma )?demarche(?: numerique)?\s*(?:(?:n|no|numero)\s*[°º.]?\s*)?|dn\s*-?\s*)(\d{1,6})$/.exec(t);
+    if (m) return rend("demarche", m[1], true, dn(m[1]));
+    if (/^(?:(?:n|no|numero)\s*[°º.]?\s*)?\d{2}[ .]?\d{3}\s?[*#]\s?\d{1,2}$/.test(t)) { const n = t.replace(/[*#].*$/, "").replace(/\D/g, ""); return rend("cerfa", n, true, cerfa(n)); }
+    m = /^(?:(?:n|no|numero)\s*[°º.]?\s*)?(\d{3,6})$/.exec(t);
+    if (!m) return null;
+    const c = cerfa(m[1]), d = dn(m[1]);
+    return rend(c.length && d.length ? "deux" : c.length ? "cerfa" : d.length ? "demarche" : "inconnu", m[1], true, [...c, ...d]);
+  }
+  const numeros = (ix, q) => { const x = numeroSaisi(ix, q); return x && (x.ids.length || x.seul) ? x : null; };
+  // ---------- « mairie de Limoges » : la question ne nomme qu'une mairie (ou une ville, une commune) et rien d'autre. Rend la
+  // commune { nom, code, dep, candidats }, ou null. Un nom de commune seul (« Vienne ») n'est pas une question sur sa mairie.
+  const MOTS_MAIRIE = new Set(["mairie", "mairies", "ville", "commune", "hotel", "municipalite", "site", "internet", "demarche", "demarches", "service", "services", "contact", "contacts", "contacter",
+    "adresse", "telephone", "tel", "horaire", "horaires", "ouverture", "numero"]);
+  function mairieSeule(q, dep = "") {
+    if (!COMMUNES) return null;
+    const w = norm(q).split(" ").filter(Boolean); if (!w.some((x) => /^(mairies?|ville|commune|municipalite)$/.test(x))) return null;
+    let i = 0; while (i < w.length && (MOTS_MAIRIE.has(w[i]) || (i + 1 < w.length && /^\d{5}$/.test(w[i])) || /^(de|du|des|d|la|le|les|l|a|au|aux|en|ma|notre|quels?|quelles?|est)$/.test(w[i]))) i++;
+    let fin = w.length; if (fin - i > 1 && /^(\d{2,3}|\d{5}|2a|2b)$/.test(w[fin - 1])) fin--;
+    const num = fin < w.length ? w[w.length - 1] : "", d = dep || (/^\d{5}$/.test(num) ? (/^97/.test(num) ? num.slice(0, 3) : /^20/.test(num) ? "" : num.slice(0, 2)) : num.toUpperCase());
+    while (fin - i > 1 && !COMMUNES.has(w.slice(i, fin).join(" ")) && MOTS_MAIRIE.has(w[fin - 1])) fin--;   // « ville de Lyon démarches »
+    const nom = w.slice(i, fin).join(" "); if (!nom) return null;
+    // L'article appartient parfois au nom : « du Mans » → « le mans », « des Ulis » → « les ulis », « de La Rochelle ».
+    const av = w[i - 1] || "", art = { du: "le", au: "le", des: "les", aux: "les", la: "la", le: "le", les: "les", l: "l" }[av];
+    let l = (art && COMMUNES.get(art + " " + nom)) || COMMUNES.get(nom); if (!l) return null;
+    if (d && l.some((c) => c.dep === d)) l = l.filter((c) => c.dep === d);
+    return { nom: l[0].nom, code: l[0].code, dep: l[0].dep, candidats: l.slice(0, 2) };
+  }
+  // Démarche publiée par cette mairie : l'organisme nomme la commune en entier (« Saint-Denis » n'est pas « Saint-Denis-en-Val »),
+  // juste après « mairie de », « ville de »… (ni « Seine-Saint-Denis »).
+  function deLaMairie(r, C) {
+    if (r.k !== "dn" || r.po === "nat" || (depEffectif(r) && depEffectif(r) !== C.dep)) return false;
+    const o = norm(r.o).split(" ").filter(Boolean), nom = norm(C.nom).split(" ").filter(Boolean);
+    const marque = (i) => { let j = i - 1; while (j >= 0 && /^(de|du|des|d|la|le|les|l)$/.test(o[j])) j--; return j >= 0 && /^(mairie|ville|commune|ccas|sociale|municipal\w*)$/.test(o[j]); };
+    return o.some((_, i) => marque(i) && nom.every((x, j) => o[i + j] === x) && ![1, 2, 3, 4].some((n) => i + nom.length + n <= o.length && COMMUNES.has(o.slice(i, i + nom.length + n).join(" "))));
+  }
   function search(ix, q, opt = {}) {
     const { pub = "", dep = "", source = "", k = 10, ouvertes = true, sansJumelles = false, sansFormulairesJumeaux = false } = opt;
     // Même titre qu'une démarche nationale : la nationale passe devant, la locale n'apparaît que si l'usager a choisi son
     // département (pas pour un lieu seulement reconnu dans la question). Ne vaut que pour les démarches de même titre.
     const jumelles = sansJumelles ? new Map() : ix.jumelles || new Map();
-    const qt = queryToks(q); if (!qt.length) return [];
+    const NU = numeros(ix, q), MA = NU ? null : mairieSeule(q, dep);
+    const qt = NU || MA ? [] : queryToks(q); if (!qt.length && !NU && !MA) return [];
     // Couverture : comptée par mot de la question (groupe de termes), pas par synonyme : « aide » appelle aussi « subvention »
     // et « allocation », mais une fiche qui contient « aide » et « logement » couvre toute la question « aide au logement ».
     // Couverture : comptée par mot de la question (groupe de termes), pas par synonyme : « aide » appelle aussi « subvention »
@@ -1313,6 +1362,10 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
       }
       out.push([s, i]);
     }
+    // Numéro : la démarche ou le formulaire demandé, même hors du public ou du département choisi ; jamais une démarche close.
+    if (NU) for (const i of NU.ids) { const r = ix.recs[i]; if (!(source && r.k !== source) && !(ouvertes && r.fe && r.fe < today)) out.push([100 - out.length, i]); }
+    // Mairie : ses démarches, les plus utilisées d'abord ; celles dont le département est inconnu ensuite.
+    if (MA) ix.recs.forEach((r, i) => { if (deLaMairie(r, MA) && !exclu(i)) out.push([(depEffectif(r) ? 10 : 0) + Math.log10(1 + (r.n || 0)) * (r.tc ? 0.7 : 1), i]); });
     out.sort((a, b) => b[0] - a[0]);
     if (api.CLOTURE_VOISINS && !CLOTURE_QUESTION.test(" " + norm(q) + " ")) {
       // Permutation entre voisins seulement : un titre de clôture passe derrière le résultat qui le suit immédiatement si
@@ -1354,7 +1407,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     // regroupement quand la recherche est filtrée sur une source.
     const parOrg = new Map(), deuxieme = new Map(), autres = new Map(), gardes = [];
     for (const x of out) {
-      const r = ix.recs[x[1]], o = !source && r.k === "dn" ? norm(r.o) : "";
+      const r = ix.recs[x[1]], o = !source && !MA && r.k === "dn" ? norm(r.o) : "";
       if (o) {
         const n = (parOrg.get(o) || 0) + 1; parOrg.set(o, n);
         if (n === 2) deuxieme.set(o, x[1]);
@@ -1376,6 +1429,10 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
   // termes présents dans l'index ; c'est aussi le cas d'une question à un seul terme). Un terme est la racine d'un mot hors
   // mots vides ; un synonyme ajouté par le moteur compte comme le terme d'origine.
   function pertinence(ix, q, opt = {}) {
+    if (numeros(ix, q) || mairieSeule(q, opt.dep)) {   // numéro ou mairie : tout résultat est ce qui est demandé
+      const l = search(ix, q, { ...opt, k: Infinity }), score = new Map(l.map((x) => [x.r.id, x.score]));
+      return { meilleur: l.length ? l[0].score : 0, termes: 0, rare: null, score: (id) => score.get(id) || 0, couverture: () => 0, plusRare: () => false, pertinente: (id) => score.has(id) };
+    }
     const termes = analyse(q).termes, PP = proche(q), fixes = PP && (PP.seul || PP.cas || PP.phrase) ? PP.ids : null;   // fiches de la table « proche »
     const res = termes.size ? search(ix, q, { ...opt, k: Infinity }) : [];
     const meilleur = res.reduce((m, x) => Math.max(m, x.score), 0), score = new Map(res.map((x) => [x.r.id, x.score]));
@@ -1544,6 +1601,12 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
   }
   function choisir(ix, q, opt = {}) {
     const { pub = "", dep = "", k = 20 } = opt, base = { pub, dep };
+    // Numéro ou mairie : la liste est la réponse. « Votre démarche » seulement si le numéro n'en désigne qu'une.
+    const NU = numeros(ix, q), MA = NU ? null : mairieSeule(q, dep);
+    if (NU || MA) {
+      const l = search(ix, q, { ...base, k }).map((x) => x.r), un = NU && NU.sorte !== "deux" && l.length === 1 ? l[0] : null;
+      return { liste: l, principal: un, possibles: un ? [] : l.slice(0, 3), departement: MA ? MA.dep : departementConnu(q, dep), demanderLieu: false, numero: NU, mairie: MA, P: pertinence(ix, q, base) };
+    }
     const res = search(ix, q, { ...base, k }), liste = res.map((x) => x.r), reg = api.regroupements;
     const ajoute = (l) => { for (const x of l) if (!liste.includes(x.r)) liste.push(x.r); };
     const d = departementConnu(q, dep), meilleur = res.length ? res[0].score : 0;
@@ -1857,7 +1920,7 @@ window.FORM_DATA = "donnees/assistant/"; window.FORM_COMMENT_URL = "trouver-sa-d
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, deces, contactsRetenus, rienAFaire, supprimee, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
+  const api = { numeroSaisi, mairieSeule, depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, deces, contactsRetenus, rienAFaire, supprimee, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);
 /*moteur:fin*/</script>
@@ -2811,6 +2874,8 @@ function cartePossibles(l) {
 }
 // extra : { possibles, fiche } — recherche simple (Moteur.choisir) ou ligne de l'accueil (Moteur.reponseLigne).
 function afficherResultats(liste, q, origine, principalDonne, extra = {}) {
+  // « mairie de Limoges » : le contact de la mairie passe avant les cartes (« Où aller » le remplit) ; ailleurs, à sa place.
+  window.MAIRIE_DEMANDEE = extra.mairie || null; if (extra.mairie) $("rep-autrement").after($("contacts")); else $("autres").before($("contacts"));
   ORIGINE = window.ORIGINE_RESULTATS = origine; window.GUICHET_COMMUNE = false; QCOUR = q; LIENS = []; $("rep-suite").hidden = true; majAutreMode();
   if (origine !== "simple" && origine !== "ligne") { window.DEMANDER_LIEU = ""; window.DEPS_EN_LIGNE = []; window.relancerReponse = null; }
   const opt = { pub: $("pub").value, dep: $("dep").value };
@@ -2879,7 +2944,7 @@ function afficherResultats(liste, q, origine, principalDonne, extra = {}) {
   // Recherche simple sans démarche sûre, sans démarche possible pertinente ni fiche « Comprendre » : l'invitation à
   // reformuler, à la place. Avec une fiche « Comprendre », le message habituel (la démarche n'existe peut-être pas en ligne).
   if (!ligne && !possibles.length && !comprendre && origine === "simple") { $("rep-autrement").innerHTML = invitationReformuler(); $("rep-autrement").hidden = false; }
-  else if (!ligne && !possibles.some((r) => r.k === "dn") && origine !== "ligne" && !Moteur.rienAFaire(principal, q).length) { $("rep-manque").innerHTML = avecSignaler(MESSAGES.manque); $("rep-manque").hidden = false; }
+  else if (!ligne && !extra.numero && !extra.mairie && !possibles.some((r) => r.k === "dn") && origine !== "ligne" && !Moteur.rienAFaire(principal, q).length) { $("rep-manque").innerHTML = avecSignaler(MESSAGES.manque); $("rep-manque").hidden = false; }
   // « Rien à faire », sauf une chose (brocante dans la rue : accord de la mairie) : « Où aller » donne le guichet de cette chose.
   const reste1 = Moteur.rienAFaire(principal, q)[1]; window.GUICHET_COMMUNE = !!(reste1 && reste1.mairie) || Moteur.deces(q);
   if ((Moteur.supprimee(principal, q) || {}).sansGuichet) window.BESOINS_SANS_LIEU = window.REPONSE_SEULE = true;   // vente en liquidation : plus rien à faire en mairie
@@ -2953,9 +3018,26 @@ document.addEventListener("click", (ev) => {
   if (lf) { ev.preventDefault(); $("urgence-accueil").innerHTML = ""; $("urgence-accueil").hidden = true; lf.parentNode.hidden = true; ouvrirFilet("urgence"); return; }
   if (ev.target.closest("#urg-ia-go")) { const ia = $("urg-ia"), first = ia.dataset.first === "1"; ia.hidden = true; ia.innerHTML = ""; ask(URG_Q, first, true); }
 });
-function rechercheSimple() {
+// Numéro sans fiche dans l'index : le titre officiel du registre des CERFA (cerfa_titres.json, lu seulement dans ce cas) et le
+// lien du formulaire, jamais « Votre démarche » ; numéro inconnu saisi seul : l'invitation à le vérifier.
+let TITRES_CERFA = null, TOUR = 0;
+const chargerTitresCerfa = () => TITRES_CERFA || (TITRES_CERFA = fetch(DATA + "cerfa_titres.json").then((r) => r.json()).then((d) => d.titres).catch(() => { TITRES_CERFA = null; return {}; }));
+function numeroSansFiche(q, N) {
+  const tour = TOUR;
+  (N.sorte === "demarche" ? Promise.resolve({}) : chargerTitresCerfa()).then((T) => {
+    if (tour !== TOUR) return;
+    const t = T[N.n]; if (!t && !N.seul) return rechercheSimple(true);   // d'autres mots : la question est cherchée comme les autres
+    traceLines = []; poserQuestion(q, ""); $("rep-choix").innerHTML = ""; window.relancerReponse = rechercheSimple; window.DEMANDER_LIEU = "";
+    afficherResultats([], q, "simple", null, { reponse: true });
+    if (!t) { $("rep-texte").innerHTML = `<p>Vérifiez le numéro ${esc(N.n)}&nbsp;: aucun formulaire ni aucune démarche ouverte de ce répertoire ne le porte.</p>`; return; }
+    $("rep-autrement").hidden = true; $("rep-autrement").innerHTML = ""; ajouterLien(t[0], t[1], "service-public.gouv.fr");
+    $("rep-texte").innerHTML = `<p>Le cerfa n°&nbsp;${esc(N.n)} est un formulaire officiel&nbsp;:</p><p><a href="${esc(t[1])}" target="_blank" rel="noopener">${esc(t[0])}</a> <span class="meta">(service-public.gouv.fr)</span></p>`;
+  });
+}
+function rechercheSimple(sansNumero) {
   const q0 = $("q").value.trim(); if (!q0 || !IX) return;
-  const urg = afficherUrgence(q0);
+  TOUR++; const urg = afficherUrgence(q0), NS = sansNumero === true || urg ? null : Moteur.numeroSaisi(IX, q0);
+  if (NS && !Moteur.choisir(IX, NS.sorte === "demarche" ? "DN-" + NS.n : NS.sorte === "cerfa" ? "cerfa " + NS.n : NS.n, { k: 1 }).liste.length) return numeroSansFiche(q0, NS);
   // Tolérance aux fautes (Moteur.corriger) : la question corrigée n'est retenue, et dite en une ligne, que si elle change la réponse.
   const c = urg || (Moteur.proche(q0) || {}).reponse ? { corrections: [], texte: q0 } : Moteur.corriger(q0), opt0 = { pub: $("pub").value, dep: $("dep").value, k: 20 };
   let q = q0, note = "";
@@ -2975,15 +3057,20 @@ function rechercheSimple() {
   window.DEPS_TITRE = DEPS_L.length ? Moteur.titreSansTerritoire(DEPS_L[0].r.t) : "";
   window.DEMANDER_LIEU = !C.demanderLieu ? "" : DEPS_L.length ? "Dans quel département ?" : "Ces démarches dépendent de votre département. Où habitez-vous ?";
   // Sous un encart d'urgence : ni « Pour vous orienter : vous êtes… » ni les exemples de questions (décision du 25 décembre 2026).
-  $("rep-choix").innerHTML = $("pub").value || urg || C.reponse || Moteur.deces(q) ? "" : `<p>Pour vous orienter&nbsp;: vous êtes…</p><div class="boutons">${[["particulier", "un particulier"], ["entreprise", "une entreprise"], ["association", "une association"], ["collectivite", "une collectivité"]].map(([v, l]) => `<button type="button" data-pub="${v}">${l}</button>`).join("")}</div>`;
+  $("rep-choix").innerHTML = $("pub").value || urg || C.reponse || C.numero || C.mairie || Moteur.deces(q) ? "" : `<p>Pour vous orienter&nbsp;: vous êtes…</p><div class="boutons">${[["particulier", "un particulier"], ["entreprise", "une entreprise"], ["association", "une association"], ["collectivite", "une collectivité"]].map(([v, l]) => `<button type="button" data-pub="${v}">${l}</button>`).join("")}</div>`;
   const B = Moteur.besoins(IX, q, { pub: $("pub").value, dep: $("dep").value });
   if (B.length >= 2) window.DEMANDER_LIEU = "";   // plusieurs besoins : chaque ligne a sa démarche, pas de question de lieu d'ensemble
-  if (urg === "perdu" || C.reponse) afficherResultats([], q, "simple", null, { reponse: C.reponse }); else afficherResultats(res, q, "simple", C.principal, { possibles: C.possibles, besoins: B });
+  if (urg === "perdu" || C.reponse) afficherResultats([], q, "simple", null, { reponse: C.reponse }); else afficherResultats(res, q, "simple", C.principal, { possibles: C.possibles, besoins: B, numero: C.numero, mairie: urg ? null : C.mairie });
   if (urg || C.reponse) { $("rep-autrement").hidden = true; $("rep-autrement").innerHTML = ""; }
   // « Selon la fiche officielle… » : seulement à côté d'une démarche sûre, et si la fiche passe le seuil et porte un terme
   // de la question dans son titre ; jamais une fiche hors sujet.
   const f = $("rep-autrement").hidden && B.length < 2 && !C.proche ? res.find((r) => estFiche(r) && C.P.pertinente(r.id) && Moteur.termeAuTitre(q, r) && !Moteur.casParticulier(r, q) && !Moteur.casParticulierTitre(r, q) && !/Question-réponse/.test(r.ty)) : null;
   $("rep-texte").innerHTML = f && f.d && !$("carte-demarche").hidden && f !== C.principal ? `<p class="extrait">Selon la fiche officielle «&nbsp;${esc(f.t)}&nbsp;»&nbsp;: ${esc(f.d.split(/(?<=\.)\s/)[0])}</p>` : "";
+  if (C.mairie || (C.numero && C.liste.length > 1)) {
+    $("rep-texte").innerHTML = C.mairie ? (C.liste.length ? "" : `<p>Pour ses démarches, contactez la mairie ou consultez son site.</p>`)
+      : `<p>${C.numero.sorte === "deux" ? `Le numéro ${esc(C.numero.n)} est à la fois celui d'un cerfa et celui d'une démarche en ligne.` : `Le cerfa n°&nbsp;${esc(C.numero.n)} sert à plusieurs démarches.`}</p>`;
+    if (C.mairie) { $("rep-autrement").hidden = true; $("rep-autrement").innerHTML = ""; }
+  }
   // Réponse de l'éditeur, sans fiche (besoins.json, « sujets » : fausse couche) : le texte et son lien, rien d'autre.
   if (C.reponse && !urg) { const R = C.reponse; ajouterLien(R.titre, R.url, R.source);
     $("rep-texte").innerHTML = `<p>${esc(R.texte)}</p><p><a href="${esc(R.url)}" target="_blank" rel="noopener">${esc(R.titre)}</a> <span class="meta">(${esc(R.source)})</span></p>`; }
@@ -2993,7 +3080,7 @@ $("rep-choix").addEventListener("click", (ev) => {
   if (b.dataset.pub) { $("pub").value = b.dataset.pub; $("filtres").open = true; rechercheSimple(); return; }
   if (sample && !busy) ask(b.dataset.v, false);
 });
-$("simple").addEventListener("click", rechercheSimple);
+$("simple").addEventListener("click", () => rechercheSimple());
 $("f").addEventListener("submit", (ev) => { ev.preventDefault(); const q = $("q").value.trim(); if (!q) return; if (sample) ask(q, true); else rechercheSimple(); });
 $("q").addEventListener("keydown", (ev) => { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); $("f").requestSubmit(); } });
 
@@ -3524,9 +3611,25 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
   // (b) le guichet de l'Annuaire pour la commune (table des guichets, à défaut le type de guichet de la fiche) ou la
   // préfecture du département ; (c) le lien vers l'Annuaire, seulement si ni (a) ni (b) ne donne rien. Une démarche de
   // Démarche Numérique locale qui publie son contact n'a pas de (b) : son service est celui qui la gère.
+  // « mairie de Limoges » (window.MAIRIE_DEMANDEE, donné par la page) : la mairie de cette commune, avec ou sans démarche en
+  // ligne ; la commune choisie dans la pastille l'emporte entre homonymes. Annuaire injoignable : son lien de recherche.
+  // Jamais pour une carte d'identité ou un passeport (mairie équipée au choix) : la question ne nomme alors pas que la mairie.
+  const TYPE_MAIRIE = ["mairie"];
+  async function contactMairie(el, M, n) {
+    const c = COMMUNE && (M.candidats || []).some((x) => x.code === COMMUNE.code) ? COMMUNE : M;
+    let l = [], site = ""; if (!SANS_API) { try { l = await services(c.code, TYPE_MAIRIE); } catch (e) { l = []; } }
+    if (l.length) { try { site = await siteCollectivite({ collectivite: "commune" }, c, c.dep, l[0]); } catch (e) { site = ""; } }
+    if (n !== CONTACTS_N) return;
+    LIEUX.contacts = l.map((s) => ({ nom: s.nom, ...coordonnees(s) })).filter((x) => x.lat);
+    const lignes = l.map((s) => { const x = Moteur.contactAnnuaire(s); x.site = site || x.site; if (x.fiche) ajouterLien(x.nom, x.fiche, "Annuaire de l'administration (DILA)"); return Moteur.ligneContactHtml(x); });
+    el.innerHTML = `<h2 id="h-contacts">Contact de la mairie</h2><ul>${lignes.join("") || `<li><a href="${esc(lienAnnuaireUrl(c, "Mairie"))}" target="_blank" rel="noopener">Mairie, ${esc(c.nom)} (${esc(c.dep)})</a><span class="adr">adresse sur l'Annuaire de l'administration</span></li>`}</ul>`
+      + (lignes.length ? `<p class="ou-src">Source${site ? "s" : ""}&nbsp;: Annuaire de l'administration (DILA)${site ? " · présence numérique des territoires (ANCT)" : ""}</p>` : "") + `<div class="contacts-carte" id="contacts-carte"></div>`;
+    el.hidden = false; majCarte();
+  }
   async function contactsUtiles() {
     const el = $("contacts"); if (!el) return; const n = ++CONTACTS_N; el.hidden = true; el.innerHTML = ""; LIEUX.contacts = []; TETE = null; majCarte();
     if (sousEncart()) return;   // encart d'urgence : le bouton de l'encart remplace « Contacts utiles »
+    if (window.MAIRIE_DEMANDEE) return contactMairie(el, window.MAIRIE_DEMANDEE, n);
     // Toute réponse qui cite une démarche, sauf les titres d'identité (mairie équipée au choix, carte de l'ANTS) et « Vos démarches » sans guichet.
     const tete = ((window.CARTES_TETE && window.CARTES_TETE.length ? window.CARTES_TETE : null) || LISTE.slice(0, 3)).find(Boolean);
     if (!tete || window.BESOINS_SANS_LIEU || (regle(tete) && regle(tete).identite)) return;
@@ -4107,7 +4210,7 @@ $("dlg-ia").addEventListener("close", () => { const b = $("ia"); if (b) b.focus(
     const b0 = document.querySelector("#carte-demarche .contact-dem button.voir-carte");
     if (OUVRIR_CARTE && b0) { OUVRIR_CARTE = false; b0.click(); } else if (OUVRIR_CARTE) majCarte();
   }
-  function majOu() { const el = $("carte-ou"); el.hidden = !!window.REPONSE_SEULE || !["ou-service", "ccas-ou", "fs-aide"].some((id) => $(id) && $(id).innerHTML.trim()); }
+  function majOu() { const el = $("carte-ou"); el.hidden = !!window.REPONSE_SEULE || !!window.MAIRIE_DEMANDEE || !["ou-service", "ccas-ou", "fs-aide"].some((id) => $(id) && $(id).innerHTML.trim()); }
 
   // ---------- Pastille de lieu, sous la question. Un lieu reconnu dans la phrase est proposé, jamais imposé comme filtre ;
   // s'il désigne une seule commune, il sert à « Où aller ». Un code postal saisi prime.

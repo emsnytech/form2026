@@ -1037,6 +1037,21 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
     const wOk=!!w.l.repli&&w.j.includes('france_services.json')&&w.j.includes('mediation_numerique.json')&&w.l.nfs===ATT.nfs;
     verifie(`LP « Où aller » : fichiers complets lus seulement dans le repli (cas faux vu) ; Paris : ${p.j.length} fichiers par département (dont les _sans_dep.json), aucun fichier complet, NFS ${p.l.nfs} (totaux ${V.totaux.france_services}) ; Uvea (986) : repli « ${w.l.repli} »`,
       okLect(OU)&&!okLect(faux)&&pOk&&wOk&&/window\.NFS = l\.nfs;/.test(OU)&&V.totaux.france_services===ATT.nfs, JSON.stringify({lect:lectures(OU).length,faux:okLect(faux),p:p.j,w:w.j,rp:w.l.repli})); })); }
+// ---------- Numéros et mairies (27 décembre 2026) : règles vues sur l'index réel, chacune avec un cas faux.
+{ const C=(q,o={})=>M.choisir(ix,q,{...o,k:20}), p=(q,o)=>(C(q,o).principal||{}).id||'';
+  verifie('NM1 un numéro de CERFA ou de démarche mène à sa fiche, quel que soit le public ou le département choisi ; cas faux : « carte grise » n\'est pas un numéro',
+    p('cerfa 13750')==='SP-R13567'&&p('Cerfa n° 13 750*05',{pub:'association',dep:'33'})==='SP-R13567'&&p('DN-69348')==='DN-69348'&&M.numeroSaisi(ix,'carte grise')===null, [p('cerfa 13750'),p('DN-69348')].join(' '));
+  verifie('NM2 numéro inconnu saisi seul : aucun résultat ; avec d\'autres mots, la question est cherchée comme sans lui',
+    !C('cerfa 99999').liste.length&&!C('99999').liste.length&&!C('démarche 999999').liste.length&&C('cerfa 99999 carte grise').liste.length>5);
+  const deux=C('13973'); verifie('NM3 numéro commun à un CERFA et à une démarche : les deux, sans « Votre démarche » ; cas faux : « cerfa 13973 » ne montre pas la démarche',
+    !deux.principal&&deux.numero.sorte==='deux'&&deux.possibles.some(r=>r.k==='sp')&&deux.possibles.some(r=>r.id==='DN-13973')&&!C('cerfa 13973').liste.some(r=>r.k==='dn'), deux.possibles.map(r=>r.id).join(' '));
+  verifie('NM4 réponse fixée par l\'éditeur gardée : « cerfa 13939 » (brocante) n\'est pas traité comme un numéro', M.numeroSaisi(ix,'cerfa 13939')===null&&C('cerfa 13939').proche===true);
+  const ma=q=>(M.mairieSeule(q)||{}).code||'';
+  verifie('NM5 « mairie de… » : la commune, article compris ; cas faux : commune seule, autre objet, commune inconnue',
+    ma('mairie de Limoges')==='87085'&&ma('mairie du Mans')==='72181'&&ma('mairie de Paris')==='75056'&&ma('mairie 87000 Limoges')==='87085'&&!ma('Vienne')&&!ma('mairie de Limoges acte de naissance')&&!ma("carte d'identité mairie de Blois")&&!ma('passeport mairie de Blois')&&!ma('mairie de Zzyx')&&!ma('contacter la mairie'), ['mairie de Limoges','mairie du Mans','mairie de Paris'].map(ma).join(' '));
+  const L=C('mairie de Limoges'), S=C('mairie de Saint-Denis');
+  verifie('NM6 démarches de la mairie demandée seulement, sans « Votre démarche » ; « Saint-Denis » n\'est ni « Seine-Saint-Denis » ni une commune plus longue',
+    !L.principal&&L.liste.length>=5&&L.liste.every(r=>/limoges/i.test(r.o))&&S.liste.every(r=>/(mairie|ville|commune) de saint[- ]denis(?![- ]?(en|sur|les|d))/i.test(r.o))&&S.mairie.candidats.length===2, L.liste.length+' démarches ; '+S.liste.map(r=>r.o).join(' | ')); }
 const enTete=M.search(ix,'inscription liste électorale',{k:5}).map(x=>x.r.id);
 console.log(`        (classement, hors fautes : « inscription liste électorale » → ${enTete.join(' ')} ; SP-R16396 en ${enTete.indexOf('SP-R16396')+1}e position)`);
 Promise.all(ATTENTES).then(()=>{

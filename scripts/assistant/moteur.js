@@ -711,12 +711,61 @@
   // (« dit », « appelé », « aussi appelé »). Consigne de recherche R1, 25 décembre 2026.
   const AUTRE_NOM = /,\s*(?:aussi |également )?(?:dite?s?|appelée?s?|nommée?s?)\s/i;
   const premierePhrase = (d) => { const p = String(d).split(/(?<=[.!?])\s/)[0]; return AUTRE_NOM.test(p) ? p : ""; };
+  // ---------- Numéro saisi (27 décembre 2026) : « cerfa n° 13750*05 », « démarche 12345 », « DN-12345 », ou un nombre seul.
+  // Rend { sorte, n, seul, ids } : ids = rangs dans l'index ; sorte « deux » quand le nombre seul est à la fois un CERFA et une
+  // démarche (la page montre les deux, sans choisir). Un numéro absent de l'index, accompagné d'autres mots, ne compte pas : la
+  // question est cherchée comme les autres ; saisi seul, il ne donne rien (jamais un résultat pris au hasard des mots).
+  const CERFA_NUM = "(\\d{2})[ .]?(\\d{3})(?:\\s?[*#]\\s?\\d{1,2})?(?!\\d)";
+  function numeroSaisi(ix, q) {
+    if (proche(q)) return null;   // réponse fixée par l'éditeur (« cerfa 13939 » : la brocante ne se déclare plus)
+    if (!ix.cerfas) { ix.cerfas = new Map(); ix.recs.forEach((r, i) => { for (const n of new Set(String(r.cerfa || "").match(/\d{5}/g) || [])) { if (!ix.cerfas.has(n)) ix.cerfas.set(n, []); ix.cerfas.get(n).push(i); } }); }
+    const t = String(q || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    const cerfa = (n) => ix.cerfas.get(n) || [], dn = (n) => { const i = ix.byId.get("DN-" + n); return i === undefined ? [] : [i]; };
+    const rend = (sorte, n, seul, ids) => ({ sorte, n, seul, ids });
+    let m = new RegExp("\\bcerfa\\s*(?:(?:n|no|numero)\\s*[°º.]?\\s*)?" + CERFA_NUM).exec(t);
+    if (m) return rend("cerfa", m[1] + m[2], !/[a-z0-9]/.test(t.replace(m[0], " ").replace(/\b(le|un|formulaire|du|de|imprime)\b/g, " ")), cerfa(m[1] + m[2]));
+    m = /^(?:(?:la |ma )?demarche(?: numerique)?\s*(?:(?:n|no|numero)\s*[°º.]?\s*)?|dn\s*-?\s*)(\d{1,6})$/.exec(t);
+    if (m) return rend("demarche", m[1], true, dn(m[1]));
+    if (/^(?:(?:n|no|numero)\s*[°º.]?\s*)?\d{2}[ .]?\d{3}\s?[*#]\s?\d{1,2}$/.test(t)) { const n = t.replace(/[*#].*$/, "").replace(/\D/g, ""); return rend("cerfa", n, true, cerfa(n)); }
+    m = /^(?:(?:n|no|numero)\s*[°º.]?\s*)?(\d{3,6})$/.exec(t);
+    if (!m) return null;
+    const c = cerfa(m[1]), d = dn(m[1]);
+    return rend(c.length && d.length ? "deux" : c.length ? "cerfa" : d.length ? "demarche" : "inconnu", m[1], true, [...c, ...d]);
+  }
+  const numeros = (ix, q) => { const x = numeroSaisi(ix, q); return x && (x.ids.length || x.seul) ? x : null; };
+  // ---------- « mairie de Limoges » : la question ne nomme qu'une mairie (ou une ville, une commune) et rien d'autre. Rend la
+  // commune { nom, code, dep, candidats }, ou null. Un nom de commune seul (« Vienne ») n'est pas une question sur sa mairie.
+  const MOTS_MAIRIE = new Set(["mairie", "mairies", "ville", "commune", "hotel", "municipalite", "site", "internet", "demarche", "demarches", "service", "services", "contact", "contacts", "contacter",
+    "adresse", "telephone", "tel", "horaire", "horaires", "ouverture", "numero"]);
+  function mairieSeule(q, dep = "") {
+    if (!COMMUNES) return null;
+    const w = norm(q).split(" ").filter(Boolean); if (!w.some((x) => /^(mairies?|ville|commune|municipalite)$/.test(x))) return null;
+    let i = 0; while (i < w.length && (MOTS_MAIRIE.has(w[i]) || (i + 1 < w.length && /^\d{5}$/.test(w[i])) || /^(de|du|des|d|la|le|les|l|a|au|aux|en|ma|notre|quels?|quelles?|est)$/.test(w[i]))) i++;
+    let fin = w.length; if (fin - i > 1 && /^(\d{2,3}|\d{5}|2a|2b)$/.test(w[fin - 1])) fin--;
+    const num = fin < w.length ? w[w.length - 1] : "", d = dep || (/^\d{5}$/.test(num) ? (/^97/.test(num) ? num.slice(0, 3) : /^20/.test(num) ? "" : num.slice(0, 2)) : num.toUpperCase());
+    while (fin - i > 1 && !COMMUNES.has(w.slice(i, fin).join(" ")) && MOTS_MAIRIE.has(w[fin - 1])) fin--;   // « ville de Lyon démarches »
+    const nom = w.slice(i, fin).join(" "); if (!nom) return null;
+    // L'article appartient parfois au nom : « du Mans » → « le mans », « des Ulis » → « les ulis », « de La Rochelle ».
+    const av = w[i - 1] || "", art = { du: "le", au: "le", des: "les", aux: "les", la: "la", le: "le", les: "les", l: "l" }[av];
+    let l = (art && COMMUNES.get(art + " " + nom)) || COMMUNES.get(nom); if (!l) return null;
+    if (d && l.some((c) => c.dep === d)) l = l.filter((c) => c.dep === d);
+    return { nom: l[0].nom, code: l[0].code, dep: l[0].dep, candidats: l.slice(0, 2) };
+  }
+  // Démarche publiée par cette mairie : l'organisme nomme la commune en entier (« Saint-Denis » n'est pas « Saint-Denis-en-Val »),
+  // juste après « mairie de », « ville de »… (ni « Seine-Saint-Denis »).
+  function deLaMairie(r, C) {
+    if (r.k !== "dn" || r.po === "nat" || (depEffectif(r) && depEffectif(r) !== C.dep)) return false;
+    const o = norm(r.o).split(" ").filter(Boolean), nom = norm(C.nom).split(" ").filter(Boolean);
+    const marque = (i) => { let j = i - 1; while (j >= 0 && /^(de|du|des|d|la|le|les|l)$/.test(o[j])) j--; return j >= 0 && /^(mairie|ville|commune|ccas|sociale|municipal\w*)$/.test(o[j]); };
+    return o.some((_, i) => marque(i) && nom.every((x, j) => o[i + j] === x) && ![1, 2, 3, 4].some((n) => i + nom.length + n <= o.length && COMMUNES.has(o.slice(i, i + nom.length + n).join(" "))));
+  }
   function search(ix, q, opt = {}) {
     const { pub = "", dep = "", source = "", k = 10, ouvertes = true, sansJumelles = false, sansFormulairesJumeaux = false } = opt;
     // Même titre qu'une démarche nationale : la nationale passe devant, la locale n'apparaît que si l'usager a choisi son
     // département (pas pour un lieu seulement reconnu dans la question). Ne vaut que pour les démarches de même titre.
     const jumelles = sansJumelles ? new Map() : ix.jumelles || new Map();
-    const qt = queryToks(q); if (!qt.length) return [];
+    const NU = numeros(ix, q), MA = NU ? null : mairieSeule(q, dep);
+    const qt = NU || MA ? [] : queryToks(q); if (!qt.length && !NU && !MA) return [];
     // Couverture : comptée par mot de la question (groupe de termes), pas par synonyme : « aide » appelle aussi « subvention »
     // et « allocation », mais une fiche qui contient « aide » et « logement » couvre toute la question « aide au logement ».
     // Couverture : comptée par mot de la question (groupe de termes), pas par synonyme : « aide » appelle aussi « subvention »
@@ -796,6 +845,10 @@
       }
       out.push([s, i]);
     }
+    // Numéro : la démarche ou le formulaire demandé, même hors du public ou du département choisi ; jamais une démarche close.
+    if (NU) for (const i of NU.ids) { const r = ix.recs[i]; if (!(source && r.k !== source) && !(ouvertes && r.fe && r.fe < today)) out.push([100 - out.length, i]); }
+    // Mairie : ses démarches, les plus utilisées d'abord ; celles dont le département est inconnu ensuite.
+    if (MA) ix.recs.forEach((r, i) => { if (deLaMairie(r, MA) && !exclu(i)) out.push([(depEffectif(r) ? 10 : 0) + Math.log10(1 + (r.n || 0)) * (r.tc ? 0.7 : 1), i]); });
     out.sort((a, b) => b[0] - a[0]);
     if (api.CLOTURE_VOISINS && !CLOTURE_QUESTION.test(" " + norm(q) + " ")) {
       // Permutation entre voisins seulement : un titre de clôture passe derrière le résultat qui le suit immédiatement si
@@ -837,7 +890,7 @@
     // regroupement quand la recherche est filtrée sur une source.
     const parOrg = new Map(), deuxieme = new Map(), autres = new Map(), gardes = [];
     for (const x of out) {
-      const r = ix.recs[x[1]], o = !source && r.k === "dn" ? norm(r.o) : "";
+      const r = ix.recs[x[1]], o = !source && !MA && r.k === "dn" ? norm(r.o) : "";
       if (o) {
         const n = (parOrg.get(o) || 0) + 1; parOrg.set(o, n);
         if (n === 2) deuxieme.set(o, x[1]);
@@ -859,6 +912,10 @@
   // termes présents dans l'index ; c'est aussi le cas d'une question à un seul terme). Un terme est la racine d'un mot hors
   // mots vides ; un synonyme ajouté par le moteur compte comme le terme d'origine.
   function pertinence(ix, q, opt = {}) {
+    if (numeros(ix, q) || mairieSeule(q, opt.dep)) {   // numéro ou mairie : tout résultat est ce qui est demandé
+      const l = search(ix, q, { ...opt, k: Infinity }), score = new Map(l.map((x) => [x.r.id, x.score]));
+      return { meilleur: l.length ? l[0].score : 0, termes: 0, rare: null, score: (id) => score.get(id) || 0, couverture: () => 0, plusRare: () => false, pertinente: (id) => score.has(id) };
+    }
     const termes = analyse(q).termes, PP = proche(q), fixes = PP && (PP.seul || PP.cas || PP.phrase) ? PP.ids : null;   // fiches de la table « proche »
     const res = termes.size ? search(ix, q, { ...opt, k: Infinity }) : [];
     const meilleur = res.reduce((m, x) => Math.max(m, x.score), 0), score = new Map(res.map((x) => [x.r.id, x.score]));
@@ -1027,6 +1084,12 @@
   }
   function choisir(ix, q, opt = {}) {
     const { pub = "", dep = "", k = 20 } = opt, base = { pub, dep };
+    // Numéro ou mairie : la liste est la réponse. « Votre démarche » seulement si le numéro n'en désigne qu'une.
+    const NU = numeros(ix, q), MA = NU ? null : mairieSeule(q, dep);
+    if (NU || MA) {
+      const l = search(ix, q, { ...base, k }).map((x) => x.r), un = NU && NU.sorte !== "deux" && l.length === 1 ? l[0] : null;
+      return { liste: l, principal: un, possibles: un ? [] : l.slice(0, 3), departement: MA ? MA.dep : departementConnu(q, dep), demanderLieu: false, numero: NU, mairie: MA, P: pertinence(ix, q, base) };
+    }
     const res = search(ix, q, { ...base, k }), liste = res.map((x) => x.r), reg = api.regroupements;
     const ajoute = (l) => { for (const x of l) if (!liste.includes(x.r)) liste.push(x.r); };
     const d = departementConnu(q, dep), meilleur = res.length ? res[0].score : 0;
@@ -1340,6 +1403,6 @@
     else if (r.k === "dn" && org.length > 50) det.push({ ico: ICO.organisme, texte: org, organisme: true });
     return det;
   }
-  const api = { depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, deces, contactsRetenus, rienAFaire, supprimee, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
+  const api = { numeroSaisi, mairieSeule, depEffectif, chargerRetours, retoursDe, appliquerLimites, ligneLimite, titreSaisi, casParticulierTitre, annexeNommee, annexe, ageInadapte, titreIdentite, chargerTitres, ensuiteTitres, besoins, proche, deces, contactsRetenus, rienAFaire, supprimee, chargerBesoins, chargerSigles, sensSigle, departementsEnLigne, titreSansTerritoire, communePrincipale, contactAnnuaire, ligneContactHtml, formulairePapierHtml, enLigneNationale, boutonsConnexion, casParticulier, libellesUniques, libelleRessource, corriger, detailSymboles, siteLisible, ICO, PRE_COURT, MAX_AVANT, statsUrl, DELAIS_TEXTE, build, jumellesDe, MODELES, search, norm, toks, pertinence, lieux, chargerCommunes, analyse, choisir, principalDe, departementConnu, sure, titreSur, termeAuTitre, termesAuTitre, reponseLigne, avantDeCommencer, symboles, simplicite, RECUPERE, voiesTexte, MODES_LIB, MODES_COURT, MOTIFS_LIB, ACC_LIB, CARTE_PHRASE, REGLE_TITRE: "d", NATIONAL_AVANT_LOCAL: true, CLOTURE_VOISINS: true, FORMULAIRES_JUMEAUX: true, TRACE_FORMULAIRES: null, regroupements: new Map(), region: null, REGIONS, varianteDe };
   if (typeof module !== "undefined") module.exports = api; else root.Moteur = api;
 })(this);
