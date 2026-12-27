@@ -28,7 +28,8 @@ Phrases : scripts/assistant/phrases_urgence.json (encart attendu pour chacune, �
   des listes précédentes (« mon mari … », « mon mari me … », « je me fais … par mon mari », « ma mère … », l'expression
   seule) ; sauf les phrases que l'éditeur a déclarées sans encart (phrases_urgence.json, retraits_decides) ; cas faux : « taper » et « coups » retirés, le recul
   est vu ;
-- U10 filet de sécurité : le lien « Victime ou témoin de violences ? » est sur l'accueil et sous une réponse sans encart
+- U10 filet de sécurité : le lien « Victime ou témoin de violences ? » est sous une réponse sans encart et dans « Comment ça
+  marche », et n'est pas sur l'accueil (décision de l'éditeur du 27 décembre 2026)
   (44 px, couleur des liens, jamais celle de l'alerte) ; il ouvre l'encart « filet » (doute, plus le 119 et le 3919, fiches
   sources nommées) ; dans la version avec assistant, rien n'est envoyé ; cas faux : sous une réponse à encart, le lien
   n'est pas affiché ;
@@ -294,18 +295,26 @@ def main():
         verifie("U4 aucune erreur JavaScript", not err, " ; ".join(err[:2]))
         ctx.close()
 
-        # U10
+        # U10 (27 décembre 2026) : le lien n'est plus sur l'accueil ; il est sous les réponses sans encart et dans « Comment ça marche ».
         ctx, pg, err = ouvrir(init=SIMULE)
-        acc = pg.evaluate("""() => { const a = document.querySelector('#urg-filet-accueil a'), r = a.getBoundingClientRect(), cs = getComputedStyle(a), rc = getComputedStyle(document.documentElement);
-          return {vu: a.offsetHeight > 0, h: r.height, couleur: cs.color, texte: a.textContent}; }""")
+        SUR_ACCUEIL = "() => [...document.querySelectorAll('#vue-accueil a')].filter((a) => a.offsetHeight > 0 && /Victime ou témoin/.test(a.textContent)).length"
+        n_acc = pg.evaluate(SUR_ACCUEIL)
+        pg.evaluate("() => { const p = document.createElement('p'); p.innerHTML = '<a class=\"urg-filet\" href=\"#urgence\">Victime ou témoin de violences ?</a>'; document.querySelector('#vue-accueil').appendChild(p); }")
+        n_faux = pg.evaluate(SUR_ACCUEIL)
+        verifie("U10 accueil : le lien « Victime ou témoin de violences ? » n'y est pas, l'encart non plus", n_acc == 0 and pg.evaluate("() => document.getElementById('urgence-accueil').hidden"), f"{n_acc} lien(s)")
+        verifie("U10 cas faux : le lien remis sur l'accueil est vu", n_faux == 1, f"{n_faux} lien(s)")
+        pg.goto(base + "trouver-sa-demarche-comment.html", timeout=120000)
+        acc = pg.evaluate("""() => { const a = document.querySelector('main a.urg-filet'); if (!a) return {vu: false, h: 0, couleur: '', texte: ''};
+          return {vu: a.offsetHeight > 0, h: a.getBoundingClientRect().height, couleur: getComputedStyle(a).color, texte: a.textContent}; }""")
         alerte = pg.evaluate("() => { const d = document.createElement('span'); d.style.color = 'var(--urgent)'; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return c; }")
         lien = pg.evaluate("() => { const d = document.createElement('a'); d.href = '#'; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return c; }")
-        pg.click("#urg-filet-accueil a"); pg.wait_for_timeout(300)
-        o = pg.evaluate("() => { const u = document.getElementById('urgence-accueil'); return {vu: !u.hidden, ns: [...u.querySelectorAll('a.urg-num')].map((a) => a.dataset.n), fiches: [...u.querySelectorAll('.urg-source a[data-fiche]')].map((a) => a.dataset.fiche), envois: window.__envois.length}; }")
+        if acc["vu"]: pg.click("main a.urg-filet")
+        pg.wait_for_function("() => document.getElementById('chercher') && !document.getElementById('chercher').disabled", timeout=120000); pg.wait_for_timeout(300)
+        o = pg.evaluate("() => { const u = document.getElementById('urgence-accueil'); return {vu: !u.hidden && u.offsetHeight > 0, ns: [...u.querySelectorAll('a.urg-num')].map((a) => a.dataset.n), fiches: [...u.querySelectorAll('.urg-source a[data-fiche]')].map((a) => a.dataset.fiche), envois: window.__envois.length, ancre: location.hash}; }")
         t, ns, fs = attendu("filet")
         ok_acc = acc["vu"] and acc["h"] >= 44 and acc["couleur"] == lien and acc["couleur"] != alerte and "Victime ou témoin de violences" in acc["texte"]
-        verifie("U10 accueil : lien « Victime ou témoin de violences ? », 44 px, couleur des liens (pas celle de l'alerte) ; il ouvre l'encart filet (17, 114, 116 006, 119, 3919, fiches sources), rien n'est envoyé",
-                ok_acc and o["vu"] and o["ns"] == ns and o["fiches"] == fs and o["envois"] == 0, f"{acc} {o}")
+        verifie("U10 « Comment ça marche » : le lien, 44 px, couleur des liens (pas celle de l'alerte) ; il ouvre l'encart filet sur la page de recherche (17, 114, 116 006, 119, 3919, fiches sources), adresse sans ancre, rien n'est envoyé",
+                ok_acc and o["vu"] and o["ns"] == ns and o["fiches"] == fs and o["envois"] == 0 and o["ancre"] == "", f"{acc} {o}")
         pg.evaluate("() => { window.__envois.length = 0; }"); pg.evaluate(CHERCHER, "mon mari me frappe"); pg.wait_for_timeout(300)
         sous_encart = pg.evaluate("() => !document.getElementById('urg-filet-rep').hidden")
         ctx.close()

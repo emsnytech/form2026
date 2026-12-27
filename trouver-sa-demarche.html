@@ -416,7 +416,6 @@ dialog ul{margin:6px 0 0 1.1rem;padding:0;font-size:15px}dialog li{margin:4px 0}
       <div class="status" id="st" role="status"></div>
       <details class="exemples" id="exemples" hidden><summary><span class="txt-long">Exemples de questions, avec une réponse préparée sans IA</span><span class="txt-court">Exemples</span></summary><div class="chips" id="ex"></div></details>
     </form>
-    <p class="urg-filet-l" id="urg-filet-accueil"><a class="urg-filet" href="#urgence-accueil" data-cible="urgence-accueil">Victime ou témoin de violences&nbsp;?</a></p>
     <section class="urgence" id="urgence-accueil" aria-labelledby="urg-titre" hidden></section>
   </div>
 
@@ -477,7 +476,7 @@ dialog ul{margin:6px 0 0 1.1rem;padding:0;font-size:15px}dialog li{margin:4px 0}
   <details class="pli" id="autres" hidden><summary id="autres-titre">Autres pistes</summary><ul class="pistes" id="autres-liste"></ul></details>
   <details class="pli" id="cherche"><summary>Comment la réponse a été construite</summary><div class="cherche" id="cherche-corps"></div></details>
   <p class="manque" id="rep-manque" hidden></p>
-  <p class="urg-filet-l" id="urg-filet-rep" hidden><a class="urg-filet" href="#urgence" data-cible="urgence">Victime ou témoin de violences&nbsp;?</a></p>
+  <p class="urg-filet-l" id="urg-filet-rep" hidden><a class="urg-filet" href="#urgence">Victime ou témoin de violences&nbsp;?</a></p>
   <form id="ff" class="ff-bas">
     <label for="fq" class="sr-only">Une autre question</label>
     <input id="fq" type="text" autocomplete="off" placeholder="Une autre question ?" aria-describedby="ff-perso">
@@ -2527,6 +2526,7 @@ function routeParcourir() {
 }
 window.addEventListener("hashchange", routeParcourir);
 routeParcourir();
+window.addEventListener("hashchange", routeFilet);
 
 // ---------- Réponse : cartes, autres pistes, « Comment j'ai cherché », liens
 // Liens de la réponse : plus de bloc séparé (ils sont dans les phrases et les cartes) ; la liste sert aux adresses que
@@ -2921,9 +2921,23 @@ function afficherUrgence(q) {
   if (sens) URG = "perdu";
   el.hidden = !URG; ia.hidden = true; ia.innerHTML = "";
   // Filet de sécurité : sous une réponse sans encart, le lien « Victime ou témoin de violences ? » ; l'encart de l'accueil est vidé.
-  $("urg-filet-rep").hidden = (!!URG && !sens) || !q; const ea = $("urgence-accueil"); ea.innerHTML = ""; ea.hidden = true; $("urg-filet-accueil").hidden = false;
+  $("urg-filet-rep").hidden = (!!URG && !sens) || !q; const ea = $("urgence-accueil"); ea.innerHTML = ""; ea.hidden = true;
   return URG;
 }
+function ouvrirFilet(id) {
+  const cible = $(id); cible.innerHTML = Urgence.html("filet"); cible.hidden = false;
+  if (id === "urgence") window.scrollTo(0, 0); else cible.scrollIntoView({ block: "start" });
+  const h = cible.querySelector("h2"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+}
+// Lien « Victime ou témoin de violences ? » de « Comment ça marche » (27 décembre 2026) : il arrive ici par #numeros-utiles, adresse
+// neutre, retirée aussitôt ; l'encart s'ouvre sur l'accueil, qui ne porte plus le lien.
+function routeFilet() {
+  if (location.hash !== "#numeros-utiles" || !window.Urgence) return;
+  try { window.history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  if ($("vue-accueil").hidden) vueAccueil();
+  ouvrirFilet("urgence-accueil");
+}
+routeFilet();
 function proposerAssistant(q, first) {
   const ia = $("urg-ia"); URG_Q = q; ia.dataset.first = first ? "1" : "";
   ia.innerHTML = `<p>Votre question n'a pas été envoyée à l'assistant&nbsp;: elle ne l'est que si vous cliquez sur ce bouton.</p>`
@@ -2934,14 +2948,7 @@ document.addEventListener("click", (ev) => {
   if (ev.target.closest("#urg-quitter")) { ev.preventDefault(); Urgence.quitter(); return; }
   // Filet de sécurité (décision du 25 décembre 2026) : encart « doute » complété du 119 et du 3919 ; rien n'est envoyé.
   const lf = ev.target.closest("a.urg-filet");
-  if (lf) {
-    ev.preventDefault(); const cible = $(lf.dataset.cible), autre = $(lf.dataset.cible === "urgence" ? "urgence-accueil" : "urgence");
-    autre.innerHTML = ""; autre.hidden = cible.id === "urgence" ? true : autre.hidden;
-    cible.innerHTML = Urgence.html("filet"); cible.hidden = false; lf.parentNode.hidden = true;
-    if (cible.id === "urgence") window.scrollTo(0, 0); else cible.scrollIntoView({ block: "start" });
-    const h = cible.querySelector("h2"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
-    return;
-  }
+  if (lf) { ev.preventDefault(); $("urgence-accueil").innerHTML = ""; $("urgence-accueil").hidden = true; lf.parentNode.hidden = true; ouvrirFilet("urgence"); return; }
   if (ev.target.closest("#urg-ia-go")) { const ia = $("urg-ia"), first = ia.dataset.first === "1"; ia.hidden = true; ia.innerHTML = ""; ask(URG_Q, first, true); }
 });
 function rechercheSimple() {
