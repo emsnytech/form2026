@@ -285,9 +285,25 @@
   // (b) le guichet de l'Annuaire pour la commune (table des guichets, à défaut le type de guichet de la fiche) ou la
   // préfecture du département ; (c) le lien vers l'Annuaire, seulement si ni (a) ni (b) ne donne rien. Une démarche de
   // Démarche Numérique locale qui publie son contact n'a pas de (b) : son service est celui qui la gère.
+  // « mairie de Limoges » (window.MAIRIE_DEMANDEE, donné par la page) : la mairie de cette commune, avec ou sans démarche en
+  // ligne ; la commune choisie dans la pastille l'emporte entre homonymes. Annuaire injoignable : son lien de recherche.
+  // Jamais pour une carte d'identité ou un passeport (mairie équipée au choix) : la question ne nomme alors pas que la mairie.
+  const TYPE_MAIRIE = ["mairie"];
+  async function contactMairie(el, M, n) {
+    const c = COMMUNE && (M.candidats || []).some((x) => x.code === COMMUNE.code) ? COMMUNE : M;
+    let l = [], site = ""; if (!SANS_API) { try { l = await services(c.code, TYPE_MAIRIE); } catch (e) { l = []; } }
+    if (l.length) { try { site = await siteCollectivite({ collectivite: "commune" }, c, c.dep, l[0]); } catch (e) { site = ""; } }
+    if (n !== CONTACTS_N) return;
+    LIEUX.contacts = l.map((s) => ({ nom: s.nom, ...coordonnees(s) })).filter((x) => x.lat);
+    const lignes = l.map((s) => { const x = Moteur.contactAnnuaire(s); x.site = site || x.site; if (x.fiche) ajouterLien(x.nom, x.fiche, "Annuaire de l'administration (DILA)"); return Moteur.ligneContactHtml(x); });
+    el.innerHTML = `<h2 id="h-contacts">Contact de la mairie</h2><ul>${lignes.join("") || `<li><a href="${esc(lienAnnuaireUrl(c, "Mairie"))}" target="_blank" rel="noopener">Mairie, ${esc(c.nom)} (${esc(c.dep)})</a><span class="adr">adresse sur l'Annuaire de l'administration</span></li>`}</ul>`
+      + (lignes.length ? `<p class="ou-src">Source${site ? "s" : ""}&nbsp;: Annuaire de l'administration (DILA)${site ? " · présence numérique des territoires (ANCT)" : ""}</p>` : "") + `<div class="contacts-carte" id="contacts-carte"></div>`;
+    el.hidden = false; majCarte();
+  }
   async function contactsUtiles() {
     const el = $("contacts"); if (!el) return; const n = ++CONTACTS_N; el.hidden = true; el.innerHTML = ""; LIEUX.contacts = []; TETE = null; majCarte();
     if (sousEncart()) return;   // encart d'urgence : le bouton de l'encart remplace « Contacts utiles »
+    if (window.MAIRIE_DEMANDEE) return contactMairie(el, window.MAIRIE_DEMANDEE, n);
     // Toute réponse qui cite une démarche, sauf les titres d'identité (mairie équipée au choix, carte de l'ANTS) et « Vos démarches » sans guichet.
     const tete = ((window.CARTES_TETE && window.CARTES_TETE.length ? window.CARTES_TETE : null) || LISTE.slice(0, 3)).find(Boolean);
     if (!tete || window.BESOINS_SANS_LIEU || (regle(tete) && regle(tete).identite)) return;
@@ -868,7 +884,7 @@
     const b0 = document.querySelector("#carte-demarche .contact-dem button.voir-carte");
     if (OUVRIR_CARTE && b0) { OUVRIR_CARTE = false; b0.click(); } else if (OUVRIR_CARTE) majCarte();
   }
-  function majOu() { const el = $("carte-ou"); el.hidden = !!window.REPONSE_SEULE || !["ou-service", "ccas-ou", "fs-aide"].some((id) => $(id) && $(id).innerHTML.trim()); }
+  function majOu() { const el = $("carte-ou"); el.hidden = !!window.REPONSE_SEULE || !!window.MAIRIE_DEMANDEE || !["ou-service", "ccas-ou", "fs-aide"].some((id) => $(id) && $(id).innerHTML.trim()); }
 
   // ---------- Pastille de lieu, sous la question. Un lieu reconnu dans la phrase est proposé, jamais imposé comme filtre ;
   // s'il désigne une seule commune, il sert à « Où aller ». Un code postal saisi prime.

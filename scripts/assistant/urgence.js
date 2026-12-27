@@ -65,6 +65,20 @@
     return "";
   }
 
+  /** Numéro d'urgence ou d'écoute saisi seul (« 3919 », « 39 19 », « le 116 006 », « appeler le 17 ») : ce numéro, ou "". Avec un
+   *  autre mot (« cerfa 11511 », « démarche 119 », « 17 ans »), ce n'est pas un appel. */
+  function numeroSeul(q, D) {
+    D = D || DONNEES; const T = D && D.numero_seul; if (!T) return "";
+    const m = /^(?:(?:appeler|appelez|appel|composer|composez) )?(?:(?:le|au|du) )?(?:(?:numero|n|no|tel|telephone) )?([0-9 ]+)$/.exec(norm(q).trim());
+    const n = m ? m[1].replace(/ /g, "") : ""; return Object.prototype.hasOwnProperty.call(T.numeros, n) ? n : "";
+  }
+  /** HTML du bloc « numéro » (contenu de <section id="urgence">) : le service, son lien d'appel (SMS pour le 114) et la fiche source. */
+  function htmlNumero(n, D) {
+    D = D || DONNEES; const X = D && D.numero_seul && D.numero_seul.numeros[n]; if (!X) return ""; const N = D.numeros[n];
+    return `<div class="perdu-partie"><h2 id="urg-titre">${esc(typo(X.titre))}</h2><ul class="perdu-num"><li><a class="bouton urg-num" href="${esc(N.lien)}" data-n="${esc(n)}"><span class="urg-txt"><span class="urg-lib">${esc(typo(N.libelle))}</span><span class="urg-note">${esc(typo(X.note))}</span></span></a></li></ul></div>`
+      + `<p class="urg-source">${typo("Source : fiche officielle « ")}<a href="https://www.service-public.gouv.fr/particuliers/vosdroits/${esc(X.fiche.slice(3))}" target="_blank" rel="noopener" data-fiche="${esc(X.fiche)}">${esc(typo(D.numero_seul.fiches[X.fiche]))}</a>${typo(" » (service-public.gouv.fr, export du " + DATE_FR(D.date_export) + ").")}</p>`;
+  }
+
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // Typographie : espace insécable avant « ? » et à l'intérieur des guillemets.
   const typo = (s) => String(s).replace(/ ([?!:;])/g, " $1").replace(/« /g, "« ").replace(/ »/g, " »")
@@ -118,6 +132,6 @@
     (racine.__urgenceQuitter || ((u) => racine.location.replace(u)))(url);   // __urgenceQuitter : point d'observation du contrôle
   }
 
-  const Urgence = { norm, situation, html, perdu, htmlPerdu, quitter, typo, donnees: () => DONNEES };
+  const Urgence = { norm, situation, html, perdu, htmlPerdu, numeroSeul, htmlNumero, quitter, typo, donnees: () => DONNEES };
   if (typeof module !== "undefined" && module.exports) module.exports = Urgence; else racine.Urgence = Urgence;
 })(typeof window !== "undefined" ? window : globalThis);
