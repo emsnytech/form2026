@@ -135,6 +135,7 @@ h3{margin:22px 0 6px;font-size:17px;font-weight:600}
 .retour{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
 ul{padding-left:1.2em}li{margin:.35em 0}
 code,main a{overflow-wrap:anywhere}
+.urg-filet-l{margin:12px 0 0}.urg-filet{display:inline-flex;align-items:center;min-height:var(--cible-tactile)}
 .sommaire{margin:20px 0 0;padding:14px 18px;border:1px solid var(--line2);border-radius:12px;font-size:15px}
 .sommaire ul{margin:4px 0 0;columns:2;column-gap:32px}.sommaire li{margin:0;break-inside:avoid}.sommaire a{display:inline-flex;min-height:44px;align-items:center}
 .sources{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin:14px 0}
@@ -231,6 +232,7 @@ def page():
     <li><strong>Ce qu'il ne fait pas&nbsp;:</strong> il ne dit pas si vous avez droit à une aide&nbsp;; il ne calcule ni montant ni condition de ressources&nbsp;; il ne choisit pas à votre place quand il n'est pas sûr.</li>
     <li id="utiliser-avec-votre-ia"><strong>Pour une réponse contextualisée&nbsp;:</strong> les assistants d'IA expliquent mieux une situation. Ce répertoire leur sera bientôt accessible, pour qu'ils trouvent le bon formulaire au lieu de le deviner. <a id="lien-votre-ia" hidden>Utiliser avec votre IA</a></li>
   </ul>
+  <p class="urg-filet-l"><a class="urg-filet" href="trouver-sa-demarche.html#numeros-utiles">Victime ou témoin de violences&nbsp;?</a></p>
 
   <nav class="sommaire" aria-label="Sur cette page"><b>Sur cette page</b><ul>
     <li><a href="#role">Ce que fait le répertoire</a></li>

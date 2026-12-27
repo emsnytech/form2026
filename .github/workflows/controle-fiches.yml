@@ -119,16 +119,23 @@ jobs:
         with:
           python-version: "3.12"
       - name: Playwright (Chromium)
+        id: navigateur
         run: pip install playwright && python3 -m playwright install --with-deps chromium
       - name: "Page de main, pour le rejeu (RG8)"
         run: git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
       - name: "Régimes d'accompagnement (étrangers, asile) : « Où aller », carte des points d'accueil numériques, rendez-vous, rejeu contre main (Playwright)"
         run: python3 -u scripts/assistant/test_regimes.py --ref origin/main --demarches 40 --questions 40
+      # Contrôles indépendants : un échec (RG8 surtout, rouge quand une PR change les contacts) n'empêche pas les suivants de tourner.
+      # Le job reste en échec si l'un d'eux échoue.
       - name: "« Votre démarche » pour « violences conjugales » : la fiche SP-F12544 avec le 17, le 114, le 3919 et le 116 006, cas faux (Playwright)"
+        if: ${{ !cancelled() && steps.navigateur.outcome == 'success' }}
         run: python3 -u scripts/assistant/test_votre_demarche.py
       - name: "Encarts d'urgence (violences) : encart attendu pour chaque phrase, discrétion, assistant sans envoi avant le clic, sources des numéros, cas faux (Playwright)"
+        if: ${{ !cancelled() && steps.navigateur.outcome == 'success' }}
         run: python3 -u scripts/assistant/test_urgence.py
       - name: Lieux d'aide des encarts d'urgence, rien n'est envoyé sans clic
+        if: ${{ !cancelled() && steps.navigateur.outcome == 'success' }}
         run: python3 -u scripts/assistant/test_lieux_aide.py
       - name: "Recherche simple : aucune requête ne contient le texte de la question, cartes comprises, cas faux (R1 à R5, Playwright)"
+        if: ${{ !cancelled() && steps.navigateur.outcome == 'success' }}
         run: python3 -u scripts/assistant/test_requetes.py
