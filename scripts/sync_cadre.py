@@ -43,6 +43,11 @@ PAGES = {
         "fin": " Les démarches proposées et les nombres de dossiers affichés portent donc sur un corpus publié. Les fiches de service-public.gouv.fr viennent d'une autre source ouverte, citée plus bas. Ce n'est pas l'ensemble des démarches administratives. N'y figurent pas les démarches qui ne sont ni décrites simplement ni accessibles en ligne : celles des autres sites publics, celles qui restent sur papier ou par courriel, celles qu'aucune fiche ne présente.",
         "rattachement": "<b>Quelles démarches sont retenues, et pour quel territoire.</b> Les démarches publiées à la date de l'extraction, hors démarches réservées aux agents publics et intitulés de test. Une démarche porte le département de son organisme ; celles des administrations centrales et des opérateurs de l'État, hors services territoriaux, sont traitées comme nationales et proposées quel que soit le département choisi.",
     },
+    "gains-par-organisme.html": {   # textes validés par l'éditeur le 25 décembre 2026 ; placé sous les résultats de la recherche
+        "decrit": "<b>Ce que cette page décrit.</b> Elle porte sur des démarches publiées dans le descriptif ouvert de la plateforme, et non sur toute l'activité de chaque organisme. ",
+        "fin": " Les gains sont des estimations calculées à partir du nombre de dossiers, et non des économies constatées.",
+        "rattachement": "<b>Comment les démarches sont rattachées aux organismes.</b> Par le SIRET du service qui publie la démarche. Chaque SIRET reçoit un seul nom : celui qu'a déclaré l'un de ses services, ou celui de l'annuaire des entreprises. Le nom affiché peut donc différer de celui de la démarche. Un organisme qui a plusieurs SIRET peut figurer sous plusieurs noms, et ses gains être répartis entre plusieurs lignes. À l'inverse, des organismes différents qui portent le même nom, comme « CPAM », sont réunis sur une seule ligne.",
+    },
 }
 
 
@@ -55,7 +60,6 @@ EXCEPTIONS = {
     "compteur-roi.html": "charge compteur-parametres.json, tiré du jeu « Utilisation du service », pas du descriptif",
     "trouver-sa-demarche.html": "page de recherche : son cadre d'entrée est sur trouver-sa-demarche-comment.html, reliée depuis l'en-tête et le pied de page",
     "explorer.html": "À TRAITER : l'explorateur est construit sur le descriptif ; son cadre reste à ajouter",
-    "gains-par-organisme.html": "À TRAITER : vue sortie de l'explorateur le 25 décembre 2026 (consigne de navigation, PR A), sans texte ajouté hors la date d'activité ; gains du catalogue (activité au 28 septembre 2026) ; cadre à rédiger sur décision de l'éditeur",
 }
 FICHES = {"fiches-ministeres/justice.html", "fiches-ministeres/education.html", "fiches-ministeres/interieur.html", "fiches-ministeres/index.html"}
 
