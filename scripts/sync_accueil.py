@@ -214,7 +214,7 @@ corps = f"""  <header>
     <p class="brand">FORM 2026</p>
     <h1>{e(TITRE)}</h1>
     <p class="sub">{e(SOUS)}</p>
-    <p class="lede">FORM recense ce que les démarches en ligne demandent aux usagers, identifie ce que l'administration détient déjà, et mesure ce que la simplification fait gagner, aux usagers comme aux administrations.</p>
+    <p class="lede">FORM répertorie les démarches administratives, en ligne ou sur papier. Il évalue leur simplicité, ce que l'administration sait déjà, et ce que leur numérisation fait gagner. DÉMAT'IA, son moteur de recherche, les retrouve avec vos mots.</p>
     <nav aria-label="Sur cette page"><ul class="entrees">
       <li><a href="#une">À la une</a></li><li><a href="#commencer">Par où commencer</a></li><li><a href="#outils">Les outils et les données</a></li>
     </ul></nav>
