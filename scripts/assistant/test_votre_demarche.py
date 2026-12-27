@@ -166,7 +166,7 @@ def main():
 
         x, f = numero_mairie("cerfa 10061"), numero_mairie("cerfa 10061", True)
         verifie("VD9 « cerfa 10061 », sans fiche : titre officiel et lien du formulaire, aucune carte ; cas faux : sans les titres, il n'est plus là",
-                "dépôt légal" in x["texte"] and "formulaires.service-public.gouv.fr/cerfas/10061" in x["lien"] and not x["cartes"] and not x["erreurs"] and "dépôt légal" not in f["texte"] and "Vérifiez le numéro" in f["texte"], str((x, f)))
+                "dépôt légal" in x["texte"] and "formulaires.service-public.gouv.fr/cerfas/10061" in x["lien"] and not x["cartes"] and not x["erreurs"] and "dépôt légal" not in f["texte"] and "ne porte le numéro 10061. Cherchez plutôt par le nom du formulaire." in f["texte"], str((x, f)))
         x, f = numero_mairie("mairie de Limoges"), numero_mairie("carte grise")
         verifie("VD10 « mairie de Limoges » : contact de la mairie d'abord, puis ses démarches ; cas faux : « carte grise » garde les contacts après les cartes",
                 x["avant"] and "Contact de la mairie" in x["contacts"].replace("CONTACT DE LA MAIRIE", "Contact de la mairie") and "Limoges" in x["contacts"] and x["cartes"] == ["carte-possibles"] and not x["erreurs"] and not f["avant"], str((x, f["avant"])))
