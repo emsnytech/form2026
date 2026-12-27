@@ -1041,7 +1041,7 @@ function marquerNavigation(vue, outils){
 
         <div class="cover-section">
           <h3><span class="dot" style="background:var(--tab-cerfa)"></span>Méthode de calcul des gains économiques</h3>
-          <p>Deux natures de gain sont estimées, à ne jamais confondre : pour une démarche <b>déjà en ligne</b> (onglet Démarche numérique), le gain vient d'un meilleur <b>préremplissage</b> ; pour un <b>CERFA papier</b> (onglet CERFA papier), le gain vient d'une <b>dématérialisation complète</b>. Chacune combine un gain côté <b>administration</b> et un gain côté <b>usagers</b>, toujours donnés en fourchette bas/central/haut — jamais le seul scénario central.</p>
+          <p>Deux natures de gain sont estimées, à ne jamais confondre : pour une démarche <b>déjà en ligne</b> (onglet Démarche Numérique), le gain vient d'un meilleur <b>préremplissage</b> ; pour un <b>CERFA papier</b> (onglet CERFA papier), le gain vient d'une <b>dématérialisation complète</b>. Chacune combine un gain côté <b>administration</b> et un gain côté <b>usagers</b>, toujours donnés en fourchette bas/central/haut — jamais le seul scénario central.</p>
 
           <p><b>Gain administration</b> — forfait par dossier, indépendant du niveau de complexité : <b>6,79 €</b> (bas, Deloitte 2015 : coût hors ligne pondéré 7,04 € − coût en ligne 0,25 €) / <b>8,96 €</b> (central, Aston Campbell, Royaume-Uni 2008 : 9,05 − 0,092) / <b>10,70 €</b> (haut, moyenne retenue par France Stratégie). Source : France Stratégie, <i>Coûts et bénéfices de la simplification administrative</i>, 2018, tableau 12.</p>
 
@@ -1059,7 +1059,7 @@ function marquerNavigation(vue, outils){
             <table>
               <thead><tr><th>Opération standard (Destatis 2018 / Handboek NL 2023)</th><th style="text-align:right">Simple</th><th style="text-align:right">Modéré</th><th style="text-align:right">Complexe</th><th>Levier FORM 2026 concerné</th></tr></thead>
               <tbody>
-                <tr><td>Rassembler informations/justificatifs (citoyens)</td><td class="num">1 min</td><td class="num">3 min</td><td class="num">15 min</td><td>Pièce jointe récupérée à la source</td></tr>
+                <tr><td>Rassembler informations/justificatifs (citoyens)</td><td class="num">1 min</td><td class="num">3 min</td><td class="num">15 min</td><td>Pièce justificative récupérée à la source</td></tr>
                 <tr><td>Remplir un formulaire, identité (citoyens)</td><td class="num">2 min</td><td class="num">5 min</td><td class="num">20 min</td><td>Préremplissage FranceConnect</td></tr>
                 <tr><td>Obtenir les données nécessaires (entreprises)</td><td class="num">2 min</td><td class="num">10 min</td><td class="num">120 min</td><td>Champ SIRET / API Entreprise</td></tr>
                 <tr><td>Remplir un formulaire (entreprises)</td><td class="num">3 min</td><td class="num">5 min</td><td class="num">30 min</td><td>Identité représentant (ProConnect)</td></tr>
@@ -1072,7 +1072,7 @@ function marquerNavigation(vue, outils){
 
           <p><b>Recoupement</b> — sur les données API Entreprise (environ 40% des ~500 000 dossiers mensuels DN, niveau modéré, 10 min évitées/dossier), la méthode Destatis/NL donne un gain d'environ <span class="mono">7,45 €/dossier</span> au coût horaire français — du même ordre que les <span class="mono">6,79 €</span> de France Stratégie, obtenus par une méthode entièrement différente (comparaison d'coûts hors ligne/en ligne, pas de temps standard). Deux méthodes indépendantes, deux sources, un ordre de grandeur qui se confirme.</p>
 
-          <p><b>Niveau de complexité</b> — <span class="mono">score = nb_champs_obligatoires + 3 × nb_pj</span> (le CERFA papier utilise un nombre de pièces estimé faute de comptage structuré), seuils fixés une fois par des terciles pondérés par le nombre de dossiers, jamais recalculés. Complexe forcé si 5 pièces jointes ou plus, ou présence d'un bloc répétable. Pour la démarche numérique, un second niveau (« net ») réintègre les champs déjà préremplis avant de reclasser.</p>
+          <p><b>Niveau de complexité</b> — <span class="mono">score = nb_champs_obligatoires + 3 × nb_pj</span> (le CERFA papier utilise un nombre de pièces estimé faute de comptage structuré), seuils fixés une fois par des terciles pondérés par le nombre de dossiers, jamais recalculés. Complexe forcé si 5 pièces justificatives ou plus, ou présence d'un bloc répétable. Pour la démarche numérique, un second niveau (« net ») réintègre les champs déjà préremplis avant de reclasser.</p>
 
           <p><b>Ce que le classement CERFA ne compte pas</b> — sont retirés les formulaires qui ne sont pas une démarche administrative accomplie par un usager, les pièces jointes dont la démarche parente figure déjà au classement, et les formulaires déjà en ligne. Une pièce dont la démarche parente est absente reste au classement, avec une mention. Le classement repose sur des téléchargements annuels, pas sur des dossiers : son total est une illustration. Les formulaires retirés et leurs motifs sont affichés dans l'onglet CERFA papier ; la décision et le calcul sont dans <span class="mono">donnees/gains/classement_cerfa_statuts.json</span> et <span class="mono">classement_cerfa_detail.csv</span>, et les téléchargements dans <span class="mono">telechargements_dila.csv</span>.</p>
 
@@ -1940,7 +1940,7 @@ function marquerNavigation(vue, outils){
           return `<div class="hbar-row clickable" data-evkey="${k}" style="${active?'font-weight:600':''}">
             <span class="lbl" style="${k==='hors_perimetre'?'color:var(--muted);font-style:italic':''}">${escapeHtml(evLabel(cat,k))}</span>
             <div class="hbar-track"><div class="hbar-fill" style="width:${n/maxCount*100}%;background:${k==='hors_perimetre'?'var(--status-non)':'var(--tab-evenement)'}"></div></div>
-            <span class="n ${n>0?'n-goto':''}" ${n>0?`data-evkey-goto="${k}" title="Voir ces démarches dans l'onglet Démarches"`:''}>${fmtInt(n)}</span>
+            <span class="n ${n>0?'n-goto':''}" ${n>0?`data-evkey-goto="${k}" title="Voir ces démarches dans l'onglet Démarche Numérique"`:''}>${fmtInt(n)}</span>
           </div>`;
         }).join('')}
       </div>
@@ -2058,7 +2058,7 @@ function marquerNavigation(vue, outils){
       .sort((a,b)=>(COMBINED_EV_LABELS[a]||a).localeCompare(COMBINED_EV_LABELS[b]||b,'fr'));
 
     content.innerHTML = `
-      <h2 style="font-size:1.2rem;margin-bottom:4px">Démarches DILA (hors démarche.numérique.gouv.fr)</h2>
+      <h2 style="font-size:1.2rem;margin-bottom:4px">Service-public (DILA), hors démarche.numérique.gouv.fr</h2>
       <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px;max-width:78ch">
         Univers complet des fiches service-public.fr (DILA) qui décrivent une démarche réelle (formulaire ou
         téléservice — hors fiches purement informatives) et qui <b>ne sont pas déjà</b> couvertes par une démarche
@@ -2101,9 +2101,9 @@ function marquerNavigation(vue, outils){
             <th>Lien</th>
             <th data-key="evenement">Événement de vie</th>
             <th title="Nombre de données/champs identifiés dans le PDF (test manuel, formulaires papier uniquement)">Nb données</th>
-            <th title="Nombre de pièces jointes requises (non extrait à ce stade)">Nb PJ</th>
+            <th title="Nombre de pièces justificatives requises (non extrait à ce stade)">Nb PJ</th>
             <th title="Champs rapprochés sans ambiguïté d'une donnée du référentiel">Données API-isables</th>
-            <th title="Pièces jointes rapprochées du référentiel (non extrait à ce stade)">PJ API-isables</th>
+            <th title="Pièces justificatives rapprochées du référentiel (non extrait à ce stade)">PJ API-isables</th>
             <th data-key="essentielle">Essentielle</th>
           </tr></thead>
           <tbody id="dila-tbody"></tbody>
@@ -2302,7 +2302,7 @@ function marquerNavigation(vue, outils){
     Object.keys(REF_LABEL).forEach(k=>{ countsByRef[k] = TOUTES.filter(r=>r.referentiels.includes(k)).length; });
 
     content.innerHTML = `
-      <h2 style="font-size:1.2rem;margin-bottom:4px">Toutes les démarches (vue unifiée)</h2>
+      <h2 style="font-size:1.2rem;margin-bottom:4px">Recoupement des sources (vue unifiée)</h2>
       <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px;max-width:78ch">
         Données du 18 septembre 2026 : les ${fmtInt(TOUTES.length)} lignes des 3 référentiels (Démarches, DILA, Essentielles) mises bout à bout,
         chacune gardant sa ligne d'origine — <b>les doublons sont volontairement conservés</b> plutôt que fusionnés,
@@ -2782,7 +2782,7 @@ function marquerNavigation(vue, outils){
         rubriques art. 30 <strong>à compléter par l'administration responsable</strong> (aucune n'est aujourd'hui
         documentée dans ce jeu d'essai — c'est le constat de départ, pas un manque de saisie) et une extension
         automatique construite à partir des données déjà collectées par ce projet : liste des champs demandés,
-        pièces jointes, champs potentiellement sensibles (art. 9 RGPD) détectés par mots-clés, et source API/SI
+        pièces justificatives, champs potentiellement sensibles (art. 9 RGPD) détectés par mots-clés, et source API/SI
         déjà identifiée dans nos référentiels. ${total} fiches générées à partir d'un échantillon de démarches déjà
         analysées ailleurs dans cet outil.
       </p>
@@ -2802,7 +2802,7 @@ function marquerNavigation(vue, outils){
         <div class="panel">
           <h3><span class="dot" style="background:var(--tab-donnees)"></span>Redondances / sources déjà identifiées</h3>
           <div class="kv"><span class="k">Champs avec source API/SI plausible non exploitée</span><span class="v num">${fmtInt(nSourcePossible)}</span></div>
-          <p style="font-size:.76rem;color:var(--muted);margin-top:8px">Croisement strict avec les référentiels Données et Pièces jointes de ce projet (statut « disponible » ou « partiel » uniquement, hors doublons déjà comptés).</p>
+          <p style="font-size:.76rem;color:var(--muted);margin-top:8px">Croisement strict avec les référentiels Données et Pièces justificatives de ce projet (statut « disponible » ou « partiel » uniquement, hors doublons déjà comptés).</p>
         </div>
       </div>
       <div class="controls" id="registre-controls" style="margin-bottom:14px">
@@ -2887,7 +2887,7 @@ function marquerNavigation(vue, outils){
         <td class="num">${c.obligatoire?'oui':'non'}</td>
         <td>${c.categorie_sensible_rgpd ? `<span class="badge" style="background:var(--status-partiel-soft);color:var(--status-partiel)">sensible : ${escapeHtml(c.categorie_sensible_rgpd)}</span>` : '—'}</td>
         <td style="font-size:.78rem">${c.source_possible ? `${escapeHtml(c.source_possible.source||'')} <span style="color:var(--muted)">(${escapeHtml(c.source_possible.statut)})</span>` : '<span style="color:var(--muted)">—</span>'}</td>
-      </tr>`).join('') || `<tr><td colspan="5" class="empty-note">Aucun champ de donnée identifié (hors pièces jointes).</td></tr>`;
+      </tr>`).join('') || `<tr><td colspan="5" class="empty-note">Aucun champ de donnée identifié (hors pièces justificatives).</td></tr>`;
 
     const pjRows = (f.pieces_jointes||[]).map(p=>`
       <tr>
@@ -2926,7 +2926,7 @@ function marquerNavigation(vue, outils){
       </div>
 
       ${(f.pieces_jointes||[]).length ? `
-      <h3 style="font-size:1rem;margin:18px 0 8px">Pièces jointes (${fmtInt(f.nb_pj||0)})</h3>
+      <h3 style="font-size:1rem;margin:18px 0 8px">Pièces justificatives (${fmtInt(f.nb_pj||0)})</h3>
       <div class="table-scroll">
         <table>
           <thead><tr><th>Pièce</th><th>Obligatoire</th><th>Sensible ?</th><th>Source possible</th></tr></thead>
@@ -3553,7 +3553,7 @@ function marquerNavigation(vue, outils){
         <p style="font-size:.76rem;color:var(--ink);margin:10px 0 4px"><b>Pour mémoire, hors total :</b></p>
         <div class="kv"><span class="k">Potentiel non mobilisé (usagers)</span><span class="v num">${fmtInt(d.gain_usagers_potentiel_v7)} €</span></div>
         <div class="kv"><span class="k">Dématérialisation (déjà acquise pour cette démarche, 2 à 30 min/dossier)</span><span class="v num">${fmtInt(d.gain_usagers_demat_bas_v7)} € à ${fmtInt(d.gain_usagers_demat_haut_v7)} €</span></div>
-        <p style="font-size:.76rem;color:var(--muted);margin-top:10px">Durée totale : temps par type de champ du code source public de la plateforme (10 s/champ standard, 60 s SIRET/IBAN, 180 s pièce jointe). Temps épargné : 10 s par information remplie par la plateforme, moitié moins si le champ est facultatif, étape identité comprise (FranceConnect particuliers, SIRET personnes morales). Valorisé à ${d.for_individual?'7,28 €/h (particulier, rapport Quinet)':'44,7 €/h (entreprise/collectivité, coût horaire du travail Insee/Eurostat)'}. Méthode détaillée : <a href="donnees/gains/LISEZMOI_gains.md" target="_blank" rel="noopener">notice des gains</a>.</p>
+        <p style="font-size:.76rem;color:var(--muted);margin-top:10px">Durée totale : temps par type de champ du code source public de la plateforme (10 s/champ standard, 60 s SIRET/IBAN, 180 s pièce justificative). Temps épargné : 10 s par information remplie par la plateforme, moitié moins si le champ est facultatif, étape identité comprise (FranceConnect particuliers, SIRET personnes morales). Valorisé à ${d.for_individual?'7,28 €/h (particulier, rapport Quinet)':'44,7 €/h (entreprise/collectivité, coût horaire du travail Insee/Eurostat)'}. Méthode détaillée : <a href="donnees/gains/LISEZMOI_gains.md" target="_blank" rel="noopener">notice des gains</a>.</p>
       </div>
     `;
   }
