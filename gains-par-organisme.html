@@ -29,6 +29,8 @@ table{border-collapse:collapse;width:100%;font-size:.92rem}
 th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* même repère que la fiche Intérieur et la matrice FTAP */
+.scrollhint{font-size:.78rem;color:var(--muted);margin:4px 0 0;text-align:right} .scrollhint[hidden]{display:none}
 tr.total td{font-weight:700;border-top:2px solid var(--line2)}
 .outil{display:inline-flex;align-items:center;min-height:24px;margin-right:.6rem;color:var(--accent);font-weight:600}
 h2{font-size:1.2rem;margin:1.6rem 0 .6rem}
@@ -45,6 +47,13 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
   <input id="organismes-search" type="text" placeholder="Ex. DDT, mairie, académie…" autocomplete="off">
   <div id="organismes-list"></div>
   <div id="organismes-detail"></div>
+  <!-- cadre:début -->
+  <style>.cadre{margin:22px 0 0;padding:14px 18px;border-left:4px solid var(--warn,#b45309);background:var(--surface,transparent);border-radius:0 8px 8px 0;max-width:78ch}.cadre p{margin:0 0 10px;font-size:.98rem;line-height:1.55}.cadre p:last-child{margin:0}</style>
+  <div class="cadre">
+    <p><b>Ce que cette page décrit.</b> Elle porte sur des démarches publiées dans le descriptif ouvert de la plateforme, et non sur toute l'activité de chaque organisme. À l'échelle de la plateforme, environ un dossier sur huit ne figure pas dans ce descriptif, en moyenne sur l'ensemble de l'historique de la plateforme, et environ un quart des démarches, cette seconde part comprenant une forte proportion de démarches n'ayant jamais reçu de dossier. Ces ordres de grandeur s'obtiennent en retranchant le fichier ouvert du <a href="https://demarche.numerique.gouv.fr/stats" target="_blank" rel="noopener">compteur public de la plateforme</a>, relevé le 24 octobre 2026. Les absences s'expliquent par les règles de publication inscrites dans le code de la plateforme (paramètre de publication désactivé par le service, absence de dossier, adresse de site web contenant « mail » ou « intra »), et par la suppression de démarches. Les gains sont des estimations calculées à partir du nombre de dossiers, et non des économies constatées.</p>
+    <p><b>Comment les démarches sont rattachées aux organismes.</b> Par le SIRET du service qui publie la démarche. Chaque SIRET reçoit un seul nom : celui qu'a déclaré l'un de ses services, ou celui de l'annuaire des entreprises. Le nom affiché peut donc différer de celui de la démarche. Un organisme qui a plusieurs SIRET peut figurer sous plusieurs noms, et ses gains être répartis entre plusieurs lignes. À l'inverse, des organismes différents qui portent le même nom, comme « CPAM », sont réunis sur une seule ligne.</p>
+  </div>
+  <!-- cadre:fin -->
   <footer>FORM 2026 · Philippe Vrignaud · Données ouvertes et code source publics</footer>
 </div>
 <script>
@@ -111,7 +120,12 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
     rt.appendChild(el("td", {"class": "n"}, fmtInt(tot.pre60) + " €"));
     rt.appendChild(el("td"));
     tb.appendChild(rt); t.appendChild(tb); tw.appendChild(t); detail.appendChild(tw);
+    detail.appendChild(el("p", {"class": "scrollhint", "hidden": ""}, "faites défiler →"));
+    signalerDefilement();
   }
+  // Affiché seulement si le tableau déborde.
+  function signalerDefilement(){ var h = detail.querySelector(".scrollhint"); if (h){ var w = h.previousElementSibling; h.hidden = w.scrollWidth <= w.clientWidth + 1; } }
+  window.addEventListener("resize", signalerDefilement);
 
   document.getElementById("organismes-search").addEventListener("input", function(e){ requete = e.target.value; choisi = null; afficherListe(); afficherDetail(); });
   afficherListe();

@@ -8,19 +8,17 @@
     /* Jetons propres à l'explorateur (décision D3, lot 6, 23 décembre 2026) : couleurs d'onglet, de statut et de catégorie,
        qui codent une donnée. Tout le reste vient de commun.css. */
     --tab-simulateur:#1D7857;
-    --tab-overview:#2E3A5C; --tab-overview-soft:#DDE1EC;
+    --tab-overview:#2E3A5C;
     --tab-demarches:#9A3B54; --tab-demarches-soft:#F1DCE3;
-    --tab-donnees:#5B4A8A; --tab-donnees-soft:#E5E0F1;
+    --tab-donnees:#5B4A8A;
     --tab-pj:#A34C2B; --tab-pj-soft:#F5DFCF;
     --tab-evenement:#1E7668; --tab-evenement-soft:#DBEEE9;
     --tab-dila:#816411; --tab-dila-soft:#F1E7C7;
     --tab-essentielles:#2E6E8F; --tab-essentielles-soft:#DCEAF0;
-    --tab-toutes:#8A3B6B; --tab-toutes-soft:#F1DCE9;
+    --tab-toutes:#8A3B6B;
     --tab-cerfa:#49703D; --tab-cerfa-soft:#DEE8D8;
-    --tab-stats:#A6323C; --tab-stats-soft:#F2DCDD;
-    --tab-registre:#3D5A63; --tab-registre-soft:#DBE5E7;
-    --tab-rida:#4A4E8A; --tab-rida-soft:#E1E2F0;
-
+    --tab-stats:#A6323C;
+    --tab-registre:#3D5A63;
     --status-oui:#3C734A; --status-oui-soft:#DDEBDF;
     --status-partiel:#7F641D; --status-partiel-soft:#F0E7CE;
     --status-non:#6C6558; --status-non-soft:#E7E4DC;
@@ -39,8 +37,8 @@
   }
     
   *{box-sizing:border-box}
-  html,body{height:100%}
   body{
+    margin:0; min-height:100vh;
     background:var(--paper); color:var(--ink);
     font-family:var(--police);
     display:flex; flex-direction:column;
@@ -50,66 +48,40 @@
   .mono{font-family:var(--police); font-variant-numeric:tabular-nums}
 
   /* ---- app header ---- */
-  .topnav{margin:0;padding:8px 20px;font-size:.88rem;color:var(--muted)}
-  header.app{
-    background:var(--accent); color:var(--surface);
-    padding:14px 20px; display:flex; align-items:center; gap:14px; flex:none;
-  }
-  header.app .badge-home{
-    width:var(--cible-tactile);height:var(--cible-tactile);border-radius:8px;background:rgba(255,255,255,.15);
-    display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex:none;
-    border:1px solid rgba(255,255,255,.25); cursor:pointer;
-  }
-  header.app .badge-home:hover{background:rgba(255,255,255,.25)}
-  header.app h1{color:var(--surface); font-size:1.05rem; font-weight:600; letter-spacing:.01em; cursor:pointer}
-  header.app h1:hover{text-decoration:underline}
-  header.app .ver{margin-left:auto; font-family:var(--police); font-variant-numeric:tabular-nums; font-size:.72rem; color:rgba(255,255,255,.7); border:1px solid rgba(255,255,255,.3); padding:2px 8px; border-radius:20px}
-  header.app .ver-btn{cursor:pointer; background:none; min-height:var(--cible-tactile); display:inline-flex; align-items:center}
-  header.app .ver-btn:hover{color:var(--surface); border-color:rgba(255,255,255,.6)}
+  /* ---- en-tête et navigation (quatre volets, puis les vues du volet ouvert ; consigne de navigation, PR B, 27 décembre 2026) ---- */
+  .topnav,.entete,.volets,.vues{box-sizing:border-box; width:100%; max-width:1336px; margin:0 auto; padding:0 28px; flex:none}
+  .topnav{padding-top:8px; font-size:.88rem; color:var(--muted)}
+  .entete{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 24px; padding-top:var(--esp-1); padding-bottom:var(--esp-1)}
+  .entete h1{font-size:clamp(1.7rem,3.6vw,2.4rem); line-height:1.2; font-weight:700}
+  .entete a,.outils-lies a{display:inline-flex; align-items:center; min-height:var(--cible-tactile); color:var(--accent)}
+  .entete a[aria-current]{font-weight:700}
+  .volets ul,.vues ul,.outils-lies ul{display:flex; flex-wrap:wrap; margin:0; padding:0; list-style:none}
+  .volets ul{border-bottom:1px solid var(--line2)}
+  .volets li{flex:1 1 220px; min-width:0; display:flex}
+  .volets a{flex:1; min-height:72px; padding:12px 16px; border-bottom:4px solid transparent; color:var(--ink); text-decoration:none}
+  .volets b,.volets span{display:block}
+  .volets b{font-size:18px; line-height:1.3}
+  .volets span{font-size:14px; line-height:1.4; color:var(--muted)}
+  .volets a:hover b{text-decoration:underline}
+  .volets a[aria-current]{background:var(--surface); border-bottom-color:var(--accent)}
+  .volets a[aria-current] b{color:var(--accent)}
+  .vues{padding-top:var(--esp-2)}
+  .vues[hidden],.outils-lies[hidden],.outils-lies li[hidden]{display:none}
+  .vues ul{gap:var(--esp-1)}
+  .vues a{display:inline-flex; align-items:center; min-height:var(--cible-tactile); padding:0 16px; border:1px solid var(--muted); border-radius:var(--radius-md);
+    background:var(--surface); color:var(--ink); font-size:15px; font-weight:700; text-decoration:none}
+  .vues a:hover{border-color:var(--accent); text-decoration:underline}
+  .vues a[aria-current]{background:var(--accent); border-color:var(--accent); color:var(--surface)}
+  .outils-lies{display:flex; flex-wrap:wrap; align-items:center; gap:0 24px; margin-top:var(--esp-3); padding-top:var(--esp-1); border-top:1px solid var(--line2)}
+  .outils-lies h2{font-size:16px; font-weight:700}
+  .outils-lies ul{gap:0 24px}
 
-  /* ---- tab bar ---- */
-  nav.tabs{
-    display:flex; flex-wrap:wrap; align-items:stretch; flex:none;
-    border-bottom:1px solid var(--line2);
-    background:var(--surface);
-  }
-  .tab-group{
-    display:flex; flex-wrap:wrap; align-items:center;
-    padding:6px 10px;
-  }
-  .tab-group-sources{ background:var(--surface); }
-  .tab-group-referentiels{ background:var(--paper); border-left:1px solid var(--line2); }
+  /* libellé du filtre « État » de Démarche Numérique */
   .tab-group-label{
     flex-basis:100%; font-size:.65rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em;
     color:var(--muted); padding:0 4px 5px;
   }
-  nav.tabs button{
-    font-family:var(--police); font-size:.86rem; font-weight:600;
-    padding:10px 18px; border:none; cursor:pointer; color:var(--surface); min-height:var(--cible-tactile);
-    border-radius:5px; margin:2px;
-    transition:filter .12s;
-  }
-  nav.tabs button:hover{filter:brightness(1.08)}
-  #btn-simulateur-externe{background:var(--tab-simulateur);color:var(--surface)}
-  #btn-cadrage-externe{background:var(--tab-simulateur);color:var(--surface)}
-  #btn-comparer-externe{background:var(--tab-simulateur);color:var(--surface)}
-  #btn-compteur-externe{background:var(--tab-simulateur);color:var(--surface)}
-  nav.tabs button[data-tab="overview"]{background:var(--tab-overview)}
-  nav.tabs button[data-tab="demarches"]{background:var(--tab-demarches)}
-  nav.tabs button[data-tab="donnees"]{background:var(--tab-donnees)}
-  nav.tabs button[data-tab="pj"]{background:var(--tab-pj)}
-  nav.tabs button[data-tab="evenement"]{background:var(--tab-evenement)}
-  nav.tabs button[data-tab="dila"]{background:var(--tab-dila)}
-  nav.tabs button[data-tab="essentielles"]{background:var(--tab-essentielles)}
-  nav.tabs button[data-tab="toutes"]{background:var(--tab-toutes)}
-  nav.tabs button[data-tab="cerfa"]{background:var(--tab-cerfa)}
-  nav.tabs button[data-tab="registre"]{background:var(--tab-registre)}
-  nav.tabs button[data-tab="rida"]{background:var(--tab-rida)}
-  nav.tabs button[data-tab="stats"]{background:var(--tab-stats)}
-  nav.tabs button.inactive{background:var(--surface); color:var(--muted)}
-  nav.tabs button.inactive:hover{background:var(--doux); color:var(--ink)}
-
-  main{flex:1; overflow-y:auto; padding:26px 28px 60px}
+  main{flex:1 0 auto; overflow-x:auto; padding:26px 28px 60px}
   .wrap{max-width:1280px; margin:0 auto}
 
   .panel-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px}
@@ -240,6 +212,7 @@
 
   @media (max-width:640px){
     main{padding:18px 14px 50px}
+    .topnav,.entete,.volets,.vues{padding-left:14px; padding-right:14px}
     .kv{grid-template-columns:120px 1fr}
     .hbar-row{grid-template-columns:100px 1fr 36px}
   }
@@ -313,41 +286,75 @@
 </style>
 
 <p class="topnav" data-rubrique="donnees"><!-- nav:début --><a href="index.html">FORM 2026</a> · <a href="index.html#mesurer">Mesurer</a> · <a href="index.html#concevoir">Concevoir</a> · <a href="index.html#situer">Situer</a> · <a href="index.html#donnees" aria-current="page">Données</a><!-- nav:fin --></p>
-<header class="app">
-  <div class="badge-home" id="btn-home" title="Retour à la page de garde" role="button" tabindex="0">🗄️</div>
-  <h1 id="title-home" title="Retour à la page de garde">FORM 2026 — Tout ce que l'on sait déjà des démarches administratives</h1>
-  <button class="ver ver-btn" id="btn-methodo">Méthodologie</button>
+<header class="entete">
+  <h1>Explorer les démarches</h1>
+  <a href="#accueil" data-vue="accueil">Méthodologie et sources</a>
 </header>
 
-<nav class="tabs" id="tabbar">
-  <div class="tab-group tab-group-sources">
-    <span class="tab-group-label">Sources de démarches</span>
-    <button id="btn-simulateur-externe" type="button">Simulateur de gains ↗</button>
-    <button id="btn-cadrage-externe" type="button">Cadrer une démarche ↗</button>
-    <button id="btn-comparer-externe" type="button">Comparer un outil ↗</button>
-    <button id="btn-compteur-externe" type="button">Compteur ↗</button>
-    <button data-tab="stats" class="inactive">Statistiques</button>
-    <button data-tab="overview">Vue générale</button>
-    <button data-tab="demarches" class="inactive">Démarche numérique</button>
-    <button data-tab="dila" class="inactive">Démarches DILA</button>
-    <button data-tab="essentielles" class="inactive">Démarches essentielles</button>
-    <button data-tab="toutes" class="inactive">Toutes les démarches</button>
-    <button data-tab="cerfa" class="inactive">CERFA papier</button>
-  </div>
-  <div class="tab-group tab-group-referentiels">
-    <span class="tab-group-label">Référentiels transverses</span>
-    <button data-tab="donnees" class="inactive">Donnée/API</button>
-    <button data-tab="pj" class="inactive">Pièces jointes</button>
-    <button data-tab="evenement" class="inactive">Événement de vie</button>
-  </div>
-  <div class="tab-group tab-group-conformite">
-    <span class="tab-group-label">Conformité</span>
-    <button data-tab="registre" class="inactive">Registre RGPD</button>
-    <button data-tab="rida" class="inactive">Couverture RIDA</button>
-  </div>
+<nav class="volets" aria-label="Volets de l'explorateur"><ul>
+  <li><a href="#stats" data-vue="stats" data-volet="ensemble"><b>Vue d'ensemble</b><span>Combien, et quelle évolution ?</span></a></li>
+  <li><a href="#demarches" data-vue="demarches" data-volet="demarches"><b>Démarches et formulaires</b><span>Que demande chaque démarche ?</span></a></li>
+  <li><a href="#donnees" data-vue="donnees" data-volet="pieces"><b>Données et pièces</b><span>Que sait déjà l'État ?</span></a></li>
+  <li><a href="#registre" data-vue="registre" data-volet="conformite"><b>Conformité</b><span>Quelles règles, bien suivies ?</span></a></li>
+</ul></nav>
+<nav class="vues" data-volet="ensemble" aria-label="Vues du volet Vue d'ensemble" hidden>
+  <ul>
+    <li><a href="#stats" data-vue="stats">Statistiques</a></li>
+    <li><a href="#overview" data-vue="overview">Répartition</a></li>
+  </ul>
 </nav>
+<nav class="vues" data-volet="demarches" aria-label="Vues du volet Démarches et formulaires" hidden>
+  <!-- Place réservée à l'entrée « Où en est une démarche ? » (plan de décembre 2026) : vide et masquée tant que la page n'existe pas. -->
+  <div id="place-etat-demarche" hidden></div>
+  <ul>
+    <li><a href="#demarches" data-vue="demarches">Démarche Numérique</a></li>
+    <li><a href="#dila" data-vue="dila">Service-public (DILA)</a></li>
+    <li><a href="#essentielles" data-vue="essentielles">Démarches essentielles</a></li>
+    <li><a href="#cerfa" data-vue="cerfa">CERFA papier</a></li>
+    <li><a href="#evenement" data-vue="evenement">Par événement de vie</a></li>
+    <li><a href="#toutes" data-vue="toutes">Recoupement des sources</a></li>
+  </ul>
+</nav>
+<nav class="vues" data-volet="pieces" aria-label="Vues du volet Données et pièces" hidden>
+  <ul>
+    <li><a href="#donnees" data-vue="donnees">Données et API</a></li>
+    <li><a href="#pj" data-vue="pj">Pièces justificatives</a></li>
+  </ul>
+</nav>
+<nav class="vues" data-volet="conformite" aria-label="Vues du volet Conformité" hidden>
+  <ul>
+    <li><a href="#registre" data-vue="registre">Registre RGPD</a></li>
+    <li><a href="#rida" data-vue="rida">Couverture RIDA</a></li>
+  </ul>
+</nav>
+<script>
+// Marque le volet et la vue ouverts, et montre les outils liés à la vue. Appelée dès la lecture de l'en-tête, avant les données,
+// puis à chaque changement de vue. Le classement des vues par volet n'est écrit qu'une fois : dans les <nav> ci-dessus.
+function marquerNavigation(vue, outils){
+  const lien = [...document.querySelectorAll('.vues a')].find(a => a.dataset.vue === vue);
+  const volet = lien ? lien.closest('.vues').dataset.volet : null;
+  const marquer = (a, ouvert, valeur) => { if(ouvert) a.setAttribute('aria-current', valeur); else a.removeAttribute('aria-current'); };
+  document.querySelectorAll('.volets a').forEach(a => marquer(a, a.dataset.volet === volet, 'true'));
+  document.querySelectorAll('.vues').forEach(n => { n.hidden = n.dataset.volet !== volet; });
+  document.querySelectorAll('.vues a, .entete a').forEach(a => marquer(a, a.dataset.vue === vue, 'page'));
+  const section = document.getElementById('outils-lies');
+  if(!section) return;
+  let n = 0;
+  section.querySelectorAll('li').forEach(li => { li.hidden = !outils || !li.dataset.vues.split(' ').includes(vue); if(!li.hidden) n++; });
+  section.hidden = !n;
+}
+(function(){ const h = location.hash.slice(1); marquerNavigation(document.querySelector('.vues a[data-vue="' + CSS.escape(h) + '"]') || h === 'accueil' ? h : 'stats', false); })();
+</script>
 
-<main><div class="wrap" id="content"><p style="padding:60px 0;text-align:center;color:var(--muted)">⏳ Chargement des démarches (~24 Mo, 4 fichiers)…</p></div></main>
+<main><div class="wrap" id="content"><p style="padding:60px 0;text-align:center;color:var(--muted)">⏳ Chargement des démarches (~24 Mo, 4 fichiers)…</p></div>
+<section class="wrap outils-lies" id="outils-lies" aria-labelledby="titre-outils" hidden>
+  <h2 id="titre-outils">Outils liés</h2>
+  <ul>
+    <li data-vues="demarches dila essentielles cerfa donnees pj"><a href="cadrage-dematerialisation.html" target="_blank" rel="noopener">Cadrer une démarche</a></li>
+    <li data-vues="demarches dila essentielles cerfa"><a href="comparer-cadre-fonctionnel.html" target="_blank" rel="noopener">Comparer un outil</a></li>
+  </ul>
+</section>
+</main>
 
 <footer class="app">
   <span>Adaptation 2026 de <span class="mono">FORM</span> (FileMaker, 2015, programme Dites-le-nous une fois) — même logique : démarches, données, pièces justificatives, potentiel API.</span>
@@ -822,10 +829,11 @@
   /* ================= STATE ================= */
   const VALID_TABS = ['accueil','overview','demarches','donnees','pj','evenement','dila','essentielles','toutes','cerfa','stats','registre','rida'];
   // « Gains par organisme » est une page à part (rubrique Mesurer, 25 décembre 2026) : l'ancienne adresse y renvoie.
-  if((location.hash||'') === '#organismes') location.replace('gains-par-organisme.html');
-  const hashTab = (location.hash||'').slice(1);
+  if(location.hash === '#organismes'){ location.replace('gains-par-organisme.html'); return; }
+  const vueDeLAdresse = () => { const h = location.hash.slice(1); return VALID_TABS.includes(h) ? h : 'stats'; };
   const state = {
-    tab: VALID_TABS.includes(hashTab) ? hashTab : 'overview',
+    tab: vueDeLAdresse(),
+    origine: null,   // vue de liste d'où l'on a ouvert une vue de détail : elle reste marquée, et son adresse affichée
     ovCategorie: null,
     ovOrganisme: null,
     ovPj: null,
@@ -892,45 +900,71 @@
   };
 
   const content = document.getElementById('content');
-  const tabbar = document.getElementById('tabbar');
-  const mainEl = document.querySelector('main');
+  // La page défile en entier (l'en-tête aussi) : « remonter en haut » ramène au début du contenu, sans jamais descendre.
+  const mainEl = {
+    get scrollTop(){ return window.scrollY; },
+    set scrollTop(y){ window.scrollTo(0, y===0 ? Math.min(window.scrollY, document.querySelector('main').offsetTop) : y); }
+  };
 
-  tabbar.addEventListener('click', e=>{
-    const btn = e.target.closest('button[data-tab]');
-    if(!btn) return;
-    state.tab = btn.dataset.tab;
-    if(VALID_TABS.includes(state.tab)) history.replaceState(null, '', '#'+state.tab);
+  // Un lien de vue garde son adresse (nouvel onglet, copie du lien) ; un clic simple change de vue sans recharger la page.
+  document.querySelectorAll('a[data-vue]').forEach(a=>a.addEventListener('click', e=>{
+    if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    state.tab = a.dataset.vue;
     render();
-  });
+  }));
 
-  function goHome(){ window.location.href = 'index.html'; }
-  function goMethodo(){ state.tab = 'accueil'; render(); }
-  document.getElementById('btn-home').addEventListener('click', goHome);
-  document.getElementById('btn-home').addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' ') goHome(); });
-  document.getElementById('title-home').addEventListener('click', goHome);
-  document.getElementById('btn-methodo').addEventListener('click', goMethodo);
-  document.getElementById('btn-simulateur-externe').addEventListener('click', ()=>{
-    window.open('simulateur-gains-dematerialisation.html', '_blank', 'noopener');
-  });
-  document.getElementById('btn-cadrage-externe').addEventListener('click', ()=>{
-    window.open('cadrage-dematerialisation.html', '_blank', 'noopener');
-  });
-  document.getElementById('btn-comparer-externe').addEventListener('click', ()=>{
-    window.open('comparer-cadre-fonctionnel.html', '_blank', 'noopener');
-  });
-  document.getElementById('btn-compteur-externe').addEventListener('click', ()=>{
-    window.open('compteur-roi.html', '_blank', 'noopener');
-  });
+  /* ================= HISTORIQUE ================= */
+  // Une entrée d'historique par vue ouverte, vues de détail comprises : « Précédent » revient à la vue d'avant, là où on l'avait
+  // laissée. Une vue de détail n'a pas d'adresse propre : elle garde celle de sa vue d'origine, et son contenu est retenu ici.
+  // Après un rechargement, cette mémoire est vide : l'adresse seule fait foi.
+  const SESSION = Date.now().toString(36);
+  const ENTREES = new Map();
+  let entree = null, cle = null;
+  const nouvelleEntree = () => SESSION + '-' + ENTREES.size;
+  const cleDeVue = () => state.tab + (state.tab==='cerfa-detail' ? ':'+state.cerfaDetailId : state.tab==='registre-detail' ? ':'+state.registreDetailId : '');
+  const retenir = y => { const {tab, origine, cerfaDetailId, cerfaBackTab, registreDetailId, ficheList, ficheIndex, ficheTab} = state;
+    ENTREES.set(entree, {y, vue:{tab, origine, cerfaDetailId, cerfaBackTab, registreDetailId, ficheList, ficheIndex, ficheTab}}); };
+  history.scrollRestoration = 'manual';
 
-  function setActiveTabButton(){
-    tabbar.querySelectorAll('button').forEach(b=>{
-      b.classList.toggle('inactive', b.dataset.tab !== state.tab);
-    });
+  function render(){
+    const change = cleDeVue() !== cle;
+    if(change){
+      if(VALID_TABS.includes(state.tab)) state.origine = state.tab;
+      const premiere = entree===null;
+      if(!premiere) ENTREES.get(entree).y = window.scrollY;
+      entree = nouvelleEntree(); cle = cleDeVue();
+      history[premiere ? 'replaceState' : 'pushState']({vue: entree}, '', '#'+state.origine);
+    }
+    retenir(change ? 0 : window.scrollY);
+    afficherVue();
+    if(change) window.scrollTo(0, 0);
   }
 
+  // « Précédent », « Suivant », ou adresse changée à la main.
+  function suivreAdresse(){
+    const n = history.state && history.state.vue;
+    if(n && n===entree) return;   // popstate et hashchange arrivent tous deux : le second n'a rien à faire
+    if(location.hash === '#organismes'){ location.replace('gains-par-organisme.html'); return; }
+    ENTREES.get(entree).y = window.scrollY;
+    const connue = ENTREES.get(n);
+    if(connue){ Object.assign(state, connue.vue); entree = n; }
+    else {
+      state.tab = state.origine = vueDeLAdresse(); entree = nouvelleEntree();
+      history.replaceState({vue: entree}, '', '#'+state.tab);
+    }
+    cle = cleDeVue();
+    const y = connue ? connue.y : 0;
+    retenir(y);
+    afficherVue();
+    window.scrollTo(0, y);
+  }
+  window.addEventListener('popstate', suivreAdresse);
+  window.addEventListener('hashchange', suivreAdresse);
+
   /* ================= RENDER ROUTER ================= */
-  function render(){
-    setActiveTabButton();
+  function afficherVue(){
+    marquerNavigation(state.origine, state.tab===state.origine);
     if(state.tab==='accueil') renderAccueil();
     else if(state.tab==='overview') renderOverview();
     else if(state.tab==='demarches') renderDemarches();
@@ -1002,7 +1036,7 @@
         <div class="cover-section">
           <h3><span class="dot" style="background:var(--tab-toutes)"></span>Trois référentiels, une vue unifiée</h3>
           <p>Démarches numérique, DILA et Observatoire des démarches essentielles se recoupent partiellement mais ne se recouvrent pas : chacun a son propre périmètre de collecte — le nôtre se limite à demarche.numerique.gouv.fr, la DILA couvre 8 509 fiches, l'Observatoire suit 243 démarches prioritaires hébergées sur des portails très divers (Ameli, CAF, INPI, France Travail…), rarement demarche.numerique.gouv.fr lui-même.</p>
-          <p>L'onglet <b>Toutes les démarches</b> empile les trois référentiels (${fmtInt(TOUTES.length)} lignes, données du 18 septembre 2026) <b>sans les fusionner</b> : chaque ligne garde sa source d'origine, et une colonne « Référentiels » indique, quand le rapprochement est fiable (identifiant officiel ou URL exacte partagés), dans quel(s) autre(s) référentiel(s) la même démarche est aussi connue. ${fmtInt(TOUTES.filter(r=>r.referentiels.length>1).length)} lignes sont ainsi identifiées comme multi-référencées — un filtre dédié permet de les isoler. L'absence de doublon détecté pour une ligne ne signifie pas que la démarche n'existe pas ailleurs : le plus souvent, c'est le rapprochement automatique qui n'y parvient pas (intitulé reformulé, portail différent).</p>
+          <p>La vue <b>Recoupement des sources</b> empile les trois référentiels (${fmtInt(TOUTES.length)} lignes, données du 18 septembre 2026) <b>sans les fusionner</b> : chaque ligne garde sa source d'origine, et une colonne « Référentiels » indique, quand le rapprochement est fiable (identifiant officiel ou URL exacte partagés), dans quel(s) autre(s) référentiel(s) la même démarche est aussi connue. ${fmtInt(TOUTES.filter(r=>r.referentiels.length>1).length)} lignes sont ainsi identifiées comme multi-référencées — un filtre dédié permet de les isoler. L'absence de doublon détecté pour une ligne ne signifie pas que la démarche n'existe pas ailleurs : le plus souvent, c'est le rapprochement automatique qui n'y parvient pas (intitulé reformulé, portail différent).</p>
         </div>
 
         <div class="cover-section">
@@ -1065,7 +1099,7 @@
 
         <div class="cover-cta">
           <button class="bouton" id="btn-go-dashboard">Entrer dans le tableau de bord →</button>
-          <span style="font-size:.82rem;color:var(--muted)">Vous pourrez revenir ici à tout moment via le logo ou « Méthodologie » en haut de la page.</span>
+          <span style="font-size:.82rem;color:var(--muted)">Vous pourrez revenir ici à tout moment via « Méthodologie et sources » en haut de la page.</span>
         </div>
       </div>
     `;
@@ -3354,7 +3388,7 @@
       <div id="fiche-body"></div>
     `;
 
-    content.querySelector('#fiche-back').addEventListener('click', ()=>{ state.tab='demarches'; render(); });
+    content.querySelector('#fiche-back').addEventListener('click', ()=>{ state.tab = state.origine; render(); });
     content.querySelector('#fiche-prev').addEventListener('click', ()=>{ state.ficheIndex--; render(); });
     content.querySelector('#fiche-next').addEventListener('click', ()=>{ state.ficheIndex++; render(); });
     content.querySelectorAll('#fiche-tabs button').forEach(b=>{
