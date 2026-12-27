@@ -46,7 +46,7 @@ PAGES = {
     "gains-par-organisme.html": {   # textes validés par l'éditeur le 25 décembre 2026 ; placé sous les résultats de la recherche
         "decrit": "<b>Ce que cette page décrit.</b> Elle porte sur des démarches publiées dans le descriptif ouvert de la plateforme, et non sur toute l'activité de chaque organisme. ",
         "fin": " Les gains sont des estimations calculées à partir du nombre de dossiers, et non des économies constatées.",
-        "rattachement": "<b>Comment les démarches sont rattachées aux organismes.</b> Par le SIRET du service qui publie la démarche. Chaque SIRET reçoit un seul nom : celui qu'a déclaré l'un de ses services, ou celui de l'annuaire des entreprises. Le nom affiché peut donc différer de celui de la démarche. Un organisme qui a plusieurs SIRET peut figurer sous plusieurs noms, et ses gains être répartis entre plusieurs lignes. À l'inverse, des organismes différents qui portent le même nom, comme « CPAM », sont réunis sur une seule ligne.",
+        "rattachement": "<b>Comment les démarches sont rattachées aux organismes.</b> Par le SIRET du service qui publie la démarche. Le nom est celui qu'a déclaré l'un des services, ou celui du répertoire Sirene quand le même nom servait à des organismes différents. Il peut donc différer de celui de la démarche. Un organisme qui a plusieurs SIRET peut figurer sous plusieurs noms, et ses gains être répartis entre plusieurs lignes. « Organisme déclaré » : le SIRET n'est pas renseigné, le nom est celui que le service a déclaré. « Organisme non précisé » : ni le SIRET ni le nom ne permettent de désigner l'organisme.",
     },
 }
 

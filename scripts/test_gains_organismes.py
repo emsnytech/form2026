@@ -5,7 +5,8 @@
 
 - GO1 la page ne charge que app_organismes_gains.json (aucune autre donnée, aucune erreur JavaScript) ;
 - GO2 le nombre d'organismes affiché est celui du fichier ;
-- GO3 noms échappés : le nom qui porte du code (« <img src=x onerror=…> ») est recherché, ouvert, et rien ne s'exécute ni
+- GO3 noms échappés : un nom qui porte du code (« <img src=x onerror=…> » ; relevé dans l'export, remplacé dans le fichier publié depuis
+  le 27 décembre 2026, donc ajouté ici aux données servies au navigateur) est recherché, ouvert, et rien ne s'exécute ni
   ne s'insère (pas d'alerte, pas d'élément <img>, nom affiché tel quel dans le bouton, le titre et le lien « Cadrer ») ;
   cas faux : le même nom inséré par innerHTML déclenche l'alerte, et le test la voit ;
 - GO4 totaux de cinq organismes de tailles différentes : ligne « Total » de la page = somme recalculée ici depuis le fichier ;
@@ -31,7 +32,7 @@ def fr(n): return f"{round(n):,}".replace(",", " ")
 def main():
     from playwright.sync_api import sync_playwright
     D = json.loads((RACINE / "app_organismes_gains.json").read_text(encoding="utf-8"))
-    code = next(k for k in D if "onerror" in k.lower())
+    code = "<u>service</u><img src=x onerror=alert('xss')><%= 8*7 %>{{5*3}}${6*3}"   # nom relevé dans l'export (démarche 96955)
     liz = (RACINE / "donnees/gains/LISEZMOI_gains.md").read_text(encoding="utf-8")
     j, m, a = re.search(r"données d'activité au (\d\d)/(\d\d)/(\d{4})", liz).groups()
     date = f"{'1er' if j == '01' else int(j)} {MOIS[int(m) - 1]} {a}"
@@ -61,6 +62,11 @@ def main():
             ok = pg.evaluate("(nom) => { const b = [...document.querySelectorAll('#organismes-list button')].find((x) => x.textContent === nom); if (b) b.click(); return !!b; }", nom)
             pg.wait_for_timeout(150)
             if not ok: raise SystemExit(f"bouton introuvable pour {nom!r} (recherche {recherche!r})")
+        def charger():
+            pg.goto(base + "gains-par-organisme.html", wait_until="load")
+            pg.wait_for_function("() => /organismes — tapez/.test(document.getElementById('organismes-list').textContent)", timeout=60000)
+        avec = json.dumps({**D, code: next(iter(D.values()))[:1]}, ensure_ascii=False)
+        pg.route("**/app_organismes_gains.json", lambda r: r.fulfill(body=avec, content_type="application/json")); charger()
         ouvrir(code, "onerror")
         etat = pg.evaluate("""(nom) => ({img: document.querySelectorAll('#organismes-list img, #organismes-detail img').length,
           titre: document.querySelector('#organismes-detail h2').textContent === nom,
@@ -71,6 +77,7 @@ def main():
                 not dialogues and etat["img"] == 0 and etat["u"] == 0 and etat["titre"] and etat["bouton"] and etat["cadrer"], f"{dialogues} {etat}")
         pg.evaluate("(nom) => { document.getElementById('organismes-detail').innerHTML = '<h2>' + nom + '</h2>'; }", code); pg.wait_for_timeout(600)
         verifie("GO3 cas faux : le même nom inséré par innerHTML déclenche l'alerte, et elle est vue", len(dialogues) >= 1, str(dialogues))
+        pg.unroute("**/app_organismes_gains.json"); charger()
 
         tailles = sorted(D, key=lambda k: len(D[k]))
         cinq = [n for n in (tailles[-1], tailles[len(tailles) * 3 // 4], tailles[len(tailles) // 2], tailles[len(tailles) // 4], tailles[0]) if re.search(r"[a-zA-Z]{3}", n)]

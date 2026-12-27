@@ -5,12 +5,12 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FORM 2026 — Gains par organisme</title>
-<meta name="description" content="Les gains estimés, démarche par démarche, pour 1 822 organismes.">
+<meta name="description" content="Les gains estimés, démarche par démarche, pour 1 879 organismes.">
 <link rel="stylesheet" href="commun.css">
 <style>
 /* Charte FORM 2026 : commun.css. Page sortie de l'explorateur (consigne de navigation, PR A, 25 décembre 2026) : même contenu,
    mêmes chiffres, même recherche ; ne charge que app_organismes_gains.json. Tout nom d'organisme ou de démarche est inséré par
-   textContent ou échappé (attributs et liens compris) : le fichier contient un nom qui porte du code. */
+   textContent ou échappé (attributs et liens compris) : l'export contient un nom qui porte du code. */
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--police)}
 .wrap{max-width:1120px;margin:0 auto;padding:2.4rem 1.25rem 3rem}
@@ -42,7 +42,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
   <p class="topnav" data-rubrique="mesurer"><!-- nav:début --><a href="index.html">FORM 2026</a> · <a href="index.html#mesurer" aria-current="page">Mesurer</a> · <a href="index.html#concevoir">Concevoir</a> · <a href="index.html#situer">Situer</a> · <a href="index.html#donnees">Données</a><!-- nav:fin --></p>
   <p class="eyebrow">Gains par organisme — paramètres v10 · activité au 28 septembre 2026</p>
   <h1>Gains estimés, démarche par démarche, pour votre organisme</h1>
-  <p class="lede">Organismes identifiés par SIRET (1 735 via le référentiel interne démarches-simplifiées, 87 de plus via une recherche par nom validée sur l'annuaire des entreprises) : 1 822 organismes couvrant 29 447 démarches sur 34 185 (86,1 % — le reste n'a pas de correspondance fiable et n'apparaît pas ici). Gain admin (valeur centrale) et gain usagers réalisé (préremplissage, 30 % / 60 % FranceConnect) — même méthode que le <a href="simulateur-gains-dematerialisation.html" target="_blank" rel="noopener">simulateur de gains</a>.</p>
+  <p class="lede">Organismes identifiés par SIRET (référentiel interne démarches-simplifiées, puis recherche par nom validée sur l'annuaire des entreprises) : 1 879 noms d'organismes couvrant 29 447 démarches sur 34 185 (86,1 % — le reste n'a pas de correspondance fiable et n'apparaît pas ici). Gain admin (valeur centrale) et gain usagers réalisé (préremplissage, 30 % / 60 % FranceConnect) — même méthode que le <a href="simulateur-gains-dematerialisation.html" target="_blank" rel="noopener">simulateur de gains</a>.</p>
   <label for="organismes-search">Rechercher un organisme</label>
   <input id="organismes-search" type="text" placeholder="Ex. DDT, mairie, académie…" autocomplete="off">
   <div id="organismes-list"></div>
@@ -51,7 +51,7 @@ footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-
   <style>.cadre{margin:22px 0 0;padding:14px 18px;border-left:4px solid var(--warn,#b45309);background:var(--surface,transparent);border-radius:0 8px 8px 0;max-width:78ch}.cadre p{margin:0 0 10px;font-size:.98rem;line-height:1.55}.cadre p:last-child{margin:0}</style>
   <div class="cadre">
     <p><b>Ce que cette page décrit.</b> Elle porte sur des démarches publiées dans le descriptif ouvert de la plateforme, et non sur toute l'activité de chaque organisme. À l'échelle de la plateforme, environ un dossier sur huit ne figure pas dans ce descriptif, en moyenne sur l'ensemble de l'historique de la plateforme, et environ un quart des démarches, cette seconde part comprenant une forte proportion de démarches n'ayant jamais reçu de dossier. Ces ordres de grandeur s'obtiennent en retranchant le fichier ouvert du <a href="https://demarche.numerique.gouv.fr/stats" target="_blank" rel="noopener">compteur public de la plateforme</a>, relevé le 24 octobre 2026. Les absences s'expliquent par les règles de publication inscrites dans le code de la plateforme (paramètre de publication désactivé par le service, absence de dossier, adresse de site web contenant « mail » ou « intra »), et par la suppression de démarches. Les gains sont des estimations calculées à partir du nombre de dossiers, et non des économies constatées.</p>
-    <p><b>Comment les démarches sont rattachées aux organismes.</b> Par le SIRET du service qui publie la démarche. Chaque SIRET reçoit un seul nom : celui qu'a déclaré l'un de ses services, ou celui de l'annuaire des entreprises. Le nom affiché peut donc différer de celui de la démarche. Un organisme qui a plusieurs SIRET peut figurer sous plusieurs noms, et ses gains être répartis entre plusieurs lignes. À l'inverse, des organismes différents qui portent le même nom, comme « CPAM », sont réunis sur une seule ligne.</p>
+    <p><b>Comment les démarches sont rattachées aux organismes.</b> Par le SIRET du service qui publie la démarche. Le nom est celui qu'a déclaré l'un des services, ou celui du répertoire Sirene quand le même nom servait à des organismes différents. Il peut donc différer de celui de la démarche. Un organisme qui a plusieurs SIRET peut figurer sous plusieurs noms, et ses gains être répartis entre plusieurs lignes. « Organisme déclaré » : le SIRET n'est pas renseigné, le nom est celui que le service a déclaré. « Organisme non précisé » : ni le SIRET ni le nom ne permettent de désigner l'organisme.</p>
   </div>
   <!-- cadre:fin -->
   <footer>FORM 2026 · Philippe Vrignaud · Données ouvertes et code source publics</footer>
