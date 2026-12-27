@@ -10,10 +10,11 @@ donnees/organismes/noms_organismes.json (table éditoriale). Dans l'ordre, pour 
 1. la ligne « demarches » de la table (cas tranchés un par un, SIRET fait de zéros : « … (organisme déclaré) ») ;
 2. la ligne « noms » du couple (nom d'origine, SIREN) : le SIREN qui porte le nom à juste titre le garde, les autres prennent le nom déjà
    affiché pour leur SIREN s'il désigne bien l'organisme, sinon le nom officiel (Sirene) ; les variantes d'un même SIREN sont réunies ;
-3. SIREN fait de zéros, ou nom sans valeur (aucun mot, code, nom de test) : « Organisme non précisé » ;
+3. SIREN fait de zéros, ou nom sans valeur (aucun mot, code, nom de test) : « Organisme non précisé » ; SIREN absent de Sirene (liste
+   « siren_absents » de la table, relevée dans l'API Recherche d'entreprises) : le nom d'origine, suivi de « (organisme déclaré) » ;
 4. sinon le nom d'origine, inchangé.
 Un nom douteux absent de la table n'est jamais corrigé ni inventé : ligne « ALERTE », reprise dans le rapport de maj.py. Douteux : nom
-sans valeur, nom porté par plusieurs SIREN, nom qui ne diffère d'un autre que par un espace, une casse ou une apostrophe.
+sans valeur, nom porté par plusieurs SIREN, nom qui ne diffère d'un autre que par un espace, une casse, une apostrophe ou un accent.
 Les montants et les démarches ne changent jamais. Le nombre de noms est reporté dans gains-par-organisme.html et ressources.json
 (puis scripts/sync_accueil.py). Contrôles : scripts/test_noms_organismes.py.
 """
@@ -29,7 +30,9 @@ PUBLIES = {"gains-par-organisme.html": [r"(?<=démarche par démarche, pour )[\d
 
 
 def dump(x): return json.dumps(x, ensure_ascii=False)
-def cle(nom): return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", nom).replace("’", "'").replace("\ufeff", "").casefold()).strip()
+def cle(nom):
+    nom = "".join(c for c in unicodedata.normalize("NFKD", nom) if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", nom.replace("’", "'").replace("\ufeff", "").casefold()).strip()
 def sans_valeur(nom): return not re.search(r"[^\W\d_]{2}", nom) or bool(re.search(r"[<>{}]", nom)) or cle(nom) == "d'un excellent organisme"
 
 
@@ -55,6 +58,7 @@ def nommer(origine, table):
     """{démarche: nom affiché}, et les alertes : [(motif, nom, SIREN, démarches)]."""
     couples = {(l["nom"], l["siren"]): l["vers"] for l in table["noms"]}
     une = {l["demarche"]: l["vers"] for l in table["demarches"]}
+    absents = set(table["siren_absents"])
     noms, reste = {}, collections.defaultdict(list)
     sirens, variantes = collections.defaultdict(set), collections.defaultdict(set)
     for i, (nom, s) in origine.items():
@@ -64,7 +68,7 @@ def nommer(origine, table):
         if i in une: noms[i] = une[i]
         elif (nom, s) in couples: noms[i] = couples[nom, s]
         else:
-            noms[i] = NON_PRECISE if s == ZEROS or sans_valeur(nom) else nom
+            noms[i] = NON_PRECISE if s == ZEROS or sans_valeur(nom) else nom.strip() + MENTION if s in absents else nom
             reste[nom, s].append(i)
     alertes = []
     for (nom, s), l in sorted(reste.items()):
