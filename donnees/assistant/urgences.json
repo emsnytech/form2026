@@ -898,6 +898,14 @@
     "3114": {
       "libelle": "Prévention du suicide – 3114",
       "lien": "tel:3114"
+    },
+    "116000": {
+      "libelle": "116 000 – Enfants disparus",
+      "lien": "tel:116000"
+    },
+    "3018": {
+      "libelle": "Victimes de harcèlement – 3018",
+      "lien": "tel:3018"
     }
   },
   "encarts": {
@@ -1447,22 +1455,24 @@
     ]
   },
   "numero_seul": {
-    "lisez_moi": "Numéro d'urgence ou d'écoute saisi seul (décision de l'éditeur du 27 décembre 2026) : le service et son lien d'appel, avant toute recherche de CERFA ou de démarche. Libellés : « numeros ». « preuves » : textes portés par un lieu de la fiche (contacts_sp.json), contrôlés par test_urgence.py (U13).",
+    "lisez_moi": "Numéro d'urgence ou d'écoute saisi seul (décision de l'éditeur du 27 décembre 2026) : le service et son lien d'appel, avant toute recherche de CERFA ou de démarche. Libellés : « numeros ». « preuves » : textes portés par un lieu de la fiche (contacts_sp.json), contrôlés par test_urgence.py (U13). « preuves_resume » : textes du résumé de la fiche (index.json) ; « preuves_corps » : textes du corps de la fiche, relus dans l'export DILA quand il est là (le 15 n'a pas de lieu dans SP-F33954).",
     "fiches": {
       "SP-F33954": "Quels sont les numéros en cas d'urgence (Samu, pompiers...) et les numéros d'écoute ?",
-      "SP-F1526": "Viol commis sur une personne majeure",
       "SP-F33953": "Comment contacter la police ou la gendarmerie en cas d'urgence ?",
       "SP-F12544": "Violences conjugales"
     },
     "numeros": {
       "15": {
         "titre": "Numéro d'urgence",
-        "note": "urgences médicales, 24h/24",
-        "fiche": "SP-F1526",
-        "preuves": [
-          "Samu - 15",
-          "urgences médicales",
-          "24h/24"
+        "note": "urgence médicale, 24h/24",
+        "fiche": "SP-F33954",
+        "preuves": [],
+        "preuves_resume": [
+          "le Samu ou les pompiers par des numéros courts (15 ou 18)"
+        ],
+        "preuves_corps": [
+          "Urgence médicale : le 15 (Samu)",
+          "Les services sont joignables 24 heures sur 24 et 7 jours sur 7"
         ]
       },
       "17": {
@@ -1553,6 +1563,29 @@
         "preuves": [
           "116 006 - Numéro d'aide aux victimes",
           "de 9h à 20h"
+        ]
+      },
+      "116000": {
+        "titre": "Numéro d'urgence",
+        "note": "accueil et information des familles, gratuit, 24h/24 et 7j/7",
+        "fiche": "SP-F33954",
+        "preuves": [
+          "Enfants Disparus - 116 000",
+          "accueil et d'information à destination des familles",
+          "116 000 (gratuit)",
+          "7j/7 et 24h/24"
+        ]
+      },
+      "3018": {
+        "titre": "Numéro d'écoute",
+        "note": "harcèlement scolaire et cyberharcèlement, gratuit, 7j/7 de 9h à 23h",
+        "fiche": "SP-F33954",
+        "preuves": [
+          "victimes de harcèlement - 30 18",
+          "harcèlement scolaire",
+          "cyber-harcèlement",
+          "Ouvert 7 jours sur 7, de 9h à 23H",
+          "Appel gratuit"
         ]
       }
     }
