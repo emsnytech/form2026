@@ -4,7 +4,8 @@
     python3 scripts/test_compteur.py
 
 CM1 ancienne forme (un fichier par série) ; CM2 nouvelle forme (fichier regroupé, colonnes dans un autre ordre) ; CM3 cas faux :
-colonne absente, arrêt sans écrire, colonne nommée ; CM4 dossiers créés d'une autre définition, jamais mélangés ; CM5 valeur passée
+colonne absente, arrêt sans écrire, colonne nommée ; CM4 dossiers créés d'une autre définition, jamais mélangés ;
+CM8 seuil de 5 %, série toujours reprise en entier en dessous ; CM9 --reprendre-crees remplace tous les mois ; CM5 valeur passée
 modifiée, signalée ; CM6 séries plus courtes que le dépôt, arrêt sans écrire ; CM7 liste des ressources muette, identifiants connus.
 """
 import contextlib, io, json, sys, tempfile, urllib.error
@@ -24,7 +25,7 @@ def fichier(mois=MOIS, **colonnes):
     return "\n".join(lignes).encode()
 
 
-def essai(fichiers, liste=True):
+def essai(fichiers, liste=True, options=()):
     """Lance main() --publier sur un dépôt d'essai arrêté à novembre. fichiers : {id: (titre, contenu)}. Rend (code, journal, avant, après)."""
     def fetch(url, timeout=30):
         fin = url.rstrip("/").rsplit("/", 1)[1]
@@ -38,7 +39,7 @@ def essai(fichiers, liste=True):
     garde = U.fetch, U.PARAMS_FILE, sys.argv
     with tempfile.TemporaryDirectory() as t:
         f = Path(t) / "p.json"; f.write_text(json.dumps(avant), encoding="utf-8")
-        U.fetch, U.PARAMS_FILE, sys.argv = fetch, str(f), ["x", "--publier"]
+        U.fetch, U.PARAMS_FILE, sys.argv = fetch, str(f), ["x", "--publier", *options]
         j = io.StringIO()
         try:
             with contextlib.redirect_stdout(j):
@@ -83,4 +84,10 @@ c, j, a, b = essai({ID_G: groupe(mois=MOIS[:2]), ID_P: PROCS})
 dire("CM6", c == 1 and a == b, "séries plus courtes que le dépôt : arrêt sans écrire")
 c, j, a, b = essai({ID_G: groupe(), ID_P: PROCS}, liste=False)
 dire("CM7", c == 0 and bon(b), "liste des ressources muette : identifiants connus")
+for taux, attendu in ((1.04, [104, 208, 312, 416]), (1.06, [100, 200, 300, None])):
+    c, j, a, b = essai({ID_G: groupe([round(v * taux) for v in CREES]), ID_P: PROCS})
+    dire("CM8", c == 0 and [m["crees"] for m in b["months"].values()] == attendu and "SIGNALÉ" in j, f"révision de {round(taux * 100 - 100)} %, seuil de 5 %")
+c, j, a, b = essai({ID_G: groupe(NOUVEAUX), ID_P: PROCS}, options=["--reprendre-crees"])
+dire("CM9", c == 0 and [m["crees"] for m in b["months"].values()] == NOUVEAUX and [m["depo"] for m in b["months"].values()] == DEPO,
+     "--reprendre-crees : toute la nouvelle série, dépôts inchangés")
 sys.exit(1 if echecs else 0)
