@@ -56,6 +56,7 @@ Trois étages visés :
 | `actualite.py` | exports DILA, `echeances.json` | une fois (23 nov.) | < 1 min, estimée | `actualite_nationales.json`, `empreintes_dila.json` |
 | `page_comment.py` | fichiers ci-dessus (dates, volumes) | à chaque PR | **0,2 s, mesurée** | `trouver-sa-demarche-comment.html` |
 | `assembler_page.py` | gabarit `cartographie/assistant/page.html`, `moteur.js`, `ou_aller.js` | à chaque PR | < 1 s | `trouver-sa-demarche.html`, `artefact/` |
+| `chiffres_rida_form.py --ecrire` | index, catalogue, champs, registre CERFA, Observatoire, sources de lieux et de contacts | chaque semaine, dernière étape de la préparation de `maj.py` (30 décembre 2026) ; `--check` dans les contrôles et la CI | ~2 s | colonne FORM d'`explorer.html#rida` (chiffres et dates seulement) | local |
 | `chiffres_accueil.py --carto <carto>`, puis `sync_accueil.py` | slim le plus récent (bloc descriptif, arrêt au-delà de 14 jours), CSV v10 des gains, PDF de la note | chaque semaine, fin de la préparation de `maj.py` (décembre 2026) | < 2 s | `donnees/chiffres-accueil.json`, `index.html`, `publications.html` |
 | `sync_cadre.py`, `sync_nav.py` | ressources du site | à la demande | < 1 s | pages du site |
 | `sync_indicateurs.py` | `donnees/indicateurs/` (source unique, éditée à la main) | à chaque modification de la source | < 1 s | `indicateurs-services-en-ligne.html`, `donnees/accessibilite/accessibilite_services_form2026.csv`, description de la page dans `ressources.json`, titre et totaux de `CORRECTIONS_accessibilite.md` |

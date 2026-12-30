@@ -26,6 +26,10 @@ jobs:
 
       - name: Compteur mensuel, lecture des séries publiées (deux formes de fichier, colonne absente)
         run: python3 scripts/test_compteur.py
+      - name: "Couverture RIDA, colonne FORM : chiffres et dates égaux aux données"
+        run: python3 scripts/chiffres_rida_form.py --check
+      - name: "Couverture RIDA, colonne FORM : cas faux, et --ecrire avant les contrôles dans maj.py"
+        run: python3 scripts/test_chiffres_rida.py
       - name: "France services et lieux d'accompagnement par département : fichiers et table de voisinage tirés des fichiers complets (PR E2)"
         run: python3 scripts/assistant/lieux_departements.py --check
       - name: "Régimes d'accompagnement : champ rg de l'index égal au recalcul des règles"
