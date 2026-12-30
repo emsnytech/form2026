@@ -23,6 +23,9 @@ jobs:
           node-version: "22"
       - name: "Non-référencement : balise robots noindex dans le <head> de chaque page HTML suivie, aucun robots.txt avec Disallow"
         run: python3 scripts/test_noindex.py
+
+      - name: Compteur mensuel, lecture des séries publiées (deux formes de fichier, colonne absente)
+        run: python3 scripts/test_compteur.py
       - name: "France services et lieux d'accompagnement par département : fichiers et table de voisinage tirés des fichiers complets (PR E2)"
         run: python3 scripts/assistant/lieux_departements.py --check
       - name: "Régimes d'accompagnement : champ rg de l'index égal au recalcul des règles"

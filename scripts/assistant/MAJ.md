@@ -28,7 +28,7 @@ Trois étages visés :
 | `extraire_descriptions.py` | export ci-dessus | à chaque index | ~1 min, estimée | `cartographie/assistant/descriptions_publiees.jsonl` | local |
 | `maj_dila.py` | 3 exports « Fiches pratiques » DILA (~36 Mo) | une fois (23 nov.) ; prévue chaque semaine | ~3 min, estimée | `cartographie/dila/` (raw, jsonl), `export_dila.json` | local |
 | `update_demarches_catalog.py` | export DN | mensuelle prévue ; dernière le 6 oct. | ~5 min, estimée | `app_demarches_0..3.json`, mix de `compteur-roi.html` | local |
-| `update_compteur_parametres.py` | séries d'utilisation DN, data.gouv.fr | mensuelle (Actions, le 1er et le 2) ; dernière le 5 nov. | < 1 min | `compteur-parametres.json` | **GitHub Actions** |
+| `update_compteur_parametres.py` | séries d'utilisation DN, data.gouv.fr | mensuelle (Actions, le 1er et le 2) ; colonnes lues par leur nom, voir `test_compteur.py` | < 1 min | `compteur-parametres.json` | **GitHub Actions** |
 | `france_services.py` | France services, ANCT | une fois (20 nov.) | < 1 min, estimée | `france_services.json` | local |
 | `communes.py` | API Géo | une fois (20 nov.) | ~1 min, estimée | `communes.json` | local |
 | `prefectures.py` | API Annuaire DILA | une fois (26 nov.) | ~1 min, estimée | `prefectures.json` | local |
