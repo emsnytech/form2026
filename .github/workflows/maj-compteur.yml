@@ -28,7 +28,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 scripts/update_compteur_parametres.py --publier
+          set -o pipefail
+          python3 scripts/update_compteur_parametres.py --publier | tee /tmp/journal.txt
           # La date de relevé change à chaque exécution : seules les données comptent.
           if git show HEAD:compteur-parametres.json | python3 -c "import json,sys;a=json.load(sys.stdin);b=json.load(open('compteur-parametres.json'));[d.pop('data_updated',None) for d in (a,b)];sys.exit(0 if a==b else 1)"; then
             echo "Données inchangées, rien à proposer."
@@ -48,6 +49,8 @@ jobs:
             exit 0
           fi
           CORPS="Mise à jour automatique depuis data.gouv.fr. À relire et à fusionner à la main : rien n'atteint main sans accord."
+          SIGNALES=$(grep -o "SIGNALÉ.*" /tmp/journal.txt || true)
+          if [ -n "$SIGNALES" ]; then CORPS="$CORPS"$'\n\n'"$SIGNALES"; fi
           if ! gh pr create --base main --head "$BRANCHE" --title "Compteur : données jusqu'à $MOIS" --body "$CORPS"; then
             # Si le dépôt interdit aux workflows de créer des PR, l'issue donne le lien pour l'ouvrir en un clic.
             gh issue create --title "Compteur : données jusqu'à $MOIS, PR à ouvrir" \
