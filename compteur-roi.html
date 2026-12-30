@@ -145,7 +145,7 @@ footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font-si
 
   <details>
     <summary>Comment le compteur est calculé</summary>
-    <p><b>Activité.</b> Dossiers déposés et dossiers commencés : séries mensuelles publiées sur data.gouv.fr par la plateforme. « – » : la série des dossiers commencés n'est plus publiée avec la même définition pour au moins un mois de la période. Démarches publiées : estimées à partir des démarches créées, par le rapport observé en 2025 entre démarches publiées et créées (<span id="ratioPub">–</span>), faute de série publiée.</p>
+    <p><b>Activité.</b> Dossiers déposés et dossiers commencés : séries mensuelles publiées sur data.gouv.fr par la plateforme. « – » : la série des dossiers commencés n'est plus publiée avec la même définition pour au moins un mois de la période. Dossiers commencés : la plateforme a révisé cette série en décembre 2026 ; les valeurs affichées avant cette date n'étaient pas comparables. Démarches publiées : estimées à partir des démarches créées, par le rapport observé en 2025 entre démarches publiées et créées (<span id="ratioPub">–</span>), faute de série publiée.</p>
     <p><b>Gains</b> = dossiers déposés × gain par dossier (niveau de complexité moyen, 66 % de particuliers) : coût de traitement évité pour l'administration, temps évité pour l'usager par rapport à un PDF envoyé par courriel (de 5 à 17 minutes en moyenne selon la complexité) et préremplissage déjà réalisé.</p>
     <p><b>Coût de la plateforme</b> = budget annuel de la plateforme (référence 2025 : 1,6 M€) réparti à la minute. Le coût de création des démarches est commun à tous les supports (formulaire PDF ou plateforme) : il n'est pas compté dans la comparaison. À titre de borne, la ligne « mise en place des services » l'impute en totalité : démarches publiées × temps de travail d'un agent (niveau de complexité moyen, valorisé à 312,90 € par jour).</p>
     <p><b>Gains valorisés pour 1 € de plateforme</b> = gains ÷ coût de la plateforme, de gains bas ÷ coût à gains hauts ÷ coût : un rapport sans unité, présenté comme les euros de gains valorisés pour 1 € investi dans la plateforme : le point orange représente cet euro, les points verts les euros de gains (les points clairs, l'écart entre l'hypothèse basse et l'hypothèse haute). Il dépend de l'exercice : sur l'exercice 2026, très actif, il est plus élevé que depuis 2018 (24 à 45 fois à la référence 2025). En imputant aussi la mise en place, la fourchette va de gains bas ÷ coûts hauts à gains hauts ÷ coûts bas ; la valeur appariée associe les hypothèses basses entre elles et les hautes entre elles.</p>
@@ -166,11 +166,11 @@ footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font-si
   var P={
     base_month:"2026-09", data_updated:"2026-10-01",
     months:{ // activité publiée (data.gouv.fr) ; proc_creees : démarches créées ; proc_publiees : renseigné si une série existe
-      "2026-01":{depo:424168,crees:680503,proc_creees:1924},"2026-02":{depo:376741,crees:722826,proc_creees:2125},
-      "2026-03":{depo:451254,crees:879201,proc_creees:2246},"2026-04":{depo:460873,crees:893413,proc_creees:2016},
-      "2026-05":{depo:393654,crees:841522,proc_creees:1967},"2026-06":{depo:435093,crees:894359,proc_creees:2242},
-      "2026-07":{depo:451607,crees:952193,proc_creees:1817},"2026-08":{depo:338815,crees:728948,proc_creees:1192},
-      "2026-09":{depo:574693,crees:1088427,proc_creees:2605}
+      "2026-01":{depo:424168,crees:625448,proc_creees:1924},"2026-02":{depo:376741,crees:564585,proc_creees:2125},
+      "2026-03":{depo:451254,crees:696208,proc_creees:2246},"2026-04":{depo:460873,crees:686214,proc_creees:2016},
+      "2026-05":{depo:393654,crees:587304,proc_creees:1967},"2026-06":{depo:435093,crees:670243,proc_creees:2242},
+      "2026-07":{depo:451607,crees:652113,proc_creees:1817},"2026-08":{depo:338815,crees:504193,proc_creees:1192},
+      "2026-09":{depo:574693,crees:816002,proc_creees:2605}
     },
     ratio_pub:9083/21909,           // démarches publiées / créées, 2025 (bilan 2025 ; data.gouv.fr)
     plateforme_annuel:1600000,      // référence 2025 : 1,6 M€ (bilan 2025, 4,3 M de dossiers)

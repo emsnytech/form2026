@@ -6,6 +6,7 @@ demarche.numerique.gouv.fr ». Le fichier du dépôt est la seule source. Ne tou
 
     python3 scripts/update_compteur_parametres.py --publier              # écrit compteur-parametres.json
     python3 scripts/update_compteur_parametres.py                        # calcule et journalise, n'écrit rien
+    python3 scripts/update_compteur_parametres.py --publier --reprendre-crees   # dossiers créés : toute la série publiée, après une décision
     python3 scripts/update_compteur_parametres.py --verifier-fraicheur   # sort en erreur si le site est en retard
 
 N'écrit rien si un téléchargement échoue, si une colonne attendue manque ou si une série requise est vide, et sort alors en erreur.
@@ -121,9 +122,9 @@ def ecarts(serie, avant, champ):
 
 def meme_definition(serie, avant):
     """Les dossiers créés ont changé de définition le 11 décembre 2026 sans changer de nom de colonne : seules les valeurs le
-    montrent. Même définition si l'écart médian avec les mois du dépôt est inférieur à 1 %."""
+    montrent. Même définition si l'écart médian avec les mois du dépôt est inférieur à 5 % (seuil fixé par Philippe le 30 décembre 2026)."""
     r = [abs(serie[m] - v["crees"]) / v["crees"] for m, v in avant.items() if v.get("crees") and m in serie]
-    return not r or statistics.median(r) < 0.01
+    return not r or statistics.median(r) < 0.05
 
 
 def main():
@@ -168,10 +169,18 @@ def main():
         for m, a, b in ecarts(series[champ], avant, champ):
             log(f"SIGNALÉ : {champ} {m}, {a} dans le dépôt, {b} publié")
     crees = series["crees"]
-    if not meme_definition(crees, avant):
+    if "--reprendre-crees" in sys.argv:
+        manquants = [m for m in common_months if m not in crees]
+        if manquants:
+            log(f"ABANDON : dossiers créés non publiés pour {', '.join(manquants)}. Aucun fichier modifié.")
+            return 1
+        log(f"Dossiers créés : série publiée reprise en entier, {len(common_months)} mois")
+    elif not meme_definition(crees, avant):
         # Les deux définitions ne se mélangent pas : les mois connus gardent leur valeur, les nouveaux restent vides (la page affiche « – »).
         log("SIGNALÉ : dossiers créés, la série publiée ne suit pas la définition du dépôt ; anciennes valeurs gardées, mois nouveaux laissés vides")
         crees = {m: avant.get(m, {}).get("crees") for m in common_months}
+    elif ecarts(crees, avant, "crees"):
+        log(f"SIGNALÉ : dossiers créés, {len(ecarts(crees, avant, 'crees'))} mois révisés de moins de 5 % (écart médian) ; série publiée reprise en entier")
 
     months_out = {}
     for m in common_months:
