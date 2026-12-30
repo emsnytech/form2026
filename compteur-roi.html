@@ -79,11 +79,10 @@ h2{font-size:1.2rem}
 .cstack{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--paper);border:1px solid var(--line);min-width:2px}
 .seg{height:100%;display:flex;align-items:center;justify-content:center;color:var(--surface);font-size:.78rem;font-weight:700;white-space:nowrap;overflow:hidden}
 .seg.a{background:var(--admin)} .seg.u{background:var(--usager)} .seg.c{background:var(--serie-cout)}
-.seg.m{background:repeating-linear-gradient(45deg,var(--serie-cout) 0 6px,transparent 6px 12px);border:2px solid var(--serie-cout);color:var(--ink)}
 .cval{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cleg{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.7rem;font-size:.83rem;color:var(--muted)}
 .cleg i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
-.cleg i.a{background:var(--admin)} .cleg i.u{background:var(--usager)} .cleg i.c{background:var(--serie-cout)} .cleg i.m{border:2px solid var(--serie-cout);background:repeating-linear-gradient(45deg,var(--serie-cout) 0 3px,transparent 3px 6px)}
+.cleg i.a{background:var(--admin)} .cleg i.u{background:var(--usager)} .cleg i.c{background:var(--serie-cout)}
 .chart select{font:inherit;padding:.25rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);margin-left:.6rem}
 details{margin-top:1.2rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.3rem}
 summary{cursor:pointer;font-weight:800;font-size:1.05rem}
@@ -129,7 +128,7 @@ footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font-si
   <section class="chart" aria-labelledby="pChart">
     <h2 id="pChart">Gains et coûts en un coup d'œil<select id="chartPeriod" aria-label="Période du graphique"><option value="y">depuis le 1er janvier</option><option value="m">depuis le début du mois</option></select></h2>
     <div id="chartRows" role="img" aria-label="Graphique des gains et des coûts"></div>
-    <div class="cleg"><span><i class="a"></i>Administration</span><span><i class="u"></i>Usagers</span><span><i class="c"></i>Coût de la plateforme</span><span><i class="m"></i>Mise en place des services, si on l'imputait (coût commun, non compté)</span></div>
+    <div class="cleg"><span><i class="a"></i>Administration</span><span><i class="u"></i>Usagers</span><span><i class="c"></i>Coût de la plateforme</span></div>
   </section>
 
   <section class="minute" aria-labelledby="pMin">
@@ -145,18 +144,18 @@ footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font-si
 
   <details>
     <summary>Comment le compteur est calculé</summary>
-    <p><b>Activité.</b> Dossiers déposés et dossiers commencés : séries mensuelles publiées sur data.gouv.fr par la plateforme. <span id="creesVide" hidden>« – » : la série des dossiers commencés n'est plus publiée avec la même définition pour au moins un mois de la période.</span> Dossiers commencés : la plateforme a révisé cette série en décembre 2026 ; les valeurs affichées avant cette date n'étaient pas comparables. Démarches publiées : estimées à partir des démarches créées, par le rapport observé en 2025 entre démarches publiées et créées (<span id="ratioPub">–</span>), faute de série publiée.</p>
+    <p><b>Activité.</b> Dossiers déposés et dossiers commencés : séries mensuelles publiées sur data.gouv.fr par la plateforme. <span id="creesVide" hidden>« – » : la série des dossiers commencés n'est plus publiée avec la même définition pour au moins un mois de la période.</span> Dossiers commencés : la plateforme a révisé cette série en décembre 2026 ; les valeurs affichées avant cette date n'étaient pas comparables. Démarches créées : même source. Une démarche créée n'est pas toujours publiée ; la série des démarches publiées par mois n'est pas disponible en données ouvertes.</p>
     <p><b>Gains</b> = dossiers déposés × gain par dossier (niveau de complexité moyen, 66 % de particuliers) : coût de traitement évité pour l'administration, temps évité pour l'usager par rapport à un PDF envoyé par courriel (de 5 à 17 minutes en moyenne selon la complexité) et préremplissage déjà réalisé.</p>
-    <p><b>Coût de la plateforme</b> = budget annuel de la plateforme (référence 2025 : 1,6 M€) réparti à la minute. Le coût de création des démarches est commun à tous les supports (formulaire PDF ou plateforme) : il n'est pas compté dans la comparaison. À titre de borne, la ligne « mise en place des services » l'impute en totalité : démarches publiées × temps de travail d'un agent (niveau de complexité moyen, valorisé à 312,90 € par jour).</p>
-    <p><b>Gains valorisés pour 1 € de plateforme</b> = gains ÷ coût de la plateforme, de gains bas ÷ coût à gains hauts ÷ coût : un rapport sans unité, présenté comme les euros de gains valorisés pour 1 € investi dans la plateforme : le point orange représente cet euro, les points verts les euros de gains (les points clairs, l'écart entre l'hypothèse basse et l'hypothèse haute). Il dépend de l'exercice : sur l'exercice 2026, très actif, il est plus élevé que depuis 2018 (24 à 45 fois à la référence 2025). En imputant aussi la mise en place, la fourchette va de gains bas ÷ coûts hauts à gains hauts ÷ coûts bas ; la valeur appariée associe les hypothèses basses entre elles et les hautes entre elles.</p>
+    <p><b>Coût de la plateforme</b> = budget annuel de la plateforme (référence 2025 : 1,6 M€, soit 1 586 883 € selon le <a href="https://doc.demarche.numerique.gouv.fr/">bilan 2025 de la plateforme</a>, page 59) réparti à la minute. Le coût de création des démarches est commun à tous les supports (formulaire PDF ou plateforme) : il n'est pas compté dans la comparaison. À titre de borne, si on l'imputait en totalité à la plateforme, le résultat depuis 2018 serait de 1,2 à 6,2 € de gains pour 1 € de coût (3,3 entre hypothèses basses, 2,2 entre hypothèses hautes ; <a href="donnees/gains/LISEZMOI_gains.md">documentation des gains</a>).</p>
+    <p><b>Gains valorisés pour 1 € de plateforme</b> = gains ÷ coût de la plateforme, de gains bas ÷ coût à gains hauts ÷ coût : un rapport sans unité, présenté comme les euros de gains valorisés pour 1 € investi dans la plateforme : le point orange représente cet euro, les points verts les euros de gains (les points clairs, l'écart entre l'hypothèse basse et l'hypothèse haute). Il dépend de l'exercice : sur l'exercice 2026, très actif, il est plus élevé que depuis 2018 (24 à 45 fois à la référence 2025).</p>
     <div class="tw"><table id="params"></table></div>
-    <p><b>Gain net.</b> Gains moins coût de la plateforme. Avec la mise en place imputée, il est apparié : hypothèses basses avec basses, hautes avec hautes.</p>
-    <p><b>Coût de la plateforme par dossier déposé, mois par mois</b> (budget annuel ÷ 12 ÷ dossiers déposés du mois, référence 2025 : 0,37 € par dossier selon le bilan 2025 de la plateforme) :</p>
+    <p><b>Gain net.</b> Gains moins coût de la plateforme.</p>
+    <p><b>Coût de la plateforme par dossier déposé, mois par mois</b> (budget annuel ÷ 12 ÷ dossiers déposés du mois, référence 2025 : 0,37 € par dossier pour 4,3 millions de dossiers, selon le <a href="https://doc.demarche.numerique.gouv.fr/">bilan 2025 de la plateforme</a>, page 60). La série publiée sur data.gouv.fr compte 4,17 millions de dossiers déposés en 2025, soit 0,38 €.</p>
     <div class="tw"><table id="monthly"></table></div>
     <p>Les gains sont des temps et des coûts valorisés, pas des économies budgétaires. <a href="https://emsnytech.github.io/form2026/note/">Lire la note</a>. Données : <a href="https://www.data.gouv.fr/datasets/utilisation-du-service-demarche-numerique-gouv-fr">Utilisation du service demarche.numerique.gouv.fr</a>.</p>
   </details>
 
-  <footer>Paramètres version 10, décembre 2026 (coût de création non compté). Données d'activité publiées par la plateforme sur data.gouv.fr. Le budget annuel de la plateforme (1,6 M€) est la référence du bilan 2025 de la plateforme. Version de la page : 26 décembre 2026, révision 10.</footer>
+  <footer>Paramètres version 10, décembre 2026 (coût de création non compté). Données d'activité publiées par la plateforme sur data.gouv.fr. Le budget annuel de la plateforme (1,6 M€) est la référence du bilan 2025 de la plateforme. Version de la page : 30 décembre 2026, révision 11.</footer>
 </div>
 
 <script>
@@ -172,14 +171,12 @@ footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font-si
       "2026-07":{depo:451607,crees:652113,proc_creees:1817},"2026-08":{depo:338815,crees:504193,proc_creees:1192},
       "2026-09":{depo:574693,crees:816002,proc_creees:2605}
     },
-    ratio_pub:9083/21909,           // démarches publiées / créées, 2025 (bilan 2025 ; data.gouv.fr)
-    plateforme_annuel:1600000,      // référence 2025 : 1,6 M€ (bilan 2025, 4,3 M de dossiers)
-    jour_agent:312.90, rate_pp:7.28, rate_pm:44.70, part_pp:.66,
+    plateforme_annuel:1600000,      // référence 2025 : 1 586 883 € (bilan 2025 de la plateforme, p. 59)
+    rate_pp:7.28, rate_pm:44.70, part_pp:.66,
     admin:{bas:6.79,haut:10.70}, demat_min:{bas:{simple:2,modere:4,complexe:8},haut:{simple:9,modere:14,complexe:26}},
     pre:{simple:[0.0399,0.7750],modere:[0.0579,1.0093],complexe:[0.0686,1.0725]},   // €/dossier [particulier, personne morale], écrit par scripts/gains_v10.py --propager
     mix_dossiers:{simple:0.3342,modere:0.2972,complexe:0.3686},
-    mix_demarches:{simple:11086/34094,modere:8532/34094,complexe:14476/34094},
-    jours:{bas:{simple:.5,modere:2.5,complexe:7.5},central:{simple:1,modere:5,complexe:15},haut:{simple:4.2,modere:9.1,complexe:20}}
+    mix_demarches:{simple:11086/34094,modere:8532/34094,complexe:14476/34094}   // plus employé par la page ; écrit par update_demarches_catalog.py, contrôlé par test_codification.py
   };
   function ready(){
     // gains par dossier déposé
@@ -187,8 +184,6 @@ footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font-si
     var dem={bas:0,haut:0}; lv.forEach(function(q){dem.bas+=P.mix_dossiers[q]*d.bas[q]/60*rt; dem.haut+=P.mix_dossiers[q]*d.haut[q]/60*rt;});
     var pre=0; lv.forEach(function(k){pre+=P.mix_dossiers[k]*(pp*P.pre[k][0]+pm*P.pre[k][1])});
     P.g={admin:P.admin,demat:dem,pre:pre,bas:P.admin.bas+dem.bas+pre,haut:P.admin.haut+dem.haut+pre};
-    // coûts par démarche publiée
-    P.c={}; ["bas","central","haut"].forEach(function(s){var j=0;lv.forEach(function(k){j+=P.mix_demarches[k]*P.jours[s][k]});P.c[s]={jours:j,eur:j*P.jour_agent};});
     run();
   }
   // ---------- calendrier (heure de Paris) ----------
@@ -204,26 +199,22 @@ footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font-si
   // ---------- calcul d'une période : somme des mois entiers + mois en cours ----------
   function activityOfMonth(y,m){
     var k=key(y,m), a=P.months[k];
-    if(a){return {depo:a.depo,crees:a.crees,proc:(a.proc_publiees!=null?a.proc_publiees:a.proc_creees*P.ratio_pub),actual:true};}
+    if(a){return {depo:a.depo,crees:a.crees,proc:a.proc_creees,pub:a.proc_publiees==null?null:a.proc_publiees,actual:true};}
     var b=P.months[P.base_month], mins=minutesInMonth.apply(null,P.base_month.split("-").map(Number)), r=minutesInMonth(y,m)/mins;
-    return {depo:b.depo*r,crees:b.crees==null?null:b.crees*r,proc:(b.proc_publiees!=null?b.proc_publiees:b.proc_creees*P.ratio_pub)*r,actual:false};
+    return {depo:b.depo*r,crees:b.crees==null?null:b.crees*r,proc:b.proc_creees*r,pub:b.proc_publiees==null?null:b.proc_publiees*r,actual:false};
   }
   function compute(n,fromMonth){ // depuis le début du mois fromMonth de l'année courante jusqu'à maintenant
-    var tot={depo:0,crees:0,proc:0,months:0,est:false};
+    var tot={depo:0,crees:0,proc:0,pub:0,months:0,est:false};
     for(var m=fromMonth;m<=n.m;m++){
       var a=activityOfMonth(n.y,m), frac=1;
       if(m===n.m){frac=elapsedMonth(n)/minutesInMonth(n.y,m);}
-      tot.depo+=a.depo*frac; tot.crees=(tot.crees==null||a.crees==null)?null:tot.crees+a.crees*frac; tot.proc+=a.proc*frac; tot.months+=frac;
+      tot.depo+=a.depo*frac; tot.crees=(tot.crees==null||a.crees==null)?null:tot.crees+a.crees*frac; tot.proc+=a.proc*frac; tot.pub=(tot.pub==null||a.pub==null)?null:tot.pub+a.pub*frac; tot.months+=frac;
       if(!a.actual)tot.est=true;
     }
     var gb=tot.depo*P.g.bas, gh=tot.depo*P.g.haut, plat=P.plateforme_annuel/12*tot.months;
-    var cb=tot.proc*P.c.bas.eur+plat, cc=tot.proc*P.c.central.eur+plat, ch=tot.proc*P.c.haut.eur+plat;
-    return {a:tot,gb:gb,gh:gh,cb:cb,cc:cc,ch:ch,plat:plat,
+    return {a:tot,gb:gb,gh:gh,plat:plat,
       gAdmin:[tot.depo*P.g.admin.bas,tot.depo*P.g.admin.haut],gUsag:[tot.depo*(P.g.demat.bas+P.g.pre),tot.depo*(P.g.demat.haut+P.g.pre)],
-      cMep:[tot.proc*P.c.bas.eur,tot.proc*P.c.haut.eur],
-      roiMin:ch>0?gb/ch:null,roiMax:cb>0?gh/cb:null,roiApp:(cb>0&&ch>0)?[gb/cb,gh/ch]:null,
-      netBB:gb-cb,netHH:gh-ch,netMin:gb-ch,netMax:gh-cb,
-      platDos:tot.depo>0?plat/tot.depo:null,fullDosBas:tot.depo>0?cb/tot.depo:null,fullDosHaut:tot.depo>0?ch/tot.depo:null};
+      platDos:tot.depo>0?plat/tot.depo:null};
   }
   var E=function(v){return Math.round(v).toLocaleString("fr-FR")+" €"};
   var EM=function(v){
@@ -239,8 +230,8 @@ footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font-si
       '<div class="row c"><span class="l">Coût de la plateforme (référence 2025)</span><span class="v">'+EM(c.plat)+'</span><span class="d">budget annuel réparti au prorata des mois ; coût moyen par dossier déposé : '+E2(c.platDos)+'</span></div>'+
       '<div class="row n"><span class="l">Gain net (gains moins coût de la plateforme)</span><span class="v">'+EM(c.gb-c.plat)+' <small>à</small> '+EM(c.gh-c.plat)+'</span></div>'+
       '<div class="two"><div class="row n"><span class="l">Dossiers déposés</span><span class="v">'+N(c.a.depo)+'</span></div><div class="row n"><span class="l">Dossiers commencés</span><span class="v">'+(c.a.crees==null?'–':N(c.a.crees))+'</span></div></div>'+
-      '<div class="row n"><span class="l">Démarches publiées'+(P.months[P.base_month].proc_publiees!=null?'':' (estimation)')+'</span><span class="v">'+N(c.a.proc)+'</span></div>'+
-      '<div class="row n"><span class="l">Borne : en imputant aussi la mise en place des services</span><span class="v">'+EM(c.cb)+' <small>à</small> '+EM(c.ch)+'</span><span class="d">coût commun à tous les supports, non compté dans la comparaison ; gain net apparié '+EM(c.netBB)+' à '+EM(c.netHH)+' ; coût complet par dossier '+E2(c.fullDosBas)+' à '+E2(c.fullDosHaut)+'</span></div>';
+      '<div class="row n"><span class="l">Démarches créées</span><span class="v">'+N(c.a.proc)+'</span><span class="d">Une démarche créée n\'est pas toujours publiée.</span></div>'+
+      (c.a.pub==null?'':'<div class="row n"><span class="l">Démarches publiées</span><span class="v">'+N(c.a.pub)+'</span></div>');
   }
   var MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
   function dots(id,lo,hi){
@@ -252,12 +243,11 @@ footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font-si
     var rows=[
       {label:"Gains, hypothèses basses",sub:"administration et usagers",segs:[["a","Administration",c.gAdmin[0]],["u","Usagers",c.gUsag[0]]]},
       {label:"Gains, hypothèses hautes",sub:"administration et usagers",segs:[["a","Administration",c.gAdmin[1]],["u","Usagers",c.gUsag[1]]]},
-      {label:"Coût de la plateforme",sub:"référence 2025",segs:[["c","Plateforme",c.plat]]},
-      {label:"Mise en place des services",sub:"borne haute, si on l'imputait",segs:[["m","Mise en place",c.cMep[1]]]}
+      {label:"Coût de la plateforme",sub:"référence 2025",segs:[["c","Plateforme",c.plat]]}
     ];
     var tot=function(r){return r.segs.reduce(function(a,s){return a+s[2]},0)}, max=Math.max.apply(null,rows.map(tot))||1, h="";
     rows.forEach(function(r){var t=tot(r), w=t/max*100;
-      h+='<div class="crow"><div class="cl">'+r.label+'<small>'+r.sub+'</small></div><div class="ctrack"><div class="cstack" style="width:'+Math.max(w,0.6)+'%">'+r.segs.map(function(s){var sw=t>0?s[2]/t*100:0;return '<div class="seg '+s[0]+'" style="width:'+sw+'%" title="'+s[1]+' : '+EM(s[2])+'">'+(sw>18&&w>25&&s[0]!=='m'?EM(s[2]):'')+'</div>'}).join("")+'</div><span class="cval">'+EM(t)+'</span></div></div>';});
+      h+='<div class="crow"><div class="cl">'+r.label+'<small>'+r.sub+'</small></div><div class="ctrack"><div class="cstack" style="width:'+Math.max(w,0.6)+'%">'+r.segs.map(function(s){var sw=t>0?s[2]/t*100:0;return '<div class="seg '+s[0]+'" style="width:'+sw+'%" title="'+s[1]+' : '+EM(s[2])+'">'+(sw>18&&w>25?EM(s[2]):'')+'</div>'}).join("")+'</div><span class="cval">'+EM(t)+'</span></div></div>';});
     $("chartRows").innerHTML=h; $("chartRows").setAttribute("aria-label","Graphique : "+rows.map(function(r){return r.label+" "+EM(tot(r))}).join(" ; "));
   }
   function run(){
@@ -265,9 +255,9 @@ footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font-si
     var cy=compute(n,1), cm=compute(n,n.m);
     $("rowsY").innerHTML=rows(cy); $("rowsM").innerHTML=rows(cm);
     $("roiY").textContent=(cy.plat>0?X(cy.gb/cy.plat)+" à "+X(cy.gh/cy.plat)+"\u00a0€":"–");
-    $("roiYs").innerHTML="Depuis 2018 (note) : 1 € investi, 24 à 45 € de gains.<br>En imputant aussi la mise en place des services : 1 € de coût, "+(cy.roiApp==null?"–":X(cy.roiMin)+" à "+X(cy.roiMax)+" € de gains ("+X(cy.roiApp[0])+" entre hypothèses basses, "+X(cy.roiApp[1])+" entre hautes)");
+    $("roiYs").innerHTML="Depuis 2018 (note) : 1 € investi, 24 à 45 € de gains.<br>En imputant aussi la mise en place des services, sur la même période : 1 € de coût, 1,2 à 6,2 € de gains";
     $("roiM").textContent=(cm.plat>0?X(cm.gb/cm.plat)+" à "+X(cm.gh/cm.plat)+"\u00a0€":"–");
-    $("roiMs").innerHTML=cm.roiApp==null?"Le mois commence":"En imputant aussi la mise en place des services : 1 € de coût, "+X(cm.roiMin)+" à "+X(cm.roiMax)+" € de gains ("+X(cm.roiApp[0])+" entre hypothèses basses, "+X(cm.roiApp[1])+" entre hautes)";
+    $("roiMs").textContent=cm.plat>0?"":"Le mois commence";
     dots("dotsY",cy.plat>0?cy.gb/cy.plat:0,cy.plat>0?cy.gh/cy.plat:0); dots("dotsM",cm.plat>0?cm.gb/cm.plat:0,cm.plat>0?cm.gh/cm.plat:0);
     $("pYsub").textContent=cy.a.est?"dont le mois en cours, estimé":"";
     $("pMsub").textContent=MOIS[n.m-1]+" "+n.y+(cm.a.est?" · extrapolé":"");
@@ -278,19 +268,16 @@ footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font-si
     fr.style.color=retard?"var(--bad)":""; fr.style.fontWeight=retard?"700":"";
     // rythme à la minute (mois de base)
     var b=P.months[P.base_month], mins=minutesInMonth.apply(null,P.base_month.split("-").map(Number));
-    var bm=b.proc_publiees!=null?b.proc_publiees:b.proc_creees*P.ratio_pub, platMin=P.plateforme_annuel/12/mins;
+    var platMin=P.plateforme_annuel/12/mins;
     $("baseLabel").textContent=MOIS[+P.base_month.split("-")[1]-1];
     $("mDepo").textContent="+"+X(b.depo/mins); $("mCrees").textContent=b.crees==null?"–":"+"+X(b.crees/mins);
     $("creesVide").hidden=cy.a.crees!=null&&cm.a.crees!=null&&b.crees!=null;
     $("mGain").textContent="+"+N(b.depo*P.g.bas/mins)+" à "+N(b.depo*P.g.haut/mins)+" €";
     $("mCout").textContent="+"+N(platMin)+" € (plateforme)";
-    $("mDem").textContent="Soit environ une démarche publiée toutes les "+N(1/(bm/mins))+" minutes (estimation). En imputant aussi la mise en place des services (coût commun, non compté), les coûts seraient de "+N((bm*P.c.bas.eur)/mins+platMin)+" à "+N((bm*P.c.haut.eur)/mins+platMin)+" € par minute.";
-    $("ratioPub").textContent=X(P.ratio_pub*100)+" %";
+    $("mDem").textContent="Soit environ une démarche créée toutes les "+N(mins/b.proc_creees)+" minutes. Une démarche créée n'est pas toujours publiée.";
     if(!window.__tbl){
       $("params").innerHTML='<thead><tr><th>Paramètre</th><th>Bas</th><th>Central</th><th>Haut</th></tr></thead><tbody>'+
         '<tr><td>Gain par dossier déposé (administration + usagers + préremplissage)</td><td>'+P.g.bas.toFixed(2).replace(".",",")+' €</td><td>–</td><td>'+P.g.haut.toFixed(2).replace(".",",")+' €</td></tr>'+
-        '<tr><td>Temps de mise en place par démarche, niveau moyen (jours)</td><td>'+X(P.c.bas.jours)+'</td><td>'+X(P.c.central.jours)+'</td><td>'+X(P.c.haut.jours)+'</td></tr>'+
-        '<tr><td>Coût de mise en place par démarche</td><td>'+E(P.c.bas.eur)+'</td><td>'+E(P.c.central.eur)+'</td><td>'+E(P.c.haut.eur)+'</td></tr>'+
         '<tr><td>Budget annuel de la plateforme (référence 2025)</td><td colspan="3">'+E(P.plateforme_annuel)+'</td></tr></tbody>';
       window.__tbl=1;
     }

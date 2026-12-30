@@ -29,6 +29,9 @@ SERIES = {
     "crees": ("nb_dossiers_crees_par_mois", ("nb-dossiers-crees-par-mois", "nb-dossiers-par-mois"), "fd0fd64e-bbda-428c-87da-50dffdacee78"),
     "proc_creees": ("nb_procedures_creees_par_mois", ("nb-procedures-creees-par-mois",), "5a1a8489-367b-4242-8de1-811572da5147"),
 }
+COMMENTAIRE = ("Données d'activité publiées par la plateforme (data.gouv.fr, jeu « Utilisation du service demarche.numerique.gouv.fr »). "
+               "Fichier régénéré chaque mois. proc_publiees : rempli seulement si la plateforme publie une série de démarches publiées par "
+               "mois ; la page n'affiche cette ligne que dans ce cas, jamais une estimation.")
 HEADERS = {"User-Agent": "FORM2026-compteur-update/1 (contact: cartographie FORM 2026)"}
 
 
@@ -195,10 +198,9 @@ def main():
     today = datetime.date.today().isoformat()
 
     new_params = {
-        "_commentaire": existing.get("_commentaire", ""),
+        "_commentaire": COMMENTAIRE,
         "base_month": base_month,
         "data_updated": today,
-        "ratio_pub": existing["ratio_pub"],
         "plateforme_annuel": existing["plateforme_annuel"],
         "months": months_out,
         "plateforme_annuel_libelle": existing["plateforme_annuel_libelle"],
@@ -211,7 +213,7 @@ def main():
         log(f"Écrit : {path}")
 
     log(f"base_month={base_month} data_updated={today} mois_couverts={len(common_months)} "
-        f"proc_publiees_source={'oui' if proc_publiees_series else 'non (estimation conservée)'}")
+        f"proc_publiees_source={'oui' if proc_publiees_series else 'non'}")
 
     log("--- Fin mise à jour mensuelle : succès ---")
     return 0
