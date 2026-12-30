@@ -7,11 +7,14 @@ CM1 ancienne forme (un fichier par série) ; CM2 nouvelle forme (fichier regroup
 colonne absente, arrêt sans écrire, colonne nommée ; CM4 dossiers créés d'une autre définition, jamais mélangés ;
 CM8 seuil de 5 %, série toujours reprise en entier en dessous ; CM9 --reprendre-crees remplace tous les mois ; CM5 valeur passée
 modifiée, signalée ; CM6 séries plus courtes que le dépôt, arrêt sans écrire ; CM7 liste des ressources muette, identifiants connus.
+Page : CM10 démarches créées, jamais d'estimation des démarches publiées ; CM11 borne identique dans la documentation des gains.
 """
 import contextlib, io, json, sys, tempfile, urllib.error
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import update_compteur_parametres as U
+
+RACINE = Path(__file__).resolve().parent.parent
 
 MOIS = ["2026-09", "2026-10", "2026-11", "2026-12"]
 DEPO, CREES, PROC = [10, 20, 30, 40], [100, 200, 300, 400], [5, 6, 7, 8]
@@ -34,7 +37,7 @@ def essai(fichiers, liste=True, options=()):
         if fin in fichiers:
             return fichiers[fin][1]
         raise urllib.error.HTTPError(url, 404, "Not Found", None, None)
-    avant = {"base_month": "2026-11", "data_updated": "2026-12-01", "ratio_pub": 0.4, "plateforme_annuel": 1600000, "plateforme_annuel_libelle": "x",
+    avant = {"base_month": "2026-11", "data_updated": "2026-12-01", "plateforme_annuel": 1600000, "plateforme_annuel_libelle": "x",
              "months": {m: {"depo": DEPO[i], "crees": CREES[i], "proc_creees": PROC[i], "proc_publiees": None} for i, m in enumerate(MOIS[:3])}}
     garde = U.fetch, U.PARAMS_FILE, sys.argv
     with tempfile.TemporaryDirectory() as t:
@@ -90,4 +93,11 @@ for taux, attendu in ((1.04, [104, 208, 312, 416]), (1.06, [100, 200, 300, None]
 c, j, a, b = essai({ID_G: groupe(NOUVEAUX), ID_P: PROCS}, options=["--reprendre-crees"])
 dire("CM9", c == 0 and [m["crees"] for m in b["months"].values()] == NOUVEAUX and [m["depo"] for m in b["months"].values()] == DEPO,
      "--reprendre-crees : toute la nouvelle série, dépôts inchangés")
+PAGE = (RACINE / "compteur-roi.html").read_text(encoding="utf-8")
+interdits = [x for x in ("ratio_pub", "ratioPub", "(estimation)", "roiApp") if x in PAGE]
+dire("CM10", not interdits and "Démarches créées" in PAGE and "ratio_pub" not in (RACINE / "compteur-parametres.json").read_text(encoding="utf-8"),
+     f"démarches créées affichées, aucune estimation des démarches publiées {interdits or ''}")
+borne = "1,2 à 6,2 € de gains"
+dire("CM11", PAGE.count(borne) == 2 and borne in (RACINE / "donnees/gains/LISEZMOI_gains.md").read_text(encoding="utf-8"),
+     "borne avec mise en place : même valeur dans la page et dans la documentation des gains")
 sys.exit(1 if echecs else 0)

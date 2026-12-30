@@ -1,8 +1,7 @@
 {
- "_commentaire": "Données d'activité publiées par la plateforme (data.gouv.fr, jeu « Utilisation du service demarche.numerique.gouv.fr »). Fichier régénéré chaque mois. proc_publiees : renseigner si une série de démarches publiées par mois existe ; sinon, le compteur estime les démarches publiées à partir de proc_creees × ratio_pub.",
+ "_commentaire": "Données d'activité publiées par la plateforme (data.gouv.fr, jeu « Utilisation du service demarche.numerique.gouv.fr »). Fichier régénéré chaque mois. proc_publiees : rempli seulement si la plateforme publie une série de démarches publiées par mois ; la page n'affiche cette ligne que dans ce cas, jamais une estimation.",
  "base_month": "2026-11",
  "data_updated": "2026-12-30",
- "ratio_pub": 0.414578,
  "plateforme_annuel": 1600000,
  "months": {
   "2024-12": {
