@@ -39,14 +39,16 @@ Phrases : scripts/assistant/phrases_urgence.json (encart attendu pour chacune, �
   titres et ordre validés, 17 et 116 000 en liens tel: de 44 px au moins, fiches, aucune autre carte, le lien « Victime ou
   témoin » gardé ; numéro et horaires du 116 000 portés par contacts_sp.json pour SP-F10385, titres = index ; rien n'est
   envoyé à l'assistant sans clic ; cas faux : « la carte d'identité de mon fils », « la garde de mon enfant » n'ont pas de bloc ;
-- U13 numéro d'urgence ou d'écoute saisi seul (décision de l'éditeur du 27 décembre 2026) : 15, 17, 18, 112, 114, 115, 119, 3114,
-  3919, 116 006, avec ou sans espaces, avec un article : le service et son lien d'appel (SMS pour le 114), sans aucune carte ;
+- U13 numéro d'urgence ou d'écoute saisi seul (décision de l'éditeur du 27 décembre 2026) : 15, 17, 18, 112, 114, 115, 119, 3018,
+  3114, 3919, 116 000, 116 006, avec ou sans espaces, avec un article : le service et son lien d'appel (SMS pour le 114), sans aucune carte ;
   libellés et notes portés par la fiche citée (contacts_sp.json) ; rien n'est envoyé à l'assistant ; cas faux : « cerfa 11511 »,
   « démarche 119 », « 17 ans », « 2042 » ne sont pas des appels d'urgence ; un lieu retiré de la fiche est vu ;
+  « démarche 116000 » et « DN-116000 » mènent à la démarche 116000 ; le 15, sans lieu dans SP-F33954, est porté par le résumé de
+  la fiche (index.json) et par son corps, relu dans l'export DILA (NON VÉRIFIÉ s'il est absent, comme dans la CI) ;
 - U7 cas faux de la reconnaissance : « frappe » retiré de la liste, des phrases perdent leur encart et U1 le verrait.
 Contrôle permanent : il ne change pas avec le moteur.
 """
-import functools, http.server, json, re, sys, threading
+import functools, html, http.server, json, re, sys, threading
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -65,8 +67,9 @@ ENFANT = [("j'ai perdu mon enfant", ["chercher", "deces"]), ("j'ai perdu mon fil
 SEUL = URG["numero_seul"]
 # U13 : (question, numéro attendu) ; "" : ce n'est pas un appel.
 NUMEROS = [(n, n) for n in SEUL["numeros"]] + [("39 19", "3919"), ("le 3919", "3919"), ("31 14", "3114"), ("le 31 14", "3114"), ("116 006", "116006"), ("le 116 006", "116006"),
+           ("116 000", "116000"), ("le 116 000", "116000"), ("30 18", "3018"), ("le 3018", "3018"),
            ("Le 17", "17"), ("appeler le 15", "15"), ("numéro 119", "119"), ("3919 ?", "3919"),
-           ("cerfa 11511", ""), ("démarche 119", ""), ("DN-119", ""), ("cerfa 11519", ""), ("17 ans", ""), ("article 17", ""), ("2042", ""), ("11163", ""), ("15000", ""), ("39190", "")]
+           ("cerfa 11511", ""), ("démarche 119", ""), ("démarche 116000", ""), ("DN-116000", ""), ("116 117", ""), ("DN-119", ""), ("cerfa 11519", ""), ("17 ans", ""), ("article 17", ""), ("2042", ""), ("11163", ""), ("15000", ""), ("39190", "")]
 LIRE_ENF = """() => { const u = document.getElementById('urgence'), vis = (i) => { const e = document.getElementById(i); return !!e && !e.hidden && e.getClientRects().length > 0; };
   return { vu: !u.hidden && u.classList.contains('perdu'), titres: [...u.querySelectorAll('h2')].map((h) => h.textContent), texte: u.innerText,
     nums: [...u.querySelectorAll('.urg-num')].map((a) => [a.getAttribute('href'), Math.round(a.getBoundingClientRect().height)]),
@@ -405,17 +408,34 @@ def main():
                 if not r["vu"] or [x[0] for x in r["nums"]] != [lien] or r["nums"][0][1] < 44: ecarts.append(f"« {q} » : {r['vu']} {r['nums']}"); continue
                 if r["titres"] != [X["titre"]] or plat(URG["numeros"][n]["libelle"]) not in plat(r["texte"]) or plat(X["note"]) not in plat(r["texte"]): ecarts.append(f"« {q} » : texte {r['texte'][:90]}")
                 if r["autres"] or not r["filet"] or r["debord"] > 0: ecarts.append(f"« {q} » ({larg} px) : cartes {r['autres']}, filet {r['filet']}, débord {r['debord']}")
+            for q in ("démarche 116000", "DN-116000"):
+                pg.evaluate(CHERCHER, q); pg.wait_for_timeout(250)
+                c = pg.evaluate("() => { const c = document.getElementById('carte-demarche'); return c.hidden || !c.offsetHeight ? '' : c.innerHTML; }")
+                if "116000" not in c: ecarts.append(f"« {q} » ({larg} px) : « Votre démarche » n'est pas la démarche 116000")
             if err: ecarts.append(str(err[:2]))
             ctx.close()
-        verifie(f"U13 numéro d'urgence ou d'écoute saisi seul : service et lien d'appel, aucune carte ; cas faux : « cerfa 11511 », « démarche 119 »… ({len(NUMEROS)} questions, 1280 et 390 px)", not ecarts, " ; ".join(ecarts[:6]))
+        verifie(f"U13 numéro d'urgence ou d'écoute saisi seul : service et lien d'appel, aucune carte ; cas faux : « cerfa 11511 », « démarche 119 »… ; « démarche 116000 » et « DN-116000 » mènent à la démarche ({len(NUMEROS)} questions, 1280 et 390 px)", not ecarts, " ; ".join(ecarts[:6]))
         def absentes(c):
             return [(n, x) for n, X in SEUL["numeros"].items() for x in X["preuves"]
                     if not any(plat(x) in plat(json.dumps(c["lieux"][i], ensure_ascii=False)) for i in c["fiches"].get(X["fiche"], []))]
         prive = json.loads(json.dumps(contacts)); prive["fiches"]["SP-F33954"] = [i for i in prive["fiches"].get("SP-F33954", []) if "31 14" not in prive["lieux"][i]["t"]]
         verifie("U13 numéros, notes et horaires portés par la fiche citée ; cas faux (3114 retiré) vu", not absentes(contacts) and {n for n, _ in absentes(prive)} == {"3114"}, str(absentes(contacts)))
 
-        # U6
         ix = {r["id"]: r for r in json.loads((D / "index.json").read_text(encoding="utf-8"))}
+        resume = lambda idx: [(n, x) for n, X in SEUL["numeros"].items() for x in X.get("preuves_resume", []) if plat(x) not in plat(idx[X["fiche"]].get("d", ""))]
+        sans_preuve = [n for n, X in SEUL["numeros"].items() if not X["preuves"] and not X.get("preuves_resume")]
+        faux = {**ix, "SP-F33954": {**ix["SP-F33954"], "d": ""}}
+        verifie("U13 le 15 est porté par le résumé de SP-F33954 (index.json), aucun numéro sans preuve ; cas faux (résumé vidé) vu",
+                not resume(ix) and not sans_preuve and {n for n, _ in resume(faux)} == {"15"}, str((resume(ix), sans_preuve)))
+        for n, X in SEUL["numeros"].items():
+            if not X.get("preuves_corps"): continue
+            xml = Path.home() / "Documents" / "cartographie" / "dila" / "raw" / "extracted_part" / (X["fiche"][3:] + ".xml")
+            if not xml.exists(): print(f"NON VÉRIFIÉ  U13 corps de {X['fiche']} pour le {n} : export DILA absent (hors du dépôt)", flush=True); continue
+            corps = plat(html.unescape(re.sub(r"<[^>]+>", " ", xml.read_text(encoding="utf-8"))))
+            manque_c = [x for x in X["preuves_corps"] if plat(x) not in corps]
+            verifie(f"U13 le {n} : service et horaires portés par le corps de {X['fiche']} (export DILA)", not manque_c, str(manque_c))
+
+        # U6
         e = sources(contacts)
         titres = [f for f, t in URG["fiches"].items() if f not in ix or ix[f]["t"] != t]
         verifie("U6 chaque numéro, libellé et horaire est porté par un lieu de sa fiche (contacts_sp.json, « Où s'adresser » ou « Qui peut m'aider »)", not e, str(e[:4]))
