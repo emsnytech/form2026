@@ -1,15 +1,9 @@
 {
  "_commentaire": "Données d'activité publiées par la plateforme (data.gouv.fr, jeu « Utilisation du service demarche.numerique.gouv.fr »). Fichier régénéré chaque mois. proc_publiees : rempli seulement si la plateforme publie une série de démarches publiées par mois ; la page n'affiche cette ligne que dans ce cas, jamais une estimation.",
- "base_month": "2026-11",
- "data_updated": "2026-12-30",
+ "base_month": "2026-12",
+ "data_updated": "2027-01-01",
  "plateforme_annuel": 1600000,
  "months": {
-  "2024-12": {
-   "depo": 253656,
-   "crees": 432991,
-   "proc_creees": 1284,
-   "proc_publiees": null
-  },
   "2025-01": {
    "depo": 333978,
    "crees": 580652,
@@ -146,6 +140,12 @@
    "depo": 493509,
    "crees": 693682,
    "proc_creees": 2720,
+   "proc_publiees": null
+  },
+  "2026-12": {
+   "depo": 444839,
+   "crees": 619202,
+   "proc_creees": 2304,
    "proc_publiees": null
   }
  },
