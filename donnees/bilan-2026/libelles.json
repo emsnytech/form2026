@@ -1,0 +1,29 @@
+{
+ "objet": "Intitulés abrégés et organismes des trois listes de dix démarches de bilan-2026.html, repris de la maquette validée le 1er janvier 2027. Fichier éditorial, lu par scripts/bilan_2026.py --extraire ; les nombres, dates et états viennent des données.",
+ "demarches": {
+  "13583": {"titre": "Vérification préalable à l'embauche, Isère", "organisme": "Préfecture de l'Isère"},
+  "15894": {"titre": "Médaille d'honneur du travail, employeur ou salarié (version précédente)", "organisme": "Préfectures, selon le département de résidence"},
+  "15899": {"titre": "Médaille d'honneur régionale, départementale ou communale (version précédente)", "organisme": "Préfectures, selon le département de résidence"},
+  "23969": {"titre": "Renouvellement du titre Améthyste", "organisme": "Département des Hauts-de-Seine"},
+  "29111": {"titre": "Vérification préalable à l'embauche, Seine-et-Marne", "organisme": "Préfecture de Seine-et-Marne"},
+  "29928": {"titre": "Consultation du Domaine", "organisme": "Direction générale des Finances publiques"},
+  "44640": {"titre": "Communication ou réactivation du NEPH, dossier de permis de conduire", "organisme": "Ministère de l'Intérieur, éducation routière"},
+  "47478": {"titre": "Conversion d'un certificat de vaccination étranger en passe sanitaire, pour les Français", "organisme": "Ministère de l'Europe et des Affaires étrangères"},
+  "47865": {"titre": "Conversion d'un certificat de vaccination étranger en passe sanitaire, pour les étrangers", "organisme": "Ministère de l'Europe et des Affaires étrangères"},
+  "55067": {"titre": "Vérification de titre de séjour préalable à l'embauche, Haute-Garonne", "organisme": "Préfecture de la Haute-Garonne"},
+  "69348": {"titre": "Médaille d'honneur du travail, employeur ou salarié", "organisme": "Préfectures, selon le département de résidence"},
+  "72243": {"titre": "Médaille d'honneur régionale, départementale ou communale", "organisme": "Préfectures, selon le département de résidence"},
+  "74335": {"titre": "Authentification des titres de séjour et cartes d'identité européennes", "organisme": "Préfecture de la Gironde"},
+  "121056": {"titre": "Centre du service national et de la jeunesse", "organisme": "Direction du service national et de la jeunesse"},
+  "125735": {"titre": "Demande de prise en charge de cotisations sociales", "organisme": "Mutualité sociale agricole (MSA)"},
+  "132069": {"titre": "Accord collectif départemental des Yvelines, 2026", "organisme": "Direction départementale de l'emploi, du travail et des solidarités"},
+  "139775": {"titre": "Renouvellement d'un titre de séjour « vie privée et familiale », Paris", "organisme": "Préfecture de police"},
+  "140542": {"titre": "Demande de congé supplémentaire de naissance", "organisme": "Assurance Maladie"},
+  "146022": {"titre": "Renouvellement d'un titre de séjour « salarié » ou « travailleur temporaire », Paris", "organisme": "Préfecture de police"},
+  "146262": {"titre": "Autorisation d'exercer une profession de l'éducation routière", "organisme": "Délégation à la sécurité routière"},
+  "152970": {"titre": "Certificat de dédouanement n° 846 A", "organisme": "Direction générale des douanes et droits indirects"},
+  "153705": {"titre": "Renouvellement de récépissé arrivé à échéance, arrondissement de Bobigny", "organisme": "Préfecture de la Seine-Saint-Denis"},
+  "155804": {"titre": "Bénéficier du fonds de réarmement agricole, Bretagne", "organisme": "DRAAF Bretagne"},
+  "156186": {"titre": "Fonds de réarmement agricole, Pays de la Loire", "organisme": "DRAAF Pays de la Loire"}
+ }
+}

@@ -59,6 +59,7 @@ EXCEPTIONS = {
     "index.html": "page d'accueil : cite le descriptif parmi les sources du site, sans en tirer de chiffre",
     "compteur-roi.html": "charge compteur-parametres.json, tiré du jeu « Utilisation du service », pas du descriptif",
     "trouver-sa-demarche.html": "page de recherche : son cadre d'entrée est sur trouver-sa-demarche-comment.html, reliée depuis l'en-tête et le pied de page",
+    "bilan-2026.html": "textes validés dans la maquette du 1er janvier 2027 : le périmètre est dit sous les trois chiffres, les absences du descriptif dans « Sources, méthode et limites » et sous chaque série",
     "explorer.html": "À TRAITER : l'explorateur est construit sur le descriptif ; son cadre reste à ajouter",
 }
 FICHES = {"fiches-ministeres/justice.html", "fiches-ministeres/education.html", "fiches-ministeres/interieur.html", "fiches-ministeres/index.html"}

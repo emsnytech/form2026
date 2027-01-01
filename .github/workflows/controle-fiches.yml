@@ -46,6 +46,10 @@ jobs:
         run: python3 scripts/sync_indicateurs.py --check
       - name: "Indicateurs des services en ligne : forme, jointures, statut et taux, chiffres en dur, valeurs lues par le navigateur, cas faux (I1 à I6)"
         run: python3 scripts/test_indicateurs.py
+      - name: "Bilan 2026 : page écrite depuis donnees/bilan-2026/bilan.json, aucun chiffre en dur"
+        run: python3 scripts/bilan_2026.py --check
+      - name: "Bilan 2026 : sommes, titres recomptés, constats, contacts, sources, accessibilité, cas faux (B1 à B8)"
+        run: python3 scripts/test_bilan_2026.py
       - name: La navigation est synchronisée
         run: python3 scripts/sync_nav.py --check
       - name: L'accueil et « Toutes les publications » sont produits par le script, depuis ressources.json
@@ -123,6 +127,20 @@ jobs:
         run: python3 -u scripts/test_navigation_explorateur.py
       - name: "Cadrer une dématérialisation : la civilité est à vérifier, pas « déjà connue » (cas faux : remise en « redondant ») (Playwright)"
         run: python3 scripts/test_cadrage.py
+
+  bilan:
+    # ubuntu-24.04 pour la même raison que « carte ».
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Playwright (Chromium)
+        run: pip install playwright && python3 -m playwright install --with-deps chromium
+      - name: "Bilan 2026 dans le navigateur : filtres, clavier, cibles de 44 px, sans JavaScript, cas faux (P1 à P4)"
+        run: python3 -u scripts/test_bilan_2026_page.py
 
   regimes:
     # Job à part (le job « carte » a une limite de 10 minutes) ; ubuntu-24.04 pour la même raison que « carte ».
