@@ -1,7 +1,23 @@
 {
- "objet": "Accueil, « À la une » : proposé par la mise à jour, validé par l'éditeur. editeur.epingle (mots du titre), editeur.exclu (clés), editeur.etiquette ({clé: étiquette}).",
+ "objet": "Accueil, « À la une » : proposé par la mise à jour, validé par l'éditeur. editeur.epingle (mots du titre, ou numéro DN-… sans condition de date), editeur.exclu (clés), editeur.etiquette ({clé: étiquette}).",
  "date": "2027-01-01",
  "retenues": [
+  {
+   "cle": "conge supplementaire naissance",
+   "titre": "Demande de congé supplémentaire de naissance",
+   "organisme": "votre organisme d'assurance maladie de rattachement",
+   "portee": "Paris (75)",
+   "etiquette": "Nouveau",
+   "dossiers": 62913,
+   "publiee": "2026-06-30",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-140542"
+   ],
+   "requete": "Demande de congé supplémentaire de naissance",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  },
   {
    "cle": "secheresse 2026",
    "titre": "Sécheresse 2026 : aides et dérogations pour les agriculteurs",
@@ -18,22 +34,6 @@
    ],
    "requete": "sécheresse aide agriculteur dérogation",
    "question_lieu": "Dans quel département se trouve votre exploitation ?"
-  },
-  {
-   "cle": "travaux reduction vulnerabilite programme action prevention inondations rvpapi subvention titre fonds prevention risques naturels majeurs",
-   "titre": "DDTM 33 - Travaux de réduction de la vulnérabilité dans un programme d'action de prévention des inondations (RVPAPI) - Formulaire de demande de subvention au titre du Fonds de Prévention des Risques Naturels Majeurs…",
-   "organisme": "Service Risques et Gestion de la Crise",
-   "portee": "Gironde (33)",
-   "etiquette": "Crise",
-   "dossiers": 1,
-   "publiee": "2026-12-31",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-162301"
-   ],
-   "requete": "DDTM 33 - Travaux de réduction de la vulnérabilité dans un programme d'action de prévention des inondations (RVPAPI) - Formulaire de demande de subvention au titre du Fonds de Prévention des Risques Naturels Majeurs…",
-   "question_lieu": "Dans quel département habitez-vous ?"
   },
   {
    "cle": "aide paiement impaye energie menages",
@@ -200,7 +200,9 @@
  ],
  "source": "Démarches publiées depuis moins de 30 jours, et démarches de saison (saisons.json) ; descriptif de Démarche Numérique",
  "editeur": {
-  "epingle": [],
+  "epingle": [
+   "DN-140542"
+  ],
   "exclu": [
    "action clasac billets parc asterix saison",
    "aide paiement impaye energie professionnels",
@@ -210,7 +212,8 @@
    "pack crise construire resilience industrielle face stress environnementaux",
    "declaration centre controles techniques v2",
    "declaration prix controles techniques v3",
-   "pref30 paiement subvention detr dsil fnadt dsid dpv dsec til pite fonds vert"
+   "pref30 paiement subvention detr dsil fnadt dsid dpv dsec til pite fonds vert",
+   "travaux reduction vulnerabilite programme action prevention inondations rvpapi subvention titre fonds prevention risques naturels majeurs"
   ],
   "etiquette": {}
  }

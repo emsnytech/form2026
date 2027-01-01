@@ -121,6 +121,20 @@
    "nom": "Direction régionale et interdépartementale de l'environnement, de l'aménagement et des transports (DRIEAT) - Île-de-France",
    "remarque": "Paris, 63 démarches (transport routier : licences TRM et TRV, registre des commissionnaires, capacité professionnelle ; éducation routière ; immobilier d'entreprise) sous le SIRET de la DRIEAT, sans fiche de l'Annuaire. Les intitulés sont ceux de plusieurs DDT (Meuse, Gard, Seine-Maritime) ou d'unités (« UD 92, DRIEAT ») : aucun ne nomme le service. Nom de la DRIEAT, comme l'Annuaire l'écrit pour ses autres fiches.",
    "decide": "relecture de la PR B (#147), 10 décembre 2026"
+  },
+  {
+   "siret": "17750151700011",
+   "departement": "75",
+   "nom": "Préfecture de police de Paris",
+   "remarque": "Paris, 78 démarches. La relecture des pages publiques faisait retenir « Cabinet du préfet de police », intitulé d'une partie des démarches. Nom gardé.",
+   "decide": "décision de Philippe, 1er janvier 2027"
+  },
+  {
+   "siret": "13002658600029",
+   "departement": "973",
+   "nom": "Préfecture de la Guyane",
+   "remarque": "Guyane, 6 démarches. La relecture des pages publiques faisait retenir l'intitulé d'une seule direction, suivi de deux ministères.",
+   "decide": "décision de Philippe, 1er janvier 2027"
   }
  ]
 }

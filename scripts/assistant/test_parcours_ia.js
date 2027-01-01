@@ -44,11 +44,11 @@ function chrome() {
   return null;
 }
 
-// Assistant simulé : cite la démarche des troubles urbains ; compte ses appels. window.__reponse remplace son texte (P13 à P17),
+// Assistant simulé : cite la médaille d'honneur du travail ; compte ses appels. window.__reponse remplace son texte (P13 à P17),
 // window.__consigne garde le premier message reçu (consigne de la page).
 const STUB = `window.__appels = 0; window.claude = { use: async () => async (history, opts) => { window.__appels++;
   if (!window.__consigne) window.__consigne = history[0] && history[0].content;
-  const t = window.__reponse || "Pour cette aide, faites la démarche [[DN-161645|Aide pour les petites entreprises]].";
+  const t = window.__reponse || "Pour cette demande, faites la démarche [[DN-69348|Médaille d'honneur du travail]].";
   if (opts && opts.onText) opts.onText({ text: t }); return { text: t }; } };`;
 
 async function session(port, url, avecAssistant, sansApi) {
@@ -84,7 +84,7 @@ const ETAT = `JSON.stringify({ origine: window.ORIGINE_RESULTATS, reponse: !docu
     res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
   }).listen(0, "127.0.0.1");
   await new Promise((r) => serveur.on("listening", r));
-  const url = `http://127.0.0.1:${serveur.address().port}/trouver-sa-demarche.html`, Q = "aide pour les commerces après les troubles urbains";
+  const url = `http://127.0.0.1:${serveur.address().port}/trouver-sa-demarche.html`, Q = "demander la médaille d'honneur du travail";
   setTimeout(() => { console.log("DÉLAI dépassé"); process.exit(3); }, 150000);
 
   const S = await session(serveur.address().port, url, true);
@@ -111,16 +111,16 @@ const ETAT = `JSON.stringify({ origine: window.ORIGINE_RESULTATS, reponse: !docu
   const questionApres = (r) => !!r && r.balises.indexOf("UL") >= 0 && r.balises.lastIndexOf("P") > r.balises.indexOf("UL") && /\?$/.test(r.p[r.p.length - 1]) && !r.li.some((x) => /\?$/.test(x));
   const choixLu = (r, attendus) => !!r && JSON.stringify(r.boutons) === JSON.stringify(attendus) && !/Choix\s*:/.test(r.texte);
   const sansListe = (r) => !!r && !r.balises.includes("UL") && r.p.length >= 1;
-  const R13 = "Pour cette aide, la demande se fait en ligne.\n- Faites la demande sur [[DN-161645|la démarche en ligne]]\n- Préparez vos justificatifs de pertes\n- Vérifiez les conditions dans la fiche";
+  const R13 = "Pour cette demande, la demande se fait en ligne.\n- Faites la demande sur [[DN-69348|la démarche en ligne]]\n- Préparez vos certificats de travail\n- Vérifiez les conditions dans la fiche";
   let a = await repondre(R13), b = await repondre(R13.replace(/\n- /g, " - "));
   verifie("P13 réponse en puces : une liste (ul) de 3 lignes, pas des paragraphes ; cas faux (puces sur une seule ligne) refusé", liste(a, 3) && !liste(b, 3), JSON.stringify({ a, b }).slice(0, 400));
-  const R14 = "Pour cette aide, la demande se fait en ligne.\n- Faites la demande sur [[DN-161645|la démarche en ligne]]\n- Préparez vos justificatifs de pertes\nVotre entreprise a-t-elle moins de 10 salariés ?\nChoix : Oui | Non | Pas encore";
+  const R14 = "Pour cette demande, la demande se fait en ligne.\n- Faites la demande sur [[DN-69348|la démarche en ligne]]\n- Préparez vos certificats de travail\nVotre entreprise a-t-elle moins de 10 salariés ?\nChoix : Oui | Non | Pas encore";
   a = await repondre(R14); b = await repondre(R14.replace("\nVotre entreprise", "\n- Votre entreprise"));
   verifie("P14 question finale après une liste : paragraphe à part, après la liste ; cas faux (question écrite en puce) refusé", questionApres(a) && liste(a, 2) && !questionApres(b), JSON.stringify({ a, b }).slice(0, 400));
   const c = await repondre(R14.replace("\nChoix :", "\n- Choix :"));
   verifie("P15 « Choix : … » après une liste : trois boutons (Oui, Non, Pas encore), ligne retirée du texte ; cas faux (« - Choix : … ») refusé",
     choixLu(a, ["Oui", "Non", "Pas encore"]) && !choixLu(c, ["Oui", "Non", "Pas encore"]), JSON.stringify({ a: a && a.boutons, c: c && c.boutons }));
-  const R16 = "Vous pouvez faire votre demande en ligne sur [[DN-161645|la démarche en ligne]].";
+  const R16 = "Vous pouvez faire votre demande en ligne sur [[DN-69348|la démarche en ligne]].";
   a = await repondre(R16); b = await repondre("- " + R16);
   verifie("P16 une seule phrase : un paragraphe, pas de liste à un seul élément ; cas faux (une seule puce) refusé", sansListe(a) && !sansListe(b), JSON.stringify({ a, b }).slice(0, 300));
   await repondre(R16, "on m'a volé mon sac : carte bancaire et carte d'identité");

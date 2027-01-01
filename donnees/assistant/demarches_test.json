@@ -556,6 +556,13 @@
       "decision": "liste 5 (douteuse publiée, écartée de l'index jusqu'ici) : test, en bloc",
       "source": "editeur",
       "date": "2026-12-07"
+    },
+    {
+      "id": "DN-163591",
+      "dossiers": 67,
+      "decision": "« [QUALIF] » : test, à écarter",
+      "source": "editeur",
+      "date": "2027-01-01"
     }
   ],
   "vraies_demarches": [
@@ -635,6 +642,13 @@
       "decision": "liste 6 : « Commission fictive », vraie démarche",
       "source": "editeur",
       "date": "2026-12-07"
+    },
+    {
+      "id": "DN-156232",
+      "dossiers": 50,
+      "decision": "« (prod test) » : à garder",
+      "source": "editeur",
+      "date": "2027-01-01"
     }
   ]
 }

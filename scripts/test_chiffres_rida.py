@@ -5,11 +5,11 @@
 
 RF1 chiffres et dates égaux aux données ; RF2 cas faux : un chiffre faux, une date fausse et la date de l'introduction sont vus, et
 --ecrire rend la page aux octets près ; RF3 cas faux : phrase modifiée (un chiffre de trop, valeur fixe changée), rien n'est écrit ;
-RF4 données de janvier simulées : seuls chiffres et dates changent, statuts et phrases gardés, écarts de plus de 5 % signalés ;
+RF4 données d'un mois suivant simulées (dates calculées depuis celle du jour) : seuls chiffres et dates changent, statuts et phrases gardés, écarts de plus de 5 % signalés ;
 RF5 --ecrire est la dernière étape de la préparation de maj.py, avant tous les contrôles, et --check est dans les contrôles ;
 RF6 la liste des écarts passe dans le rapport de mise à jour ; RF7 52 attributs, 36 gains, 14 égalités, 2 reculs.
 """
-import json, re, subprocess, sys
+import datetime, json, re, subprocess, sys
 from collections import Counter
 from pathlib import Path
 RACINE = Path(__file__).resolve().parents[1]
@@ -46,14 +46,17 @@ for vrai, faux in (("409 autres" if V["dn_candidates"] == 409 else f"{nb(V['dn_c
     p = page.replace(vrai, faux, 1); n, ec, er = C.recalculer(p, dict(V, dn_repertoire=1)); vus.append(p != page and bool(er) and n == p)
 dire("RF3", all(vus), "cas faux : phrase modifiée, erreur nommée et rien d'écrit", str(vus))
 
-J = dict(V, date_dn="2027-01-02", dn_repertoire=V["dn_repertoire"] + 100, dila_delai=V["dila_delai"] * 2, date_contacts="2027-01-01")
+# Dates simulées après aujourd'hui et après les données : le 1er et le 2 du mois suivant (« 1er » et un autre jour écrits tous deux).
+apres = max([datetime.date.today()] + [datetime.date.fromisoformat(V[k]) for k in ("date_dn", "date_contacts")])
+suivant = (apres.replace(day=1) + datetime.timedelta(days=32)).replace(day=1)
+J = dict(V, date_dn=suivant.replace(day=2).isoformat(), dn_repertoire=V["dn_repertoire"] + 100, dila_delai=V["dila_delai"] * 2, date_contacts=suivant.isoformat())
 n, ec, er = C.recalculer(page, J); a, b = bloc(page), bloc(n)
 lisse = lambda t: C.JETON.sub("#", t)
 memes = all({k: v for k, v in x.items() if k != "form_apport"} == {k: v for k, v in y.items() if k != "form_apport"} and lisse(x["form_apport"]) == lisse(y["form_apport"]) for x, y in zip(a, b))
 forts = {e[1] for e in ec if e[4] is not None and abs(e[4]) > C.SEUIL_ECART}
 dire("RF4", not er and memes and {e[1] for e in ec} == {"date_dn", "dn_repertoire", "dila_delai", "date_contacts"} and forts == {"dila_delai"}
-     and "Données au 2 janvier 2027 (Démarche Numérique) et au " in n and "1er janvier 2027" in n and C.recalculer(n, J)[1:] == ([], []),
-     "données de janvier simulées : seuls chiffres et dates changent, puis plus rien à changer", f"{er} {forts} {memes}")
+     and f"Données au {C.jour(J['date_dn'])} (Démarche Numérique) et au " in n and C.jour(J["date_contacts"]) in n and C.jour(J["date_contacts"]).startswith("1er ") and C.recalculer(n, J)[1:] == ([], []),
+     "données d'un mois suivant simulées : seuls chiffres et dates changent, puis plus rien à changer", f"{er} {forts} {memes}")
 
 S = json.loads((RACINE / "donnees/assistant/sources.json").read_text(encoding="utf-8")); der = S["preparation"][-1]
 r = subprocess.run([sys.executable, "scripts/maj.py", "--a-sec", "--observatoire", "observatoire.ods"], cwd=RACINE, capture_output=True, text=True).stdout
