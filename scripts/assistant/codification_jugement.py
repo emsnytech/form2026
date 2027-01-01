@@ -38,7 +38,7 @@ def indice(e):
 def lots(a):
     F = json.loads(FICHIER.read_text(encoding="utf-8"))
     cat = {r["demarche"]: r for r in R.catalogue(R.RACINE)}
-    reste = sorted((i for i, e in F.items() if "categorie" not in e), key=lambda i: (-(cat[int(i[3:])].get("nb_dossiers") or 0), int(i[3:])))
+    reste = sorted((i for i, e in F.items() if "categorie" not in e and "demarche_test" not in e), key=lambda i: (-(cat[int(i[3:])].get("nb_dossiers") or 0), int(i[3:])))
     d = Path(a.dossier); d.mkdir(parents=True, exist_ok=True)
     for f in d.glob("lot_*.jsonl"): f.unlink()
     for k in range(0, len(reste), a.taille):

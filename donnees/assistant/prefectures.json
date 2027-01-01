@@ -1,7 +1,7 @@
 {
  "objet": "Préfecture de chaque département (nom, site, adresse, fiche), extraite de l'Annuaire de l'administration par scripts/assistant/prefectures.py ; lue par la version avec assistant (« Contacts utiles »), qui ne peut appeler aucune API.",
  "source": "Annuaire de l'administration (DILA), api-lannuaire.service-public.gouv.fr, licence ouverte",
- "date_extraction": "2026-11-26",
+ "date_extraction": "2027-01-01",
  "prefectures": [
   {
    "dep": "01",
@@ -159,7 +159,7 @@
    "dep": "21",
    "nom": "Préfecture - Côte-d'Or",
    "site": "https://www.cote-dor.gouv.fr/",
-   "adresse": "53 rue de la Préfecture, 21000 Dijon",
+   "adresse": "6 rue Chancelier de l’Hospital, 21000 Dijon",
    "fiche": "https://lannuaire.service-public.gouv.fr/bourgogne-franche-comte/cote-d-or/32bfc2bc-9fc9-494b-b0d7-ad7ba0025c69",
    "id": "32bfc2bc-9fc9-494b-b0d7-ad7ba0025c69"
   },

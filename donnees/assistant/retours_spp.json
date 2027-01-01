@@ -1840,55 +1840,6 @@
 }
 ]
 },
-"s:anct": {
-"portee": "Retours sur l'ANCT, toutes démarches confondues. Retours négatifs des deux dernières années.",
-"reservoir": [
-"721a01171e4dfb11",
-"0a74f7d3caf373ed",
-"b2db39dcd50ffbcf",
-"1401e0a88186a1e7",
-"10988532f3020aab",
-"4cd2faa06f917001",
-"5a09c35f57a5b646",
-"f8632b7a16b27d58",
-"6587e7e2f385616a",
-"7fc365d664dede45",
-"a2ab19189429e9f2",
-"476ede5d4207e94a",
-"7806d93340e09a79",
-"ea774d0d60d7f068"
-],
-"extraits": [
-{
-"empreinte": "10988532f3020aab",
-"date": "2026-04",
-"criteres": [
-"explication",
-"joignable"
-],
-"texte": "Outre le fait qu'il n'est pas très agréable, pour des raisons de confidentialité, d'être reçue dans un hall à un bureau exigu où l'on se tient debout, mon interlocutrice, bien qu'affichant un sourire de convenance, n'était absolument pas à l'écoute : elle débitait des…",
-"v": "A"
-},
-{
-"empreinte": "5a09c35f57a5b646",
-"date": "2026-02",
-"criteres": [
-"joignable"
-],
-"texte": "Bonjour, j'ai constaté lors de mes rdv que la porte du bureau restait ouverte donc au niveau confidentialité ce n'est pas top, surtout quand il y a communication de revenus, mots de passe... Ensuite, pas de place pour poser son dossier qui fait que l'on doit le poser sur la…",
-"v": "A"
-},
-{
-"empreinte": "f8632b7a16b27d58",
-"date": "2026-01",
-"criteres": [
-"joignable"
-],
-"texte": "Jamais je ne me suis retrouvé dans cette situation, on vient encore de nous prouver que France Services ne sert à rien, et surtout son personnel.",
-"v": "A"
-}
-]
-},
 "s:caf d'ille-et-vilaine": {
 "portee": "Retours sur la CAF d'ILLE-ET-VILAINE, toutes démarches confondues. Retours négatifs des deux dernières années.",
 "reservoir": [
@@ -5572,7 +5523,6 @@
 "DN-12183": "s:caf des landes",
 "DN-12184": "s:caf des landes",
 "DN-12185": "s:caf des landes",
-"DN-121887": "p:préfecture du var",
 "DN-122912": "s:préfecture des hauts-de-seine",
 "DN-12323": "s:caf de la gironde",
 "DN-12324": "s:caf de la gironde",
@@ -5656,7 +5606,6 @@
 "DN-13636": "s:caf du loiret",
 "DN-13637": "s:caf du loiret",
 "DN-13638": "s:caf du loiret",
-"DN-136436": "p:préfecture du var",
 "DN-137742": "p:préfecture de la seine-saint-denis",
 "DN-137784": "p:préfecture du nord",
 "DN-138178": "p:préfecture du var",
@@ -5684,6 +5633,7 @@
 "DN-141929": "p:préfecture des alpes-maritimes",
 "DN-141962": "p:préfecture des alpes-maritimes",
 "DN-141964": "p:préfecture des alpes-maritimes",
+"DN-141985": "p:préfecture des alpes-maritimes",
 "DN-142067": "p:préfecture de la seine-saint-denis",
 "DN-142247": "p:préfecture de la loire",
 "DN-142575": "p:préfecture de la haute-garonne",
@@ -5692,7 +5642,6 @@
 "DN-143393": "s:cpam lille douai",
 "DN-143402": "s:préfecture des yvelines",
 "DN-143406": "s:préfecture des yvelines",
-"DN-144015": "s:caf du var",
 "DN-14403": "s:caf de la manche",
 "DN-14406": "s:caf du vaucluse",
 "DN-14407": "s:caf du vaucluse",
@@ -5760,6 +5709,7 @@
 "DN-15944": "s:caf de la moselle",
 "DN-159785": "s:direction interministérielle du numérique (dinum)",
 "DN-159859": "p:préfecture de la gironde",
+"DN-159990": "p:préfecture des alpes-maritimes",
 "DN-160196": "p:préfecture des yvelines",
 "DN-160212": "s:ambassade de france au japon",
 "DN-160374": "p:préfecture du rhône",
@@ -5771,7 +5721,6 @@
 "DN-160716": "p:préfecture des bouches-du-rhône",
 "DN-160842": "p:préfecture du var",
 "DN-160845": "p:préfecture du var",
-"DN-160958": "s:caf du var",
 "DN-161046": "p:préfecture du rhône",
 "DN-161059": "p:préfecture du rhône",
 "DN-16156": "s:caf du val d'oise",
@@ -5790,12 +5739,15 @@
 "DN-16245": "s:caf du tarn",
 "DN-162728": "s:caf des alpes-maritimes",
 "DN-162822": "p:préfecture du var",
+"DN-163192": "s:préfecture du calvados",
 "DN-163455": "s:carsat normandie",
 "DN-163458": "s:carsat normandie",
 "DN-16356": "s:caf de l'eure",
 "DN-16359": "s:caf de l'eure",
 "DN-16361": "s:caf de l'eure",
+"DN-163641": "s:préfecture du calvados",
 "DN-166062": "p:préfecture de l'essonne",
+"DN-166080": "p:préfecture de l'essonne",
 "DN-16681": "s:caf du doubs",
 "DN-16682": "s:caf du doubs",
 "DN-17157": "s:caf de la guadeloupe",
@@ -5940,7 +5892,6 @@
 "DN-73290": "p:préfecture des bouches-du-rhône",
 "DN-74206": "p:préfecture des yvelines",
 "DN-74335": "s:préfecture de la gironde",
-"DN-74367": "s:anct",
 "DN-74719": "s:préfecture du val-d'oise",
 "DN-74964": "s:préfecture de la marne",
 "DN-75293": "p:préfecture des bouches-du-rhône",
@@ -5964,7 +5915,6 @@
 "DN-83839": "p:préfecture de la seine-saint-denis",
 "DN-84310": "p:préfecture des bouches-du-rhône",
 "DN-84416": "s:préfecture du rhône",
-"DN-84467": "p:préfecture de la gironde",
 "DN-85722": "p:préfecture de la seine-saint-denis",
 "DN-85820": "p:préfecture de la seine-saint-denis",
 "DN-85938": "s:préfecture du calvados",
@@ -6125,7 +6075,6 @@
 "p:préfecture du val-de-marne",
 "p:préfecture du var",
 "s:ambassade de france au japon",
-"s:anct",
 "s:caf d'ille-et-vilaine",
 "s:caf de l'ardeche",
 "s:caf de l'aude",
