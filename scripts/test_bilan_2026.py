@@ -9,6 +9,7 @@ B5 constats écrits en lettres (« une sur trois », « un quart »…) encore v
 B6 aucune adresse électronique ni aucun téléphone ; ni vidéoprotection, ni comptes créés avec FranceConnect, ni source interne
 B7 chaque jeu de bilan.json porte une source, une adresse, une date et une réserve (vide si aucune)
 B8 accessibilité écrite : boutons avec aria-pressed, un tableau par graphique et un pour la carte, listes de choix étiquetées
+B9 instances-ds.html, tant que son relevé date du même jour, donne les mêmes dossiers et démarches que l'encart, balise de partage comprise
 """
 import copy, json, re, sys
 from datetime import date, timedelta
@@ -17,6 +18,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RACINE / "scripts"))
 import bilan_2026 as b  # noqa: E402
+from sync_cadre import CENTRE  # noqa: E402
 
 PAGE = b.PAGE.read_text(encoding="utf-8"); B = json.loads(b.DONNEES.read_text(encoding="utf-8"))
 LETTRES = {"neuf": 9, "dix": 10, "onze": 11, "huit": 8, "sept": 7}
@@ -50,7 +52,7 @@ def b4(P, B):
 
 
 def b5(P, B):
-    t = texte(P); A = v(B, "actives"); an = A["par_annee"]; n = A["demarches"]; L = v(B, "listes"); W = v(B, "retours")["2026"]; I = v(B, "instances"); C = v(B, "champs"); pol = v(B, "politiques"); R = v(B, "rdv")["service_public_seul_millions"]
+    t = texte(P); A = v(B, "actives"); an = A["par_annee"]; n = A["demarches"]; L = v(B, "listes"); W = v(B, "retours")["2026"]; I = v(B, "instances"); C = v(B, "champs"); pol = v(B, "politiques"); R = v(B, "rdv")["service_public_seul_millions"]; M = v(B, "rdv")["planifies_millions"]
     dos = {x["numero"]: x["dossiers"] for x in L["actives"]["demarches"]}; vieux = sum(x["demarches"] for a, x in an.items() if a <= "2021") / n; total = sum(i["dossiers"] for i in I); h = lambda c, k: v(B, c)["2026"][k] / v(B, c)[min(v(B, c))][k]
     F = [("Une démarche active sur trois date de 2026", .31 < an["2026"]["demarches"] / n < .35), ("Une sur cinq date de 2021 ou avant", .19 < vieux < .215), ("réunissent près d'un quart des dossiers", .235 < L["actives"]["part"] / 100 < .25),
          ("la médaille du travail représente un tiers des dossiers de l'année 2023", .32 < dos[69348] / an["2023"]["dossiers"] < .36), ("la consultation du Domaine un quart de ceux de 2020", .24 < dos[29928] / an["2020"]["dossiers"] < .27),
@@ -59,6 +61,8 @@ def b5(P, B):
          ("dossiers déposés depuis l'ouverture des sept instances", len(I) == 7), ("sans baisse", C["2026"]["a_tous"] >= C["2025"]["a_tous"]), ("plus encore de démarches closes", v(B, "annee_closes")["2026"] / v(B, "annee_closes")["2025"] > v(B, "annee_creees")["2026"] / v(B, "annee_creees")["2025"] > 1),
          ("démarche publiée la veille", date.fromisoformat(pol["naissance"]["premiere"]) + timedelta(1) == date(2026, 7, 1)), ("premier formulaire ouvert le 11", pol["casi"]["premiere"] == "2026-09-11"),
          ("ouvert en octobre 2025", pol["detr"]["premiere"][:7] == "2025-10"), ("nationale depuis mai 2026", pol["education_routiere"]["premiere"][:7] == "2026-05"), ("C'est la démarche ouverte en 2026 qui a reçu le plus de dossiers", L["2026"]["demarches"][0]["numero"] == 140542),
+         ("soit environ un quart de plus", .2 < M["2026"] / M["2025"] - 1 < .3),
+         ("À l'échelle de la plateforme, environ un dossier sur huit et un quart des démarches ne figurent pas dans le descriptif (ordre de grandeur, relevé du 24 octobre 2026).", all(x in CENTRE for x in ("environ un dossier sur huit", "environ un quart des démarches", "24 octobre 2026"))),
          ("les rendez-vous ont plus que doublé", R["2026"] > 2 * R["2025"]), ("progresse plus vite que l'ensemble", all(h(c, "connexions") > h(c, "total") for c in ("franceconnect", "proconnect"))),
          ("la plateforme gagne des places", all(v(B, c)["2026"]["rang"] < v(B, c)[min(v(B, c))]["rang"] for c in ("franceconnect", "proconnect"))), ("autant de nouveaux venus", abs(v(B, "annee_siret")["nouveaux"]["2026"] / v(B, "annee_siret")["nouveaux"]["2025"] - 1) < .05)]
     return [f"{'absent' if p not in t else 'faux'} : « {p} »" for p, ok in F if p not in t or not ok]
@@ -83,6 +87,18 @@ def b8(P, B):
     return e
 
 
+
+INSTANCES = (b.RACINE / "instances-ds.html").read_text(encoding="utf-8")
+def b9(P, B, I=INSTANCES):
+    I = I or INSTANCES; J = B["jeux"]["instances"]; X = J["valeurs"]
+    if f'RELEVE = "{b.jour(J["date"])}"' not in I: return []  # relevé plus récent que le bilan, qui reste figé
+    lu = {u: (int(d), int(o)) for u, d, o in re.findall(r'url:"([^"]+)".*?demarches:(\d+), dossiers:(\d+)', I, re.S)}
+    e = [f"{x['nom']} : {lu.get(x['url'])} dans instances-ds.html" for x in X if lu.get(x["url"]) != (x["demarches"], x["dossiers"])]
+    if len(lu) != len(X): e.append("nombre d'instances différent")
+    m = b.fr(int(sum(x["dossiers"] for x in X) / 1e5 + .5) / 10)
+    return e + [f"« {m} millions » absent : {ou}" for ou, r in (("og:title", rf'og:title" content="[^"]*{m} millions'), ("chapeau", rf'id="lede-total">{m} millions')) if not re.search(r, I)]
+
+
 def faux(modif, page=False):
     if page: return modif(PAGE), B
     X = copy.deepcopy(B); modif(X["jeux"]); return PAGE, X
@@ -95,14 +111,15 @@ def pose(c, chemin, val):
 
 
 CAS = [
-    ("B1", b1, [("un chiffre changé dans la page", faux(lambda p: p.replace("5\u00a0441\u00a0844", "5\u00a0441\u00a0845", 1), True)), ("un chiffre ajouté en dur", faux(lambda p: p.replace("<p>Plan annoncé", "<p>12 plans, annoncés", 1), True)), ("bilan.json changé", faux(pose("rdv_lieux", ["lieux"], 3361)))]),
+    ("B1", b1, [("un chiffre changé dans la page", faux(lambda p: p.replace("5\u00a0441\u00a0844", "5\u00a0441\u00a0845", 1), True)), ("un chiffre changé dans la balise de partage", faux(lambda p: re.sub(r'(og:title" content="[^"]*?)5', r"\g<1>6", p, count=1), True)), ("un chiffre ajouté en dur", faux(lambda p: p.replace("<p>Plan annoncé", "<p>12 plans, annoncés", 1), True)), ("bilan.json changé", faux(pose("rdv_lieux", ["lieux"], 3361)))]),
     ("B2", b2, [("un mois de dossiers changé", faux(pose("mois_deposes", ["2026", 3], 1))), ("un total de démarches closes changé", faux(pose("annee_closes", ["2025"], 7016)))]),
     ("B3", b3, [("une année changée", faux(pose("actives", ["par_annee", "2020", "demarches"], 1))), ("un département changé", faux(pose("croisement", ["departements", "*", "1", "44"], [1, 1, 1])))]),
     ("B4", b4, [("« huit mois sur douze » au lieu de neuf", faux(lambda p: p.replace("publiées neuf mois", "publiées huit mois"), True)), ("un mois de la série changé", faux(pose("mois_publiees", ["2026", 4], 9999)))]),
-    ("B5", b5, [("moins de démarches de 2026", faux(pose("actives", ["par_annee", "2026", "demarches"], 1500))), ("phrase retirée", faux(lambda p: p.replace("Deux sur trois", "Trois sur quatre"), True))]),
+    ("B5", b5, [("moins de démarches de 2026", faux(pose("actives", ["par_annee", "2026", "demarches"], 1500))), ("phrase retirée", faux(lambda p: p.replace("Deux sur trois", "Trois sur quatre"), True)), ("rendez-vous de 2026 changés", faux(pose("rdv", ["planifies_millions", "2026"], 3.2))), ("part absente changée", faux(lambda p: p.replace("un dossier sur huit", "un dossier sur neuf"), True))]),
     ("B6", b6, [("un courriel", faux(lambda p: p + "contact" + "@" + "exemple.fr", True)), ("un téléphone", faux(lambda p: p + "0" + "1 23 45 67 89", True)), ("vidéoprotection", faux(lambda p: p + "Vidéoprotection", True)), ("comptes FranceConnect", faux(lambda p: p + "comptes créés avec FranceConnect", True))]),
     ("B7", b7, [("une source effacée", (PAGE, {**B, "jeux": {**B["jeux"], "rdv": {**B["jeux"]["rdv"], "source": ""}}}))]),
     ("B8", b8, [("un bouton sans état", faux(lambda p: p.replace('<button type="button" aria-pressed="true">', "<button>", 1), True)), ("une liste sans étiquette", faux(lambda p: p.replace('for="dep"', ""), True))]),
+    ("B9", b9, [("un nombre de dossiers changé", (PAGE, B, INSTANCES.replace("dossiers:441910", "dossiers:441911"))), ("balise de partage d'octobre", (PAGE, B, INSTANCES.replace("instances : 24,9 millions", "instances : 23,8 millions")))]),
 ]
 echecs = 0
 doc = {l[:2]: l[3:] for l in __doc__.splitlines() if re.match(r"B\d ", l)}
