@@ -151,7 +151,7 @@ def extraire(carto):
         exige(f"{J[cle]['valeurs']['2026']['connexions']:,}".replace(",", " ") in " ".join(ligne(n)), n)
 
     # Relevés à l'œil, sans fichier de données : saisis ici, et ici seulement
-    jeu("rdv", RDV, {"planifies_millions": {"2025": 2.12, "2026": 2.68}, "hausse_environ": 27, "service_public_seul_millions": {"2025": 0.36, "2026": 0.77}},
+    jeu("rdv", RDV, {"planifies_millions": {"2025": 2.12, "2026": 2.68}, "service_public_seul_millions": {"2025": 0.36, "2026": 0.77}},
         "Ordres de grandeur lus sur le graphique public, captures du 31 décembre : toujours « environ ».", "2026-12-31")
     jeu("rdv_lieux", {"nom": "Carte publique des lieux de RDV Service Public et RDV Solidarités", "url": RDV["url"]}, {"lieux": 3360}, "Relevé de fin novembre 2026.", "2026-11-29")
     jeu("rappel_2025", {"nom": "Bilan 2025 de la plateforme", "url": INST["url"]}, {"deposes_millions": 4.3}, "Valeur arrondie, annoncée par la plateforme ; la page emploie la série de data.gouv.fr.")

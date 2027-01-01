@@ -196,7 +196,7 @@ def zones(B):
         "pc_barres": evol("Démarche Numérique", pc["2025"]["connexions"], pc["2026"]["connexions"], max(hp)) + evol("Ensemble des services", pc["2025"]["total"], pc["2026"]["total"], max(hp), "avant"),
         "pc_communs": pc["services_communs"], "pc_h_communs": hausse(pc["2025"]["communs"], pc["2026"]["communs"], 0)[2:],
         "supprimes_m": fr(sup["2026"] / 1e6), "supprimes_barres": "".join(dessus(a, f(n), n / max(sup.values()), "" if a == "2026" else "avant") for a, n in sup.items()),
-        "rdv_25": fr(rdv["planifies_millions"]["2025"]), "rdv_26": fr(rdv["planifies_millions"]["2026"]), "rdv_h": f"+{N}{rdv['hausse_environ']}{N}%", "rdv_sp_25": fr(rdv["service_public_seul_millions"]["2025"], 2), "rdv_sp_26": fr(rdv["service_public_seul_millions"]["2026"], 2),
+        "rdv_25": fr(rdv["planifies_millions"]["2025"]), "rdv_26": fr(rdv["planifies_millions"]["2026"]), "rdv_sp_25": fr(rdv["service_public_seul_millions"]["2025"], 2), "rdv_sp_26": fr(rdv["service_public_seul_millions"]["2026"], 2),
         "rdv_pc_25": f(pc["2025"]["rdv"]), "rdv_pc_26": f(pc["2026"]["rdv"]), "rdv_pc_x": f"×{N}{fr(pc['2026']['rdv'] / pc['2025']['rdv'])}", "rdv_lieux": f(v("rdv_lieux")["lieux"]),
         "inst_total": f(sum(i["dossiers"] for i in I)), "inst_nat": f(I[0]["dossiers"]), "inst_nat_d": f(I[0]["demarches"]), "inst_autres": f(sum(i["dossiers"] for i in autres)), "inst_autres_d": f(sum(i["demarches"] for i in autres)),
         "instances": "".join(dessus(f'{i["nom"]} <span class="gris">{f(i["demarches"])} démarches</span>', f(i["dossiers"]), i["dossiers"] / autres[0]["dossiers"]) for i in autres),
@@ -210,7 +210,18 @@ def remplir(page, B):
     Z = zones(B); vues = {m[1] for m in ZONE.findall(page)}
     inconnues = vues - set(Z)
     if inconnues: raise SystemExit(f"Zone(s) de la page sans valeur : {sorted(inconnues)}")
-    return ZONE.sub(lambda m: m[1] + Z[m[2]] + m[4], page)
+    return partage(ZONE.sub(lambda m: m[1] + Z[m[2]] + m[4], page), Z)
+
+
+# Balises de partage : mêmes valeurs que les trois chiffres du haut de la page, jamais saisies dans le <head>.
+def partage(page, Z):
+    titre = f"Bilan 2026 de Démarche Numérique : {Z['deposes_26']} dossiers déposés"
+    texte = (f"{Z['h_deposes']} en un an. {Z['a_tous_26']} champs demandés à tous en médiane, sans baisse ; {Z['adapt0_26']} des démarches publiées en 2026 "
+             f"s'adaptent à la situation de chacun, contre {Z['adapt0_25']} de celles de 2025. Données ouvertes.")
+    for p, x in (("title", titre), ("description", texte)):
+        page, k = re.subn(rf'(<meta property="og:{p}" content=")[^"]*(">)', lambda m: m[1] + escape(x) + m[2], page)
+        if k != 1: raise SystemExit(f"Balise og:{p} absente ou en double dans la page")
+    return page
 
 
 # Seuls nombres admis hors des zones : dates, années, numéros de partie, et ces définitions.
