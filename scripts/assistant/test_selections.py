@@ -18,7 +18,7 @@ Contrôles de propriété (consigne du 1er décembre 2026), une phrase par ligne
 - P5 chaque fiche imposée par l'éditeur (editeur.fiche_imposee) vise une démarche candidate, existe dans l'index, porte sa
   raison et n'est imposée qu'une fois.
 """
-import argparse, json, sys
+import argparse, json, re, sys
 from datetime import date
 from pathlib import Path
 
@@ -133,6 +133,12 @@ for fichier, cle_l, cur, prev in (("plus_demandees.json", "demarche_numerique", 
 for fichier, d, lignes, champ in (("plus_demandees.json", pd, pd.get("candidates_demarche_numerique", []) + pd["demarche_numerique"], "cle"),
                                   ("a_la_une.json", au, au["retenues"] + au["suivantes"], "cle")):
     for m in d["editeur"].get("epingle", []):
+        # Numéro (« DN-140542 ») : cette démarche-là, parmi les lignes retenues ; cas faux, la même sélection sans elle.
+        if re.fullmatch(r"DN-\d+", m):
+            vue = lambda l: any(m in x["ids"] for x in l)
+            verifie(f"P4 {fichier} : la démarche épinglée {m} est retenue ; cas faux (ligne retirée) vu", vue(d["retenues"]) and not vue([x for x in d["retenues"] if m not in x["ids"]]),
+                    "" if vue(d["retenues"]) else "absente des lignes retenues : démarche close ?")
+            continue
         ok = any(all(w in x[champ] for w in n_(m).split()) for x in lignes)
         verifie(f"P4 {fichier} : l'épinglage « {m} » de l'éditeur retrouve une ligne", ok, "" if ok else "aucune ligne ne contient ces mots : démarche close ou renommée ?")
 

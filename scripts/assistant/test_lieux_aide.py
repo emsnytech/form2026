@@ -134,7 +134,7 @@ async def jouer(base):
                                                     c("on me menace, j'habite à Rezé", corps=page.replace(VERROU, VERROU + "false && ")))
         choix = "(!COMMUNE.devine || mairie || nommee)"
         h = functools.partial(hors_encart, nav, sem, base); test = 'L && L.codes.length === 1 && L.deps[0] === dep ? '
-        H9 = await asyncio.gather(h("naturalisation à Rezé"), h("naturalisation Rezé"), h("mon espace santé, j'habite en Gironde"), h("naturalisation à Rezé", page.replace(test, "false ? ").replace(choix, "(!COMMUNE.devine || mairie)")))
+        H9 = await asyncio.gather(h("permis de conduire à Rezé"), h("permis de conduire Rezé"), h("mon espace santé, j'habite en Gironde"), h("permis de conduire à Rezé", page.replace(test, "false ? ").replace(choix, "(!COMMUNE.devine || mairie)")))
         k = functools.partial(guichets, nav, sem, base); Q10 = ["acte de naissance", "inscription liste électorale", "congé parental dans la fonction publique"]
         S10, N10, H10, F10 = await asyncio.gather(asyncio.gather(*[k(q, "44400") for q in Q10]), asyncio.gather(*[k(q + " à Rezé") for q in Q10]), k("acte de naissance à Saint-Denis"),
                                                   k("acte de naissance à Rezé", corps=page.replace(choix, "(!COMMUNE.devine || mairie)")))

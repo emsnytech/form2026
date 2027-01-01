@@ -250,6 +250,8 @@
 {"nom": "RECTORAT DE L'ACADEMIE DE MONTPELLIER", "siren": "", "vers": "Rectorat de l'académie de Montpellier", "regle": "variante", "note": "SIREN inconnu, même nom à un accent près"},
 {"nom": "RECTORAT DE L'ACADEMIE DE NANTES", "siren": "", "vers": "Rectorat de l'académie de Nantes", "regle": "variante", "note": "SIREN inconnu, même nom à un accent près"},
 {"nom": "Rectorat", "siren": "174504308", "vers": "Rectorat d'Orléans-Tours", "regle": "nom déjà affiché"},
+{"nom": "Rectorat - Académie d'Aix-Marseille", "siren": "130029580", "vers": "Rectorat - Académie d'Aix-Marseille", "regle": "organisme déclaré", "note": "SIREN du rectorat de région académique ; organisme déclaré : rectorat d'Aix-Marseille (6 démarches, 1er janvier 2027)"},
+{"nom": "Rectorat - Académie d'Aix-Marseille", "siren": "171304306", "vers": "Rectorat - Académie d'Aix-Marseille", "regle": "organisme déclaré", "note": "SIREN du rectorat de l'académie ; même organisme déclaré"},
 {"nom": "Rectorat de Rennes", "siren": "173504309", "vers": "Rectorat de Rennes", "regle": "garde le nom"},
 {"nom": "Rectorat de Toulouse", "siren": "173104308", "vers": "Rectorat de Toulouse", "regle": "garde le nom"},
 {"nom": "Rectorat de Toulouse", "siren": "178104311", "vers": "DSDEN du Tarn", "regle": "nom officiel"},

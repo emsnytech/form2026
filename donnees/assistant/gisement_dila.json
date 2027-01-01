@@ -1,11 +1,11 @@
 {
  "source": "Export de la DILA, ressources service-public (codes R), fichiers XML des trois archives ; balises PivotLocal, NbEtapes, Cout, Delai, Calendrier, Recours. Ne lit pas OuSAdresser ni OuSAdresserSupport.",
  "dates_export": {
-  "particuliers": "2026-12-24",
-  "professionnels": "2026-12-24",
+  "particuliers": "2027-01-01",
+  "professionnels": "2027-01-01",
   "associations": "2026-05-20"
  },
- "ressources_lues": 3760,
+ "ressources_lues": 3761,
  "ressources": {
   "R83": {
    "type": "Formulaire",
@@ -1018,14 +1018,14 @@
   },
   "R1970": {
    "type": "Formulaire",
-   "cerfa": "13410*13",
+   "cerfa": "13410*14",
    "pivot": [
     "mairie"
    ]
   },
   "R1976": {
    "type": "formulaireNG",
-   "cerfa": "13407*11",
+   "cerfa": "13407*12",
    "pivot": [
     "mairie"
    ],
@@ -1040,14 +1040,14 @@
   },
   "R1978": {
    "type": "Formulaire",
-   "cerfa": "13408*14",
+   "cerfa": "13408*15",
    "pivot": [
     "mairie"
    ]
   },
   "R1980": {
    "type": "formulaireNG",
-   "cerfa": "13405*15",
+   "cerfa": "13405*16",
    "pivot": [
     "mairie",
     "prefecture",
@@ -1071,7 +1071,7 @@
   },
   "R1995": {
    "type": "formulaireNG",
-   "cerfa": "16703*03",
+   "cerfa": "16703*04",
    "pivot": [
     "mairie",
     "prefecture",
@@ -1106,7 +1106,7 @@
   },
   "R2028": {
    "type": "Formulaire",
-   "cerfa": "16702*03",
+   "cerfa": "16702*04",
    "pivot": [
     "mairie"
    ]
@@ -1120,7 +1120,7 @@
   },
   "R2034": {
    "type": "Formulaire",
-   "cerfa": "16701*03",
+   "cerfa": "16701*04",
    "pivot": [
     "mairie"
    ]
@@ -1486,7 +1486,7 @@
   },
   "R10692": {
    "type": "formulaireNG",
-   "cerfa": "12231*09",
+   "cerfa": "12231*10",
    "etapes": {
     "n": 5
    },
@@ -1672,7 +1672,7 @@
   },
   "R11637": {
    "type": "formulaireNG",
-   "cerfa": "13406*17",
+   "cerfa": "13406*18",
    "pivot": [
     "mairie",
     "prefecture",
@@ -3896,7 +3896,7 @@
   },
   "R20835": {
    "type": "formulaireNG",
-   "cerfa": "13409*17",
+   "cerfa": "13409*18",
    "pivot": [
     "mairie",
     "prefecture",
@@ -4046,7 +4046,7 @@
   },
   "R21378": {
    "type": "Formulaire",
-   "cerfa": "16297*05",
+   "cerfa": "16297*06",
    "pivot": [
     "mairie"
    ]
@@ -5189,7 +5189,7 @@
   },
   "R36008": {
    "type": "Formulaire",
-   "cerfa": "10400*28",
+   "cerfa": "10400*29",
    "pivot": [
     "msa"
    ]
@@ -5413,6 +5413,13 @@
     "prefecture"
    ]
   },
+  "R38209": {
+   "type": "lettreTypeNG",
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
+  },
   "R38493": {
    "type": "Formulaire",
    "cerfa": "15221",
@@ -5527,6 +5534,13 @@
   "R39634": {
    "type": "Formulaire",
    "cerfa": "13445",
+   "pivot": [
+    "sie"
+   ]
+  },
+  "R39637": {
+   "type": "Formulaire",
+   "cerfa": "15947",
    "pivot": [
     "sie"
    ]
@@ -6296,7 +6310,7 @@
     "n": 3
    },
    "cout": {
-    "texte": "3,85 € frais d'affranchissement inclus",
+    "texte": "3,88 € frais d'affranchissement inclus",
     "classe": "montant"
    },
    "delai": {
@@ -6799,7 +6813,7 @@
     "n": 3
    },
    "cout": {
-    "texte": "3,85 €, frais d'affranchissement inclus",
+    "texte": "3,88 €, frais d'affranchissement inclus",
     "classe": "montant"
    },
    "calendrier": "Vérifier que l' adresse sur le certificat d'immatriculation du véhicule est à jour, car elle est utilisée pour expédier la vignette Crit'Air"
@@ -6820,7 +6834,7 @@
   },
   "R46801": {
    "type": "Formulaire",
-   "cerfa": "15656*06",
+   "cerfa": "15656*07",
    "pivot": [
     "asp"
    ]
@@ -7857,13 +7871,6 @@
     "ddpp"
    ]
   },
-  "R50401": {
-   "type": "Formulaire",
-   "cerfa": "11363*04",
-   "pivot": [
-    "msa"
-   ]
-  },
   "R50432": {
    "type": "selNG",
    "etapes": {
@@ -8002,7 +8009,7 @@
   "R50828": {
    "type": "selNG",
    "cout": {
-    "texte": "7,25 €",
+    "texte": "7,50 €",
     "classe": "montant"
    }
   },
@@ -9333,7 +9340,7 @@
     "n": 4
    },
    "cout": {
-    "texte": "5,11 € (frais d'affranchissement inclus)",
+    "texte": "5,31 € (frais d'affranchissement inclus)",
     "classe": "montant"
    },
    "delai": {
@@ -11203,7 +11210,7 @@
   },
   "R70975": {
    "type": "Formulaire",
-   "cerfa": "16700*03",
+   "cerfa": "16700*04",
    "pivot": [
     "mairie"
    ]
@@ -11924,7 +11931,7 @@
   },
   "R75064": {
    "type": "Formulaire",
-   "cerfa": "16194*05",
+   "cerfa": "16194",
    "pivot": [
     "sie"
    ]
@@ -12780,6 +12787,23 @@
    },
    "calendrier": "Demande à déposer avant la date d’expiration du délai dont le contribuable dispose pour déclarer. En l’absence d’obligation déclarative, demande à déposer avant la date d'exigibilité de l'impôt concerné."
   },
+  "R79517": {
+   "type": "outilRechercheNG",
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
+  },
+  "R79532": {
+   "type": "simulateurNG",
+   "etapes": {
+    "n": 4
+   },
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
+  },
   "R79545": {
    "type": "outilRechercheNG",
    "cout": {
@@ -12831,11 +12855,25 @@
     "dd_fip"
    ]
   },
+  "R79852": {
+   "type": "selNG",
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
+  },
   "R79940": {
    "type": "selNG",
    "etapes": {
     "n": 4
    },
+   "cout": {
+    "texte": "Service gratuit",
+    "classe": "gratuit"
+   }
+  },
+  "R80137": {
+   "type": "outilRechercheNG",
    "cout": {
     "texte": "Service gratuit",
     "classe": "gratuit"

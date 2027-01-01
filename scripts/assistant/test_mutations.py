@@ -77,7 +77,7 @@ CAS = [  # (règle attendue, niveau attendu, script, mutation)
     ("I7", "ÉCHEC", "test_donnees.py", baisse),
     ("I7", "ÉCHEC", "test_donnees.py", hausse(11)),
     ("I7", "ALERTE", "test_donnees.py", hausse(7)),   # seuil asymétrique : une hausse de 7 % alerte sans bloquer
-    ("T DN-161645", "ÉCHEC", "test_donnees.py", lambda d: d.update({"index.json": [r for r in ix(d) if r["id"] != "DN-161645"]})),
+    ("T DN-69348", "ÉCHEC", "test_donnees.py", lambda d: d.update({"index.json": [r for r in ix(d) if r["id"] != "DN-69348"]})),
     ("T DN-138339", "ÉCHEC", "test_donnees.py", lambda d: ix(d).append({"k": "dn", "id": "DN-138339", "t": "Bourse départementale d'études 2026-2027", "o": "CD Aube", "u": "bourse", "dep": "10", "po": "dep"})),
     # Extraits Services Publics+ (retours_spp.json) : un courriel dans un extrait, quatre extraits pour une cible, une fiche qui
     # n'affiche plus de vigilance mais garde son repli.

@@ -704,6 +704,153 @@
      }
     }
    ]
+  },
+  {
+   "date": "2027-01-01",
+   "colonnes": [
+    "numero",
+    "etat",
+    "date_publication",
+    "dossiers",
+    "siret",
+    "organisme",
+    "type_organisme",
+    "departement",
+    "titre",
+    "service"
+   ],
+   "total": 45799,
+   "publiees": 13753,
+   "depubliees": 693,
+   "closes": 31353,
+   "dossiers": 20737415,
+   "organismes": 1998,
+   "par_type": {
+    "service_deconcentre_de_l_etat": 21651,
+    "administration_centrale": 6900,
+    "autre": 5825,
+    "etablissement_enseignement": 4298,
+    "collectivite_territoriale": 4170,
+    "operateur_d_etat": 2134,
+    "non renseigné": 693,
+    "association": 128
+   },
+   "precedent": "2026-12-24",
+   "jours": 8,
+   "ajoutees": 94,
+   "retirees": 7,
+   "dossiers_delta": 57592,
+   "ajouts_par_type": {
+    "service_deconcentre_de_l_etat": 38,
+    "autre": 23,
+    "administration_centrale": 20,
+    "collectivite_territoriale": 9,
+    "etablissement_enseignement": 2,
+    "operateur_d_etat": 2
+   },
+   "ajouts_top_organismes": [
+    [
+     "Ministère de l'Intérieur",
+     5
+    ],
+    [
+     "DGALN/DEB/CASP Police et SD",
+     3
+    ],
+    [
+     "Préfecture du Pas-de-Calais",
+     3
+    ],
+    [
+     "SDIS 17",
+     3
+    ],
+    [
+     "Assurance maladie",
+     2
+    ]
+   ],
+   "organismes_entrants": [
+    [
+     "Assurance maladie",
+     2
+    ],
+    [
+     "DDETS de l'Hérault",
+     1
+    ],
+    [
+     "Préfecture de l'Essonne",
+     1
+    ],
+    [
+     "SDIS de la Charente, Préfecture de la Charente, Ministère de l'intérieur",
+     1
+    ],
+    [
+     "Service administratif régional de la cour d'appel de Toulouse",
+     1
+    ]
+   ],
+   "ajouts_plus_de_dossiers": [
+    [
+     "DN-162314",
+     19,
+     "Ministère de la Culture"
+    ],
+    [
+     "DN-166208",
+     17,
+     "Préfecture de la Seine-Saint-Denis et organismes rattachés"
+    ],
+    [
+     "DN-166117",
+     13,
+     "d'un excellent organisme"
+    ],
+    [
+     "DN-162026",
+     12,
+     "CAF 13"
+    ],
+    [
+     "DN-161153",
+     10,
+     "préfecture de la Martinique"
+    ]
+   ],
+   "par_semaine": {
+    "ajoutees": 82.2,
+    "retirees": 6.1,
+    "total": 76.1,
+    "publiees": -105.9,
+    "dossiers": 50393.0,
+    "organismes": 4.4
+   },
+   "points": [
+    {
+     "regle": "A",
+     "libelle": "publiées : variation de -0,76 % par semaine, au-delà du seuil de 0,5 %",
+     "chiffres": {
+      "avant": 13874,
+      "apres": 13753,
+      "ecart": -121,
+      "jours": 8,
+      "pct_semaine": -0.76
+     }
+    },
+    {
+     "regle": "F",
+     "libelle": "publiées en baisse alors que le total monte : plus de fermetures que d'ouvertures",
+     "chiffres": {
+      "publiees_avant": 13874,
+      "publiees_apres": 13753,
+      "total_avant": 45712,
+      "total_apres": 45799,
+      "closes_ecart": 208
+     }
+    }
+   ]
   }
  ]
 }

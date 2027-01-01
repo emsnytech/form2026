@@ -567,10 +567,11 @@ verifie('AD cas faux : une variation de 6 % au-delà du repère (3 266 France se
 // Démarche préfectorale ou départementale sans territoire : département seul, une ligne par département qui la propose en ligne,
 // puis le contact de la préfecture (Annuaire, ou_aller.js).
 { const C=M.choisir(ix,'ACD',{k:20}), V=M.departementsEnLigne(ix,'ACD'), ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8');
-  // 77 et 78 depuis l'export du 8 décembre 2026 : l'ACD de l'Essonne (DN-64214, « Accord collectif départemental de l'Essonne
+  // 77 seul depuis l'export du 1er janvier 2027 : l'ACD des Yvelines (DN-132069) a fermé ce jour. Décision de Philippe.
+  // Avant, 77 et 78 depuis l'export du 8 décembre 2026 : l'ACD de l'Essonne (DN-64214, « Accord collectif départemental de l'Essonne
   // 2022-2024 ») est close (fermeture le 6 décembre 2026) et aucune autre ACD de l'Essonne n'est publiée.
-  verifie('DP1 « ACD » : le lieu est demandé, une ligne par département (77, 78) ; la page demande le département seul et donne ensuite le contact de la préfecture',
-    C.demanderLieu&&V.map(v=>v.dep).join(',')==='77,78'&&/deps-en-ligne/.test(ou)&&/types = \["prefecture"\]/.test(ou)&&/async function contactsUtiles/.test(ou), V.map(v=>v.dep+' '+v.r.id).join(' ; ')); }
+  verifie('DP1 « ACD » : le lieu est demandé, une ligne par département (77) ; la page demande le département seul et donne ensuite le contact de la préfecture',
+    C.demanderLieu&&V.map(v=>v.dep).join(',')==='77'&&/deps-en-ligne/.test(ou)&&/types = \["prefecture"\]/.test(ou)&&/async function contactsUtiles/.test(ou), V.map(v=>v.dep+' '+v.r.id).join(' ; ')); }
 // Affichage des réponses : une ligne par élément, « Contacts utiles » à la fin (Annuaire seulement), l'assistant ne parle pas de lui.
 { const page=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8'), ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8');
   const cons=(page.match(/function consigne\(q\) \{[\s\S]*?\n\}/)||[''])[0];
@@ -615,10 +616,10 @@ verifie('AD cas faux : une variation de 6 % au-delà du repère (3 266 France se
     &&/id="voir-carte" href="\$\{esc\(lienCarte\(TETE\.id\)\)\}"/.test(ou)&&/if \(!TETE\) \{ slot\.innerHTML = ""; return; \}/.test(ou)&&/\["pointerdown", "focus", "mouseover", "click"\]/.test(ou)
     &&/majLiensCarte\(\);\s*return;/.test(ou)&&/window\.LIEU_CONNU = c \? `\$\{c\.nom\} \(\$\{c\.dep\}\)` : ""; majLiensCarte\(\);/.test(ou)&&!/href="\$\{esc\(REPERTOIRE\)\}"/.test(ou)
     &&(()=>{ const vm=require('vm'), cx={REPERTOIRE:'https://x/p.html',encodeURIComponent,COMMUNE:null,CP:''}; const f=vm.runInNewContext(ou.match(/const lienCarte = (\(id\) => [^;]+);/)[1],cx);
-       const a=f('SP-F2882'); cx.COMMUNE={code:'44109'}; const b=f('DN-161645'); cx.CP='44000'; const c=f('DN-161645'); cx.COMMUNE=null; const d=f('DN-161645');
+       const a=f('SP-F2882'); cx.COMMUNE={code:'44109'}; const b=f('DN-69348'); cx.CP='44000'; const c=f('DN-69348'); cx.COMMUNE=null; const d=f('DN-69348');
        // Cohérence avec ouvrirLienProfond : le motif de la page FORM relit chaque adresse produite.
        const mo=new RegExp(ou.match(/const m = \/(\^#d=.+?\$)\/\.exec\(location\.hash/)[1]);
-       return a==='https://x/p.html#d=SP-F2882'&&b==='https://x/p.html#d=DN-161645&c=44109'&&c==='https://x/p.html#d=DN-161645&c=44109&cp=44000'&&d==='https://x/p.html#d=DN-161645'
+       return a==='https://x/p.html#d=SP-F2882'&&b==='https://x/p.html#d=DN-69348&c=44109'&&c==='https://x/p.html#d=DN-69348&c=44109&cp=44000'&&d==='https://x/p.html#d=DN-69348'
          &&f('')==='https://x/p.html'&&f(undefined)==='https://x/p.html'&&[a,b,c,d].every(u=>mo.test(u.slice(u.indexOf('#'))))&&mo.exec('#d=DN-1&c=44109&cp=44000')[3]==='44000'&&!mo.test('#d=DN-1&cp=44000'); })()
     &&/\^#d=\(\(\?:DN\|SP\)-\[A-Z\]\?\\d\+\)\(\?:&c=/.test(ou)&&/window\.ouvrirLienProfond\(\)/.test(page)&&/OUVRIR_CARTE = true;/.test(ou)&&/if \(OUVRIR_CARTE && b0\)/.test(ou), '');
   // France services (consigne du 1er décembre 2026) : choisirFS, plafonner, inviterFS, évalués sur les vraies données.
@@ -654,13 +655,14 @@ verifie('AD cas faux : une variation de 6 % au-delà du repère (3 266 France se
       /COMMUNE = c; CP = c \? cpSaisi : "";/.test(ou)&&/poser\(l\[0\], false, v\)/.test(ou)&&/COMMUNE = null; CP = "";/.test(ou)&&!/history\.(push|replace)State[^;]*CP/.test(ou)); }
   // Contacts utiles : (a) contact publié pour la démarche, (b) guichet de l'Annuaire, (c) lien vers l'Annuaire en dernier recours.
   const SP=JSON.parse(fs.readFileSync(path.join(D,'contacts_sp.json'),'utf8')), dnf=fs.readdirSync(path.join(D,'contacts_dn')).filter(f=>/^\d\d\.json$/.test(f));
-  const CD=JSON.parse(fs.readFileSync(path.join(D,'contacts_dn',String(161645%20).padStart(2,'0')+'.json'),'utf8')), tu=CD.demarches['DN-161645'], CK=Object.fromEntries(CD.champs.map((k,i)=>[k,i]));
+  // DN-138222 depuis le 1er janvier 2027 (DN-161645 est close) : démarche nationale dont la page publie un numéro de remplissage (huit zéros), lu ce jour.
+  const CD=JSON.parse(fs.readFileSync(path.join(D,'contacts_dn',String(138222%20).padStart(2,'0')+'.json'),'utf8')), tu=CD.demarches['DN-138222'], CK=Object.fromEntries(CD.champs.map((k,i)=>[k,i]));
   const tous=dnf.flatMap(f=>Object.values(JSON.parse(fs.readFileSync(path.join(D,'contacts_dn',f),'utf8')).demarches));
   const fictif=tous.filter(v=>{const d=(v[CK.tel]||'').replace(/\D/g,''); return d.length===10&&new Set(d.slice(2)).size===1;});
   const sansCp=tous.filter(v=>v[CK.adresse]&&!/(^|\D)\d{5}(\D|$)/.test(v[CK.adresse])&&!(/\d/.test(v[CK.adresse])&&/(^|[^\p{L}])(rue|avenue|av\.|boulevard|bd|place|quai|chemin|all[ée]e|route|impasse|cours|square|esplanade|parvis|rond-point|voie|promenade|passage|cit[ée]|lieu-dit|BP|CS|TSA)(?![\p{L}])/iu.test(v[CK.adresse])));
   const agent=tous.filter(v=>[CK.nom,CK.adresse,CK.horaires].some(k=>/(^|[^\w])(M\.|Mr\.?|Mme|Mlle|Madame|Monsieur|Mademoiselle)(?![\w])/i.test(v[k]||'')));
-  verifie('CU1 « Contacts utiles » : contact du service publié par Démarche Numérique en premier (aide aux petites entreprises, troubles urbains : la préfecture de région, son adresse, ses horaires, sans le numéro de remplissage (huit zéros)) ; aucun nom d\'agent ; puis le guichet de l\'Annuaire (pour une démarche nationale, même quand elle publie son contact), l\'Annuaire seulement en dernier recours',
-    dnf.length===20&&tu&&/Préfecture de région/.test(tu[CK.nom])&&/75008/.test(tu[CK.adresse])&&tu[CK.tel]===''&&tu[CK.horaires]&&!fictif.length&&!sansCp.length&&!agent.length
+  verifie('CU1 « Contacts utiles » : contact du service publié par Démarche Numérique en premier (DN-138222, API meublés : la Direction générale des entreprises, son adresse, ses horaires, sans le numéro de remplissage (huit zéros)) ; aucun nom d\'agent ; puis le guichet de l\'Annuaire (pour une démarche nationale, même quand elle publie son contact), l\'Annuaire seulement en dernier recours',
+    dnf.length===20&&tu&&ix.recs[ix.byId.get('DN-138222')].po==='nat'&&/DIRECTION GENERALE DES ENTREPRISES/.test(tu[CK.nom])&&/75013/.test(tu[CK.adresse])&&tu[CK.tel]===''&&tu[CK.horaires]&&!fictif.length&&!sansCp.length&&!agent.length
     &&ou.indexOf('contactsPublies(tete)')<ou.indexOf('services(lieu.code, types)')&&/if \(A\.dn && portee\(tete\) !== "nat"\) return afficher\(\[\]\)/.test(ou)&&/lignes\.length \? lignes\.join\(""\) : A\.lignes\.length \? "" : repli/.test(ou), tu&&tu.join(' | '));
   const f2991=(SP.fiches['SP-F2991']||[]).map(i=>SP.lieux[i]);
   verifie('CU2 fiche service-public : « Où s\'adresser » (DILA) lu pour chaque fiche, un lieu à guichet local donne son type de l\'Annuaire (pivot), les autres leur lien ou leurs coordonnées publiées ; un service en ligne prend la fiche la plus précise qui le cite',
@@ -704,24 +706,26 @@ verifie('AD cas faux : une variation de 6 % au-delà du repère (3 266 France se
     &&/ti-scale/.test(page)&&/ti-lock/.test(page)&&/ti-world/.test(page)&&/ti-paperclip/.test(page)&&/compact:/.test(ou)&&/const aides = document\.querySelectorAll\("li\.aide-dem"\)/.test(ou), tous.length+' démarches ; sites DN : '+siteDN.length+' ; DPO sans lien : '+dpoNu.length); }
 // Démarche déclarée pour plusieurs ministères (« zones » du descriptif) : le nombre sur la ligne, la liste dans le « ? » (consigne du 30 novembre).
 { const META=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','index_meta.json'),'utf8')), B=(i)=>{const k=ix.byId.get(i);return k===undefined?null:ix.recs[k];};
-  const t=B('DN-161645'), D=M.detailSymboles(t,META).map(d=>d.texte).join(' | '), un=ix.recs.filter(r=>r.k==='dn'&&!r.z).length;
-  verifie('OM1 « Aide pour les petites entreprises… » (DN-161645) : deux ministères déclarés (Économie, Intérieur), nommés dans le « ? » ; une démarche à un seul ministère reste inchangée',
-    (t.z||[]).length===2&&/Économie/.test(t.z[0])&&/Intérieur/.test(t.z[1])&&/Ministères : Ministère de l’Économie[^|]*; Ministère de l’Intérieur/.test(D)&&un>11000&&ix.recs.every(r=>!r.z||r.z.length>=2), D); }
+  // DN-69348 depuis le 1er janvier 2027 : même particularité que DN-161645, close (deux ministères, portée corrigée en nationale).
+  const t=B('DN-69348'), D=M.detailSymboles(t,META).map(d=>d.texte).join(' | '), un=ix.recs.filter(r=>r.k==='dn'&&!r.z).length;
+  verifie('OM1 médaille d\'honneur du travail (DN-69348) : deux ministères déclarés (Travail, Intérieur), nommés dans le « ? » ; une démarche à un seul ministère reste inchangée',
+    (t.z||[]).length===2&&/Travail/.test(t.z[0])&&/Intérieur/.test(t.z[1])&&/Ministères : Ministère du Travail[^|]*; Ministère de l’Intérieur/.test(D)&&un>11000&&ix.recs.every(r=>!r.z||r.z.length>=2), D); }
 // Repli de la description : il se referme (titre « Réduire » une fois ouvert, clic sur le texte) — consigne du 30 novembre.
 { const page=fs.readFileSync(path.join(__dirname,'..','..','trouver-sa-demarche.html'),'utf8'), ou=fs.readFileSync(path.join(__dirname,'ou_aller.js'),'utf8');
   verifie('DS1 description dépliée : le titre reste visible (« Réduire ») et un clic sur le texte la referme',
     !/details\.desc\[open\]>summary\{display:none\}/.test(page)&&/class="desc-r">Réduire</.test(page)&&/details\.desc\[open\] \.desc-r\{display:inline/.test(page)&&/querySelector\("\.desc-txt"\)\.addEventListener\("click", \(\) => \{ dd\.open = false; \}\)/.test(ou), ''); }
 // Cas signalés par l'éditeur (29 novembre) : titre saisi en entier ; territoire du titre, pas l'adresse de l'organisme.
 { const G="Intempéries 30 septembre et 1er octobre 2026 dans le Gard - Demande d'indemnisation des dégâts subis par les collectivités territoriales et leurs groupements";
-  const T="Aide pour les petites entreprises les plus affectées par les dommages subis lors des troubles urbains intervenus en marge des manifestations ayant eu lieu entre le 17 octobre et le 19 novembre 2026";
+  // RF2 : DN-106638 depuis le 1er janvier 2027 (DN-161645 est close) : démarche nationale au titre aussi long.
+  const T="DEMANDE DE REMBOURSEMENT D'ACCISE SUR LES PRODUITS PETROLIERS DES EXPLOITANTS DE TAXIS ET TRANSPORTEURS ROUTIERS N’AYANT PAS D’OBLIGATION DE DECLARATION DE LA TVA EN FRANCE";
   const B=(i)=>{const k=ix.byId.get(i);return k===undefined?null:ix.recs[k];}, META=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','index_meta.json'),'utf8'));
   const CG=M.choisir(ix,G,{k:20}), CT=M.choisir(ix,T,{k:20}), g=B('DN-160382');
   const U=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','donnees','assistant','a_la_une.json'),'utf8')).retenues.find(x=>(x.ids||[]).includes('DN-160382'));
   const RL=U?M.reponseLigne(ix,U,{}):null;
   verifie('RF1 « Intempéries … dans le Gard … » saisi en entier : « Votre démarche » DN-160382, du Gard (30) et non de Paris (adresse du ministère déclarant, gardée dans dep_declare) ; une seule démarche (pas « Vos démarches ») ; sans question de département depuis « À la une » ; pas de FranceConnect (collectivités)',
     CG.principal===g&&g.dep==='30'&&g.dep_declare==='75'&&!M.besoins(ix,G,{}).length&&M.titreSaisi(ix,G)===g&&(!RL||(RL.principal===g&&!RL.question))&&!M.symboles(g,META).simp.some(x=>x.cle==='fc'), (CG.principal&&CG.principal.id)+' '+g.dep+' '+(RL&&RL.question));
-  verifie('RF2 « Aide pour les petites entreprises … troubles urbains … » saisi en entier : « Votre démarche » DN-161645, une seule démarche',
-    CT.principal&&CT.principal.id==='DN-161645'&&!M.besoins(ix,T,{}).length, CT.principal&&CT.principal.id); }
+  verifie('RF2 « Demande de remboursement d\'accise … taxis et transporteurs routiers … » saisi en entier : « Votre démarche » DN-106638, une seule démarche',
+    CT.principal&&CT.principal.id==='DN-106638'&&!M.besoins(ix,T,{}).length, CT.principal&&CT.principal.id); }
 // ---------- Tolérance aux fautes (Moteur.corriger, appliquée par la page à la recherche simple) : mêmes réponses qu'avec
 // l'orthographe correcte, aucune correction sur un lieu, un mot courant ou une question des tests ci-dessus.
 console.log('\n=== Fautes de frappe et d\'orthographe');
@@ -892,8 +896,11 @@ console.log('\n=== Fautes de frappe et d\'orthographe');
   // Exceptions de la recherche des lectures : communes candidates (x.dep === c[0].dep), préfectures (P.prefectures).
   const src=['moteur.js','ou_aller.js'].map(f=>[f,require('fs').readFileSync(require('path').join(__dirname,f),'utf8')]);
   const lectures=src.flatMap(([f,t])=>t.split('\n').map((l,i)=>[f,i+1,l]).filter(([,,l])=>/\b(?:r|x)\.dep\b/.test(l)&&!/const depEffectif|x\.dep === c\[0\]\.dep|P\.prefectures/.test(l)).map(([f,i])=>f+':'+i));
-  const DLs=ix.recs.filter(r=>r.dl), pb=[];
-  for (const r of DLs) { const l=id=>M.search(ix,r.t,{dep:id,k:20}).some(y=>y.r.id===r.id); if (!l(r.dl)) pb.push(r.id+' absent de '+r.dl); if (l(r.dep)) pb.push(r.id+' encore dans '+r.dep); }
+  // Deux exceptions nommées (décision de Philippe, 1er janvier 2027) : anciennes sessions, derrière des titres presque identiques.
+  const EXC=['DN-98585 absent de 78','DN-126007 absent de 59'];
+  const DLs=ix.recs.filter(r=>r.dl), vus=[];
+  for (const r of DLs) { const l=id=>M.search(ix,r.t,{dep:id,k:20}).some(y=>y.r.id===r.id); if (!l(r.dl)) vus.push(r.id+' absent de '+r.dl); if (l(r.dep)) vus.push(r.id+' encore dans '+r.dep); }
+  const pb=vus.filter(x=>!EXC.includes(x)); for (const x of EXC) if (!vus.includes(x)) console.log('        exception DL devenue inutile, à retirer : '+x);
   const indre=M.search(ix,'premiere demande titre de sejour',{dep:'75',k:20}).map(y=>y.r.id).filter(id=>['DN-133831','DN-127406'].includes(id));
   verifie(`DL ${DLs.length} démarches avec dl : M.depEffectif(dl, dep) = dl, seule lecture du département (${lectures.length} autre) ; trouvées dans leur département du lieu, plus dans leur ancien dep ; « premiere demande titre de sejour » à Paris sans les formulaires de la préfecture de l'Indre`,
     M.depEffectif({dl:'36',dep:'75'})==='36' && M.depEffectif({dep:'75'})==='75' && M.depEffectif({})==='' && !lectures.length && DLs.length>0 && !pb.length && !indre.length,

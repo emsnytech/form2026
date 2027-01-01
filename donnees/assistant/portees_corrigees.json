@@ -2,13 +2,6 @@
   "objet": "Portées corrigées par l'éditeur pour l'index du répertoire « Où faire sa démarche ? » : liste éditoriale, jamais de règle automatique. build_index.py applique la portée retenue (nat : nationale, dep : départementale, inc : locale, département inconnu) et garde dans l'index la portée et le département déclarés (po_declaree, dep_declare). Une référence absente de l'export est signalée. « commune » (facultatif, code Insee) : démarche réservée à une commune ; jamais « Votre démarche » si la question ne nomme pas cette commune (champ « co » de l'index).",
   "corrections": [
     {
-      "id": "DN-161645",
-      "portee": "nat",
-      "departement": "",
-      "motif": "aide nationale, décret n° 2026-1064 ; déclarée Préfecture de région, 75",
-      "date": "2026-11-22"
-    },
-    {
       "id": "DN-69348",
       "portee": "nat",
       "departement": "",
@@ -136,11 +129,11 @@
       "date": "2026-12-11"
     },
     {
-      "id": "DN-162941",
-      "portee": "nat",
-      "departement": "",
-      "motif": "aide instruite par la DGFiP, cellule GNR-BTP ; déclarée à Paris, 75",
-      "date": "2026-12-24"
+      "id": "DN-161502",
+      "portee": "dep",
+      "departement": "75",
+      "motif": "site parisien (après-midis ludiques pour les retraités des MEF d'Île-de-France) ; déclarée nationale, Service des ressources humaines",
+      "date": "2026-12-08"
     },
     {
       "id": "DN-105841",
@@ -181,6 +174,13 @@
       "commune": "44131",
       "motif": "déclaration de vente au déballage à Pornic",
       "date": "2026-12-26"
+    },
+    {
+      "id": "DN-140542",
+      "portee": "nat",
+      "departement": "",
+      "motif": "démarche nationale de demande du congé supplémentaire de naissance, pour tous les assurés des régimes des salariés et des indépendants ; l'organisme déclaré est « votre organisme d'assurance maladie de rattachement » ; le 75 est le département du SIRET de la Caisse nationale de l'assurance maladie",
+      "date": "2027-01-01"
     }
   ]
 }

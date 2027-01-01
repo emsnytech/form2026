@@ -112,6 +112,26 @@
    },
    "remarque": "Jura, « Service accueil » du même établissement (DN-129003, 106401, 131279, 155023, 160395 : hébergement et repas des stagiaires), même adresse. Le SIRET n'est pas de confiance (famille dominante sous 50 % : intitulés « autre » et « enseignement supérieur ») : la règle gardait l'intitulé. Rattachées au même service que les cinq démarches de formation.",
    "decide": "arbitrage de Philippe du 10 décembre 2026 (consigne « suite 2 », PR C2)"
+  },
+  {
+   "siret": "17973001500015",
+   "intitule": "Préfecture Guyane",
+   "identite": {
+    "siret": "13002658600029",
+    "famille": "préfecture"
+   },
+   "remarque": "Guyane, 4 démarches (DN-116337, 145948, 161538, 161988) : intitulés « Préfecture Guyane » et « Préfecture - Guyane », affichées dans un service sans SIRET à côté de la « Préfecture de la Guyane ». Rattachées au même service.",
+   "decide": "décision de Philippe sur la PR 232, 1er janvier 2027"
+  },
+  {
+   "siret": "11000201100044",
+   "intitule": "Direction Départementale de Territoires de Tarn-et-Garonne, Préfecture 82, Ministère de l'Intérieur",
+   "identite": {
+    "siret": "13001122400016",
+    "famille": "direction départementale"
+   },
+   "remarque": "Tarn-et-Garonne, 3 démarches ouvertes (DN-149909, 159743, 159960 : circulation des poids lourds) : service « Bureau des Transports Exceptionnels », 2 quai de Verdun à Montauban. Le SIRET déclaré n'est pas celui de la DDT. Un nom ne se corrige que sur un service à SIRET : rattachées à la DDT (13001122400016, Annuaire), à la même adresse.",
+   "decide": "décision de Philippe sur la PR 232, 1er janvier 2027"
   }
  ],
  "noms": [
@@ -121,6 +141,48 @@
    "nom": "Direction régionale et interdépartementale de l'environnement, de l'aménagement et des transports (DRIEAT) - Île-de-France",
    "remarque": "Paris, 63 démarches (transport routier : licences TRM et TRV, registre des commissionnaires, capacité professionnelle ; éducation routière ; immobilier d'entreprise) sous le SIRET de la DRIEAT, sans fiche de l'Annuaire. Les intitulés sont ceux de plusieurs DDT (Meuse, Gard, Seine-Maritime) ou d'unités (« UD 92, DRIEAT ») : aucun ne nomme le service. Nom de la DRIEAT, comme l'Annuaire l'écrit pour ses autres fiches.",
    "decide": "relecture de la PR B (#147), 10 décembre 2026"
+  },
+  {
+   "siret": "17750151700011",
+   "departement": "75",
+   "nom": "Préfecture de police de Paris",
+   "remarque": "Paris, 78 démarches. La relecture des pages publiques faisait retenir « Cabinet du préfet de police », intitulé d'une partie des démarches. Nom gardé.",
+   "decide": "décision de Philippe, 1er janvier 2027"
+  },
+  {
+   "siret": "13002658600029",
+   "departement": "973",
+   "nom": "Préfecture de la Guyane",
+   "remarque": "Guyane, 6 démarches. La relecture des pages publiques faisait retenir l'intitulé d'une seule direction, suivi de deux ministères.",
+   "decide": "décision de Philippe, 1er janvier 2027"
+  },
+  {
+   "siret": "13000801400149",
+   "departement": "93",
+   "nom": "Agence régionale de santé Île-de-France",
+   "remarque": "Seine-Saint-Denis, 92 démarches, 13 rue du Landy à Saint-Denis : siège de l'ARS. L'Annuaire a deux fiches à ce SIRET dans le département ; la plus proche du point, la délégation départementale, était retenue.",
+   "decide": "décision de Philippe sur la PR 232, 1er janvier 2027"
+  },
+  {
+   "siret": "17800430500169",
+   "departement": "50",
+   "nom": "Rectorat - Académie d'Amiens",
+   "remarque": "5 démarches de la MCPFA (DN-101396, 147454, 152117, 152130, 162557). Le nom seul est corrigé : le département reste 50, lu dans l'adresse publiée (« 50033 LILLE cedex »). À retirer quand le lieu sera corrigé.",
+   "decide": "décision de Philippe sur la PR 232, 1er janvier 2027"
+  },
+  {
+   "siret": "13000662000012",
+   "departement": "69",
+   "nom": "DRAAF Auvergne-Rhône-Alpes",
+   "remarque": "Rhône, 4 démarches (DN-81125, 96588, 123309, 164241) : l'intitulé déclaré porte une faute de frappe.",
+   "decide": "décision de Philippe sur la PR 232, 1er janvier 2027"
+  },
+  {
+   "siret": "13001122400016",
+   "departement": "82",
+   "nom": "Direction départementale des territoires de Tarn-et-Garonne",
+   "remarque": "Tarn-et-Garonne, 4 démarches : voir la correction d'identité du même service.",
+   "decide": "décision de Philippe sur la PR 232, 1er janvier 2027"
   }
  ]
 }

@@ -1,40 +1,39 @@
 {
- "objet": "Accueil, « À la une » : proposé par la mise à jour, validé par l'éditeur. editeur.epingle (mots du titre), editeur.exclu (clés), editeur.etiquette ({clé: étiquette}).",
- "date": "2026-12-24",
+ "objet": "Accueil, « À la une » : proposé par la mise à jour, validé par l'éditeur. editeur.epingle (mots du titre, ou numéro DN-… sans condition de date), editeur.exclu (clés), editeur.etiquette ({clé: étiquette}).",
+ "date": "2027-01-01",
  "retenues": [
   {
-   "cle": "secheresse 2026",
-   "titre": "Sécheresse 2026 : aides et dérogations pour les agriculteurs",
-   "organisme": "3 démarches ouvertes",
-   "portee": "3 départements",
-   "etiquette": "Crise",
-   "dossiers": 56,
-   "publiee": "2026-12-22",
-   "echeance": null,
-   "variantes": 3,
-   "ids": [
-    "DN-164344",
-    "DN-162669",
-    "DN-160578"
-   ],
-   "requete": "sécheresse aide agriculteur dérogation",
-   "question_lieu": "Dans quel département se trouve votre exploitation ?"
-  },
-  {
-   "cle": "guichet unique collectivites locales tempete inondations",
-   "titre": "2026 - Guichet unique pour les collectivités locales - tempête et inondations Pas-de-Calais",
-   "organisme": "Direction de la citoyenneté et de la légalité",
-   "portee": "Pas-de-Calais (62)",
-   "etiquette": "Crise",
-   "dossiers": 20,
-   "publiee": "2026-11-26",
+   "cle": "conge supplementaire naissance",
+   "titre": "Demande de congé supplémentaire de naissance",
+   "organisme": "votre organisme d'assurance maladie de rattachement",
+   "portee": "nationale",
+   "etiquette": "Nouveau",
+   "dossiers": 62913,
+   "publiee": "2026-06-30",
    "echeance": null,
    "variantes": 1,
    "ids": [
-    "DN-162780"
+    "DN-140542"
    ],
-   "requete": "2026 - Guichet unique pour les collectivités locales - tempête et inondations Pas-de-Calais",
+   "requete": "Demande de congé supplémentaire de naissance",
    "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
+   "cle": "secheresse 2026",
+   "titre": "Sécheresse 2026 : aides et dérogations pour les agriculteurs",
+   "organisme": "2 démarches ouvertes",
+   "portee": "2 départements",
+   "etiquette": "Crise",
+   "dossiers": 200,
+   "publiee": "2026-12-22",
+   "echeance": null,
+   "variantes": 2,
+   "ids": [
+    "DN-160578",
+    "DN-164344"
+   ],
+   "requete": "sécheresse aide agriculteur dérogation",
+   "question_lieu": "Dans quel département se trouve votre exploitation ?"
   },
   {
    "cle": "aide paiement impaye energie menages",
@@ -42,7 +41,7 @@
    "organisme": "Nantes Métropole",
    "portee": "Loire-Atlantique (44)",
    "etiquette": "De saison",
-   "dossiers": 1193,
+   "dossiers": 1201,
    "publiee": "2022-01-28",
    "echeance": null,
    "variantes": 1,
@@ -53,44 +52,12 @@
    "question_lieu": "Dans quel département habitez-vous ?"
   },
   {
-   "cle": "aide entreprises btp utilisant gazole non routier gnr btp periode novembre",
-   "titre": "Aide aux entreprises du BTP utilisant du Gazole Non Routier (GNR-BTP) - période de novembre 2026",
-   "organisme": "DGFiP - cellule instructrice aide GNR-BTP",
-   "portee": "nationale",
-   "etiquette": "Nouveau",
-   "dossiers": 2372,
-   "publiee": "2026-12-01",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-162941"
-   ],
-   "requete": "Aide aux entreprises du BTP utilisant du Gazole Non Routier (GNR-BTP) - période de novembre 2026",
-   "question_lieu": "Dans quel département habitez-vous ?"
-  },
-  {
-   "cle": "contacter etrangers",
-   "titre": "Contacter le service étrangers de la préfecture des Alpes-Maritimes",
-   "organisme": "Préfecture - Alpes-Maritimes",
-   "portee": "Alpes-Maritimes (06)",
-   "etiquette": "Nouveau",
-   "dossiers": 1696,
-   "publiee": "2026-11-30",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-158155"
-   ],
-   "requete": "Contacter le service étrangers de la préfecture des Alpes-Maritimes",
-   "question_lieu": "Dans quel département habitez-vous ?"
-  },
-  {
    "cle": "appel manifestation interet osez ia ambassadeurs ia",
    "titre": "[Appel à manifestation d'intérêt] - Osez l'IA / Ambassadeurs IA",
    "organisme": "SEN SDRUN",
    "portee": "nationale",
    "etiquette": "Nouveau",
-   "dossiers": 1212,
+   "dossiers": 1415,
    "publiee": "2026-12-11",
    "echeance": null,
    "variantes": 1,
@@ -99,56 +66,6 @@
    ],
    "requete": "[Appel à manifestation d'intérêt] - Osez l'IA / Ambassadeurs IA",
    "question_lieu": "Dans quel département habitez-vous ?"
-  }
- ],
- "suivantes": [
-  {
-   "cle": "observatoire maisons sante pluriprofessionnelles msp",
-   "titre": "Observatoire des maisons de santé pluriprofessionnelles (MSP)",
-   "organisme": "Direction générale de l'offre de soins",
-   "portee": "nationale",
-   "etiquette": "Nouveau",
-   "dossiers": 645,
-   "publiee": "2026-11-26",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-160306"
-   ],
-   "requete": "Observatoire des maisons de santé pluriprofessionnelles (MSP)",
-   "question_lieu": "Dans quel département habitez-vous ?"
-  },
-  {
-   "cle": "candidature saisonnier sban sdis",
-   "titre": "Candidature Saisonnier SBAN 2027 au SDIS de l'Hérault",
-   "organisme": "SDIS34",
-   "portee": "Hérault (34)",
-   "etiquette": "Nouveau",
-   "dossiers": 462,
-   "publiee": "2026-12-10",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-130665"
-   ],
-   "requete": "Candidature Saisonnier SBAN 2027 au SDIS de l'Hérault",
-   "question_lieu": "Dans quel département habitez-vous ?"
-  },
-  {
-   "cle": "consultation public relative arrete prefectoral portant derogation interdiction destruction perturbation intentionnelle oiseaux espece phalacrocorax carbo sinensis grand cormoran",
-   "titre": "Consultation du public relative à l'arrêté préfectoral portant dérogation à l'interdiction de destruction et de perturbation intentionnelle d'oiseaux de l'espèce Phalacrocorax carbo sinensis (Grand Cormoran) pour la…",
-   "organisme": "Direction départementale des territoires et de la mer des Pyrénées-Atlantiques",
-   "portee": "Pyrénées-Atlantiques (64)",
-   "etiquette": "Nouveau",
-   "dossiers": 456,
-   "publiee": "2026-12-17",
-   "echeance": null,
-   "variantes": 1,
-   "ids": [
-    "DN-125272"
-   ],
-   "requete": "Consultation du public relative à l'arrêté préfectoral portant dérogation à l'interdiction de destruction et de perturbation intentionnelle d'oiseaux de l'espèce Phalacrocorax carbo sinensis (Grand Cormoran) pour la…",
-   "question_lieu": "Dans quel département habitez-vous ?"
   },
   {
    "cle": "carte stationnement titulaires autorisation stationnement ads taxi parisien",
@@ -156,7 +73,7 @@
    "organisme": "Préfecture de police / Direction des usagers et des polices administratives",
    "portee": "Paris (75)",
    "etiquette": "Nouveau",
-   "dossiers": 394,
+   "dossiers": 536,
    "publiee": "2026-12-03",
    "echeance": null,
    "variantes": 1,
@@ -167,41 +84,125 @@
    "question_lieu": "Dans quel département habitez-vous ?"
   },
   {
-   "cle": "recensement besoins materiel electoral",
-   "titre": "Recensement de vos besoins en matériel électoral - 2027",
-   "organisme": "PREF25",
-   "portee": "Doubs (25)",
+   "cle": "candidature saisonnier sban sdis",
+   "titre": "Candidature Saisonnier SBAN 2027 au SDIS de l'Hérault",
+   "organisme": "SDIS34",
+   "portee": "Hérault (34)",
    "etiquette": "Nouveau",
-   "dossiers": 356,
-   "publiee": "2026-11-30",
+   "dossiers": 466,
+   "publiee": "2026-12-10",
    "echeance": null,
    "variantes": 1,
    "ids": [
-    "DN-163610"
+    "DN-130665"
    ],
-   "requete": "Recensement de vos besoins en matériel électoral - 2027",
+   "requete": "Candidature Saisonnier SBAN 2027 au SDIS de l'Hérault",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  }
+ ],
+ "suivantes": [
+  {
+   "cle": "consultation public relative arrete prefectoral portant derogation interdiction destruction perturbation intentionnelle oiseaux espece phalacrocorax carbo sinensis grand cormoran",
+   "titre": "Consultation du public relative à l'arrêté préfectoral portant dérogation à l'interdiction de destruction et de perturbation intentionnelle d'oiseaux de l'espèce Phalacrocorax carbo sinensis (Grand Cormoran) pour la…",
+   "organisme": "Direction départementale des territoires et de la mer des Pyrénées-Atlantiques",
+   "portee": "Pyrénées-Atlantiques (64)",
+   "etiquette": "Nouveau",
+   "dossiers": 457,
+   "publiee": "2026-12-17",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-125272"
+   ],
+   "requete": "Consultation du public relative à l'arrêté préfectoral portant dérogation à l'interdiction de destruction et de perturbation intentionnelle d'oiseaux de l'espèce Phalacrocorax carbo sinensis (Grand Cormoran) pour la…",
    "question_lieu": "Dans quel département habitez-vous ?"
   },
   {
-   "cle": "inscriptions examens unites capitalisables uc",
-   "titre": "INSCRIPTIONS AUX EXAMENS PAR UNITES CAPITALISABLES (UC) EN PAYS DE LA LOIRE",
-   "organisme": "Service Régional de la formation et du Développement",
-   "portee": "Loire-Atlantique (44)",
+   "cle": "designation referents eirel elections presidentielles",
+   "titre": "Désignation des référents EIREL - élections présidentielles 2027",
+   "organisme": "Préfecture de l'Aude",
+   "portee": "Aude (11)",
    "etiquette": "Nouveau",
-   "dossiers": 341,
-   "publiee": "2026-11-30",
+   "dossiers": 387,
+   "publiee": "2026-12-07",
    "echeance": null,
    "variantes": 1,
    "ids": [
-    "DN-149170"
+    "DN-160614"
    ],
-   "requete": "INSCRIPTIONS AUX EXAMENS PAR UNITES CAPITALISABLES (UC) EN PAYS DE LA LOIRE",
+   "requete": "Désignation des référents EIREL - élections présidentielles 2027",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
+   "cle": "mise jour comptes eirel referents mairies",
+   "titre": "MISE A JOUR DES COMPTES EIREL DES REFERENTS EN MAIRIES POUR 2027",
+   "organisme": "Préfecture - Manche",
+   "portee": "Manche (50)",
+   "etiquette": "Nouveau",
+   "dossiers": 346,
+   "publiee": "2026-12-04",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-155643"
+   ],
+   "requete": "MISE A JOUR DES COMPTES EIREL DES REFERENTS EN MAIRIES POUR 2027",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
+   "cle": "journee portes ouvertes eetaae ba saintes janvier",
+   "titre": "Journée portes ouvertes de l'EETAAE / BA 722 SAINTES du 30 janvier 2027",
+   "organisme": "Base Aérienne 722",
+   "portee": "Paris (75)",
+   "etiquette": "Nouveau",
+   "dossiers": 336,
+   "publiee": "2026-12-10",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-135217"
+   ],
+   "requete": "Journée portes ouvertes de l'EETAAE / BA 722 SAINTES du 30 janvier 2027",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
+   "cle": "election presidentielle mise jour coordonnees maires",
+   "titre": "Election présidentielle 2027 - mise à jour des coordonnées des maires",
+   "organisme": "Préfecture - Ardennes",
+   "portee": "Ardennes (08)",
+   "etiquette": "Nouveau",
+   "dossiers": 302,
+   "publiee": "2026-12-10",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-163033"
+   ],
+   "requete": "Election présidentielle 2027 - mise à jour des coordonnées des maires",
+   "question_lieu": "Dans quel département habitez-vous ?"
+  },
+  {
+   "cle": "ami developpement economique filiere francaise art vivre",
+   "titre": "AMI - Développement économique de la filière française \"Art de vivre\"",
+   "organisme": "Direction générale des Entreprises",
+   "portee": "nationale",
+   "etiquette": "Nouveau",
+   "dossiers": 299,
+   "publiee": "2026-12-18",
+   "echeance": null,
+   "variantes": 1,
+   "ids": [
+    "DN-144219"
+   ],
+   "requete": "AMI - Développement économique de la filière française \"Art de vivre\"",
    "question_lieu": "Dans quel département habitez-vous ?"
   }
  ],
  "source": "Démarches publiées depuis moins de 30 jours, et démarches de saison (saisons.json) ; descriptif de Démarche Numérique",
  "editeur": {
-  "epingle": [],
+  "epingle": [
+   "DN-140542"
+  ],
   "exclu": [
    "action clasac billets parc asterix saison",
    "aide paiement impaye energie professionnels",
@@ -211,7 +212,8 @@
    "pack crise construire resilience industrielle face stress environnementaux",
    "declaration centre controles techniques v2",
    "declaration prix controles techniques v3",
-   "pref30 paiement subvention detr dsil fnadt dsid dpv dsec til pite fonds vert"
+   "pref30 paiement subvention detr dsil fnadt dsid dpv dsec til pite fonds vert",
+   "travaux reduction vulnerabilite programme action prevention inondations rvpapi subvention titre fonds prevention risques naturels majeurs"
   ],
   "etiquette": {}
  }

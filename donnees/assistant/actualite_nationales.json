@@ -1,11 +1,11 @@
 {
  "objet": "Propositions d'actualité pour la colonne « Démarches nationales », régénérées à chaque mise à jour par scripts/assistant/actualite.py. Ne changent pas l'affichage : l'éditeur recopie la proposition qu'il valide dans plus_demandees.json (editeur.ajout, avec position, jusqua et raison). Note : personnes touchées, urgence, échéance et obligation, de 0 à 2 chacun, plus 1 si une actualité de service-public.gouv.fr des 15 derniers jours cite la fiche. Poids provisoires, en tête du script.",
- "date": "2026-12-24",
+ "date": "2027-01-01",
  "signaux": {
   "export_precedent": "empreintes_dila.json",
-  "nouvelles": 7,
-  "modifiees": 111,
-  "actualites_citees": 17,
+  "nouvelles": 1,
+  "modifiees": 391,
+  "actualites_citees": 0,
   "echeances_actives": 2,
   "echeances_sans_date": [
    "declaration-revenus-2027",
@@ -16,104 +16,31 @@
  "propositions": [
   {
    "ids": [
-    "SP-R60692",
-    "SP-R79940"
+    "SP-R17654",
+    "SP-R10665",
+    "SP-R31528"
    ],
-   "fiche": "SP-F36151",
-   "titre": "Qu'est-ce que Mon espace santé (dossier médical partagé) ?",
-   "note": 3,
+   "fiche": "SP-F14860",
+   "titre": "Allocation chômage d'aide au retour à l'emploi (ARE) d'un salarié du secteur privé dont la fin de contrat de travail intervient avant le 1er avril 2025",
+   "note": 4,
    "detail": {
     "personnes": 2,
     "urgence": 0,
     "echeance": 0,
-    "obligation": 0,
-    "actualite": 1
+    "obligation": 2,
+    "actualite": 0
    },
-   "raison": "fiche modifiée le 11 décembre 2026 (mène à un service en ligne) ; citée dans l'actualité du 16 décembre 2026 (« Dossier médical partagé : quelles nouveautés depuis le 11 décembre 2026 ? »)",
-   "date_sortie_proposee": "2027-01-15",
+   "raison": "fiche modifiée le 1er janvier 2027 (mène à un service en ligne)",
+   "date_sortie_proposee": "2027-01-31",
    "dans_l_index": true
   },
   {
    "ids": [
-    "SP-R62156"
+    "SP-R68264",
+    "SP-R68188"
    ],
-   "fiche": "SP-F36407",
-   "titre": "Intermédiation financière des pensions alimentaires (IFPA)",
-   "note": 3,
-   "detail": {
-    "personnes": 2,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 0,
-    "actualite": 1
-   },
-   "raison": "fiche modifiée le 8 décembre 2026 (mène à un service en ligne) ; citée dans l'actualité du 16 décembre 2026 (« Pensions alimentaires : la réglementation sur le remboursement des impayés évolue »)",
-   "date_sortie_proposee": "2027-01-15",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R62156"
-   ],
-   "fiche": "SP-F1249",
-   "titre": "Que faire si la pension alimentaire n'est pas payée ?",
-   "note": 3,
-   "detail": {
-    "personnes": 2,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 0,
-    "actualite": 1
-   },
-   "raison": "citée dans l'actualité du 16 décembre 2026 (« Pensions alimentaires : la réglementation sur le remboursement des impayés évolue »)",
-   "date_sortie_proposee": "2027-01-15",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R58939",
-    "SP-R51788",
-    "SP-R63206"
-   ],
-   "fiche": "SP-F1604",
-   "titre": "Vote par procuration",
-   "note": 3,
-   "detail": {
-    "personnes": 2,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 0,
-    "actualite": 1
-   },
-   "raison": "fiche modifiée le 10 décembre 2026 (mène à un service en ligne) ; citée dans l'actualité du 11 décembre 2026 (« Une date limite est instaurée pour le dépôt des demandes de procuration »)",
-   "date_sortie_proposee": "2027-01-10",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R66317",
-    "SP-R48961"
-   ],
-   "fiche": "SP-F10009",
-   "titre": "Allocation personnalisée d'autonomie (Apa)",
-   "note": 3,
-   "detail": {
-    "personnes": 2,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 0,
-    "actualite": 1
-   },
-   "raison": "citée dans l'actualité du 9 décembre 2026 (« Apa à domicile : la participation financière des bénéficiaires recalculée à partir du 1er janvier 2027 »)",
-   "date_sortie_proposee": "2027-01-08",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R61698"
-   ],
-   "fiche": null,
-   "titre": "Espace détenteurs du système d'information sur les armes (SIA)",
+   "fiche": "SP-F37538",
+   "titre": "Contrôle technique d’un 2, 3 roues ou quadricycle à moteur (catégorie L)",
    "note": 3,
    "detail": {
     "personnes": 2,
@@ -122,34 +49,129 @@
     "obligation": 1,
     "actualite": 0
    },
-   "raison": "fiche modifiée le 18 décembre 2026",
-   "date_sortie_proposee": "2027-01-17",
+   "raison": "fiche modifiée le 1er janvier 2027 (mène à un service en ligne)",
+   "date_sortie_proposee": "2027-01-31",
    "dans_l_index": true
   },
   {
    "ids": [
-    "SP-R43961"
+    "SP-R17654",
+    "SP-R10665",
+    "SP-R31528"
    ],
-   "fiche": "SP-F15396",
-   "titre": "Retraite complémentaire dans le privé : Agirc-Arrco",
-   "note": 2,
+   "fiche": "SP-F12386",
+   "titre": "Allocation chômage d'aide au retour à l'emploi (ARE) d'un agent public dont la fin de contrat de travail intervient avant le 1er avril 2025",
+   "note": 3,
    "detail": {
     "personnes": 1,
     "urgence": 0,
     "echeance": 0,
-    "obligation": 0,
-    "actualite": 1
+    "obligation": 2,
+    "actualite": 0
    },
-   "raison": "citée dans l'actualité du 11 décembre 2026 (« Pensions de retraite : le calendrier des paiements en 2027 »)",
-   "date_sortie_proposee": "2027-01-10",
+   "raison": "fiche modifiée le 1er janvier 2027 (mène à un service en ligne)",
+   "date_sortie_proposee": "2027-01-31",
    "dans_l_index": true
   },
   {
    "ids": [
-    "SP-R65763"
+    "SP-R46472"
    ],
-   "fiche": "SP-F14724",
-   "titre": "Comment régler un litige avec un avocat ?",
+   "fiche": "SP-F3087",
+   "titre": "Bilan de compétences d'un salarié du secteur privé",
+   "note": 3,
+   "detail": {
+    "personnes": 2,
+    "urgence": 0,
+    "echeance": 0,
+    "obligation": 1,
+    "actualite": 0
+   },
+   "raison": "fiche modifiée le 1er janvier 2027 (mène à un service en ligne)",
+   "date_sortie_proposee": "2027-01-31",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
+    "SP-R3120",
+    "SP-R1280",
+    "SP-R2771"
+   ],
+   "fiche": "SP-F31130",
+   "titre": "Qui doit payer la contribution exceptionnelle sur les hauts revenus ?",
+   "note": 3,
+   "detail": {
+    "personnes": 2,
+    "urgence": 1,
+    "echeance": 0,
+    "obligation": 0,
+    "actualite": 0
+   },
+   "raison": "fiche modifiée le 1er janvier 2027 (mène à un service en ligne)",
+   "date_sortie_proposee": "2027-01-31",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
+    "SP-R60781"
+   ],
+   "fiche": null,
+   "titre": "Demander un avis sur un projet de carte de séjour temporaire « entrepreneur/profession libérale »",
+   "note": 3,
+   "detail": {
+    "personnes": 2,
+    "urgence": 0,
+    "echeance": 0,
+    "obligation": 1,
+    "actualite": 0
+   },
+   "raison": "fiche modifiée le 31 décembre 2026",
+   "date_sortie_proposee": "2027-01-30",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
+    "SP-R59398"
+   ],
+   "fiche": null,
+   "titre": "Faire une demande sur internet pour un titre de séjour, un changement de situation, un titre de voyage, une validation de VLS-TS, une demande de naturalisation - ANEF",
+   "note": 3,
+   "detail": {
+    "personnes": 2,
+    "urgence": 0,
+    "echeance": 0,
+    "obligation": 1,
+    "actualite": 0
+   },
+   "raison": "fiche modifiée le 31 décembre 2026",
+   "date_sortie_proposee": "2027-01-30",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
+    "SP-R59398"
+   ],
+   "fiche": "SP-F16003",
+   "titre": "Carte de séjour d'un citoyen UE/EEE/Suisse travaillant en France",
+   "note": 3,
+   "detail": {
+    "personnes": 2,
+    "urgence": 0,
+    "echeance": 0,
+    "obligation": 1,
+    "actualite": 0
+   },
+   "raison": "fiche modifiée le 28 décembre 2026 (mène à un service en ligne)",
+   "date_sortie_proposee": "2027-01-27",
+   "dans_l_index": true
+  },
+  {
+   "ids": [
+    "SP-R3120",
+    "SP-R1280"
+   ],
+   "fiche": "SP-F444",
+   "titre": "Impôt sur le revenu - Pension alimentaire versée à un parent ou un grand-parent (déduction)",
    "note": 2,
    "detail": {
     "personnes": 2,
@@ -158,17 +180,16 @@
     "obligation": 0,
     "actualite": 0
    },
-   "raison": "fiche modifiée le 23 décembre 2026 (mène à un service en ligne)",
-   "date_sortie_proposee": "2027-01-22",
+   "raison": "fiche modifiée le 1er janvier 2027 (mène à un service en ligne)",
+   "date_sortie_proposee": "2027-01-31",
    "dans_l_index": true
   },
   {
    "ids": [
-    "SP-R19620",
-    "SP-R58806"
+    "SP-R76489"
    ],
-   "fiche": "SP-F1514",
-   "titre": "Vandalisme",
+   "fiche": "SP-F22127",
+   "titre": "Taxis : quels sont les tarifs, les dispositifs et les obligations d'affichage et commerciales ?",
    "note": 2,
    "detail": {
     "personnes": 2,
@@ -177,26 +198,8 @@
     "obligation": 0,
     "actualite": 0
    },
-   "raison": "fiche modifiée le 23 décembre 2026 (mène à un service en ligne)",
-   "date_sortie_proposee": "2027-01-22",
-   "dans_l_index": true
-  },
-  {
-   "ids": [
-    "SP-R58806"
-   ],
-   "fiche": "SP-F1454",
-   "titre": "Procès pénal : qu'est-ce qu'une partie civile ?",
-   "note": 2,
-   "detail": {
-    "personnes": 2,
-    "urgence": 0,
-    "echeance": 0,
-    "obligation": 0,
-    "actualite": 0
-   },
-   "raison": "fiche modifiée le 23 décembre 2026 (mène à un service en ligne)",
-   "date_sortie_proposee": "2027-01-22",
+   "raison": "fiche modifiée le 1er janvier 2027 (mène à un service en ligne)",
+   "date_sortie_proposee": "2027-01-31",
    "dans_l_index": true
   }
  ]

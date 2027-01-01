@@ -5,6 +5,7 @@
 
 Écrit donnees/assistant/plus_demandees.json et donnees/assistant/a_la_une.json. Les champs de l'éditeur déjà présents dans
 ces fichiers (`epingle`, `exclu`, `etiquette`, `ajout`) sont gardés d'une mise à jour à l'autre : ils l'emportent sur le calcul.
+Dans a_la_une.json, `epingle` accepte aussi un numéro (« DN-140542 ») : cette démarche est retenue sans condition de date.
 Dans plus_demandees.json, `editeur.exclu` écarte aussi une ligne nationale (par son titre ou l'un de ses ids), et
 `editeur.ajout` impose une ligne absente des candidates (titre, organisme, ids, fiche, requete, precision, position,
 jusqua, raison) ; passée la date `jusqua`, elle quitte la colonne (le journal l'indique).
@@ -284,7 +285,7 @@ process.stdin.on('data',d=>s+=d).on('end',()=>{ const out={}; for (const q of JS
     for r in dn:
         s = de_saison(r["t"], saisons_du_mois(saisons, date.month))
         recent = (r.get("dp") or "") >= seuil
-        if not (recent or s): continue
+        if not (recent or s or r["id"] in ed["epingle"]): continue   # épinglée par son numéro : sans condition de date
         t = n_(r["t"])
         etiq = "Urgent" if URGENT.search(t) else "Crise" if CRISE.search(t) else "De saison" if s else "Nouveau"
         candidats.append((r, etiq))
@@ -310,7 +311,8 @@ process.stdin.on('data',d=>s+=d).on('end',()=>{ const out={}; for (const q of JS
                     "variantes": len(l), "ids": [x[0]["id"] for x in l[:50]], "requete": cr[2] if cr else r["t"] if len(l) == 1 else k})
     une = [u for u in une if u["cle"] not in ed["exclu"]]
     une.sort(key=lambda u: (rang[u["etiquette"]], -u["dossiers"], u["echeance"] or "9999"))
-    epingles = [u for m in ed["epingle"] for u in une if all(w in u["cle"] for w in n_(m).split())]
+    # Un numéro (« DN-140542 ») désigne cette démarche seule ; sinon, mots du titre parmi les candidates.
+    epingles = [u for m in ed["epingle"] for u in une if (m in u["ids"] if re.fullmatch(r"DN-\d+", m) else all(w in u["cle"] for w in n_(m).split()))]
     ordre = epingles + [u for u in une if u not in epingles]
     # Au plus deux lignes « Crise » : la place reste aux autres sujets (les suivantes restent listées pour l'éditeur).
     n_crise, garde, reste = 0, [], []
@@ -326,7 +328,7 @@ process.stdin.on('data',d=>s+=d).on('end',()=>{ const out={}; for (const q of JS
         q_avant = {}
     for u in ordre:
         u["question_lieu"] = q_avant.get(u["cle"]) or QUESTIONS_LIEU.get(u["cle"], "Dans quel département habitez-vous ?")
-    au = {"objet": "Accueil, « À la une » : proposé par la mise à jour, validé par l'éditeur. editeur.epingle (mots du titre), editeur.exclu (clés), editeur.etiquette ({clé: étiquette}).",
+    au = {"objet": "Accueil, « À la une » : proposé par la mise à jour, validé par l'éditeur. editeur.epingle (mots du titre, ou numéro DN-… sans condition de date), editeur.exclu (clés), editeur.etiquette ({clé: étiquette}).",
           "date": meta["date_export"], "retenues": ordre[:6], "suivantes": ordre[6:12],
           "source": "Démarches publiées depuis moins de 30 jours, et démarches de saison (saisons.json) ; descriptif de Démarche Numérique",
           "editeur": ed}
