@@ -45,6 +45,7 @@ STRICTES = ["dematia/index.html", "trouver-sa-demarche.html", "trouver-sa-demarc
             "comparer-cadre-fonctionnel.html", "agent-public.html", "atelier-lego.html", "note/index.html",
             "explorer.html",  # lot 6, 23 décembre 2026
             "indicateurs-services-en-ligne.html", "instances-ds.html", "matrice-gains-ftap.html", "obligations-sva/index.html",  # analyses : lot 3, 24 décembre 2026
+            "bilan-2026.html",  # bilan 2026, conforme dès sa création (1er janvier 2027)
             "collectivites/index.html", "collectivites/etat-demande.html", "collectivites/etat-demande-imprimable.html",
             # fiches ministères : lot 4, 24 décembre 2026 (gabarits, puis pages régénérées par rejouer.sh)
             "donnees/fiches-ministeres/methode/fiche/gabarit_fiche.html",
@@ -64,6 +65,11 @@ _ACC = "couleurs d'accessibilité et de vigilance gardées par décision du 13 d
 
 # Ajouts à la charte déclarés, page par page : jeton → raison et date. Rien d'autre n'est accepté.
 EXCEPTIONS_PAGES = {
+    # Bilan 2026 (1er janvier 2027) : couleurs qui codent une donnée, reprises de la maquette validée le 1er janvier 2027.
+    "bilan-2026.html": {
+        "serie-2025": "année 2025, comparée à 2026 en --accent : courbes et barres, toujours avec l'année écrite (maquette validée le 1er janvier 2027)",
+        **{f"c{i}": f"carte par département, palier {i} sur 0 à 5, du clair au foncé : la teinte code une valeur, donnée aussi par la légende et le tableau (maquette validée le 1er janvier 2027)" for i in range(6)},
+    },
     # Lot 4 (24 décembre 2026) : fiches ministères, couleurs qui codent une donnée (D3, à valider).
     "donnees/fiches-ministeres/methode/fiche/gabarit_fiche.html": {
         "q0": "carte des émetteurs, niveau 0 sur 0 à 5 (aucun émetteur), du clair au foncé : la teinte code une valeur (D3, lot 4, validée le 24 décembre 2026)",
