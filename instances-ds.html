@@ -267,7 +267,7 @@ let metric = "dossiers", scope = "all";
 const barsEl = document.getElementById("bars");
 barsEl.innerHTML = INSTANCES.map(i => `
   <li class="bar" data-id="${i.id}" style="--c:var(${i.c})">
-    <div class="name">${i.court}${i.fige ? ", "+i.fige : ""}<small>${i.host}</small></div>
+    <div class="name">${i.court}<span class="fige"></span><small>${i.host}</small></div>
     <div class="track"><div class="fill"></div></div>
     <div class="val"><span class="n">0</span><small class="s"></small></div>
   </li>`).join("");
@@ -280,6 +280,7 @@ function renderBars(){
     const li = barsEl.querySelector(`[data-id="${i.id}"]`);
     const hidden = scope==="hors" && i.national;
     li.classList.toggle("off", hidden);
+    li.querySelector(".fige").textContent = i.fige && metric!=="demarches" ? ", "+i.fige : "";  // seul le compteur de dossiers est arrêté
     li.querySelector(".fill").style.width = hidden ? "0%" : Math.max(.4, i[metric]/max*100)+"%";
     li.querySelector(".n").textContent = hidden ? "—" : fmt(i[metric]);
     li.querySelector(".s").textContent = hidden ? "masquée" : pct(i[metric],tot);
