@@ -655,7 +655,7 @@ verifie('AD cas faux : une variation de 6 % au-delà du repère (3 266 France se
       /COMMUNE = c; CP = c \? cpSaisi : "";/.test(ou)&&/poser\(l\[0\], false, v\)/.test(ou)&&/COMMUNE = null; CP = "";/.test(ou)&&!/history\.(push|replace)State[^;]*CP/.test(ou)); }
   // Contacts utiles : (a) contact publié pour la démarche, (b) guichet de l'Annuaire, (c) lien vers l'Annuaire en dernier recours.
   const SP=JSON.parse(fs.readFileSync(path.join(D,'contacts_sp.json'),'utf8')), dnf=fs.readdirSync(path.join(D,'contacts_dn')).filter(f=>/^\d\d\.json$/.test(f));
-  // DN-138222 depuis le 1er janvier 2027 (DN-161645 est close) : démarche nationale dont la page publie « 0100000000 », lu ce jour.
+  // DN-138222 depuis le 1er janvier 2027 (DN-161645 est close) : démarche nationale dont la page publie un numéro de remplissage (huit zéros), lu ce jour.
   const CD=JSON.parse(fs.readFileSync(path.join(D,'contacts_dn',String(138222%20).padStart(2,'0')+'.json'),'utf8')), tu=CD.demarches['DN-138222'], CK=Object.fromEntries(CD.champs.map((k,i)=>[k,i]));
   const tous=dnf.flatMap(f=>Object.values(JSON.parse(fs.readFileSync(path.join(D,'contacts_dn',f),'utf8')).demarches));
   const fictif=tous.filter(v=>{const d=(v[CK.tel]||'').replace(/\D/g,''); return d.length===10&&new Set(d.slice(2)).size===1;});
