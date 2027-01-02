@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FORM 2026 · Le logement social par oui ou par non</title>
+<meta name="description" content="85 données et 35 pièces aujourd'hui, 10 questions posées aux administrations demain : ce que pourrait devenir la demande de logement social.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="FORM 2026">
+<meta property="og:title" content="Le logement social par oui ou par non">
+<meta property="og:description" content="85 données et 35 pièces aujourd'hui, 10 questions posées aux administrations demain.">
+<meta property="og:url" content="https://emsnytech.github.io/form2026/logement-social/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../commun.css">
+<style>
+/* Charte FORM 2026 : commun.css. Page produite par scripts/logement_social.py depuis donnees/logement-social : ne pas modifier à la main. */
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--police);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:960px;margin:0 auto}
+.topnav{font-size:.9rem;color:var(--muted);margin:0;padding-top:2rem}
+.col{max-width:68ch}
+header.top{padding-block:1.2rem 28px;border-bottom:1px solid var(--line)}
+h1{font:800 clamp(2rem,4.6vw,2.75rem)/1.15 var(--police);margin:.2rem 0 .6rem;max-width:24ch;text-wrap:balance}
+.sub{font-size:1rem;color:var(--muted);margin:0 0 1.2rem}
+.chapeau{font-size:1.12rem;max-width:66ch;margin:0 0 14px}
+h2{font:800 1.4rem/1.25 var(--police);margin:0 0 1rem;text-wrap:balance}
+h3{font:700 1.08rem/1.3 var(--police);margin:28px 0 8px}
+section{padding-block:36px 24px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+.avap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 8px}
+.avap>div{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius-lg);padding:20px 24px}
+.avap .t{font-weight:700;margin:0 0 8px}
+.avap ul{list-style:none;margin:0;padding:0}
+.avap li{padding:8px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:baseline}
+.avap li b{font-size:1.7rem;line-height:1.1;min-width:2.2ch}
+.avap .ap{border:2px solid var(--accent)} .avap .ap b{color:var(--accent)}
+.media{margin:16px auto 8px;max-width:420px;text-align:center}
+.media video{display:block;width:100%;height:auto;aspect-ratio:1080/1350;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.media figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.barres{list-style:none;margin:16px 0 24px;padding:0}
+.barres li{display:grid;grid-template-columns:13.5rem minmax(0,1fr) 2.5rem;gap:12px;align-items:center;padding:6px 0}
+.barres .piste{display:block;height:22px;background:var(--doux);border-radius:4px;overflow:hidden}
+.barres .val{display:block;height:100%;background:var(--accent)} .barres .val.supprime{background:var(--muted)}
+.barres b{text-align:right}
+details{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius-sm);margin:0 0 8px}
+summary{min-height:var(--cible-tactile);padding:10px 16px;font-weight:700;cursor:pointer}
+summary .nb{color:var(--muted);font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:14px;color:var(--muted);font-weight:400;text-align:left}
+th,td{padding:8px 16px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{width:42%}
+.et{font-weight:700;color:var(--accent)} .et.supprime{color:var(--muted);font-weight:400} .et.usager,.et.agent{color:var(--ink);font-weight:400}
+.qs{list-style:none;margin:0;padding:0}
+.qs li{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+.qs li:target{background:var(--pastille-fond)}
+.num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--accent);color:var(--surface);font-weight:700;display:grid;place-items:center}
+.qs .q{font-weight:700;margin:2px 0 4px} .det{margin:0;font-size:15px;color:var(--muted)} .det b{color:var(--ink)} .etat{font-size:14px}
+.fiche{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius-lg);margin:16px 0;overflow:hidden}
+.fiche p{margin:0;padding:12px 16px;font-size:15px;color:var(--muted)}
+.fiche td.r{font-weight:700;color:var(--accent)}
+.points{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.points li{padding-left:20px;position:relative;max-width:72ch}
+.points li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.defile{overflow-x:auto}
+.mention{font-size:15px;color:var(--muted);max-width:72ch}
+footer{margin-top:2.8rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.88rem;color:var(--muted)}
+@media (max-width:640px){.avap{grid-template-columns:1fr}.barres li{grid-template-columns:minmax(0,1fr) 2.5rem}.barres .lib{grid-column:1/-1;margin-bottom:-6px}
+ details thead{display:none}details tr{display:block;border-top:1px solid var(--line);padding:8px 16px}details td{display:block;border:0;padding:1px 0;width:auto!important}details td:empty{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="topnav" data-rubrique="situer"><!-- nav:début --><a href="../index.html">FORM 2026</a> · <a href="../index.html#mesurer">Mesurer</a> · <a href="../index.html#concevoir">Concevoir</a> · <a href="../index.html#situer" aria-current="page">Situer</a> · <a href="../index.html#donnees">Données</a><!-- nav:fin --></p>
+<header class="top">
+  <h1>Demander un logement social sans livrer sa vie privée</h1>
+  <p class="sub">Étude de cas · 2 janvier 2027 · proposition, aucun service de ce type n'existe à ce jour</p>
+  <p class="chapeau">Pour attribuer un logement social, l'administration n'a pas besoin de connaître le revenu d'un foyer. Elle a besoin de savoir s'il est sous le plafond. Cette page prend la demande actuelle, donnée par donnée et pièce par pièce, et montre ce qu'elle deviendrait si l'on posait des questions aux administrations au lieu de réunir des documents.</p>
+  <div class="avap">
+    <div><p class="t">Aujourd'hui</p><ul><li><b>85</b><span>données prévues par le formulaire</span></li><li><b>35</b><span>types de pièces, selon les situations</span></li></ul></div>
+    <div class="ap"><p class="t">Demain</p><ul><li><b>29</b><span>informations que seule la personne connaît</span></li><li><b>11</b><span>données transmises : identité et taille du foyer</span></li><li><b>10</b><span>questions au plus, avec un oui ou un non en réponse</span></li></ul></div>
+  </div>
+  <p class="mention">Personne ne remplit les 85 données ni ne fournit les 35 pièces : tout dépend de la situation du foyer. Les nombres comparent ce que les deux modèles peuvent demander.</p>
+</header>
+
+<section id="film">
+  <h2>La démarche revisitée, en une minute</h2>
+  <p class="col" id="desc-film">Nadia, personnage fictif, demande un logement pour son foyer. Elle se connecte, dit où elle veut vivre et avec qui. Le système pose ses questions aux administrations, qui répondent par oui ou par non. Le dossier ne garde que la réponse, sa date et sa source. Quand une réponse est « non », Nadia la voit, la conteste, et un agent tranche. Le film est sans son.</p>
+  <figure class="media">
+    <video controls preload="none" playsinline poster="logement_social_oui_non_vignette.jpg" aria-describedby="desc-film" width="1080" height="1350">
+      <source src="logement_social_oui_non.mp4" type="video/mp4">
+      <a href="logement_social_oui_non.mp4">Film · 1 min 05</a>
+    </video>
+    <figcaption>Film · 1 min 05 · données fictives</figcaption>
+  </figure>
+</section>
+
+<section id="aujourdhui">
+  <h2>Aujourd'hui, une démarche massive et un dossier très complet</h2>
+  <p class="col">La demande de logement social est le Cerfa 14069*05. Son PDF a été téléchargé 990 657 fois en un an, à fin 2024 : c'est le cinquième formulaire le plus téléchargé. Le service en ligne national a reçu 747 916 demandes initiales et 1 445 685 renouvellements, selon l'Observatoire, édition du 15 octobre 2026.</p>
+  <p class="col">Les pièces sont fixées par un arrêté. Elles sont enregistrées dans le système national, puis mises à disposition des acteurs qui ont accès aux données nominatives : bailleurs, collectivités, services de l'État. Ce partage évite de les redemander. Il constitue aussi un stock de documents personnels.</p>
+  <p class="col">Une partie du chemin est faite : la pièce d'identité n'est plus exigée de la personne connectée par FranceConnect, et le numéro de sécurité sociale permet déjà des échanges avec l'administration fiscale.</p>
+  <h3>Ce que deviendraient les 85 données du formulaire</h3>
+  <ul class="barres" aria-label="Devenir des 85 données du formulaire"><li><span class="lib">Dit par la personne</span><span class="piste"><span class="val usager" style="width:100.0%"></span></span><b>29</b></li><li><span class="lib">Transmis à la connexion</span><span class="piste"><span class="val identite" style="width:24.1%"></span></span><b>7</b></li><li><span class="lib">Réduit par API</span><span class="piste"><span class="val api" style="width:13.8%"></span></span><b>4</b></li><li><span class="lib">Remplacé par oui ou non</span><span class="piste"><span class="val question" style="width:96.6%"></span></span><b>28</b></li><li><span class="lib">Plus demandé</span><span class="piste"><span class="val supprime" style="width:58.6%"></span></span><b>17</b></li></ul>
+  <p class="col">Les 28 données « remplacées par oui ou non » le sont par 9 questions seulement : les seize lignes de ressources mensuelles, par exemple, tiennent en une seule.</p>
+  <h3>Les données, rubrique par rubrique</h3>
+  <details><summary>La demande <span class="nb">2</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Type de demande (première, renouvellement, modification)</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr><tr><td>Numéro de demande existant</td><td><span class="et supprime">Plus demandé</span></td><td>Retrouvé à la connexion</td></tr></tbody></table></details>
+<details><summary>Le demandeur <span class="nb">11</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Civilité</td><td><span class="et identite">Transmis à la connexion</span></td><td></td></tr><tr><td>Nom de naissance</td><td><span class="et identite">Transmis à la connexion</span></td><td></td></tr><tr><td>Prénoms</td><td><span class="et identite">Transmis à la connexion</span></td><td></td></tr><tr><td>Nom d&#x27;usage</td><td><span class="et identite">Transmis à la connexion</span></td><td></td></tr><tr><td>Date de naissance</td><td><span class="et identite">Transmis à la connexion</span></td><td></td></tr><tr><td>Nationalité (française, Union européenne, hors Union européenne)</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q1">question 1</a></td></tr><tr><td>Numéro de sécurité sociale</td><td><span class="et supprime">Plus demandé</span></td><td>Sert à interroger les administrations, jamais versé au dossier</td></tr><tr><td>Téléphones</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr><tr><td>Adresse électronique</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr><tr><td>Coordonnées de la personne qui aide à remplir la demande</td><td><span class="et usager">Dit par la personne</span></td><td>Facultatif</td></tr><tr><td>Accord pour être informé par courriel ou SMS</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr></tbody></table></details>
+<details><summary>L&#x27;adresse <span class="nb">3</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Adresse actuelle</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr><tr><td>Personne ou structure qui héberge</td><td><span class="et supprime">Plus demandé</span></td><td>Seule la situation d&#x27;hébergement compte (<a href="#q7">question 7</a>)</td></tr><tr><td>Adresse de courrier si différente</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr></tbody></table></details>
+<details><summary>Le conjoint ou codemandeur <span class="nb">5</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Identité (civilité, noms, prénoms, date de naissance)</td><td><span class="et identite">Transmis à la connexion</span></td><td>Chaque adulte se connecte lui-même</td></tr><tr><td>Nationalité</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q1">question 1</a></td></tr><tr><td>Numéro de sécurité sociale</td><td><span class="et supprime">Plus demandé</span></td><td>Comme pour le demandeur</td></tr><tr><td>Téléphones et adresse électronique</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr><tr><td>Lien avec le demandeur</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr></tbody></table></details>
+<details><summary>Les colocataires <span class="nb">1</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Identité et date de naissance</td><td><span class="et identite">Transmis à la connexion</span></td><td>Chaque adulte se connecte lui-même</td></tr></tbody></table></details>
+<details><summary>Les personnes à charge <span class="nb">5</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Nom et prénoms de chaque personne</td><td><span class="et supprime">Plus demandé</span></td><td>Le nombre et la tranche d&#x27;âge suffisent</td></tr><tr><td>Sexe</td><td><span class="et supprime">Plus demandé</span></td><td></td></tr><tr><td>Date de naissance</td><td><span class="et api">Réduit par API</span></td><td>Remplacée par une tranche d&#x27;âge</td></tr><tr><td>Lien de parenté</td><td><span class="et api">Réduit par API</span></td><td>Remplacé par le nombre de personnes à charge</td></tr><tr><td>Naissance attendue (date et nombre)</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr></tbody></table></details>
+<details><summary>Les enfants en garde alternée ou en droit de visite <span class="nb">3</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Nom, prénoms et sexe</td><td><span class="et supprime">Plus demandé</span></td><td>Le nombre suffit</td></tr><tr><td>Date de naissance</td><td><span class="et api">Réduit par API</span></td><td>Remplacée par une tranche d&#x27;âge</td></tr><tr><td>Type de garde</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr></tbody></table></details>
+<details><summary>La situation professionnelle <span class="nb">6</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Profession</td><td><span class="et supprime">Plus demandé</span></td><td></td></tr><tr><td>Statut (salarié, fonctionnaire, retraité, sans emploi…)</td><td><span class="et supprime">Plus demandé</span></td><td>Seules les conditions ouvrant un droit sont vérifiées (<a href="#q5">question 5</a> et <a href="#q6">question 6</a>)</td></tr><tr><td>Lieu de travail</td><td><span class="et usager">Dit par la personne</span></td><td>Seulement si le motif est le rapprochement du travail</td></tr><tr><td>SIRET de l&#x27;employeur</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q6">question 6</a></td></tr><tr><td>CDD ou intérim</td><td><span class="et supprime">Plus demandé</span></td><td></td></tr><tr><td>Période de chômage de plus d&#x27;un an et date de fin</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q5">question 5</a></td></tr></tbody></table></details>
+<details><summary>Les ressources <span class="nb">18</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Revenu fiscal de référence de l&#x27;avant-dernière année</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q2">question 2</a></td></tr><tr><td>Revenu fiscal de référence de la dernière année</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q3">question 3</a></td></tr><tr><td>Salaire ou revenu d&#x27;activité</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Retraite</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Allocation chômage</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Pension alimentaire reçue</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Pension d&#x27;invalidité</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Allocations familiales</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Allocation aux adultes handicapés</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Allocation d&#x27;éducation de l&#x27;enfant handicapé</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Allocation journalière de présence parentale</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Revenu de solidarité active</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Prestation d&#x27;accueil du jeune enfant</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Minimum vieillesse</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Bourse étudiante</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Prime d&#x27;activité</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Autres ressources</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Pension alimentaire versée</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr></tbody></table></details>
+<details><summary>Le logement actuel <span class="nb">10</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Situation (locataire, propriétaire, hébergé, sans abri…)</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr><tr><td>Nom et SIREN du bailleur social</td><td><span class="et supprime">Plus demandé</span></td><td>Déjà connu pour un locataire HLM</td></tr><tr><td>Nombre de pièces principales</td><td><span class="et usager">Dit par la personne</span></td><td>Seulement si le motif est la taille du logement</td></tr><tr><td>Surface</td><td><span class="et usager">Dit par la personne</span></td><td>Seulement si le motif est la taille du logement</td></tr><tr><td>Nombre d&#x27;occupants</td><td><span class="et usager">Dit par la personne</span></td><td>Seulement si le motif est la taille du logement</td></tr><tr><td>Loyer et charges</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Montant de l&#x27;aide au logement</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Motif de la demande</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr><tr><td>Procédure d&#x27;expulsion et date du jugement</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q8">question 8</a></td></tr><tr><td>Propriété d&#x27;un autre logement</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q4">question 4</a></td></tr></tbody></table></details>
+<details><summary>Le logement recherché <span class="nb">9</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Type (appartement, maison)</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr><tr><td>Stationnement</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr><tr><td>Nombre de pièces ou colocation</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr><tr><td>Nombre de personnes à loger</td><td><span class="et api">Réduit par API</span></td><td>Déclaré, puis confirmé par la Caf ou la MSA</td></tr><tr><td>Refus du rez-de-chaussée ou d&#x27;un étage sans ascenseur</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr><tr><td>Intérêt pour l&#x27;accession à la propriété</td><td><span class="et usager">Dit par la personne</span></td><td>Facultatif</td></tr><tr><td>Communes souhaitées, par ordre de préférence</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr><tr><td>Extension aux communes voisines</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr><tr><td>Renouvellement en ligne et signature</td><td><span class="et usager">Dit par la personne</span></td><td></td></tr></tbody></table></details>
+<details><summary>Les précisions complémentaires <span class="nb">1</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Texte libre</td><td><span class="et usager">Dit par la personne</span></td><td>Facultatif</td></tr></tbody></table></details>
+<details><summary>Le handicap <span class="nb">11</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Nombre de personnes en situation de handicap</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q9">question 9</a></td></tr><tr><td>Date de naissance de la personne</td><td><span class="et supprime">Plus demandé</span></td><td></td></tr><tr><td>Handicap reconnu par la MDPH</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q9">question 9</a></td></tr><tr><td>Référents (MDPH, travailleur social, association)</td><td><span class="et usager">Dit par la personne</span></td><td>Facultatif</td></tr><tr><td>Nature du handicap (moteur, sensoriel, autre)</td><td><span class="et supprime">Plus demandé</span></td><td></td></tr><tr><td>Caractère stable ou évolutif</td><td><span class="et supprime">Plus demandé</span></td><td></td></tr><tr><td>Aides techniques (canne, fauteuil, lit médicalisé…)</td><td><span class="et supprime">Plus demandé</span></td><td></td></tr><tr><td>Capacité à monter des marches</td><td><span class="et supprime">Plus demandé</span></td><td>Exprimée par les équipements nécessaires</td></tr><tr><td>Présence d&#x27;une tierce personne</td><td><span class="et supprime">Plus demandé</span></td><td>Exprimée par les équipements nécessaires</td></tr><tr><td>Équipements nécessaires dans le logement</td><td><span class="et usager">Dit par la personne</span></td><td>Le besoin, pas la raison médicale</td></tr><tr><td>Autres besoins (services, localisation)</td><td><span class="et usager">Dit par la personne</span></td><td>Facultatif</td></tr></tbody></table></details>
+  <h3>Les pièces, groupe par groupe</h3>
+  <p class="col">24 types de pièces sur 35 ne seraient plus demandés. Les 11 autres relèvent de cas particuliers, à regarder par un agent.</p>
+  <details><summary>Identité et séjour <span class="nb">5</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Pièce d&#x27;identité de chaque adulte</td><td><span class="et identite">Transmis à la connexion</span></td><td>Déjà non exigée du demandeur connecté par FranceConnect</td></tr><tr><td>Titre de séjour de chaque adulte étranger</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q1">question 1</a></td></tr><tr><td>Livret de famille ou acte de naissance des enfants mineurs</td><td><span class="et api">Réduit par API</span></td><td>Nombre de personnes confirmé par la Caf ou la MSA</td></tr><tr><td>Attestation de composition familiale ou décision de l&#x27;OFPRA ou de la CNDA (protection internationale)</td><td><span class="et agent">Vu par un agent, au cas par cas</span></td><td>Cas particulier, vu par un agent</td></tr><tr><td>Jugement de tutelle ou de curatelle</td><td><span class="et agent">Vu par un agent, au cas par cas</span></td><td>Cas particulier, vu par un agent</td></tr></tbody></table></details>
+<details><summary>Revenus <span class="nb">3</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Avis d&#x27;imposition de chaque personne du foyer</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q2">question 2</a></td></tr><tr><td>Justificatifs des douze derniers mois en cas de baisse de revenus</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q3">question 3</a></td></tr><tr><td>Divorce, séparation ou décès, si l&#x27;avis d&#x27;imposition est commun</td><td><span class="et agent">Vu par un agent, au cas par cas</span></td><td>Cas particulier, vu par un agent</td></tr></tbody></table></details>
+<details><summary>Situation familiale et professionnelle <span class="nb">7</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Livret de famille ou attestation de PACS</td><td><span class="et supprime">Plus demandé</span></td><td></td></tr><tr><td>Certificat de grossesse</td><td><span class="et supprime">Plus demandé</span></td><td>Naissance déclarée, vérifiée à l&#x27;attribution</td></tr><tr><td>Dépôt d&#x27;une demande de regroupement familial</td><td><span class="et agent">Vu par un agent, au cas par cas</span></td><td>Cas particulier, vu par un agent</td></tr><tr><td>Attestation de prise en charge par l&#x27;aide sociale à l&#x27;enfance</td><td><span class="et agent">Vu par un agent, au cas par cas</span></td><td>Ajoutée en 2022, cas particulier</td></tr><tr><td>Attestation de sapeur-pompier volontaire</td><td><span class="et agent">Vu par un agent, au cas par cas</span></td><td>Ajoutée en 2023, cas particulier</td></tr><tr><td>Carte d&#x27;étudiant, contrat d&#x27;apprentissage ou agrément</td><td><span class="et supprime">Plus demandé</span></td><td></td></tr><tr><td>Carte de demandeur d&#x27;emploi</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q5">question 5</a></td></tr></tbody></table></details>
+<details><summary>Ressources mensuelles <span class="nb">8</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Trois derniers bulletins de salaire ou attestation de l&#x27;employeur</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Dernier bilan pour un non-salarié</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Notification de retraite ou de pension d&#x27;invalidité</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Avis de paiement de l&#x27;allocation chômage</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Bulletin d&#x27;indemnités journalières</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Jugement ou preuve de pension alimentaire</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Attestation Caf ou MSA</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Avis d&#x27;attribution de bourse</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr></tbody></table></details>
+<details><summary>Logement actuel et motif <span class="nb">12</span></summary><table><thead><tr><th>Aujourd'hui</th><th>Demain</th><th>Précision</th></tr></thead><tbody><tr><td>Bail et quittance de loyer</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q10">question 10</a></td></tr><tr><td>Attestation d&#x27;hébergement ou de domiciliation</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q7">question 7</a></td></tr><tr><td>Acte de propriété et plan de financement</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q4">question 4</a></td></tr><tr><td>Plan d&#x27;apurement ou preuve des difficultés d&#x27;un accédant à la propriété</td><td><span class="et agent">Vu par un agent, au cas par cas</span></td><td>Cas particulier, vu par un agent</td></tr><tr><td>Preuves d&#x27;un logement indigne ou non décent</td><td><span class="et agent">Vu par un agent, au cas par cas</span></td><td>Photos et constats, à apprécier</td></tr><tr><td>Congé donné par le propriétaire</td><td><span class="et agent">Vu par un agent, au cas par cas</span></td><td>Document privé, à apprécier</td></tr><tr><td>Commandement de payer, assignation ou jugement d&#x27;expulsion</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q8">question 8</a></td></tr><tr><td>Preuves de violences familiales</td><td><span class="et agent">Vu par un agent, au cas par cas</span></td><td>Jamais interrogé automatiquement</td></tr><tr><td>Carte mobilité inclusion ou décision de la MDPH</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q9">question 9</a></td></tr><tr><td>Certificat médical</td><td><span class="et supprime">Plus demandé</span></td><td>Le besoin est déclaré, pas la raison médicale</td></tr><tr><td>Attestation de mutation ou de lieu de travail</td><td><span class="et agent">Vu par un agent, au cas par cas</span></td><td>Seulement en cas de doute</td></tr><tr><td>Déclaration sur l&#x27;honneur du patrimoine</td><td><span class="et question">Remplacé par oui ou non</span></td><td><a href="#q4">question 4</a></td></tr></tbody></table></details>
+</section>
+
+<section id="demain">
+  <h2>Demain, 10 questions posées à ceux qui savent déjà</h2>
+  <p class="col">La personne se connecte, puis déclare ses souhaits, la composition de son foyer et le motif de sa demande. Chaque adulte du foyer se connecte lui-même. Le système ne pose que les questions utiles à ce motif, toujours les mêmes, et publiées.</p>
+  <h3>Au dépôt</h3><ol class="qs">
+<li id="q1"><span class="num">1</span><div><p class="q">Chaque adulte remplit-il la condition de nationalité ou de séjour ?</p><p class="det">Réponse : <b>Ministère de l&#x27;Intérieur</b>. Remplace : nationalité, titres de séjour.</p><p class="det etat">Source ou donnée à ajouter à la liste</p></div></li>
+<li id="q2"><span class="num">2</span><div><p class="q">Les ressources du foyer sont-elles sous le plafond ?</p><p class="det">Réponse : <b>Impôts (DGFiP)</b>. Remplace : avis d&#x27;imposition, revenu fiscal de référence.</p><p class="det etat">Administration déjà dans la liste réglementaire</p></div></li>
+<li id="q3"><span class="num">3</span><div><p class="q">Les revenus ont-ils baissé d&#x27;au moins 10 % depuis ?</p><p class="det">Réponse : <b>Impôts et organismes sociaux</b>. Remplace : justificatifs des douze derniers mois.</p><p class="det etat">Administration déjà dans la liste réglementaire</p></div></li>
+<li id="q4"><span class="num">4</span><div><p class="q">Un membre du foyer est-il propriétaire d&#x27;un logement ?</p><p class="det">Réponse : <b>Impôts (DGFiP)</b>. Remplace : acte de propriété, déclaration de patrimoine.</p><p class="det etat">Source ou donnée à ajouter à la liste</p></div></li>
+</ol>
+<h3>Selon le motif</h3><ol class="qs">
+<li id="q5"><span class="num">5</span><div><p class="q">La personne sort-elle d&#x27;une période de chômage de plus d&#x27;un an ?</p><p class="det">Réponse : <b>France Travail</b>. Remplace : carte de demandeur d&#x27;emploi.</p><p class="det etat">Administration déjà dans la liste réglementaire</p></div></li>
+<li id="q6"><span class="num">6</span><div><p class="q">L&#x27;emploi ouvre-t-il droit à un logement réservé aux salariés ?</p><p class="det">Réponse : <b>Organismes sociaux</b>. Remplace : SIRET de l&#x27;employeur, contrat de travail.</p><p class="det etat">Source ou donnée à ajouter à la liste</p></div></li>
+<li id="q7"><span class="num">7</span><div><p class="q">Le foyer est-il hébergé en structure ou reconnu prioritaire (DALO) ?</p><p class="det">Réponse : <b>Préfecture</b>. Remplace : attestation d&#x27;hébergement, décision DALO.</p><p class="det etat">Source ou donnée à ajouter à la liste</p></div></li>
+<li id="q8"><span class="num">8</span><div><p class="q">Une procédure d&#x27;expulsion est-elle en cours ?</p><p class="det">Réponse : <b>Préfecture</b>. Remplace : commandement de payer, assignation, jugement.</p><p class="det etat">Source ou donnée à ajouter à la liste</p></div></li>
+<li id="q9"><span class="num">9</span><div><p class="q">Un handicap est-il reconnu pour une personne du foyer ?</p><p class="det">Réponse : <b>MDPH du département</b>. Remplace : carte mobilité inclusion, décision de la MDPH.</p><p class="det etat">Source ou donnée à ajouter à la liste</p></div></li>
+</ol>
+<h3>À l&#x27;attribution</h3><ol class="qs">
+<li id="q10"><span class="num">10</span><div><p class="q">Pour ce logement et ce loyer, la charge reste-t-elle supportable pour le foyer ?</p><p class="det">Réponse : <b>Caf ou MSA</b>. Remplace : montants mensuels, bulletins de salaire, attestations.</p><p class="det etat">Administration déjà dans la liste réglementaire</p></div></li>
+</ol>
+  <h3>Ce que l'API transmettrait encore</h3>
+  <p class="col">Une réponse par oui ou non ne suffit pas pour choisir la taille du logement. 4 données resteraient donc transmises, mais réduites : le nombre de personnes et des tranches d'âge, sans nom ni date de naissance des enfants.</p>
+</section>
+
+<section id="sans-base-centrale">
+  <h2>Quand il n'y a pas de base centrale : le cas du handicap</h2>
+  <p class="col">Les décisions sur le handicap sont prises dans chaque département, par la maison départementale des personnes handicapées (MDPH). Aucune base nationale ne peut donc répondre à la question 9. Le modèle reste possible à une condition : que chaque département sache répondre, lui-même, à la même question.</p>
+  <ol class="qs">
+    <li><span class="num">1</span><div><p class="q">La personne se connecte et indique son département</p><p class="det">Elle précise aussi le département qui a pris la décision, si elle a déménagé.</p></div></li>
+    <li><span class="num">2</span><div><p class="q">La question est envoyée à ce seul département</p><p class="det">Un annuaire national donne l'adresse du service à interroger. Il ne contient aucune donnée personnelle.</p></div></li>
+    <li><span class="num">3</span><div><p class="q">Le département cherche dans sa propre base</p><p class="det">Il expose une interface, par exemple une API, qui n'accepte que la question publiée.</p></div></li>
+    <li><span class="num">4</span><div><p class="q">Il répond oui ou non</p><p class="det">La donnée n'est jamais sortie du département, et aucune base centrale du handicap n'est créée.</p></div></li>
+  </ol>
+  <p class="col" style="margin-top:16px">Le terrain est préparé : les MDPH partagent un référentiel commun, avec des logiciels labellisés, et échangent déjà avec les Caf et avec l'Imprimerie nationale pour la carte mobilité inclusion. Définir la question une fois dans ce référentiel éviterait de réaliser autant de développements que de départements.</p>
+  <ul class="points">
+    <li><b>L'identifiant.</b> FranceConnect attribue à une personne un identifiant différent pour chaque service. Il ne peut donc pas servir de clé commune. La recherche se ferait sur l'identité vérifiée (nom, prénoms, date et lieu de naissance) ou avec l'autorisation donnée au moment de la connexion.</li>
+    <li><b>La technique.</b> Une API suffit pour une question fixe. Un serveur MCP, conçu pour les assistants d'IA, pourrait exposer la même question, à condition qu'il donne la même réponse à chaque fois.</li>
+    <li><b>L'absence de réponse.</b> « Inconnu dans ce département » n'est pas un non. Le système doit distinguer les deux.</li>
+  </ul>
+  <p class="col" style="margin-top:16px">Le même principe vaut pour toute information détenue localement : des données qui restent où elles sont, et une question commune.</p>
+</section>
+
+<section id="dossier">
+  <h2>Ce que le dossier conserverait</h2>
+  <div class="fiche defile"><p>Exemple fictif</p><table><thead><tr><th>Question</th><th>Réponse</th><th>Source</th><th>Date</th></tr></thead><tbody>
+  <tr><td>Ressources sous le plafond ?</td><td class="r">OUI</td><td>Impôts</td><td>4 janv. 2027</td></tr>
+  <tr><td>Nationalité ou séjour ?</td><td class="r">OUI</td><td>Intérieur</td><td>4 janv. 2027</td></tr>
+  <tr><td>Handicap reconnu dans le foyer ?</td><td class="r">OUI</td><td>MDPH</td><td>4 janv. 2027</td></tr>
+  </tbody></table></div>
+  <p class="col">Ni montant, ni avis d'imposition, ni diagnostic. Si ce dossier était volé, il en dirait encore trop sur une personne, mais sans commune mesure avec des copies de documents. Et ce qui n'est pas dans le dossier n'est pas non plus dans les exports qui en sont tirés.</p>
+</section>
+
+<section id="limites">
+  <h2>Ce que le oui ou non ne règle pas</h2>
+  <ul class="points">
+    <li><b>Un « non » n'est pas un refus.</b> La personne voit la réponse et sa source, peut la contester, et un agent décide. Une pièce reste acceptée si l'administration interrogée ne répond pas.</li>
+    <li><b>L'urgence s'apprécie.</b> Violences familiales, logement indigne, séparation en cours : ces situations restent examinées par une personne, jamais par une interrogation automatique.</li>
+    <li><b>Une réponse vieillit.</b> L'attente peut durer des années : les questions sont posées au dépôt, puis de nouveau avant l'attribution.</li>
+    <li><b>Des questions libres en diraient trop.</b> Interroger avec des seuils différents permettrait de reconstituer un revenu. Les questions et les seuils doivent être fixes et publics.</li>
+    <li><b>Un « oui » peut rester sensible.</b> Savoir qu'un handicap est reconnu est déjà une information de santé : cette question n'est posée que si la personne demande un logement adapté.</li>
+    <li><b>Les administrations sources restent à protéger.</b> Leurs bases demeurent, et les traces des interrogations doivent être limitées dans le temps.</li>
+  </ul>
+</section>
+
+<section id="textes">
+  <h2>Les textes à faire évoluer</h2>
+  <ul class="points">
+    <li><b>Code des relations entre le public et l'administration, article L. 114-8.</b> Il limite déjà les échanges aux données strictement nécessaires. Il pourrait préciser que, lorsqu'il suffit de vérifier une condition, seule l'indication qu'elle est remplie ou non est échangée.</li>
+    <li><b>Même code, article D. 114-9-1.</b> Il liste qui communique quoi. L'administration fiscale, les organismes sociaux et France Travail y figurent. Il faudrait y ajouter les sources manquantes, dont les MDPH, et la forme « réponse ».</li>
+    <li><b>Code de la construction et de l'habitation, article L. 441-2-1.</b> Il organise l'enregistrement des pièces dans le système national. Il pourrait n'y conserver que la réponse, sa date et sa source.</li>
+    <li><b>Même code, articles R. 441-2-2 et R. 441-2-4, et arrêté du 22 décembre 2020.</b> La liste des pièces deviendrait une liste de questions.</li>
+  </ul>
+  <p class="col" style="margin-top:16px">Il existe un précédent. En Belgique, pour une prime liée au tarif social de l'énergie, la Banque Carrefour de la sécurité sociale indique seulement si une personne du ménage a un statut qui y ouvre droit, sans dire lequel ni de qui il s'agit.</p>
+</section>
+
+<section id="methode">
+  <h2>Méthode et sources</h2>
+  <p class="col">Les 85 données viennent du Cerfa 14069*05 et de son annexe handicap. Le découpage est celui de FORM : une identité complète compte pour une ligne, chaque ressource mensuelle aussi. Les 35 types de pièces viennent de l'annexe de l'arrêté du 22 décembre 2020, regroupés, dans sa version issue des arrêtés du 19 avril 2022, du 20 avril 2023 et du 15 janvier 2026. Le devenir de chaque ligne et les 10 questions sont une proposition de FORM, pas un projet de l'administration.</p>
+  <p class="col">Le service en ligne national n'a pas été parcouru : il peut demander moins que le formulaire, ou le présenter autrement.</p>
+  <ul class="points">
+    <li><a href="../donnees/logement-social/donnees.csv" download>Données du formulaire (CSV)</a>, <a href="../donnees/logement-social/pieces.csv" download>pièces (CSV)</a>, <a href="../donnees/logement-social/questions.csv" download>questions (CSV)</a></li>
+    <li><a href="https://www.formulaires.service-public.gouv.fr/cerfas/14069/05">Cerfa 14069*05</a> et <a href="https://sne.info.application.logement.gouv.fr/media/87/download">arrêté du 22 décembre 2020</a>, dont l'annexe a été <a href="https://www.drihl.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/annexe_5.pdf">remplacée le 19 avril 2022</a>, puis modifiée en 2023 et 2026</li>
+    <li><a href="https://www.anil.org/aj-numero-unique-demande-logement-social/">Données du système national d'enregistrement, analyse de l'ANIL</a></li>
+    <li><a href="https://www.cnil.fr/sites/default/files/2025-11/logement_social-fiche04.pdf">CNIL, fiche sur l'instruction des demandes de logement social</a>, qui rappelle que la nature du handicap ne peut pas être collectée</li>
+    <li><a href="https://esante.gouv.fr/produits-services/mdph">Système d'information commun des MDPH</a> et <a href="https://next.ink/news/97892-lidentite-numerique-a-francaise-didenum-a-franceconnect.htm">fonctionnement de l'identifiant FranceConnect</a></li>
+    <li><a href="https://www.ksz.fgov.be/sites/default/files/assets/protection_des_donnees/deliberations/24_162_f332.pdf">Belgique, délibération n° 24/162 du 1er octobre 2024</a></li>
+  </ul>
+</section>
+<footer>FORM 2026 · données publiques uniquement · aucune donnée au niveau du dossier</footer>
+</div>
+</body>
+</html>

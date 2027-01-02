@@ -46,6 +46,7 @@ STRICTES = ["dematia/index.html", "trouver-sa-demarche.html", "trouver-sa-demarc
             "explorer.html",  # lot 6, 23 décembre 2026
             "indicateurs-services-en-ligne.html", "instances-ds.html", "matrice-gains-ftap.html", "obligations-sva/index.html",  # analyses : lot 3, 24 décembre 2026
             "bilan-2026.html",  # bilan 2026, conforme dès sa création (1er janvier 2027)
+            "logement-social/index.html",  # étude de cas, conforme dès sa création (2 janvier 2027)
             "ou-en-est-une-demarche.html",  # conforme dès sa création (2 janvier 2027)
             "collectivites/index.html", "collectivites/etat-demande.html", "collectivites/etat-demande-imprimable.html",
             # fiches ministères : lot 4, 24 décembre 2026 (gabarits, puis pages régénérées par rejouer.sh)

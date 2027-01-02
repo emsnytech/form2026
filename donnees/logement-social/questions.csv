@@ -1,0 +1,11 @@
+id;moment;question;repond;etat;remplace
+Q1;Au dépôt;Chaque adulte remplit-il la condition de nationalité ou de séjour ?;Ministère de l'Intérieur;a_raccorder;Nationalité, titres de séjour
+Q2;Au dépôt;Les ressources du foyer sont-elles sous le plafond ?;Impôts (DGFiP);prevu;Avis d'imposition, revenu fiscal de référence
+Q3;Au dépôt;Les revenus ont-ils baissé d'au moins 10 % depuis ?;Impôts et organismes sociaux;prevu;Justificatifs des douze derniers mois
+Q4;Au dépôt;Un membre du foyer est-il propriétaire d'un logement ?;Impôts (DGFiP);a_raccorder;Acte de propriété, déclaration de patrimoine
+Q5;Selon le motif;La personne sort-elle d'une période de chômage de plus d'un an ?;France Travail;prevu;Carte de demandeur d'emploi
+Q6;Selon le motif;L'emploi ouvre-t-il droit à un logement réservé aux salariés ?;Organismes sociaux;a_raccorder;SIRET de l'employeur, contrat de travail
+Q7;Selon le motif;Le foyer est-il hébergé en structure ou reconnu prioritaire (DALO) ?;Préfecture;a_raccorder;Attestation d'hébergement, décision DALO
+Q8;Selon le motif;Une procédure d'expulsion est-elle en cours ?;Préfecture;a_raccorder;Commandement de payer, assignation, jugement
+Q9;Selon le motif;Un handicap est-il reconnu pour une personne du foyer ?;MDPH du département;a_raccorder;Carte mobilité inclusion, décision de la MDPH
+Q10;À l'attribution;Pour ce logement et ce loyer, la charge reste-t-elle supportable pour le foyer ?;Caf ou MSA;prevu;Montants mensuels, bulletins de salaire, attestations
