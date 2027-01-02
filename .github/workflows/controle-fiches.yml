@@ -26,6 +26,8 @@ jobs:
 
       - name: Compteur mensuel, lecture des séries publiées (deux formes de fichier, colonne absente)
         run: python3 scripts/test_compteur.py
+      - name: "Champs des formulaires (identifiant JDMA, mots-clés, champs conditionnés) : mêmes démarches que l'index, nombres cohérents"
+        run: python3 scripts/assistant/formulaires_dn.py --check
       - name: "Couverture RIDA, colonne FORM : chiffres et dates égaux aux données"
         run: python3 scripts/chiffres_rida_form.py --check
       - name: "Couverture RIDA, colonne FORM : cas faux, et --ecrire avant les contrôles dans maj.py"

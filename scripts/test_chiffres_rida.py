@@ -7,15 +7,19 @@ RF1 chiffres et dates égaux aux données ; RF2 cas faux : un chiffre faux, une 
 --ecrire rend la page aux octets près ; RF3 cas faux : phrase modifiée (un chiffre de trop, valeur fixe changée), rien n'est écrit ;
 RF4 données d'un mois suivant simulées (dates calculées depuis celle du jour) : seuls chiffres et dates changent, statuts et phrases gardés, écarts de plus de 5 % signalés ;
 RF5 --ecrire est la dernière étape de la préparation de maj.py, avant tous les contrôles, et --check est dans les contrôles ;
-RF6 la liste des écarts passe dans le rapport de mise à jour ; RF7 52 attributs, 36 gains, 14 égalités, 2 reculs.
+RF6 la liste des écarts passe dans le rapport de mise à jour ; RF7 52 attributs ; FORM : 36 gains, 15 égalités, 1 recul ; data.gouv : 11 oui, 18 partiel, 23 non ;
+RF8 formulaires_dn.json : mêmes démarches que l'index ; comptage d'un formulaire simulé ; cas faux : champ retiré du descriptif (ALERTE, rien
+d'écrit), démarche absente, nombres incohérents ; l'étape passe entre l'index et la colonne.
 """
 import datetime, json, re, subprocess, sys
 from collections import Counter
 from pathlib import Path
 RACINE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(RACINE / "scripts"))
+sys.path[:0] = [str(RACINE / "scripts"), str(RACINE / "scripts/assistant")]
 import chiffres_rida_form as C  # noqa: E402
 import maj  # noqa: E402
+import extraire_champs as X  # noqa: E402
+import formulaires_dn as F  # noqa: E402
 
 page = (RACINE / "explorer.html").read_text(encoding="utf-8")
 V = {c: v for c, v, _ in C.calculer(RACINE)}
@@ -65,5 +69,16 @@ dire("RF5", der["commande"] == ["scripts/chiffres_rida_form.py", "--ecrire"] and
      "maj.py : --ecrire en fin de préparation, avant les contrôles", f"{ie} {ic} {ik}")
 s = maj.alertes("colonne_rida", "ALERTE : 2 chiffres\n" + "\n".join(C.ligne(e) for e in ec))
 dire("RF6", len(s) == 1 and s[0].count("\n  - ") == len(ec) and "(plus de 5 %)" in s[0], "écarts repris dans le rapport de mise à jour", str(s))
-dire("RF7", len(a) == 52 and Counter(x["form_effet"] for x in a) == {"gain": 36, "égal": 14, "recul": 2}, "52 attributs, 36 gains, 14 égalités, 2 reculs")
+dire("RF7", len(a) == 52 and Counter(x["form_effet"] for x in a) == {"gain": 36, "égal": 15, "recul": 1} and Counter(x["data_gouv"] for x in a) == {"oui": 11, "partiel": 18, "non": 23},
+     "52 attributs ; FORM 36 gains, 15 égalités, 1 recul ; data.gouv 11 oui, 18 partiel, 23 non")
+
+ch = lambda t, o, k, e=None: {"__typename": t + "ChampDescriptor", "required": o, "conditional": k, **({"champDescriptors": e} if e else {})}
+form = [ch("HeaderSection", False, True), ch("Text", True, False), ch("Repetition", False, True, [ch("Text", True, False), ch("PieceJustificative", True, True)]), ch("PieceJustificative", False, True), ch("PieceJustificative", True, False)]
+bon = {"jdma": "12", "tags": ["Santé"], "conditions": X.conditions(form)}; ids = F.index(); T = json.loads(F.FICHIER.read_text(encoding="utf-8"))
+comptes = X.conditions(form) == [1, 3, 2, 3, 2, 1] and X.conditions([{"__typename": "TextChampDescriptor", "required": True}]) is None
+t1, a1 = F.construire({1: bon}, [1], "2030-01-01"); faux = [F.construire({1: dict(bon, conditions=None)}, [1], ""), F.construire({1: {k: v for k, v in bon.items() if k != "jdma"}}, [1], ""), F.construire({1: bon}, [1, 2], "")]
+mauvais = json.loads(json.dumps(t1)); mauvais["demarches"]["DN-1"][2] = 9
+ordre = [x["id"] for x in S["preparation"]]
+dire("RF8", not F.erreurs(T, ids) and comptes and not a1 and t1["demarches"]["DN-1"] == ["12", [0], 1, 3, 2, 3, 2, 1] and all(t is None and len(x) == 1 for t, x in faux) and F.erreurs(mauvais, [1]) and F.erreurs(t1, [1, 2])
+     and ordre.index("index") < ordre.index("formulaires_dn") < ordre.index("colonne_rida"), "formulaires_dn.json égal à l'index ; comptage simulé ; cas faux vus", str((F.erreurs(T, ids)[:3], comptes, a1, faux)))
 sys.exit(1 if echecs else 0)
