@@ -24,11 +24,11 @@ SEUIL_ECART = 5   # %, écart signalé à Philippe
 # main, qui ne change que sur décision (éditions et relevés datés, notes de résultats). Cellule absente : aucun chiffre.
 CELLULES = {
     ("1", "Libellé"): "dn_repertoire | dila",
-    ("1", "Identifiants RIDA, JDMA et autres"): "essentielles | =juillet 2026 | rida_2022_encore_dila | rida_2022 | =2022",
+    ("1", "Identifiants RIDA, JDMA et autres"): "essentielles | =juillet 2026 | rida_2022_encore_dila | rida_2022 | =2022 | dn_jdma | dn_repertoire",
     ("1", "Ministère de rattachement"): "dn_ministere | dn_repertoire | ministeres | dn_collectivite | cerfa_AttributionMinisterielle | cerfa_codes | date_registre",
     ("1", "DAC ou opérateur"): "services | operateurs_nationaux",
     ("1", "Entité référente de la démarche et coordonnées"): "date_contacts | dn_contact_tel_ou_courriel | dn_repertoire | dn_contact_adresse | dn_siret",
-    ("1", "Mots-clés"): "dila_theme | dila",
+    ("1", "Mots-clés"): "dn_mots_cles | dn_repertoire | dila_theme | dila",
     ("2", "Nature de la démarche"): "sva_regime | =28 octobre 2026 | dn_agrement_subvention",
     ("2", "Publics cibles"): "dn_public | dn_repertoire",
     ("2", "Moments de vie"): "dn_evenement | dila_evenement | dn_hors_perimetre",
@@ -64,9 +64,10 @@ CELLULES = {
     ("6", "Donnée déjà connue de l’administration"): "types_donnees",
     ("6", "Donnée déjà mise à disposition techniquement par l’administration"): "types_donnees_source | types_donnees | types_pieces_source | types_pieces",
     ("6", "Donnée pré-renseignée"): "dn_prerempli",
+    ("6", "Donnée conditionnée"): "dn_donnees_conditionnees | dn_donnees",
     ("7", "Libellé"): "champs_pieces | =septembre 2026 | types_pieces",
     ("7", "Date / période de référence"): "=1",
-    ("7", "PJ conditionnée"): "champs_pieces_obligatoires | champs_pieces | =septembre 2026",
+    ("7", "PJ conditionnée"): "dn_pieces_obligatoires | dn_pieces | date_formulaires_dn | dn_pieces_conditionnees | dn_pieces_obligatoires_conditionnees",
 }
 
 
@@ -153,6 +154,9 @@ def calculer(R):
                 if y == 'PieceJustificative': K['pieces'] += 1; K['pieces_obligatoires'] += f[2] == 1
                 else: K['champs'] += 1
     for k in K: d('champs_'+k, K[k], 'champs_shards, hors titres et explications')
+    fo = J(A+'formulaires_dn.json'); fd = [dict(zip(fo['champs'], v)) for k, v in fo['demarches'].items() if int(k[3:]) in num]
+    d('date_formulaires_dn', fo['date_extraction'], 'formulaires_dn.json, descriptif du même jour'); d('dn_jdma', sum(1 for x in fd if x['jdma']), 'formulaires_dn.json, jdmaId renseigné'); d('dn_mots_cles', sum(1 for x in fd if x['mots_cles']), 'formulaires_dn.json, au moins un tag')
+    for c in ('donnees_conditionnees', 'donnees', 'pieces_conditionnees', 'pieces', 'pieces_obligatoires', 'pieces_obligatoires_conditionnees'): d('dn_'+c, sum(x[c] for x in fd), 'formulaires_dn.json, champs du descriptif, hors titres et explications')
     ce = bloc('data-cerfa'); d('cerfa_analyses', len(ce), 'data-cerfa'); d('cerfa_analyses_champs', sum(x['n_champs'] for x in ce), 'n_champs')
     ap, pj = bloc('data-api-tab'), bloc('data-pj'); d('types_donnees', len(ap), 'data-api-tab'); d('types_donnees_source', sum(1 for x in ap if x['statut'] in ('oui', 'partiel', 'open_data')), 'statut'); d('types_pieces', len(pj), 'data-pj'); d('types_pieces_source', sum(1 for x in pj if x['statut'] in ('oui', 'partiel')), 'statut')
     d('dn_prerempli', sum(1 for x in dn if set(x.get('pre') or []) - {'IBAN', 'Données préremplies'}), 'pre, hors IBAN et Données préremplies seuls : ils ne récupèrent rien')
