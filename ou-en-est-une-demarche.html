@@ -234,13 +234,14 @@ ${v.lien ? `<p style="margin-top:24px"><a class="lien" href="${esc(v.lien)}" tar
     })().catch((e) => { PRET = null; throw e; }));
   }
   // Une démarche relue répond à la question si le moteur la désigne : par un numéro ; par son intitulé, qui porte tous les mots de la
-  // question (Moteur.titreSur) ; ou par la première démarche trouvée, qui est l'une de ses voies, cite son CERFA, ou y renvoie.
+  // question (Moteur.titreSur) ; par l'organisme d'une de ses voies en ligne, qui les porte tous aussi ; ou par la première démarche trouvée, qui est l'une de ses voies, cite son CERFA, ou y renvoie.
   function trouver(M, q) {
     const cerfas = (r) => String((r && r.cerfa) || "").match(/\d{5}/g) || [], C = M.choisir(IX, q, { k: 20 }), N = M.numeroSaisi(IX, q), out = new Set();
     const par = (id) => { const v = V.find((x) => x.identifiant === id); if (v) out.add(v.d.rang); };
     if (N) V.filter((v) => v.identifiant && v.identifiant.replace(/\D/g, "") === String(N.n)).forEach((v) => out.add(v.d.rang));
     const mots = M.toks(q);
     if (mots.length) D.forEach((d) => { const t = new Set(M.toks(d.demarche)); if (mots.every((m) => t.has(m)) && M.titreSur(IX, q, { k: "sp", id: "", t: d.demarche, d: "" })) out.add(d.rang); });
+    if (mots.length) V.filter((v) => v.type === "Démarche Numérique").forEach((v) => { const t = new Set(M.toks(orga(v))); if (mots.every((m) => t.has(m))) out.add(v.d.rang); });
     for (const r of [C.principal, C.liste[0]]) if (r) { par(r.id); cerfas(r).forEach((c) => par("CERFA " + c)); (r.res || []).forEach((x) => cerfas(IX.recs[IX.byId.get(x)]).forEach((c) => par("CERFA " + c))); }
     return [...out];
   }

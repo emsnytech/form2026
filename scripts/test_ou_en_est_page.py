@@ -28,7 +28,7 @@ T = json.loads(o.TABLE.read_text(encoding="utf-8")); V = o.voies(T); PAGE = (RAC
 TRAVAIL = re.compile(r"à relever|service non lu|lu en entier|même constat|même formulaire|volume non|conditionnelles|SP-R\d|undefined|null|NaN")
 plat = lambda s: re.sub(r"\s+", " ", s.replace("\u202f", " ").replace("\xa0", " ")).strip()
 TROUVEES = {"subvention association": 1, "créer une association": 2, "permis de construire": 3, "domiciliation": 4, "logement social": 5, "permis de louer": 6, "mdph": 7, "css": 8, "apa": 9, "bourse collège": 10, "instruction en famille": 11,
-            "pacs": 12, "acte de naissance": 13, "changer de nom": 14, "inscription liste électorale": 15, "véhicule d'occasion": 16, "titre de séjour": 17, "salarié étranger": 18, "débit de boissons": 19, "dsil": 20, "CERFA 13406": 3, "127984": 1}
+            "pacs": 12, "acte de naissance": 13, "changer de nom": 14, "inscription liste électorale": 15, "véhicule d'occasion": 16, "titre de séjour": 17, "salarié étranger": 18, "débit de boissons": 19, "dsil": 20, "CERFA 13406": 3, "127984": 1, "mairie de Limoges": 1, "préfecture de la Seine-Saint-Denis": 17, "acte de naissence": 13}
 HORS = ["passeport", "carte d'identité", "mariage", "rsa", "permis de conduire", "naturalisation", "permis de démolir", "allocation logement", "dissolution association", "bourse de lycée", "chèque énergie", "cerfa 13404", "retraite"]
 
 
