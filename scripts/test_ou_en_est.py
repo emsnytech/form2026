@@ -48,8 +48,8 @@ for v in o.voies(B):
         c = {"organisme": r["organisme"], "service": "", "siret": "", **({p["champ"]: p["texte"]} if p["champ"] in ("organisme", "service", "siret") else {})}
         SL[n] = [n, "publiee", "", 7, c["siret"], c["organisme"], "", "", r["titre"], c["service"]]; DE[n] = [n, {"description": p["texte"]}]
     elif v["type"] == "PDF ou papier": CE[v["identifiant"][6:]] = {"ID": v["empreinte_lue"], "Titre": v["releve"]["titre"]}
-def releve(slim=None, champs=None, details=None, cerfas=None, jc=JC, base=B):
-    X = copy.deepcopy(base); return X, o.relever(X, {**SL, **(slim or {})}, {**F, **(champs or {})}, {**DE, **(details or {})}, JOUR, {**CE, **(cerfas or {})}, jc)
+def releve(slim=None, champs=None, details=None, cerfas=None, jc=JC, base=None):
+    X = copy.deepcopy(B if base is None else base); return X, o.relever(X, {**SL, **(slim or {})}, {**F, **(champs or {})}, {**DE, **(details or {})}, JOUR, {**CE, **(cerfas or {})}, jc)
 B, _ = releve()   # relevé de départ aligné sur ces champs factices
 X, a = releve(); dire("O3 rien n'a changé : aucune alerte, dossiers relus", not a and voie(X, "DN-127984")["releve"]["dossiers"] == 7, a)
 Y, a2 = releve(base=X); dire("O4 relevé relancé : rien de plus", X == Y and not a2, a2)
