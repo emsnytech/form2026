@@ -150,7 +150,7 @@ with sync_playwright() as p:
     Q8 = [(q, *(tu.attendu(s)[:2] if s else ("", []))) for _, q, s in tu.PHRASES] + [(q, P8[p[0]]["titre"] if p else "", ["17", "116000"] if p else []) for q, p in tu.ENFANT] + [(q, N8[n]["titre"] if n else "", [n] if n else []) for q, n in tu.NUMEROS]
     LIRE8 = """()=>{const u=document.querySelector('#urgence'),r=document.querySelector('#resultat'),f=document.querySelector('#recherche');return{vu:!u.hidden&&u.offsetHeight>0,t:u.querySelector('h2')?.textContent||'',n:[...u.querySelectorAll('.urg-num')].map(a=>a.getAttribute('href').replace(/^(tel|sms):/,'')),
       h:[...u.querySelectorAll('.urg-num,#urg-quitter,.urg-traces,#urg-lieux-ouvrir')].filter(x=>x.offsetHeight).map(x=>x.getBoundingClientRect().height),bas:u.querySelector('.urg-num')?.getBoundingClientRect().bottom,sous:f.nextElementSibling===u,relue:/pas encore été relue/.test(r.textContent),corps:!document.querySelector('#corps').hidden,
-      d:document.documentElement.scrollWidth-innerWidth,a:location.pathname+location.search+location.hash+document.title+JSON.stringify(history.state)+JSON.stringify({...localStorage,...sessionStorage})}}"""
+      d:document.documentElement.scrollWidth-innerWidth,a:decodeURIComponent(location.pathname+location.search+location.hash)+document.title+JSON.stringify(history.state)+JSON.stringify({...localStorage,...sessionStorage})}}"""
     def demander(pg, q):
         pg.evaluate("(q)=>{document.querySelector('#resultat').innerHTML='';document.querySelector('#q').value=q;document.querySelector('#recherche').requestSubmit()}", q); pg.wait_for_selector("#toutes", timeout=60000); return pg.evaluate(LIRE8)
     for large, haut in ((1280, 900), (390, 664)):
