@@ -1,0 +1,85 @@
+rubrique;donnee;demain;detail
+La demande;Type de demande (première, renouvellement, modification);usager;
+La demande;Numéro de demande existant;supprime;Retrouvé à la connexion
+Le demandeur;Civilité;identite;
+Le demandeur;Nom de naissance;identite;
+Le demandeur;Prénoms;identite;
+Le demandeur;Nom d'usage;identite;
+Le demandeur;Date de naissance;identite;
+Le demandeur;Nationalité (française, Union européenne, hors Union européenne);question;Q1
+Le demandeur;Numéro de sécurité sociale;supprime;Sert à interroger les administrations, jamais versé au dossier
+Le demandeur;Téléphones;usager;
+Le demandeur;Adresse électronique;usager;
+Le demandeur;Coordonnées de la personne qui aide à remplir la demande;usager;Facultatif
+Le demandeur;Accord pour être informé par courriel ou SMS;usager;
+L'adresse;Adresse actuelle;usager;
+L'adresse;Personne ou structure qui héberge;supprime;Seule la situation d'hébergement compte (Q7)
+L'adresse;Adresse de courrier si différente;usager;
+Le conjoint ou codemandeur;Identité (civilité, noms, prénoms, date de naissance);identite;Chaque adulte se connecte lui-même
+Le conjoint ou codemandeur;Nationalité;question;Q1
+Le conjoint ou codemandeur;Numéro de sécurité sociale;supprime;Comme pour le demandeur
+Le conjoint ou codemandeur;Téléphones et adresse électronique;usager;
+Le conjoint ou codemandeur;Lien avec le demandeur;usager;
+Les futurs cotitulaires;Identité et date de naissance;identite;Chaque adulte se connecte lui-même
+Les personnes à charge;Nom et prénoms de chaque personne;supprime;Le nombre et la tranche d'âge suffisent
+Les personnes à charge;Sexe;supprime;
+Les personnes à charge;Date de naissance;api;Remplacée par une tranche d'âge
+Les personnes à charge;Lien de parenté;api;Remplacé par le nombre de personnes à charge
+Les personnes à charge;Naissance attendue (date et nombre);usager;
+Les enfants en garde alternée ou en droit de visite;Nom, prénoms et sexe;supprime;Le nombre suffit
+Les enfants en garde alternée ou en droit de visite;Date de naissance;api;Remplacée par une tranche d'âge
+Les enfants en garde alternée ou en droit de visite;Type de garde;usager;
+La situation professionnelle;Profession;supprime;
+La situation professionnelle;Statut (salarié, fonctionnaire, retraité, sans emploi…);supprime;Seules les conditions ouvrant un droit sont vérifiées (Q5 et Q6)
+La situation professionnelle;Lieu de travail;usager;Seulement si le motif est le rapprochement du travail
+La situation professionnelle;SIRET de l'employeur;question;Q6
+La situation professionnelle;CDD ou intérim;supprime;
+La situation professionnelle;Chômage depuis plus d'un an et date de fin;question;Q5
+Les ressources;Revenu fiscal de référence de l'avant-dernière année;question;Q2
+Les ressources;Revenu fiscal de référence de la dernière année;question;Q3
+Les ressources;Salaire ou revenu d'activité;question;Q10
+Les ressources;Retraite;question;Q10
+Les ressources;Allocation chômage;question;Q10
+Les ressources;Pension alimentaire reçue;question;Q10
+Les ressources;Pension d'invalidité;question;Q10
+Les ressources;Allocations familiales;question;Q10
+Les ressources;Allocation aux adultes handicapés;question;Q10
+Les ressources;Allocation d'éducation de l'enfant handicapé;question;Q10
+Les ressources;Allocation journalière de présence parentale;question;Q10
+Les ressources;Revenu de solidarité active;question;Q10
+Les ressources;Prestation d'accueil du jeune enfant;question;Q10
+Les ressources;Minimum vieillesse;question;Q10
+Les ressources;Bourse étudiante;question;Q10
+Les ressources;Prime d'activité;question;Q10
+Les ressources;Autres ressources;question;Q10
+Les ressources;Pension alimentaire versée;question;Q10
+Le logement actuel;Situation (locataire, propriétaire, hébergé, sans abri…);usager;
+Le logement actuel;Nom et SIREN du bailleur social;supprime;Déjà connu pour un locataire HLM
+Le logement actuel;Nombre de pièces principales;usager;Seulement si le motif est la taille du logement
+Le logement actuel;Surface;usager;Seulement si le motif est la taille du logement
+Le logement actuel;Nombre d'occupants;usager;Seulement si le motif est la taille du logement
+Le logement actuel;Loyer et charges;question;Q10
+Le logement actuel;Montant de l'aide au logement;question;Q10
+Le logement actuel;Motif de la demande;usager;
+Le logement actuel;Procédure d'expulsion et date du jugement;question;Q8
+Le logement actuel;Propriété d'un autre logement;question;Q4
+Le logement recherché;Type (appartement, maison);usager;
+Le logement recherché;Stationnement;usager;
+Le logement recherché;Nombre de pièces ou colocation;usager;
+Le logement recherché;Nombre de personnes à loger;api;Déclaré, puis confirmé par la Caf ou la MSA
+Le logement recherché;Refus du rez-de-chaussée ou d'un étage sans ascenseur;usager;
+Le logement recherché;Intérêt pour l'accession à la propriété;usager;Facultatif
+Le logement recherché;Communes souhaitées, par ordre de préférence;usager;
+Le logement recherché;Extension aux communes voisines;usager;
+Le logement recherché;Renouvellement en ligne et signature;usager;
+Le handicap;Nombre de personnes en situation de handicap;question;Q9
+Le handicap;Date de naissance de la personne;supprime;
+Le handicap;Handicap reconnu par la MDPH;question;Q9
+Le handicap;Référents (MDPH, travailleur social, association);usager;Facultatif
+Le handicap;Nature du handicap (moteur, sensoriel, autre);supprime;
+Le handicap;Caractère stable ou évolutif;supprime;
+Le handicap;Aides techniques (canne, fauteuil, lit médicalisé…);supprime;
+Le handicap;Capacité à monter des marches;supprime;Exprimée par les équipements nécessaires
+Le handicap;Présence d'une tierce personne;supprime;Exprimée par les équipements nécessaires
+Le handicap;Équipements nécessaires dans le logement;usager;Le besoin, pas la raison médicale
+Le handicap;Autres besoins (services, localisation);usager;Facultatif
