@@ -145,6 +145,8 @@ jobs:
         run: pip install playwright && python3 -m playwright install --with-deps chromium
       - name: "Bilan 2026 dans le navigateur : filtres, clavier, cibles de 44 px, sans JavaScript, cas faux (P1 à P4)"
         run: python3 -u scripts/test_bilan_2026_page.py
+      - name: "« Où en est une démarche ? » dans le navigateur : voies, motifs, filtres, recherche, fiches, clavier, cas faux (E1 à E7)"
+        run: python3 -u scripts/test_ou_en_est_page.py
 
   regimes:
     # Job à part (le job « carte » a une limite de 10 minutes) ; ubuntu-24.04 pour la même raison que « carte ».

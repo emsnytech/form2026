@@ -59,6 +59,7 @@ EXCEPTIONS = {
     "index.html": "page d'accueil : cite le descriptif parmi les sources du site, sans en tirer de chiffre",
     "compteur-roi.html": "charge compteur-parametres.json, tiré du jeu « Utilisation du service », pas du descriptif",
     "trouver-sa-demarche.html": "page de recherche : son cadre d'entrée est sur trouver-sa-demarche-comment.html, reliée depuis l'en-tête et le pied de page",
+    "ou-en-est-une-demarche.html": "vingt démarches choisies et relues une à une (donnees/ou_en_est.json) : aucun total tiré du descriptif, les dossiers sont donnés démarche par démarche avec leur date, et la page dit en tête que la liste n'est pas complète",
     "bilan-2026.html": "textes validés dans la maquette du 1er janvier 2027 : le périmètre est dit sous les trois chiffres, les absences du descriptif, avec les ordres de grandeur de CENTRE, dans « Sources, méthode et limites » (contrôle B5 de test_bilan_2026.py)",
     "explorer.html": "À TRAITER : l'explorateur est construit sur le descriptif ; son cadre reste à ajouter",
 }
