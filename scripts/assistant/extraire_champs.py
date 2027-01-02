@@ -68,12 +68,6 @@ def conditions(champs):
     return n
 
 
-try:
-    import ijson
-except ImportError:
-    sys.exit("ijson est nécessaire (pip install ijson) : l'export complet pèse plus de 700 Mo décompressé")
-
-
 def aplatir(ch):
     for c in ch or []:
         yield c
@@ -82,6 +76,8 @@ def aplatir(ch):
 
 def main():
     if len(sys.argv) not in (3, 4): sys.exit(__doc__)
+    try: import ijson   # ici seulement : test_chiffres_rida.py importe ce module dans la CI, sans ijson
+    except ImportError: sys.exit("ijson est nécessaire (pip install ijson) : l'export complet pèse plus de 700 Mo décompressé")
     src, dst = sys.argv[1], sys.argv[2]
     det = open(sys.argv[3], "w", encoding="utf-8") if len(sys.argv) == 4 else None
     ouvrir = gzip.open if src.endswith(".gz") else open
