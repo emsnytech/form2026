@@ -20,7 +20,7 @@ def dire(nom, ok, detail=""):
 def voie(X, i): return next(v for v in o.voies(X) if v["identifiant"] == i)
 
 
-e = o.erreurs(T, *REP); dire("O1 table conforme : 20 démarches, 49 voies", not e, e[:8])
+e = o.erreurs(T, *REP); dire("O1 table conforme : 20 démarches, 48 voies", not e, e[:8])
 
 
 def faux(i, recalcule=True, **c):
@@ -36,7 +36,8 @@ CAS = [("niveau hors des quatre", "hors des quatre", faux("DN-127984", niveau_lu
        ("territoire effacé", "territoire absent", faux("DN-112653", territoire=terr)), ("CERFA inexistant", "absent du registre", faux("CERFA 12156", identifiant="CERFA 99999")), ("fiche inexistante", "absente du répertoire", faux("SP-R1757", identifiant="SP-R0")),
        ("affichage écrit à la main", "affichage différent", faux("CERFA 13406", recalcule=False, affichage={"niveau": "En partie", "mention": "", "ouverte": True})),
        ("téléchargements sans période", "sans période", faux("CERFA 12156", usage={"texte": "1", "unite": "téléchargements", "periode": None}))]
-X = copy.deepcopy(T); X["demarches"][4]["voies"].pop(); CAS.append(("une voie retirée", "au lieu de 20 et 49", o.erreurs(X, *REP)))
+X = copy.deepcopy(T); X["demarches"][4]["voies"].pop(); N = copy.deepcopy(T); next(d for d in N["demarches"] if "note" in d)["note"]["niveau_lu"] = "Peu ou pas"
+CAS.append(("une note avec un niveau", "ni niveau ni décompte", o.erreurs(N, *REP))); CAS.append(("une voie retirée", "au lieu de 20 et 48", o.erreurs(X, *REP)))
 for nom, attendu, e in CAS: dire(f"O2 cas faux vu : {nom}", any(attendu in x for x in e), e)
 
 
@@ -65,7 +66,7 @@ attendu("seule une explication change : niveau gardé, titre signalé", "DN-1279
 attendu("territoire disparu de l'export : signalé", "DN-127984", "Peu ou pas", "", True, "territoire à relire", slim=ligne(organisme="Autre mairie"))
 attendu("démarche close : gardée, jamais ouverte", "DN-127984", "Peu ou pas", "Close", False, "Close", slim=ligne(etat="close"))
 attendu("démarche disparue : gardée, jamais ouverte", "DN-127984", "Peu ou pas", "Close", False, "absente", slim={n: None})
-attendu("nouvelle version d'un CERFA : à relire", "CERFA 12156", "Non évalué", o.MODIFIE, True, "à relire", cerfas={"12156": {"ID": "12156*07", "Titre": "Demande de subvention"}})
+attendu("nouvelle version d'un CERFA : « Peu ou pas » gardé, constat à relire", "CERFA 12156", "Peu ou pas", o.VERSION, True, "constat à relire", cerfas={"12156": {"ID": "12156*07", "Titre": "Demande de subvention"}})
 attendu("démarche close et modifiée : les deux mentions", "DN-127984", "Non évalué", "Close ; " + o.MODIFIE, False, "Close", slim=ligne(etat="close"), champs={n: [n, [["Text", "Autre", 1]]]})
 X, a = releve(cerfas={"12156": {"ID": "12156*05", "Titre": "x"}}, jc="2020-01-01"); dire("O3 registre CERFA plus ancien que le relevé : ignoré", not a and voie(X, "CERFA 12156")["releve"] == voie(B, "CERFA 12156")["releve"], a)
 print("« Où en est une démarche ? » : tous les tests passent." if not echecs else f"{echecs} échec(s)."); sys.exit(1 if echecs else 0)

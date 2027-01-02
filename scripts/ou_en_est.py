@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Relève l'état des voies de « Où en est une démarche ? » dans donnees/ou_en_est.json, sans jamais recalculer un niveau.
 
-Table éditoriale : vingt démarches vécues, 49 voies, validées par Philippe le 30 décembre 2026. Les niveaux, constats, champs en
+Table éditoriale : vingt démarches vécues, 48 voies, validées par Philippe le 30 décembre 2026 et le 2 janvier 2027. Les niveaux, constats, champs en
 cause, territoires et empreintes lues s'écrivent à la main, après lecture du formulaire. Ce script n'écrit que deux blocs :
 - « releve » : titre, organisme, état, nombre de dossiers et empreinte du jour (Démarche Numérique) ; version en vigueur (CERFA) ;
-- « affichage » : le niveau lu ou, si le formulaire a changé depuis sa lecture, « Non évalué » et la mention « formulaire
-  modifié, à relire ». Une démarche qui n'est plus publiée reste dans la table, marquée « Close », jamais ouverte.
+- « affichage » : le niveau lu. Si une démarche en ligne a changé depuis sa lecture : « Non évalué », mention « formulaire modifié,
+  à relire ». Un PDF ou un papier reste « Peu ou pas » d'office : mention « nouvelle version, constat à relire ». Une démarche qui n'est plus publiée reste dans la table, marquée « Close », jamais ouverte.
 
 Empreinte d'une démarche : type, libellé et caractère obligatoire de chaque champ, dans l'ordre, blocs répétables compris, sans
 les titres ni les explications (champs_export.jsonl). Empreinte d'un CERFA : sa version. Un changement donne une ALERTE, reprise
@@ -25,7 +25,7 @@ TABLE, REGISTRE, INDEX = RACINE / "donnees/ou_en_est.json", RACINE / "donnees/as
 NIVEAUX = ("Tout ce qui est récupérable l'est", "En partie", "Peu ou pas", "Non évalué")
 NATURES, TYPES = ("Demande", "Droit", "Devoir"), ("Démarche Numérique", "Service en ligne", "PDF ou papier", "Guichet ou courrier")
 UNITES = ("dossiers", "téléchargements", "demandes par an", None)
-MODIFIE = "formulaire modifié, à relire"
+MODIFIE, VERSION = "formulaire modifié, à relire", "nouvelle version, constat à relire"
 DATE = re.compile(r"20\d\d-\d\d-\d\d")
 CONTACT = re.compile(r"[\w.+-]+@[\w-]+\.\w+|(?<![\d-])(?:\+33[ .\u00a0]?|0)[1-9](?:[ .\u00a0-]?\d{2}){4}(?!\d)")
 
@@ -45,7 +45,8 @@ def affichage(v):
     r, e = v.get("releve") or {}, v.get("empreinte_lue")
     change = bool(e and r.get("empreinte") and r["empreinte"] != e)
     ferme = v["type"] == "Démarche Numérique" and r.get("etat") != "publiee"
-    return {"niveau": "Non évalué" if change else v["niveau_lu"], "mention": " ; ".join(["Close"] * ferme + [MODIFIE] * change), "ouverte": not ferme}
+    papier = v["type"] == "PDF ou papier"   # « Peu ou pas » d'office, quelle que soit la version (règle du 27 décembre 2026)
+    return {"niveau": "Non évalué" if change and not papier else v["niveau_lu"], "mention": " ; ".join(["Close"] * ferme + [VERSION if papier else MODIFIE] * change), "ouverte": not ferme}
 
 
 def lignes(chemin, numeros):
@@ -80,7 +81,8 @@ def relever(T, slim, champs, details, date, cerfas, date_cerfa):
             if code not in cerfas: alertes.append(f"{v['identifiant']} absent du registre CERFA du {date_cerfa} : version NON VÉRIFIÉE"); continue
             v["releve"] = {"titre": cerfas[code]["Titre"], "empreinte": cerfas[code]["ID"], "date": date_cerfa}
         v["affichage"] = affichage(v)
-        if MODIFIE in v["affichage"]["mention"]: alertes.append(f"{v['identifiant']} : {MODIFIE} (lu : {v['empreinte_lue']} ; en vigueur : {v['releve']['empreinte']}) ; affiché « Non évalué »")
+        m = next((x for x in (MODIFIE, VERSION) if x in v["affichage"]["mention"]), None)
+        if m: alertes.append(f"{v['identifiant']} : {m} (lu : {v['empreinte_lue']} ; en vigueur : {v['releve']['empreinte']}) ; affiché « {v['affichage']['niveau']} »")
     for v in voies(T): v["affichage"] = affichage(v)
     return alertes
 
@@ -88,10 +90,11 @@ def relever(T, slim, champs, details, date, cerfas, date_cerfa):
 def erreurs(T, index=None, registre=None):
     """Règles de la table. index : identifiants du répertoire ; registre : codes du registre CERFA."""
     e = []; V = voies(T); ids = [v["identifiant"] for v in V if v["identifiant"]]
-    if [d["rang"] for d in T["demarches"]] != list(range(1, 21)) or len(V) != 49: e.append(f"{len(T['demarches'])} démarches et {len(V)} voies, au lieu de 20 et 49")
+    if [d["rang"] for d in T["demarches"]] != list(range(1, 21)) or len(V) != 48: e.append(f"{len(T['demarches'])} démarches et {len(V)} voies, au lieu de 20 et 48")
     if len(ids) != len(set(ids)): e.append("identifiant en double")
     for d in T["demarches"]:
         if d["nature"] not in NATURES or not d["public"]: e.append(f"{d['demarche']} : nature ou public")
+        if "note" in d and not (set(d["note"]) == {"texte", "lien"} and d["note"]["texte"] and d["note"]["lien"].startswith("https://")): e.append(f"{d['demarche']} : une note n'a qu'un texte et un lien, ni niveau ni décompte")
     for v in V:
         q = v["identifiant"] or v["voie"]; lu, a, r = v["niveau_lu"], v["affichage"], v.get("releve") or {}
         certains = [c for c in v["champs"] if c["constat"] == "certain"]
@@ -149,7 +152,7 @@ def main():
         for x in alertes: print("ALERTE : Où en est une démarche ? " + x)
     e = erreurs(T, *reperes())
     for x in e: print("ÉCHEC :", x)
-    V = voies(T); print(f"Où en est une démarche ? {len(T['demarches'])} démarches, {len(V)} voies ; affichées : " + ", ".join(f"{n} {sum(v['affichage']['niveau'] == n for v in V)}" for n in NIVEAUX) + f" ; {sum(MODIFIE in v['affichage']['mention'] for v in V)} à relire, {sum(not v['affichage']['ouverte'] for v in V)} close(s).")
+    V = voies(T); print(f"Où en est une démarche ? {len(T['demarches'])} démarches, {len(V)} voies ; affichées : " + ", ".join(f"{n} {sum(v['affichage']['niveau'] == n for v in V)}" for n in NIVEAUX) + f" ; {sum('à relire' in v['affichage']['mention'] for v in V)} à relire, {sum(not v['affichage']['ouverte'] for v in V)} close(s).")
     return int(bool(e))
 
 
