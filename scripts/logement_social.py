@@ -125,8 +125,8 @@ footer{margin-top:2.8rem;border-top:1px solid var(--line);padding-top:1rem;font-
 
 
 def film():
-    """Section du film, seulement si le fichier est là. Le film affiche les nombres de données, de pièces et de questions :
-    retiré le 2 janvier 2027, ses nombres (84 et 30) ne sont plus ceux de la page. Le remettre suppose de le refaire."""
+    """Section du film, seulement si le fichier est là. Le film affiche les nombres de données, de pièces et de
+    questions (85, 35 et 10) : si l'un d'eux change, le film est à refaire, ou à retirer."""
     if not (PAGE.parent / "logement_social_oui_non.mp4").exists():
         return ""
     return """
