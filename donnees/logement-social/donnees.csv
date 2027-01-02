@@ -20,7 +20,7 @@ Le conjoint ou codemandeur;Nationalité;question;Q1
 Le conjoint ou codemandeur;Numéro de sécurité sociale;supprime;Comme pour le demandeur
 Le conjoint ou codemandeur;Téléphones et adresse électronique;usager;
 Le conjoint ou codemandeur;Lien avec le demandeur;usager;
-Les futurs cotitulaires;Identité et date de naissance;identite;Chaque adulte se connecte lui-même
+Les colocataires;Identité et date de naissance;identite;Chaque adulte se connecte lui-même
 Les personnes à charge;Nom et prénoms de chaque personne;supprime;Le nombre et la tranche d'âge suffisent
 Les personnes à charge;Sexe;supprime;
 Les personnes à charge;Date de naissance;api;Remplacée par une tranche d'âge
@@ -34,7 +34,7 @@ La situation professionnelle;Statut (salarié, fonctionnaire, retraité, sans em
 La situation professionnelle;Lieu de travail;usager;Seulement si le motif est le rapprochement du travail
 La situation professionnelle;SIRET de l'employeur;question;Q6
 La situation professionnelle;CDD ou intérim;supprime;
-La situation professionnelle;Chômage depuis plus d'un an et date de fin;question;Q5
+La situation professionnelle;Période de chômage de plus d'un an et date de fin;question;Q5
 Les ressources;Revenu fiscal de référence de l'avant-dernière année;question;Q2
 Les ressources;Revenu fiscal de référence de la dernière année;question;Q3
 Les ressources;Salaire ou revenu d'activité;question;Q10
@@ -72,6 +72,7 @@ Le logement recherché;Intérêt pour l'accession à la propriété;usager;Facul
 Le logement recherché;Communes souhaitées, par ordre de préférence;usager;
 Le logement recherché;Extension aux communes voisines;usager;
 Le logement recherché;Renouvellement en ligne et signature;usager;
+Les précisions complémentaires;Texte libre;usager;Facultatif
 Le handicap;Nombre de personnes en situation de handicap;question;Q9
 Le handicap;Date de naissance de la personne;supprime;
 Le handicap;Handicap reconnu par la MDPH;question;Q9

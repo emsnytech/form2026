@@ -2,12 +2,16 @@ groupe;piece;demain;detail
 Identité et séjour;Pièce d'identité de chaque adulte;identite;Déjà non exigée du demandeur connecté par FranceConnect
 Identité et séjour;Titre de séjour de chaque adulte étranger;question;Q1
 Identité et séjour;Livret de famille ou acte de naissance des enfants mineurs;api;Nombre de personnes confirmé par la Caf ou la MSA
+Identité et séjour;Attestation de composition familiale ou décision de l'OFPRA ou de la CNDA (protection internationale);agent;Cas particulier, vu par un agent
 Identité et séjour;Jugement de tutelle ou de curatelle;agent;Cas particulier, vu par un agent
 Revenus;Avis d'imposition de chaque personne du foyer;question;Q2
 Revenus;Justificatifs des douze derniers mois en cas de baisse de revenus;question;Q3
 Revenus;Divorce, séparation ou décès, si l'avis d'imposition est commun;agent;Cas particulier, vu par un agent
 Situation familiale et professionnelle;Livret de famille ou attestation de PACS;supprime;
 Situation familiale et professionnelle;Certificat de grossesse;supprime;Naissance déclarée, vérifiée à l'attribution
+Situation familiale et professionnelle;Dépôt d'une demande de regroupement familial;agent;Cas particulier, vu par un agent
+Situation familiale et professionnelle;Attestation de prise en charge par l'aide sociale à l'enfance;agent;Ajoutée en 2022, cas particulier
+Situation familiale et professionnelle;Attestation de sapeur-pompier volontaire;agent;Ajoutée en 2023, cas particulier
 Situation familiale et professionnelle;Carte d'étudiant, contrat d'apprentissage ou agrément;supprime;
 Situation familiale et professionnelle;Carte de demandeur d'emploi;question;Q5
 Ressources mensuelles;Trois derniers bulletins de salaire ou attestation de l'employeur;question;Q10
@@ -21,6 +25,7 @@ Ressources mensuelles;Avis d'attribution de bourse;question;Q10
 Logement actuel et motif;Bail et quittance de loyer;question;Q10
 Logement actuel et motif;Attestation d'hébergement ou de domiciliation;question;Q7
 Logement actuel et motif;Acte de propriété et plan de financement;question;Q4
+Logement actuel et motif;Plan d'apurement ou preuve des difficultés d'un accédant à la propriété;agent;Cas particulier, vu par un agent
 Logement actuel et motif;Preuves d'un logement indigne ou non décent;agent;Photos et constats, à apprécier
 Logement actuel et motif;Congé donné par le propriétaire;agent;Document privé, à apprécier
 Logement actuel et motif;Commandement de payer, assignation ou jugement d'expulsion;question;Q8

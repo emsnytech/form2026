@@ -124,6 +124,26 @@ footer{margin-top:2.8rem;border-top:1px solid var(--line);padding-top:1rem;font-
 """
 
 
+def film():
+    """Section du film, seulement si le fichier est là. Le film affiche les nombres de données, de pièces et de questions :
+    retiré le 2 janvier 2027, ses nombres (84 et 30) ne sont plus ceux de la page. Le remettre suppose de le refaire."""
+    if not (PAGE.parent / "logement_social_oui_non.mp4").exists():
+        return ""
+    return """
+<section id="film">
+  <h2>La démarche revisitée, en une minute</h2>
+  <p class="col" id="desc-film">Nadia, personnage fictif, demande un logement pour son foyer. Elle se connecte, dit où elle veut vivre et avec qui. Le système pose ses questions aux administrations, qui répondent par oui ou par non. Le dossier ne garde que la réponse, sa date et sa source. Quand une réponse est « non », Nadia la voit, la conteste, et un agent tranche. Le film est sans son.</p>
+  <figure class="media">
+    <video controls preload="none" playsinline poster="logement_social_oui_non_vignette.jpg" aria-describedby="desc-film" width="1080" height="1350">
+      <source src="logement_social_oui_non.mp4" type="video/mp4">
+      <a href="logement_social_oui_non.mp4">Film · @@DUREE@@</a>
+    </video>
+    <figcaption>Film · @@DUREE@@ · données fictives</figcaption>
+  </figure>
+</section>
+"""
+
+
 def page():
     nd, np, nq = len(DON), len(PJ), len(QU)
     restent = CD["usager"]
@@ -161,19 +181,7 @@ def page():
   </div>
   <p class="mention">Personne ne remplit les {nd} données ni ne fournit les {np} pièces : tout dépend de la situation du foyer. Les nombres comparent ce que les deux modèles peuvent demander.</p>
 </header>
-
-<section id="film">
-  <h2>La démarche revisitée, en une minute</h2>
-  <p class="col" id="desc-film">Nadia, personnage fictif, demande un logement pour son foyer. Elle se connecte, dit où elle veut vivre et avec qui. Le système pose ses questions aux administrations, qui répondent par oui ou par non. Le dossier ne garde que la réponse, sa date et sa source. Quand une réponse est « non », Nadia la voit, la conteste, et un agent tranche. Le film est sans son.</p>
-  <figure class="media">
-    <video controls preload="none" playsinline poster="logement_social_oui_non_vignette.jpg" aria-describedby="desc-film" width="1080" height="1350">
-      <source src="logement_social_oui_non.mp4" type="video/mp4">
-      <a href="logement_social_oui_non.mp4">Film · @@DUREE@@</a>
-    </video>
-    <figcaption>Film · @@DUREE@@ · données fictives</figcaption>
-  </figure>
-</section>
-
+{film()}
 <section id="aujourdhui">
   <h2>Aujourd'hui, une démarche massive et un dossier très complet</h2>
   <p class="col">La demande de logement social est le Cerfa 14069*05. Son PDF a été téléchargé 990 657 fois en un an, à fin 2024 : c'est le cinquième formulaire le plus téléchargé. Le service en ligne national a reçu 747 916 demandes initiales et 1 445 685 renouvellements, selon l'Observatoire, édition du 15 octobre 2026.</p>
@@ -243,18 +251,18 @@ def page():
     <li><b>Code des relations entre le public et l'administration, article L. 114-8.</b> Il limite déjà les échanges aux données strictement nécessaires. Il pourrait préciser que, lorsqu'il suffit de vérifier une condition, seule l'indication qu'elle est remplie ou non est échangée.</li>
     <li><b>Même code, article D. 114-9-1.</b> Il liste qui communique quoi. L'administration fiscale, les organismes sociaux et France Travail y figurent. Il faudrait y ajouter les sources manquantes, dont les MDPH, et la forme « réponse ».</li>
     <li><b>Code de la construction et de l'habitation, article L. 441-2-1.</b> Il organise l'enregistrement des pièces dans le système national. Il pourrait n'y conserver que la réponse, sa date et sa source.</li>
-    <li><b>Même code, article R. 441-2-2, et arrêté du 22 décembre 2020.</b> La liste des pièces deviendrait une liste de questions.</li>
+    <li><b>Même code, articles R. 441-2-2 et R. 441-2-4, et arrêté du 22 décembre 2020.</b> La liste des pièces deviendrait une liste de questions.</li>
   </ul>
   <p class="col" style="margin-top:16px">Il existe un précédent. En Belgique, pour une prime liée au tarif social de l'énergie, la Banque Carrefour de la sécurité sociale indique seulement si une personne du ménage a un statut qui y ouvre droit, sans dire lequel ni de qui il s'agit.</p>
 </section>
 
 <section id="methode">
   <h2>Méthode et sources</h2>
-  <p class="col">Les {nd} données viennent du Cerfa 14069*05 et de son annexe handicap. Le découpage est celui de FORM : une identité complète compte pour une ligne, chaque ressource mensuelle aussi. Les {np} types de pièces viennent de l'annexe de l'arrêté du 22 décembre 2020, regroupés. Cette annexe a été modifiée en 2022 et 2023 : la liste est à recouper avec la version en vigueur. Le devenir de chaque ligne et les {nq} questions sont une proposition de FORM, pas un projet de l'administration.</p>
+  <p class="col">Les {nd} données viennent du Cerfa 14069*05 et de son annexe handicap. Le découpage est celui de FORM : une identité complète compte pour une ligne, chaque ressource mensuelle aussi. Les {np} types de pièces viennent de l'annexe de l'arrêté du 22 décembre 2020, regroupés, dans sa version issue des arrêtés du 19 avril 2022, du 20 avril 2023 et du 15 janvier 2026. Le devenir de chaque ligne et les {nq} questions sont une proposition de FORM, pas un projet de l'administration.</p>
   <p class="col">Le service en ligne national n'a pas été parcouru : il peut demander moins que le formulaire, ou le présenter autrement.</p>
   <ul class="points">
     <li><a href="../donnees/logement-social/donnees.csv" download>Données du formulaire (CSV)</a>, <a href="../donnees/logement-social/pieces.csv" download>pièces (CSV)</a>, <a href="../donnees/logement-social/questions.csv" download>questions (CSV)</a></li>
-    <li><a href="https://www.formulaires.service-public.gouv.fr/cerfas/14069/05">Cerfa 14069*05</a> et <a href="https://sne.info.application.logement.gouv.fr/media/87/download">arrêté du 22 décembre 2020</a></li>
+    <li><a href="https://www.formulaires.service-public.gouv.fr/cerfas/14069/05">Cerfa 14069*05</a> et <a href="https://sne.info.application.logement.gouv.fr/media/87/download">arrêté du 22 décembre 2020</a>, dont l'annexe a été <a href="https://www.drihl.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/annexe_5.pdf">remplacée le 19 avril 2022</a>, puis modifiée en 2023 et 2026</li>
     <li><a href="https://www.anil.org/aj-numero-unique-demande-logement-social/">Données du système national d'enregistrement, analyse de l'ANIL</a></li>
     <li><a href="https://www.cnil.fr/sites/default/files/2025-11/logement_social-fiche04.pdf">CNIL, fiche sur l'instruction des demandes de logement social</a>, qui rappelle que la nature du handicap ne peut pas être collectée</li>
     <li><a href="https://esante.gouv.fr/produits-services/mdph">Système d'information commun des MDPH</a> et <a href="https://next.ink/news/97892-lidentite-numerique-a-francaise-didenum-a-franceconnect.htm">fonctionnement de l'identifiant FranceConnect</a></li>
