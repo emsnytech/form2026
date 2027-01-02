@@ -52,7 +52,7 @@ input{width:100%;height:56px;padding:0 16px;font:18px var(--police);color:var(--
 .t th,.t td{padding:16px;text-align:left;vertical-align:top;font-size:15px;line-height:1.45;font-weight:400;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .t thead th{padding:12px 16px;font-size:14px;font-weight:700;color:var(--muted)}
 .t tbody tr:last-child>*{border-bottom:0}
-.t .nom{margin:-11px 0 -6px;display:inline-flex;align-items:center;min-height:var(--cible-tactile);font-size:16px;font-weight:700;line-height:1.35}
+.t .nom{display:inline-block;max-width:100%;min-height:var(--cible-tactile);margin-top:-14px;padding:14px 0 9px;font-size:16px;font-weight:700;line-height:1.35}
 .t p{margin:0 0 4px} .t p:last-child{margin:0}
 .liste th:nth-child(1){width:42%} .liste th:nth-child(2){width:22%} .liste th:nth-child(3){width:15%}
 .taux{font-size:20px;font-weight:700;line-height:1.2}
@@ -65,6 +65,35 @@ input{width:100%;height:56px;padding:0 16px;font:18px var(--police);color:var(--
 .trois p{margin:0}
 .lien{display:inline-flex;align-items:center;min-height:var(--cible-tactile);margin-right:24px}
 #fiche h2.haut{margin-top:40px;margin-bottom:0}
+/* Encart d'urgence : règles de trouver-sa-demarche.html, recopiées (test_ou_en_est_page.py les compare). */
+.urgence{border:2px solid var(--urgent);border-left-width:8px;background:var(--urgent-fond);border-radius:var(--radius-md);padding:0 var(--esp-3) var(--esp-2);margin:0 0 var(--esp-3)}
+.urg-haut{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--esp-1) var(--esp-2);background:var(--urgent-fond);padding:var(--esp-2) 0;border-bottom:1px solid var(--line)}
+.urg-haut h2{font-size:20px;line-height:1.25;margin:0;flex:1 1 16rem}
+.urg-discretion{display:flex;align-items:center;gap:var(--esp-2)}
+.urg-traces{display:inline-flex;align-items:center;min-height:var(--cible-tactile)}
+.urg-traces-bas{display:none;margin:0}
+.urg-parties{display:grid;grid-template-columns:1fr 1fr;gap:var(--esp-3);margin:var(--esp-2) 0}
+.urg-parties h3{font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 var(--esp-1)}
+.urg-parties ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--esp-1)}
+.urg-parties .urg-num{width:100%}
+.urg-txt{display:block;flex:1 1 auto;text-align:left}
+.urg-lib{display:block;font-weight:700}
+.urg-note{display:block;font-weight:400;font-size:14px;line-height:1.3}
+.urg-lieux-b{margin:0 0 var(--esp-2)}
+.urg-source{font-size:14px;color:var(--muted);margin:0}
+/* Bloc « enfant » (urgence.js, htmlPerdu) : même place, sans la couleur de l'alerte. */
+.urgence.perdu{border:1px solid var(--line2);background:var(--surface);padding:var(--esp-3)}
+.perdu-partie{margin:0 0 var(--esp-3)}
+.perdu-partie h2{font-size:20px;line-height:1.25;margin:0 0 var(--esp-1)}
+.perdu-partie p{margin:0 0 var(--esp-1)}
+.perdu-num{list-style:none;margin:0 0 var(--esp-1);padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--esp-1)}
+.perdu-num .urg-num{width:100%;height:100%;box-sizing:border-box}
+.perdu-fiches{list-style:none;margin:0;padding:0}
+.perdu-fiches li{padding:4px 0}
+.perdu-fiches a{display:inline-flex;align-items:center;min-height:var(--cible-tactile)}
+@media (max-width:640px){.perdu-num{grid-template-columns:1fr}.urg-parties{grid-template-columns:1fr;gap:var(--esp-2)}.urg-traces-haut{display:none}.urg-traces-bas{display:block}}
+.urgence:focus,.urgence h2:focus{outline:0} #urgence{margin:24px 0 0}
+.plier{display:none}
 @media (max-width:760px){
   .page{padding:16px 16px 32px}
   h1{font-size:30px;line-height:1.2}
@@ -76,7 +105,15 @@ input{width:100%;height:56px;padding:0 16px;font:18px var(--police);color:var(--
   .niveaux button[aria-pressed="true"]{border:0;padding:12px 64px 12px 48px;background:var(--doux);box-shadow:inset 4px 0 var(--accent)}
   .niveaux button:focus-visible{outline-offset:-4px}
   .niveaux .nb{position:absolute;inset:12px 16px auto 16px;justify-content:space-between}
-  .tete h2{font-size:22px}
+  .demarche{margin-top:16px}
+  .tete h2{flex:1 1 100%;font-size:20px}
+  .plier{display:block;position:relative;width:100%;min-height:var(--cible-tactile);padding:16px 48px 16px 16px;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius-lg);cursor:pointer}
+  .plier::after{content:"";position:absolute;right:20px;top:24px;width:9px;height:9px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .plier[aria-expanded="true"]::after{top:29px;transform:rotate(225deg)}
+  .plier>span{display:block}
+  .plier .resume{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:15px;font-weight:400;line-height:1.4}
+  .plier .resume>span{display:inline-flex;gap:8px;align-items:center}
+  .plier .rond{width:18px;height:18px}
   .t,.t tbody,.t tr,.t th,.t td{display:block;width:auto!important}
   .t{border:0;background:none}
   .t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -105,6 +142,7 @@ input{width:100%;height:56px;padding:0 16px;font:18px var(--police);color:var(--
     </div>
     <button type="submit" class="bouton grand">Chercher</button>
   </form>
+  <section class="urgence" id="urgence" aria-labelledby="urg-titre" hidden></section>
   <div id="resultat" role="status"></div>
   <div class="carte essentiel" id="essentiel" hidden></div>
   <div id="corps" hidden>
@@ -118,7 +156,7 @@ input{width:100%;height:56px;padding:0 16px;font:18px var(--police);color:var(--
   </div>
   <div class="carte">
     <h2>Comment lire le niveau</h2>
-    <p><strong>«&nbsp;1 sur 2&nbsp;»</strong>&nbsp;: deux informations demandées existent dans une source publique utilisable aujourd'hui. La démarche en récupère une, et redemande l'autre.</p>
+    <p><strong>«&nbsp;0 sur 2&nbsp;»</strong>&nbsp;: deux informations demandées existent dans une source publique utilisable aujourd'hui. La démarche n'en récupère aucune, et redemande les deux.</p>
     <p>Seul un constat certain fait baisser le niveau. Un champ ou une pièce facultatifs s'affichent en piste à vérifier, sans effet sur lui. Une voie pas encore lue reste «&nbsp;Non&nbsp;évalué&nbsp;», jamais zéro.</p>
     <p><strong>PDF ou Word à télécharger et à renvoyer, ou papier</strong>&nbsp;: zéro donnée réutilisée, car l'usager remplit tout lui-même. Seule exception&nbsp;: un formulaire prérempli par l'administration.</p>
     <p>Le niveau est celui de chaque voie. Il ne note ni la démarche entière, ni l'organisme.</p>
@@ -143,7 +181,7 @@ input{width:100%;height:56px;padding:0 16px;font:18px var(--police);color:var(--
   const nb = (n) => n.toLocaleString("fr-FR"), maj = (s) => s.charAt(0).toUpperCase() + s.slice(1), typo = (s) => esc(s).replace(/ ([:;?!»%])/g, "&nbsp;$1").replace(/« /g, "«&nbsp;");
   const jour = (d) => { const [a, m, j] = d.split("-").map(Number); return (j === 1 ? "1er" : j) + " " + ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"][m - 1] + " " + a; };
   const pl = (n, s) => n + " " + s.split(" ").map((m) => (n > 1 ? m + "s" : m)).join(" ");
-  const NIV = { "Tout ce qui est récupérable l'est": ["full", "Rien de certain n'est redemandé."], "En partie": ["part", "Une partie est récupérée, l'autre redemandée."],
+  const NIV = { "Tout ce qui est récupérable l'est": ["full", "Rien de certain n'est redemandé."], "En partie": ["part", "Une partie de ce qui est récupérable est redemandée."],
     "Peu ou pas": ["low", "Ce qui est récupérable est redemandé."], "Non évalué": ["none", "Voie pas encore lue, ou aucun constat certain."] };
   const rond = (k, gros) => `<svg class="rond ${k}${gros ? " gros" : ""}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>${k === "part" ? '<path d="M12 3A9 9 0 0 1 12 21Z"/>' : ""}</svg>`;
   // Textes de travail de la table, dits en mots simples. test_ou_en_est_page.py vérifie que chacun sert encore et qu'aucun ne passe à l'écran.
@@ -154,7 +192,8 @@ input{width:100%;height:56px;padding:0 16px;font:18px var(--police);color:var(--
     "identités conditionnelles, sans constat certain": "identités demandées seulement selon les réponses", "même formulaire : CERFA 15652 obligatoire en PDF": "CERFA 15652 obligatoire en PDF",
     "lu en entier : nom et siège non redemandés ; numéro SIREN ou INSEE et département redemandés après le SIRET": "nom et siège non redemandés ; numéro SIREN ou INSEE et département redemandés après le SIRET" };
   const dit = (s) => (TEXTES[s] || s || "").replace(/^([\d\s]+) par an/, "$1 demandes par an");
-  let D = [], V = [], FILTRE = { niveau: null, public: null, rangs: null }, DEFIL = 0, COURANTE = "";
+  let D = [], V = [], FILTRE = { niveau: null, public: null, rangs: null }, DEFIL = 0, COURANTE = "", PLIS = new Map();
+  const TEL = matchMedia("(max-width:760px)");   // téléphone : chaque démarche est repliée ; une recherche ou un filtre ouvre les démarches trouvées
 
   const cle = (v) => "voie-" + (v.identifiant ? v.identifiant.replace(" ", "-") : v.d.rang + "-" + v.i);
   const nom = (v) => v.type === "Démarche Numérique" ? v.releve.titre : v.voie.replace(/ \(SP-R\d+\)$/, "");
@@ -164,6 +203,7 @@ input{width:100%;height:56px;padding:0 16px;font:18px var(--police);color:var(--
   const lieu = (v) => v.territoire ? `<p><strong>Lieu&nbsp;:</strong> ${typo(v.territoire.nom)}</p><p><strong>Pour&nbsp;:</strong> ${typo(v.territoire.public_vise || v.d.public)}</p>` : "";
   const motif = (v) => v.affichage.niveau !== "Non évalué" ? "" : v.affichage.mention.includes("formulaire modifié") ? "Le formulaire a changé depuis sa lecture." : dit(v.motif);
   const mention = (v) => v.affichage.mention ? maj(v.affichage.mention) : "";
+  const filtre = (x) => { Object.assign(FILTRE, x); PLIS.clear(); rendre(); };
   const evalue = (v) => v.affichage.niveau !== "Non évalué";
   function donnees(v) {
     if (!evalue(v)) return `<p class="gris">${v.lecture === "lu" ? "Aucun constat certain" : "Pas encore analysé"}</p>`;
@@ -187,9 +227,18 @@ input{width:100%;height:56px;padding:0 16px;font:18px var(--police);color:var(--
     [...$("publics").children].forEach((b) => b.setAttribute("aria-pressed", String((FILTRE.public || "") === b.dataset.p)));
     const ds = ordre.map((r) => D[r - 1]).filter((d) => vues.some((v) => v.d === d));
     $("compte").textContent = vues.length ? `${pl(ds.length, "démarche")}, ${pl(vues.length, "voie affichée")}${vues.length < V.length ? " sur " + V.length : ""}` : "Aucune voie avec ces filtres.";
-    $("demarches").innerHTML = ds.map((d) => `<section class="demarche" aria-labelledby="d${d.rang}"><div class="tete"><h2 id="d${d.rang}">${typo(d.demarche)}</h2><span class="tag">${esc(d.nature)}</span><span class="gris">${esc(d.public)}</span></div>
-<table class="t liste" role="table" aria-labelledby="d${d.rang}"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Voie proposée</th><th scope="col" role="columnheader">Niveau de simplification</th><th scope="col" role="columnheader">Données réutilisées</th><th scope="col" role="columnheader">Ce qui reste à simplifier</th></tr></thead><tbody role="rowgroup">${vues.filter((v) => v.d === d).map(ligne).join("")}</tbody></table>${d.note ? `<p class="note"><a class="lien" href="${esc(d.note.lien)}" target="_blank" rel="noopener">${typo(d.note.texte)}</a></p>` : ""}</section>`).join("");
+    $("demarches").innerHTML = ds.map((d) => {
+      const vs = vues.filter((v) => v.d === d), ouvert = !TEL.matches || (PLIS.get(d.rang) ?? !!(FILTRE.niveau || FILTRE.public || FILTRE.rangs));
+      const resume = Object.keys(NIV).map((n) => [n, vs.filter((v) => v.affichage.niveau === n).length]).filter((x) => x[1]).map(([n, k]) => `<span>${rond(NIV[n][0])}${k} «&nbsp;${typo(n)}&nbsp;»</span>`).join("");
+      const titre = TEL.matches ? `<button type="button" class="plier" data-r="${d.rang}" aria-expanded="${ouvert}" aria-controls="v${d.rang}"><span id="t${d.rang}">${typo(d.demarche)}</span><span class="resume"><span>${pl(vs.length, "voie")}</span>${resume}</span></button>` : typo(d.demarche);
+      const nature = `<span class="tag">${esc(d.nature)}</span><span class="gris">${esc(d.public)}</span>`, nomme = TEL.matches ? "t" + d.rang : "d" + d.rang;
+      return `<section class="demarche" aria-labelledby="${nomme}"><div class="tete"><h2 id="d${d.rang}">${titre}</h2>${TEL.matches ? "" : nature}</div><div id="v${d.rang}"${ouvert ? "" : " hidden"}>${TEL.matches ? `<div class="tete">${nature}</div>` : ""}
+<table class="t liste" role="table" aria-labelledby="${nomme}"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Voie proposée</th><th scope="col" role="columnheader">Niveau de simplification</th><th scope="col" role="columnheader">Données réutilisées</th><th scope="col" role="columnheader">Ce qui reste à simplifier</th></tr></thead><tbody role="rowgroup">${vs.map(ligne).join("")}</tbody></table>${d.note ? `<p class="note"><a class="lien" href="${esc(d.note.lien)}" target="_blank" rel="noopener">${typo(d.note.texte)}</a></p>` : ""}</div></section>`;
+    }).join("");
   }
+  function plier(b, ouvert) { PLIS.set(+b.dataset.r, ouvert); b.setAttribute("aria-expanded", String(ouvert)); $("v" + b.dataset.r).hidden = !ouvert; }
+  $("demarches").addEventListener("click", (e) => { const b = e.target.closest(".plier"); if (b) plier(b, b.getAttribute("aria-expanded") !== "true"); });
+  TEL.addEventListener("change", () => { if (D.length) rendre(); });
 
   function champs(v, k, source) {
     const L = v.champs.filter((c) => c.constat === k);
@@ -212,12 +261,13 @@ ${pistes ? `<h2 class="haut">Pistes à vérifier</h2><p class="petit gris">Sans 
 ${v.lien ? `<p style="margin-top:24px"><a class="lien" href="${esc(v.lien)}" target="_blank" rel="noopener">${v.type === "Démarche Numérique" ? (v.affichage.ouverte ? "Voir la démarche " : "Voir la démarche close ") + num : v.type === "PDF ou papier" ? "Voir le " + esc(v.identifiant) : "Voir la page de service-public.gouv.fr"}</a></p>` : ""}`;
   }
   function aller() {
-    const v = V.find((x) => "#" + cle(x) === location.hash), avant = COURANTE; COURANTE = v ? cle(v) : "";
+    const v = V.find((x) => "#" + cle(x) === location.hash), avant = COURANTE; if (v && avant === cle(v)) return;   // popstate puis hashchange : une seule fois
+    COURANTE = v ? cle(v) : "";
     if (v && !avant) DEFIL = scrollY;
     $("fiche").hidden = !v; $("vue-liste").hidden = !!v;
     document.title = (v ? nom(v) + " — " : "") + "Où en est une démarche ? — FORM 2026";
     if (v) { fiche(v); $("retour").onclick = (e) => { e.preventDefault(); history.pushState(null, "", location.pathname + location.search); aller(); }; scrollTo(0, 0); $("titre-fiche").focus({ preventScroll: true }); }
-    else if (avant) { scrollTo(0, DEFIL); const a = document.querySelector(`a[href="#${avant}"]`); (a || $("titre")).focus({ preventScroll: true }); }
+    else if (avant) { const a = document.querySelector(`a[href="#${avant}"]`), b = a && a.closest("section").querySelector(".plier"); if (b) plier(b, true); scrollTo(0, DEFIL); (a || $("titre")).focus({ preventScroll: true }); }
   }
   addEventListener("hashchange", aller); addEventListener("popstate", aller);
 
@@ -245,12 +295,32 @@ ${v.lien ? `<p style="margin-top:24px"><a class="lien" href="${esc(v.lien)}" tar
     for (const r of [C.principal, C.liste[0]]) if (r) { par(r.id); cerfas(r).forEach((c) => par("CERFA " + c)); (r.res || []).forEach((x) => cerfas(IX.recs[IX.byId.get(x)]).forEach((c) => par("CERFA " + c))); }
     return [...out];
   }
+  // Encart d'urgence de DÉMAT'IA (urgence.js et urgences.json, sans copie), chargé dès l'ouverture de la page. La question est lue par lui
+  // avant toute recherche. S'il ne se charge pas, la recherche ne répond pas : elle renvoie vers DÉMAT'IA, qui porte l'encart.
+  let URG = null;
+  function urgences() {
+    return URG || (URG = lire("urgences.json").then((u) => { delete u.lisez_moi; window.URGENCES_DONNEES = u;
+      return new Promise((ok, ko) => { const s = document.createElement("script"); s.src = "scripts/assistant/urgence.js"; s.onload = () => ok(window.Urgence); s.onerror = ko; document.head.append(s); }); }).catch((e) => { URG = null; throw e; }));
+  }
+  function encart(U, q) {
+    const el = $("urgence"), num = U ? U.numeroSeul(q) : "", sit = U && !num ? U.situation(q) : "", sens = U && !num && !sit ? U.perdu(q) : "";
+    el.innerHTML = num ? U.htmlNumero(num) : sit ? U.html(sit) : sens ? U.htmlPerdu(sens) : ""; el.classList.toggle("perdu", !!(num || sens)); el.hidden = !el.innerHTML; $("essentiel").hidden = !el.hidden;
+    if (el.hidden) return false;
+    // Les lieux d'aide se cherchent dans DÉMAT'IA (ou_aller.js) : le bouton y mène, par l'adresse neutre de « Comment ça marche ».
+    const b = $("urg-lieux-ouvrir"); if (b) b.outerHTML = `<a class="bouton secondaire" id="urg-lieux-ouvrir" href="trouver-sa-demarche.html#numeros-utiles">${b.innerHTML}</a>`;
+    const h = $("urg-titre"); h.tabIndex = -1; h.focus({ preventScroll: true }); el.scrollIntoView({ block: "start" }); return true;
+  }
+  $("urgence").addEventListener("click", (e) => { if (e.target.closest("#urg-quitter")) { $("urgence").innerHTML = ""; $("resultat").innerHTML = ""; window.Urgence.quitter(); } });
   async function chercher(q) {
     const R = $("resultat"), toutes = '<button type="button" class="bouton secondaire" id="toutes">Voir les vingt démarches relues</button>';
-    const poser = (rangs, h) => { FILTRE = { niveau: null, public: null, rangs }; $("corps").hidden = !!rangs && !rangs.length; R.innerHTML = h; rendre(); const b = $("toutes"); if (b) b.onclick = () => { $("q").value = ""; poser(null, ""); $("q").focus(); }; };
-    if (!q) return poser(null, "");
+    const poser = (rangs, h) => { $("corps").hidden = !!rangs && !rangs.length; R.innerHTML = h; filtre({ niveau: null, public: null, rangs }); const b = $("toutes"); if (b) b.onclick = () => { $("q").value = ""; encart(null, ""); poser(null, ""); $("q").focus(); }; };
+    const panne = "<p>La recherche n'a pas pu se charger. Les vingt démarches relues restent affichées ci-dessous.</p>";
+    if (!q) { encart(null, ""); return poser(null, ""); }
+    let U; try { U = await urgences(); } catch (e) { encart(null, ""); return poser(null, panne + '<p><a class="lien" href="trouver-sa-demarche.html">DÉMAT\'IA, où faire sa démarche&nbsp;?</a></p>'); }
+    if (q !== $("q").value.trim()) return;
+    if (encart(U, q)) return poser([], toutes);   // l'encart est la réponse : aucune recherche, jamais « pas encore relue »
     if (!IX) R.textContent = "Chargement de DÉMAT'IA…";
-    let M; try { M = await moteur(); } catch (e) { return poser(null, "<p>La recherche n'a pas pu se charger. Les vingt démarches relues restent affichées ci-dessous.</p>"); }
+    let M; try { M = await moteur(); } catch (e) { return poser(null, panne); }
     if (q !== $("q").value.trim()) return;
     let l = trouver(M, q), dite = q;
     if (!l.length) { const c = M.corriger(q); if (c.corrections.length) { const l2 = trouver(M, c.texte); if (l2.length) { l = l2; dite = c.texte; } } }
@@ -260,15 +330,16 @@ ${v.lien ? `<p style="margin-top:24px"><a class="lien" href="${esc(v.lien)}" tar
   $("recherche").addEventListener("submit", (e) => { e.preventDefault(); chercher($("q").value.trim()); });
 
   // ---------- Départ
+  urgences().catch(() => {});
   fetch("donnees/ou_en_est.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((T) => {
     D = T.demarches; V = D.flatMap((d) => d.voies.map((v, i) => Object.assign(v, { d, i: i + 1 })));
     const NE = V.filter((v) => !evalue(v)), lues = NE.filter((v) => v.lecture === "lu").length, services = NE.filter((v) => v.lecture !== "lu" && v.type === "Service en ligne").length, autres = NE.length - lues - services;
     $("essentiel").innerHTML = `<p class="sur">L'essentiel</p><p class="grand">Vingt démarches relues, ${V.length} voies. La liste n'est pas complète&nbsp;: les voies propres au site d'une administration peuvent manquer.</p>
 <p><strong>«&nbsp;Non&nbsp;évalué&nbsp;» n'est pas un mauvais résultat.</strong> C'est le cas de ${NE.length} voies sur ${V.length}&nbsp;: ${services} services en ligne pas encore lus, ${autres} guichets ou dossiers papier pas encore étudiés, et ${lues} formulaires lus où rien n'est certain.</p>`;
     $("niveaux").innerHTML = Object.entries(NIV).map(([n, [k, def]]) => `<button type="button" aria-pressed="false"><span class="nb">${rond(k)}<b></b></span><strong>${typo(n)}</strong><span>${typo(def)}</span></button>`).join("");
-    [...$("niveaux").children].forEach((b, i) => { b.onclick = () => { const n = Object.keys(NIV)[i]; FILTRE.niveau = FILTRE.niveau === n ? null : n; rendre(); }; });
+    [...$("niveaux").children].forEach((b, i) => { b.onclick = () => { const n = Object.keys(NIV)[i]; filtre({ niveau: FILTRE.niveau === n ? null : n }); }; });
     $("publics").innerHTML = ["", ...new Set(D.flatMap(publics))].map((p) => `<button type="button" data-p="${esc(p)}" aria-pressed="false">${esc(p || "Tous les publics")}</button>`).join("");
-    [...$("publics").children].forEach((b) => { b.onclick = () => { FILTRE.public = b.dataset.p || null; rendre(); }; });
+    [...$("publics").children].forEach((b) => { b.onclick = () => filtre({ public: b.dataset.p || null }); });
     ["recherche", "essentiel", "corps"].forEach((i) => { $(i).hidden = false; });
     rendre(); aller();
   }).catch(() => { $("resultat").innerHTML = "<p>Les données n'ont pas pu se charger. Rechargez la page.</p>"; });
