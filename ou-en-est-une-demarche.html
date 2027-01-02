@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Où en est une démarche ? — FORM 2026</title>
+<meta name="description" content="Pour vingt démarches relues, ce que chaque voie (en ligne, PDF, papier) réutilise déjà et ce qu'il reste à simplifier.">
+<link rel="stylesheet" href="commun.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--police)}
+.page{max-width:1168px;margin:0 auto;padding:24px 24px 40px}
+a{color:var(--accent)} a:hover{color:var(--accent-fonce)}
+.topnav{margin:0;font-size:15px}
+h1{margin:16px 0 8px;font-size:44px;line-height:1.15;overflow-wrap:anywhere}
+h1:focus,h2:focus{outline:0}
+h2{margin:0 0 8px;font-size:20px;line-height:1.35}
+h3{margin:0 0 8px;font-size:14px;line-height:1.35}
+p{margin:0 0 8px;max-width:60em}
+.gris{color:var(--muted)} .petit{font-size:14px;line-height:1.4}
+.chapo{font-size:18px;line-height:1.6;color:var(--muted);max-width:38em}
+.def{margin-bottom:24px;max-width:44em}
+.sur{font-size:14px;font-weight:700;color:var(--accent)}
+.carte{margin-top:24px;padding:24px;background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius-lg)}
+.carte>:last-child{margin-bottom:0}
+.essentiel p+p{font-size:16px} .essentiel .grand{font-size:20px;line-height:1.45;max-width:46em}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+form>div{flex:1 1 420px;min-width:0}
+label{display:block;margin-bottom:8px;font-weight:700} label span{font-weight:400;color:var(--muted)}
+input{width:100%;height:56px;padding:0 16px;font:18px var(--police);color:var(--ink);background:var(--surface);border:1px solid var(--muted);border-radius:var(--radius-sm)}
+#resultat{margin-top:16px} #resultat .bouton{margin-top:8px}
+.niveaux{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.niveaux button{display:flex;flex-direction:column;gap:8px;min-height:136px;padding:16px;text-align:left;font:14px/1.4 var(--police);color:var(--muted);background:var(--surface);border:1px solid var(--muted);border-radius:var(--radius-lg);cursor:pointer}
+.niveaux button:hover strong{text-decoration:underline}
+.niveaux button[aria-pressed="true"]{border:3px solid var(--accent);padding:14px}
+.niveaux .nb{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;color:var(--ink)}
+.niveaux strong{font-size:16px;line-height:1.3;color:var(--ink)}
+.barre{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;margin-top:24px}
+.barre p{margin:0}
+.demarche{margin-top:40px}
+.tete{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:16px}
+.tete h2{margin:0;font-size:24px;line-height:1.3}
+.tag{padding:4px 8px;font-size:14px;font-weight:700;line-height:1.2;background:var(--doux);border-radius:var(--radius-xs)}
+.rond{flex:none;width:22px;height:22px}
+.rond.gros{width:40px;height:40px}
+.rond circle{fill:var(--surface);stroke:var(--accent);stroke-width:2} .rond path{fill:var(--accent)}
+.rond.full circle{fill:var(--accent)} .rond.none circle{stroke:var(--muted);stroke-dasharray:3 3}
+.niv{display:flex;gap:8px;align-items:flex-start}
+.t{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius-lg)}
+.t th,.t td{padding:16px;text-align:left;vertical-align:top;font-size:15px;line-height:1.45;font-weight:400;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.t thead th{padding:12px 16px;font-size:14px;font-weight:700;color:var(--muted)}
+.t tbody tr:last-child>*{border-bottom:0}
+.t .nom{margin:-11px 0 -6px;display:inline-flex;align-items:center;min-height:var(--cible-tactile);font-size:16px;font-weight:700;line-height:1.35}
+.t p{margin:0 0 4px} .t p:last-child{margin:0}
+.liste th:nth-child(1){width:42%} .liste th:nth-child(2){width:22%} .liste th:nth-child(3){width:15%}
+.taux{font-size:20px;font-weight:700;line-height:1.2}
+.jauge{height:8px;margin:8px 0;background:var(--surface);border:1px solid var(--muted);border-radius:var(--radius-xs)}
+.jauge i{display:block;height:100%;background:var(--accent)}
+.note{margin-top:8px}
+.manque{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
+.manque>div{flex:1 1 480px;min-width:0}
+.trois{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:24px}
+.trois p{margin:0}
+.lien{display:inline-flex;align-items:center;min-height:var(--cible-tactile);margin-right:24px}
+#fiche h2.haut{margin-top:40px;margin-bottom:0}
+@media (max-width:760px){
+  .page{padding:16px 16px 32px}
+  h1{font-size:30px;line-height:1.2}
+  .carte{padding:16px} .essentiel .grand{font-size:17px}
+  form>div,form .bouton{flex:1 1 100%}
+  .niveaux{gap:0;grid-template-columns:1fr;background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius-lg);overflow:hidden}
+  .niveaux button{position:relative;display:grid;grid-template-columns:1fr;gap:4px;min-height:48px;padding:12px 64px 12px 48px;border:0;border-bottom:1px solid var(--line);border-radius:0}
+  .niveaux button:last-child{border-bottom:0}
+  .niveaux button[aria-pressed="true"]{border:0;padding:12px 64px 12px 48px;background:var(--doux);box-shadow:inset 4px 0 var(--accent)}
+  .niveaux button:focus-visible{outline-offset:-4px}
+  .niveaux .nb{position:absolute;inset:12px 16px auto 16px;justify-content:space-between}
+  .tete h2{font-size:22px}
+  .t,.t tbody,.t tr,.t th,.t td{display:block;width:auto!important}
+  .t{border:0;background:none}
+  .t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .t tbody tr{margin-top:16px;padding:16px;background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius-lg)}
+  .t tbody th,.t tbody td{padding:0;border:0}
+  .t tbody td{margin-top:16px}
+  .t td::before{content:attr(data-l);display:block;margin-bottom:4px;font-size:14px;font-weight:700}
+  .liste td:nth-child(2){padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<p class="topnav" data-rubrique=""><!-- nav:début --><a href="index.html">FORM 2026</a> · <a href="index.html#mesurer">Mesurer</a> · <a href="index.html#concevoir">Concevoir</a> · <a href="index.html#situer">Situer</a> · <a href="index.html#donnees">Données</a><!-- nav:fin --></p>
+<main>
+<div id="vue-liste">
+  <h1 id="titre" tabindex="-1">Où en est une démarche&nbsp;?</h1>
+  <p class="chapo">Son niveau de simplification&nbsp;: ce qu'elle réutilise déjà, par rapport à ce qu'elle pourrait réutiliser aujourd'hui.</p>
+  <p class="def">Une démarche, c'est ce qu'une personne doit faire auprès d'une administration pour faire une demande, exercer un droit ou remplir un devoir. Service en ligne, PDF ou papier ne sont que des voies.</p>
+  <noscript><p><strong>Cette page a besoin de JavaScript pour afficher les vingt démarches relues.</strong></p></noscript>
+  <form id="recherche" role="search" hidden>
+    <div>
+      <p class="sur">DÉMAT'IA, le moteur de recherche de FORM</p>
+      <label for="q">Quelle démarche cherchez-vous&nbsp;? <span>Vos mots, un organisme ou un numéro de CERFA</span></label>
+      <input id="q" type="search" autocomplete="off">
+    </div>
+    <button type="submit" class="bouton grand">Chercher</button>
+  </form>
+  <div id="resultat" role="status"></div>
+  <div class="carte essentiel" id="essentiel" hidden></div>
+  <div id="corps" hidden>
+    <h2 id="niv" style="margin-top:40px">Voies par niveau de simplification</h2>
+    <div class="niveaux" id="niveaux" role="group" aria-labelledby="niv"></div>
+    <div class="barre">
+      <p><strong id="compte" aria-live="polite"></strong></p>
+      <div class="selecteur" id="publics" role="group" aria-label="Public"></div>
+    </div>
+    <div id="demarches"></div>
+  </div>
+  <div class="carte">
+    <h2>Comment lire le niveau</h2>
+    <p><strong>«&nbsp;1 sur 2&nbsp;»</strong>&nbsp;: deux informations demandées existent dans une source publique utilisable aujourd'hui. La démarche en récupère une, et redemande l'autre.</p>
+    <p>Seul un constat certain fait baisser le niveau. Un champ ou une pièce facultatifs s'affichent en piste à vérifier, sans effet sur lui. Une voie pas encore lue reste «&nbsp;Non&nbsp;évalué&nbsp;», jamais zéro.</p>
+    <p><strong>PDF ou Word à télécharger et à renvoyer, ou papier</strong>&nbsp;: zéro donnée réutilisée, car l'usager remplit tout lui-même. Seule exception&nbsp;: un formulaire prérempli par l'administration.</p>
+    <p>Le niveau est celui de chaque voie. Il ne note ni la démarche entière, ni l'organisme.</p>
+    <p>Dossiers, téléchargements et demandes par an ne mesurent pas la même chose&nbsp;: ils ne se comparent pas.</p>
+  </div>
+  <div class="carte manque">
+    <div>
+      <h2>Ce que ce tableau ne voit pas</h2>
+      <p>Les formulaires publiés seulement sur le site d'une administration, souvent à renvoyer par mail. Ces démarches existent pour l'usager, même si aucun répertoire ne les cite.</p>
+    </div>
+    <a class="bouton secondaire" href="https://github.com/emsnytech/form2026/issues/new?template=signaler-demarche.yml" target="_blank" rel="noopener">Signaler une voie manquante</a>
+  </div>
+</div>
+<div id="fiche" hidden></div>
+</main>
+</div>
+<script>
+// Toutes les données viennent de donnees/ou_en_est.json. La recherche est celle de DÉMAT'IA (scripts/assistant/moteur.js et son
+// index), chargée à la première question ; cette page n'a pas de moteur à elle, elle rapproche seulement les résultats de ses démarches.
+(() => {
+  const $ = (i) => document.getElementById(i), esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const nb = (n) => n.toLocaleString("fr-FR"), maj = (s) => s.charAt(0).toUpperCase() + s.slice(1), typo = (s) => esc(s).replace(/ ([:;?!»%])/g, "&nbsp;$1").replace(/« /g, "«&nbsp;");
+  const jour = (d) => { const [a, m, j] = d.split("-").map(Number); return (j === 1 ? "1er" : j) + " " + ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"][m - 1] + " " + a; };
+  const pl = (n, s) => n + " " + s.split(" ").map((m) => (n > 1 ? m + "s" : m)).join(" ");
+  const NIV = { "Tout ce qui est récupérable l'est": ["full", "Rien de certain n'est redemandé."], "En partie": ["part", "Une partie est récupérée, l'autre redemandée."],
+    "Peu ou pas": ["low", "Ce qui est récupérable est redemandé."], "Non évalué": ["none", "Voie pas encore lue, ou aucun constat certain."] };
+  const rond = (k, gros) => `<svg class="rond ${k}${gros ? " gros" : ""}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>${k === "part" ? '<path d="M12 3A9 9 0 0 1 12 21Z"/>' : ""}</svg>`;
+  // Textes de travail de la table, dits en mots simples. test_ou_en_est_page.py vérifie que chacun sert encore et qu'aucun ne passe à l'écran.
+  const TEXTES = {
+    "téléchargements à relever": "Nombre de téléchargements non relevé", "volume non publié": "Nombre de demandes non publié", "volume non connu": "Nombre de demandes non connu",
+    "service non lu": "Ce service en ligne n'a pas encore été lu.", "aucun constat certain": "Formulaire lu, mais rien de certain à en dire.", "à relever": "Cette voie n'a pas encore été étudiée.",
+    "à relever, il varie selon le département": "le dossier varie selon le département", "même constat": "identité du responsable demandée, sans certitude que ce soit le déposant",
+    "identités conditionnelles, sans constat certain": "identités demandées seulement selon les réponses", "même formulaire : CERFA 15652 obligatoire en PDF": "CERFA 15652 obligatoire en PDF",
+    "lu en entier : nom et siège non redemandés ; numéro SIREN ou INSEE et département redemandés après le SIRET": "nom et siège non redemandés ; numéro SIREN ou INSEE et département redemandés après le SIRET" };
+  const dit = (s) => (TEXTES[s] || s || "").replace(/^([\d\s]+) par an/, "$1 demandes par an");
+  let D = [], V = [], FILTRE = { niveau: null, public: null, rangs: null }, DEFIL = 0, COURANTE = "";
+
+  const cle = (v) => "voie-" + (v.identifiant ? v.identifiant.replace(" ", "-") : v.d.rang + "-" + v.i);
+  const nom = (v) => v.type === "Démarche Numérique" ? v.releve.titre : v.voie.replace(/ \(SP-R\d+\)$/, "");
+  const orga = (v) => v.type === "Démarche Numérique" ? v.voie.replace(/^DN-\d+, /, "") : v.type === "PDF ou papier" ? v.releve.titre : "";
+  const sorte = (v) => ({ "Démarche Numérique": "En ligne, sur Démarche Numérique", "PDF ou papier": "PDF à télécharger et à renvoyer" })[v.type] || v.type;
+  const usage = (v) => v.type === "Démarche Numérique" ? `${nb(v.releve.dossiers)} dossiers, au ${jour(v.releve.date)}` : dit(v.usage.texte);
+  const lieu = (v) => v.territoire ? `<p><strong>Lieu&nbsp;:</strong> ${typo(v.territoire.nom)}</p><p><strong>Pour&nbsp;:</strong> ${typo(v.territoire.public_vise || v.d.public)}</p>` : "";
+  const motif = (v) => v.affichage.niveau !== "Non évalué" ? "" : v.affichage.mention.includes("formulaire modifié") ? "Le formulaire a changé depuis sa lecture." : dit(v.motif);
+  const mention = (v) => v.affichage.mention ? maj(v.affichage.mention) : "";
+  const evalue = (v) => v.affichage.niveau !== "Non évalué";
+  function donnees(v) {
+    if (!evalue(v)) return `<p class="gris">${v.lecture === "lu" ? "Aucun constat certain" : "Pas encore analysé"}</p>`;
+    const r = v.donnees_reutilisees; if (!r) return '<p class="gris">Sans décompte</p>';
+    return `<div class="taux">${r[0]} sur ${r[1]}</div><div class="jauge" aria-hidden="true"><i style="width:${100 * r[0] / r[1]}%"></i></div>` + (v.type === "PDF ou papier" ? '<p class="petit gris">L\'usager remplit tout lui-même</p>' : "");
+  }
+  const reste = (v) => (evalue(v) ? `<p>${typo(maj(dit(v.constat)))}</p>` : `<p>${v.lecture === "lu" ? "Rien de certain" : v.type === "Service en ligne" ? "Service en ligne à lire" : "Voie à étudier"}</p>`)
+    + (v.piste ? `<p class="petit gris">Piste à vérifier&nbsp;: ${typo(dit(v.piste))}</p>` : "");
+
+  function ligne(v) {
+    return `<tr role="row"><th scope="row" role="rowheader"><a class="nom" href="#${cle(v)}">${typo(nom(v))}</a>${orga(v) ? `<p>${typo(orga(v))}</p>` : ""}${lieu(v)}<p class="petit gris">${[sorte(v) !== nom(v) ? sorte(v) : "", usage(v)].filter(Boolean).map(typo).join("<br>")}</p></th>
+<td role="cell" data-l="Niveau"><div class="niv">${rond(NIV[v.affichage.niveau][0])}<strong>${typo(v.affichage.niveau)}</strong></div>${motif(v) ? `<p class="petit">${typo(motif(v))}</p>` : ""}${mention(v) ? `<p class="petit"><strong>${typo(mention(v))}</strong></p>` : ""}</td>
+<td role="cell" data-l="Données réutilisées">${donnees(v)}</td><td role="cell" data-l="Ce qui reste à simplifier">${reste(v)}</td></tr>`;
+  }
+  const publics = (d) => d.public.split(",").map((p) => maj(p.trim()));
+  const garde = (v, sansNiveau) => (!FILTRE.rangs || FILTRE.rangs.includes(v.d.rang)) && (!FILTRE.public || publics(v.d).includes(FILTRE.public)) && (sansNiveau || !FILTRE.niveau || v.affichage.niveau === FILTRE.niveau);
+
+  function rendre() {
+    const base = V.filter((v) => garde(v, true)), vues = base.filter((v) => garde(v)), ordre = FILTRE.rangs || D.map((d) => d.rang);
+    Object.keys(NIV).forEach((n, i) => { const b = $("niveaux").children[i]; b.setAttribute("aria-pressed", String(FILTRE.niveau === n)); b.querySelector("b").textContent = base.filter((v) => v.affichage.niveau === n).length; });
+    [...$("publics").children].forEach((b) => b.setAttribute("aria-pressed", String((FILTRE.public || "") === b.dataset.p)));
+    const ds = ordre.map((r) => D[r - 1]).filter((d) => vues.some((v) => v.d === d));
+    $("compte").textContent = vues.length ? `${pl(ds.length, "démarche")}, ${pl(vues.length, "voie affichée")}${vues.length < V.length ? " sur " + V.length : ""}` : "Aucune voie avec ces filtres.";
+    $("demarches").innerHTML = ds.map((d) => `<section class="demarche" aria-labelledby="d${d.rang}"><div class="tete"><h2 id="d${d.rang}">${typo(d.demarche)}</h2><span class="tag">${esc(d.nature)}</span><span class="gris">${esc(d.public)}</span></div>
+<table class="t liste" role="table" aria-labelledby="d${d.rang}"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Voie proposée</th><th scope="col" role="columnheader">Niveau de simplification</th><th scope="col" role="columnheader">Données réutilisées</th><th scope="col" role="columnheader">Ce qui reste à simplifier</th></tr></thead><tbody role="rowgroup">${vues.filter((v) => v.d === d).map(ligne).join("")}</tbody></table>${d.note ? `<p class="note"><a class="lien" href="${esc(d.note.lien)}" target="_blank" rel="noopener">${typo(d.note.texte)}</a></p>` : ""}</section>`).join("");
+  }
+
+  function champs(v, k, source) {
+    const L = v.champs.filter((c) => c.constat === k);
+    return `<table class="t" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Dans le formulaire</th><th scope="col" role="columnheader">${source}</th><th scope="col" role="columnheader">Constat</th></tr></thead><tbody role="rowgroup">${L.map((c) => `<tr role="row"><th scope="row" role="rowheader"><strong>«&nbsp;${typo(c.libelle)}&nbsp;»</strong>${c.obligatoire === null ? "" : `<p class="petit gris">Champ ${c.obligatoire ? "obligatoire" : "facultatif"}</p>`}</th><td role="cell" data-l="${source}">${typo(c.source)}</td><td role="cell" data-l="Constat"><div class="niv">${rond(k === "certain" ? "low" : "none")}<strong>${k === "certain" ? "Redemandé" : "À vérifier"}</strong></div></td></tr>`).join("")}</tbody></table>`;
+  }
+  function fiche(v) {
+    const n = NIV[v.affichage.niveau][0], k = v.affichage.niveau === "Non évalué" && v.niveau_lu !== "Non évalué", freres = V.filter((x) => x.d === v.d).length;
+    const certains = v.champs.some((c) => c.constat === "certain"), pistes = v.champs.some((c) => c.constat === "piste"), num = (v.identifiant || "").replace("DN-", "");
+    $("fiche").innerHTML = `<a class="lien" href="#" id="retour">Retour aux résultats</a>
+<h1 id="titre-fiche" tabindex="-1">${typo(nom(v))}</h1>
+<p class="chapo" style="color:inherit"><strong>Une voie pour&nbsp;:</strong> ${typo(v.d.demarche.charAt(0).toLowerCase() + v.d.demarche.slice(1))} <span class="gris">(${pl(freres, "voie connue")})</span></p>
+${orga(v) ? `<p>${typo(orga(v))}</p>` : ""}${lieu(v)}${v.territoire && v.territoire.preuve.champ === "siret" ? "<p>Le formulaire ne nomme pas la commune&nbsp;: elle est déduite de l'adresse du service.</p>" : ""}<p class="gris">${typo(sorte(v))}</p>
+<section class="carte" aria-labelledby="h-niv"><h2 id="h-niv" class="sur">Niveau de simplification</h2>
+<div class="niv" style="gap:16px;align-items:center">${rond(n, true)}<p style="margin:0;font-size:30px;font-weight:700;line-height:1.2">${typo(v.affichage.niveau)}</p></div>
+${motif(v) ? `<p style="margin-top:16px">${typo(motif(v))}</p>` : ""}${mention(v) ? `<p><strong>${typo(mention(v))}</strong></p>` : ""}
+<div class="trois"><div><h3>Données réutilisées</h3>${donnees(v)}</div><div><h3>Ce qui reste à simplifier</h3>${reste(v)}</div><div><h3>Usage</h3><p>${typo(usage(v))}</p></div></div></section>
+${certains ? `<h2 class="haut">Ce qui est constaté</h2><p class="petit gris">${k ? "Constats de la dernière lecture, à relire." : "Ces lignes fixent le niveau."} Le libellé est celui du formulaire.</p>${champs(v, "certain", "Source qui détient l'information")}` : ""}
+${pistes ? `<h2 class="haut">Pistes à vérifier</h2><p class="petit gris">Sans effet sur le niveau.</p>${champs(v, "piste", "Source possible")}` : ""}
+<div class="carte manque"><div><h2>Une erreur dans cette fiche&nbsp;?</h2><p>${v.date_lecture ? `Formulaire lu le ${jour(v.date_lecture)}.` : "Voie pas encore lue."} Le signalement se fait sur GitHub&nbsp;: citez «&nbsp;${typo(/^(DN|CERFA)/.test(v.identifiant) ? v.identifiant : nom(v))}&nbsp;», sans aucune donnée personnelle.</p></div><a class="bouton secondaire" href="https://github.com/emsnytech/form2026/issues" target="_blank" rel="noopener">Signaler une erreur</a></div>
+${v.lien ? `<p style="margin-top:24px"><a class="lien" href="${esc(v.lien)}" target="_blank" rel="noopener">${v.type === "Démarche Numérique" ? (v.affichage.ouverte ? "Voir la démarche " : "Voir la démarche close ") + num : v.type === "PDF ou papier" ? "Voir le " + esc(v.identifiant) : "Voir la page de service-public.gouv.fr"}</a></p>` : ""}`;
+  }
+  function aller() {
+    const v = V.find((x) => "#" + cle(x) === location.hash), avant = COURANTE; COURANTE = v ? cle(v) : "";
+    if (v && !avant) DEFIL = scrollY;
+    $("fiche").hidden = !v; $("vue-liste").hidden = !!v;
+    document.title = (v ? nom(v) + " — " : "") + "Où en est une démarche ? — FORM 2026";
+    if (v) { fiche(v); $("retour").onclick = (e) => { e.preventDefault(); history.pushState(null, "", location.pathname + location.search); aller(); }; scrollTo(0, 0); $("titre-fiche").focus({ preventScroll: true }); }
+    else if (avant) { scrollTo(0, DEFIL); const a = document.querySelector(`a[href="#${avant}"]`); (a || $("titre")).focus({ preventScroll: true }); }
+  }
+  addEventListener("hashchange", aller); addEventListener("popstate", aller);
+
+  // ---------- Recherche
+  const DATA = "donnees/assistant/", lire = (f) => fetch(DATA + f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
+  let PRET = null, IX = null;
+  function moteur() {
+    return PRET || (PRET = (async () => {
+      await new Promise((ok, ko) => { const s = document.createElement("script"); s.src = "scripts/assistant/moteur.js"; s.onload = ok; s.onerror = ko; document.head.append(s); });
+      const M = window.Moteur, option = (f, charge) => lire(f).then(charge).catch(() => {});
+      const [recs, lim] = await Promise.all([lire("index.json"), lire("limites_dn.json").catch(() => null), option("besoins.json", M.chargerBesoins), option("titres_identite.json", M.chargerTitres),
+        option("sigles.json", M.chargerSigles), option("retours_spp.json", M.chargerRetours), option("communes.json", M.chargerCommunes)]);
+      IX = M.build(M.appliquerLimites(recs, lim)); return M;
+    })().catch((e) => { PRET = null; throw e; }));
+  }
+  // Une démarche relue répond à la question si le moteur la désigne : par un numéro ; par son intitulé, qui porte tous les mots de la
+  // question (Moteur.titreSur) ; ou par la première démarche trouvée, qui est l'une de ses voies, cite son CERFA, ou y renvoie.
+  function trouver(M, q) {
+    const cerfas = (r) => String((r && r.cerfa) || "").match(/\d{5}/g) || [], C = M.choisir(IX, q, { k: 20 }), N = M.numeroSaisi(IX, q), out = new Set();
+    const par = (id) => { const v = V.find((x) => x.identifiant === id); if (v) out.add(v.d.rang); };
+    if (N) V.filter((v) => v.identifiant && v.identifiant.replace(/\D/g, "") === String(N.n)).forEach((v) => out.add(v.d.rang));
+    const mots = M.toks(q);
+    if (mots.length) D.forEach((d) => { const t = new Set(M.toks(d.demarche)); if (mots.every((m) => t.has(m)) && M.titreSur(IX, q, { k: "sp", id: "", t: d.demarche, d: "" })) out.add(d.rang); });
+    for (const r of [C.principal, C.liste[0]]) if (r) { par(r.id); cerfas(r).forEach((c) => par("CERFA " + c)); (r.res || []).forEach((x) => cerfas(IX.recs[IX.byId.get(x)]).forEach((c) => par("CERFA " + c))); }
+    return [...out];
+  }
+  async function chercher(q) {
+    const R = $("resultat"), toutes = '<button type="button" class="bouton secondaire" id="toutes">Voir les vingt démarches relues</button>';
+    const poser = (rangs, h) => { FILTRE = { niveau: null, public: null, rangs }; $("corps").hidden = !!rangs && !rangs.length; R.innerHTML = h; rendre(); const b = $("toutes"); if (b) b.onclick = () => { $("q").value = ""; poser(null, ""); $("q").focus(); }; };
+    if (!q) return poser(null, "");
+    if (!IX) R.textContent = "Chargement de DÉMAT'IA…";
+    let M; try { M = await moteur(); } catch (e) { return poser(null, "<p>La recherche n'a pas pu se charger. Les vingt démarches relues restent affichées ci-dessous.</p>"); }
+    if (q !== $("q").value.trim()) return;
+    let l = trouver(M, q), dite = q;
+    if (!l.length) { const c = M.corriger(q); if (c.corrections.length) { const l2 = trouver(M, c.texte); if (l2.length) { l = l2; dite = c.texte; } } }
+    if (l.length) poser(l, `<p><strong>${pl(l.length, "démarche relue")} pour «&nbsp;${typo(dite)}&nbsp;»</strong></p>${toutes}`);
+    else poser([], `<div class="carte"><p><strong>Cette démarche n'a pas encore été relue.</strong></p><p>Pour savoir où la faire&nbsp;: <a class="lien" href="trouver-sa-demarche.html">DÉMAT'IA, où faire sa démarche&nbsp;?</a></p>${toutes}</div>`);
+  }
+  $("recherche").addEventListener("submit", (e) => { e.preventDefault(); chercher($("q").value.trim()); });
+
+  // ---------- Départ
+  fetch("donnees/ou_en_est.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((T) => {
+    D = T.demarches; V = D.flatMap((d) => d.voies.map((v, i) => Object.assign(v, { d, i: i + 1 })));
+    const NE = V.filter((v) => !evalue(v)), lues = NE.filter((v) => v.lecture === "lu").length, services = NE.filter((v) => v.lecture !== "lu" && v.type === "Service en ligne").length, autres = NE.length - lues - services;
+    $("essentiel").innerHTML = `<p class="sur">L'essentiel</p><p class="grand">Vingt démarches relues, ${V.length} voies. La liste n'est pas complète&nbsp;: les voies propres au site d'une administration peuvent manquer.</p>
+<p><strong>«&nbsp;Non&nbsp;évalué&nbsp;» n'est pas un mauvais résultat.</strong> C'est le cas de ${NE.length} voies sur ${V.length}&nbsp;: ${services} services en ligne pas encore lus, ${autres} guichets ou dossiers papier pas encore étudiés, et ${lues} formulaires lus où rien n'est certain.</p>`;
+    $("niveaux").innerHTML = Object.entries(NIV).map(([n, [k, def]]) => `<button type="button" aria-pressed="false"><span class="nb">${rond(k)}<b></b></span><strong>${typo(n)}</strong><span>${typo(def)}</span></button>`).join("");
+    [...$("niveaux").children].forEach((b, i) => { b.onclick = () => { const n = Object.keys(NIV)[i]; FILTRE.niveau = FILTRE.niveau === n ? null : n; rendre(); }; });
+    $("publics").innerHTML = ["", ...new Set(D.flatMap(publics))].map((p) => `<button type="button" data-p="${esc(p)}" aria-pressed="false">${esc(p || "Tous les publics")}</button>`).join("");
+    [...$("publics").children].forEach((b) => { b.onclick = () => { FILTRE.public = b.dataset.p || null; rendre(); }; });
+    ["recherche", "essentiel", "corps"].forEach((i) => { $(i).hidden = false; });
+    rendre(); aller();
+  }).catch(() => { $("resultat").innerHTML = "<p>Les données n'ont pas pu se charger. Rechargez la page.</p>"; });
+})();
+</script>
+</body>
+</html>

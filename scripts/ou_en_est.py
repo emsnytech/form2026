@@ -108,6 +108,7 @@ def erreurs(T, index=None, registre=None):
         if lu == "Non évalué" and not v["motif"]: e.append(f"{q} : « Non évalué » sans motif")
         if lu != "Non évalué" and not (v["constat"] and certains): e.append(f"{q} : niveau sans constat ou sans champ en cause")
         if any(c["constat"] not in ("certain", "piste") or not c["libelle"].strip() for c in v["champs"]): e.append(f"{q} : champ en cause incomplet")
+        if any(not c.get("source") for c in v["champs"]): e.append(f"{q} : champ en cause sans la source qui détient l'information")
         if v["usage"]["unite"] not in UNITES or (v["usage"]["unite"] and v["type"] != "Démarche Numérique" and not v["usage"]["periode"]): e.append(f"{q} : usage sans unité connue ou sans période")
         if a != affichage(v): e.append(f"{q} : affichage différent de ce que donnent la lecture et le relevé")
         if (v["type"] in ("Démarche Numérique", "PDF ou papier")) and not (v.get("empreinte_lue") and r.get("empreinte") and DATE.fullmatch(r.get("date", ""))): e.append(f"{q} : empreinte ou relevé absent")
