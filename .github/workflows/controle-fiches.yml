@@ -58,6 +58,8 @@ jobs:
         run: python3 scripts/gains_v10.py
       - name: "Noms d'organismes : table de correspondance rejouée, totaux inchangés, un nom pour un SIREN, aucun nom inventé, cas faux (NO1 à NO9)"
         run: python3 scripts/test_noms_organismes.py
+      - name: « Où en est une démarche ? », table des voies, avec cas faux
+        run: python3 scripts/test_ou_en_est.py
       - name: "Accueil : bloc DÉMAT'IA présent, moteur jamais dans « À la une », cas faux (A1 à A4)"
         run: python3 scripts/test_accueil.py
       - name: "Nom affiché : en-tête et titre du moteur et de « Comment ça marche » = bloc nom-repertoire, cas faux (N1 à N4)"
